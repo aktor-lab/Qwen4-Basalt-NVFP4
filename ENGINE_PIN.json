@@ -112,6 +112,20 @@
     "base_hf_repo": "Qwen/Qwen4-35B-A3B",
     "pack_filename": "Qwen4-35B-A3B-NVFP4.basalt",
     "dflash2_hf_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "prebuilt_pack": {
+      "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
+      "revision": "4c3f4dbf3b",
+      "filename": "Qwen4-35B-A3B-NVFP4.basalt",
+      "sha256": "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625",
+      "size_bytes_approx": "45.4 GB (42.3 GiB)",
+      "license": "Apache-2.0",
+      "author": "Jesus Gulfo (jesdga / jesdga95/basalt)",
+      "kld_vs_bf16": 0.023,
+      "kld_vs_bf16_stderr": 0.0028,
+      "top1_agreement_pct": 95.19,
+      "ppl_ratio_vs_bf16": 1.0015,
+      "notes": "Official upstream single-file pack built for PR #1263: NVFP4 routed experts, Q6_K+int8 attention/GDN/shared-expert, Q8_0 embeddings/PLE/head, BF16 vision tower, native MTP drafter. Omits RadixArk DFlash2: load it via --dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2 or attach via convert.py --drafter. Use instead of downloading RadixArk/Qwen4-35B-A3B-NVFP4 + convert.py (fallback)."
+    },
     "expert_profile": {
       "path": "configs/profiles/qwen4exp-40x256.prof",
       "sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",

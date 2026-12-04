@@ -25,7 +25,7 @@ Reproducible, stock-clock, bit-exact greedy parity-verified recipes for serving 
 
 ## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
 
-Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch, downloads & converts the weights, launches the server, and runs a live smoke test:
+Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch, reuses local weights or downloads the ready-to-run official `.basalt` pack (no conversion), launches the server, and runs a live smoke test:
 
 ```text
 Set up and run Qwen4-35B-A3B NVFP4 on Basalt locally using https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.
@@ -45,7 +45,7 @@ Step 1 — Hardware, CUDA & disk preflight (run first):
   df -h .
   free -h
 - If compute_cap < 12.0 or CUDA < 13.0, STOP immediately and explain that Basalt requires an NVIDIA Blackwell GPU (sm_120 / sm_121) and CUDA 13.0+.
-- Verify >= 70 GB free disk space (or >= 45 GB if I approve deleting the raw safetensors after conversion), and >= 24 GB host RAM for 16 GB offload tiers. If insufficient, STOP and ask me before downloading.
+- Verify >= 48 GB free disk space for the prebuilt `.basalt` pack fast-path (>= 90 GB if falling back to safetensors + convert.py), and >= 24 GB host RAM for 16 GB offload tiers. If insufficient, STOP and ask me before downloading.
 
 Step 2 — Auto-select the exact branch, CUDA arch, and launcher tier:
 - compute_cap 12.1 (DGX Spark GB10 / N1X): branch=qwen4-nvfp4-gb10, arch=121, tier=spark, need_dflash2=yes
@@ -62,21 +62,23 @@ Step 3 — Clone & build Maxrio9/basalt:
   cmake --build build --target basalt -j "$(nproc --ignore=2)"
 - Verify bin/basalt exists and bin/basalt --help exits 0.
 
-Step 4 — Discover existing local weights FIRST, then download/convert ONLY what is missing:
+Step 4 — Discover existing local weights FIRST, then download ONLY what is missing (prebuilt pack fast-path):
 - Before downloading anything from Hugging Face, search the machine for existing weights, drafters, or `.basalt` packs across:
   `~/.cache/huggingface/hub`, `$HF_HOME/hub`, `~/models`, `/data`, `/mnt`, and the current directory (or ask me where my local models live).
 - Specifically check for:
   1. An existing `Qwen4-35B-A3B-NVFP4.basalt` pack (~42 GiB) — if found, reuse it directly (skip download and conversion!).
-  2. Existing `RadixArk/Qwen4-35B-A3B-NVFP4` (or `Qwen/Qwen4-35B-A3B`) safetensors — if found locally, convert directly into `./models/Qwen4-35B-A3B-NVFP4.basalt` instead of re-downloading.
+  2. Existing `RadixArk/Qwen4-35B-A3B-NVFP4` (or `Qwen/Qwen4-35B-A3B`) safetensors — if found locally, convert directly into `./models/Qwen4-35B-A3B-NVFP4.basalt` instead of downloading anything.
   3. An existing `RadixArk/Qwen4-35B-A3B-Dflash2` drafter directory (~754 MiB) — if found and `need_dflash2=yes`, reuse it directly.
-- Download ONLY what is missing via `hf download` / `huggingface-cli download`:
-  - Missing NVFP4 weights (when no `.basalt` pack and no local safetensors exist): `RadixArk/Qwen4-35B-A3B-NVFP4` -> `./models/RadixArk--Qwen4-35B-A3B-NVFP4`
-  - Missing DFlash2 drafter (when `need_dflash2=yes`): `RadixArk/Qwen4-35B-A3B-Dflash2` -> `./models/RadixArk--Qwen4-35B-A3B-Dflash2`
-- If no `.basalt` pack exists yet, convert from inside the basalt repo:
+- If neither a `.basalt` pack nor local safetensors exist, download the official prebuilt pack (RECOMMENDED fast-path, skips convert.py entirely):
+  hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --revision 4c3f4dbf3b --local-dir ./models
+  echo "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625  ./models/Qwen4-35B-A3B-NVFP4.basalt" | sha256sum -c -
+  (Apache-2.0, by Jesus Gulfo / jesdga, built for PR #1263; ~45.4 GB / 42.3 GiB. If sha256sum fails, delete the file, re-download once, and STOP if it fails again.)
+- Fallback ONLY if the prebuilt pack is unavailable or I ask for it: download `RadixArk/Qwen4-35B-A3B-NVFP4` -> `./models/RadixArk--Qwen4-35B-A3B-NVFP4` and convert from inside the basalt repo:
   python3 tools/convert/convert.py \
     --checkpoint <local_or_downloaded_nvfp4_dir> \
     --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
     --workers "$(nproc --ignore=2)" --force
+- Missing DFlash2 drafter (when `need_dflash2=yes`; the prebuilt pack does NOT bundle DFlash2, only the native MTP drafter): `hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ./models/RadixArk--Qwen4-35B-A3B-Dflash2`
 - Verify the resolved `.basalt` pack exists and is ~42 GiB.
 
 Step 5 — Clone recipes, dry-run, launch & smoke test:
@@ -113,20 +115,27 @@ cmake --build build --target basalt -j "$(nproc --ignore=2)"
 # Output binary: bin/basalt
 ```
 
-### 2. Download Weights
+### 2. Download the Prebuilt `.basalt` Pack (Recommended Fast-Path)
+
+Already have `Qwen4-35B-A3B-NVFP4.basalt` or the `RadixArk/Qwen4-35B-A3B-NVFP4` safetensors locally? Reuse them (`scripts/install.sh` searches `~/.cache/huggingface/hub`, `$HF_HOME/hub`, `~/models`, `/data`, `/mnt` first). Otherwise download the official upstream single-file pack **[`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)** by Jesus Gulfo (`jesdga`, Apache-2.0) — built for PR `#1263`, ready to run, no conversion step:
 
 ```bash
-hf download RadixArk/Qwen4-35B-A3B-NVFP4 --local-dir ./models/RadixArk--Qwen4-35B-A3B-NVFP4
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt \
+  --revision 4c3f4dbf3b --local-dir ./models
+echo "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625  ./models/Qwen4-35B-A3B-NVFP4.basalt" | sha256sum -c -
 
-# For 32 GB / 96 GB / DGX Spark tiers (DFlash2 drafter, ~754 MiB):
+# For 32 GB / 96 GB / DGX Spark tiers (DFlash2 drafter, ~754 MiB — not bundled in the pack):
 hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ./models/RadixArk--Qwen4-35B-A3B-Dflash2
 ```
 
-### 3. Convert to `.basalt`
+Pack quality vs BF16: KLD `0.0230 ± 0.0028`, top-1 `95.19%`, PPL ratio `1.0015`. It bundles NVFP4 routed experts, `Q6_K`+`int8` attention/GDN/shared-expert, `Q8_0` embeddings/PLE/head, the `BF16` vision tower and the native MTP drafter; RadixArk DFlash2 is loaded separately via `--dflash2` (or attached at conversion time via `convert.py --drafter`).
 
-Run from the `basalt` repo root (standalone Qwen4-MoE NVFP4 conversion — no base `.basalt` pack required; produces a `~42 GiB` file):
+### 3. Alternative: Convert from `RadixArk/Qwen4-35B-A3B-NVFP4` Safetensors
+
+Skip this step if you downloaded the prebuilt pack. Run from the `basalt` repo root (standalone Qwen4-MoE NVFP4 conversion — no base `.basalt` pack required; produces a `~42 GiB` file):
 
 ```bash
+hf download RadixArk/Qwen4-35B-A3B-NVFP4 --local-dir ./models/RadixArk--Qwen4-35B-A3B-NVFP4
 python3 tools/convert/convert.py \
   --checkpoint ./models/RadixArk--Qwen4-35B-A3B-NVFP4 \
   --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
@@ -195,7 +204,8 @@ This work builds directly on the open-source ecosystem and would not exist witho
   - `57b47a91` / `053c9b92` — MTP draft vocabulary support
   - Upstream tiktoken tokenizer, vision, and chat protocol support
 - **[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)** — base model architecture and weights
-- **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — NVFP4 ModelOpt checkpoint
+- **Jesus Gulfo ([`jesdga`](https://huggingface.co/jesdga) / [`jesdga95/basalt`](https://github.com/jesdga95/basalt))** — official `#1263` prebuilt single-file pack **[`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)** (`Qwen4-35B-A3B-NVFP4.basalt`, revision `4c3f4dbf3b`, Apache-2.0, SHA-256 `1352133c…e41d625`)
+- **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — NVFP4 ModelOpt checkpoint (fallback source for `convert.py`)
 - **[`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)** — DFlash2 speculative drafter weights (`754 MiB`)
 - **Public engine fork ([`Maxrio9/basalt`](https://github.com/Maxrio9/basalt)):**
   - [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`40b56029`](https://github.com/Maxrio9/basalt/commit/40b560297b5a9730c86497d266a8801aacdb2d17)) — primary `sm_120` `#1263` rebase DFlash2 champion (RTX 5090 & RTX PRO 4500)

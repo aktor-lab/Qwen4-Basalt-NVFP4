@@ -14,6 +14,7 @@ TIER="auto"
 CUDA_ROOT="${CUDAToolkit_ROOT:-}"
 JOBS="$(nproc 2>/dev/null || echo 16)"
 DOWNLOAD_WEIGHTS=0
+FROM_SAFETENSORS=0
 SKIP_WEIGHTS=0
 UNSAFE_DEV_REF=""
 DRY_RUN=0
@@ -25,6 +26,8 @@ Usage: ./scripts/install.sh [options]
 Clones and builds Maxrio9/basalt pinned strictly to the matching Blackwell tier
 and 40-char commit SHA recorded in ENGINE_PIN.json, then discovers existing local
 weights, DFlash2 drafters, or .basalt packs before downloading anything new.
+With --download-weights, the default fast-path is the official prebuilt pack
+(jesdga/Qwen4-35B-A3B-Basalt, Apache-2.0, SHA-256 verified; no convert.py step).
 
 Tier-to-branch mapping (ENGINE_PIN.json):
   sm_121 (DGX Spark GB10)          -> qwen4-nvfp4-gb10
@@ -40,7 +43,10 @@ Options:
   --tier TIER          auto | 16gb | 32gb-5090 | 32gb-pro4500 | 96gb | spark (default: auto)
   --cuda-root PATH     CUDA toolkit root if nvcc is not on PATH
   --jobs N             Parallel build jobs (default: nproc)
-  --download-weights   Download missing HuggingFace weights into --weights-dir (only if not found locally)
+  --download-weights   Download missing HuggingFace weights into --weights-dir (only if not found locally);
+                       fetches the prebuilt jesdga/Qwen4-35B-A3B-Basalt .basalt pack (SHA-256 verified)
+  --from-safetensors   With --download-weights: download RadixArk NVFP4 safetensors + convert.py
+                       instead of the prebuilt pack (fallback path)
   --skip-weights       Skip local-weight discovery and conversion/download checks
   --unsafe-dev REF     Bypass pin lock and checkout an unpinned branch/ref (NOT FOR RELEASE)
   --dry-run            Print exact commands without cloning, building, or calling nvidia-smi (with --arch 120|121)
@@ -80,6 +86,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --download-weights)
       DOWNLOAD_WEIGHTS=1
+      shift
+      ;;
+    --from-safetensors)
+      FROM_SAFETENSORS=1
       shift
       ;;
     --skip-weights)
@@ -272,6 +282,11 @@ print(f"HF_REPO={shlex.quote(str(weights['hf_repo']))}")
 print(f"BASE_HF_REPO={shlex.quote(str(weights.get('base_hf_repo', 'Qwen/Qwen4-35B-A3B')))}")
 print(f"PACK_NAME={shlex.quote(str(weights['pack_filename']))}")
 print(f"DFLASH2_HF_REPO={shlex.quote(str(weights['dflash2_hf_repo']))}")
+prebuilt = weights.get("prebuilt_pack") or {}
+print(f"PREBUILT_HF_REPO={shlex.quote(str(prebuilt.get('hf_repo', '')))}")
+print(f"PREBUILT_REVISION={shlex.quote(str(prebuilt.get('revision', '')))}")
+print(f"PREBUILT_FILENAME={shlex.quote(str(prebuilt.get('filename', weights['pack_filename'])))}")
+print(f"PREBUILT_SHA256={shlex.quote(str(prebuilt.get('sha256', '')))}")
 PY
 )"
 
@@ -306,6 +321,60 @@ if command -v g++ >/dev/null 2>&1; then
     )
   fi
 fi
+
+require_hf_cli() {
+  HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
+  if [[ -z "$HF_CLI" ]]; then
+    echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
+    exit 1
+  fi
+}
+
+verify_sha256() {
+  local file="$1" expected="$2" actual
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual="$(sha256sum "$file" | awk '{print $1}')"
+  else
+    actual="$(shasum -a 256 "$file" | awk '{print $1}')"
+  fi
+  [[ "$actual" == "$expected" ]]
+}
+
+# Official upstream prebuilt pack (no convert.py step). Returns non-zero if unavailable.
+download_prebuilt_pack() {
+  [[ -n "$PREBUILT_HF_REPO" && -n "$PREBUILT_SHA256" ]] || return 1
+  require_hf_cli
+  local dest="$WEIGHTS_DIR/$PREBUILT_FILENAME"
+  echo "[install] Downloading prebuilt pack $PREBUILT_HF_REPO@$PREBUILT_REVISION ($PREBUILT_FILENAME, Apache-2.0, credit: Jesus Gulfo / jesdga)"
+  "$HF_CLI" download "$PREBUILT_HF_REPO" "$PREBUILT_FILENAME" \
+    ${PREBUILT_REVISION:+--revision "$PREBUILT_REVISION"} --local-dir "$WEIGHTS_DIR" || return 1
+  echo "[install] Verifying SHA-256 of $dest ..."
+  if ! verify_sha256 "$dest" "$PREBUILT_SHA256"; then
+    echo "Error: SHA-256 mismatch for $dest (expected $PREBUILT_SHA256). Delete it and retry, or use --from-safetensors." >&2
+    exit 1
+  fi
+  echo "[install] SHA-256 OK: $PREBUILT_SHA256"
+  RESOLVED_PACK="$dest"
+}
+
+download_and_convert_safetensors() {
+  require_hf_cli
+  "$HF_CLI" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
+  python3 "$TARGET_DIR/tools/convert/convert.py" \
+    --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
+    --out "$RESOLVED_PACK" \
+    --workers "$JOBS" --force
+}
+
+download_missing_pack() {
+  if [[ "$FROM_SAFETENSORS" -eq 0 ]]; then
+    if download_prebuilt_pack; then
+      return 0
+    fi
+    echo "[install] Prebuilt pack unavailable; falling back to $HF_REPO + convert.py."
+  fi
+  download_and_convert_safetensors
+}
 
 discover_local_assets() {
   python3 - "$WEIGHTS_DIR" "$PACK_NAME" <<'PY'
@@ -444,6 +513,11 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
     echo "[dry-run]   $WEIGHTS_DIR, \${HF_HOME}/hub, ~/.cache/huggingface/hub, ~/models, /data, /mnt, ."
     echo "[dry-run]   Looks for: $PACK_NAME | $HF_REPO | $BASE_HF_REPO | $DFLASH2_HF_REPO"
     echo "[dry-run]   If local safetensors found without pack: python3 $TARGET_DIR/tools/convert/convert.py --checkpoint <local_dir> --out $WEIGHTS_DIR/$PACK_NAME --workers $JOBS --force"
+    if [[ -n "$PREBUILT_HF_REPO" && "$FROM_SAFETENSORS" -eq 0 ]]; then
+      echo "[dry-run]   Else (fast-path): hf download $PREBUILT_HF_REPO $PREBUILT_FILENAME --revision $PREBUILT_REVISION --local-dir $WEIGHTS_DIR && sha256 == $PREBUILT_SHA256"
+    else
+      echo "[dry-run]   Else (fallback): hf download $HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 && convert.py"
+    fi
     echo "[dry-run]   Only downloads missing artifacts when --download-weights is passed."
   fi
   echo "[dry-run] Launch: ./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $WEIGHTS_DIR/$PACK_NAME"
@@ -501,35 +575,20 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
       --out "$RESOLVED_PACK" \
       --workers "$JOBS" --force
   elif [[ -n "$DISCOVERED_BASE" ]]; then
-    echo "[install] Found local base checkpoint $DISCOVERED_BASE (note: NVFP4 checkpoint $HF_REPO is recommended for direct NVFP4 pack conversion)."
+    echo "[install] Found local base checkpoint $DISCOVERED_BASE (BF16; not directly convertible to the NVFP4 pack)."
     if [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
-      HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
-      if [[ -z "$HF_CLI" ]]; then
-        echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
-        exit 1
-      fi
-      "$HF_CLI" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
-      python3 "$TARGET_DIR/tools/convert/convert.py" \
-        --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
-        --out "$RESOLVED_PACK" \
-        --workers "$JOBS" --force
+      download_missing_pack
     else
-      echo "[install] Pass --download-weights to download $HF_REPO, or convert your local checkpoint manually."
+      echo "[install] Pass --download-weights to fetch the prebuilt pack $PREBUILT_HF_REPO (or --from-safetensors for $HF_REPO + convert.py)."
     fi
   elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
-    HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
-    if [[ -z "$HF_CLI" ]]; then
-      echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
-      exit 1
-    fi
-    "$HF_CLI" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
-    python3 "$TARGET_DIR/tools/convert/convert.py" \
-      --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
-      --out "$RESOLVED_PACK" \
-      --workers "$JOBS" --force
+    download_missing_pack
   else
     echo "[install] No local $PACK_NAME or $HF_REPO checkpoint found."
-    echo "[install] Re-run with --download-weights or download & convert manually:"
+    echo "[install] Re-run with --download-weights, or download the prebuilt pack manually (recommended, no conversion):"
+    echo "  hf download $PREBUILT_HF_REPO $PREBUILT_FILENAME --revision $PREBUILT_REVISION --local-dir $WEIGHTS_DIR"
+    echo "  echo \"$PREBUILT_SHA256  $WEIGHTS_DIR/$PREBUILT_FILENAME\" | sha256sum -c -"
+    echo "[install] Fallback (download safetensors & convert):"
     echo "  hf download $HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
     echo "  python3 $TARGET_DIR/tools/convert/convert.py --checkpoint $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 --out $RESOLVED_PACK --workers $JOBS --force"
   fi
@@ -539,11 +598,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
       RESOLVED_DFLASH2="$DISCOVERED_DFLASH2"
       echo "[install] Reusing existing local DFlash2 drafter: $RESOLVED_DFLASH2"
     elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
-      HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
-      if [[ -z "$HF_CLI" ]]; then
-        echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
-        exit 1
-      fi
+      require_hf_cli
       RESOLVED_DFLASH2="$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-Dflash2"
       "$HF_CLI" download "$DFLASH2_HF_REPO" --local-dir "$RESOLVED_DFLASH2"
     else
