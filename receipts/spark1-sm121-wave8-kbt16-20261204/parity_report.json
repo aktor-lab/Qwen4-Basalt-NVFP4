@@ -1,0 +1,39 @@
+{
+  "tokens_per_prompt": 512,
+  "prompts": [
+    "conv",
+    "struct",
+    "prose"
+  ],
+  "dc18297d_dflash2_vs_86e1b56d": {
+    "pass": true,
+    "matched": 1536,
+    "total": 1536,
+    "diffs": []
+  },
+  "dc18297d_dflash2_q80p_vs_86e1b56d": {
+    "pass": true,
+    "matched": 1536,
+    "total": 1536,
+    "diffs": []
+  },
+  "dc18297d_dflash2_vs_af7153c7": {
+    "pass": false,
+    "matched": 566,
+    "total": 1536,
+    "diffs": [
+      {
+        "prompt": "conv",
+        "pos": 0,
+        "ref": 4350,
+        "cand": 1206
+      },
+      {
+        "prompt": "prose",
+        "pos": 54,
+        "ref": 13437,
+        "cand": 12838
+      }
+    ]
+  }
+}

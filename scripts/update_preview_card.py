@@ -10,7 +10,8 @@ Preserves the original Ultraviolet 3-card + 5-pill master artwork
 regions (header pills, title, glowing hero pill, 3D Qwen crystal, card borders,
 and bottom 5 hardware pills), and updates only the live benchmark numbers from
 `ENGINE_PIN.json` using native libcairo + libpangocairo via ctypes (zero
-third-party Python packages, zero network calls).
+third-party Python packages, zero network calls). Text is set in the vendored
+OFL Space Grotesk (`assets/fonts/`), registered with fontconfig at runtime.
 """
 
 from __future__ import annotations
@@ -162,6 +163,60 @@ def _validate_public_clean(model: BannerModel) -> None:
             raise ValueError(f"Refusing to render private/disallowed string into public card: {m.group(0)!r}")
 
 
+@dataclass(frozen=True)
+class TextStyle:
+    """A Space Grotesk text style calibrated against the original master artwork."""
+
+    weight: str  # Pango weight word, e.g. "Bold", "Medium", "Regular"
+    px: float  # absolute pixel size
+    tracking: float  # extra letter-spacing in px (Pango letter_spacing attr)
+
+    def font_desc(self, scale: float = 1.0) -> str:
+        return f"{FONT_FAMILY} {self.weight} {self.px * scale:.2f}px"
+
+
+FONT_FAMILY = "Space Grotesk"
+FONT_DIR = REPO_ROOT / "assets" / "fonts"
+FONT_FILES = (
+    "SpaceGrotesk-Regular.ttf",
+    "SpaceGrotesk-Medium.ttf",
+    "SpaceGrotesk-Bold.ttf",
+)
+
+# Styles calibrated by minimising per-pixel error against the original strings
+# ("428.6 tok/s", "478 tok/s", "PRO 6000 · c=8 agg", ...) in the master PNG.
+HERO_STYLE = TextStyle("Bold", 60.5, -0.7)
+CARD_HEAD_STYLE = TextStyle("Bold", 30.75, -0.1)
+CARD_SUB_STYLE = TextStyle("Medium", 16.25, 0.2)
+
+# Colours sampled from fully-covered glyph pixels of the master PNG.
+# The whole hero line ("<num> tok/s") carries one horizontal white -> lavender
+# -> violet gradient across its ink box. Stops are a quadratic fit (mean abs
+# residual < 2/255) to the brightest pixel of every column of "428.6 tok/s".
+HERO_GRAD_STOPS: tuple[tuple[float, tuple[int, int, int]], ...] = (
+    (0.0, (253, 252, 255)),
+    (0.2, (244, 242, 255)),
+    (0.4, (232, 227, 255)),
+    (0.6, (216, 206, 254)),
+    (0.8, (197, 180, 254)),
+    (1.0, (174, 149, 253)),
+)
+CARD_HEAD_RGB = (255, 255, 255)
+CARD_SUB_RGB = (228, 221, 255)
+
+# Ink geometry of the master artwork.
+HERO_INK_LEFT = 66.5
+HERO_BASELINE = 264.5
+HERO_MAX_RIGHT = 390.0  # keep clear of the glowing hero pill at x=405
+CARD_INK_INSET = 16.0
+CARD_INK_RIGHT_INSET = 12.0  # card 3 subline in the master ends 16 px from the border
+CARD_HEAD_BASELINE = 395.5
+CARD_SUB_BASELINE = 426.0
+
+# Text areas that are erased and rebuilt with a Coons-patch fill from their borders.
+HERO_CLEAR_BOX = (61, 214, 396, 280)
+
+
 class _PangoRectangle(ctypes.Structure):
     _fields_ = [
         ("x", ctypes.c_int),
@@ -177,26 +232,42 @@ class _CairoPango:
         pango_lib = ctypes.util.find_library("pango-1.0")
         pangocairo_lib = ctypes.util.find_library("pangocairo-1.0")
         gobject_lib = ctypes.util.find_library("gobject-2.0")
-        if not all((cairo_lib, pango_lib, pangocairo_lib, gobject_lib)):
+        fc_lib = ctypes.util.find_library("fontconfig")
+        if not all((cairo_lib, pango_lib, pangocairo_lib, gobject_lib, fc_lib)):
             raise RuntimeError(
-                "Missing native Cairo/Pango shared libraries "
-                f"(cairo={cairo_lib}, pango={pango_lib}, pangocairo={pangocairo_lib}, gobject={gobject_lib})"
+                "Missing native Cairo/Pango/fontconfig shared libraries "
+                f"(cairo={cairo_lib}, pango={pango_lib}, pangocairo={pangocairo_lib}, "
+                f"gobject={gobject_lib}, fontconfig={fc_lib})"
             )
 
         self.cairo = ctypes.CDLL(cairo_lib)
         self.pango = ctypes.CDLL(pango_lib)
         self.pangocairo = ctypes.CDLL(pangocairo_lib)
         self.gobject = ctypes.CDLL(gobject_lib)
+        self.fc = ctypes.CDLL(fc_lib)
         self._bind()
+        self._load_fonts()
+        self.font_options = self.cairo.cairo_font_options_create()
+        # Unhinted grayscale AA with fractional metrics: matches the smooth
+        # browser-style rasterisation of the master artwork and keeps the
+        # output independent of host fontconfig hinting preferences.
+        self.cairo.cairo_font_options_set_antialias(self.font_options, 2)  # GRAY
+        self.cairo.cairo_font_options_set_hint_style(self.font_options, 1)  # NONE
+        self.cairo.cairo_font_options_set_hint_metrics(self.font_options, 1)  # OFF
 
     def _bind(self) -> None:
         c = self.cairo
         p = self.pango
         pc = self.pangocairo
         g = self.gobject
+        f = self.fc
         vp = ctypes.c_void_p
         d = ctypes.c_double
         i = ctypes.c_int
+
+        f.FcConfigGetCurrent.restype = vp
+        f.FcConfigAppFontAddFile.argtypes = [vp, ctypes.c_char_p]
+        f.FcConfigAppFontAddFile.restype = i
 
         c.cairo_image_surface_create_from_png.argtypes = [ctypes.c_char_p]
         c.cairo_image_surface_create_from_png.restype = vp
@@ -222,12 +293,26 @@ class _CairoPango:
         c.cairo_save.argtypes = [vp]
         c.cairo_restore.argtypes = [vp]
         c.cairo_set_source_rgba.argtypes = [vp, d, d, d, d]
+        c.cairo_set_source.argtypes = [vp, vp]
         c.cairo_move_to.argtypes = [vp, d, d]
+        c.cairo_pattern_create_linear.argtypes = [d, d, d, d]
+        c.cairo_pattern_create_linear.restype = vp
+        c.cairo_pattern_add_color_stop_rgb.argtypes = [vp, d, d, d, d]
+        c.cairo_pattern_destroy.argtypes = [vp]
+        c.cairo_font_options_create.restype = vp
+        c.cairo_font_options_destroy.argtypes = [vp]
+        c.cairo_font_options_set_antialias.argtypes = [vp, i]
+        c.cairo_font_options_set_hint_style.argtypes = [vp, i]
+        c.cairo_font_options_set_hint_metrics.argtypes = [vp, i]
 
         pc.pango_cairo_create_layout.argtypes = [vp]
         pc.pango_cairo_create_layout.restype = vp
         pc.pango_cairo_show_layout.argtypes = [vp, vp]
+        pc.pango_cairo_context_set_font_options.argtypes = [vp, vp]
 
+        p.pango_layout_get_context.argtypes = [vp]
+        p.pango_layout_get_context.restype = vp
+        p.pango_layout_context_changed.argtypes = [vp]
         p.pango_font_description_from_string.argtypes = [ctypes.c_char_p]
         p.pango_font_description_from_string.restype = vp
         p.pango_font_description_free.argtypes = [vp]
@@ -239,111 +324,255 @@ class _CairoPango:
             ctypes.POINTER(_PangoRectangle),
             ctypes.POINTER(_PangoRectangle),
         ]
+        p.pango_layout_get_extents.argtypes = [
+            vp,
+            ctypes.POINTER(_PangoRectangle),
+            ctypes.POINTER(_PangoRectangle),
+        ]
         p.pango_layout_get_baseline.argtypes = [vp]
         p.pango_layout_get_baseline.restype = i
+        p.pango_attr_list_new.restype = vp
+        p.pango_attr_list_insert.argtypes = [vp, vp]
+        p.pango_attr_list_unref.argtypes = [vp]
+        p.pango_attr_letter_spacing_new.argtypes = [i]
+        p.pango_attr_letter_spacing_new.restype = vp
+        p.pango_layout_set_attributes.argtypes = [vp, vp]
+        p.pango_layout_get_unknown_glyphs_count.argtypes = [vp]
+        p.pango_layout_get_unknown_glyphs_count.restype = i
+        p.pango_font_family_get_name.argtypes = [vp]
+        p.pango_font_family_get_name.restype = ctypes.c_char_p
+        p.pango_font_map_list_families.argtypes = [
+            vp,
+            ctypes.POINTER(ctypes.POINTER(vp)),
+            ctypes.POINTER(i),
+        ]
+        pc.pango_cairo_font_map_get_default.restype = vp
 
         g.g_object_unref.argtypes = [vp]
+        g.g_free = getattr(g, "g_free", None) or ctypes.CDLL(ctypes.util.find_library("glib-2.0")).g_free
+        g.g_free.argtypes = [vp]
+
+    def _load_fonts(self) -> None:
+        """Register the vendored OFL Space Grotesk files with fontconfig (no system install)."""
+        config = self.fc.FcConfigGetCurrent()
+        for name in FONT_FILES:
+            path = FONT_DIR / name
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing vendored font: {path}")
+            if not self.fc.FcConfigAppFontAddFile(config, str(path).encode("utf-8")):
+                raise RuntimeError(f"fontconfig refused to load {path}")
+        fmap = self.pangocairo.pango_cairo_font_map_get_default()
+        fams = ctypes.POINTER(ctypes.c_void_p)()
+        n = ctypes.c_int()
+        self.pango.pango_font_map_list_families(fmap, ctypes.byref(fams), ctypes.byref(n))
+        names = {self.pango.pango_font_family_get_name(fams[k]).decode() for k in range(n.value)}
+        self.gobject.g_free(fams)
+        if FONT_FAMILY not in names:
+            raise RuntimeError(f"Pango cannot see {FONT_FAMILY!r} after fontconfig registration")
+
+    def layout(self, cr: int, text: str, style: TextStyle) -> int:
+        p = self.pango
+        lay = self.pangocairo.pango_cairo_create_layout(cr)
+        self.pangocairo.pango_cairo_context_set_font_options(p.pango_layout_get_context(lay), self.font_options)
+        p.pango_layout_context_changed(lay)
+        desc = p.pango_font_description_from_string(style.font_desc().encode("utf-8"))
+        p.pango_layout_set_font_description(lay, desc)
+        p.pango_font_description_free(desc)
+        if style.tracking:
+            attrs = p.pango_attr_list_new()
+            p.pango_attr_list_insert(attrs, p.pango_attr_letter_spacing_new(int(round(style.tracking * 1024))))
+            p.pango_layout_set_attributes(lay, attrs)
+            p.pango_attr_list_unref(attrs)
+        p.pango_layout_set_alignment(lay, PANGO_ALIGN_LEFT)
+        raw = text.encode("utf-8")
+        p.pango_layout_set_text(lay, raw, len(raw))
+        if p.pango_layout_get_unknown_glyphs_count(lay):
+            raise RuntimeError(f"{FONT_FAMILY} is missing glyphs for {text!r}")
+        return lay
 
 
-def _clear_rect_interpolated(
+@dataclass(frozen=True)
+class _Ink:
+    """Ink and logical extents (float px) plus baseline offset of a Pango layout."""
+
+    ink_x: float
+    ink_y: float
+    ink_w: float
+    ink_h: float
+    log_w: float
+    baseline: float
+
+
+def _extents(cp: _CairoPango, lay: int) -> _Ink:
+    ink = _PangoRectangle()
+    logical = _PangoRectangle()
+    cp.pango.pango_layout_get_extents(lay, ctypes.byref(ink), ctypes.byref(logical))
+    s = 1024.0
+    return _Ink(
+        ink.x / s,
+        ink.y / s,
+        ink.width / s,
+        ink.height / s,
+        logical.width / s,
+        cp.pango.pango_layout_get_baseline(lay) / s,
+    )
+
+
+def _coons_fill(
     data: ctypes.Array[ctypes.c_ubyte],
     stride: int,
-    x0: int,
-    y0: int,
-    x1: int,
-    y1: int,
-    sample_top_y: int,
-    sample_bot_y: int,
+    box: tuple[int, int, int, int],
+    band: int = 2,
+    sides: bool = True,
 ) -> None:
-    """Erase a text box by vertically interpolating clean background rows above and below."""
-    span = float(max(1, sample_bot_y - sample_top_y))
-    for y in range(y0, y1 + 1):
-        t = (y - sample_top_y) / span
-        if t < 0.0:
-            t = 0.0
-        elif t > 1.0:
-            t = 1.0
-        inv = 1.0 - t
-        row_off = y * stride
-        top_off = sample_top_y * stride
-        bot_off = sample_bot_y * stride
-        for x in range(x0, x1 + 1):
-            xo = x * 4
-            dst = row_off + xo
-            src_t = top_off + xo
-            src_b = bot_off + xo
-            data[dst] = int(round(data[src_t] * inv + data[src_b] * t))
-            data[dst + 1] = int(round(data[src_t + 1] * inv + data[src_b + 1] * t))
-            data[dst + 2] = int(round(data[src_t + 2] * inv + data[src_b + 2] * t))
-            data[dst + 3] = 255
+    """Rebuild a text box from its clean border pixels via a bilinear Coons patch.
+
+    The four border curves (row above, row below, column left, column right,
+    each averaged over ``band`` pixels outward to suppress noise) are blended
+    with transfinite interpolation, so the per-pixel ultraviolet glow, vignette
+    and glass-card sheen continue smoothly through the erased area with no
+    visible patch edge. With ``sides=False`` only the top and bottom border
+    rows are blended (per-column vertical interpolation), which suits wide,
+    short boxes whose side borders touch an unrelated light source.
+    """
+    x0, y0, x1, y1 = box
+    w = x1 - x0
+    h = y1 - y0
+
+    def px(x: int, y: int) -> tuple[float, float, float]:
+        o = y * stride + x * 4
+        return float(data[o]), float(data[o + 1]), float(data[o + 2])
+
+    def avg(points: list[tuple[int, int]]) -> tuple[float, float, float]:
+        acc = [0.0, 0.0, 0.0]
+        for x, y in points:
+            v = px(x, y)
+            acc[0] += v[0]
+            acc[1] += v[1]
+            acc[2] += v[2]
+        n = float(len(points))
+        return acc[0] / n, acc[1] / n, acc[2] / n
+
+    top = [avg([(x, y0 - k) for k in range(band)]) for x in range(x0, x1 + 1)]
+    bot = [avg([(x, y1 + k) for k in range(band)]) for x in range(x0, x1 + 1)]
+    left = [avg([(x0 - k, y) for k in range(band)]) for y in range(y0, y1 + 1)]
+    right = [avg([(x1 + k, y) for k in range(band)]) for y in range(y0, y1 + 1)]
+    c00, c10, c01, c11 = top[0], top[-1], bot[0], bot[-1]
+
+    for j in range(1, h):
+        v = j / h
+        row = (y0 + j) * stride
+        lj = left[j]
+        rj = right[j]
+        for i in range(1, w):
+            u = i / w
+            ti = top[i]
+            bi = bot[i]
+            o = row + (x0 + i) * 4
+            for ch in range(3):
+                if not sides:
+                    val = (1 - v) * ti[ch] + v * bi[ch]
+                    data[o + ch] = 0 if val < 0 else 255 if val > 255 else int(val + 0.5)
+                    continue
+                val = (
+                    (1 - v) * ti[ch]
+                    + v * bi[ch]
+                    + (1 - u) * lj[ch]
+                    + u * rj[ch]
+                    - (
+                        (1 - u) * (1 - v) * c00[ch]
+                        + u * (1 - v) * c10[ch]
+                        + (1 - u) * v * c01[ch]
+                        + u * v * c11[ch]
+                    )
+                )
+                data[o + ch] = 0 if val < 0 else 255 if val > 255 else int(val + 0.5)
+            data[o + 3] = 255
 
 
-def _measure_layout(
+def _card_clear_box(card: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
+    x0, y0, x1, y1 = card
+    return (x0 + 9, y0 + 22, x1 - 9, y1 - 20)
+
+
+def _rgb(c: tuple[int, int, int]) -> tuple[float, float, float]:
+    return c[0] / 255.0, c[1] / 255.0, c[2] / 255.0
+
+
+def _draw(
     cp: _CairoPango,
     cr: int,
-    text: str,
-    font_desc: str,
-) -> tuple[_PangoRectangle, _PangoRectangle, float]:
-    layout = cp.pangocairo.pango_cairo_create_layout(cr)
-    desc = cp.pango.pango_font_description_from_string(font_desc.encode("utf-8"))
-    cp.pango.pango_layout_set_font_description(layout, desc)
-    raw = text.encode("utf-8")
-    cp.pango.pango_layout_set_text(layout, raw, len(raw))
-    ink = _PangoRectangle()
-    logical = _PangoRectangle()
-    cp.pango.pango_layout_get_pixel_extents(layout, ctypes.byref(ink), ctypes.byref(logical))
-    baseline = cp.pango.pango_layout_get_baseline(layout) / 1024.0
-    cp.pango.pango_font_description_free(desc)
-    cp.gobject.g_object_unref(layout)
-    return ink, logical, baseline
-
-
-def _draw_text_at_baseline(
-    cp: _CairoPango,
-    cr: int,
-    x: float,
+    lay: int,
+    ink_left: float,
     baseline_y: float,
-    text: str,
-    font_desc: str,
-    rgba: tuple[float, float, float, float],
-) -> tuple[_PangoRectangle, _PangoRectangle]:
-    layout = cp.pangocairo.pango_cairo_create_layout(cr)
-    desc = cp.pango.pango_font_description_from_string(font_desc.encode("utf-8"))
-    cp.pango.pango_layout_set_font_description(layout, desc)
-    cp.pango.pango_layout_set_alignment(layout, PANGO_ALIGN_LEFT)
-    raw = text.encode("utf-8")
-    cp.pango.pango_layout_set_text(layout, raw, len(raw))
-    ink = _PangoRectangle()
-    logical = _PangoRectangle()
-    cp.pango.pango_layout_get_pixel_extents(layout, ctypes.byref(ink), ctypes.byref(logical))
-    baseline = cp.pango.pango_layout_get_baseline(layout) / 1024.0
-    cp.cairo.cairo_save(cr)
-    cp.cairo.cairo_set_source_rgba(cr, *rgba)
-    cp.cairo.cairo_move_to(cr, x, baseline_y - baseline)
-    cp.pangocairo.pango_cairo_show_layout(cr, layout)
-    cp.cairo.cairo_restore(cr)
-    cp.pango.pango_font_description_free(desc)
-    cp.gobject.g_object_unref(layout)
-    return ink, logical
+    rgb: tuple[int, int, int] | None = None,
+    gradient: tuple[float, float, tuple[tuple[float, tuple[int, int, int]], ...]] | None = None,
+) -> _Ink:
+    """Draw a layout so its ink starts at ``ink_left`` and its baseline sits on ``baseline_y``."""
+    e = _extents(cp, lay)
+    ox = ink_left - e.ink_x
+    oy = baseline_y - e.baseline
+    c = cp.cairo
+    c.cairo_save(cr)
+    pattern = None
+    if gradient is not None:
+        gx0, gx1, stops = gradient
+        pattern = c.cairo_pattern_create_linear(gx0, 0.0, gx1, 0.0)
+        for offset, stop_rgb in stops:
+            c.cairo_pattern_add_color_stop_rgb(pattern, offset, *_rgb(stop_rgb))
+        c.cairo_set_source(cr, pattern)
+    else:
+        assert rgb is not None
+        c.cairo_set_source_rgba(cr, *_rgb(rgb), 1.0)
+    c.cairo_move_to(cr, ox, oy)
+    cp.pangocairo.pango_cairo_show_layout(cr, lay)
+    c.cairo_restore(cr)
+    if pattern is not None:
+        c.cairo_pattern_destroy(pattern)
+    return e
 
 
-def _fit_font(
-    cp: _CairoPango,
-    cr: int,
-    text: str,
-    family_weight: str,
-    start_pt: float,
-    max_width: float,
-    min_pt: float = 9.0,
-) -> str:
-    pt = start_pt
-    while pt >= min_pt:
-        font_desc = f"{family_weight} {pt:.1f}"
-        ink, logical, _ = _measure_layout(cp, cr, text, font_desc)
-        if max(ink.width, logical.width) <= max_width:
-            return font_desc
-        pt -= 0.4
-    return f"{family_weight} {min_pt:.1f}"
+def _fit_style(cp: _CairoPango, cr: int, text: str, style: TextStyle, max_w: float) -> TextStyle:
+    """Shrink a style in 1% steps (never below 80%) until its ink fits ``max_w``."""
+    scale = 1.0
+    while scale > 0.8:
+        trial = TextStyle(style.weight, style.px * scale, style.tracking)
+        lay = cp.layout(cr, text, trial)
+        w = _extents(cp, lay).ink_w
+        cp.gobject.g_object_unref(lay)
+        if w <= max_w:
+            return trial
+        scale -= 0.01
+    return TextStyle(style.weight, style.px * 0.8, style.tracking)
+
+
+def draw_text_layer(cp: _CairoPango, cr: int, model: BannerModel) -> None:
+    """Draw hero line and the three stat cards onto an already-cleaned surface."""
+    g = cp.gobject
+    # Hero: "<num> tok/s" — the space advance comes from the font itself.
+    hero = _fit_style(cp, cr, f"{model.hero_speed} {model.hero_unit}", HERO_STYLE, HERO_MAX_RIGHT - HERO_INK_LEFT)
+    lay_num = cp.layout(cr, model.hero_speed, hero)
+    lay_num_sp = cp.layout(cr, f"{model.hero_speed} ", hero)
+    lay_unit = cp.layout(cr, model.hero_unit, hero)
+    origin = HERO_INK_LEFT - _extents(cp, lay_num).ink_x
+    e_unit = _extents(cp, lay_unit)
+    unit_ink_left = origin + _extents(cp, lay_num_sp).log_w + e_unit.ink_x
+    grad = (HERO_INK_LEFT, unit_ink_left + e_unit.ink_w, HERO_GRAD_STOPS)
+    _draw(cp, cr, lay_num, HERO_INK_LEFT, HERO_BASELINE, gradient=grad)
+    _draw(cp, cr, lay_unit, unit_ink_left, HERO_BASELINE, gradient=grad)
+    for lay in (lay_num, lay_num_sp, lay_unit):
+        g.g_object_unref(lay)
+
+    for (x0, _y0, x1, _y1), card in zip(_CARD_BOXES, model.cards):
+        left = float(x0) + CARD_INK_INSET
+        max_w = float(x1 - x0) - CARD_INK_INSET - CARD_INK_RIGHT_INSET
+        for text, style, base, rgb in (
+            (card.headline, CARD_HEAD_STYLE, CARD_HEAD_BASELINE, CARD_HEAD_RGB),
+            (card.subline, CARD_SUB_STYLE, CARD_SUB_BASELINE, CARD_SUB_RGB),
+        ):
+            lay = cp.layout(cr, text, _fit_style(cp, cr, text, style, max_w))
+            _draw(cp, cr, lay, left, base, rgb=rgb)
+            g.g_object_unref(lay)
 
 
 def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes:
@@ -372,91 +601,17 @@ def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes
         data_ptr = c.cairo_image_surface_get_data(surface)
         data = (ctypes.c_ubyte * (stride * h)).from_address(data_ptr)
 
-        # 1. Clear ONLY the hero speed text ("428.6 tok/s") while leaving the
-        #    glowing purple pill ("RTX 5090 · DFlash2 HTTP 8K") starting at x=405 untouched.
-        _clear_rect_interpolated(
-            data,
-            stride,
-            x0=60,
-            y0=214,
-            x1=394,
-            y1=278,
-            sample_top_y=210,
-            sample_bot_y=282,
-        )
-
-        # 2. Clear ONLY the interior text area of each of the 3 stat cards while
-        #    leaving every card border, corner radius, and outer backdrop untouched.
-        for x0, y0, x1, y1 in _CARD_BOXES:
-            _clear_rect_interpolated(
-                data,
-                stride,
-                x0=x0 + 8,
-                y0=y0 + 14,
-                x1=x1 - 8,
-                y1=y1 - 14,
-                sample_top_y=y0 + 12,
-                sample_bot_y=y1 - 12,
-            )
-
+        # Erase the old hero number/unit and card text, rebuilding each area
+        # from its surrounding clean pixels (glowing hero pill, card borders,
+        # corner radii and every other static region stay untouched).
+        # The hero box's right edge sits in the hero pill's glow, so it is
+        # rebuilt column-by-column from the rows above and below only.
+        _coons_fill(data, stride, HERO_CLEAR_BOX, sides=False)
+        for card_box in _CARD_BOXES:
+            _coons_fill(data, stride, _card_clear_box(card_box))
         c.cairo_surface_mark_dirty(surface)
 
-        # ── Draw updated Hero speed line (baseline y = 265 matches original) ──
-        hero_max_w = 322.0  # x=66 .. x=388 (17px breathing room before pill at x=405)
-        hero_pt = 42.0
-        while hero_pt >= 32.0:
-            num_font = f"DejaVu Sans Bold {hero_pt:.1f}"
-            unit_font = f"DejaVu Sans Bold {hero_pt:.1f}"
-            _, num_log, _ = _measure_layout(cp, cr, model.hero_speed, num_font)
-            _, unit_log, _ = _measure_layout(cp, cr, model.hero_unit, unit_font)
-            if num_log.width + 14.0 + unit_log.width <= hero_max_w:
-                break
-            hero_pt -= 0.5
-
-        _, num_log = _draw_text_at_baseline(
-            cp,
-            cr,
-            66.0,
-            265.0,
-            model.hero_speed,
-            num_font,
-            (1.0, 1.0, 1.0, 1.0),
-        )
-        _draw_text_at_baseline(
-            cp,
-            cr,
-            66.0 + num_log.width + 14.0,
-            265.0,
-            model.hero_unit,
-            unit_font,
-            (196 / 255.0, 178 / 255.0, 255 / 255.0, 1.0),
-        )
-
-        # ── Draw updated 3 roomy 2-line stat cards ───────────────────────────
-        for (x0, _y0, x1, _y1), card in zip(_CARD_BOXES, model.cards):
-            text_x = float(x0 + 16)
-            max_w = float((x1 - x0) - 32)
-            head_font = _fit_font(cp, cr, card.headline, "DejaVu Sans Bold", 20.5, max_w, min_pt=15.0)
-            sub_font = _fit_font(cp, cr, card.subline, "DejaVu Sans", 12.0, max_w, min_pt=9.5)
-
-            _draw_text_at_baseline(
-                cp,
-                cr,
-                text_x,
-                396.0,
-                card.headline,
-                head_font,
-                (1.0, 1.0, 1.0, 1.0),
-            )
-            _draw_text_at_baseline(
-                cp,
-                cr,
-                text_x,
-                427.0,
-                card.subline,
-                sub_font,
-                (224 / 255.0, 217 / 255.0, 255 / 255.0, 0.96),
-            )
+        draw_text_layer(cp, cr, model)
 
         with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
             tmp_path = Path(tmp.name)

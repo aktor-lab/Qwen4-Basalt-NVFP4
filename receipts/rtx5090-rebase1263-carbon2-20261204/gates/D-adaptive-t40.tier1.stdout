@@ -1,0 +1,39 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-04T12:05:26.103202+00:00",
+  "candidate": "60b5cf6c73c79376f404d514e1f64e85408dc11c",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 1,
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": true,
+  "elapsed_s": 0.0394,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 1024
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 1024
+      }
+    }
+  }
+}

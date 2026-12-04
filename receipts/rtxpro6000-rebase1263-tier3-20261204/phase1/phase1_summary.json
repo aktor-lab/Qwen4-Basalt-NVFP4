@@ -1,0 +1,250 @@
+{
+  "timestamp_utc": "2026-12-04T12:02:02.437476+00:00",
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "binary": "/scratch/work/wave6-carbon2-pro6000/bins/basalt-wave6-4849207c8c",
+  "commit": "4849207c8c",
+  "parity": {
+    "int8_s8_vs_int8_s0": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "short/conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "short/struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "short/prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "short/code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "batch/conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "batch/struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "batch/prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "batch/code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "int8_s0_vs_fp16_s0": {
+      "matched": 399,
+      "total": 1024,
+      "exact": false,
+      "details": {
+        "short/conv": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "short/struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "short/prose": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "short/code": {
+          "matched_prefix": 78,
+          "total": 128,
+          "first_diff": 78
+        },
+        "batch/conv": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "batch/struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "batch/prose": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "batch/code": {
+          "matched_prefix": 65,
+          "total": 128,
+          "first_diff": 65
+        }
+      }
+    },
+    "int8_s8_vs_fp16_s0": {
+      "matched": 399,
+      "total": 1024,
+      "exact": false,
+      "details": {
+        "short/conv": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "short/struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "short/prose": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "short/code": {
+          "matched_prefix": 78,
+          "total": 128,
+          "first_diff": 78
+        },
+        "batch/conv": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "batch/struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "batch/prose": {
+          "matched_prefix": 0,
+          "total": 128,
+          "first_diff": 0
+        },
+        "batch/code": {
+          "matched_prefix": 65,
+          "total": 128,
+          "first_diff": 65
+        }
+      }
+    }
+  },
+  "A_fp16": {
+    "c1": {
+      "e2e_mean": 242.8,
+      "pure_decode_mean": 327.3,
+      "e2e_by_wl": {
+        "code": 238.19,
+        "prose": 256.91,
+        "structured": 233.3
+      },
+      "decode_by_wl": {
+        "code": 318.05,
+        "prose": 352.56,
+        "structured": 311.28
+      }
+    },
+    "c4": {
+      "e2e_mean": 360.07,
+      "pure_decode_mean": 576.69,
+      "e2e_by_wl": {
+        "code": 353.78,
+        "prose": 361.49,
+        "structured": 364.94
+      },
+      "decode_by_wl": {
+        "code": 549.76,
+        "prose": 587.7,
+        "structured": 592.6
+      }
+    },
+    "c8": {
+      "e2e_mean": 391.12,
+      "pure_decode_mean": 674.75,
+      "e2e_by_wl": {
+        "code": 383.54,
+        "prose": 396.22,
+        "structured": 393.59
+      },
+      "decode_by_wl": {
+        "code": 657.16,
+        "prose": 683.2,
+        "structured": 683.88
+      }
+    },
+    "peak_vram_mib": 22112
+  },
+  "B_int8_p0": {
+    "c1": {
+      "e2e_mean": 257.62,
+      "pure_decode_mean": 355.84,
+      "e2e_by_wl": {
+        "code": 255.56,
+        "prose": 259.14,
+        "structured": 258.14
+      },
+      "decode_by_wl": {
+        "code": 349.2,
+        "prose": 357.07,
+        "structured": 361.23
+      }
+    },
+    "c4": {
+      "e2e_mean": 396.48,
+      "pure_decode_mean": 660.33,
+      "e2e_by_wl": {
+        "code": 399.58,
+        "prose": 393.88,
+        "structured": 395.97
+      },
+      "decode_by_wl": {
+        "code": 647.6,
+        "prose": 668.06,
+        "structured": 665.34
+      }
+    },
+    "c8": {
+      "e2e_mean": 444.42,
+      "pure_decode_mean": 804.97,
+      "e2e_by_wl": {
+        "code": 448.97,
+        "prose": 443.4,
+        "structured": 440.88
+      },
+      "decode_by_wl": {
+        "code": 820.2,
+        "prose": 801.12,
+        "structured": 793.6
+      }
+    },
+    "peak_vram_mib": 21630
+  },
+  "deltas_pct": {
+    "c1_e2e_pct": 6.1,
+    "c1_decode_pct": 8.72,
+    "c4_e2e_pct": 10.11,
+    "c4_decode_pct": 14.5,
+    "c8_e2e_pct": 13.63,
+    "c8_decode_pct": 19.3
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/src/models/qwen4exp/serve/qfn_solo.cpp b/src/models/qwen4exp/serve/qfn_solo.cpp
+index eebebba2..6448b5f7 100644
+--- a/src/models/qwen4exp/serve/qfn_solo.cpp
++++ b/src/models/qwen4exp/serve/qfn_solo.cpp
+@@ -133,7 +133,7 @@ Result QfnEngine::solo_window(int b, const basalt::model::DecodeRequest& r) {
+             return {Status::Error, e};
+         }
+         used_tree = true;
+-        *r.tree_accepted = tree_keep;
++        *r.tree_accepted = tree_keep - 1;   // Item #8 diagnostic: accepted drafts, not kept rows
+         solo_T_ = tree_keep;
+     } else {
+         if (!ver.run(r.n_tokens, r.tokens, r.pos, win_pool_fn, win_pool_user, solo_out, e) || drive.d.failed) {

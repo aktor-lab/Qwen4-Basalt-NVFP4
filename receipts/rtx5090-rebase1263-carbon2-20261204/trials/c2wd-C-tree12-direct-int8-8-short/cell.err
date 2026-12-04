@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/lasse/qwen4-work/item4-screen/cell67.py", line 66, in <module>
+    start=time.monotonic(); rows[name]=solo(name); rows[name]['elapsed_s']=time.monotonic()-start
+                                       ~~~~^^^^^^
+  File "/home/lasse/qwen4-work/item4-screen/cell67.py", line 35, in solo
+    t=line()
+  File "/home/lasse/qwen4-work/item4-screen/cell67.py", line 25, in line
+    if s.startswith(('ERR','BWAIT')): raise RuntimeError(s)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ERR verify: commit count out of range
+
