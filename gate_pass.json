@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-04T11:37:00Z",
+  "updated_at": "2026-12-04T11:50:00Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -32,13 +32,14 @@
     },
     "rtx_pro_6000_96gb": {
       "public_branch": "qwen4-nvfp4-pro6000",
-      "public_commit": "66b9a36b0a99a67eab892b5ebb6312f1de739c0c",
-      "mode": "dflash2_ram_fp16_kv",
-      "c1_8k_tok_s": 387.86,
-      "c8_8k_agg_tok_s": 476.48,
-      "prefill_8k_tok_s": 19741,
-      "parity": "6/6 control + same-binary bit-exact greedy IDs",
-      "receipt": "receipts/rtxpro6000-wave3-20261204/RESULTS.md"
+      "public_commit": "4849207c8c87c6ea02cdc9becf9b659561848569",
+      "mode": "dflash2_ram_fp16_kv_wave6_full",
+      "c1_8k_tok_s": 335.91,
+      "c8_8k_e2e_agg_tok_s": 405.40,
+      "c8_8k_decode_agg_tok_s": 712.33,
+      "prefill_8k_tok_s": 19497,
+      "parity": "384/384 GREEDY IDENTICAL (spec=0 & spec=8) bit-exact",
+      "receipt": "receipts/rtxpro6000-wave6-4849207c8c-20261204/RESULTS.md"
     },
     "rtx_pro_4500_32gb": {
       "public_branch": "qwen4-nvfp4",

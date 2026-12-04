@@ -29,7 +29,7 @@
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "66b9a36b0a99a67eab892b5ebb6312f1de739c0c",
+        "commit_sha": "4849207c8c87c6ea02cdc9becf9b659561848569",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": ["96gb"],
@@ -107,15 +107,16 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "66b9a36b0a99a67eab892b5ebb6312f1de739c0c",
+        "commit_sha": "4849207c8c87c6ea02cdc9becf9b659561848569",
         "clocks": "stock",
-        "c1_8k_dflash2_tok_s": 387.86,
-        "prefill_tok_s": 19741,
-        "c4_8k_agg_tok_s": 428.7,
-        "c8_8k_agg_tok_s": [476.48, 478.33],
+        "c1_8k_dflash2_tok_s": 335.91,
+        "c8_8k_agg_tok_s": 405.40,
+        "c8_8k_e2e_agg_tok_s": 405.40,
+        "c8_8k_decode_agg_tok_s": 712.33,
+        "prefill_tok_s": 19497,
         "peak_vram_gib_8k": 21.7,
-        "greedy_parity": "6/6 control + same-bin bit-exact",
-        "receipt_path": "receipts/rtxpro6000-wave3-20261204/RESULTS.md"
+        "greedy_parity": "384/384 GREEDY IDENTICAL (spec=0 & spec=8) bit-exact",
+        "receipt_path": "receipts/rtxpro6000-wave6-4849207c8c-20261204/RESULTS.md"
       },
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",

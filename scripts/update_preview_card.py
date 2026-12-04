@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Deterministic preview-banner renderer for Qwen4-35B-A3B NVFP4 on Basalt.
+"""Deterministic pixel-faithful preview-banner updater for Qwen4-35B-A3B NVFP4 on Basalt.
 
 Equal collaborators:
   - Lasse (Maxrio9 / @lasse_ai)
   - Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 
-Reads verified benchmark receipts, model metadata, and equal collaborator
-attribution directly from ENGINE_PIN.json and renders a crisp 1280x640
-dark-mode Blackwell preview banner using native libcairo + libpangocairo
-via ctypes (zero third-party Python packages, zero network calls).
+Preserves the original Ultraviolet 3-card + 5-pill master artwork
+(`assets/preview-banner-cat-b-ultraviolet.png`) pixel-for-pixel in all static
+regions (header pills, title, glowing hero pill, 3D Qwen crystal, card borders,
+and bottom 5 hardware pills), and updates only the live benchmark numbers from
+`ENGINE_PIN.json` using native libcairo + libpangocairo via ctypes (zero
+third-party Python packages, zero network calls).
 """
 
 from __future__ import annotations
@@ -18,7 +20,6 @@ import ctypes
 import ctypes.util
 import hashlib
 import json
-import math
 import re
 import sys
 import tempfile
@@ -32,56 +33,40 @@ HEIGHT = 640
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PIN = REPO_ROOT / "ENGINE_PIN.json"
 DEFAULT_OUT = REPO_ROOT / "assets" / "preview-banner.png"
-DEFAULT_BACKDROP = REPO_ROOT / "assets" / "social-preview.png"
+DEFAULT_BACKDROP = REPO_ROOT / "assets" / "preview-banner-cat-b-ultraviolet.png"
 
 CAIRO_FORMAT_ARGB32 = 0
-CAIRO_OPERATOR_OVER = 2
-CAIRO_OPERATOR_DEST_IN = 8
 PANGO_ALIGN_LEFT = 0
-PANGO_ALIGN_CENTER = 1
-PANGO_ALIGN_RIGHT = 2
 
 _PRIVATE_PATTERNS = (
     re.compile(r"\b100\.(?:\d{1,3})\.(?:\d{1,3})\.(?:\d{1,3})\b"),
     re.compile(r"\b192\.168\.(?:\d{1,3})\.(?:\d{1,3})\b"),
     re.compile(r"(?:/home/|/mnt/|/srv/|/Users/)"),
+    re.compile(r"\bMaxrio9\b"),
+)
+
+# Exact card bounding boxes measured from preview-banner-cat-b-ultraviolet.png
+_CARD_BOXES: tuple[tuple[int, int, int, int], ...] = (
+    (65, 337, 273, 462),
+    (286, 337, 495, 462),
+    (508, 337, 716, 462),
 )
 
 
 @dataclass(frozen=True)
-class TierCard:
+class StatCard:
     key: str
-    title: str
     headline: str
-    unit: str
-    line1: str
-    line2: str
-    accent_rgb: tuple[float, float, float]
+    subline: str
 
 
 @dataclass(frozen=True)
 class BannerModel:
     model_title: str
-    quant_tag: str
-    collaborators: str
     hero_speed: str
-    hero_badge: str
-    status_badge: str
-    tiers: tuple[TierCard, ...]
-
-
-def _fmt_num(value: Any, decimals: int = 2) -> str:
-    if isinstance(value, (list, tuple)) and len(value) == 2:
-        return f"{float(value[0]):.{decimals}f}–{float(value[1]):.{decimals}f}"
-    if isinstance(value, (int, float)):
-        return f"{float(value):.{decimals}f}"
-    return str(value)
-
-
-def _fmt_compact_k(value: float) -> str:
-    if value >= 1000:
-        return f"{value / 1000.0:.1f}K"
-    return f"{value:.0f}"
+    hero_unit: str
+    hero_pill_label: str
+    cards: tuple[StatCard, StatCard, StatCard]
 
 
 def _max_num(value: Any) -> float:
@@ -90,41 +75,16 @@ def _max_num(value: Any) -> float:
     return float(value)
 
 
-def _format_collaborators(pin: dict[str, Any]) -> str:
-    authors = pin.get("authors") or []
-    handles = (pin.get("git_attribution") or {}).get("github_handles") or []
-    formatted: list[str] = []
-    for idx, author in enumerate(authors):
-        gh = handles[idx] if idx < len(handles) else None
-        match = re.match(r"^(.+?)\s*\((@[^)]+)\)\s*$", str(author).strip())
-        if match and gh:
-            name, x_handle = match.group(1).strip(), match.group(2).strip()
-            formatted.append(f"{name} ({gh} / {x_handle})")
-        elif gh:
-            formatted.append(f"{author} ({gh})")
-        else:
-            formatted.append(str(author))
-    if not formatted:
-        return "Lasse (Maxrio9 / @lasse_ai) · Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
-    return " · ".join(formatted)
-
-
 def parse_engine_pin(pin_path: Path) -> BannerModel:
     pin = json.loads(pin_path.read_text(encoding="utf-8"))
     weights = pin.get("weights") or {}
     model_id = str(weights.get("model_id") or "Qwen4-35B-A3B-NVFP4")
-    if model_id.endswith("-NVFP4"):
-        model_title = model_id[: -len("-NVFP4")]
-        quant_tag = "NVFP4"
-    else:
-        model_title = model_id
-        quant_tag = "NVFP4"
+    model_title = model_id[: -len("-NVFP4")] if model_id.endswith("-NVFP4") else model_id
 
     verified = (pin.get("receipts") or {}).get("verified_release") or {}
     required_keys = (
         "rtx5090_32gb",
         "rtxpro6000_96gb",
-        "rtxpro4500_32gb",
         "dgx_spark_gb10",
         "rtx5060ti_16gb",
     )
@@ -134,87 +94,53 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
 
     r5090 = verified["rtx5090_32gb"]
     r6000 = verified["rtxpro6000_96gb"]
-    r4500 = verified["rtxpro4500_32gb"]
     rspark = verified["dgx_spark_gb10"]
     r5060 = verified["rtx5060ti_16gb"]
 
-    all_stock = all(str(verified[k].get("clocks", "")).lower() == "stock" for k in required_keys)
-    all_bit_exact = all("bit-exact" in str(verified[k].get("greedy_parity", "")).lower() for k in required_keys)
+    hero_val = float(
+        r5090.get("c1_8k_dflash2_direct_int8_tok_s")
+        or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
+        or r5090["c1_8k_dflash2_tok_s"]
+    )
+    hero_speed = f"{hero_val:.1f}"
 
-    status_parts: list[str] = []
-    if all_stock:
-        status_parts.append("STOCK CLOCKS")
-    if all_bit_exact:
-        status_parts.append("BIT-EXACT GREEDY PARITY")
-    status_parts.append(f"{len(required_keys)} VERIFIED BLACKWELL TIERS")
-    status_badge = " · ".join(status_parts)
+    if r6000.get("c8_8k_decode_agg_tok_s") is not None:
+        r6000_headline = f"{float(r6000['c8_8k_decode_agg_tok_s']):.1f} tok/s"
+        r6000_subline = "PRO 6000 · c=8 decode"
+    else:
+        r6000_headline = f"{_max_num(r6000['c8_8k_agg_tok_s']):.1f} tok/s"
+        r6000_subline = "PRO 6000 · c=8 agg"
 
-    hero_val = float(r5090.get("c1_8k_dflash2_direct_int8_tok_s") or r5090["c1_8k_dflash2_ram_int8_tok_s"])
-    hero_speed = f"{hero_val:.2f}"
-    hero_badge = "RTX 5090 · DFlash2 8K c=1"
+    r5060_peak = _max_num(r5060["c1_8k_mtp_tok_s"])
+    r5060_vram = float(r5060["peak_vram_gib"])
+    card2 = StatCard(
+        key="rtx5060ti_16gb",
+        headline="16 GB · 128K",
+        subline=f"{r5060_peak:.1f} tok/s · <={r5060_vram:.1f} GB",
+    )
 
-    r6000_c8_peak = _max_num(r6000["c8_8k_agg_tok_s"])
-    r6000_prefill = float(r6000.get("prefill_tok_s") or 0)
-    r6000_prefill_str = f"Prefill {_fmt_compact_k(r6000_prefill)}" if r6000_prefill > 0 else f"c=4: {_fmt_num(r6000['c4_8k_agg_tok_s'], 1)}"
-
-    spark_headline = rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"]
-
-    tiers = (
-        TierCard(
-            key="rtx5090_32gb",
-            title="RTX 5090 32 GB",
-            headline=f"{hero_val:.2f}",
-            unit="tok/s",
-            line1=f"8K c=1 · c=4: {_fmt_num(r5090['c4_8k_agg_tok_s'])} · c=8: {_fmt_num(r5090['c8_8k_agg_tok_s'])}",
-            line2=f"512K: {_fmt_num(r5090['c1_512k_tok_s'])} · {_fmt_num(r5090['peak_vram_gib_8k'], 1)} GiB",
-            accent_rgb=(0.66, 0.50, 1.00),
-        ),
-        TierCard(
-            key="rtxpro6000_96gb",
-            title="RTX PRO 6000 96 GB",
-            headline=_fmt_num(r6000["c1_8k_dflash2_tok_s"]),
-            unit="tok/s",
-            line1=f"8K c=1 · c=8: {r6000_c8_peak:.2f}",
-            line2=f"{r6000_prefill_str} · {_fmt_num(r6000['peak_vram_gib_8k'], 1)} GiB",
-            accent_rgb=(0.56, 0.62, 1.00),
-        ),
-        TierCard(
-            key="rtxpro4500_32gb",
-            title="RTX PRO 4500 32 GB",
-            headline=_fmt_num(r4500["c1_8k_dflash2_t16_tok_s"]),
-            unit="tok/s",
-            line1=f"8K c=1 · c=4: {_fmt_num(r4500['c4_8k_decode_tok_s'])}",
-            line2=f"32K: {_fmt_num(r4500['c1_32k_dflash2_tok_s'])} · {_fmt_num(r4500['peak_vram_gib_8k'], 1)} GiB",
-            accent_rgb=(0.48, 0.72, 1.00),
-        ),
-        TierCard(
-            key="dgx_spark_gb10",
-            title="DGX Spark GB10 121 GiB",
-            headline=_fmt_num(spark_headline),
-            unit="tok/s",
-            line1=f"Solo 8K c=1 · Bal: {_fmt_num(rspark['c1_8k_dflash2_tok_s'])} · c=8: {_fmt_num(rspark['c8_8k_agg_tok_s'])}",
-            line2=f"DFlash2 sm_121 · ≤{_fmt_num(rspark['max_power_w'], 1)} W · 128K: {_fmt_num(rspark['c1_128k_dflash2_tok_s'])}",
-            accent_rgb=(0.40, 0.84, 0.76),
-        ),
-        TierCard(
-            key="rtx5060ti_16gb",
-            title="RTX 5060 Ti 16 GB",
-            headline=_fmt_num(r5060["c1_8k_mtp_tok_s"]),
-            unit="tok/s",
-            line1=f"8K MTP · 128K: {_fmt_num(r5060['c1_128k_mtp_tok_s'])} · c=4: {_fmt_num(r5060['c4_8k_mtp_agg_tok_s'])}",
-            line2=f"Built-in MTP (--spec 8) · ≤{_fmt_num(r5060['peak_vram_gib'], 1)} GiB VRAM",
-            accent_rgb=(0.82, 0.56, 1.00),
-        ),
+    spark_solo = float(rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"])
+    spark_bal = float(rspark["c1_8k_dflash2_tok_s"])
+    card3 = StatCard(
+        key="dgx_spark_gb10",
+        headline=f"{spark_solo:.1f} tok/s",
+        subline=f"DGX Spark · {spark_bal:.1f} bal",
     )
 
     model = BannerModel(
         model_title=model_title,
-        quant_tag=quant_tag,
-        collaborators=_format_collaborators(pin),
         hero_speed=hero_speed,
-        hero_badge=hero_badge,
-        status_badge=status_badge,
-        tiers=tiers,
+        hero_unit="tok/s",
+        hero_pill_label="RTX 5090 · DFlash2 HTTP 8K",
+        cards=(
+            StatCard(
+                key="rtxpro6000_96gb",
+                headline=r6000_headline,
+                subline=r6000_subline,
+            ),
+            card2,
+            card3,
+        ),
     )
     _validate_public_clean(model)
     return model
@@ -223,19 +149,17 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
 def _validate_public_clean(model: BannerModel) -> None:
     fields = [
         model.model_title,
-        model.quant_tag,
-        model.collaborators,
         model.hero_speed,
-        model.hero_badge,
-        model.status_badge,
+        model.hero_unit,
+        model.hero_pill_label,
     ]
-    for tier in model.tiers:
-        fields.extend([tier.title, tier.headline, tier.unit, tier.line1, tier.line2])
+    for card in model.cards:
+        fields.extend([card.headline, card.subline])
     joined = "\n".join(fields)
     for pat in _PRIVATE_PATTERNS:
         m = pat.search(joined)
         if m:
-            raise ValueError(f"Refusing to render private string into public card: {m.group(0)!r}")
+            raise ValueError(f"Refusing to render private/disallowed string into public card: {m.group(0)!r}")
 
 
 class _PangoRectangle(ctypes.Structure):
@@ -249,139 +173,117 @@ class _PangoRectangle(ctypes.Structure):
 
 class _CairoPango:
     def __init__(self) -> None:
-        cairo_name = ctypes.util.find_library("cairo") or "libcairo.so.2"
-        pango_name = ctypes.util.find_library("pango-1.0") or "libpango-1.0.so.0"
-        pangocairo_name = ctypes.util.find_library("pangocairo-1.0") or "libpangocairo-1.0.so.0"
-        gobject_name = ctypes.util.find_library("gobject-2.0") or "libgobject-2.0.so.0"
+        cairo_lib = ctypes.util.find_library("cairo")
+        pango_lib = ctypes.util.find_library("pango-1.0")
+        pangocairo_lib = ctypes.util.find_library("pangocairo-1.0")
+        gobject_lib = ctypes.util.find_library("gobject-2.0")
+        if not all((cairo_lib, pango_lib, pangocairo_lib, gobject_lib)):
+            raise RuntimeError(
+                "Missing native Cairo/Pango shared libraries "
+                f"(cairo={cairo_lib}, pango={pango_lib}, pangocairo={pangocairo_lib}, gobject={gobject_lib})"
+            )
 
-        self.cairo = ctypes.CDLL(cairo_name)
-        self.pango = ctypes.CDLL(pango_name)
-        self.pangocairo = ctypes.CDLL(pangocairo_name)
-        self.gobject = ctypes.CDLL(gobject_name)
+        self.cairo = ctypes.CDLL(cairo_lib)
+        self.pango = ctypes.CDLL(pango_lib)
+        self.pangocairo = ctypes.CDLL(pangocairo_lib)
+        self.gobject = ctypes.CDLL(gobject_lib)
+        self._bind()
 
+    def _bind(self) -> None:
         c = self.cairo
-        c.cairo_image_surface_create.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_int]
-        c.cairo_image_surface_create.restype = ctypes.c_void_p
-        c.cairo_image_surface_create_from_png.argtypes = [ctypes.c_char_p]
-        c.cairo_image_surface_create_from_png.restype = ctypes.c_void_p
-        c.cairo_image_surface_get_width.argtypes = [ctypes.c_void_p]
-        c.cairo_image_surface_get_width.restype = ctypes.c_int
-        c.cairo_image_surface_get_height.argtypes = [ctypes.c_void_p]
-        c.cairo_image_surface_get_height.restype = ctypes.c_int
-        c.cairo_surface_status.argtypes = [ctypes.c_void_p]
-        c.cairo_surface_status.restype = ctypes.c_int
-        c.cairo_surface_write_to_png.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
-        c.cairo_surface_write_to_png.restype = ctypes.c_int
-        c.cairo_surface_destroy.argtypes = [ctypes.c_void_p]
-
-        c.cairo_create.argtypes = [ctypes.c_void_p]
-        c.cairo_create.restype = ctypes.c_void_p
-        c.cairo_destroy.argtypes = [ctypes.c_void_p]
-        c.cairo_save.argtypes = [ctypes.c_void_p]
-        c.cairo_restore.argtypes = [ctypes.c_void_p]
-        c.cairo_set_operator.argtypes = [ctypes.c_void_p, ctypes.c_int]
-        c.cairo_set_source_rgb.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_double, ctypes.c_double]
-        c.cairo_set_source_rgba.argtypes = [
-            ctypes.c_void_p,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-        ]
-        c.cairo_set_source.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-        c.cairo_set_source_surface.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_double, ctypes.c_double]
-        c.cairo_paint.argtypes = [ctypes.c_void_p]
-        c.cairo_paint_with_alpha.argtypes = [ctypes.c_void_p, ctypes.c_double]
-        c.cairo_mask.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-        c.cairo_rectangle.argtypes = [
-            ctypes.c_void_p,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-        ]
-        c.cairo_clip.argtypes = [ctypes.c_void_p]
-        c.cairo_new_path.argtypes = [ctypes.c_void_p]
-        c.cairo_new_sub_path.argtypes = [ctypes.c_void_p]
-        c.cairo_close_path.argtypes = [ctypes.c_void_p]
-        c.cairo_move_to.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_double]
-        c.cairo_line_to.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_double]
-        c.cairo_arc.argtypes = [
-            ctypes.c_void_p,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-        ]
-        c.cairo_fill.argtypes = [ctypes.c_void_p]
-        c.cairo_fill_preserve.argtypes = [ctypes.c_void_p]
-        c.cairo_stroke.argtypes = [ctypes.c_void_p]
-        c.cairo_set_line_width.argtypes = [ctypes.c_void_p, ctypes.c_double]
-
-        c.cairo_pattern_create_linear.argtypes = [
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-        ]
-        c.cairo_pattern_create_linear.restype = ctypes.c_void_p
-        c.cairo_pattern_create_radial.argtypes = [
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-        ]
-        c.cairo_pattern_create_radial.restype = ctypes.c_void_p
-        c.cairo_pattern_add_color_stop_rgba.argtypes = [
-            ctypes.c_void_p,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-            ctypes.c_double,
-        ]
-        c.cairo_pattern_destroy.argtypes = [ctypes.c_void_p]
-
         p = self.pango
+        pc = self.pangocairo
+        g = self.gobject
+        vp = ctypes.c_void_p
+        d = ctypes.c_double
+        i = ctypes.c_int
+
+        c.cairo_image_surface_create_from_png.argtypes = [ctypes.c_char_p]
+        c.cairo_image_surface_create_from_png.restype = vp
+        c.cairo_surface_status.argtypes = [vp]
+        c.cairo_surface_status.restype = i
+        c.cairo_image_surface_get_width.argtypes = [vp]
+        c.cairo_image_surface_get_width.restype = i
+        c.cairo_image_surface_get_height.argtypes = [vp]
+        c.cairo_image_surface_get_height.restype = i
+        c.cairo_image_surface_get_stride.argtypes = [vp]
+        c.cairo_image_surface_get_stride.restype = i
+        c.cairo_image_surface_get_data.argtypes = [vp]
+        c.cairo_image_surface_get_data.restype = vp
+        c.cairo_surface_flush.argtypes = [vp]
+        c.cairo_surface_mark_dirty.argtypes = [vp]
+        c.cairo_surface_destroy.argtypes = [vp]
+        c.cairo_surface_write_to_png.argtypes = [vp, ctypes.c_char_p]
+        c.cairo_surface_write_to_png.restype = i
+
+        c.cairo_create.argtypes = [vp]
+        c.cairo_create.restype = vp
+        c.cairo_destroy.argtypes = [vp]
+        c.cairo_save.argtypes = [vp]
+        c.cairo_restore.argtypes = [vp]
+        c.cairo_set_source_rgba.argtypes = [vp, d, d, d, d]
+        c.cairo_move_to.argtypes = [vp, d, d]
+
+        pc.pango_cairo_create_layout.argtypes = [vp]
+        pc.pango_cairo_create_layout.restype = vp
+        pc.pango_cairo_show_layout.argtypes = [vp, vp]
+
         p.pango_font_description_from_string.argtypes = [ctypes.c_char_p]
-        p.pango_font_description_from_string.restype = ctypes.c_void_p
-        p.pango_font_description_free.argtypes = [ctypes.c_void_p]
-        p.pango_layout_set_font_description.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-        p.pango_layout_set_text.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
-        p.pango_layout_set_alignment.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        p.pango_font_description_from_string.restype = vp
+        p.pango_font_description_free.argtypes = [vp]
+        p.pango_layout_set_font_description.argtypes = [vp, vp]
+        p.pango_layout_set_text.argtypes = [vp, ctypes.c_char_p, i]
+        p.pango_layout_set_alignment.argtypes = [vp, i]
         p.pango_layout_get_pixel_extents.argtypes = [
-            ctypes.c_void_p,
+            vp,
             ctypes.POINTER(_PangoRectangle),
             ctypes.POINTER(_PangoRectangle),
         ]
+        p.pango_layout_get_baseline.argtypes = [vp]
+        p.pango_layout_get_baseline.restype = i
 
-        pc = self.pangocairo
-        pc.pango_cairo_create_layout.argtypes = [ctypes.c_void_p]
-        pc.pango_cairo_create_layout.restype = ctypes.c_void_p
-        pc.pango_cairo_show_layout.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
-
-        self.gobject.g_object_unref.argtypes = [ctypes.c_void_p]
+        g.g_object_unref.argtypes = [vp]
 
 
-def _rounded_rect(c: ctypes.CDLL, cr: ctypes.c_void_p, x: float, y: float, w: float, h: float, r: float) -> None:
-    r = min(r, w / 2.0, h / 2.0)
-    c.cairo_new_sub_path(cr)
-    c.cairo_arc(cr, x + w - r, y + r, r, -math.pi / 2.0, 0.0)
-    c.cairo_arc(cr, x + w - r, y + h - r, r, 0.0, math.pi / 2.0)
-    c.cairo_arc(cr, x + r, y + h - r, r, math.pi / 2.0, math.pi)
-    c.cairo_arc(cr, x + r, y + r, r, math.pi, 1.5 * math.pi)
-    c.cairo_close_path(cr)
+def _clear_rect_interpolated(
+    data: ctypes.Array[ctypes.c_ubyte],
+    stride: int,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
+    sample_top_y: int,
+    sample_bot_y: int,
+) -> None:
+    """Erase a text box by vertically interpolating clean background rows above and below."""
+    span = float(max(1, sample_bot_y - sample_top_y))
+    for y in range(y0, y1 + 1):
+        t = (y - sample_top_y) / span
+        if t < 0.0:
+            t = 0.0
+        elif t > 1.0:
+            t = 1.0
+        inv = 1.0 - t
+        row_off = y * stride
+        top_off = sample_top_y * stride
+        bot_off = sample_bot_y * stride
+        for x in range(x0, x1 + 1):
+            xo = x * 4
+            dst = row_off + xo
+            src_t = top_off + xo
+            src_b = bot_off + xo
+            data[dst] = int(round(data[src_t] * inv + data[src_b] * t))
+            data[dst + 1] = int(round(data[src_t + 1] * inv + data[src_b + 1] * t))
+            data[dst + 2] = int(round(data[src_t + 2] * inv + data[src_b + 2] * t))
+            data[dst + 3] = 255
 
 
-def _measure_text(
+def _measure_layout(
     cp: _CairoPango,
-    cr: ctypes.c_void_p,
+    cr: int,
     text: str,
     font_desc: str,
-) -> tuple[int, int]:
+) -> tuple[_PangoRectangle, _PangoRectangle, float]:
     layout = cp.pangocairo.pango_cairo_create_layout(cr)
     desc = cp.pango.pango_font_description_from_string(font_desc.encode("utf-8"))
     cp.pango.pango_layout_set_font_description(layout, desc)
@@ -390,446 +292,171 @@ def _measure_text(
     ink = _PangoRectangle()
     logical = _PangoRectangle()
     cp.pango.pango_layout_get_pixel_extents(layout, ctypes.byref(ink), ctypes.byref(logical))
+    baseline = cp.pango.pango_layout_get_baseline(layout) / 1024.0
     cp.pango.pango_font_description_free(desc)
     cp.gobject.g_object_unref(layout)
-    return logical.width, logical.height
+    return ink, logical, baseline
 
 
-def _draw_text(
+def _draw_text_at_baseline(
     cp: _CairoPango,
-    cr: ctypes.c_void_p,
+    cr: int,
     x: float,
-    y: float,
+    baseline_y: float,
     text: str,
     font_desc: str,
     rgba: tuple[float, float, float, float],
-    align: int = PANGO_ALIGN_LEFT,
-) -> tuple[int, int]:
+) -> tuple[_PangoRectangle, _PangoRectangle]:
     layout = cp.pangocairo.pango_cairo_create_layout(cr)
     desc = cp.pango.pango_font_description_from_string(font_desc.encode("utf-8"))
     cp.pango.pango_layout_set_font_description(layout, desc)
-    cp.pango.pango_layout_set_alignment(layout, align)
+    cp.pango.pango_layout_set_alignment(layout, PANGO_ALIGN_LEFT)
     raw = text.encode("utf-8")
     cp.pango.pango_layout_set_text(layout, raw, len(raw))
     ink = _PangoRectangle()
     logical = _PangoRectangle()
     cp.pango.pango_layout_get_pixel_extents(layout, ctypes.byref(ink), ctypes.byref(logical))
-
+    baseline = cp.pango.pango_layout_get_baseline(layout) / 1024.0
     cp.cairo.cairo_save(cr)
     cp.cairo.cairo_set_source_rgba(cr, *rgba)
-    cp.cairo.cairo_move_to(cr, x, y)
+    cp.cairo.cairo_move_to(cr, x, baseline_y - baseline)
     cp.pangocairo.pango_cairo_show_layout(cr, layout)
     cp.cairo.cairo_restore(cr)
-
     cp.pango.pango_font_description_free(desc)
     cp.gobject.g_object_unref(layout)
-    return logical.width, logical.height
+    return ink, logical
 
 
-def _draw_small_emblem(cp: _CairoPango, cr: ctypes.c_void_p, cx: float, cy: float, radius: float) -> None:
-    c = cp.cairo
-    c.cairo_save(cr)
-    # 6-point stylized crystal icon matching the Basalt NVFP4 pill mark
-    for i in range(6):
-        angle = i * (math.pi / 3.0) - math.pi / 6.0
-        x1 = cx + math.cos(angle) * radius * 0.42
-        y1 = cy + math.sin(angle) * radius * 0.42
-        x2 = cx + math.cos(angle + 0.35) * radius
-        y2 = cy + math.sin(angle + 0.35) * radius
-        x3 = cx + math.cos(angle + 0.85) * radius * 0.82
-        y3 = cy + math.sin(angle + 0.85) * radius * 0.82
-        c.cairo_move_to(cr, x1, y1)
-        c.cairo_line_to(cr, x2, y2)
-        c.cairo_line_to(cr, x3, y3)
-        c.cairo_close_path(cr)
-        if i % 2 == 0:
-            c.cairo_set_source_rgba(cr, 0.78, 0.68, 1.0, 0.95)
-        else:
-            c.cairo_set_source_rgba(cr, 0.56, 0.44, 0.96, 0.85)
-        c.cairo_fill(cr)
-    c.cairo_restore(cr)
-
-
-def _draw_fallback_crystal(cp: _CairoPango, cr: ctypes.c_void_p) -> None:
-    c = cp.cairo
-    cx, cy = 1005.0, 325.0
-    # Outer violet bloom
-    glow = c.cairo_pattern_create_radial(cx, cy, 30.0, cx, cy, 260.0)
-    c.cairo_pattern_add_color_stop_rgba(glow, 0.0, 0.54, 0.30, 0.98, 0.45)
-    c.cairo_pattern_add_color_stop_rgba(glow, 0.55, 0.36, 0.16, 0.82, 0.18)
-    c.cairo_pattern_add_color_stop_rgba(glow, 1.0, 0.10, 0.05, 0.30, 0.0)
-    c.cairo_set_source(cr, glow)
-    c.cairo_paint(cr)
-    c.cairo_pattern_destroy(glow)
-
-    # Geometric hexagonal crystal blades
-    for i in range(6):
-        a = i * (math.pi / 3.0) - math.pi / 6.0
-        pts = [
-            (cx + math.cos(a) * 58.0, cy + math.sin(a) * 58.0),
-            (cx + math.cos(a + 0.28) * 182.0, cy + math.sin(a + 0.28) * 182.0),
-            (cx + math.cos(a + 0.72) * 158.0, cy + math.sin(a + 0.72) * 158.0),
-            (cx + math.cos(a + 0.92) * 62.0, cy + math.sin(a + 0.92) * 62.0),
-        ]
-        c.cairo_move_to(cr, pts[0][0], pts[0][1])
-        for px, py in pts[1:]:
-            c.cairo_line_to(cr, px, py)
-        c.cairo_close_path(cr)
-        c.cairo_set_source_rgba(cr, 0.52, 0.38, 0.96, 0.42 if i % 2 == 0 else 0.28)
-        c.cairo_fill_preserve(cr)
-        c.cairo_set_source_rgba(cr, 0.86, 0.80, 1.0, 0.65)
-        c.cairo_set_line_width(cr, 2.0)
-        c.cairo_stroke(cr)
-
-
-def _draw_backdrop(cp: _CairoPango, cr: ctypes.c_void_p, backdrop_path: Path | None) -> None:
-    c = cp.cairo
-
-    # Base dark-mode ultraviolet gradient matching the Blackwell Flagship palette
-    bg = c.cairo_pattern_create_linear(0.0, 0.0, WIDTH, HEIGHT)
-    c.cairo_pattern_add_color_stop_rgba(bg, 0.00, 0.039, 0.035, 0.125, 1.0)
-    c.cairo_pattern_add_color_stop_rgba(bg, 0.48, 0.055, 0.043, 0.185, 1.0)
-    c.cairo_pattern_add_color_stop_rgba(bg, 0.82, 0.140, 0.080, 0.365, 1.0)
-    c.cairo_pattern_add_color_stop_rgba(bg, 1.00, 0.205, 0.095, 0.440, 1.0)
-    c.cairo_set_source(cr, bg)
-    c.cairo_paint(cr)
-    c.cairo_pattern_destroy(bg)
-
-    # Subtle ambient radial glow on the right behind the crystal
-    rad = c.cairo_pattern_create_radial(1030.0, 310.0, 40.0, 1030.0, 310.0, 460.0)
-    c.cairo_pattern_add_color_stop_rgba(rad, 0.0, 0.44, 0.22, 0.85, 0.42)
-    c.cairo_pattern_add_color_stop_rgba(rad, 0.6, 0.24, 0.12, 0.58, 0.16)
-    c.cairo_pattern_add_color_stop_rgba(rad, 1.0, 0.04, 0.03, 0.12, 0.0)
-    c.cairo_set_source(cr, rad)
-    c.cairo_paint(cr)
-    c.cairo_pattern_destroy(rad)
-
-    # Composite the right-side 3D translucent Qwen crystal emblem from social-preview.png
-    # when available, shifted +32px right with smooth 2D alpha feathering (left + top) so
-    # there is zero visible seam against the ultraviolet backdrop.
-    composited = False
-    if backdrop_path is not None and backdrop_path.is_file():
-        src = c.cairo_image_surface_create_from_png(str(backdrop_path).encode("utf-8"))
-        if src and c.cairo_surface_status(src) == 0:
-            sw = c.cairo_image_surface_get_width(src)
-            sh = c.cairo_image_surface_get_height(src)
-            if sw == WIDTH and sh == HEIGHT:
-                layer = c.cairo_image_surface_create(CAIRO_FORMAT_ARGB32, WIDTH, HEIGHT)
-                lcr = c.cairo_create(layer)
-                try:
-                    c.cairo_rectangle(lcr, 770.0, 92.0, WIDTH - 770.0, HEIGHT - 92.0)
-                    c.cairo_clip(lcr)
-                    c.cairo_set_source_surface(lcr, src, 32.0, 0.0)
-                    c.cairo_paint(lcr)
-
-                    # Feather left edge (x=770..845) so zero old card border or seam appears
-                    c.cairo_set_operator(lcr, CAIRO_OPERATOR_DEST_IN)
-                    hmask = c.cairo_pattern_create_linear(770.0, 0.0, 845.0, 0.0)
-                    c.cairo_pattern_add_color_stop_rgba(hmask, 0.0, 0.0, 0.0, 0.0, 0.0)
-                    c.cairo_pattern_add_color_stop_rgba(hmask, 1.0, 0.0, 0.0, 0.0, 1.0)
-                    c.cairo_set_source(lcr, hmask)
-                    c.cairo_paint(lcr)
-                    c.cairo_pattern_destroy(hmask)
-
-                    # Feather top edge (y=92..152) so the top pill bar blends seamlessly
-                    vmask = c.cairo_pattern_create_linear(0.0, 92.0, 0.0, 152.0)
-                    c.cairo_pattern_add_color_stop_rgba(vmask, 0.0, 0.0, 0.0, 0.0, 0.0)
-                    c.cairo_pattern_add_color_stop_rgba(vmask, 1.0, 0.0, 0.0, 0.0, 1.0)
-                    c.cairo_set_source(lcr, vmask)
-                    c.cairo_paint(lcr)
-                    c.cairo_pattern_destroy(vmask)
-                finally:
-                    c.cairo_destroy(lcr)
-
-                c.cairo_save(cr)
-                c.cairo_set_source_surface(cr, layer, 0.0, 0.0)
-                c.cairo_paint(cr)
-                c.cairo_restore(cr)
-                c.cairo_surface_destroy(layer)
-                composited = True
-        if src:
-            c.cairo_surface_destroy(src)
-
-    if not composited:
-        _draw_fallback_crystal(cp, cr)
-
-
-def _draw_pill(
+def _fit_font(
     cp: _CairoPango,
-    cr: ctypes.c_void_p,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    fill_rgba: tuple[float, float, float, float],
-    stroke_rgba: tuple[float, float, float, float],
-    line_width: float = 1.25,
-) -> None:
-    c = cp.cairo
-    _rounded_rect(c, cr, x, y, w, h, h / 2.0)
-    c.cairo_set_source_rgba(cr, *fill_rgba)
-    c.cairo_fill_preserve(cr)
-    c.cairo_set_source_rgba(cr, *stroke_rgba)
-    c.cairo_set_line_width(cr, line_width)
-    c.cairo_stroke(cr)
-
-
-def _draw_tier_card(
-    cp: _CairoPango,
-    cr: ctypes.c_void_p,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    tier: TierCard,
-    headline_pt: int,
-) -> None:
-    c = cp.cairo
-    # Card surface with subtle vertical tint
-    _rounded_rect(c, cr, x, y, w, h, 16.0)
-    grad = c.cairo_pattern_create_linear(x, y, x, y + h)
-    c.cairo_pattern_add_color_stop_rgba(grad, 0.0, 0.11, 0.085, 0.255, 0.86)
-    c.cairo_pattern_add_color_stop_rgba(grad, 1.0, 0.075, 0.058, 0.195, 0.90)
-    c.cairo_set_source(cr, grad)
-    c.cairo_fill_preserve(cr)
-    c.cairo_pattern_destroy(grad)
-
-    c.cairo_set_source_rgba(cr, 0.56, 0.48, 0.88, 0.36)
-    c.cairo_set_line_width(cr, 1.2)
-    c.cairo_stroke(cr)
-
-    # Top accent hairline bar
-    ar, ag, ab = tier.accent_rgb
-    _rounded_rect(c, cr, x + 16.0, y + 1.0, 44.0, 3.0, 1.5)
-    c.cairo_set_source_rgba(cr, ar, ag, ab, 0.95)
-    c.cairo_fill(cr)
-
-    pad_x = x + 16.0
-    # Card tier title
-    _draw_text(
-        cp,
-        cr,
-        pad_x,
-        y + 13.0,
-        tier.title,
-        "DejaVu Sans Bold 10.5",
-        (0.78, 0.76, 0.94, 0.96),
-    )
-
-    # Primary tok/s figure + unit
-    num_w, num_h = _draw_text(
-        cp,
-        cr,
-        pad_x,
-        y + 34.0,
-        tier.headline,
-        f"DejaVu Sans Bold {headline_pt}",
-        (1.0, 1.0, 1.0, 1.0),
-    )
-    _draw_text(
-        cp,
-        cr,
-        pad_x + num_w + 5.0,
-        y + 34.0 + max(0, num_h - 19),
-        tier.unit,
-        "DejaVu Sans Bold 10.5",
-        (ar, ag, ab, 0.98),
-    )
-
-    # Secondary verified lines (auto-fit to card width to prevent any right-edge clipping)
-    max_text_w = w - 30.0
-    l1_pt = 9.2
-    while l1_pt > 7.4 and _measure_text(cp, cr, tier.line1, f"DejaVu Sans {l1_pt:.1f}")[0] > max_text_w:
-        l1_pt -= 0.3
-    _draw_text(
-        cp,
-        cr,
-        pad_x,
-        y + 72.0,
-        tier.line1,
-        f"DejaVu Sans {l1_pt:.1f}",
-        (0.84, 0.84, 0.94, 0.92),
-    )
-    l2_pt = 8.8
-    while l2_pt > 7.4 and _measure_text(cp, cr, tier.line2, f"DejaVu Sans {l2_pt:.1f}")[0] > max_text_w:
-        l2_pt -= 0.3
-    _draw_text(
-        cp,
-        cr,
-        pad_x,
-        y + 92.0,
-        tier.line2,
-        f"DejaVu Sans {l2_pt:.1f}",
-        (0.66, 0.67, 0.84, 0.88),
-    )
+    cr: int,
+    text: str,
+    family_weight: str,
+    start_pt: float,
+    max_width: float,
+    min_pt: float = 9.0,
+) -> str:
+    pt = start_pt
+    while pt >= min_pt:
+        font_desc = f"{family_weight} {pt:.1f}"
+        ink, logical, _ = _measure_layout(cp, cr, text, font_desc)
+        if max(ink.width, logical.width) <= max_width:
+            return font_desc
+        pt -= 0.4
+    return f"{family_weight} {min_pt:.1f}"
 
 
 def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes:
+    source_path = backdrop_path or DEFAULT_BACKDROP
+    if not source_path.is_file():
+        raise FileNotFoundError(f"Master ultraviolet backdrop not found: {source_path}")
+
     cp = _CairoPango()
     c = cp.cairo
-    surface = c.cairo_image_surface_create(CAIRO_FORMAT_ARGB32, WIDTH, HEIGHT)
+
+    surface = c.cairo_image_surface_create_from_png(str(source_path).encode("utf-8"))
+    if c.cairo_surface_status(surface) != 0:
+        c.cairo_surface_destroy(surface)
+        raise RuntimeError(f"Failed to load PNG backdrop: {source_path}")
+
+    w = c.cairo_image_surface_get_width(surface)
+    h = c.cairo_image_surface_get_height(surface)
+    if (w, h) != (WIDTH, HEIGHT):
+        c.cairo_surface_destroy(surface)
+        raise ValueError(f"Expected {WIDTH}x{HEIGHT} backdrop, got {w}x{h}")
+
     cr = c.cairo_create(surface)
-
     try:
-        _draw_backdrop(cp, cr, backdrop_path)
+        c.cairo_surface_flush(surface)
+        stride = c.cairo_image_surface_get_stride(surface)
+        data_ptr = c.cairo_image_surface_get_data(surface)
+        data = (ctypes.c_ubyte * (stride * h)).from_address(data_ptr)
 
-        # ── Top bar (y = 32..74) ────────────────────────────────────────────
-        # Left pill: BASALT NVFP4 · BLACKWELL
-        left_label = f"BASALT {model.quant_tag}  ·  BLACKWELL"
-        lw, lh = _measure_text(cp, cr, left_label, "DejaVu Sans Bold 10.5")
-        left_pill_w = lw + 62.0
-        _draw_pill(
-            cp,
-            cr,
-            54.0,
-            32.0,
-            left_pill_w,
-            40.0,
-            (0.14, 0.11, 0.34, 0.78),
-            (0.56, 0.48, 0.90, 0.42),
-        )
-        _draw_small_emblem(cp, cr, 78.0, 52.0, 11.5)
-        _draw_text(
-            cp,
-            cr,
-            98.0,
-            32.0 + (40.0 - lh) / 2.0,
-            left_label,
-            "DejaVu Sans Bold 10.5",
-            (0.92, 0.91, 1.0, 0.96),
+        # 1. Clear ONLY the hero speed text ("428.6 tok/s") while leaving the
+        #    glowing purple pill ("RTX 5090 · DFlash2 HTTP 8K") starting at x=405 untouched.
+        _clear_rect_interpolated(
+            data,
+            stride,
+            x0=60,
+            y0=214,
+            x1=394,
+            y1=278,
+            sample_top_y=210,
+            sample_bot_y=282,
         )
 
-        # Right pill: equal collaborator attribution
-        collab_font = "DejaVu Sans 10.2"
-        cw, ch = _measure_text(cp, cr, model.collaborators, collab_font)
-        collab_pill_w = cw + 40.0
-        collab_x = WIDTH - 54.0 - collab_pill_w
-        _draw_pill(
-            cp,
-            cr,
-            collab_x,
-            32.0,
-            collab_pill_w,
-            40.0,
-            (0.11, 0.09, 0.28, 0.76),
-            (0.54, 0.46, 0.88, 0.40),
-        )
-        _draw_text(
-            cp,
-            cr,
-            collab_x + 20.0,
-            32.0 + (40.0 - ch) / 2.0,
-            model.collaborators,
-            collab_font,
-            (0.92, 0.92, 1.0, 0.95),
-        )
+        # 2. Clear ONLY the interior text area of each of the 3 stat cards while
+        #    leaving every card border, corner radius, and outer backdrop untouched.
+        for x0, y0, x1, y1 in _CARD_BOXES:
+            _clear_rect_interpolated(
+                data,
+                stride,
+                x0=x0 + 8,
+                y0=y0 + 14,
+                x1=x1 - 8,
+                y1=y1 - 14,
+                sample_top_y=y0 + 12,
+                sample_bot_y=y1 - 12,
+            )
 
-        # ── Hero section (y = 94..274) ──────────────────────────────────────
-        _draw_text(
-            cp,
-            cr,
-            54.0,
-            94.0,
-            model.model_title,
-            "DejaVu Sans Bold 44",
-            (1.0, 1.0, 1.0, 1.0),
-        )
+        c.cairo_surface_mark_dirty(surface)
 
-        # Hero metric + glowing violet pill
-        hw, hh = _draw_text(
+        # ── Draw updated Hero speed line (baseline y = 265 matches original) ──
+        hero_max_w = 322.0  # x=66 .. x=388 (17px breathing room before pill at x=405)
+        hero_pt = 42.0
+        while hero_pt >= 32.0:
+            num_font = f"DejaVu Sans Bold {hero_pt:.1f}"
+            unit_font = f"DejaVu Sans Bold {hero_pt:.1f}"
+            _, num_log, _ = _measure_layout(cp, cr, model.hero_speed, num_font)
+            _, unit_log, _ = _measure_layout(cp, cr, model.hero_unit, unit_font)
+            if num_log.width + 14.0 + unit_log.width <= hero_max_w:
+                break
+            hero_pt -= 0.5
+
+        _, num_log = _draw_text_at_baseline(
             cp,
             cr,
-            54.0,
-            168.0,
+            66.0,
+            265.0,
             model.hero_speed,
-            "DejaVu Sans Bold 29",
+            num_font,
             (1.0, 1.0, 1.0, 1.0),
         )
-        uw, uh = _draw_text(
+        _draw_text_at_baseline(
             cp,
             cr,
-            54.0 + hw + 10.0,
-            168.0 + max(0, hh - 32),
-            "tok/s",
-            "DejaVu Sans Bold 22",
-            (0.76, 0.66, 1.0, 0.98),
+            66.0 + num_log.width + 14.0,
+            265.0,
+            model.hero_unit,
+            unit_font,
+            (196 / 255.0, 178 / 255.0, 255 / 255.0, 1.0),
         )
 
-        pill_x = 54.0 + hw + 10.0 + uw + 20.0
-        bw, bh = _measure_text(cp, cr, model.hero_badge, "DejaVu Sans Bold 10.5")
-        pill_w = bw + 32.0
-        pill_h = 34.0
-        pill_y = 178.0
+        # ── Draw updated 3 roomy 2-line stat cards ───────────────────────────
+        for (x0, _y0, x1, _y1), card in zip(_CARD_BOXES, model.cards):
+            text_x = float(x0 + 16)
+            max_w = float((x1 - x0) - 32)
+            head_font = _fit_font(cp, cr, card.headline, "DejaVu Sans Bold", 20.5, max_w, min_pt=15.0)
+            sub_font = _fit_font(cp, cr, card.subline, "DejaVu Sans", 12.0, max_w, min_pt=9.5)
 
-        # Soft violet glow behind hero pill
-        _rounded_rect(c, cr, pill_x - 3.0, pill_y - 3.0, pill_w + 6.0, pill_h + 6.0, (pill_h + 6.0) / 2.0)
-        c.cairo_set_source_rgba(cr, 0.52, 0.34, 0.98, 0.28)
-        c.cairo_fill(cr)
-
-        pill_grad = c.cairo_pattern_create_linear(pill_x, pill_y, pill_x + pill_w, pill_y)
-        c.cairo_pattern_add_color_stop_rgba(pill_grad, 0.0, 0.36, 0.32, 0.94, 0.95)
-        c.cairo_pattern_add_color_stop_rgba(pill_grad, 1.0, 0.54, 0.32, 0.96, 0.95)
-        _rounded_rect(c, cr, pill_x, pill_y, pill_w, pill_h, pill_h / 2.0)
-        c.cairo_set_source(cr, pill_grad)
-        c.cairo_fill(cr)
-        c.cairo_pattern_destroy(pill_grad)
-        _draw_text(
-            cp,
-            cr,
-            pill_x + 16.0,
-            pill_y + (pill_h - bh) / 2.0,
-            model.hero_badge,
-            "DejaVu Sans Bold 10.5",
-            (0.98, 0.98, 1.0, 1.0),
-        )
-
-        # Stock-clock / bit-exact greedy parity badge row (y = 232..264)
-        sw, sh = _measure_text(cp, cr, model.status_badge, "DejaVu Sans Bold 9.2")
-        status_w = sw + 44.0
-        _draw_pill(
-            cp,
-            cr,
-            54.0,
-            232.0,
-            status_w,
-            30.0,
-            (0.08, 0.20, 0.22, 0.72),
-            (0.28, 0.84, 0.68, 0.52),
-            line_width=1.1,
-        )
-        # Emerald verified dot
-        c.cairo_arc(cr, 72.0, 247.0, 4.5, 0.0, 2.0 * math.pi)
-        c.cairo_set_source_rgba(cr, 0.30, 0.92, 0.72, 1.0)
-        c.cairo_fill(cr)
-        _draw_text(
-            cp,
-            cr,
-            85.0,
-            232.0 + (30.0 - sh) / 2.0,
-            model.status_badge,
-            "DejaVu Sans Bold 9.2",
-            (0.84, 0.98, 0.93, 0.96),
-        )
-
-        # ── 5-Tier Blackwell Bento Grid (y = 282..546, X-safe y <= 565) ─────
-        grid_x = 54.0
-        grid_w = 702.0
-        gap = 14.0
-        card_h = 124.0
-
-        # Row 1: 3 cards (RTX 5090, RTX PRO 6000, RTX PRO 4500)
-        row1_w = (grid_w - 2.0 * gap) / 3.0
-        row1_y = 282.0
-        for i in range(3):
-            cx = grid_x + i * (row1_w + gap)
-            _draw_tier_card(cp, cr, cx, row1_y, row1_w, card_h, model.tiers[i], headline_pt=19)
-
-        # Row 2: 2 wider cards (DGX Spark GB10, RTX 5060 Ti 16 GB)
-        row2_w = (grid_w - gap) / 2.0
-        row2_y = row1_y + card_h + gap
-        for j in range(2):
-            cx = grid_x + j * (row2_w + gap)
-            _draw_tier_card(cp, cr, cx, row2_y, row2_w, card_h, model.tiers[3 + j], headline_pt=19)
+            _draw_text_at_baseline(
+                cp,
+                cr,
+                text_x,
+                396.0,
+                card.headline,
+                head_font,
+                (1.0, 1.0, 1.0, 1.0),
+            )
+            _draw_text_at_baseline(
+                cp,
+                cr,
+                text_x,
+                427.0,
+                card.subline,
+                sub_font,
+                (224 / 255.0, 217 / 255.0, 255 / 255.0, 0.96),
+            )
 
         with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
             tmp_path = Path(tmp.name)
@@ -847,17 +474,15 @@ def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes
 
 def _print_summary(model: BannerModel, pin_path: Path) -> None:
     print(f"Source pin: {pin_path}")
-    print(f"Model: {model.model_title} ({model.quant_tag})")
-    print(f"Collaborators: {model.collaborators}")
-    print(f"Hero: {model.hero_speed} tok/s ({model.hero_badge})")
-    print(f"Badge: {model.status_badge}")
-    for tier in model.tiers:
-        print(f"  - {tier.title}: {tier.headline} {tier.unit} | {tier.line1} | {tier.line2}")
+    print(f"Model: {model.model_title}")
+    print(f"Hero: {model.hero_speed} {model.hero_unit} ({model.hero_pill_label})")
+    for card in model.cards:
+        print(f"  - {card.key}: {card.headline} | {card.subline}")
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Deterministically render assets/preview-banner.png from ENGINE_PIN.json."
+        description="Deterministically update assets/preview-banner.png from ENGINE_PIN.json (Ultraviolet layout)."
     )
     parser.add_argument(
         "--pin",
@@ -875,12 +500,7 @@ def main(argv: list[str] | None = None) -> int:
         "--backdrop",
         type=Path,
         default=DEFAULT_BACKDROP,
-        help="Optional 1280x640 backdrop PNG for the right-side 3D crystal artwork.",
-    )
-    parser.add_argument(
-        "--no-backdrop",
-        action="store_true",
-        help="Render using the pure-Cairo vector crystal fallback without loading a backdrop PNG.",
+        help=f"Master 1280x640 Ultraviolet PNG backdrop (default: assets/{DEFAULT_BACKDROP.name}).",
     )
     parser.add_argument(
         "--check",
@@ -890,8 +510,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     model = parse_engine_pin(args.pin)
-    backdrop = None if args.no_backdrop else args.backdrop
-    rendered = render_banner_bytes(model, backdrop)
+    rendered = render_banner_bytes(model, args.backdrop)
     rendered_sha = hashlib.sha256(rendered).hexdigest()
 
     if args.check:
@@ -916,4 +535,4 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())
