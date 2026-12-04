@@ -2,7 +2,150 @@
 
 **Equal Collaborators:** **Lasse ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`)** & **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / `@niklaslenz_ai`)**
 
-Reproducible, stock-clock, bit-exact greedy parity-verified recipes for serving **Qwen4-35B-A3B NVFP4** on **Basalt** across five NVIDIA Blackwell tiers — from a 16 GB consumer card (`RTX 5060 Ti`) and 32 GB workstation/flagship GPUs (`RTX PRO 4500`, `RTX 5090`) to 96 GB workstation (`RTX PRO 6000`) and 121 GiB unified-memory Arm64 (`DGX Spark GB10`).
+Reproducible, stock-clock, bit-exact greedy parity-verified recipes for serving **Qwen4-35B-A3B NVFP4** on **Basalt** across NVIDIA Blackwell GPUs — from 16 GB consumer cards (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 24–32 GB workstation/flagship GPUs (`RTX 5090`, `RTX PRO 4000/4500/5000`) to 96 GB workstations (`RTX PRO 6000`) and 121 GiB unified-memory Arm64 (`DGX Spark GB10`).
+
+---
+
+## Supported CUDA Hardware (Wide NVIDIA Blackwell Coverage)
+
+| Hardware Tier | Supported GPUs / Platforms | Public `Maxrio9/basalt` Branch | `tools/start.sh` Tier | Recommended Setup |
+|---|---|---|---|---|
+| **16 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5060 Ti 16 GB, RTX 5070 Ti 16 GB, RTX 5080 16 GB | [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) (`9e738488`) | `--tier 16gb` | `--mmap-experts --ple-io direct --kv int8 --kv-resident 0`, built-in MTP (`--spec 8`), `128K+` context |
+| **24–32 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5090 32 GB, RTX PRO 4000 / 4500 / 5000 Blackwell | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) (`8e28b41e`) | `--tier 32gb-5090` or `--tier 32gb-pro4500` | All `10,240/10,240` experts resident + DFlash2 (`--ple-io direct --kv int8`), up to **512K** context on 32 GB |
+| **48–96 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX PRO 6000 Blackwell 96 GB | [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) (`66b9a36b`) | `--tier 96gb` | Full residency + RAM PLE (`--ple-io ram --kv fp16`) + DFlash2, high concurrency (`c=8`) |
+| **Unified-Memory Arm64 & Windows-on-Arm (`sm_121`)** | NVIDIA DGX Spark GB10 121 GiB; RTX Spark / N1X laptops (source build) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) (`00ca40e3`) | `--tier spark` | Zero-copy `--ple-io mapped` + full-graph DFlash2, `128K+` context at `<=44 W` |
+| **Multi-GPU Blackwell** | 2+ Blackwell GPUs (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) | Add `-- --gpu 0,1 --gpu-mode peer` | Peer expert tiering across multiple GPUs |
+
+> [!IMPORTANT]
+> **Requirement:** Basalt is built specifically for **NVIDIA Blackwell (`sm_120` / `sm_121`) + CUDA Toolkit 13.0+** (CMake 3.24+, Ninja, GCC 13+ on Linux or VS 2022 on Windows, Python 3.10+). Pre-Blackwell Ampere, Ada, and Hopper GPUs are not supported by Basalt.
+
+---
+
+## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
+
+Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch, downloads & converts the weights, launches the server, and runs a live smoke test:
+
+```text
+Set up and run Qwen4-35B-A3B NVFP4 on Basalt locally using https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.
+Follow every step in order and stop immediately with the exact error if any preflight or check fails — do NOT guess or improvise workarounds.
+
+Safety guardrails (strict):
+- NEVER modify system NVIDIA drivers or the CUDA toolkit.
+- NEVER run sudo without asking me first.
+- NEVER kill unrelated GPU processes.
+- Keep all files inside a clean workspace directory (e.g. ./qwen4-basalt).
+
+Step 1 — Hardware, CUDA & disk preflight (run first):
+- Run:
+  nvidia-smi --query-gpu=name,compute_cap,memory.total --format=csv,noheader
+  nvcc --version
+  cmake --version
+  df -h .
+  free -h
+- If compute_cap < 12.0 or CUDA < 13.0, STOP immediately and explain that Basalt requires an NVIDIA Blackwell GPU (sm_120 / sm_121) and CUDA 13.0+.
+- Verify >= 70 GB free disk space (or >= 45 GB if I approve deleting the raw safetensors after conversion), and >= 24 GB host RAM for 16 GB offload tiers. If insufficient, STOP and ask me before downloading.
+
+Step 2 — Auto-select the exact branch, CUDA arch, and launcher tier:
+- compute_cap 12.1 (DGX Spark GB10 / N1X): branch=qwen4-nvfp4-gb10, arch=121, tier=spark, need_dflash2=yes
+- compute_cap 12.0 and VRAM >= 80 GB (RTX PRO 6000): branch=qwen4-nvfp4-pro6000, arch=120, tier=96gb, need_dflash2=yes
+- compute_cap 12.0 and VRAM 28-48 GB (RTX 5090 / PRO 4500 / PRO 5000): branch=qwen4-nvfp4, arch=120, tier=32gb-5090 (use tier=32gb-pro4500 if this GPU is driving an active desktop display), need_dflash2=yes
+- compute_cap 12.0 and VRAM 15-24 GB (RTX 5060 Ti / 5070 Ti / 5080): branch=qwen4-nvfp4-opt-candidates, arch=120, tier=16gb, need_dflash2=no
+
+Step 3 — Clone & build Maxrio9/basalt:
+- git clone -b <branch> https://github.com/Maxrio9/basalt.git
+- cd basalt
+- Install Python deps in a venv (pip install -r requirements.txt huggingface_hub)
+- Configure & build:
+  cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=<arch> -DBASALT_MODELS=qwen4exp
+  cmake --build build --target basalt -j "$(nproc --ignore=2)"
+- Verify bin/basalt exists and bin/basalt --help exits 0.
+
+Step 4 — Download & convert weights (skip any file already present on disk):
+- Download RadixArk/Qwen4-35B-A3B-NVFP4 into ./models/RadixArk--Qwen4-35B-A3B-NVFP4 using huggingface-cli / hf download.
+- If need_dflash2=yes, also download RadixArk/Qwen4-35B-A3B-Dflash2 (~754 MiB) into ./models/RadixArk--Qwen4-35B-A3B-Dflash2.
+- If ./models/Qwen4-35B-A3B-NVFP4.basalt does not exist yet, convert it from inside the basalt repo:
+  python3 tools/convert/convert.py \
+    --checkpoint ./models/RadixArk--Qwen4-35B-A3B-NVFP4 \
+    --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
+    --workers "$(nproc --ignore=2)" --force
+- Verify ./models/Qwen4-35B-A3B-NVFP4.basalt exists and is ~42 GiB.
+
+Step 5 — Clone recipes, dry-run, launch & smoke test:
+- git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
+- Run dry-run first and inspect the resolved command:
+  ./Qwen4-Basalt-NVFP4/tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt [--dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2] --host 127.0.0.1 --port 8080 --dry-run
+- Start the server on 127.0.0.1:8080, poll http://127.0.0.1:8080/v1/models until ready, then send a real /v1/chat/completions smoke test ("Write a 2-sentence summary of why NVFP4 works well on NVIDIA Blackwell.").
+- Report back: measured decode tok/s, GPU VRAM used (nvidia-smi), live API URL (http://127.0.0.1:8080/v1), and the exact one-line restart command.
+```
+
+---
+
+## 4-Step Manual Install, Download & Run
+
+### 1. Build Basalt
+
+Requires **CUDA Toolkit 13.0+**, CMake `>= 3.24`, Ninja, GCC 13+ (Linux) or VS 2022 (Windows), and Python 3.10+.
+
+```bash
+# Pick the branch for your GPU:
+#   RTX 5090 / RTX PRO 4500 (sm_120): -b qwen4-nvfp4            -DCMAKE_CUDA_ARCHITECTURES=120
+#   RTX PRO 6000 96 GB (sm_120):      -b qwen4-nvfp4-pro6000    -DCMAKE_CUDA_ARCHITECTURES=120
+#   DGX Spark GB10 (sm_121):          -b qwen4-nvfp4-gb10       -DCMAKE_CUDA_ARCHITECTURES=121
+#   RTX 5060 Ti 16 GB (sm_120):       -b qwen4-nvfp4-opt-candidates -DCMAKE_CUDA_ARCHITECTURES=120
+
+git clone -b qwen4-nvfp4 https://github.com/Maxrio9/basalt.git
+cd basalt
+pip install -r requirements.txt huggingface_hub
+cmake -S . -B build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=120 \
+  -DBASALT_MODELS=qwen4exp
+cmake --build build --target basalt -j "$(nproc --ignore=2)"
+# Output binary: bin/basalt
+```
+
+### 2. Download Weights
+
+```bash
+hf download RadixArk/Qwen4-35B-A3B-NVFP4 --local-dir ./models/RadixArk--Qwen4-35B-A3B-NVFP4
+
+# For 32 GB / 96 GB / DGX Spark tiers (DFlash2 drafter, ~754 MiB):
+hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ./models/RadixArk--Qwen4-35B-A3B-Dflash2
+```
+
+### 3. Convert to `.basalt`
+
+Run from the `basalt` repo root (standalone Qwen4-MoE NVFP4 conversion — no base `.basalt` pack required; produces a `~42 GiB` file):
+
+```bash
+python3 tools/convert/convert.py \
+  --checkpoint ./models/RadixArk--Qwen4-35B-A3B-NVFP4 \
+  --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
+  --workers "$(nproc --ignore=2)" --force
+```
+
+### 4. Launch & Smoke Test
+
+```bash
+git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
+
+# Preview the exact command first (--dry-run), then remove --dry-run to serve on 127.0.0.1:8080:
+./Qwen4-Basalt-NVFP4/tools/start.sh \
+  --tier 32gb-5090 \
+  --basalt-bin ./bin/basalt \
+  --model ./models/Qwen4-35B-A3B-NVFP4.basalt \
+  --dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2 \
+  --host 127.0.0.1 --port 8080 --dry-run
+```
+
+Verify the running OpenAI-compatible server:
+
+```bash
+curl -s http://127.0.0.1:8080/v1/models
+curl -s http://127.0.0.1:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"Qwen4-35B-A3B-NVFP4","messages":[{"role":"user","content":"Hello! Reply in one sentence."}],"max_tokens":64}'
+```
 
 ---
 
@@ -37,44 +180,13 @@ This work builds directly on the open-source ecosystem and would not exist witho
   - `57b47a91` / `053c9b92` — MTP draft vocabulary support
   - Upstream tiktoken tokenizer, vision, and chat protocol support
 - **[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)** — base model architecture and weights
+- **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — NVFP4 ModelOpt checkpoint
 - **[`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)** — DFlash2 speculative drafter weights (`754 MiB`)
 - **Public engine fork ([`Maxrio9/basalt`](https://github.com/Maxrio9/basalt)):**
   - [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`8e28b41e`](https://github.com/Maxrio9/basalt/commit/8e28b41efd3ec84ef41bb6021ce8e6968640b859)) — primary `sm_120` DFlash2 champion (RTX 5090 & RTX PRO 4500)
   - [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) ([`66b9a36b`](https://github.com/Maxrio9/basalt/commit/66b9a36b0a99a67eab892b5ebb6312f1de739c0c)) — RTX PRO 6000 96 GB `fp16` champion
   - [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`00ca40e3`](https://github.com/Maxrio9/basalt/commit/00ca40e3284a2ac154be54e4372f59e453b245ce)) — DGX Spark GB10 `sm_121` champion
   - [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) ([`9e738488`](https://github.com/Maxrio9/basalt/commit/9e73848824f1dee1f1fdd4bbc0feed39036e488d)) — pinned parity control & 16 GB RTX 5060 Ti MTP recipe
-
----
-
-## Quick Start (`tools/start.sh`)
-
-Use [`tools/start.sh`](tools/start.sh) to launch with verified per-card flags (use `--dry-run` first to inspect the exact command):
-
-```bash
-# RTX 5090 32 GB (direct PLE + INT8 KV + DFlash2)
-./tools/start.sh --tier 32gb-5090 \
-  --model /path/to/Qwen4-35B-A3B-NVFP4.basalt \
-  --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2
-
-# RTX PRO 6000 96 GB (RAM PLE + FP16 KV + DFlash2)
-./tools/start.sh --tier 96gb \
-  --model /path/to/Qwen4-35B-A3B-NVFP4.basalt \
-  --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2
-
-# RTX PRO 4500 32 GB Workstation (direct PLE + INT8 KV + DFlash2, desktop VRAM reserve)
-./tools/start.sh --tier 32gb-pro4500 \
-  --model /path/to/Qwen4-35B-A3B-NVFP4.basalt \
-  --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2
-
-# DGX Spark GB10 121 GiB (zero-copy mapped PLE + full-graph DFlash2)
-./tools/start.sh --tier spark \
-  --model /path/to/Qwen4-35B-A3B-NVFP4.basalt \
-  --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2
-
-# RTX 5060 Ti 16 GB (direct PLE + INT8 KV + mmap experts + built-in MTP)
-./tools/start.sh --tier 16gb \
-  --model /path/to/Qwen4-35B-A3B-NVFP4.basalt
-```
 
 ---
 
@@ -85,7 +197,8 @@ Use [`tools/start.sh`](tools/start.sh) to launch with verified per-card flags (u
 **8K / 64K unified low-VRAM (`direct + int8`, `426.25 tok/s` `c=1`, `434.22 tok/s` `c=8`):**
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
-basalt serve Qwen4-35B-A3B-NVFP4.basalt \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
   --resident-experts --kv int8 --ple-io direct \
   --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
@@ -98,7 +211,8 @@ basalt serve Qwen4-35B-A3B-NVFP4.basalt \
 
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
-basalt serve Qwen4-35B-A3B-NVFP4.basalt \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
   --resident-experts --kv fp16 --ple-io ram \
   --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
@@ -111,7 +225,8 @@ basalt serve Qwen4-35B-A3B-NVFP4.basalt \
 Keeps board VRAM `<= 27 GiB` so desktop sessions stay responsive while holding all `10,240/10,240` experts resident:
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
-basalt serve Qwen4-35B-A3B-NVFP4.basalt \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
   --resident-experts --kv int8 --ple-io direct \
   --vram-reserve-mib 6200 --ram-reserve-mib 4096 \
@@ -124,7 +239,8 @@ basalt serve Qwen4-35B-A3B-NVFP4.basalt \
 
 Uses zero-copy unified-memory PLE (`--ple-io mapped`) and full-graph DFlash2:
 ```bash
-basalt serve Qwen4-35B-A3B-NVFP4.basalt \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
   --ple-io mapped --expert-cache 10240 --vram-elastic \
   --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 \
@@ -138,7 +254,8 @@ basalt serve Qwen4-35B-A3B-NVFP4.basalt \
 Real 16 GB VRAM with memory-mapped partial expert residency and deterministic `--kv-resident 0`:
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
-basalt serve Qwen4-35B-A3B-NVFP4.basalt \
+bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
+  --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
   --mmap-experts --kv int8 --kv-resident 0 --ple-io direct \
   --expert-cache 6400 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 \
@@ -149,52 +266,17 @@ basalt serve Qwen4-35B-A3B-NVFP4.basalt \
 
 ---
 
-## Build Instructions
-
-Requires CUDA Toolkit 13.x (`nvcc`), CMake `>= 3.24`, Ninja, and a C++20 compiler.
-
-### Discrete Blackwell (`sm_120`, `x86_64` — RTX 5090 / PRO 4500 / PRO 6000 / 5060 Ti)
-
-```bash
-# Primary sm_120 DFlash2 champion (RTX 5090 / RTX PRO 4500): -b qwen4-nvfp4
-# RTX PRO 6000 96 GB fp16 champion:                          -b qwen4-nvfp4-pro6000
-# RTX 5060 Ti 16 GB MTP control:                             -b qwen4-nvfp4-opt-candidates
-git clone -b qwen4-nvfp4 https://github.com/Maxrio9/basalt.git
-cd basalt
-cmake -S . -B build -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CUDA_ARCHITECTURES=120 \
-  -DBASALT_MODELS=qwen4exp \
-  -DBUILD_TESTING=ON
-cmake --build build --target basalt
-```
-
-### NVIDIA DGX Spark GB10 (`sm_121`, `aarch64`)
-
-```bash
-git clone -b qwen4-nvfp4-gb10 https://github.com/Maxrio9/basalt.git
-cd basalt
-cmake -S . -B build -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CUDA_ARCHITECTURES=121 \
-  -DBASALT_MODELS=qwen4exp \
-  -DBUILD_TESTING=ON
-cmake --build build --target basalt
-```
-
----
-
 ## Benchmark & Verification Hygiene
 
 ### HTTP `--answer-room 0` Hygiene
 
-Basalt's OpenAI-compatible HTTP wrapper (`serve.server`) defaults to `--answer-room auto`. On 400-token reasoning completions with `--prompt-cache 0`, `--answer-room auto` triggers a `200`-token thinking cutoff mid-stream and forces a full `~8,392`-token re-prefill per request, distorting both TTFT and decode tok/s. Always pass **`--answer-room 0`** to `serve.server` when running HTTP benchmarks, and verify no `--decode-timing` or `--profile` instrumentation is active on timed arms.
+Basalt's OpenAI-compatible HTTP server (`bin/basalt serve` / `serve.server`) defaults to `--answer-room auto`. On 400-token reasoning completions with `--prompt-cache 0`, `--answer-room auto` triggers a `200`-token thinking cutoff mid-stream and forces a full `~8,392`-token re-prefill per request, distorting both TTFT and decode tok/s. Always pass **`--answer-room 0`** when running HTTP benchmarks, and verify no `--decode-timing` or `--profile` instrumentation is active on timed arms.
 
 ### Stock Clocks & Bit-Exact Greedy Parity Rules
 
-Every recipe promoted into this repository must satisfy:
+Every recipe promoted into this repository satisfies:
 1. **Stock factory clocks:** `0 MHz` core/memory overclock offsets, factory power limit (disclosed per card in receipts), and NVML telemetry recorded across timed arms.
-2. **Bit-exact greedy token-ID parity (`temperature = 0`):** Every promoted engine build must match **100% of raw greedy token IDs** against both pinned control `9e738488` and its own `--spec 0` plain baseline across serial (`c=1`) and concurrent (`c=4` / `c=8`) fixtures at full residency (`10,240/10,240` slots), plus deterministic low-cache checks where applicable.
+2. **Bit-exact greedy token-ID parity (`temperature = 0`):** Every promoted engine build matches **100% of raw greedy token IDs** against both pinned control `9e738488` and its own `--spec 0` plain baseline across serial (`c=1`) and concurrent (`c=4` / `c=8`) fixtures at full residency (`10,240/10,240` slots), plus deterministic low-cache checks where applicable.
 3. **Cold matched A/B/A or A/B/B/A brackets:** Candidate speedups are only promoted when they beat both flanking control legs outside run-to-run drift.
 4. **Clean-release separation:** Only reproducible configs, pinned engine references, SHA-256 checksums, and independently verified receipts belong in this repository. Private quantization internals and calibration datasets stay strictly in private lab repositories.
 
@@ -204,6 +286,6 @@ Every recipe promoted into this repository must satisfy:
 
 - [`configs/`](configs/) — Per-card TOML/shell launch presets and expert profile (`configs/profiles/qwen4exp-40x256.prof`)
 - [`receipts/`](receipts/) — Verified speed receipts, greedy parity IDs, and NVML telemetry per card
-- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher
+- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`)
 - [`patches/`](patches/) — Pointers to upstream [`jesdga95/basalt`](https://github.com/jesdga95/basalt) and [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) commits
 - [`gate_pass.json`](gate_pass.json) — Machine-readable verification gate manifest for `promote_release.py`

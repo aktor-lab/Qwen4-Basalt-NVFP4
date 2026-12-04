@@ -10,8 +10,13 @@ REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 TIER=""
 MODEL="${QWEN4_MODEL:-}"
 DRAFTER="${QWEN4_DFLASH2:-}"
-BASALT_BIN="${BASALT_BIN:-basalt}"
-SERVE_CMD="${BASALT_SERVE_CMD:-}"
+if [[ -z "${BASALT_BIN:-}" ]]; then
+    if [[ -x "./bin/basalt" ]]; then
+        BASALT_BIN="./bin/basalt"
+    else
+        BASALT_BIN="bin/basalt"
+    fi
+fi
 PROFILE="${QWEN4_EXPERT_PROFILE:-$REPO_ROOT/configs/profiles/qwen4exp-40x256.prof}"
 CONTEXT=""
 MAX_RUNNING=""
@@ -39,7 +44,7 @@ Options:
   --tier <name>          Hardware tier (required)
   --model <file>         Path to Qwen4-35B-A3B-NVFP4.basalt (or env QWEN4_MODEL)
   --dflash2 <dir>        Path to RadixArk/Qwen4-35B-A3B-Dflash2 (or env QWEN4_DFLASH2)
-  --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN or 'basalt')
+  --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN or 'bin/basalt')
   --profile <file>       Path to qwen4exp-40x256.prof (default: configs/profiles/qwen4exp-40x256.prof)
   --mode <mode>          Override speculative mode: dflash2 | mtp | plain
   --context <tokens>     Override --max-context (e.g. 8704, 33280, 65536, 131072, 524288)
@@ -249,7 +254,7 @@ case "$MODE" in
         ;;
 esac
 
-CMD=("$BASALT_BIN" serve "$MODEL" "${ARGS[@]}" "${EXTRA_ARGS[@]}")
+CMD=("$BASALT_BIN" serve --model "$MODEL" --host "$HOST" --port "$PORT" "${ARGS[@]}" "${EXTRA_ARGS[@]}")
 
 if (( DRY_RUN )); then
     printf 'CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=%s' "$GPU_INDEX"
