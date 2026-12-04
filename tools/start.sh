@@ -34,10 +34,10 @@ usage() {
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
 Tiers:
-  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts, built-in MTP (--spec 8)
+  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (6fea4593: 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (Wave-8 6bd4e414; df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 6bd4e414; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
-  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (df2_max_t=40; 494.80 c=1 / 1,144.43 c=8 decode) or --mode mtp (1,185.57 c=8 decode, -626 MiB), direct PLE + INT8 KV (Wave-8 6bd4e414)
+  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0; 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 / 2,114.45 c=64 decode) or --mode mtp, direct PLE + INT8 KV (Wave-8 + main 6fea4593)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
 
 Options:
@@ -105,11 +105,20 @@ case "$TIER" in
         : "${MAX_RUNNING:=1}"
         : "${PLE_IO:=direct}"
         : "${KV_FMT:=int8}"
-        if [[ "$MODE" == "dflash2" ]]; then
-            echo "Warning: DFlash2 on 16 GB partial residency is currently on experimental hold; use --mode mtp or --mode plain for verified parity." >&2
+        if [[ "$MODE" == "dflash2" ]] && (( CONTEXT > 8704 )); then
+            echo "Warning: 16 GB DFlash2 is verified at 8K only (6fea4593); use --mode mtp for 32K-128K context." >&2
         fi
         EXPERT_CACHE=6400
-        if [[ "$MODE" == "plain" ]]; then
+        if [[ "$MODE" == "dflash2" ]]; then
+            # 6fea4593 8K receipt slots: c=1 6300, c=4 6200, c=8 5600.
+            if (( MAX_RUNNING <= 1 )); then
+                EXPERT_CACHE=6300
+            elif (( MAX_RUNNING <= 4 )); then
+                EXPERT_CACHE=6200
+            else
+                EXPERT_CACHE=5600
+            fi
+        elif [[ "$MODE" == "plain" ]]; then
             EXPERT_CACHE=7000
         elif (( CONTEXT >= 131072 )); then
             EXPERT_CACHE=5700
@@ -230,7 +239,8 @@ case "$MODE" in
     mtp)
         ARGS+=(--spec 8)
         if [[ "$TIER" == "96gb" ]]; then
-            ARGS+=(--drafter mtp)
+            # 6fea4593 MTP bracket: 481.31 c=1 / 1,174.87 c=8 decode (23,032 MiB).
+            ARGS+=(--drafter mtp --exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0")
         fi
         ;;
     dflash2)
@@ -255,10 +265,15 @@ case "$MODE" in
                 fi
                 ;;
             96gb)
-                # Wave-8 champion (6bd4e414) on official #1263 pack:
-                #   DFlash2 (df2_max_t=40): 494.80 c=1 (+6.05%) / 889.09 c=4 / 1,144.43 c=8 decode (23,658 MiB).
-                #   MTP (--mode mtp):       481.23 c=1 / 1,185.57 c=8 decode (23,032 MiB, -626 MiB).
-                ARGS+=(--exp "df2_max_t=40")
+                # Wave-8 + basalt main (9de6226b) champion (6fea4593) on official #1263 pack, Tier-3 cold ABBA:
+                #   DFlash2 decode: 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 (23,126 MiB);
+                #   c=32 1,707.09 / c=64 2,114.45 with --max-running 64 --context 16384 (37,306 MiB, 0 OOMs).
+                ARGS+=(--exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0")
+                ;;
+            16gb)
+                # Wave-8 + basalt main (9de6226b) champion (6fea4593), 8K partial residency:
+                #   127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode (384/384 solo + zero_slot parity).
+                ARGS+=(--exp "df2_max_t=8,a3b_down_stream_min=65")
                 ;;
             32gb-pro4500)
                 # Wave-8 champion (6bd4e414): 358.30 8K c=1 (354.73 pooled), 523.00 8K c=4 agg, 356.69 32K c=1.

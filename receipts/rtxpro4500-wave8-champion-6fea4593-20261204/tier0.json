@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "cuda_units": 115,
+    "functions": 4059,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20456,
+    "spill_stores_bytes": 37008,
+    "spill_loads_bytes": 83104
+  },
+  "candidate": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20456,
+    "spill_stores_bytes": 37008,
+    "spill_loads_bytes": 83104
+  },
+  "candidate_added_records": [],
+  "candidate_removed_records": [],
+  "candidate_missing_units": [
+    "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dflash2_tap.cu.o"
+  ],
+  "new_or_increased_stack_spill_records": [],
+  "max_static_smem_limit_bytes": 101376,
+  "passed": true,
+  "reference_ptxas_sha256": "09c0a3ff9411ccf915e98c743a34e1b8cee2951177740f659cc28e436ba1cdb0",
+  "candidate_ptxas_sha256": "f3faee3d42a9b65d0486b452ec36818e436410e7456da7343e1d7c3745888041",
+  "fp4_dense_dynamic_smem_bytes": {
+    "kBT16": 34688,
+    "kBT64": 46464,
+    "kBT256": 93312
+  }
+}

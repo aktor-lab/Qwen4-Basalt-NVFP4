@@ -42,7 +42,7 @@
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+        "commit_sha": "6fea45931921c69e71ea48935dcafc3044f28420",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -51,7 +51,8 @@
         "cards": [
           "RTX PRO 6000 Blackwell 96 GB"
         ],
-        "speculative_mode": "dflash2"
+        "speculative_mode": "dflash2",
+        "upstream_base": "jesdga95/basalt main (9de6226b)"
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
@@ -68,7 +69,7 @@
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+        "commit_sha": "6fea45931921c69e71ea48935dcafc3044f28420",
         "cuda_cc": "120",
         "vram_tier": "16gb",
         "launcher_tiers": [
@@ -79,7 +80,13 @@
           "RTX 5070 Ti 16 GB",
           "RTX 5080 16 GB"
         ],
-        "speculative_mode": "mtp"
+        "speculative_mode": "mtp",
+        "upstream_base": "jesdga95/basalt main (9de6226b)",
+        "speculative_modes_verified": [
+          "mtp",
+          "dflash2"
+        ],
+        "dflash2_context_verified": "8K (c=1,4,8)"
       }
     },
     "architectures": {
@@ -177,31 +184,46 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+        "commit_sha": "6fea45931921c69e71ea48935dcafc3044f28420",
+        "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
+        "power_limit_w": 600,
         "official_pack": "jesdga/Qwen4-35B-A3B-Basalt (sha256: 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625)",
-        "c1_8k_dflash2_tok_s": 330.42,
-        "c1_8k_decode_tok_s": 494.8,
-        "c1_8k_decode_delta_vs_40b5_pct": 6.05,
-        "c4_8k_e2e_agg_tok_s": 461.19,
-        "c4_8k_decode_agg_tok_s": 889.09,
-        "c8_8k_dflash2_e2e_agg_tok_s": 528.34,
-        "c8_8k_dflash2_decode_agg_tok_s": 1144.43,
-        "c1_8k_mtp_e2e_tok_s": 324.52,
-        "c1_8k_mtp_decode_tok_s": 481.23,
-        "c8_8k_agg_tok_s": 544.49,
-        "c8_8k_e2e_agg_tok_s": 544.49,
-        "c8_8k_decode_agg_tok_s": 1185.57,
-        "c8_8k_decode_peak_mode": "mtp",
-        "peak_vram_mib_8k": 23658,
-        "peak_vram_mib_8k_dflash2": 23658,
+        "c1_8k_dflash2_tok_s": 329.32,
+        "c1_8k_decode_tok_s": 493.03,
+        "c4_8k_e2e_agg_tok_s": 485.78,
+        "c4_8k_decode_agg_tok_s": 957.52,
+        "c4_8k_decode_delta_vs_df2_max_t40_pct": 7.7,
+        "c8_8k_dflash2_e2e_agg_tok_s": 551.71,
+        "c8_8k_dflash2_decode_agg_tok_s": 1215.4,
+        "c8_8k_e2e_agg_tok_s": 551.71,
+        "c8_8k_decode_agg_tok_s": 1215.4,
+        "c8_8k_decode_delta_vs_df2_max_t40_pct": 6.2,
+        "c8_8k_decode_peak_mode": "dflash2",
+        "c32_16k_dflash2_e2e_agg_tok_s": 624.63,
+        "c32_16k_dflash2_decode_agg_tok_s": 1707.09,
+        "c64_16k_dflash2_e2e_agg_tok_s": 678.53,
+        "c64_16k_dflash2_decode_agg_tok_s": 2114.45,
+        "c64_ooms": 0,
+        "c1_8k_mtp_e2e_tok_s": 323.24,
+        "c1_8k_mtp_decode_tok_s": 481.31,
+        "c4_8k_mtp_e2e_agg_tok_s": 438.61,
+        "c4_8k_mtp_decode_agg_tok_s": 783.93,
+        "c8_8k_mtp_e2e_agg_tok_s": 539.74,
+        "c8_8k_mtp_decode_agg_tok_s": 1174.87,
+        "peak_vram_mib_8k": 23126,
+        "peak_vram_mib_8k_dflash2": 23126,
         "peak_vram_mib_8k_mtp": 23032,
-        "peak_vram_gib_8k": 23.1,
-        "flags": "--ple-io direct --kv int8 --spec 8 --dflash2 <DF2> --exp df2_max_t=40",
-        "flags_mtp": "--ple-io direct --kv int8 --spec 8 --drafter mtp",
-        "greedy_parity": "1024/1024 exact parity across spec=0, --drafter mtp, and --dflash2 (df2_max_t=40) vs 40b560297b (--spec 0) on official #1263 pack",
-        "receipt_path": "receipts/rtxpro6000-official1263-wave8-6bd4e414-20261204/RESULTS.md",
-        "previous_receipt_path": "receipts/rtxpro6000-rebase1263-tier3-20261204/RESULTS.md"
+        "peak_vram_mib_c64": 37306,
+        "peak_vram_gib_8k": 22.6,
+        "peak_vram_gib_c64": 36.4,
+        "flags": "--kv int8 --ple-io direct --spec 8 --dflash2 <DF2> --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
+        "flags_mtp": "--kv int8 --ple-io direct --spec 8 --drafter mtp --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
+        "flags_high_concurrency": "--max-running 64 --max-context 16384 (same --exp)",
+        "greedy_parity": "100% exact greedy parity (--deterministic-parity) vs 6bd4e41480 --spec 0 on official #1263 pack: 768/768 solo + consecutive pos-0 zero_slot (384/384 repeat) and 512/512 c=4 batch across spec 0, --dflash2, --drafter dflash2 --dflash2, and --drafter mtp",
+        "abba": "Tier-3 cold bracketed ABBA (A1 B1 B2 A2) vs 6bd4e41480, speed-neutral within +/-0.8% across 8 cells (c=1,4,8 DFlash2 + MTP, c=32,64 DFlash2); zero caveats",
+        "receipt_path": "receipts/rtxpro6000-official1263-wave8-champion-6fea4593-20261204/RESULTS.md",
+        "previous_receipt_path": "receipts/rtxpro6000-official1263-wave8-6bd4e414-20261204/RESULTS.md"
       },
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",
@@ -261,8 +283,29 @@
       "rtx5060ti_16gb": {
         "card": "RTX 5060 Ti 16 GB",
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+        "commit_sha": "6fea45931921c69e71ea48935dcafc3044f28420",
+        "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
+        "power_limit_w": 180,
+        "c1_8k_dflash2_decode_tok_s": 127.65,
+        "c1_8k_dflash2_e2e_tok_s": 73.86,
+        "c1_8k_dflash2_prev_decode_tok_s": 94.26,
+        "c1_8k_dflash2_delta_pct": 35.4,
+        "c4_8k_dflash2_decode_agg_tok_s": 181.43,
+        "c4_8k_dflash2_e2e_agg_tok_s": 100.37,
+        "c8_8k_dflash2_decode_agg_tok_s": 218.82,
+        "c8_8k_dflash2_e2e_agg_tok_s": 109.79,
+        "c8_8k_dflash2_prev_decode_tok_s": 145.15,
+        "c8_8k_dflash2_delta_pct": 50.8,
+        "dflash2_flags": "--kv int8 --kv-resident 0 --mmap-experts --ple-io direct --spec 8 --dflash2 <DF2> --exp df2_max_t=8,a3b_down_stream_min=65",
+        "dflash2_expert_cache_slots": {
+          "c1": 6300,
+          "c4": 6200,
+          "c8": 5600
+        },
+        "dflash2_greedy_parity": "384/384 solo + zero_slot exact (S128 & S6300, --spec 0 vs --dflash2) and 512/512 c=4 DFlash2 A/A repeatable; c=4 --spec 0 batch drift on 16 GB partial residency is pre-existing (#1263 base) and documented in the receipt",
+        "dflash2_receipt_path": "receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md",
+        "mtp_commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
         "c1_8k_mtp_tok_s": [
           82.36,
           142.69
@@ -278,7 +321,8 @@
         "c1_128k_mtp_tok_s": 103.12,
         "peak_vram_gib": 14.4,
         "greedy_parity": "384/384 plain bit-exact",
-        "receipt_path": "receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md"
+        "receipt_path": "receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md",
+        "mtp_receipt_path": "receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md"
       }
     }
   }

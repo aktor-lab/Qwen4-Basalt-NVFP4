@@ -1,0 +1,41 @@
+title = "Qwen4-35B-A3B RTX 5060 Ti 16 GB — Wave-8 + basalt main (9de6226b) Champion (6fea4593) DFlash2 8K"
+authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+engine = "https://github.com/Maxrio9/basalt"
+branch = "qwen4-nvfp4-opt-candidates"
+revision = "6fea45931921c69e71ea48935dcafc3044f28420"
+upstream = "https://github.com/jesdga95/basalt main (9de6226b) — includes the upstream 16 GB partial-residency stride fix"
+status = "verified-8k"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+dflash2_model_sha256 = "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+measured_power_limit_w = 180
+exp = "df2_max_t=8,a3b_down_stream_min=65"
+greedy_parity = "384/384 solo + zero_slot exact (--spec 0 vs --dflash2, S128 & S6300); 512/512 c=4 DFlash2 A/A repeatable"
+known_caveat = "c=4 --spec 0 batch drift on 16 GB partial residency is pre-existing (#1263 base); see receipt"
+receipt = "receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md"
+long_context_note = "For 32K-128K use the MTP recipe (configs/rtx5060ti-16gb.toml, 103.12 tok/s at 128K, <=14.4 GiB)"
+
+[presets.ctx8192_c1_df2_t8]
+input_tokens = 8192
+streams = 1
+expert_slots = 6300
+mean_decode_tps = 127.65
+mean_e2e_tps = 73.86
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6300", "--pool-workers", "8", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prefill-cpu-share", "0", "--suffix-draft", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "a3b_down_stream_min=65,df2_max_t=8"]
+
+[presets.ctx8192_c4_df2_t8]
+input_tokens = 8192
+streams = 4
+expert_slots = 6200
+mean_decode_tps = 181.43
+mean_e2e_tps = 100.37
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6200", "--pool-workers", "8", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prefill-cpu-share", "0", "--suffix-draft", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "a3b_down_stream_min=65,df2_max_t=8"]
+
+[presets.ctx8192_c8_df2_t8]
+input_tokens = 8192
+streams = 8
+expert_slots = 5600
+mean_decode_tps = 218.82
+mean_e2e_tps = 109.79
+note = "At c=8 == df2_max_t=8 DFlash2 offers 0 drafts while all 8 streams are active"
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "8", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5600", "--pool-workers", "8", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prefill-cpu-share", "0", "--suffix-draft", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "a3b_down_stream_min=65,df2_max_t=8"]

@@ -1,0 +1,63 @@
+{
+  "item": 67,
+  "queue_card": "queue/basalt-sm120/001-optbot61-16gb-bgen-det-dm-tail.json",
+  "verdict": "KEEP",
+  "collaborators": [
+    "Lasse (Maxrio9 / @lasse_ai)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "repo": "Maxrio9/basalt-lab",
+  "branch": "fix/qwen4-1263-16gb-bgen-round-group-det",
+  "commit": "7e145fe3aa5707d58eb8101a3e5d321945d6995c",
+  "parent_commit": "9876d94a979bcdd6813e82a9be7c7c91a5a21712",
+  "gpu": "brain:0 (NVIDIA GeForce RTX 5060 Ti 16 GB, sm_120, 180W)",
+  "lease_epoch": 6,
+  "worker": "brain0-optbot61-16gb-bgen-det",
+  "digests": {
+    "basalt": "2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59",
+    "dec_moe_parity": "7cd52b4e31cba22a84d623362bb294b87dcf3923e31ac58cd7966c60213e6dc8",
+    "qwen4exp_40x256_prof": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b"
+  },
+  "tier1_results": {
+    "armA_batchAA_S128": {
+      "pass": true,
+      "matched": 1536,
+      "total": 1536,
+      "round_groups": [128, 0, 0, 0],
+      "decode_misses": 624751,
+      "decode_lookups": 653760
+    },
+    "armB_dec_moe_parity_a3b": {
+      "pass": true,
+      "checks_equal": 90,
+      "checks_total": 90,
+      "widths": [1, 3, 8, 9, 12, 16]
+    },
+    "armC_batchspec_S128": {
+      "pass": true,
+      "matched": 4096,
+      "total": 4096,
+      "mtp8_round_groups": [76, 0, 0, 0],
+      "mtp8_drafts": "231/290",
+      "df2t16_round_groups": [60, 0, 0, 0],
+      "df2t16_drafts": "321/488"
+    }
+  },
+  "armD_abba_S128_ctx2048_new128": {
+    "launches_ok": 72,
+    "launches_total": 72,
+    "abba_mean_delta_pct": 20.63,
+    "abba_median_delta_pct": 18.28,
+    "warm_d2_vs_h3_mean_delta_pct": 1.37,
+    "warm_d2_vs_h3_median_delta_pct": 2.02,
+    "df2_warm_d2_vs_h3_median_delta_pct": 1.07,
+    "mtp_warm_d2_vs_h3_median_delta_pct": 3.16,
+    "df2_peak_device_tps": 122.86
+  },
+  "guardrails": {
+    "total_launches": 85,
+    "vault_diffs": 0,
+    "root_samples": 3798,
+    "min_root_free_bytes": 16457453568
+  }
+}
