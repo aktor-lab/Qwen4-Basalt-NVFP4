@@ -1,0 +1,165 @@
+{
+  "schema": "qwen4-basalt-engine-pin/2",
+  "release_status": "stamped",
+  "target_repo": "https://github.com/Maxrio9/Qwen4-Basalt-NVFP4",
+  "authors": [
+    "Lasse (@lasse_ai)",
+    "Niklas Lenz (@niklaslenz_ai)"
+  ],
+  "git_attribution": {
+    "github_handles": ["Maxrio9", "Nipale-ai"],
+    "co_authored_by_lasse": "Co-authored-by: Maxrio9 <70799635+Maxrio9@users.noreply.github.com>",
+    "co_authored_by_niklas": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>"
+  },
+  "engine": {
+    "repo_url": "https://github.com/Maxrio9/basalt.git",
+    "release_tag": "qwen4-nvfp4",
+    "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+    "cmake_models": "qwen4exp",
+    "cmake_targets": ["basalt", "basalt-probe", "basalt-plan"],
+    "pins": {
+      "qwen4-nvfp4": {
+        "branch": "qwen4-nvfp4",
+        "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+        "cuda_cc": "120",
+        "vram_tier": "24-48gb",
+        "launcher_tiers": ["32gb-5090", "32gb-pro4500"],
+        "cards": ["RTX 5090 32 GB", "RTX PRO 4000 / 4500 / 5000 Blackwell"],
+        "speculative_mode": "dflash2"
+      },
+      "qwen4-nvfp4-pro6000": {
+        "branch": "qwen4-nvfp4-pro6000",
+        "commit_sha": "66b9a36b0a99a67eab892b5ebb6312f1de739c0c",
+        "cuda_cc": "120",
+        "vram_tier": "80-96gb",
+        "launcher_tiers": ["96gb"],
+        "cards": ["RTX PRO 6000 Blackwell 96 GB"],
+        "speculative_mode": "dflash2"
+      },
+      "qwen4-nvfp4-gb10": {
+        "branch": "qwen4-nvfp4-gb10",
+        "commit_sha": "00ca40e3284a2ac154be54e4372f59e453b245ce",
+        "cuda_cc": "121",
+        "vram_tier": "unified-121gb",
+        "launcher_tiers": ["spark"],
+        "cards": ["NVIDIA DGX Spark GB10 121 GiB"],
+        "speculative_mode": "dflash2"
+      },
+      "qwen4-nvfp4-opt-candidates": {
+        "branch": "qwen4-nvfp4-opt-candidates",
+        "commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+        "cuda_cc": "120",
+        "vram_tier": "16gb",
+        "launcher_tiers": ["16gb"],
+        "cards": ["RTX 5060 Ti 16 GB", "RTX 5070 Ti 16 GB", "RTX 5080 16 GB"],
+        "speculative_mode": "mtp"
+      }
+    },
+    "architectures": {
+      "sm_120": {
+        "cuda_cc": "120",
+        "min_cuda": "13.0",
+        "tested_cuda": "13.3",
+        "cards": ["pro6000", "5090", "pro4500", "5060ti-16gb"],
+        "toolchain_note": "If system GCC is 16.x, pass CC=gcc-15 CXX=g++-15 and CMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-15."
+      },
+      "sm_121": {
+        "cuda_cc": "121",
+        "min_cuda": "13.0",
+        "tested_cuda": "13.0",
+        "cards": ["dgx-spark"],
+        "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
+      }
+    }
+  },
+  "weights": {
+    "model_id": "Qwen4-35B-A3B-NVFP4",
+    "hf_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "base_hf_repo": "Qwen/Qwen4-35B-A3B",
+    "pack_filename": "Qwen4-35B-A3B-NVFP4.basalt",
+    "dflash2_hf_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "expert_profile": {
+      "path": "configs/profiles/qwen4exp-40x256.prof",
+      "sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+      "layers": 40,
+      "experts_per_layer": 256
+    }
+  },
+  "receipts": {
+    "verified_release": {
+      "rtx5090_32gb": {
+        "card": "RTX 5090 32 GB",
+        "branch": "qwen4-nvfp4",
+        "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+        "clocks": "stock",
+        "c1_8k_dflash2_ram_int8_tok_s": 428.55,
+        "c1_8k_dflash2_direct_int8_tok_s": 426.25,
+        "native_structured_tok_s": 810.04,
+        "c4_8k_agg_tok_s": 402.20,
+        "c8_8k_agg_tok_s": 434.67,
+        "c1_64k_tok_s": 425.48,
+        "c1_512k_tok_s": 335.41,
+        "peak_vram_gib_8k": 21.3,
+        "peak_vram_gib_512k": 26.5,
+        "greedy_parity": "18/18 512/512 bit-exact",
+        "receipt_path": "receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md"
+      },
+      "rtxpro6000_96gb": {
+        "card": "RTX PRO 6000 Blackwell 96 GB",
+        "branch": "qwen4-nvfp4-pro6000",
+        "commit_sha": "66b9a36b0a99a67eab892b5ebb6312f1de739c0c",
+        "clocks": "stock",
+        "c1_8k_dflash2_tok_s": 387.86,
+        "prefill_tok_s": 19741,
+        "c4_8k_agg_tok_s": 428.7,
+        "c8_8k_agg_tok_s": [476.48, 478.33],
+        "peak_vram_gib_8k": 21.7,
+        "greedy_parity": "6/6 control + same-bin bit-exact",
+        "receipt_path": "receipts/rtxpro6000-wave3-20261204/RESULTS.md"
+      },
+      "rtxpro4500_32gb": {
+        "card": "RTX PRO 4500 Blackwell 32 GB",
+        "branch": "qwen4-nvfp4",
+        "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+        "clocks": "stock",
+        "c1_8k_dflash2_t16_tok_s": 272.21,
+        "c1_8k_dflash2_t8_tok_s": 269.51,
+        "c4_8k_decode_tok_s": 403.80,
+        "c1_32k_dflash2_tok_s": 273.81,
+        "c4_32k_decode_tok_s": 377.82,
+        "peak_vram_gib_8k": 24.6,
+        "peak_vram_gib_32k_c4": 26.3,
+        "greedy_parity": "100% bit-exact (512/512 c=1/c=4, 384/384 8K/32K)",
+        "receipt_path": "receipts/rtx-pro-4500-dflash2-wave4-20261204/README.md"
+      },
+      "dgx_spark_gb10": {
+        "card": "NVIDIA DGX Spark GB10 121 GiB",
+        "branch": "qwen4-nvfp4-gb10",
+        "commit_sha": "00ca40e3284a2ac154be54e4372f59e453b245ce",
+        "clocks": "stock",
+        "c1_8k_dflash2_tok_s": 87.92,
+        "c1_32k_dflash2_tok_s": 91.77,
+        "c1_128k_dflash2_tok_s": 79.89,
+        "c4_8k_agg_tok_s": 85.61,
+        "c8_8k_agg_tok_s": 100.24,
+        "max_power_w": 44.3,
+        "min_mem_available_gib": 57.14,
+        "greedy_parity": "6/6 bit-exact (384/384, 512/512, 1024/1024)",
+        "receipt_path": "receipts/spark1-sm121-opt-20261204/RESULTS.md"
+      },
+      "rtx5060ti_16gb": {
+        "card": "RTX 5060 Ti 16 GB",
+        "branch": "qwen4-nvfp4-opt-candidates",
+        "commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+        "clocks": "stock",
+        "c1_8k_mtp_tok_s": [82.36, 142.69],
+        "c4_8k_mtp_agg_tok_s": [128.88, 135.88],
+        "c1_32k_mtp_tok_s": [82.61, 139.20],
+        "c1_128k_mtp_tok_s": 103.12,
+        "peak_vram_gib": 14.4,
+        "greedy_parity": "384/384 plain bit-exact",
+        "receipt_path": "receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md"
+      }
+    }
+  }
+}

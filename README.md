@@ -1,3 +1,5 @@
+![Qwen4-35B-A3B NVFP4 on Basalt — Lasse (@lasse_ai) & Niklas Lenz (@niklaslenz_ai)](assets/preview-banner.png)
+
 # Qwen4-35B-A3B NVFP4 on Basalt (NVIDIA Blackwell `sm_120` & `sm_121`)
 
 **Equal Collaborators:** **Lasse ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`)** & **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / `@niklaslenz_ai`)**
@@ -60,15 +62,22 @@ Step 3 — Clone & build Maxrio9/basalt:
   cmake --build build --target basalt -j "$(nproc --ignore=2)"
 - Verify bin/basalt exists and bin/basalt --help exits 0.
 
-Step 4 — Download & convert weights (skip any file already present on disk):
-- Download RadixArk/Qwen4-35B-A3B-NVFP4 into ./models/RadixArk--Qwen4-35B-A3B-NVFP4 using huggingface-cli / hf download.
-- If need_dflash2=yes, also download RadixArk/Qwen4-35B-A3B-Dflash2 (~754 MiB) into ./models/RadixArk--Qwen4-35B-A3B-Dflash2.
-- If ./models/Qwen4-35B-A3B-NVFP4.basalt does not exist yet, convert it from inside the basalt repo:
+Step 4 — Discover existing local weights FIRST, then download/convert ONLY what is missing:
+- Before downloading anything from Hugging Face, search the machine for existing weights, drafters, or `.basalt` packs across:
+  `~/.cache/huggingface/hub`, `$HF_HOME/hub`, `~/models`, `/data`, `/mnt`, and the current directory (or ask me where my local models live).
+- Specifically check for:
+  1. An existing `Qwen4-35B-A3B-NVFP4.basalt` pack (~42 GiB) — if found, reuse it directly (skip download and conversion!).
+  2. Existing `RadixArk/Qwen4-35B-A3B-NVFP4` (or `Qwen/Qwen4-35B-A3B`) safetensors — if found locally, convert directly into `./models/Qwen4-35B-A3B-NVFP4.basalt` instead of re-downloading.
+  3. An existing `RadixArk/Qwen4-35B-A3B-Dflash2` drafter directory (~754 MiB) — if found and `need_dflash2=yes`, reuse it directly.
+- Download ONLY what is missing via `hf download` / `huggingface-cli download`:
+  - Missing NVFP4 weights (when no `.basalt` pack and no local safetensors exist): `RadixArk/Qwen4-35B-A3B-NVFP4` -> `./models/RadixArk--Qwen4-35B-A3B-NVFP4`
+  - Missing DFlash2 drafter (when `need_dflash2=yes`): `RadixArk/Qwen4-35B-A3B-Dflash2` -> `./models/RadixArk--Qwen4-35B-A3B-Dflash2`
+- If no `.basalt` pack exists yet, convert from inside the basalt repo:
   python3 tools/convert/convert.py \
-    --checkpoint ./models/RadixArk--Qwen4-35B-A3B-NVFP4 \
+    --checkpoint <local_or_downloaded_nvfp4_dir> \
     --out ./models/Qwen4-35B-A3B-NVFP4.basalt \
     --workers "$(nproc --ignore=2)" --force
-- Verify ./models/Qwen4-35B-A3B-NVFP4.basalt exists and is ~42 GiB.
+- Verify the resolved `.basalt` pack exists and is ~42 GiB.
 
 Step 5 — Clone recipes, dry-run, launch & smoke test:
 - git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
@@ -284,6 +293,9 @@ Every recipe promoted into this repository satisfies:
 
 ## Repository Layout
 
+- [`assets/`](assets/) — `1280×640` preview banners (`preview-banner.png`, `preview-banner-cat-b-ultraviolet.png`, `preview-banner-cat-a-inkling-qwen.png`)
+- [`ENGINE_PIN.json`](ENGINE_PIN.json) — Machine-readable pinned `Maxrio9/basalt` commits per Blackwell tier (`sm_120` / `sm_121`) and verified benchmark receipts
+- [`scripts/`](scripts/) — [`install.sh`](scripts/install.sh) pinned builder with per-tier SHA verification and local-weight discovery
 - [`configs/`](configs/) — Per-card TOML/shell launch presets and expert profile (`configs/profiles/qwen4exp-40x256.prof`)
 - [`receipts/`](receipts/) — Verified speed receipts, greedy parity IDs, and NVML telemetry per card
 - [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`)

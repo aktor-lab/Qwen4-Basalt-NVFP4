@@ -1,0 +1,560 @@
+#!/usr/bin/env bash
+# Qwen4-35B-A3B NVFP4 Pinned Builder & Local-Weight Discovery for Basalt
+# Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+PIN_FILE="$ROOT_DIR/ENGINE_PIN.json"
+TARGET_DIR="$ROOT_DIR/basalt"
+WEIGHTS_DIR="$ROOT_DIR/weights"
+ARCH="auto"
+TIER="auto"
+CUDA_ROOT="${CUDAToolkit_ROOT:-}"
+JOBS="$(nproc 2>/dev/null || echo 16)"
+DOWNLOAD_WEIGHTS=0
+SKIP_WEIGHTS=0
+UNSAFE_DEV_REF=""
+DRY_RUN=0
+
+usage() {
+  cat <<'EOF'
+Usage: ./scripts/install.sh [options]
+
+Clones and builds Maxrio9/basalt pinned strictly to the matching Blackwell tier
+and 40-char commit SHA recorded in ENGINE_PIN.json, then discovers existing local
+weights, DFlash2 drafters, or .basalt packs before downloading anything new.
+
+Tier-to-branch mapping (ENGINE_PIN.json):
+  sm_121 (DGX Spark GB10)          -> qwen4-nvfp4-gb10
+  sm_120 >= 80 GB (RTX PRO 6000)   -> qwen4-nvfp4-pro6000
+  sm_120 24-48 GB (5090/PRO 4500)  -> qwen4-nvfp4
+  sm_120 16 GB (5060 Ti/5070 Ti)   -> qwen4-nvfp4-opt-candidates
+
+Options:
+  --pin PATH           Path to ENGINE_PIN.json (default: ./ENGINE_PIN.json)
+  --dir PATH           Destination checkout for Basalt (default: ./basalt)
+  --weights-dir PATH   Directory for .basalt pack & downloads (default: ./weights)
+  --arch ARCH          auto | 120 (RTX 50/PRO) | 121 (DGX Spark) (default: auto)
+  --tier TIER          auto | 16gb | 32gb-5090 | 32gb-pro4500 | 96gb | spark (default: auto)
+  --cuda-root PATH     CUDA toolkit root if nvcc is not on PATH
+  --jobs N             Parallel build jobs (default: nproc)
+  --download-weights   Download missing HuggingFace weights into --weights-dir (only if not found locally)
+  --skip-weights       Skip local-weight discovery and conversion/download checks
+  --unsafe-dev REF     Bypass pin lock and checkout an unpinned branch/ref (NOT FOR RELEASE)
+  --dry-run            Print exact commands without cloning, building, or calling nvidia-smi (with --arch 120|121)
+  -h, --help           Show this help text
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --pin)
+      PIN_FILE="$2"
+      shift 2
+      ;;
+    --dir)
+      TARGET_DIR="$2"
+      shift 2
+      ;;
+    --weights-dir)
+      WEIGHTS_DIR="$2"
+      shift 2
+      ;;
+    --arch)
+      ARCH="$2"
+      shift 2
+      ;;
+    --tier)
+      TIER="$2"
+      shift 2
+      ;;
+    --cuda-root)
+      CUDA_ROOT="$2"
+      shift 2
+      ;;
+    --jobs)
+      JOBS="$2"
+      shift 2
+      ;;
+    --download-weights)
+      DOWNLOAD_WEIGHTS=1
+      shift
+      ;;
+    --skip-weights)
+      SKIP_WEIGHTS=1
+      shift
+      ;;
+    --unsafe-dev)
+      UNSAFE_DEV_REF="$2"
+      shift 2
+      ;;
+    --dry-run)
+      DRY_RUN=1
+      shift
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [[ ! -f "$PIN_FILE" ]]; then
+  echo "Error: ENGINE_PIN.json not found at $PIN_FILE" >&2
+  exit 1
+fi
+
+detect_cuda_arch() {
+  local detected=""
+  if command -v nvidia-smi >/dev/null 2>&1; then
+    local cap
+    cap="$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | head -n 1 | tr -d ' .')"
+    if [[ "$cap" == "120" || "$cap" == "121" ]]; then
+      detected="$cap"
+    fi
+  fi
+  if [[ -z "$detected" ]]; then
+    local uname_arch
+    uname_arch="$(uname -m)"
+    if [[ "$uname_arch" == "aarch64" || "$uname_arch" == "arm64" ]]; then
+      detected="121"
+    else
+      detected="120"
+    fi
+  fi
+  echo "$detected"
+}
+
+detect_gpu_vram_mib() {
+  if command -v nvidia-smi >/dev/null 2>&1; then
+    local mib
+    mib="$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits 2>/dev/null | head -n 1 | tr -dc '0-9')"
+    if [[ -n "$mib" ]]; then
+      echo "$mib"
+      return 0
+    fi
+  fi
+  echo ""
+}
+
+case "$ARCH" in
+  auto)
+    RESOLVED_ARCH="$(detect_cuda_arch)"
+    ;;
+  120|sm_120)
+    RESOLVED_ARCH="120"
+    ;;
+  121|sm_121)
+    RESOLVED_ARCH="121"
+    ;;
+  *)
+    echo "Error: invalid --arch '$ARCH' (expected auto, 120, or 121)" >&2
+    exit 1
+    ;;
+esac
+
+resolve_tier_and_branch() {
+  local tier_in="$1"
+  local arch_in="$2"
+  local dry_in="$3"
+
+  case "$tier_in" in
+    spark)
+      RESOLVED_TIER="spark"
+      PIN_KEY="qwen4-nvfp4-gb10"
+      RESOLVED_ARCH="121"
+      ;;
+    96gb)
+      RESOLVED_TIER="96gb"
+      PIN_KEY="qwen4-nvfp4-pro6000"
+      RESOLVED_ARCH="120"
+      ;;
+    32gb-5090|32gb-pro4500)
+      RESOLVED_TIER="$tier_in"
+      PIN_KEY="qwen4-nvfp4"
+      RESOLVED_ARCH="120"
+      ;;
+    16gb)
+      RESOLVED_TIER="16gb"
+      PIN_KEY="qwen4-nvfp4-opt-candidates"
+      RESOLVED_ARCH="120"
+      ;;
+    auto)
+      if [[ "$arch_in" == "121" ]]; then
+        RESOLVED_TIER="spark"
+        PIN_KEY="qwen4-nvfp4-gb10"
+      else
+        local vram_mib=""
+        if [[ "$dry_in" -eq 0 ]]; then
+          vram_mib="$(detect_gpu_vram_mib)"
+        fi
+        if [[ -n "$vram_mib" ]]; then
+          if (( vram_mib >= 80000 )); then
+            RESOLVED_TIER="96gb"
+            PIN_KEY="qwen4-nvfp4-pro6000"
+          elif (( vram_mib >= 24000 )); then
+            RESOLVED_TIER="32gb-5090"
+            PIN_KEY="qwen4-nvfp4"
+          else
+            RESOLVED_TIER="16gb"
+            PIN_KEY="qwen4-nvfp4-opt-candidates"
+          fi
+        else
+          RESOLVED_TIER="32gb-5090"
+          PIN_KEY="qwen4-nvfp4"
+        fi
+      fi
+      ;;
+    *)
+      echo "Error: invalid --tier '$tier_in' (expected auto, 16gb, 32gb-5090, 32gb-pro4500, 96gb, or spark)" >&2
+      exit 1
+      ;;
+  esac
+}
+
+resolve_tier_and_branch "$TIER" "$RESOLVED_ARCH" "$DRY_RUN"
+
+eval "$(python3 - "$PIN_FILE" "$PIN_KEY" "$UNSAFE_DEV_REF" <<'PY'
+import json
+import re
+import shlex
+import sys
+
+pin_path, pin_key, unsafe_ref = sys.argv[1], sys.argv[2], sys.argv[3]
+with open(pin_path, "r", encoding="utf-8") as fh:
+    pin = json.load(fh)
+
+eng = pin["engine"]
+weights = pin["weights"]
+pins = eng.get("pins", {})
+if pin_key not in pins:
+    sys.stderr.write(f"Error: pin key {pin_key!r} not found in {pin_path} (available: {sorted(pins)})\n")
+    sys.exit(2)
+
+selected = pins[pin_key]
+branch = str(selected["branch"]).strip()
+sha = str(selected["commit_sha"]).strip()
+spec_mode = str(selected.get("speculative_mode", "dflash2")).strip()
+repo_url = str(eng["repo_url"]).strip()
+models = str(eng.get("cmake_models", "qwen4exp")).strip()
+status = str(pin.get("release_status", "")).strip()
+
+if not unsafe_ref:
+    if status != "stamped":
+        sys.stderr.write(
+            f"Error: {pin_path} is unstamped (release_status={status!r}). Pass --unsafe-dev <ref> only for local testing.\n"
+        )
+        sys.exit(2)
+    if "{{" in branch or not branch or branch.lower() in {"main", "master", "head", "dev", "latest"}:
+        sys.stderr.write(
+            f"Error: Refusing unpinned or floating branch {branch!r}.\n"
+        )
+        sys.exit(2)
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        sys.stderr.write(
+            f"Error: pin {pin_key!r} commit_sha must be a 40-char lowercase hex SHA, got {sha!r}.\n"
+        )
+        sys.exit(2)
+
+print(f"PIN_REPO_URL={shlex.quote(repo_url)}")
+print(f"PIN_BRANCH={shlex.quote(unsafe_ref if unsafe_ref else branch)}")
+print(f"PIN_COMMIT={shlex.quote('' if unsafe_ref else sha)}")
+print(f"PIN_MODELS={shlex.quote(models)}")
+print(f"PIN_SPEC_MODE={shlex.quote(spec_mode)}")
+print(f"HF_REPO={shlex.quote(str(weights['hf_repo']))}")
+print(f"BASE_HF_REPO={shlex.quote(str(weights.get('base_hf_repo', 'Qwen/Qwen4-35B-A3B')))}")
+print(f"PACK_NAME={shlex.quote(str(weights['pack_filename']))}")
+print(f"DFLASH2_HF_REPO={shlex.quote(str(weights['dflash2_hf_repo']))}")
+PY
+)"
+
+if [[ -z "$CUDA_ROOT" ]] && ! command -v nvcc >/dev/null 2>&1; then
+  for cand in /usr/local/cuda-13.3 /usr/local/cuda-13.1 /usr/local/cuda-13.0 /usr/local/cuda "$HOME/.local/cuda-13.4"; do
+    if [[ -x "$cand/bin/nvcc" ]]; then
+      CUDA_ROOT="$cand"
+      break
+    fi
+  done
+fi
+
+CMAKE_EXTRA=()
+if command -v ninja >/dev/null 2>&1; then
+  CMAKE_EXTRA+=(-G Ninja)
+fi
+if [[ -n "$CUDA_ROOT" ]]; then
+  CMAKE_EXTRA+=(-DCUDAToolkit_ROOT="$CUDA_ROOT")
+  if [[ -x "$CUDA_ROOT/bin/nvcc" ]]; then
+    CMAKE_EXTRA+=(-DCMAKE_CUDA_COMPILER="$CUDA_ROOT/bin/nvcc")
+  fi
+fi
+
+# CUDA 13.x nvcc rejects GCC 16+; select gcc-15/g++-15 automatically when installed.
+if command -v g++ >/dev/null 2>&1; then
+  GCC_MAJOR="$(g++ -dumpversion | cut -d. -f1)"
+  if [[ "$GCC_MAJOR" -ge 16 ]] && command -v gcc-15 >/dev/null 2>&1 && command -v g++-15 >/dev/null 2>&1; then
+    CMAKE_EXTRA+=(
+      -DCMAKE_C_COMPILER="$(command -v gcc-15)"
+      -DCMAKE_CXX_COMPILER="$(command -v g++-15)"
+      -DCMAKE_CUDA_HOST_COMPILER="$(command -v g++-15)"
+    )
+  fi
+fi
+
+discover_local_assets() {
+  python3 - "$WEIGHTS_DIR" "$PACK_NAME" <<'PY'
+import os
+import pathlib
+import shlex
+import sys
+
+weights_dir = pathlib.Path(sys.argv[1]).expanduser()
+pack_name = sys.argv[2]
+
+roots_raw = [
+    weights_dir,
+    pathlib.Path(os.environ["HF_HOME"]).expanduser() / "hub" if os.environ.get("HF_HOME") else None,
+    pathlib.Path.home() / ".cache" / "huggingface" / "hub",
+    pathlib.Path.home() / "models",
+    pathlib.Path("/data"),
+    pathlib.Path("/mnt"),
+    pathlib.Path.cwd(),
+]
+
+seen = set()
+roots = []
+for r in roots_raw:
+    if r is None:
+        continue
+    try:
+        rp = r.resolve()
+    except OSError:
+        continue
+    if rp.exists() and rp.is_dir() and str(rp) not in seen:
+        seen.add(str(rp))
+        roots.append(rp)
+
+def has_safetensors(d: pathlib.Path) -> bool:
+    try:
+        return any(d.glob("*.safetensors"))
+    except OSError:
+        return False
+
+def find_pack() -> str:
+    for root in roots:
+        direct = root / pack_name
+        if direct.is_file():
+            return str(direct)
+        for cur, dirs, files in os.walk(root):
+            depth = len(pathlib.Path(cur).relative_to(root).parts)
+            if pack_name in files:
+                return str(pathlib.Path(cur) / pack_name)
+            if depth >= 3:
+                dirs[:] = []
+    return ""
+
+def find_hf_dir(patterns: list[str], require_safetensors: bool = False) -> str:
+    for root in roots:
+        for pat in patterns:
+            for candidate in sorted(root.glob(pat)):
+                if not candidate.is_dir():
+                    continue
+                if (candidate / "snapshots").is_dir():
+                    snaps = sorted((candidate / "snapshots").iterdir(), reverse=True)
+                    for s in snaps:
+                        if s.is_dir() and (not require_safetensors or has_safetensors(s)):
+                            if (s / "config.json").is_file() or has_safetensors(s):
+                                return str(s)
+                if (not require_safetensors or has_safetensors(candidate)) and (
+                    (candidate / "config.json").is_file() or has_safetensors(candidate)
+                ):
+                    return str(candidate)
+    return ""
+
+found_pack = find_pack()
+found_nvfp4 = find_hf_dir(
+    [
+        "models--RadixArk--Qwen4-35B-A3B-NVFP4",
+        "RadixArk--Qwen4-35B-A3B-NVFP4",
+        "RadixArk/Qwen4-35B-A3B-NVFP4",
+        "Qwen4-35B-A3B-NVFP4",
+        "*/RadixArk--Qwen4-35B-A3B-NVFP4",
+        "*/Qwen4-35B-A3B-NVFP4",
+    ],
+    require_safetensors=True,
+)
+found_base = find_hf_dir(
+    [
+        "models--Qwen--Qwen4-35B-A3B",
+        "Qwen--Qwen4-35B-A3B",
+        "Qwen/Qwen4-35B-A3B",
+        "Qwen4-35B-A3B",
+        "*/Qwen--Qwen4-35B-A3B",
+        "*/Qwen4-35B-A3B",
+    ],
+    require_safetensors=True,
+)
+found_dflash2 = find_hf_dir(
+    [
+        "models--RadixArk--Qwen4-35B-A3B-Dflash2",
+        "RadixArk--Qwen4-35B-A3B-Dflash2",
+        "RadixArk/Qwen4-35B-A3B-Dflash2",
+        "Qwen4-35B-A3B-Dflash2",
+        "*/RadixArk--Qwen4-35B-A3B-Dflash2",
+        "*/Qwen4-35B-A3B-Dflash2",
+    ],
+    require_safetensors=False,
+)
+
+print(f"DISCOVERED_PACK={shlex.quote(found_pack)}")
+print(f"DISCOVERED_NVFP4={shlex.quote(found_nvfp4)}")
+print(f"DISCOVERED_BASE={shlex.quote(found_base)}")
+print(f"DISCOVERED_DFLASH2={shlex.quote(found_dflash2)}")
+PY
+}
+
+cat <<EOF
+[install] Repo:        $PIN_REPO_URL
+[install] Tier / Pin:  $RESOLVED_TIER -> $PIN_BRANCH ${PIN_COMMIT:+($PIN_COMMIT)}
+[install] Target dir:  $TARGET_DIR
+[install] CUDA CC:     sm_$RESOLVED_ARCH (-DCMAKE_CUDA_ARCHITECTURES=$RESOLVED_ARCH -DBASALT_CUDA_CC=$RESOLVED_ARCH)
+[install] Models:      $PIN_MODELS
+[install] Weights dir: $WEIGHTS_DIR
+EOF
+
+if [[ -n "$UNSAFE_DEV_REF" ]]; then
+  echo "[install] WARNING: --unsafe-dev active ($UNSAFE_DEV_REF); immutable SHA verification skipped."
+fi
+
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  echo "[dry-run] git clone --branch $PIN_BRANCH --depth 1 $PIN_REPO_URL $TARGET_DIR"
+  if [[ -n "$PIN_COMMIT" ]]; then
+    echo "[dry-run] git -C $TARGET_DIR rev-parse HEAD  # must equal $PIN_COMMIT"
+  fi
+  echo "[dry-run] cmake -S $TARGET_DIR -B $TARGET_DIR/build ${CMAKE_EXTRA[*]} -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=$RESOLVED_ARCH -DBASALT_CUDA_CC=$RESOLVED_ARCH -DBASALT_MODELS=$PIN_MODELS"
+  echo "[dry-run] cmake --build $TARGET_DIR/build --target basalt basalt-probe basalt-plan -j $JOBS"
+  if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
+    echo "[dry-run] Local-weight discovery roots (checked BEFORE any download):"
+    echo "[dry-run]   $WEIGHTS_DIR, \${HF_HOME}/hub, ~/.cache/huggingface/hub, ~/models, /data, /mnt, ."
+    echo "[dry-run]   Looks for: $PACK_NAME | $HF_REPO | $BASE_HF_REPO | $DFLASH2_HF_REPO"
+    echo "[dry-run]   If local safetensors found without pack: python3 $TARGET_DIR/tools/convert/convert.py --checkpoint <local_dir> --out $WEIGHTS_DIR/$PACK_NAME --workers $JOBS --force"
+    echo "[dry-run]   Only downloads missing artifacts when --download-weights is passed."
+  fi
+  echo "[dry-run] Launch: ./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $WEIGHTS_DIR/$PACK_NAME"
+  exit 0
+fi
+
+if [[ -d "$TARGET_DIR/.git" ]]; then
+  echo "[install] Fetching pinned branch $PIN_BRANCH in $TARGET_DIR..."
+  git -C "$TARGET_DIR" fetch --depth 1 origin "$PIN_BRANCH"
+  if [[ -n "$PIN_COMMIT" ]]; then
+    git -C "$TARGET_DIR" checkout -f "$PIN_COMMIT"
+  else
+    git -C "$TARGET_DIR" checkout -f FETCH_HEAD
+  fi
+else
+  if [[ -e "$TARGET_DIR" ]]; then
+    echo "Error: $TARGET_DIR exists and is not a git repo." >&2
+    exit 1
+  fi
+  git clone --branch "$PIN_BRANCH" --depth 1 "$PIN_REPO_URL" "$TARGET_DIR"
+fi
+
+if [[ -n "$PIN_COMMIT" ]]; then
+  ACTUAL_COMMIT="$(git -C "$TARGET_DIR" rev-parse HEAD)"
+  if [[ "$ACTUAL_COMMIT" != "$PIN_COMMIT" ]]; then
+    echo "Error: pinned commit mismatch! Expected $PIN_COMMIT, got $ACTUAL_COMMIT" >&2
+    exit 1
+  fi
+  echo "[install] Verified commit SHA: $ACTUAL_COMMIT"
+fi
+
+cmake -S "$TARGET_DIR" -B "$TARGET_DIR/build" \
+  "${CMAKE_EXTRA[@]}" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES="$RESOLVED_ARCH" \
+  -DBASALT_CUDA_CC="$RESOLVED_ARCH" \
+  -DBASALT_MODELS="$PIN_MODELS"
+
+cmake --build "$TARGET_DIR/build" --target basalt basalt-probe basalt-plan -j "$JOBS"
+
+mkdir -p "$WEIGHTS_DIR"
+RESOLVED_PACK="$WEIGHTS_DIR/$PACK_NAME"
+RESOLVED_DFLASH2=""
+
+if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
+  eval "$(discover_local_assets)"
+
+  if [[ -n "$DISCOVERED_PACK" ]]; then
+    RESOLVED_PACK="$DISCOVERED_PACK"
+    echo "[install] Reusing existing local .basalt pack: $RESOLVED_PACK"
+  elif [[ -n "$DISCOVERED_NVFP4" ]]; then
+    echo "[install] Reusing existing local NVFP4 checkpoint (skipping download): $DISCOVERED_NVFP4"
+    python3 "$TARGET_DIR/tools/convert/convert.py" \
+      --checkpoint "$DISCOVERED_NVFP4" \
+      --out "$RESOLVED_PACK" \
+      --workers "$JOBS" --force
+  elif [[ -n "$DISCOVERED_BASE" ]]; then
+    echo "[install] Found local base checkpoint $DISCOVERED_BASE (note: NVFP4 checkpoint $HF_REPO is recommended for direct NVFP4 pack conversion)."
+    if [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
+      HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
+      if [[ -z "$HF_CLI" ]]; then
+        echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
+        exit 1
+      fi
+      "$HF_CLI" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
+      python3 "$TARGET_DIR/tools/convert/convert.py" \
+        --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
+        --out "$RESOLVED_PACK" \
+        --workers "$JOBS" --force
+    else
+      echo "[install] Pass --download-weights to download $HF_REPO, or convert your local checkpoint manually."
+    fi
+  elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
+    HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
+    if [[ -z "$HF_CLI" ]]; then
+      echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
+      exit 1
+    fi
+    "$HF_CLI" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
+    python3 "$TARGET_DIR/tools/convert/convert.py" \
+      --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
+      --out "$RESOLVED_PACK" \
+      --workers "$JOBS" --force
+  else
+    echo "[install] No local $PACK_NAME or $HF_REPO checkpoint found."
+    echo "[install] Re-run with --download-weights or download & convert manually:"
+    echo "  hf download $HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
+    echo "  python3 $TARGET_DIR/tools/convert/convert.py --checkpoint $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 --out $RESOLVED_PACK --workers $JOBS --force"
+  fi
+
+  if [[ "$PIN_SPEC_MODE" == "dflash2" ]]; then
+    if [[ -n "$DISCOVERED_DFLASH2" ]]; then
+      RESOLVED_DFLASH2="$DISCOVERED_DFLASH2"
+      echo "[install] Reusing existing local DFlash2 drafter: $RESOLVED_DFLASH2"
+    elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
+      HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
+      if [[ -z "$HF_CLI" ]]; then
+        echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
+        exit 1
+      fi
+      RESOLVED_DFLASH2="$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-Dflash2"
+      "$HF_CLI" download "$DFLASH2_HF_REPO" --local-dir "$RESOLVED_DFLASH2"
+    else
+      echo "[install] No local DFlash2 drafter found ($DFLASH2_HF_REPO)."
+      echo "[install] Download with: hf download $DFLASH2_HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-Dflash2"
+    fi
+  fi
+fi
+
+START_CMD="./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $RESOLVED_PACK"
+if [[ -n "$RESOLVED_DFLASH2" ]]; then
+  START_CMD+=" --dflash2 $RESOLVED_DFLASH2"
+fi
+echo "[install] Ready. Launch with: $START_CMD"
