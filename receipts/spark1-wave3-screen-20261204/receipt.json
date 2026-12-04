@@ -1,0 +1,119 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai)"
+  ],
+  "credit": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>",
+  "results": {
+    "ref": {
+      "sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+      "stage1_spec0": {
+        "1": {
+          "input_ids_per_request": 8192,
+          "generated": 32,
+          "seconds": 2.604434197070077,
+          "aggregate_tok_s": 12.286737762850448
+        },
+        "8": {
+          "input_ids_per_request": 8192,
+          "generated": 251,
+          "seconds": 20.9747159848921,
+          "aggregate_tok_s": 11.966788974915945
+        }
+      },
+      "max_elastic_kv_resize_ms": 1716.4,
+      "min_memavailable_gib": 32.56489181518555,
+      "greedy_control": {
+        "s0": [
+          1206,
+          3418,
+          6278,
+          5638,
+          20459,
+          11,
+          799,
+          1902,
+          30982,
+          1881,
+          279,
+          1330,
+          23681,
+          795,
+          13976,
+          25
+        ],
+        "s8": [
+          1206,
+          3418,
+          6278,
+          5638,
+          20459,
+          11,
+          799,
+          1902,
+          30982,
+          1881,
+          279,
+          1330,
+          23681,
+          795,
+          13976,
+          25
+        ]
+      }
+    },
+    "opt2": {
+      "sha": "300a8920f161e6a4275023e2d2776c3e18e4ec98",
+      "stage1_spec0": {
+        "1": {
+          "input_ids_per_request": 8192,
+          "generated": 32,
+          "seconds": 2.6572915960568935,
+          "aggregate_tok_s": 12.042336658680671
+        }
+      },
+      "max_elastic_kv_resize_ms": 4983.7,
+      "min_memavailable_gib": 33.62081527709961,
+      "fast_gate": "incomplete at 30-second cutoff during c8, before parity",
+      "last_admitted_slot": 6,
+      "full_identity": null,
+      "low_identity": null,
+      "abba_spec0_medians": null,
+      "abba_spec8_medians": null,
+      "promotion_ready": false
+    },
+    "opt1": {
+      "sha": "a8b99131edb55e8705918013765d068f8ee12d8b",
+      "stage1_spec0": {
+        "1": {
+          "input_ids_per_request": 8192,
+          "generated": 32,
+          "seconds": 2.5898058959282935,
+          "aggregate_tok_s": 12.356138369408521
+        }
+      },
+      "max_elastic_kv_resize_ms": 6301.2,
+      "min_memavailable_gib": 34.562801361083984,
+      "fast_gate": "incomplete at 30-second cutoff during c8, before parity",
+      "last_admitted_slot": 6,
+      "full_identity": null,
+      "low_identity": null,
+      "abba_spec0_medians": null,
+      "abba_spec8_medians": null,
+      "promotion_ready": false,
+      "kernel_ctest": "Internal ctest changing into directory: <WORK_DIR>/wave3/opt1/build\nTest project <WORK_DIR>/wave3/opt1/build\n    Start 83: hc_fused_parity_a3b\n1/1 Test #83: hc_fused_parity_a3b ..............   Passed    0.70 sec\n\n100% tests passed, 0 tests failed out of 1\n\nLabel Time Summary:\ngpu    =   0.70 sec*proc (1 test)\n\nTotal Test time (real) =   0.71 sec\n"
+    }
+  },
+  "pack_sha256": "3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11",
+  "compiler": "GCC 13.3.0, nvcc 13.0.88, CMake 3.28.3",
+  "gpu": "NVIDIA GB10, sm_121, driver 595.99.02",
+  "stock_power_cap_w": null,
+  "sm_clock_range_mhz": [
+    201,
+    2197
+  ],
+  "peak_sampled_power_w": 39.87,
+  "min_memavailable_gib": 32.56489181518555,
+  "config": "../../configs/spark1-gb10-wave3-screen.toml",
+  "raw_archive_sha256": "ff0d66626254f4e38a905399835261f26f02011135778406cc2fbaf618cae64d"
+}

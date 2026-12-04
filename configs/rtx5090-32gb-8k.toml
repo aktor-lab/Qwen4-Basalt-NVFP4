@@ -1,0 +1,17 @@
+title = "Qwen4-35B-A3B RTX 5090 32 GB, tested 8192-token input"
+authors = ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"]
+engine = "https://github.com/Maxrio9/basalt"
+revision = "9e73848824f1dee1f1fdd4bbc0feed39036e488d"
+model = "Qwen4-35B-A3B-NVFP4.basalt"
+model_sha256 = "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+cuda_visible_devices = "0"
+engine_args = [
+  "--serve", "--gpu", "0", "--spec", "8", "--kv", "int8", "--max-context", "8320",
+  "--ple-io", "direct", "--resident-experts", "--prompt-cache", "0", "--max-running", "8",
+]
+tested_spec = [0, 8]
+tested_ple_io = ["direct", "ram"]
+stock_p0_clock_offsets_mhz = [0, 0]
+measured_power_limit_w = 450

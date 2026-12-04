@@ -1,0 +1,629 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "placement": {
+    "forge/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 513,
+          "gpu_read_over_pcie": 30326,
+          "total_routed": 40960,
+          "remaining_host_entries": 10121
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 455,
+          "gpu_read_over_pcie": 30371,
+          "total_routed": 40960,
+          "remaining_host_entries": 10134
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.8% (513 hits / 10634 lookups); 30326 more read by the GPU over PCIe or from another GPU (74.0% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.3% (455 hits / 10589 lookups); 30371 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)"
+      ]
+    },
+    "forge/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 551,
+          "gpu_read_over_pcie": 33805,
+          "total_routed": 45440,
+          "remaining_host_entries": 11084
+        },
+        {
+          "gpu_hits": 661,
+          "gpu_read_over_pcie": 36999,
+          "total_routed": 45120,
+          "remaining_host_entries": 7460
+        },
+        {
+          "gpu_hits": 526,
+          "gpu_read_over_pcie": 35807,
+          "total_routed": 47040,
+          "remaining_host_entries": 10707
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.7% (551 hits / 11635 lookups); 33805 more read by the GPU over PCIe or from another GPU (74.4% of all 45440 routed)",
+        "basalt serve: decode expert cache hit rate: 8.1% (661 hits / 8121 lookups); 36999 more read by the GPU over PCIe or from another GPU (82.0% of all 45120 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (526 hits / 11233 lookups); 35807 more read by the GPU over PCIe or from another GPU (76.1% of all 47040 routed)"
+      ]
+    },
+    "forge-repeat/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 513,
+          "gpu_read_over_pcie": 30326,
+          "total_routed": 40960,
+          "remaining_host_entries": 10121
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 455,
+          "gpu_read_over_pcie": 30371,
+          "total_routed": 40960,
+          "remaining_host_entries": 10134
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.8% (513 hits / 10634 lookups); 30326 more read by the GPU over PCIe or from another GPU (74.0% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.3% (455 hits / 10589 lookups); 30371 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)"
+      ]
+    },
+    "forge-repeat/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 550,
+          "gpu_read_over_pcie": 34847,
+          "total_routed": 46080,
+          "remaining_host_entries": 10683
+        },
+        {
+          "gpu_hits": 179,
+          "gpu_read_over_pcie": 14024,
+          "total_routed": 18560,
+          "remaining_host_entries": 4357
+        },
+        {
+          "gpu_hits": 513,
+          "gpu_read_over_pcie": 36794,
+          "total_routed": 48000,
+          "remaining_host_entries": 10693
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.9% (550 hits / 11233 lookups); 34847 more read by the GPU over PCIe or from another GPU (75.6% of all 46080 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (179 hits / 4536 lookups); 14024 more read by the GPU over PCIe or from another GPU (75.6% of all 18560 routed)",
+        "basalt serve: decode expert cache hit rate: 4.6% (513 hits / 11206 lookups); 36794 more read by the GPU over PCIe or from another GPU (76.7% of all 48000 routed)"
+      ]
+    },
+    "ref/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 513,
+          "gpu_read_over_pcie": 30326,
+          "total_routed": 40960,
+          "remaining_host_entries": 10121
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 455,
+          "gpu_read_over_pcie": 30371,
+          "total_routed": 40960,
+          "remaining_host_entries": 10134
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.8% (513 hits / 10634 lookups); 30326 more read by the GPU over PCIe or from another GPU (74.0% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.3% (455 hits / 10589 lookups); 30371 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)"
+      ]
+    },
+    "ref/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 550,
+          "gpu_read_over_pcie": 34847,
+          "total_routed": 46080,
+          "remaining_host_entries": 10683
+        },
+        {
+          "gpu_hits": 179,
+          "gpu_read_over_pcie": 14024,
+          "total_routed": 18560,
+          "remaining_host_entries": 4357
+        },
+        {
+          "gpu_hits": 513,
+          "gpu_read_over_pcie": 36794,
+          "total_routed": 48000,
+          "remaining_host_entries": 10693
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.9% (550 hits / 11233 lookups); 34847 more read by the GPU over PCIe or from another GPU (75.6% of all 46080 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (179 hits / 4536 lookups); 14024 more read by the GPU over PCIe or from another GPU (75.6% of all 18560 routed)",
+        "basalt serve: decode expert cache hit rate: 4.6% (513 hits / 11206 lookups); 36794 more read by the GPU over PCIe or from another GPU (76.7% of all 48000 routed)"
+      ]
+    },
+    "opt1/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 487,
+          "gpu_read_over_pcie": 30335,
+          "total_routed": 40960,
+          "remaining_host_entries": 10138
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 453,
+          "gpu_read_over_pcie": 30364,
+          "total_routed": 40960,
+          "remaining_host_entries": 10143
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (487 hits / 10625 lookups); 30335 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.3% (453 hits / 10596 lookups); 30364 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)"
+      ]
+    },
+    "opt1/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 542,
+          "gpu_read_over_pcie": 34929,
+          "total_routed": 46720,
+          "remaining_host_entries": 11249
+        },
+        {
+          "gpu_hits": 469,
+          "gpu_read_over_pcie": 34868,
+          "total_routed": 45440,
+          "remaining_host_entries": 10103
+        },
+        {
+          "gpu_hits": 501,
+          "gpu_read_over_pcie": 35389,
+          "total_routed": 45440,
+          "remaining_host_entries": 9550
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (542 hits / 11791 lookups); 34929 more read by the GPU over PCIe or from another GPU (74.8% of all 46720 routed)",
+        "basalt serve: decode expert cache hit rate: 4.4% (469 hits / 10572 lookups); 34868 more read by the GPU over PCIe or from another GPU (76.7% of all 45440 routed)",
+        "basalt serve: decode expert cache hit rate: 5.0% (501 hits / 10051 lookups); 35389 more read by the GPU over PCIe or from another GPU (77.9% of all 45440 routed)"
+      ]
+    },
+    "champ/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "champ/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 414,
+          "gpu_read_over_pcie": 34094,
+          "total_routed": 44800,
+          "remaining_host_entries": 10292
+        },
+        {
+          "gpu_hits": 505,
+          "gpu_read_over_pcie": 36337,
+          "total_routed": 47040,
+          "remaining_host_entries": 10198
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (414 hits / 10706 lookups); 34094 more read by the GPU over PCIe or from another GPU (76.1% of all 44800 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (505 hits / 10703 lookups); 36337 more read by the GPU over PCIe or from another GPU (77.2% of all 47040 routed)"
+      ]
+    },
+    "champ-repeat/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "champ-repeat/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 414,
+          "gpu_read_over_pcie": 34094,
+          "total_routed": 44800,
+          "remaining_host_entries": 10292
+        },
+        {
+          "gpu_hits": 505,
+          "gpu_read_over_pcie": 36337,
+          "total_routed": 47040,
+          "remaining_host_entries": 10198
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (414 hits / 10706 lookups); 34094 more read by the GPU over PCIe or from another GPU (76.1% of all 44800 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (505 hits / 10703 lookups); 36337 more read by the GPU over PCIe or from another GPU (77.2% of all 47040 routed)"
+      ]
+    },
+    "champ-idle/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "champ-idle/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 416,
+          "gpu_read_over_pcie": 34526,
+          "total_routed": 45440,
+          "remaining_host_entries": 10498
+        },
+        {
+          "gpu_hits": 508,
+          "gpu_read_over_pcie": 36324,
+          "total_routed": 47040,
+          "remaining_host_entries": 10208
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.8% (416 hits / 10914 lookups); 34526 more read by the GPU over PCIe or from another GPU (76.0% of all 45440 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (508 hits / 10716 lookups); 36324 more read by the GPU over PCIe or from another GPU (77.2% of all 47040 routed)"
+      ]
+    },
+    "a/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "a/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 414,
+          "gpu_read_over_pcie": 34094,
+          "total_routed": 44800,
+          "remaining_host_entries": 10292
+        },
+        {
+          "gpu_hits": 504,
+          "gpu_read_over_pcie": 36412,
+          "total_routed": 47040,
+          "remaining_host_entries": 10124
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (414 hits / 10706 lookups); 34094 more read by the GPU over PCIe or from another GPU (76.1% of all 44800 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (504 hits / 10628 lookups); 36412 more read by the GPU over PCIe or from another GPU (77.4% of all 47040 routed)"
+      ]
+    },
+    "a-repeat/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "a-repeat/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 414,
+          "gpu_read_over_pcie": 34094,
+          "total_routed": 44800,
+          "remaining_host_entries": 10292
+        },
+        {
+          "gpu_hits": 505,
+          "gpu_read_over_pcie": 36337,
+          "total_routed": 47040,
+          "remaining_host_entries": 10198
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (414 hits / 10706 lookups); 34094 more read by the GPU over PCIe or from another GPU (76.1% of all 44800 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (505 hits / 10703 lookups); 36337 more read by the GPU over PCIe or from another GPU (77.2% of all 47040 routed)"
+      ]
+    },
+    "b/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "b/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 416,
+          "gpu_read_over_pcie": 34526,
+          "total_routed": 45440,
+          "remaining_host_entries": 10498
+        },
+        {
+          "gpu_hits": 508,
+          "gpu_read_over_pcie": 36324,
+          "total_routed": 47040,
+          "remaining_host_entries": 10208
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.8% (416 hits / 10914 lookups); 34526 more read by the GPU over PCIe or from another GPU (76.0% of all 45440 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (508 hits / 10716 lookups); 36324 more read by the GPU over PCIe or from another GPU (77.2% of all 47040 routed)"
+      ]
+    },
+    "c/spec0": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 486,
+          "gpu_read_over_pcie": 30339,
+          "total_routed": 40960,
+          "remaining_host_entries": 10135
+        },
+        {
+          "gpu_hits": 413,
+          "gpu_read_over_pcie": 30400,
+          "total_routed": 40960,
+          "remaining_host_entries": 10147
+        },
+        {
+          "gpu_hits": 437,
+          "gpu_read_over_pcie": 30383,
+          "total_routed": 40960,
+          "remaining_host_entries": 10140
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 4.6% (486 hits / 10621 lookups); 30339 more read by the GPU over PCIe or from another GPU (74.1% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (413 hits / 10560 lookups); 30400 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)",
+        "basalt serve: decode expert cache hit rate: 4.1% (437 hits / 10577 lookups); 30383 more read by the GPU over PCIe or from another GPU (74.2% of all 40960 routed)"
+      ]
+    },
+    "c/spec8": {
+      "loaded_slots": 128,
+      "fixtures": [
+        {
+          "gpu_hits": 597,
+          "gpu_read_over_pcie": 36731,
+          "total_routed": 48640,
+          "remaining_host_entries": 11312
+        },
+        {
+          "gpu_hits": 412,
+          "gpu_read_over_pcie": 32921,
+          "total_routed": 43520,
+          "remaining_host_entries": 10187
+        },
+        {
+          "gpu_hits": 515,
+          "gpu_read_over_pcie": 35007,
+          "total_routed": 46080,
+          "remaining_host_entries": 10558
+        }
+      ],
+      "engine_lines": [
+        "basalt serve: decode expert cache hit rate: 5.0% (597 hits / 11909 lookups); 36731 more read by the GPU over PCIe or from another GPU (75.5% of all 48640 routed)",
+        "basalt serve: decode expert cache hit rate: 3.9% (412 hits / 10599 lookups); 32921 more read by the GPU over PCIe or from another GPU (75.6% of all 43520 routed)",
+        "basalt serve: decode expert cache hit rate: 4.7% (515 hits / 11073 lookups); 35007 more read by the GPU over PCIe or from another GPU (76.0% of all 46080 routed)"
+      ]
+    }
+  },
+  "fixture_order": [
+    "conv",
+    "struct",
+    "prose"
+  ]
+}

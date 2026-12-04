@@ -1,0 +1,378 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "commits": {
+    "forge": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+    "ref": "e0602ef47a5316e8c3d00e298ba5a8e8253bead5",
+    "opt1": "e01abc3eaf3822be9c7663c48659f4ba82fa858f",
+    "champ": "83afc1ce86bf29f9723cbe06297ab5275a141f39",
+    "a": "313db16a82b4f47af15ffe65fcb37b5c60cf85a5",
+    "b": "08779ecbcf8d8296d203741be6746fb37114c603",
+    "c": "86b55f1bd52cd73ec12e089c8a0e9422e56639f0"
+  },
+  "source_commits": {
+    "a": "14fd9f2347a6c22cd2779183eec4bdd14b4f928b",
+    "b": "8c1d00d3fd4dbaa6e4c7ebe68e7a1ba0fafb17bb",
+    "c": "8c41b59ba2b02670764e81e319608ac409664ece",
+    "champ": "d7bb18fa86c8028a2b3492f5b0c9b83116ceb333"
+  },
+  "gate_reference": {
+    "8k_c1_tok_s": 365.13,
+    "8k_c8_tok_s": 131.13
+  },
+  "gate_results": {
+    "champ": {
+      "speed": {
+        "timestamp": "2026-12-04T04:59:38.208930+00:00",
+        "host": "thinkstation",
+        "engine": "champ",
+        "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+        "quant": "nvfp4",
+        "card": "rtxpro6000",
+        "drafter": "mtp",
+        "clocks": "stock",
+        "temperature": 0.0,
+        "peak_vram_mib": 23286,
+        "theoretical_plain_ceiling_tok_s": null,
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 365.13,
+            "median_agg_tok_s": 249.46,
+            "median_ttft_s": 0.507,
+            "median_prefill_tok_s": 12274.9,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 8,
+            "median_stream_tok_s": 131.13,
+            "median_agg_tok_s": 593.34,
+            "median_ttft_s": 2.341,
+            "median_prefill_tok_s": 2660.7,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ]
+      },
+      "sampled_peak_mib": 23672,
+      "power_limits_w": [
+        600.0
+      ],
+      "native_parity_vs_champ": {
+        "0": "control",
+        "8": "control"
+      }
+    },
+    "a": {
+      "speed": {
+        "timestamp": "2026-12-04T05:00:23.219456+00:00",
+        "host": "thinkstation",
+        "engine": "a",
+        "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+        "quant": "nvfp4",
+        "card": "rtxpro6000",
+        "drafter": "mtp",
+        "clocks": "stock",
+        "temperature": 0.0,
+        "peak_vram_mib": 23266,
+        "theoretical_plain_ceiling_tok_s": null,
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 363.61,
+            "median_agg_tok_s": 249.24,
+            "median_ttft_s": 0.503,
+            "median_prefill_tok_s": 12377.2,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 8,
+            "median_stream_tok_s": 130.06,
+            "median_agg_tok_s": 588.52,
+            "median_ttft_s": 2.341,
+            "median_prefill_tok_s": 2659.9,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ]
+      },
+      "sampled_peak_mib": 23672,
+      "power_limits_w": [
+        600.0
+      ],
+      "native_parity_vs_champ": {
+        "0": "exact",
+        "8": "prose[100]"
+      },
+      "release_qualified": false,
+      "fast_gate": {
+        "schema": "qwen4-fast-gate/1",
+        "timestamp_utc": "2026-12-04T05:00:23.248797+00:00",
+        "candidate": "a",
+        "track": "basalt",
+        "dry_run": false,
+        "status": "FAIL",
+        "failed_stage": "stage2_parity",
+        "unlocks_abba_sweep": false,
+        "elapsed_s": 0.0001,
+        "stage1_perf": {
+          "passed": true,
+          "max_regression_pct": 2.0,
+          "cells": {
+            "8k_c1_tok_s": {
+              "champion": 365.13,
+              "candidate": 363.61,
+              "min_allowed": 357.8274,
+              "delta_pct": -0.416,
+              "passed": true
+            },
+            "8k_c8_tok_s": {
+              "champion": 131.13,
+              "candidate": 130.06,
+              "min_allowed": 128.5074,
+              "delta_pct": -0.816,
+              "passed": true
+            }
+          }
+        },
+        "stage2_parity": {
+          "passed": false,
+          "required_modes": [
+            "spec_0",
+            "spec_8"
+          ],
+          "checks": {
+            "spec_0": {
+              "passed": false,
+              "first_diff_offset": 10,
+              "ref_len": 2150,
+              "cand_len": 2130
+            },
+            "spec_8": {
+              "passed": false,
+              "first_diff_offset": 10,
+              "ref_len": 1994,
+              "cand_len": 2097
+            }
+          }
+        },
+        "parity_placement": "128 expert slots, RTX 5090 pre-Opt1 source 9e738488 rebuilt on ThinkStation"
+      }
+    },
+    "b": {
+      "speed": {
+        "timestamp": "2026-12-04T05:00:47.851435+00:00",
+        "host": "thinkstation",
+        "engine": "b",
+        "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+        "quant": "nvfp4",
+        "card": "rtxpro6000",
+        "drafter": "mtp",
+        "clocks": "stock",
+        "temperature": 0.0,
+        "peak_vram_mib": 23282,
+        "theoretical_plain_ceiling_tok_s": null,
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 364.14,
+            "median_agg_tok_s": 250.99,
+            "median_ttft_s": 0.494,
+            "median_prefill_tok_s": 12616.3,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 8,
+            "median_stream_tok_s": 129.73,
+            "median_agg_tok_s": 589.07,
+            "median_ttft_s": 2.347,
+            "median_prefill_tok_s": 2653.3,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ]
+      },
+      "sampled_peak_mib": 23670,
+      "power_limits_w": [
+        600.0
+      ],
+      "native_parity_vs_champ": {
+        "0": "exact",
+        "8": "struct[28], prose[0]"
+      },
+      "release_qualified": false,
+      "fast_gate": {
+        "schema": "qwen4-fast-gate/1",
+        "timestamp_utc": "2026-12-04T05:00:47.875355+00:00",
+        "candidate": "b",
+        "track": "basalt",
+        "dry_run": false,
+        "status": "FAIL",
+        "failed_stage": "stage2_parity",
+        "unlocks_abba_sweep": false,
+        "elapsed_s": 0.0001,
+        "stage1_perf": {
+          "passed": true,
+          "max_regression_pct": 2.0,
+          "cells": {
+            "8k_c1_tok_s": {
+              "champion": 365.13,
+              "candidate": 364.14,
+              "min_allowed": 357.8274,
+              "delta_pct": -0.271,
+              "passed": true
+            },
+            "8k_c8_tok_s": {
+              "champion": 131.13,
+              "candidate": 129.73,
+              "min_allowed": 128.5074,
+              "delta_pct": -1.068,
+              "passed": true
+            }
+          }
+        },
+        "stage2_parity": {
+          "passed": false,
+          "required_modes": [
+            "spec_0",
+            "spec_8"
+          ],
+          "checks": {
+            "spec_0": {
+              "passed": false,
+              "first_diff_offset": 10,
+              "ref_len": 2150,
+              "cand_len": 2130
+            },
+            "spec_8": {
+              "passed": false,
+              "first_diff_offset": 10,
+              "ref_len": 1994,
+              "cand_len": 2123
+            }
+          }
+        },
+        "parity_placement": "128 expert slots, RTX 5090 pre-Opt1 source 9e738488 rebuilt on ThinkStation"
+      }
+    },
+    "c": {
+      "speed": {
+        "timestamp": "2026-12-04T05:01:12.145979+00:00",
+        "host": "thinkstation",
+        "engine": "c",
+        "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+        "quant": "nvfp4",
+        "card": "rtxpro6000",
+        "drafter": "mtp",
+        "clocks": "stock",
+        "temperature": 0.0,
+        "peak_vram_mib": 23266,
+        "theoretical_plain_ceiling_tok_s": null,
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 361.4,
+            "median_agg_tok_s": 250.23,
+            "median_ttft_s": 0.49,
+            "median_prefill_tok_s": 12697.9,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 8,
+            "median_stream_tok_s": 132.82,
+            "median_agg_tok_s": 594.26,
+            "median_ttft_s": 2.374,
+            "median_prefill_tok_s": 2623.9,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ]
+      },
+      "sampled_peak_mib": 23672,
+      "power_limits_w": [
+        600.0
+      ],
+      "native_parity_vs_champ": {
+        "0": "exact",
+        "8": "struct[28], prose[3]"
+      },
+      "release_qualified": false,
+      "fast_gate": {
+        "schema": "qwen4-fast-gate/1",
+        "timestamp_utc": "2026-12-04T05:01:12.172952+00:00",
+        "candidate": "c",
+        "track": "basalt",
+        "dry_run": false,
+        "status": "FAIL",
+        "failed_stage": "stage2_parity",
+        "unlocks_abba_sweep": false,
+        "elapsed_s": 0.0001,
+        "stage1_perf": {
+          "passed": true,
+          "max_regression_pct": 2.0,
+          "cells": {
+            "8k_c1_tok_s": {
+              "champion": 365.13,
+              "candidate": 361.4,
+              "min_allowed": 357.8274,
+              "delta_pct": -1.022,
+              "passed": true
+            },
+            "8k_c8_tok_s": {
+              "champion": 131.13,
+              "candidate": 132.82,
+              "min_allowed": 128.5074,
+              "delta_pct": 1.289,
+              "passed": true
+            }
+          }
+        },
+        "stage2_parity": {
+          "passed": false,
+          "required_modes": [
+            "spec_0",
+            "spec_8"
+          ],
+          "checks": {
+            "spec_0": {
+              "passed": false,
+              "first_diff_offset": 10,
+              "ref_len": 2150,
+              "cand_len": 2130
+            },
+            "spec_8": {
+              "passed": false,
+              "first_diff_offset": 10,
+              "ref_len": 1994,
+              "cand_len": 2142
+            }
+          }
+        },
+        "parity_placement": "128 expert slots, RTX 5090 pre-Opt1 source 9e738488 rebuilt on ThinkStation"
+      }
+    }
+  },
+  "grouped_parity": "wide NVFP4 2048 x 512, 8 rows x top 8 of 256: 59 groups, output vs v1: rms diff / rms 0\n  us per call v1 / new: 47.3 / 48.0; 104.4 MB of weights a call: 2207 / 2173 GB/s\nnative_grouped_parity: 0 failures\n"
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "qwen4-release-gate/1",
+  "status": "PASS",
+  "updated_at": "2026-12-04T09:30:00Z",
+  "collaborators": [
+    "Lasse (Maxrio9 / @lasse_ai)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "upstream_references": [
+    "https://github.com/jesdga95/basalt",
+    "https://github.com/jesdga95/basalt/pull/1263",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2"
+  ],
+  "parity_passed": true,
+  "abba_verified": true,
+  "stock_clocks": true,
+  "checker_passed": true,
+  "verified_cards": {
+    "rtx_5090_32gb": {
+      "public_branch": "qwen4-nvfp4",
+      "public_commit": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+      "mode": "dflash2_int8_kv",
+      "c1_8k_tok_s": 428.55,
+      "c1_8k_direct_int8_tok_s": 426.25,
+      "c8_8k_agg_tok_s": 434.67,
+      "c1_64k_tok_s": 425.48,
+      "c1_512k_tok_s": 335.41,
+      "parity": "18/18 (512/512 bit-exact greedy IDs)",
+      "receipt": "receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md"
+    },
+    "rtx_pro_6000_96gb": {
+      "public_branch": "qwen4-nvfp4-pro6000",
+      "public_commit": "66b9a36b0a99a67eab892b5ebb6312f1de739c0c",
+      "mode": "dflash2_ram_fp16_kv",
+      "c1_8k_tok_s": 387.86,
+      "c8_8k_agg_tok_s": 476.48,
+      "prefill_8k_tok_s": 19741,
+      "parity": "6/6 control + same-binary bit-exact greedy IDs",
+      "receipt": "receipts/rtxpro6000-wave3-20261204/RESULTS.md"
+    },
+    "rtx_pro_4500_32gb": {
+      "public_branch": "qwen4-nvfp4",
+      "public_commit": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+      "mode": "dflash2_direct_int8_kv",
+      "c1_8k_tok_s": 272.21,
+      "c1_32k_tok_s": 273.81,
+      "c4_8k_agg_decode_tok_s": 403.80,
+      "parity": "100% bit-exact greedy IDs (512/512 c=1 & c=4, 384/384 8K/32K)",
+      "receipt": "receipts/rtx-pro-4500-dflash2-wave4-20261204/README.md"
+    },
+    "dgx_spark_gb10_121gib": {
+      "public_branch": "qwen4-nvfp4-gb10",
+      "public_commit": "00ca40e3284a2ac154be54e4372f59e453b245ce",
+      "mode": "dflash2_mapped_ple_full_graph",
+      "c1_8k_max_running_1_tok_s": 87.92,
+      "c1_8k_max_running_8_tok_s": 84.33,
+      "c8_8k_agg_tok_s": 100.24,
+      "c1_32k_tok_s": 91.77,
+      "c1_128k_tok_s": 79.89,
+      "parity": "6/6 bit-exact greedy IDs (384/384, 512/512, 1024/1024)",
+      "receipt": "receipts/spark1-sm121-opt-20261204/RESULTS.md"
+    },
+    "rtx_5060_ti_16gb": {
+      "public_branch": "qwen4-nvfp4-opt-candidates",
+      "public_commit": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+      "mode": "mtp_spec8_direct_ple_mmap_experts",
+      "c1_8k_range_tok_s": "82.36-142.69",
+      "c4_8k_agg_range_tok_s": "128.88-135.88",
+      "c1_32k_range_tok_s": "82.61-139.20",
+      "c1_128k_tok_s": 103.12,
+      "parity": "384/384 plain bit-exact greedy IDs; DFlash2 held on 16GB partial residency",
+      "receipt": "receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md"
+    }
+  }
+}

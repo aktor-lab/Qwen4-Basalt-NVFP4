@@ -1,0 +1,61 @@
+title = "Qwen4-35B-A3B RTX 5060 Ti 16 GB DFlash2 (EXPERIMENTAL HOLD)"
+authors = ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"]
+status = "experimental_hold"
+greedy_parity_passed = false
+blockers = [
+  "Greedy parity diverged vs plain at 16 GB partial residency (e128, e6300, and c4 e5600) and failed solo A/A repeatability at e128 and e6300.",
+  "4-stream batched df2_max_t=16 crashed with SIGSEGV in verify batch CPU experts on --mmap-experts across e2200-e5600."
+]
+revision = "86e1b56dcbc184d3ed40f9cf67dc6c6f75a3c7af"
+binary_sha256 = "bb85e2b1f8fa659d26071e1b8b01ace5a7d39560f28917da7fcddb11d38c91d9"
+model_sha256 = "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+dflash2_drafter = "dflash2"
+dflash2_model_sha256 = "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+dflash2_config_sha256 = "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+
+[presets.ctx8192_c1_df2_t8]
+input_tokens = 8192
+streams = 1
+df2_max_t = 8
+expert_slots = 6300
+complete_runs = 7
+min_free_gpu_mib = 1703
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6300", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "df2_max_t=8"]
+
+[presets.ctx8192_c4_df2_t8]
+input_tokens = 8192
+streams = 4
+df2_max_t = 8
+expert_slots = 5600
+complete_runs = 6
+min_free_gpu_mib = 2241
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5600", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "df2_max_t=8"]
+
+[presets.ctx32768_c1_df2_t16]
+input_tokens = 32768
+streams = 1
+df2_max_t = 16
+expert_slots = 6100
+complete_runs = 6
+min_free_gpu_mib = 1709
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6100", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "df2_max_t=16"]
+
+[presets.ctx32768_c4_df2_t8]
+input_tokens = 32768
+streams = 4
+df2_max_t = 8
+expert_slots = 5400
+complete_runs = 6
+min_free_gpu_mib = 1419
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5400", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "df2_max_t=8"]
+
+[presets.ctx131072_c1_df2_t16]
+input_tokens = 131072
+streams = 1
+df2_max_t = 16
+expert_slots = 5200
+complete_runs = 2
+min_free_gpu_mib = 2091
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "131584", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5200", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "df2_max_t=16"]

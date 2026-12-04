@@ -1,0 +1,12 @@
+# Basalt Engine Pointers
+
+Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
+
+Engine modifications live in the public fork [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) (upstream: [`jesdga95/basalt`](https://github.com/jesdga95/basalt), PR [`#1263`](https://github.com/jesdga95/basalt/pull/1263)):
+
+| Public Branch | Public Commit SHA | Target Hardware |
+|---|---|---|
+| [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) | [`8e28b41efd3ec84ef41bb6021ce8e6968640b859`](https://github.com/Maxrio9/basalt/commit/8e28b41efd3ec84ef41bb6021ce8e6968640b859) | RTX 5090 32 GB & RTX PRO 4500 32 GB (`sm_120` DFlash2 champion) |
+| [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) | [`66b9a36b0a99a67eab892b5ebb6312f1de739c0c`](https://github.com/Maxrio9/basalt/commit/66b9a36b0a99a67eab892b5ebb6312f1de739c0c) | RTX PRO 6000 96 GB (`sm_120` `fp16` DFlash2 champion) |
+| [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) | [`00ca40e3284a2ac154be54e4372f59e453b245ce`](https://github.com/Maxrio9/basalt/commit/00ca40e3284a2ac154be54e4372f59e453b245ce) | DGX Spark GB10 121 GiB (`sm_121` mapped PLE + full-graph DFlash2 champion) |
+| [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) | [`9e73848824f1dee1f1fdd4bbc0feed39036e488d`](https://github.com/Maxrio9/basalt/commit/9e73848824f1dee1f1fdd4bbc0feed39036e488d) | RTX 5060 Ti 16 GB (`sm_120` MTP control) |

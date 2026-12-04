@@ -1,0 +1,200 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "attempts": [
+    {
+      "tag": "capacity-131072-7000-8",
+      "reason": "RuntimeError: ERR the KV pool has no room for this prompt (elastic KV: +1568 MiB of KV and state would pass the VRAM the pool may use (1344 MiB left above the reserve and the window graphs' room))",
+      "engine_tail": [
+        "basalt serve: elastic KV: about 131584 cells fit in the 1 session (131584 at full context) before the expert cache reaches the 334 slots a prompt chunk needs",
+        "basalt load: weights 15397524352 15397524352",
+        "basalt serve: 904 MiB of VRAM free with everything loaded",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 14946,
+      "min_free_gpu_mib": 905,
+      "peak_power_w": 54.2,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482668544,
+      "vault_equal": true
+    },
+    {
+      "tag": "cold-8192-c1-s0-technical-prose-r1",
+      "reason": "AssertionError: ('DONE 129 8192 4848.0 1947.9 stop 0 0 0 28112 41280 0 0 0.0 8192 0 129\\n', 129)",
+      "engine_tail": [
+        "basalt serve: elastic KV: 8704 cells backed (+4 MiB), the expert cache 7000 -> 7000 slots, in 0.3 ms",
+        "basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 4848 ms (1689.8 tok/s), 129 generated in 1948 ms (66.2 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "basalt serve: decode expert cache hit rate: 68.1% (28112 hits / 41280 lookups)",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 14451,
+      "min_free_gpu_mib": 1400,
+      "peak_power_w": 123.8,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482676736,
+      "vault_equal": true
+    },
+    {
+      "tag": "cold-8192-c1-s8-structured-r1",
+      "reason": "AssertionError: ('DONE 367 8192 4976.9 3737.4 stop 218 285 0 86800 138880 0 0 0.0 8192 0 149\\n', 367)",
+      "engine_tail": [
+        "basalt serve: elastic KV: 8704 cells backed (+4 MiB), the expert cache 6400 -> 6400 slots, in 0.2 ms",
+        "basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 4977 ms (1646.0 tok/s), 367 generated in 3737 ms (98.2 tok/s), drafts accepted 218 of 285, 0 checkpoints",
+        "basalt serve: decode expert cache hit rate: 62.5% (86800 hits / 138880 lookups)",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 13896,
+      "min_free_gpu_mib": 1955,
+      "peak_power_w": 132.77,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482672640,
+      "vault_equal": true
+    },
+    {
+      "tag": "cold-8192-c1-s8-technical-prose-r1",
+      "reason": "AssertionError: ('DONE 112 8192 4904.3 1563.9 stop 48 80 0 28800 46080 0 0 0.0 8192 0 64\\n', 112)",
+      "engine_tail": [
+        "basalt verify: captured the 8-token window (upload no error, sync no error), 390 programmatic dependent launches",
+        "basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 4904 ms (1670.4 tok/s), 112 generated in 1564 ms (71.6 tok/s), drafts accepted 48 of 80, 0 checkpoints",
+        "basalt serve: decode expert cache hit rate: 62.5% (28800 hits / 46080 lookups)",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 13892,
+      "min_free_gpu_mib": 1959,
+      "peak_power_w": 127.12,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482672640,
+      "vault_equal": true
+    },
+    {
+      "tag": "knob-32768-6000-8-0-off-8",
+      "reason": "RuntimeError: missing READY",
+      "engine_tail": [
+        "basalt load: share cuda0 2470764032 2470764032",
+        "basalt serve: the prompt path allocates its own buffers (too few cache slots to borrow)",
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt serve: error: verify: needs the profile-filled VRAM expert tier (the model file's profile and --expert-cache); with --expert-cache auto, no VRAM was left for it - the 'no VRAM is left for the expert cache' line above says how much is short and what makes room (a smaller --max-context, --kv q4_0, a smaller draft vocabulary, images on the CPU)"
+      ],
+      "peak_gpu_mib": 12880,
+      "min_free_gpu_mib": 2971,
+      "peak_power_w": 72.2,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482680832,
+      "vault_equal": true
+    },
+    {
+      "tag": "knob-8192-6400-8-0-off-8",
+      "reason": "RuntimeError: missing READY",
+      "engine_tail": [
+        "basalt load: share cuda0 2470764032 2470764032",
+        "basalt serve: the prompt path allocates its own buffers (too few cache slots to borrow)",
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt serve: error: verify: needs the profile-filled VRAM expert tier (the model file's profile and --expert-cache); with --expert-cache auto, no VRAM was left for it - the 'no VRAM is left for the expert cache' line above says how much is short and what makes room (a smaller --max-context, --kv q4_0, a smaller draft vocabulary, images on the CPU)"
+      ],
+      "peak_gpu_mib": 13520,
+      "min_free_gpu_mib": 2331,
+      "peak_power_w": 66.45,
+      "peak_sm_mhz": 2760.0,
+      "root_floor_observed_bytes": 16482680832,
+      "vault_equal": true
+    },
+    {
+      "tag": "p-8192-7000-4-0-on-4",
+      "reason": "RuntimeError: ERR the KV pool has no room for this prompt (elastic KV: +58 MiB of KV and state would pass the VRAM the pool may use (6 MiB left above the reserve and the window graphs' room))",
+      "engine_tail": [
+        "basalt serve: elastic KV: about 8704 cells fit in the 1 session (8704 at full context) before the expert cache reaches the 316 slots a prompt chunk needs",
+        "basalt load: weights 15397524352 15397524352",
+        "basalt serve: 1086 MiB of VRAM free with everything loaded",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 14764,
+      "min_free_gpu_mib": 1087,
+      "peak_power_w": 30.16,
+      "peak_sm_mhz": 2760.0,
+      "root_floor_observed_bytes": 16482676736,
+      "vault_equal": true
+    },
+    {
+      "tag": "p-8192-7000-4-0-on-8",
+      "reason": "RuntimeError: ERR the KV pool has no room for this prompt (elastic KV: +58 MiB of KV and state would pass the VRAM the pool may use (0 MiB left above the reserve and the window graphs' room))",
+      "engine_tail": [
+        "basalt serve: elastic KV: about 8704 cells fit in the 1 session (8704 at full context) before the expert cache reaches the 316 slots a prompt chunk needs",
+        "basalt load: weights 15397524352 15397524352",
+        "basalt serve: 1052 MiB of VRAM free with everything loaded",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 14534,
+      "min_free_gpu_mib": 1317,
+      "peak_power_w": 30.15,
+      "peak_sm_mhz": 2760.0,
+      "root_floor_observed_bytes": 16482676736,
+      "vault_equal": true
+    },
+    {
+      "tag": "plain-knob-32768-7000-8-0-off",
+      "reason": "RuntimeError: missing READY",
+      "engine_tail": [
+        "basalt load: share cuda0 2186891776 2186891776",
+        "basalt serve: the prompt path allocates its own buffers (too few cache slots to borrow)",
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt serve: error: verify: needs the profile-filled VRAM expert tier (the model file's profile and --expert-cache); with --expert-cache auto, no VRAM was left for it - the 'no VRAM is left for the expert cache' line above says how much is short and what makes room (a smaller --max-context, --kv q4_0, a smaller draft vocabulary, images on the CPU)"
+      ],
+      "peak_gpu_mib": 14208,
+      "min_free_gpu_mib": 1643,
+      "peak_power_w": 70.92,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482672640,
+      "vault_equal": true
+    },
+    {
+      "tag": "plain-knob-8192-7000-8-0-off",
+      "reason": "RuntimeError: missing READY",
+      "engine_tail": [
+        "basalt load: share cuda0 2186891776 2186891776",
+        "basalt serve: the prompt path allocates its own buffers (too few cache slots to borrow)",
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt serve: error: verify: needs the profile-filled VRAM expert tier (the model file's profile and --expert-cache); with --expert-cache auto, no VRAM was left for it - the 'no VRAM is left for the expert cache' line above says how much is short and what makes room (a smaller --max-context, --kv q4_0, a smaller draft vocabulary, images on the CPU)"
+      ],
+      "peak_gpu_mib": 14208,
+      "min_free_gpu_mib": 1643,
+      "peak_power_w": 74.22,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482672640,
+      "vault_equal": true
+    },
+    {
+      "tag": "screen-32768-c1-s0-e7200",
+      "reason": "RuntimeError: ERR the KV pool has no room for this prompt (elastic KV: +340 MiB of KV and state would pass the VRAM the pool may use (328 MiB left above the reserve and the window graphs' room))",
+      "engine_tail": [
+        "basalt serve: elastic KV: about 33280 cells fit in the 1 session (33280 at full context) before the expert cache reaches the 320 slots a prompt chunk needs",
+        "basalt load: weights 15467549696 15467549696",
+        "basalt serve: 1120 MiB of VRAM free with everything loaded",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 14546,
+      "min_free_gpu_mib": 1305,
+      "peak_power_w": 53.03,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482676736,
+      "vault_equal": true
+    },
+    {
+      "tag": "screen-8192-c1-s0-e7200",
+      "reason": "RuntimeError: ERR the KV pool has no room for this prompt (elastic KV: +44 MiB of KV and state would pass the VRAM the pool may use (32 MiB left above the reserve and the window graphs' room))",
+      "engine_tail": [
+        "basalt serve: elastic KV: about 8704 cells fit in the 1 session (8704 at full context) before the expert cache reaches the 316 slots a prompt chunk needs",
+        "basalt load: weights 15467549696 15467549696",
+        "basalt serve: 1120 MiB of VRAM free with everything loaded",
+        "basalt serve: input pipe closed"
+      ],
+      "peak_gpu_mib": 14546,
+      "min_free_gpu_mib": 1305,
+      "peak_power_w": 53.65,
+      "peak_sm_mhz": 2752.0,
+      "root_floor_observed_bytes": 16482676736,
+      "vault_equal": true
+    }
+  ]
+}

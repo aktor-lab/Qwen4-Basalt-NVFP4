@@ -1,0 +1,251 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai)"
+  ],
+  "gpu": "brain:0 NVIDIA GeForce RTX 5060 Ti 16 GB sm_120",
+  "container": {
+    "gpu_isolation": "CDI nvidia.com/gpu=0, CUDA_VISIBLE_DEVICES=0, CUDA_DEVICE_ORDER=PCI_BUS_ID, require /dev/nvidia0 character device and /dev/nvidia1 absent before invocation",
+    "memory_gib": 15,
+    "swap_allowance_gib": 0,
+    "network": "none",
+    "rootfs": "read-only",
+    "image": "python:3.12-slim"
+  },
+  "compile": {
+    "toolkit": "nvidia/cuda:13.0.2-devel-ubuntu24.04, CPU only; kernel built on NAS, candidate engines completed on ThinkStation using the transferred build cache. All tracked input files checked against the pinned revisions.",
+    "cmake": {
+      "BASALT_MODELS": "qwen4exp",
+      "BUILD_TESTING": "ON",
+      "CMAKE_CUDA_ARCHITECTURES": 120,
+      "CMAKE_BUILD_TYPE": "Release"
+    },
+    "reference": "existing executable checked against private rtx5060ti-128k-20261204 receipt",
+    "git_stamp": "Both candidate executables have the generic unknown git stamp because git was unavailable in the build container. Source manifests and stripped executable checksums establish provenance."
+  },
+  "model_sha256": "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5",
+  "engines": {
+    "ref": {
+      "revision": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+      "sha256": "4a2f2997394accec807351c870040e571038222a9e8cf38fe013546d8f1cf799"
+    },
+    "opt2": {
+      "revision": "300a8920f161e6a4275023e2d2776c3e18e4ec98",
+      "sha256": "afe4a0594bb17727410f9aa56ce3780f068f72bbdb5ef47462ac3a68211727de"
+    },
+    "opt1": {
+      "revision": "a8b99131edb55e8705918013765d068f8ee12d8b",
+      "sha256": "f90450089dab126abc41ebe68f750b8d61c9b8da7bd1e001ae806789a3001301"
+    }
+  },
+  "kernel": {
+    "candidate": "opt1",
+    "sha256": "da93a3680f915fa908e2f6772f2595b2b42c55d3adcdd15dd0285fe5965addfa",
+    "argv": [
+      "hc_fused_parity",
+      "20",
+      "1",
+      "8",
+      "--a3b",
+      "--check-only"
+    ],
+    "result": "passed",
+    "peak_gpu_mib": 144,
+    "power_limit_w": [
+      180.0
+    ]
+  },
+  "greedy": {
+    "fixture_order": [
+      "conv",
+      "struct",
+      "prose"
+    ],
+    "tokens_per_fixture": 128,
+    "temperature": 0,
+    "placement": "--ple-io direct --gpu 0 --expert-cache 128 --resident-experts --resident-budget-gib 0.125 --ram-reserve-mib 6144 --max-context 8192 --adapt-swaps 0 --peer-adapt-swaps 0 --max-running 1 --prompt-cache 0 --expert-profile /old/profile.bin",
+    "actual_residency": "0.21 GiB GPU expert cache; 0.12 GiB page-locked RAM; 16.5 GiB experts file-backed",
+    "cases": [
+      {
+        "case": "aa-0",
+        "reference_repeatable": true,
+        "peak_gpu_mib": 3482,
+        "power_limit_w": [
+          180.0
+        ],
+        "generated_ids": {
+          "ref": 384,
+          "new": 384
+        },
+        "observed_identical": true,
+        "ref_decode_lookup_misses": 120887,
+        "ref_generated_per_fixture": [
+          128,
+          128,
+          128
+        ],
+        "new_decode_lookup_misses": 120887,
+        "new_generated_per_fixture": [
+          128,
+          128,
+          128
+        ]
+      },
+      {
+        "case": "aa-8",
+        "reference_repeatable": false,
+        "peak_gpu_mib": 3936,
+        "power_limit_w": [
+          180.0
+        ],
+        "generated_ids": {
+          "ref": 262,
+          "new": 384
+        },
+        "observed_identical": false,
+        "first_difference": "conv, token 1: ref [2972, 33, 54087, 6330, 332] new [3296, 4816, 310, 381, 9859]",
+        "ref_decode_lookup_misses": 122925,
+        "ref_generated_per_fixture": [
+          128,
+          6,
+          128
+        ],
+        "new_decode_lookup_misses": 135663,
+        "new_generated_per_fixture": [
+          128,
+          128,
+          128
+        ]
+      },
+      {
+        "case": "opt2-0",
+        "reference_repeatable": true,
+        "peak_gpu_mib": 3482,
+        "power_limit_w": [
+          180.0
+        ],
+        "generated_ids": {
+          "ref": 384,
+          "new": 384
+        },
+        "observed_identical": false,
+        "first_difference": "conv, token 0: ref [760, 1622, 369, 303, 3838] new [332, 33, 39100, 5972, 13]",
+        "ref_decode_lookup_misses": 120887,
+        "ref_generated_per_fixture": [
+          128,
+          128,
+          128
+        ],
+        "new_decode_lookup_misses": 120914,
+        "new_generated_per_fixture": [
+          128,
+          128,
+          128
+        ]
+      },
+      {
+        "case": "opt2-8",
+        "reference_repeatable": false,
+        "peak_gpu_mib": 3938,
+        "power_limit_w": [
+          180.0
+        ],
+        "generated_ids": {
+          "ref": 384,
+          "new": 384
+        },
+        "observed_identical": false,
+        "first_difference": "conv, token 1: ref [3296, 4816, 310, 381, 9859] new [417, 39100, 42103, 494, 264]",
+        "ref_decode_lookup_misses": 129971,
+        "ref_generated_per_fixture": [
+          128,
+          128,
+          128
+        ],
+        "new_decode_lookup_misses": 133736,
+        "new_generated_per_fixture": [
+          128,
+          128,
+          128
+        ]
+      },
+      {
+        "case": "opt1-0",
+        "reference_repeatable": true,
+        "peak_gpu_mib": 3482,
+        "power_limit_w": [
+          180.0
+        ],
+        "generated_ids": {
+          "ref": 384,
+          "new": 384
+        },
+        "observed_identical": false,
+        "first_difference": "conv, token 1: ref [1622, 369, 303, 3838, 13] new [417, 39100, 321, 279, 87361]",
+        "ref_decode_lookup_misses": 120887,
+        "ref_generated_per_fixture": [
+          128,
+          128,
+          128
+        ],
+        "new_decode_lookup_misses": 120994,
+        "new_generated_per_fixture": [
+          128,
+          128,
+          128
+        ]
+      },
+      {
+        "case": "opt1-8",
+        "reference_repeatable": false,
+        "peak_gpu_mib": 3938,
+        "power_limit_w": [
+          180.0
+        ],
+        "generated_ids": {
+          "ref": 384,
+          "new": 384
+        },
+        "observed_identical": false,
+        "first_difference": "conv, token 8: ref [6463, 1881, 417, 39100, 321] new [16629, 328, 271, 814, 20139]",
+        "ref_decode_lookup_misses": 133462,
+        "ref_generated_per_fixture": [
+          128,
+          128,
+          128
+        ],
+        "new_decode_lookup_misses": 141666,
+        "new_generated_per_fixture": [
+          128,
+          128,
+          128
+        ]
+      }
+    ],
+    "profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+    "fixture_sha256": {
+      "conv": "d11820f93433545689cb29d964b924bb8dccae38ce3513ae07c8e33352705ca0",
+      "struct": "e18d5aa0114ed9669ad552c7762a657b2e8dca2b2a87cd3715b60af1bd76350f",
+      "prose": "0677b11b48ba92d4aedcfa19fb1b4cb33c20fb560b8e72f0fcd4a7e8a410521f"
+    },
+    "harness_sha256": "89c18d0aac8c6919a8b32f312419243af1a67923658bf602206058a17b6655d0",
+    "audit": "Candidate comparisons saved the integer arrays returned by the stock greedy_identity.run; comparisons, prompts and generation settings use the stock harness. A/A logs preserve total counts and first divergent IDs.",
+    "control_comparison_across_candidate_pairs": {
+      "spec_0": "all 384 reference IDs identical",
+      "spec_8": "reference IDs differed"
+    }
+  },
+  "throughput": "Both candidates failed repeatable spec 0 identity. The spec 8 reference also drifted. Neither qualified for fast-fail timing or cold ABBA.",
+  "open_gates": [
+    "--ple-io ram requires a higher-RAM host: the Q8_0 PLE table alone is 21,760,487,424 bytes.",
+    "Full expert residency exceeds physical VRAM: expert section alone is 18,119,557,120 bytes; rerun on a 32 GB or 96 GB sm_120 card."
+  ],
+  "driver": "595.71.05",
+  "device": {
+    "pci_bus_id": "00000000:01:00.0",
+    "total_vram_mib": 16311,
+    "clock_max_graphics_mhz": 3090,
+    "clock_max_memory_mhz": 14001,
+    "power_limit_w": 180
+  }
+}

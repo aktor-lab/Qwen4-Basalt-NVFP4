@@ -1,0 +1,242 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "gpu": "RTX 5060 Ti 16 GB",
+  "physical_gpu_index": 0,
+  "device_memory_mib": 16311,
+  "driver_version": "595.71.05",
+  "cuda": "13.3",
+  "clock": {
+    "graphics": 0,
+    "memory": 0,
+    "power_limit_mw": 180000,
+    "default_power_limit_mw": 180000
+  },
+  "model_sha256": "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5",
+  "engine_revision": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
+  "engine_sha256": "4a2f2997394accec807351c870040e571038222a9e8cf38fe013546d8f1cf799",
+  "context_capacity": 131096,
+  "temperature": 0,
+  "method": "Native GEN over stdin, 131072 prompt IDs and 16 output IDs, cold engine process per run. DONE prompt count cross-checked against measured input. Decode rate is 15 divided by the time from the first to last token. NVML memory.used sampled on GPU 0 at 200 ms.",
+  "input": "Parse decimal token IDs from Basalt data/bench/prefill.ids, repeating and truncating to 131072 minus the length of data/bench/prose.ids; append all prose.ids. SHA-256 covers comma-separated UTF-8 decimal IDs.",
+  "cases": {
+    "auto": {
+      "cold_runs": [
+        {
+          "input_tokens": 131072,
+          "output_ids": [
+            760,
+            7497,
+            421,
+            11690,
+            440,
+            264,
+            855,
+            1602,
+            7190,
+            271,
+            623,
+            279,
+            5956,
+            314,
+            279,
+            41127
+          ],
+          "input_ids_sha256": "6f46274410475cdaefee8862266bab0acb0dea082523bdb93abd33ff5f259dc9",
+          "decode_tok_s": 19.822794864424246,
+          "engine_prefill_tok_s": 3285.6,
+          "engine_generation_tok_s": 18.1,
+          "ttft_seconds": 40.025083724875,
+          "peak_gpu_mib": 14866,
+          "expert_slots": 7065
+        },
+        {
+          "input_tokens": 131072,
+          "output_ids": [
+            2,
+            561,
+            63562,
+            25,
+            1473,
+            25127,
+            271,
+            550,
+            27416,
+            271,
+            760,
+            63562,
+            11,
+            28639,
+            310,
+            63490
+          ],
+          "input_ids_sha256": "6f46274410475cdaefee8862266bab0acb0dea082523bdb93abd33ff5f259dc9",
+          "decode_tok_s": 25.172135873738878,
+          "engine_prefill_tok_s": 3257.9,
+          "engine_generation_tok_s": 22.8,
+          "ttft_seconds": 40.343438677024096,
+          "peak_gpu_mib": 14866,
+          "expert_slots": 7065
+        }
+      ],
+      "first_differing_token_zero_based": 0,
+      "repeat_identical": false
+    },
+    "fixed-streamed": {
+      "cold_runs": [
+        {
+          "input_tokens": 131072,
+          "output_ids": [
+            760,
+            63562,
+            25,
+            357,
+            3984,
+            1657,
+            38063,
+            314,
+            10774,
+            3839,
+            5592,
+            271,
+            760,
+            63562,
+            11,
+            28639
+          ],
+          "input_ids_sha256": "6f46274410475cdaefee8862266bab0acb0dea082523bdb93abd33ff5f259dc9",
+          "decode_tok_s": 47.52792705269241,
+          "engine_prefill_tok_s": 3950.4,
+          "engine_generation_tok_s": 43.9,
+          "ttft_seconds": 33.23441212205216,
+          "peak_gpu_mib": 14406,
+          "expert_slots": 6800
+        },
+        {
+          "input_tokens": 131072,
+          "output_ids": [
+            760,
+            63562,
+            25,
+            357,
+            3984,
+            1657,
+            38063,
+            314,
+            10774,
+            3839,
+            5592,
+            271,
+            63490,
+            579,
+            63562,
+            11
+          ],
+          "input_ids_sha256": "6f46274410475cdaefee8862266bab0acb0dea082523bdb93abd33ff5f259dc9",
+          "decode_tok_s": 50.71635105648301,
+          "engine_prefill_tok_s": 4039.8,
+          "engine_generation_tok_s": 48.4,
+          "ttft_seconds": 32.485854828031734,
+          "peak_gpu_mib": 14406,
+          "expert_slots": 6800
+        }
+      ],
+      "first_differing_token_zero_based": 12,
+      "repeat_identical": false
+    },
+    "fixed-device-kv": {
+      "cold_runs": [
+        {
+          "input_tokens": 131072,
+          "output_ids": [
+            760,
+            2128,
+            3766,
+            369,
+            36066,
+            11763,
+            21567,
+            63,
+            1892,
+            264,
+            12366,
+            314,
+            2393,
+            4874,
+            310,
+            2548
+          ],
+          "input_ids_sha256": "6f46274410475cdaefee8862266bab0acb0dea082523bdb93abd33ff5f259dc9",
+          "decode_tok_s": 37.551498324585395,
+          "engine_prefill_tok_s": 3565.8,
+          "engine_generation_tok_s": 36.6,
+          "ttft_seconds": 36.81112484913319,
+          "peak_gpu_mib": 13686,
+          "expert_slots": 5700
+        },
+        {
+          "input_tokens": 131072,
+          "output_ids": [
+            760,
+            2128,
+            3766,
+            369,
+            36066,
+            11763,
+            21567,
+            63,
+            1892,
+            264,
+            12366,
+            314,
+            2393,
+            4874,
+            310,
+            2548
+          ],
+          "input_ids_sha256": "6f46274410475cdaefee8862266bab0acb0dea082523bdb93abd33ff5f259dc9",
+          "decode_tok_s": 50.15439863283479,
+          "engine_prefill_tok_s": 3584.0,
+          "engine_generation_tok_s": 48.6,
+          "ttft_seconds": 36.61729965591803,
+          "peak_gpu_mib": 13686,
+          "expert_slots": 5700
+        }
+      ],
+      "first_differing_token_zero_based": null,
+      "repeat_identical": true
+    }
+  },
+  "selected_config": "fixed-device-kv",
+  "validation": {
+    "verified": "131072-token prefill,16-token continuation, physical GPU 0 only, repeated cold launches",
+    "repeat_greedy_identical": true,
+    "full_precision_reference": "unmeasured"
+  },
+  "case_settings": {
+    "auto": {
+      "expert_cache": "auto",
+      "kv_resident": 20480,
+      "resident_experts": true,
+      "ram_reserve_mib": 6144
+    },
+    "fixed-streamed": {
+      "expert_cache": 6800,
+      "kv_resident": 20480,
+      "resident_experts": true,
+      "resident_budget_gib": 0.125,
+      "adapt_swaps": 0,
+      "prefill_cpu_share": 0
+    },
+    "fixed-device-kv": {
+      "expert_cache": 5700,
+      "kv_resident": 0,
+      "mmap_experts": true,
+      "pool_workers": 4,
+      "adapt_swaps": 0,
+      "prefill_cpu_share": 0
+    }
+  }
+}

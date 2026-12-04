@@ -1,0 +1,16 @@
+title = "Qwen4-35B-A3B on RTX 5060 Ti 16 GB"
+authors = ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"]
+engine = "https://github.com/Maxrio9/basalt"
+revision = "9e73848824f1dee1f1fdd4bbc0feed39036e488d"
+model = "Qwen4-35B-A3B-NVFP4.basalt"
+model_sha256 = "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+cuda_visible_devices = "0"
+engine_args = [
+  "--serve", "--gpu", "0", "--spec", "0", "--kv", "int8",
+  "--max-running", "1", "--max-context", "131096", "--ple-io", "direct",
+  "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts",
+  "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0",
+  "--expert-cache", "5700", "--pool-workers", "4", "--adapt-swaps", "0", "--prefill-cpu-share", "0",
+]

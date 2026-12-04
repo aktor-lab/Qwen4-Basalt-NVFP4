@@ -1,0 +1,2295 @@
+{
+  "contributors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "date": "2026-12-04",
+  "card": "NVIDIA GB10, sm_121, aarch64",
+  "driver": "595.99.02",
+  "stock_clocks": true,
+  "power_limit_w": null,
+  "power_limit_readback": "N/A",
+  "retained_control": "d7bb18fa86c8028a2b3492f5b0c9b83116ceb333",
+  "source_cherry_picks": {
+    "a": "14fd9f2347a6c22cd2779183eec4bdd14b4f928b",
+    "b": "8c1d00d3fd4dbaa6e4c7ebe68e7a1ba0fafb17bb",
+    "c": "8c41b59ba2b02670764e81e319608ac409664ece"
+  },
+  "tested_commits": {
+    "a": "213b56db6a476fd970751a41643097b96c3768fc",
+    "b": "e82321b13b9ee632ea9c3d7416854ab05760a7c5",
+    "c": "0b3d5a826adba291f758685cc5bc186f3ec2a332",
+    "original": "5a0b1968e25605865127e45710dc74cef84e63e0",
+    "opt1": "e01abc3eaf3822be9c7663c48659f4ba82fa858f"
+  },
+  "binary_sha256": {
+    "base": "430db27c480f83a02a4a5ff48f56c2bd807e1dbe1a002fb6601d15cb0bf90f82",
+    "a": "f0ed3c4fe74bac43e98ec3c2c7a3e43af2c8f1410b89fea7e639269391359888",
+    "b": "777415f707a104fc9f04f164ab19469b1bfc14db8cb6195d31cf241ba70a4bef",
+    "c": "dd6740b6bc44cb3d8e1653cd1882acf4643927362ce75203f17fe0cc1f07819e",
+    "original": "040cedcf74225c6d95eb2c1b23deccb3f5cbfa5b23af4eb9306531087b3e4939",
+    "opt1": "883481b443e6cab038d2fd731168dcdb0ab73099f6fa975b46cf6f65e4578351"
+  },
+  "model_filename": "Qwen4-35B-A3B-NVFP4.basalt",
+  "recipe": {
+    "model_bytes": 45361087898,
+    "speed_receipt_sha256": "3cfeec2011ca0c7eb1b7a6cf1f13ff0a455b76cb80e3ae3a4f5c2d3f7cb4d830",
+    "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+    "gate_server": [
+      "--max-context",
+      "131072",
+      "--max-running",
+      "4",
+      "--ple-io",
+      "ram",
+      "--expert-cache",
+      "10240",
+      "--decode-timing"
+    ],
+    "spec": [
+      0,
+      8
+    ],
+    "speed_receipt": [
+      "--contexts",
+      "8192",
+      "--concurrency",
+      "1,4",
+      "--workloads",
+      "code",
+      "--reps",
+      "1",
+      "--max-tokens",
+      "400",
+      "--temperature",
+      "0"
+    ],
+    "actual_input_tokens": 6228,
+    "resident_parity": {
+      "prompt": "Write a Python ring buffer class.",
+      "temperature": 0,
+      "max_tokens": 64,
+      "reasoning_budget_tokens": 0
+    },
+    "low_cache_native_GEN": {
+      "fixture_names": [
+        "conv",
+        "struct",
+        "prose"
+      ],
+      "tokens": 128,
+      "temperature": 0,
+      "expert_cache": 512,
+      "max_running": 1,
+      "max_context": 8192,
+      "adaptive_swaps": 0,
+      "peer_adaptive_swaps": 0,
+      "prompt_cache": 0,
+      "ple_io": "ram"
+    },
+    "memory_guard": {
+      "sha256": "6607163b3176d34e1a7728f531fbc10c8f20c3e926a897e08ab8df00da6fba56",
+      "soft_gib": 2.5,
+      "hold_s": 4,
+      "hard_gib": 1.0,
+      "poll_s": 0.25
+    }
+  },
+  "gate_speed_and_full_residency_parity": {
+    "base": {
+      "0": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 64.48,
+            "median_agg_tok_s": 49.77,
+            "median_ttft_s": 1.848,
+            "median_prefill_tok_s": 3369.6,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 34.21,
+            "median_agg_tok_s": 95.77,
+            "median_ttft_s": 5.043,
+            "median_prefill_tok_s": 1235.0,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:42:24.391589+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "270 windows, 3.10 rows each: window 20.25 ms (commit 1.99, draft 0.00), between windows 3.14 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.63 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.31 VRAM hits, 0.03 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.10 slots, 3.10 tokens kept, 0.00 drafts offered, 0.00 accepted",
+          "270 windows, 2.90 rows each: window 20.48 ms (commit 1.86, draft 0.00), between windows 2.28 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.01; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 2.90 slots, 2.90 tokens kept, 0.00 drafts offered, 0.00 accepted"
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 80.52,
+            "median_agg_tok_s": 58.69,
+            "median_ttft_s": 1.858,
+            "median_prefill_tok_s": 3351.4,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 37.31,
+            "median_agg_tok_s": 101.93,
+            "median_ttft_s": 5.001,
+            "median_prefill_tok_s": 1245.5,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:41:46.430840+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "256 windows, 3.72 rows each: window 20.81 ms (commit 2.05, draft 0.76), between windows 3.69 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.27 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.03), stage 0.02; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.02 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.41 slots, 3.70 tokens kept, 0.31 drafts offered, 0.29 accepted"
+        ]
+      }
+    },
+    "a": {
+      "0": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 64.61,
+            "median_agg_tok_s": 49.71,
+            "median_ttft_s": 1.869,
+            "median_prefill_tok_s": 3332.5,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 34.29,
+            "median_agg_tok_s": 95.62,
+            "median_ttft_s": 5.068,
+            "median_prefill_tok_s": 1228.9,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:43:38.404480+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "270 windows, 3.11 rows each: window 20.34 ms (commit 1.99, draft 0.00), between windows 3.06 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.63 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.31 VRAM hits, 0.03 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.11 slots, 3.11 tokens kept, 0.00 drafts offered, 0.00 accepted",
+          "270 windows, 2.90 rows each: window 20.38 ms (commit 1.86, draft 0.00), between windows 2.20 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.01; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 2.90 slots, 2.90 tokens kept, 0.00 drafts offered, 0.00 accepted"
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 80.59,
+            "median_agg_tok_s": 58.52,
+            "median_ttft_s": 1.883,
+            "median_prefill_tok_s": 3306.9,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 37.12,
+            "median_agg_tok_s": 101.32,
+            "median_ttft_s": 5.032,
+            "median_prefill_tok_s": 1237.9,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:43:00.473012+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "257 windows, 3.71 rows each: window 20.87 ms (commit 2.07, draft 0.74), between windows 4.19 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.28 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.02; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.02 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.40 slots, 3.68 tokens kept, 0.31 drafts offered, 0.29 accepted"
+        ]
+      }
+    },
+    "b": {
+      "0": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 60.08,
+            "median_agg_tok_s": 46.86,
+            "median_ttft_s": 1.893,
+            "median_prefill_tok_s": 3289.3,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 34.26,
+            "median_agg_tok_s": 93.88,
+            "median_ttft_s": 5.396,
+            "median_prefill_tok_s": 1154.3,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:45:51.158184+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "270 windows, 3.10 rows each: window 20.29 ms (commit 1.99, draft 0.00), between windows 3.14 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.64 ms, host per layer 0.02 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.31 VRAM hits, 0.03 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.10 slots, 3.10 tokens kept, 0.00 drafts offered, 0.00 accepted",
+          "270 windows, 2.90 rows each: window 20.36 ms (commit 1.86, draft 0.00), between windows 2.28 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.01; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 2.90 slots, 2.90 tokens kept, 0.00 drafts offered, 0.00 accepted"
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 78.95,
+            "median_agg_tok_s": 56.78,
+            "median_ttft_s": 1.989,
+            "median_prefill_tok_s": 3131.0,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 36.57,
+            "median_agg_tok_s": 100.06,
+            "median_ttft_s": 5.069,
+            "median_prefill_tok_s": 1228.8,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:45:12.361307+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "256 windows, 3.69 rows each: window 21.01 ms (commit 2.06, draft 0.75), between windows 3.39 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.28 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.02; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.02 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.38 slots, 3.67 tokens kept, 0.31 drafts offered, 0.29 accepted"
+        ]
+      }
+    },
+    "c": {
+      "0": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 64.27,
+            "median_agg_tok_s": 49.62,
+            "median_ttft_s": 1.852,
+            "median_prefill_tok_s": 3362.6,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 34.09,
+            "median_agg_tok_s": 95.28,
+            "median_ttft_s": 5.059,
+            "median_prefill_tok_s": 1231.2,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:47:34.729573+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "270 windows, 3.11 rows each: window 20.44 ms (commit 1.99, draft 0.00), between windows 3.07 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.62 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.31 VRAM hits, 0.03 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.11 slots, 3.11 tokens kept, 0.00 drafts offered, 0.00 accepted",
+          "270 windows, 2.90 rows each: window 20.54 ms (commit 1.86, draft 0.00), between windows 2.23 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.01; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 2.90 slots, 2.90 tokens kept, 0.00 drafts offered, 0.00 accepted"
+        ]
+      },
+      "8": {
+        "cells": [
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 1,
+            "median_stream_tok_s": 80.08,
+            "median_agg_tok_s": 58.24,
+            "median_ttft_s": 1.885,
+            "median_prefill_tok_s": 3304.5,
+            "valid": true,
+            "ceiling_pct": null
+          },
+          {
+            "ctx": 8192,
+            "workload": "code",
+            "concurrency": 4,
+            "median_stream_tok_s": 37.09,
+            "median_agg_tok_s": 101.38,
+            "median_ttft_s": 5.022,
+            "median_prefill_tok_s": 1240.3,
+            "valid": true,
+            "ceiling_pct": null
+          }
+        ],
+        "timestamp": "2026-12-04T04:46:56.819599+00:00",
+        "parity_token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+        "match_reference": true,
+        "decode_timing": [
+          "256 windows, 3.72 rows each: window 20.97 ms (commit 2.07, draft 0.74), between windows 3.47 ms, round upkeep 0.00 ms",
+          "per window: GPU-reach wait 0.27 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.02; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.02 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+          "per window: 3.41 slots, 3.70 tokens kept, 0.31 drafts offered, 0.29 accepted"
+        ]
+      }
+    }
+  },
+  "gate_decisions": {
+    "a": {
+      "passed": false,
+      "checks": {
+        "8": {
+          "speed": {
+            "passed": false,
+            "max_regression_pct": 0,
+            "cells": {
+              "c1": {
+                "champion": 80.52,
+                "candidate": 80.59,
+                "min_allowed": 80.52,
+                "delta_pct": 0.087,
+                "passed": true
+              },
+              "c4": {
+                "champion": 101.93,
+                "candidate": 101.32,
+                "min_allowed": 101.93,
+                "delta_pct": -0.598,
+                "passed": false
+              }
+            }
+          },
+          "greedy": true,
+          "low_greedy": false
+        },
+        "0": {
+          "speed": {
+            "passed": false,
+            "max_regression_pct": 0,
+            "cells": {
+              "c1": {
+                "champion": 64.48,
+                "candidate": 64.61,
+                "min_allowed": 64.48,
+                "delta_pct": 0.202,
+                "passed": true
+              },
+              "c4": {
+                "champion": 95.77,
+                "candidate": 95.62,
+                "min_allowed": 95.77,
+                "delta_pct": -0.157,
+                "passed": false
+              }
+            }
+          },
+          "greedy": true,
+          "low_greedy": true
+        }
+      }
+    },
+    "b": {
+      "passed": false,
+      "checks": {
+        "8": {
+          "speed": {
+            "passed": false,
+            "max_regression_pct": 0,
+            "cells": {
+              "c1": {
+                "champion": 80.52,
+                "candidate": 78.95,
+                "min_allowed": 80.52,
+                "delta_pct": -1.95,
+                "passed": false
+              },
+              "c4": {
+                "champion": 101.93,
+                "candidate": 100.06,
+                "min_allowed": 101.93,
+                "delta_pct": -1.835,
+                "passed": false
+              }
+            }
+          },
+          "greedy": true,
+          "low_greedy": false
+        },
+        "0": {
+          "speed": {
+            "passed": false,
+            "max_regression_pct": 0,
+            "cells": {
+              "c1": {
+                "champion": 64.48,
+                "candidate": 60.08,
+                "min_allowed": 64.48,
+                "delta_pct": -6.824,
+                "passed": false
+              },
+              "c4": {
+                "champion": 95.77,
+                "candidate": 93.88,
+                "min_allowed": 95.77,
+                "delta_pct": -1.973,
+                "passed": false
+              }
+            }
+          },
+          "greedy": true,
+          "low_greedy": true
+        }
+      }
+    },
+    "c": {
+      "passed": false,
+      "checks": {
+        "8": {
+          "speed": {
+            "passed": false,
+            "max_regression_pct": 0,
+            "cells": {
+              "c1": {
+                "champion": 80.52,
+                "candidate": 80.08,
+                "min_allowed": 80.52,
+                "delta_pct": -0.546,
+                "passed": false
+              },
+              "c4": {
+                "champion": 101.93,
+                "candidate": 101.38,
+                "min_allowed": 101.93,
+                "delta_pct": -0.54,
+                "passed": false
+              }
+            }
+          },
+          "greedy": true,
+          "low_greedy": false
+        },
+        "0": {
+          "speed": {
+            "passed": false,
+            "max_regression_pct": 0,
+            "cells": {
+              "c1": {
+                "champion": 64.48,
+                "candidate": 64.27,
+                "min_allowed": 64.48,
+                "delta_pct": -0.326,
+                "passed": false
+              },
+              "c4": {
+                "champion": 95.77,
+                "candidate": 95.28,
+                "min_allowed": 95.77,
+                "delta_pct": -0.512,
+                "passed": false
+              }
+            }
+          },
+          "greedy": true,
+          "low_greedy": true
+        }
+      }
+    }
+  },
+  "native_low_cache_parity": {
+    "a": {
+      "0": {
+        "reference": "base",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "3986ff96f6a5b5d91d0320edb793041e78b78ff5ab3786c3f9aa6b2e97d952f3"
+      },
+      "8": {
+        "reference": "base",
+        "match": false,
+        "fixture_checks": {
+          "conv": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 49,
+            "ref_id": 248068,
+            "candidate_id": 6558
+          },
+          "struct": {
+            "match": false,
+            "tokens": [
+              36,
+              128
+            ],
+            "first_diff": 3,
+            "ref_id": 763,
+            "candidate_id": 1
+          },
+          "prose": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 0,
+            "ref_id": 8160,
+            "candidate_id": 760
+          }
+        },
+        "token_ids_sha256": "cb3f1ede4a539ee30d14b65b8aa34fea49d2f34233d2ada92995921cefbe60b7",
+        "same_binary_repeat": {
+          "match": false,
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 49,
+              "ref_id": 6558,
+              "candidate_id": 248068
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 4754,
+              "candidate_id": 3723
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 8627,
+              "candidate_id": 63562
+            }
+          },
+          "token_ids_sha256": "3813ded17f4a147d55ab3c74d97326057f35657ea9e42e879cbc5d929ff494ce"
+        }
+      }
+    },
+    "b": {
+      "0": {
+        "reference": "base",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "3986ff96f6a5b5d91d0320edb793041e78b78ff5ab3786c3f9aa6b2e97d952f3"
+      },
+      "8": {
+        "reference": "base",
+        "match": false,
+        "fixture_checks": {
+          "conv": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 52,
+            "ref_id": 9764,
+            "candidate_id": 1156
+          },
+          "struct": {
+            "match": false,
+            "tokens": [
+              36,
+              128
+            ],
+            "first_diff": 0,
+            "ref_id": 58,
+            "candidate_id": 40
+          },
+          "prose": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 5,
+            "ref_id": 279,
+            "candidate_id": 63490
+          }
+        },
+        "token_ids_sha256": "37a430c82d89f3f06be7158489e8ecc5c3edcd6ed0ae8fdad7cb5b8fcf86cac0",
+        "same_binary_repeat": {
+          "match": false,
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 34,
+              "ref_id": 96132,
+              "candidate_id": 95726
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 40,
+              "candidate_id": 58
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 760
+            }
+          },
+          "token_ids_sha256": "fb286401bb53f434cf467c8a527ad0b90826971836f161eeeba86205ac4b4dd0"
+        }
+      }
+    },
+    "c": {
+      "0": {
+        "reference": "base",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "3986ff96f6a5b5d91d0320edb793041e78b78ff5ab3786c3f9aa6b2e97d952f3"
+      },
+      "8": {
+        "reference": "base",
+        "match": false,
+        "fixture_checks": {
+          "conv": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 0,
+            "ref_id": 9923,
+            "candidate_id": 1206
+          },
+          "struct": {
+            "match": false,
+            "tokens": [
+              36,
+              128
+            ],
+            "first_diff": 1,
+            "ref_id": 4754,
+            "candidate_id": 198
+          },
+          "prose": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 0,
+            "ref_id": 8160,
+            "candidate_id": 760
+          }
+        },
+        "token_ids_sha256": "4b93a886e60522dde9911b387b9eaffdaf11570d60c34de38fe6811fc57a8842",
+        "same_binary_repeat": {
+          "match": false,
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 1206,
+              "candidate_id": 9923
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 58,
+              "candidate_id": 1206
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 63562,
+              "candidate_id": 348
+            }
+          },
+          "token_ids_sha256": "29ca7120f7e914a8658c29dc16992828b91c48f911dd1cae10ef3ac640cccfa1"
+        }
+      }
+    },
+    "base": {
+      "0": {
+        "reference": "base",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "3986ff96f6a5b5d91d0320edb793041e78b78ff5ab3786c3f9aa6b2e97d952f3",
+        "same_binary_repeat": {
+          "match": true,
+          "fixture_checks": {
+            "conv": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            }
+          },
+          "token_ids_sha256": "3986ff96f6a5b5d91d0320edb793041e78b78ff5ab3786c3f9aa6b2e97d952f3"
+        }
+      },
+      "8": {
+        "reference": "base",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              36,
+              36
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "3970f8bb20f7df56577072f1e80078b6415fcb888240f337b0a90b268e4aa007",
+        "same_binary_repeat": {
+          "match": false,
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 52,
+              "ref_id": 9764,
+              "candidate_id": 1156
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                36,
+                128
+              ],
+              "first_diff": 21,
+              "ref_id": 2129,
+              "candidate_id": 763
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 2014
+            }
+          },
+          "token_ids_sha256": "9cd2caa7a7ec3ba88602d5bd8e1bfd5395fb2f4443f47fde856c237080dab8ec"
+        }
+      }
+    },
+    "original": {
+      "0": {
+        "reference": "original",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "681093b0f00aa6a2acf308a1467195dd12c91c69f81c4efef3fc8071058514c4",
+        "same_binary_repeat": {
+          "match": true,
+          "fixture_checks": {
+            "conv": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            }
+          },
+          "token_ids_sha256": "681093b0f00aa6a2acf308a1467195dd12c91c69f81c4efef3fc8071058514c4"
+        }
+      },
+      "8": {
+        "reference": "original",
+        "match": true,
+        "fixture_checks": {
+          "conv": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          }
+        },
+        "token_ids_sha256": "8bd262a2b2008a0c82dd239000d54c93727c49f620b181ffbc9c938adf214a79",
+        "same_binary_repeat": {
+          "match": false,
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 60,
+              "ref_id": 11290,
+              "candidate_id": 1684
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                28
+              ],
+              "first_diff": 5,
+              "ref_id": 1288,
+              "candidate_id": 35607
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 760,
+              "candidate_id": 3723
+            }
+          },
+          "token_ids_sha256": "feb54bc32fa4c7843fe6065d6784dfc77581c262305bcce499f0029ffa771355"
+        }
+      }
+    },
+    "opt1": {
+      "0": {
+        "reference": "original",
+        "match": false,
+        "fixture_checks": {
+          "conv": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 14,
+            "ref_id": 310,
+            "candidate_id": 11
+          },
+          "struct": {
+            "match": true,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": null,
+            "ref_id": null,
+            "candidate_id": null
+          },
+          "prose": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 4,
+            "ref_id": 3839,
+            "candidate_id": 63562
+          }
+        },
+        "token_ids_sha256": "accb1123293269e4389cef9522d1e71d987d6b7132d55136a1a49a9367b9efea",
+        "same_binary_repeat": {
+          "match": true,
+          "fixture_checks": {
+            "conv": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            }
+          },
+          "token_ids_sha256": "accb1123293269e4389cef9522d1e71d987d6b7132d55136a1a49a9367b9efea"
+        }
+      },
+      "8": {
+        "reference": "original",
+        "match": false,
+        "fixture_checks": {
+          "conv": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 0,
+            "ref_id": 1206,
+            "candidate_id": 2
+          },
+          "struct": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 24,
+            "ref_id": 4754,
+            "candidate_id": 13679
+          },
+          "prose": {
+            "match": false,
+            "tokens": [
+              128,
+              128
+            ],
+            "first_diff": 0,
+            "ref_id": 332,
+            "candidate_id": 2
+          }
+        },
+        "token_ids_sha256": "f7ffb8cfba94a31b103c59de50226eb280d8c1fdc42f1a510ae81fcd98ccc046",
+        "same_binary_repeat": {
+          "match": false,
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 86,
+              "ref_id": 264,
+              "candidate_id": 864
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 89,
+              "ref_id": 35580,
+              "candidate_id": 3147
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 2,
+              "candidate_id": 332
+            }
+          },
+          "token_ids_sha256": "fb5d62b127d4d7e065fad41c9a958a345d077d9e055c4c07e0f34333c1fb35a5"
+        }
+      }
+    }
+  },
+  "original_vs_control_plain_low_cache": [
+    {
+      "match": false,
+      "tokens": [
+        128,
+        128
+      ],
+      "first_diff": 2,
+      "ref_id": 513,
+      "candidate_id": 8524
+    },
+    {
+      "match": true,
+      "tokens": [
+        128,
+        128
+      ],
+      "first_diff": null,
+      "ref_id": null,
+      "candidate_id": null
+    },
+    {
+      "match": false,
+      "tokens": [
+        128,
+        128
+      ],
+      "first_diff": 2,
+      "ref_id": 64700,
+      "candidate_id": 25
+    }
+  ],
+  "opt2a_gate_up_swiglu_abba": {
+    "1": {
+      "ABBA_us": [
+        44.8,
+        43.0,
+        43.2,
+        44.4
+      ],
+      "control_mean_us": 44.599999999999994,
+      "candidate_mean_us": 43.1,
+      "latency_delta_pct": -3.363,
+      "relative_rms_vs_v1": 0
+    },
+    "4": {
+      "ABBA_us": [
+        160.9,
+        161.5,
+        160.6,
+        161.3
+      ],
+      "control_mean_us": 161.10000000000002,
+      "candidate_mean_us": 161.05,
+      "latency_delta_pct": -0.031,
+      "relative_rms_vs_v1": 0
+    },
+    "8": {
+      "ABBA_us": [
+        312.2,
+        313.6,
+        310.5,
+        310.2
+      ],
+      "control_mean_us": 311.2,
+      "candidate_mean_us": 312.05,
+      "latency_delta_pct": 0.273,
+      "relative_rms_vs_v1": 0
+    }
+  },
+  "min_MemAvailable_KiB_per_job": {
+    "build-a": 113422812,
+    "build-b": 113263192,
+    "build-c": 116618968,
+    "build-opt1": 116773524,
+    "build-original": 117822496,
+    "exact-a0": 53058548,
+    "exact-a8": 51931148,
+    "exact-b0": 53040736,
+    "exact-b8": 52059932,
+    "exact-base0": 53145864,
+    "exact-base8": 52030336,
+    "exact-c0": 52975860,
+    "exact-c8": 51937888,
+    "gate-a0": 53224456,
+    "gate-a8": 52142820,
+    "gate-b0": 53123096,
+    "gate-b8": 51868720,
+    "gate-base0": 53163204,
+    "gate-base8": 52175224,
+    "gate-c0": 53141692,
+    "gate-c8": 52235268,
+    "invalid128-gate-base8": 51439952,
+    "link-micro": 120124372,
+    "low-a0": 76199980,
+    "low-a8": 75377984,
+    "low-b0": 76319972,
+    "low-b8": 75509324,
+    "low-base0": 76373912,
+    "low-base8": 75351336,
+    "low-c0": 76336356,
+    "low-c8": 75653244,
+    "low-opt10": 74562708,
+    "low-opt18": 74968244,
+    "low-original0": 75220172,
+    "low-original8": 75242704,
+    "low-repeat-a8": 75708416,
+    "low-repeat-b8": 75761920,
+    "low-repeat-base0": 76262344,
+    "low-repeat-base8": 75642052,
+    "low-repeat-c8": 75559052,
+    "low-repeat-opt10": 76142680,
+    "low-repeat-opt18": 75222664,
+    "low-repeat-original0": 76142816,
+    "low-repeat-original8": 75664392,
+    "micro-1-A1": 114062224,
+    "micro-1-A2": 114646988,
+    "micro-1-B1": 114212896,
+    "micro-1-B2": 114799592,
+    "micro-4-A1": 114799848,
+    "micro-4-A2": 114727916,
+    "micro-4-B1": 114593416,
+    "micro-4-B2": 114623576,
+    "micro-8-A1": 114623212,
+    "micro-8-A2": 114501968,
+    "micro-8-B1": 114557180,
+    "micro-8-B2": 114532088,
+    "model-hash": 120419056,
+    "q256-a0": 88167764,
+    "q256-a8": 87797468,
+    "q256-b0": 88196072,
+    "q256-b8": 87714748,
+    "q256-base0": 88197560,
+    "q256-base8": 87841592,
+    "q256-c0": 88104412,
+    "q256-c8": 87774740,
+    "q256-opt10": 88291052,
+    "q256-opt18": 87859128,
+    "q256-original0": 88377756,
+    "q256-original8": 87795236,
+    "q256-repeat-original0": 88251564,
+    "q256-repeat-original8": 87633788
+  },
+  "excluded_run": {
+    "name": "invalid128-gate-base8",
+    "reason": "The default answer-room policy inserted 16 framing tokens. Only 48 of the 64 reported completion tokens were sampled engine IDs. Replaced with an explicit reasoning budget of zero for the dedicated parity request."
+  },
+  "model_sha256": "3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11",
+  "screen_control_branch": "screen-controls/spark1-opt2-d7bb18fa",
+  "exact8192": {
+    "max_tokens": 192,
+    "reasoning_answer_room": 0,
+    "concurrency": [
+      1,
+      4
+    ],
+    "context_verified_for_each_request": true,
+    "arms": {
+      "base": {
+        "0": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 63.85,
+              "median_agg_tok_s": 36.03,
+              "median_ttft_s": 2.337,
+              "median_prefill_tok_s": 3505.7,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 35.62,
+              "median_agg_tok_s": 64.94,
+              "median_ttft_s": 6.462,
+              "median_prefill_tok_s": 1267.8,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": [
+            "257 windows, 3.10 rows each: window 20.80 ms (commit 1.99, draft 0.00), between windows 3.14 ms, round upkeep 0.00 ms",
+            "per window: GPU-reach wait 0.65 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.03), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.04 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+            "per window: 3.10 slots, 3.10 tokens kept, 0.00 drafts offered, 0.00 accepted"
+          ]
+        },
+        "8": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 75.69,
+              "median_agg_tok_s": 37.22,
+              "median_ttft_s": 2.634,
+              "median_prefill_tok_s": 3110.5,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 33.79,
+              "median_agg_tok_s": 63.52,
+              "median_ttft_s": 6.422,
+              "median_prefill_tok_s": 1275.6,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": []
+        }
+      },
+      "a": {
+        "0": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 64.54,
+              "median_agg_tok_s": 36.14,
+              "median_ttft_s": 2.352,
+              "median_prefill_tok_s": 3483.7,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 35.58,
+              "median_agg_tok_s": 64.86,
+              "median_ttft_s": 6.446,
+              "median_prefill_tok_s": 1271.0,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": [
+            "257 windows, 3.09 rows each: window 20.76 ms (commit 1.98, draft 0.00), between windows 3.14 ms, round upkeep 0.00 ms",
+            "per window: GPU-reach wait 0.65 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.04 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+            "per window: 3.09 slots, 3.09 tokens kept, 0.00 drafts offered, 0.00 accepted"
+          ]
+        },
+        "8": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 79.76,
+              "median_agg_tok_s": 40.3,
+              "median_ttft_s": 2.368,
+              "median_prefill_tok_s": 3459.7,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 34.63,
+              "median_agg_tok_s": 64.03,
+              "median_ttft_s": 6.443,
+              "median_prefill_tok_s": 1271.4,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": []
+        }
+      },
+      "b": {
+        "0": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 64.07,
+              "median_agg_tok_s": 36.03,
+              "median_ttft_s": 2.345,
+              "median_prefill_tok_s": 3493.2,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 35.62,
+              "median_agg_tok_s": 64.93,
+              "median_ttft_s": 6.439,
+              "median_prefill_tok_s": 1272.3,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": [
+            "257 windows, 3.09 rows each: window 20.77 ms (commit 1.98, draft 0.00), between windows 3.13 ms, round upkeep 0.00 ms",
+            "per window: GPU-reach wait 0.66 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.04 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+            "per window: 3.09 slots, 3.09 tokens kept, 0.00 drafts offered, 0.00 accepted"
+          ]
+        },
+        "8": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 79.93,
+              "median_agg_tok_s": 40.58,
+              "median_ttft_s": 2.341,
+              "median_prefill_tok_s": 3499.8,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 33.86,
+              "median_agg_tok_s": 63.35,
+              "median_ttft_s": 6.462,
+              "median_prefill_tok_s": 1267.7,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": []
+        }
+      },
+      "c": {
+        "0": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 64.09,
+              "median_agg_tok_s": 36.05,
+              "median_ttft_s": 2.343,
+              "median_prefill_tok_s": 3496.2,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 35.63,
+              "median_agg_tok_s": 64.95,
+              "median_ttft_s": 6.462,
+              "median_prefill_tok_s": 1267.8,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": [
+            "257 windows, 3.10 rows each: window 20.79 ms (commit 1.99, draft 0.00), between windows 3.17 ms, round upkeep 0.00 ms",
+            "per window: GPU-reach wait 0.66 ms, host per layer 0.03 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.02), stage 0.01; per layer: 0.01 CPU experts (0.01 entries), 0.33 VRAM hits, 0.04 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured",
+            "per window: 3.10 slots, 3.10 tokens kept, 0.00 drafts offered, 0.00 accepted"
+          ]
+        },
+        "8": {
+          "cells": [
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 1,
+              "median_stream_tok_s": 79.64,
+              "median_agg_tok_s": 40.1,
+              "median_ttft_s": 2.388,
+              "median_prefill_tok_s": 3430.7,
+              "valid": true,
+              "ceiling_pct": null
+            },
+            {
+              "ctx": 8192,
+              "workload": "code",
+              "concurrency": 4,
+              "median_stream_tok_s": 33.75,
+              "median_agg_tok_s": 63.44,
+              "median_ttft_s": 6.432,
+              "median_prefill_tok_s": 1273.7,
+              "valid": true,
+              "ceiling_pct": null
+            }
+          ],
+          "resident_greedy_vs_control": true,
+          "token_ids_sha256": "542c9773994fc83d1a05882b33f204bca55850bcd8bf57ec301a69b242ad0440",
+          "decode_timing": []
+        }
+      }
+    }
+  },
+  "fleet_low_cache_256": {
+    "reference": "original",
+    "reference_source_equivalence": "5a0b1968 and 53aa09a6 differ only in the Python frontend and its tests; native GEN bypasses that frontend.",
+    "maximum_tokens_per_fixture": 128,
+    "fixture_order": [
+      "conv",
+      "struct",
+      "prose"
+    ],
+    "cli": [
+      "--max-context",
+      "8192",
+      "--expert-cache",
+      "256",
+      "--adapt-swaps",
+      "0",
+      "--peer-adapt-swaps",
+      "0"
+    ],
+    "arms": {
+      "original": {
+        "0": {
+          "fixture_checks": {
+            "conv": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "a08f72906312ec6ba4e3517ab13ec6d3699e760ecfaef023cb97a41dd2515e32",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 9.3% (1024 hits / 11008 lookups); 29952 more read by the GPU over PCIe or from another GPU (73.1% of all 40960 routed)"
+        },
+        "8": {
+          "fixture_checks": {
+            "conv": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "fc6af28d87b96c75670a2a3496e83606a26f610636e1410348ed771ef2077fa8",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 10.3% (1336 hits / 12929 lookups); 40511 more read by the GPU over PCIe or from another GPU (75.8% of all 53440 routed)"
+        }
+      },
+      "base": {
+        "0": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 760,
+              "candidate_id": 5612
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 3723,
+              "candidate_id": 760
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "2f58ec0444fcda113ff581a912976802ed83db870fc23efe9252447ed86c14e9",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 9.3% (1024 hits / 11008 lookups); 29952 more read by the GPU over PCIe or from another GPU (73.1% of all 40960 routed)"
+        },
+        "8": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 2
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 58,
+              "candidate_id": 40
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 2,
+              "candidate_id": 332
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "4ebbb6521382220f52db3258e327908d1394fe27563f3e173684e1b096ce9f6a",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 10.1% (1520 hits / 15021 lookups); 45779 more read by the GPU over PCIe or from another GPU (75.3% of all 60800 routed)"
+        }
+      },
+      "opt1": {
+        "0": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 760,
+              "candidate_id": 1206
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 8,
+              "ref_id": 23785,
+              "candidate_id": 348
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "6c50589ab0251e4663c803daaf20d7e5f1ec5e175098ec719a487facdea781e9",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 9.3% (1024 hits / 11008 lookups); 29952 more read by the GPU over PCIe or from another GPU (73.1% of all 40960 routed)"
+        },
+        "8": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 2
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                35
+              ],
+              "first_diff": 1,
+              "ref_id": 198,
+              "candidate_id": 4754
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 2,
+              "candidate_id": 332
+            }
+          },
+          "count": 291,
+          "token_ids_sha256": "444ba8a21418fa75d15ef9e2b62fa83cba58eb670df18ed55ef7c264d2558dc8",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 10.1% (1384 hits / 13752 lookups); 41608 more read by the GPU over PCIe or from another GPU (75.2% of all 55360 routed)"
+        }
+      },
+      "a": {
+        "0": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 760,
+              "candidate_id": 5612
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 3723,
+              "candidate_id": 760
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "2f58ec0444fcda113ff581a912976802ed83db870fc23efe9252447ed86c14e9",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 9.3% (1024 hits / 11008 lookups); 29952 more read by the GPU over PCIe or from another GPU (73.1% of all 40960 routed)"
+        },
+        "8": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 2
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                71
+              ],
+              "first_diff": 13,
+              "ref_id": 2129,
+              "candidate_id": 5298
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 2,
+              "candidate_id": 8160
+            }
+          },
+          "count": 327,
+          "token_ids_sha256": "243920c2ee0fa7c7e9f79dbbd35c693daedf975b217014a74063d4b3e1de4f95",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 10.3% (1368 hits / 13251 lookups); 41469 more read by the GPU over PCIe or from another GPU (75.8% of all 54720 routed)"
+        }
+      },
+      "b": {
+        "0": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 760,
+              "candidate_id": 5612
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 3723,
+              "candidate_id": 760
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "2f58ec0444fcda113ff581a912976802ed83db870fc23efe9252447ed86c14e9",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 9.3% (1024 hits / 11008 lookups); 29952 more read by the GPU over PCIe or from another GPU (73.1% of all 40960 routed)"
+        },
+        "8": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 2
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 13,
+              "ref_id": 2129,
+              "candidate_id": 5298
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 2,
+              "candidate_id": 332
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "0989099eeec1031a593655353c949b85ceb1cd4de8060ecb644024b68cd4944d",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 10.9% (1400 hits / 12851 lookups); 43149 more read by the GPU over PCIe or from another GPU (77.1% of all 56000 routed)"
+        }
+      },
+      "c": {
+        "0": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 760,
+              "candidate_id": 5612
+            },
+            "struct": {
+              "match": true,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": null,
+              "ref_id": null,
+              "candidate_id": null
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 1,
+              "ref_id": 3723,
+              "candidate_id": 760
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "2f58ec0444fcda113ff581a912976802ed83db870fc23efe9252447ed86c14e9",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 9.3% (1024 hits / 11008 lookups); 29952 more read by the GPU over PCIe or from another GPU (73.1% of all 40960 routed)"
+        },
+        "8": {
+          "fixture_checks": {
+            "conv": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 8160,
+              "candidate_id": 2
+            },
+            "struct": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 58,
+              "candidate_id": 40
+            },
+            "prose": {
+              "match": false,
+              "tokens": [
+                128,
+                128
+              ],
+              "first_diff": 0,
+              "ref_id": 2,
+              "candidate_id": 332
+            }
+          },
+          "count": 384,
+          "token_ids_sha256": "792604608f2cc7b8264ca8ef49d351256f389d3a8747fd6c93f486844b8351bc",
+          "last_routing_observation": "basalt serve: decode expert cache hit rate: 10.3% (1304 hits / 12683 lookups); 39477 more read by the GPU over PCIe or from another GPU (75.7% of all 52160 routed)"
+        }
+      }
+    },
+    "reference_repeat": {
+      "0": [
+        {
+          "match": true,
+          "tokens": [
+            128,
+            128
+          ],
+          "first_diff": null,
+          "ref_id": null,
+          "candidate_id": null
+        },
+        {
+          "match": true,
+          "tokens": [
+            128,
+            128
+          ],
+          "first_diff": null,
+          "ref_id": null,
+          "candidate_id": null
+        },
+        {
+          "match": true,
+          "tokens": [
+            128,
+            128
+          ],
+          "first_diff": null,
+          "ref_id": null,
+          "candidate_id": null
+        }
+      ],
+      "8": [
+        {
+          "match": false,
+          "tokens": [
+            128,
+            128
+          ],
+          "first_diff": 97,
+          "ref_id": 25,
+          "candidate_id": 15
+        },
+        {
+          "match": false,
+          "tokens": [
+            128,
+            128
+          ],
+          "first_diff": 1,
+          "ref_id": 198,
+          "candidate_id": 4754
+        },
+        {
+          "match": false,
+          "tokens": [
+            128,
+            128
+          ],
+          "first_diff": 4,
+          "ref_id": 1473,
+          "candidate_id": 357
+        }
+      ]
+    }
+  }
+}

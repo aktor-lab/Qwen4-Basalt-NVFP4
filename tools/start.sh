@@ -1,0 +1,265 @@
+#!/usr/bin/env bash
+# Qwen4-35B-A3B NVFP4 Launcher for Basalt (Blackwell sm_120 & sm_121)
+# Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
+# Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, RadixArk/Qwen4-35B-A3B-Dflash2
+set -euo pipefail
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
+
+TIER=""
+MODEL="${QWEN4_MODEL:-}"
+DRAFTER="${QWEN4_DFLASH2:-}"
+BASALT_BIN="${BASALT_BIN:-basalt}"
+SERVE_CMD="${BASALT_SERVE_CMD:-}"
+PROFILE="${QWEN4_EXPERT_PROFILE:-$REPO_ROOT/configs/profiles/qwen4exp-40x256.prof}"
+CONTEXT=""
+MAX_RUNNING=""
+MODE=""
+PLE_IO=""
+KV_FMT=""
+HOST="127.0.0.1"
+PORT="8080"
+GPU_INDEX="0"
+DRY_RUN=0
+EXTRA_ARGS=()
+
+usage() {
+    cat <<'EOF'
+Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
+
+Tiers:
+  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts, built-in MTP (--spec 8)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (8K/64K/512K)
+  32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve
+  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2, RAM PLE + FP16 KV
+  spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2
+
+Options:
+  --tier <name>          Hardware tier (required)
+  --model <file>         Path to Qwen4-35B-A3B-NVFP4.basalt (or env QWEN4_MODEL)
+  --dflash2 <dir>        Path to RadixArk/Qwen4-35B-A3B-Dflash2 (or env QWEN4_DFLASH2)
+  --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN or 'basalt')
+  --profile <file>       Path to qwen4exp-40x256.prof (default: configs/profiles/qwen4exp-40x256.prof)
+  --mode <mode>          Override speculative mode: dflash2 | mtp | plain
+  --context <tokens>     Override --max-context (e.g. 8704, 33280, 65536, 131072, 524288)
+  --max-running <n>      Override --max-running
+  --ple-io <mode>        Override --ple-io (ram | direct | mapped)
+  --kv <fmt>             Override --kv (fp16 | int8)
+  --gpu <index>          GPU index (default: 0; sets CUDA_DEVICE_ORDER=PCI_BUS_ID)
+  --host <addr>          Bind host when using HTTP serve wrapper (default: 127.0.0.1)
+  --port <port>          Bind port when using HTTP serve wrapper (default: 8080)
+  --dry-run              Print the exact resolved command and exit 0
+  -h, --help             Show this help message
+EOF
+}
+
+while (( $# > 0 )); do
+    case "$1" in
+        --tier)         TIER="${2:?missing value for --tier}"; shift 2 ;;
+        --model)        MODEL="${2:?missing value for --model}"; shift 2 ;;
+        --dflash2)      DRAFTER="${2:?missing value for --dflash2}"; shift 2 ;;
+        --basalt-bin)   BASALT_BIN="${2:?missing value for --basalt-bin}"; shift 2 ;;
+        --profile)      PROFILE="${2:?missing value for --profile}"; shift 2 ;;
+        --mode)         MODE="${2:?missing value for --mode}"; shift 2 ;;
+        --context)      CONTEXT="${2:?missing value for --context}"; shift 2 ;;
+        --max-running)  MAX_RUNNING="${2:?missing value for --max-running}"; shift 2 ;;
+        --ple-io)       PLE_IO="${2:?missing value for --ple-io}"; shift 2 ;;
+        --kv)           KV_FMT="${2:?missing value for --kv}"; shift 2 ;;
+        --gpu)          GPU_INDEX="${2:?missing value for --gpu}"; shift 2 ;;
+        --host)         HOST="${2:?missing value for --host}"; shift 2 ;;
+        --port)         PORT="${2:?missing value for --port}"; shift 2 ;;
+        --dry-run)      DRY_RUN=1; shift ;;
+        -h|--help)      usage; exit 0 ;;
+        --)             shift; EXTRA_ARGS+=("$@"); break ;;
+        *)              EXTRA_ARGS+=("$1"); shift ;;
+    esac
+done
+
+if [[ -z "$TIER" ]]; then
+    echo "Error: --tier is required (16gb|32gb-5090|32gb-pro4500|96gb|spark)." >&2
+    usage >&2
+    exit 2
+fi
+
+if [[ -z "$MODEL" ]]; then
+    if (( DRY_RUN )); then
+        MODEL="<path/to/Qwen4-35B-A3B-NVFP4.basalt>"
+    else
+        echo "Error: --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> (or QWEN4_MODEL) is required." >&2
+        exit 2
+    fi
+fi
+
+ARGS=()
+
+case "$TIER" in
+    16gb)
+        : "${MODE:=mtp}"
+        : "${CONTEXT:=8704}"
+        : "${MAX_RUNNING:=1}"
+        : "${PLE_IO:=direct}"
+        : "${KV_FMT:=int8}"
+        if [[ "$MODE" == "dflash2" ]]; then
+            echo "Warning: DFlash2 on 16 GB partial residency is currently on experimental hold; use --mode mtp or --mode plain for verified parity." >&2
+        fi
+        EXPERT_CACHE=6400
+        if [[ "$MODE" == "plain" ]]; then
+            EXPERT_CACHE=7000
+        elif (( CONTEXT >= 131072 )); then
+            EXPERT_CACHE=5700
+        elif (( CONTEXT >= 32768 )) && (( MAX_RUNNING == 1 )); then
+            EXPERT_CACHE=6000
+        elif (( MAX_RUNNING >= 4 )); then
+            EXPERT_CACHE=5600
+        fi
+        ARGS+=(
+            --gpu "$GPU_INDEX"
+            --kv "$KV_FMT"
+            --ple-io "$PLE_IO"
+            --mmap-experts
+            --kv-resident 0
+            --expert-cache "$EXPERT_CACHE"
+            --pool-workers 8
+            --adapt-swaps 0
+            --prefill-cpu-share 0
+            --vram-reserve-mib 1024
+            --ram-reserve-mib 6144
+            --checkpoint-pool-mib 0
+            --prompt-cache 0
+            --max-context "$CONTEXT"
+            --max-running "$MAX_RUNNING"
+        )
+        ;;
+    32gb-5090)
+        : "${MODE:=dflash2}"
+        : "${CONTEXT:=8704}"
+        : "${MAX_RUNNING:=8}"
+        : "${PLE_IO:=direct}"
+        : "${KV_FMT:=int8}"
+        ARGS+=(
+            --gpu "$GPU_INDEX"
+            --kv "$KV_FMT"
+            --ple-io "$PLE_IO"
+            --resident-experts
+            --prompt-cache 0
+            --max-context "$CONTEXT"
+            --max-running "$MAX_RUNNING"
+        )
+        if (( CONTEXT >= 131072 )); then
+            ARGS+=(--kv-resident 0)
+        fi
+        ;;
+    32gb-pro4500)
+        : "${MODE:=dflash2}"
+        : "${CONTEXT:=33024}"
+        : "${MAX_RUNNING:=4}"
+        : "${PLE_IO:=direct}"
+        : "${KV_FMT:=int8}"
+        ARGS+=(
+            --gpu "$GPU_INDEX"
+            --kv "$KV_FMT"
+            --ple-io "$PLE_IO"
+            --resident-experts
+            --vram-reserve-mib 6200
+            --ram-reserve-mib 4096
+            --prompt-cache 0
+            --max-context "$CONTEXT"
+            --max-running "$MAX_RUNNING"
+        )
+        ;;
+    96gb)
+        : "${MODE:=dflash2}"
+        : "${CONTEXT:=8704}"
+        : "${MAX_RUNNING:=8}"
+        : "${PLE_IO:=ram}"
+        : "${KV_FMT:=fp16}"
+        ARGS+=(
+            --gpu "$GPU_INDEX"
+            --kv "$KV_FMT"
+            --ple-io "$PLE_IO"
+            --resident-experts
+            --prompt-cache 0
+            --max-context "$CONTEXT"
+            --max-running "$MAX_RUNNING"
+        )
+        ;;
+    spark)
+        : "${MODE:=dflash2}"
+        : "${CONTEXT:=8704}"
+        : "${MAX_RUNNING:=8}"
+        : "${PLE_IO:=mapped}"
+        ARGS+=(
+            --gpu "$GPU_INDEX"
+            --ple-io "$PLE_IO"
+            --expert-cache 10240
+            --vram-elastic
+            --adapt-swaps 0
+            --peer-adapt-swaps 0
+            --prompt-cache 0
+            --max-context "$CONTEXT"
+            --max-running "$MAX_RUNNING"
+        )
+        if [[ -n "$KV_FMT" ]]; then
+            ARGS+=(--kv "$KV_FMT")
+        fi
+        ;;
+    *)
+        echo "Error: unknown --tier '$TIER'. Expected one of: 16gb, 32gb-5090, 32gb-pro4500, 96gb, spark." >&2
+        exit 2
+        ;;
+esac
+
+if [[ -f "$PROFILE" ]]; then
+    ARGS+=(--expert-profile "$PROFILE")
+fi
+
+case "$MODE" in
+    plain)
+        ARGS+=(--spec 0)
+        ;;
+    mtp)
+        ARGS+=(--spec 8)
+        ;;
+    dflash2)
+        if [[ -z "$DRAFTER" ]]; then
+            if (( DRY_RUN )); then
+                DRAFTER="<path/to/RadixArk--Qwen4-35B-A3B-Dflash2>"
+            else
+                echo "Error: --dflash2 <path/to/RadixArk--Qwen4-35B-A3B-Dflash2> (or QWEN4_DFLASH2) is required for --mode dflash2." >&2
+                exit 2
+            fi
+        fi
+        ARGS+=(--spec 8 --dflash2 "$DRAFTER")
+        case "$TIER" in
+            32gb-5090)
+                ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0")
+                ;;
+            32gb-pro4500|96gb)
+                ARGS+=(--exp "df2_max_t=8")
+                ;;
+            spark)
+                # GB10 champion defaults: df2_full_graph=1, df2_busy_slots=8, df2_busy_window=1
+                ;;
+        esac
+        ;;
+    *)
+        echo "Error: unknown --mode '$MODE'. Expected: dflash2, mtp, or plain." >&2
+        exit 2
+        ;;
+esac
+
+CMD=("$BASALT_BIN" serve "$MODEL" "${ARGS[@]}" "${EXTRA_ARGS[@]}")
+
+if (( DRY_RUN )); then
+    printf 'CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=%s' "$GPU_INDEX"
+    for arg in "${CMD[@]}"; do
+        printf ' %q' "$arg"
+    done
+    printf '\n'
+    exit 0
+fi
+
+export CUDA_DEVICE_ORDER=PCI_BUS_ID
+export CUDA_VISIBLE_DEVICES="$GPU_INDEX"
+exec "${CMD[@]}"
