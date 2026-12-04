@@ -1,0 +1,4032 @@
+{
+  "candidate": "bded1f50a88f6e8eb451dcc5becff5cedac4ca8b",
+  "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0",
+  "common": [
+    "--kv",
+    "int8",
+    "--prompt-cache",
+    "0",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--ple-io",
+    "direct",
+    "--expert-cache",
+    "10240",
+    "--expert-profile",
+    "/home/lasse/qwen4-work/qwen4exp-40x256.prof",
+    "--resident-experts",
+    "--ram-reserve-mib",
+    "4096",
+    "--vram-reserve-mib",
+    "1024",
+    "--pool-workers",
+    "4",
+    "--prefill-cpu-share",
+    "0",
+    "--checkpoint-pool-mib",
+    "0",
+    "--eos-ids",
+    "2147483647",
+    "--deterministic-parity",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0"
+  ],
+  "n_tokens": 128,
+  "ctx": 8192,
+  "modes": {
+    "spec0": {
+      "base_aa": [
+        {
+          "key": "w1_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s16",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s17",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s18",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s19",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s20",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s21",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s22",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s23",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s24",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s25",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s26",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s27",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s28",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s29",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s30",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s31",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s16",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s17",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s18",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s19",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s20",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s21",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s22",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s23",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s24",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s25",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s26",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s27",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s28",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s29",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s30",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s31",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s32",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s33",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s34",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s35",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s36",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s37",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s38",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s39",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s40",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s41",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s42",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s43",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s44",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s45",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s46",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s47",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s48",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s49",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s50",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s51",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s52",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s53",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s54",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s55",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s56",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s57",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s58",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s59",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s60",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s61",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s62",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s63",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cand_vs_base": [
+        {
+          "key": "w1_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s16",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s17",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s18",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s19",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s20",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s21",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s22",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s23",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s24",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s25",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s26",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s27",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s28",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s29",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s30",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s31",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s16",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s17",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s18",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s19",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s20",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s21",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s22",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s23",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s24",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s25",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s26",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s27",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s28",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s29",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s30",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s31",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s32",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s33",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s34",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s35",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s36",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s37",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s38",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s39",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s40",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s41",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s42",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s43",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s44",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s45",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s46",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s47",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s48",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s49",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s50",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s51",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s52",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s53",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s54",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s55",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s56",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s57",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s58",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s59",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s60",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s61",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s62",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s63",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cand_aa": [
+        {
+          "key": "w1_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s16",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s17",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s18",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s19",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s20",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s21",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s22",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s23",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s24",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s25",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s26",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s27",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s28",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s29",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s30",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s31",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s1",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s2",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s3",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s4",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s5",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s6",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s7",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s8",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s9",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s10",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s11",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s12",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s13",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s14",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s15",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s16",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s17",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s18",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s19",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s20",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s21",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s22",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s23",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s24",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s25",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s26",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s27",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s28",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s29",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s30",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s31",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s32",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s33",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s34",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s35",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s36",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s37",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s38",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s39",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s40",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s41",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s42",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s43",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s44",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s45",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s46",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s47",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s48",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s49",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s50",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s51",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s52",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s53",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s54",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s55",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s56",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s57",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s58",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s59",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s60",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s61",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s62",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s63",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cross_width_base": [
+        {
+          "key": "w1_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s0",
+          "fixture": 0,
+          "match": false,
+          "first_diff": [
+            0,
+            760,
+            32
+          ]
+        },
+        {
+          "key": "w8_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s8",
+          "fixture": 8,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s9",
+          "fixture": 9,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s10",
+          "fixture": 10,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s11",
+          "fixture": 11,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s12",
+          "fixture": 12,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s13",
+          "fixture": 13,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s14",
+          "fixture": 14,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s15",
+          "fixture": 15,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s8",
+          "fixture": 8,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s9",
+          "fixture": 9,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s10",
+          "fixture": 10,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s11",
+          "fixture": 11,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s12",
+          "fixture": 12,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s13",
+          "fixture": 13,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s14",
+          "fixture": 14,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s15",
+          "fixture": 15,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s16",
+          "fixture": 16,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s17",
+          "fixture": 17,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s18",
+          "fixture": 18,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s19",
+          "fixture": 19,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s20",
+          "fixture": 20,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s21",
+          "fixture": 21,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s22",
+          "fixture": 22,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s23",
+          "fixture": 23,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s24",
+          "fixture": 24,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s25",
+          "fixture": 25,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s26",
+          "fixture": 26,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s27",
+          "fixture": 27,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s28",
+          "fixture": 28,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s29",
+          "fixture": 29,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s30",
+          "fixture": 30,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s31",
+          "fixture": 31,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s8",
+          "fixture": 8,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s9",
+          "fixture": 9,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s10",
+          "fixture": 10,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s11",
+          "fixture": 11,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s12",
+          "fixture": 12,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s13",
+          "fixture": 13,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s14",
+          "fixture": 14,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s15",
+          "fixture": 15,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s16",
+          "fixture": 16,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s17",
+          "fixture": 17,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s18",
+          "fixture": 18,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s19",
+          "fixture": 19,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s20",
+          "fixture": 20,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s21",
+          "fixture": 21,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s22",
+          "fixture": 22,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s23",
+          "fixture": 23,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s24",
+          "fixture": 24,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s25",
+          "fixture": 25,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s26",
+          "fixture": 26,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s27",
+          "fixture": 27,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s28",
+          "fixture": 28,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s29",
+          "fixture": 29,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s30",
+          "fixture": 30,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s31",
+          "fixture": 31,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s32",
+          "fixture": 32,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s33",
+          "fixture": 33,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s34",
+          "fixture": 34,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s35",
+          "fixture": 35,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s36",
+          "fixture": 36,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s37",
+          "fixture": 37,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s38",
+          "fixture": 38,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s39",
+          "fixture": 39,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s40",
+          "fixture": 40,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s41",
+          "fixture": 41,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s42",
+          "fixture": 42,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s43",
+          "fixture": 43,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s44",
+          "fixture": 44,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s45",
+          "fixture": 45,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s46",
+          "fixture": 46,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s47",
+          "fixture": 47,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s48",
+          "fixture": 48,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s49",
+          "fixture": 49,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s50",
+          "fixture": 50,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s51",
+          "fixture": 51,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s52",
+          "fixture": 52,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s53",
+          "fixture": 53,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s54",
+          "fixture": 54,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s55",
+          "fixture": 55,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s56",
+          "fixture": 56,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s57",
+          "fixture": 57,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s58",
+          "fixture": 58,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s59",
+          "fixture": 59,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s60",
+          "fixture": 60,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s61",
+          "fixture": 61,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s62",
+          "fixture": 62,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s63",
+          "fixture": 63,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cross_width_cand": [
+        {
+          "key": "w1_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s0",
+          "fixture": 0,
+          "match": false,
+          "first_diff": [
+            0,
+            760,
+            32
+          ]
+        },
+        {
+          "key": "w8_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w8_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s8",
+          "fixture": 8,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s9",
+          "fixture": 9,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s10",
+          "fixture": 10,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s11",
+          "fixture": 11,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s12",
+          "fixture": 12,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s13",
+          "fixture": 13,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s14",
+          "fixture": 14,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w16_s15",
+          "fixture": 15,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s8",
+          "fixture": 8,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s9",
+          "fixture": 9,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s10",
+          "fixture": 10,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s11",
+          "fixture": 11,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s12",
+          "fixture": 12,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s13",
+          "fixture": 13,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s14",
+          "fixture": 14,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s15",
+          "fixture": 15,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s16",
+          "fixture": 16,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s17",
+          "fixture": 17,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s18",
+          "fixture": 18,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s19",
+          "fixture": 19,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s20",
+          "fixture": 20,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s21",
+          "fixture": 21,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s22",
+          "fixture": 22,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s23",
+          "fixture": 23,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s24",
+          "fixture": 24,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s25",
+          "fixture": 25,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s26",
+          "fixture": 26,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s27",
+          "fixture": 27,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s28",
+          "fixture": 28,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s29",
+          "fixture": 29,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s30",
+          "fixture": 30,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w32_s31",
+          "fixture": 31,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s1",
+          "fixture": 1,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s2",
+          "fixture": 2,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s3",
+          "fixture": 3,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s4",
+          "fixture": 4,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s5",
+          "fixture": 5,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s6",
+          "fixture": 6,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s7",
+          "fixture": 7,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s8",
+          "fixture": 8,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s9",
+          "fixture": 9,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s10",
+          "fixture": 10,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s11",
+          "fixture": 11,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s12",
+          "fixture": 12,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s13",
+          "fixture": 13,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s14",
+          "fixture": 14,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s15",
+          "fixture": 15,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s16",
+          "fixture": 16,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s17",
+          "fixture": 17,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s18",
+          "fixture": 18,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s19",
+          "fixture": 19,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s20",
+          "fixture": 20,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s21",
+          "fixture": 21,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s22",
+          "fixture": 22,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s23",
+          "fixture": 23,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s24",
+          "fixture": 24,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s25",
+          "fixture": 25,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s26",
+          "fixture": 26,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s27",
+          "fixture": 27,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s28",
+          "fixture": 28,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s29",
+          "fixture": 29,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s30",
+          "fixture": 30,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s31",
+          "fixture": 31,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s32",
+          "fixture": 32,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s33",
+          "fixture": 33,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s34",
+          "fixture": 34,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s35",
+          "fixture": 35,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s36",
+          "fixture": 36,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s37",
+          "fixture": 37,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s38",
+          "fixture": 38,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s39",
+          "fixture": 39,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s40",
+          "fixture": 40,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s41",
+          "fixture": 41,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s42",
+          "fixture": 42,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s43",
+          "fixture": 43,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s44",
+          "fixture": 44,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s45",
+          "fixture": 45,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s46",
+          "fixture": 46,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s47",
+          "fixture": 47,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s48",
+          "fixture": 48,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s49",
+          "fixture": 49,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s50",
+          "fixture": 50,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s51",
+          "fixture": 51,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s52",
+          "fixture": 52,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s53",
+          "fixture": 53,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s54",
+          "fixture": 54,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s55",
+          "fixture": 55,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s56",
+          "fixture": 56,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s57",
+          "fixture": 57,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s58",
+          "fixture": 58,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s59",
+          "fixture": 59,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s60",
+          "fixture": 60,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s61",
+          "fixture": 61,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s62",
+          "fixture": 62,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "w64_s63",
+          "fixture": 63,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cross_width_base_ok": false,
+      "cross_width_cand_ok": false,
+      "cross_width_mismatch_keys": [
+        "w8_s0"
+      ],
+      "cross_width_identical_between_builds": true,
+      "drafts": {
+        "base": [
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0
+        ]
+      },
+      "overlap": {
+        "base": [
+          {
+            "round": "w1",
+            "width": 1,
+            "admitted_before_first_done": 1,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 0.929
+          },
+          {
+            "round": "w8",
+            "width": 8,
+            "admitted_before_first_done": 8,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 4.526
+          },
+          {
+            "round": "w16",
+            "width": 16,
+            "admitted_before_first_done": 16,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 8.615
+          },
+          {
+            "round": "w32",
+            "width": 32,
+            "admitted_before_first_done": 32,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 16.872
+          },
+          {
+            "round": "w64",
+            "width": 64,
+            "admitted_before_first_done": 64,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 33.32
+          }
+        ],
+        "cand": [
+          {
+            "round": "w1",
+            "width": 1,
+            "admitted_before_first_done": 1,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 0.937
+          },
+          {
+            "round": "w8",
+            "width": 8,
+            "admitted_before_first_done": 8,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 4.581
+          },
+          {
+            "round": "w16",
+            "width": 16,
+            "admitted_before_first_done": 16,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 8.773
+          },
+          {
+            "round": "w32",
+            "width": 32,
+            "admitted_before_first_done": 32,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 17.117
+          },
+          {
+            "round": "w64",
+            "width": 64,
+            "admitted_before_first_done": 64,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 33.498
+          }
+        ]
+      },
+      "residency": {
+        "base-a-spec0": {
+          "expert_cache_lines": [
+            "basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is",
+            "                 PROFILE, ranked by routing frequency, no eviction.",
+            "basalt: FileExpertSource: 1329 of the prompt path's 1329 lendable slots keep their experts in RAM too",
+            "basalt generate: prompt path lends at most 85% of the cache (13% of the expert bytes pinned)",
+            "basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all"
+          ],
+          "full_10240": true
+        },
+        "cand-a-spec0": {
+          "expert_cache_lines": [
+            "basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is",
+            "                 PROFILE, ranked by routing frequency, no eviction.",
+            "basalt: FileExpertSource: 1329 of the prompt path's 1329 lendable slots keep their experts in RAM too",
+            "basalt generate: prompt path lends at most 85% of the cache (13% of the expert bytes pinned)",
+            "basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all"
+          ],
+          "full_10240": true
+        }
+      },
+      "matched_tokens": 15488,
+      "total_tokens": 15488,
+      "slot_sha256_cand": {
+        "w1_s0": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f",
+        "w8_s0": "43e6a7a20d16d59a25bea0fc892ffab214b32d50b08697667e5e3c3ae9988e3d",
+        "w8_s1": "9e50dc74ae4375c26394fd6172a5e3509c6d3eab4985bd3ca32b599a6978b4bd",
+        "w8_s2": "d811615e2e1bd94492c446dd3830cb37ced8f5b3f8f4c2b75067e9c9ee432bfe",
+        "w8_s3": "e0e95fd538617e58c15a0787f85f4b9d2f8fd3ce010325b8c71efb2f5aceda60",
+        "w8_s4": "482aaa17bb5218de78c1a39253f31c41b4ebcd6e99400eb34e053b3a290bc3aa",
+        "w8_s5": "ad51e7842839a7d149b74ee5b46e90092df32d43d09e061bff2a48b98ae2dec2",
+        "w8_s6": "60e7a00bd88b9f29f4e693c276bc1f73b318be18107867eccc9c42aa56df7318",
+        "w8_s7": "8fd95790ba08bd4c2159fa22bd400167640eefd9d1a9a2d83acd32814a36c021",
+        "w16_s0": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f",
+        "w16_s1": "9e50dc74ae4375c26394fd6172a5e3509c6d3eab4985bd3ca32b599a6978b4bd",
+        "w16_s2": "d811615e2e1bd94492c446dd3830cb37ced8f5b3f8f4c2b75067e9c9ee432bfe",
+        "w16_s3": "e0e95fd538617e58c15a0787f85f4b9d2f8fd3ce010325b8c71efb2f5aceda60",
+        "w16_s4": "482aaa17bb5218de78c1a39253f31c41b4ebcd6e99400eb34e053b3a290bc3aa",
+        "w16_s5": "ad51e7842839a7d149b74ee5b46e90092df32d43d09e061bff2a48b98ae2dec2",
+        "w16_s6": "60e7a00bd88b9f29f4e693c276bc1f73b318be18107867eccc9c42aa56df7318",
+        "w16_s7": "8fd95790ba08bd4c2159fa22bd400167640eefd9d1a9a2d83acd32814a36c021",
+        "w16_s8": "e927477a0d0139265035c6c561fbf5726ae655e178a4c2a7410b505accce557e",
+        "w16_s9": "3320c53943beaec55e7057ba5bc8531b91a772bb5b04c8734e1ef4ea6bb921bc",
+        "w16_s10": "b877448ed273e1c5a63987f04f2a67476269d9a6b104b31895a84bb7e2d138c9",
+        "w16_s11": "e3ddadae877c004b57f25adb7edf2a5d665e21ad616b8b396b004320ffdbfe92",
+        "w16_s12": "0f92d659fbb3d20fa3caba9d3f7720e87b3d21766795fb0b4e8d3250a4f6dd04",
+        "w16_s13": "f5b9ba7fed3692d42abda0a1870bdf9e10599e4832272eac6d69a80080458f40",
+        "w16_s14": "9c6242531080d5176f8c6fd28ccee8080287bbae210d62e6bc80ab1b396a94f5",
+        "w16_s15": "960e795bc1ee85bc3515050237477db12d13e2fe5b1e241dd0588e4f35ddd4e4",
+        "w32_s0": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f",
+        "w32_s1": "9e50dc74ae4375c26394fd6172a5e3509c6d3eab4985bd3ca32b599a6978b4bd",
+        "w32_s2": "d811615e2e1bd94492c446dd3830cb37ced8f5b3f8f4c2b75067e9c9ee432bfe",
+        "w32_s3": "e0e95fd538617e58c15a0787f85f4b9d2f8fd3ce010325b8c71efb2f5aceda60",
+        "w32_s4": "482aaa17bb5218de78c1a39253f31c41b4ebcd6e99400eb34e053b3a290bc3aa",
+        "w32_s5": "ad51e7842839a7d149b74ee5b46e90092df32d43d09e061bff2a48b98ae2dec2",
+        "w32_s6": "60e7a00bd88b9f29f4e693c276bc1f73b318be18107867eccc9c42aa56df7318",
+        "w32_s7": "8fd95790ba08bd4c2159fa22bd400167640eefd9d1a9a2d83acd32814a36c021",
+        "w32_s8": "e927477a0d0139265035c6c561fbf5726ae655e178a4c2a7410b505accce557e",
+        "w32_s9": "3320c53943beaec55e7057ba5bc8531b91a772bb5b04c8734e1ef4ea6bb921bc",
+        "w32_s10": "b877448ed273e1c5a63987f04f2a67476269d9a6b104b31895a84bb7e2d138c9",
+        "w32_s11": "e3ddadae877c004b57f25adb7edf2a5d665e21ad616b8b396b004320ffdbfe92",
+        "w32_s12": "0f92d659fbb3d20fa3caba9d3f7720e87b3d21766795fb0b4e8d3250a4f6dd04",
+        "w32_s13": "f5b9ba7fed3692d42abda0a1870bdf9e10599e4832272eac6d69a80080458f40",
+        "w32_s14": "9c6242531080d5176f8c6fd28ccee8080287bbae210d62e6bc80ab1b396a94f5",
+        "w32_s15": "960e795bc1ee85bc3515050237477db12d13e2fe5b1e241dd0588e4f35ddd4e4",
+        "w32_s16": "e39bbdeeb699cbe40f793371d4b9a4f7ae91f07c4d23083c7010575d7afefea1",
+        "w32_s17": "2b3e250fe11bd103789e3e547ddfbebdff1deb51b5c91f9a241af214eb2ee0e7",
+        "w32_s18": "c7a2a8b384808e7539ddcf1b949a882d1bcb63eae3fd0a68d349926e170ecc3a",
+        "w32_s19": "99c1e5cdad986fbbb69d41ed7d78edf8f641c07a9134e314de7767cfc42cbcbd",
+        "w32_s20": "eb8d46cc90631681b9032c17d263cd4fe7fcd9d55b6ff42140527275ca2146b4",
+        "w32_s21": "035d27132a83ffdc5a52e2da42beab527f373f3f54bcb33ec3d1135d5ce647e5",
+        "w32_s22": "aeff71b4da7bebc8ba9f54523d04e8491f707c51e6d2a639136ea2ad60fd0a55",
+        "w32_s23": "d338ebb8e1fa6c57863b5386bbe3770309e60948b320f4e957012c5e1708b1aa",
+        "w32_s24": "0918ae24b44f5eba943015730ac6e292bfc103e7fa34d813cbd65d99f6d85cae",
+        "w32_s25": "09f555dc6bedbdf32722260d4af008906759684905559764b5b79d9061bea9b8",
+        "w32_s26": "89db513aaf77e33f47533a0c11ba45839e4ca45dad3d58f47d13e141628fb4a1",
+        "w32_s27": "96e0905a83313d0f147dce729da13172aa539f688088176e8d5f9b4ba8322164",
+        "w32_s28": "528a08aa5833d764e4e44e65b07e0563208f1bfd762d4dc46ca7a1cc9c22a59c",
+        "w32_s29": "666ed1b103d38d11085f2ded4b2c86b9417d189ce6c38e38b5d7c1243ffbf186",
+        "w32_s30": "2955a936d1528a43c8ac623d5868d0babfc834405aa69098ba54956389623276",
+        "w32_s31": "4796b210f33a51f3af76fda798b8661c2d2cae6f99ec0b958a04e5e2f02b22af",
+        "w64_s0": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f",
+        "w64_s1": "9e50dc74ae4375c26394fd6172a5e3509c6d3eab4985bd3ca32b599a6978b4bd",
+        "w64_s2": "d811615e2e1bd94492c446dd3830cb37ced8f5b3f8f4c2b75067e9c9ee432bfe",
+        "w64_s3": "e0e95fd538617e58c15a0787f85f4b9d2f8fd3ce010325b8c71efb2f5aceda60",
+        "w64_s4": "482aaa17bb5218de78c1a39253f31c41b4ebcd6e99400eb34e053b3a290bc3aa",
+        "w64_s5": "ad51e7842839a7d149b74ee5b46e90092df32d43d09e061bff2a48b98ae2dec2",
+        "w64_s6": "60e7a00bd88b9f29f4e693c276bc1f73b318be18107867eccc9c42aa56df7318",
+        "w64_s7": "8fd95790ba08bd4c2159fa22bd400167640eefd9d1a9a2d83acd32814a36c021",
+        "w64_s8": "e927477a0d0139265035c6c561fbf5726ae655e178a4c2a7410b505accce557e",
+        "w64_s9": "3320c53943beaec55e7057ba5bc8531b91a772bb5b04c8734e1ef4ea6bb921bc",
+        "w64_s10": "b877448ed273e1c5a63987f04f2a67476269d9a6b104b31895a84bb7e2d138c9",
+        "w64_s11": "e3ddadae877c004b57f25adb7edf2a5d665e21ad616b8b396b004320ffdbfe92",
+        "w64_s12": "0f92d659fbb3d20fa3caba9d3f7720e87b3d21766795fb0b4e8d3250a4f6dd04",
+        "w64_s13": "f5b9ba7fed3692d42abda0a1870bdf9e10599e4832272eac6d69a80080458f40",
+        "w64_s14": "9c6242531080d5176f8c6fd28ccee8080287bbae210d62e6bc80ab1b396a94f5",
+        "w64_s15": "960e795bc1ee85bc3515050237477db12d13e2fe5b1e241dd0588e4f35ddd4e4",
+        "w64_s16": "e39bbdeeb699cbe40f793371d4b9a4f7ae91f07c4d23083c7010575d7afefea1",
+        "w64_s17": "2b3e250fe11bd103789e3e547ddfbebdff1deb51b5c91f9a241af214eb2ee0e7",
+        "w64_s18": "c7a2a8b384808e7539ddcf1b949a882d1bcb63eae3fd0a68d349926e170ecc3a",
+        "w64_s19": "99c1e5cdad986fbbb69d41ed7d78edf8f641c07a9134e314de7767cfc42cbcbd",
+        "w64_s20": "eb8d46cc90631681b9032c17d263cd4fe7fcd9d55b6ff42140527275ca2146b4",
+        "w64_s21": "035d27132a83ffdc5a52e2da42beab527f373f3f54bcb33ec3d1135d5ce647e5",
+        "w64_s22": "aeff71b4da7bebc8ba9f54523d04e8491f707c51e6d2a639136ea2ad60fd0a55",
+        "w64_s23": "d338ebb8e1fa6c57863b5386bbe3770309e60948b320f4e957012c5e1708b1aa",
+        "w64_s24": "0918ae24b44f5eba943015730ac6e292bfc103e7fa34d813cbd65d99f6d85cae",
+        "w64_s25": "09f555dc6bedbdf32722260d4af008906759684905559764b5b79d9061bea9b8",
+        "w64_s26": "89db513aaf77e33f47533a0c11ba45839e4ca45dad3d58f47d13e141628fb4a1",
+        "w64_s27": "96e0905a83313d0f147dce729da13172aa539f688088176e8d5f9b4ba8322164",
+        "w64_s28": "528a08aa5833d764e4e44e65b07e0563208f1bfd762d4dc46ca7a1cc9c22a59c",
+        "w64_s29": "666ed1b103d38d11085f2ded4b2c86b9417d189ce6c38e38b5d7c1243ffbf186",
+        "w64_s30": "2955a936d1528a43c8ac623d5868d0babfc834405aa69098ba54956389623276",
+        "w64_s31": "4796b210f33a51f3af76fda798b8661c2d2cae6f99ec0b958a04e5e2f02b22af",
+        "w64_s32": "0dd2e4eb1228a400b88ac4c894e37bbbc378b4759355ba52668f74668f5dae52",
+        "w64_s33": "bdd20e3d3e4b16542fd458bf7c0afa4d1b329edf1e828027523f34bbd7eb0266",
+        "w64_s34": "62eeec6d98f6384f135dd09e42bb1f2aef1084c81fccddcb935008f38024a04b",
+        "w64_s35": "290e3faf139cbcfdddd23546e01b4c159c578807d35e5c993275453dfa94b07c",
+        "w64_s36": "9c359c53e813997f5baa019b3fca20ad8debeeca6c283c7c1acc7763e9b8f8af",
+        "w64_s37": "e6f961c53a3331d246a0d78e998b17198bb9c25ebafef8441696ffc38c5cdc1c",
+        "w64_s38": "f4e9bfc7e763609a87ded94b3e249a9febd183aff8f77c0e33274a4eb9f811a4",
+        "w64_s39": "f0af27ccd039c4ae1a578cbed2e973ac62d106f08659827ee29bea1f17505ac7",
+        "w64_s40": "e208dd4348af2ea372af92b58de4190998302aa91f0d365b2597f945ac7c4aac",
+        "w64_s41": "4ceb11c70013d9dfc46e27a077b2f9e3433be4d3c749efa96beda56476011c9a",
+        "w64_s42": "f661ea029ee59ccef615a0b81b758c462b17fac4eed90a61c932e34fa122eb2c",
+        "w64_s43": "d5b513906faa02905b5f8b55c20fdace2f113148a77940593d8abf4023d5c8c7",
+        "w64_s44": "3db52a87d7caec7c3ccdf46bd96714a12a80c9f97b825e5100f1ce656d903bba",
+        "w64_s45": "59ce39fae91300bbb42a5e706e058257de2cc0cf39eefcd665ce26e23f5768a3",
+        "w64_s46": "1b4f5ac5f5773f2fdf6115f91244df230809d74d937240426a4acf2657b33f70",
+        "w64_s47": "9e43bebf37dade6339697281d58e3e2bdabdcd857860ed856c67de04ee08d982",
+        "w64_s48": "52c24b956f73df82134c1b56c4d4e3aaad1ed459ff27dae4cd765e474544723b",
+        "w64_s49": "eaca1f660f96c70ed10d52ed3a709435db670a28299b4a86eb30ab03a6aceaf1",
+        "w64_s50": "f3dda599750e9a3c0264f147556ca9a2f9b5778d823541d19b3551f023750fe5",
+        "w64_s51": "b50d9c596d84b4b1c34ad9d6b8405fb95052416bdf326e0ad7c59e42e2ae8e1b",
+        "w64_s52": "3ffbf2328275e327436ccf41333e054d0513a676d649db959dd57d767165ada8",
+        "w64_s53": "8f4a3daa6e9da47fe09e23d2faaf01de4ef2182d7373bdbb58d5726f511864bf",
+        "w64_s54": "63b7028077df2bd279d8e1229908d18c4bf19fef7f4329649d6f28f7f5b3774e",
+        "w64_s55": "631f3b456ae63c92ecd56506cfd2eae6aff46e09459bf213eb2202e3b5ee03bc",
+        "w64_s56": "6061f5c22703e3bcfd6a6b2def91f4c74474b6b7aca029573706ea13f0fdc9a0",
+        "w64_s57": "a9e5fe9d0c45c89e402bf8a7258f4b88606396da1d9f9bb7643747a74011dd7e",
+        "w64_s58": "874a96858d04f225aec3ddf986dfbe344f98aa9b12ac8758529f0a7a2b995f29",
+        "w64_s59": "bde3701d1f1b2c0425e13e4105824e8d3e5e4239cbeded04de675f54c37081a4",
+        "w64_s60": "e282554b4675a65ce37c20b7aeb789f69512d6a4870caf4c33af9e59a9c98dc0",
+        "w64_s61": "46c83ca38a42cfe04268b26d64a529f591e547ad670ce86769f461ba77fc07e1",
+        "w64_s62": "5186fa8a0fadcf69681a3563ccb70d31787267e1dd195f89948b40c93078f5a4",
+        "w64_s63": "c598257ec48b1f8b3b018b30437fd0d7bbbc98f3e64bf9ce69cefc245ff88c69"
+      }
+    },
+    "df2": {
+      "cand_vs_base": [
+        {
+          "key": "w1_s0",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cross_width_base": [
+        {
+          "key": "w1_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cross_width_cand": [
+        {
+          "key": "w1_s0",
+          "fixture": 0,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "cross_width_base_ok": true,
+      "cross_width_cand_ok": true,
+      "cross_width_mismatch_keys": [],
+      "cross_width_identical_between_builds": true,
+      "drafts": {
+        "base": [
+          85,
+          141
+        ],
+        "cand": [
+          85,
+          146
+        ]
+      },
+      "overlap": {
+        "base": [
+          {
+            "round": "w1",
+            "width": 1,
+            "admitted_before_first_done": 1,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 0.788
+          }
+        ],
+        "cand": [
+          {
+            "round": "w1",
+            "width": 1,
+            "admitted_before_first_done": 1,
+            "bwait": [],
+            "overlap_full": true,
+            "elapsed_s": 0.783
+          }
+        ]
+      },
+      "residency": {
+        "base-a-df2": {
+          "expert_cache_lines": [
+            "basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is",
+            "                 PROFILE, ranked by routing frequency, no eviction.",
+            "basalt: FileExpertSource: 1329 of the prompt path's 1329 lendable slots keep their experts in RAM too",
+            "basalt generate: prompt path lends at most 85% of the cache (13% of the expert bytes pinned)",
+            "basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all"
+          ],
+          "full_10240": true
+        },
+        "cand-a-df2": {
+          "expert_cache_lines": [
+            "basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is",
+            "                 PROFILE, ranked by routing frequency, no eviction.",
+            "basalt: FileExpertSource: 1329 of the prompt path's 1329 lendable slots keep their experts in RAM too",
+            "basalt generate: prompt path lends at most 85% of the cache (13% of the expert bytes pinned)",
+            "basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all"
+          ],
+          "full_10240": true
+        }
+      },
+      "matched_tokens": 128,
+      "total_tokens": 128,
+      "slot_sha256_cand": {
+        "w1_s0": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f"
+      }
+    }
+  },
+  "passed": true
+}

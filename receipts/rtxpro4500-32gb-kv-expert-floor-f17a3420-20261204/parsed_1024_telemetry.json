@@ -1,0 +1,884 @@
+{
+  "plain_A1": {
+    "min_expert_slots": 8725,
+    "shrink_events": 294,
+    "max_cpu_experts_per_layer": 20.06,
+    "kv_budget_refusals": 0,
+    "bwait_logs": 0,
+    "preemptions": 0,
+    "elastic_kv_startup": [
+      "12-04 22:12:48 basalt generate: elastic KV: 4096 cells backed per session, the other 5.12 GiB of KV are the expert cache's last 3110 slots until a request needs them",
+      "12-04 22:13:05 basalt serve: elastic KV: about 786432 cells fit in the 64 sessions (786432 at full context) before the expert cache reaches the 317 slots a prompt chunk needs"
+    ],
+    "sample_kv_budget_msg": null,
+    "cells": [
+      {
+        "tag": "A1-plain-r0-code",
+        "concurrency": 32,
+        "workload": "code",
+        "offered": 32,
+        "completed": 32,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8137,
+        "total_completion_tokens": 32768,
+        "wall_s": 61.382,
+        "agg_e2e_tps": 533.84,
+        "agg_decode_tps": 541.14,
+        "per_user_decode_tps_med": 29.01,
+        "ttft_s_med": 26.094,
+        "ttft_s_p95": 26.097,
+        "peak_vram_mib": 26914,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      },
+      {
+        "tag": "A1-plain-r0-code",
+        "concurrency": 64,
+        "workload": "code",
+        "offered": 64,
+        "completed": 64,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8137,
+        "total_completion_tokens": 65536,
+        "wall_s": 180.932,
+        "agg_e2e_tps": 362.21,
+        "agg_decode_tps": 363.93,
+        "per_user_decode_tps_med": 7.99,
+        "ttft_s_med": 52.895,
+        "ttft_s_p95": 52.912,
+        "peak_vram_mib": 31100,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      }
+    ],
+    "steady_blocks": [
+      {
+        "slots": 30.12,
+        "tok_per_win": 30.12,
+        "win_ms": 29.96,
+        "between_ms": 0.98,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 973.5
+      },
+      {
+        "slots": 31.88,
+        "tok_per_win": 31.88,
+        "win_ms": 33.88,
+        "between_ms": 0.73,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 921.12
+      },
+      {
+        "slots": 31.88,
+        "tok_per_win": 31.88,
+        "win_ms": 34.42,
+        "between_ms": 0.54,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 911.9
+      },
+      {
+        "slots": 32.0,
+        "tok_per_win": 32.0,
+        "win_ms": 34.69,
+        "between_ms": 0.75,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 902.93
+      },
+      {
+        "slots": 52.56,
+        "tok_per_win": 52.56,
+        "win_ms": 56.57,
+        "between_ms": 216.19,
+        "cpu_experts_per_layer": 2.07,
+        "steady_tok_s": 192.7
+      },
+      {
+        "slots": 50.75,
+        "tok_per_win": 50.75,
+        "win_ms": 108.47,
+        "between_ms": 1.14,
+        "cpu_experts_per_layer": 16.38,
+        "steady_tok_s": 463.01
+      },
+      {
+        "slots": 63.0,
+        "tok_per_win": 63.0,
+        "win_ms": 134.44,
+        "between_ms": 0.97,
+        "cpu_experts_per_layer": 19.94,
+        "steady_tok_s": 465.25
+      },
+      {
+        "slots": 62.75,
+        "tok_per_win": 62.75,
+        "win_ms": 135.83,
+        "between_ms": 1.34,
+        "cpu_experts_per_layer": 20.06,
+        "steady_tok_s": 457.46
+      }
+    ]
+  },
+  "plain_B": {
+    "min_expert_slots": 10240,
+    "shrink_events": 319,
+    "max_cpu_experts_per_layer": 0.0,
+    "kv_budget_refusals": 0,
+    "bwait_logs": 0,
+    "preemptions": 12,
+    "elastic_kv_startup": [
+      "12-04 22:17:17 basalt generate: elastic KV: 4096 cells backed per session, expert residency floor holds all 10240 slots (excess slots queue on KV budget instead of evicting resident experts)",
+      "12-04 22:17:23 basalt serve: elastic KV: about 638976 cells fit in the 64 sessions (786432 at full context) before the expert cache reaches the 10240 slots the expert residency floor keeps"
+    ],
+    "sample_kv_budget_msg": null,
+    "cells": [
+      {
+        "tag": "B-plain-r0-code",
+        "concurrency": 32,
+        "workload": "code",
+        "offered": 32,
+        "completed": 32,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8136,
+        "total_completion_tokens": 32768,
+        "wall_s": 62.205,
+        "agg_e2e_tps": 526.77,
+        "agg_decode_tps": 537.87,
+        "per_user_decode_tps_med": 28.79,
+        "ttft_s_med": 26.644,
+        "ttft_s_p95": 26.646,
+        "peak_vram_mib": 26904,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      },
+      {
+        "tag": "B-plain-r0-code",
+        "concurrency": 64,
+        "workload": "code",
+        "offered": 64,
+        "completed": 64,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8136,
+        "total_completion_tokens": 65536,
+        "wall_s": 127.199,
+        "agg_e2e_tps": 515.22,
+        "agg_decode_tps": 518.64,
+        "per_user_decode_tps_med": 17.53,
+        "ttft_s_med": 52.306,
+        "ttft_s_p95": 52.321,
+        "peak_vram_mib": 31028,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      }
+    ],
+    "steady_blocks": [
+      {
+        "slots": 30.12,
+        "tok_per_win": 30.12,
+        "win_ms": 30.13,
+        "between_ms": 1.03,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 966.62
+      },
+      {
+        "slots": 31.88,
+        "tok_per_win": 31.88,
+        "win_ms": 34.05,
+        "between_ms": 0.73,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 916.62
+      },
+      {
+        "slots": 31.88,
+        "tok_per_win": 31.88,
+        "win_ms": 34.73,
+        "between_ms": 0.53,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 904.14
+      },
+      {
+        "slots": 32.0,
+        "tok_per_win": 32.0,
+        "win_ms": 35.05,
+        "between_ms": 0.76,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 893.61
+      },
+      {
+        "slots": 53.64,
+        "tok_per_win": 53.64,
+        "win_ms": 50.04,
+        "between_ms": 217.08,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 200.81
+      },
+      {
+        "slots": 51.45,
+        "tok_per_win": 51.45,
+        "win_ms": 52.82,
+        "between_ms": 1.95,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 939.38
+      },
+      {
+        "slots": 51.59,
+        "tok_per_win": 51.59,
+        "win_ms": 53.6,
+        "between_ms": 1.14,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 942.46
+      },
+      {
+        "slots": 52.0,
+        "tok_per_win": 52.0,
+        "win_ms": 53.41,
+        "between_ms": 1.33,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 949.95
+      },
+      {
+        "slots": 18.96,
+        "tok_per_win": 18.96,
+        "win_ms": 22.81,
+        "between_ms": 2.41,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 751.78
+      },
+      {
+        "slots": 11.95,
+        "tok_per_win": 11.95,
+        "win_ms": 16.8,
+        "between_ms": 0.48,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 691.55
+      },
+      {
+        "slots": 11.59,
+        "tok_per_win": 11.59,
+        "win_ms": 18.11,
+        "between_ms": 0.26,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 630.92
+      }
+    ]
+  },
+  "plain_A2": {
+    "min_expert_slots": 8743,
+    "shrink_events": 290,
+    "max_cpu_experts_per_layer": 20.03,
+    "kv_budget_refusals": 0,
+    "bwait_logs": 0,
+    "preemptions": 0,
+    "elastic_kv_startup": [
+      "12-04 22:20:38 basalt generate: elastic KV: 4096 cells backed per session, the other 5.12 GiB of KV are the expert cache's last 3110 slots until a request needs them",
+      "12-04 22:20:56 basalt serve: elastic KV: about 786432 cells fit in the 64 sessions (786432 at full context) before the expert cache reaches the 317 slots a prompt chunk needs"
+    ],
+    "sample_kv_budget_msg": null,
+    "cells": [
+      {
+        "tag": "A2-plain-r0-code",
+        "concurrency": 32,
+        "workload": "code",
+        "offered": 32,
+        "completed": 32,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8137,
+        "total_completion_tokens": 32768,
+        "wall_s": 62.359,
+        "agg_e2e_tps": 525.48,
+        "agg_decode_tps": 536.64,
+        "per_user_decode_tps_med": 28.6,
+        "ttft_s_med": 26.559,
+        "ttft_s_p95": 26.563,
+        "peak_vram_mib": 26914,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      },
+      {
+        "tag": "A2-plain-r0-code",
+        "concurrency": 64,
+        "workload": "code",
+        "offered": 64,
+        "completed": 64,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8137,
+        "total_completion_tokens": 65536,
+        "wall_s": 160.467,
+        "agg_e2e_tps": 408.41,
+        "agg_decode_tps": 489.55,
+        "per_user_decode_tps_med": 9.48,
+        "ttft_s_med": 52.472,
+        "ttft_s_p95": 52.488,
+        "peak_vram_mib": 31066,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      }
+    ],
+    "steady_blocks": [
+      {
+        "slots": 30.12,
+        "tok_per_win": 30.12,
+        "win_ms": 30.38,
+        "between_ms": 1.03,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 958.93
+      },
+      {
+        "slots": 31.88,
+        "tok_per_win": 31.88,
+        "win_ms": 34.57,
+        "between_ms": 0.76,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 902.35
+      },
+      {
+        "slots": 31.88,
+        "tok_per_win": 31.88,
+        "win_ms": 34.75,
+        "between_ms": 0.55,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 903.12
+      },
+      {
+        "slots": 32.0,
+        "tok_per_win": 32.0,
+        "win_ms": 35.16,
+        "between_ms": 0.76,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 890.87
+      },
+      {
+        "slots": 53.06,
+        "tok_per_win": 53.06,
+        "win_ms": 55.22,
+        "between_ms": 102.44,
+        "cpu_experts_per_layer": 2.16,
+        "steady_tok_s": 336.55
+      },
+      {
+        "slots": 54.5,
+        "tok_per_win": 54.5,
+        "win_ms": 94.87,
+        "between_ms": 1.09,
+        "cpu_experts_per_layer": 17.19,
+        "steady_tok_s": 567.94
+      },
+      {
+        "slots": 61.75,
+        "tok_per_win": 61.75,
+        "win_ms": 108.51,
+        "between_ms": 0.82,
+        "cpu_experts_per_layer": 20.03,
+        "steady_tok_s": 564.8
+      },
+      {
+        "slots": 63.0,
+        "tok_per_win": 63.0,
+        "win_ms": 114.46,
+        "between_ms": 1.2,
+        "cpu_experts_per_layer": 19.81,
+        "steady_tok_s": 544.7
+      }
+    ]
+  },
+  "df2_A1": {
+    "min_expert_slots": 7171,
+    "shrink_events": 294,
+    "max_cpu_experts_per_layer": 39.8,
+    "kv_budget_refusals": 0,
+    "bwait_logs": 0,
+    "preemptions": 0,
+    "elastic_kv_startup": [
+      "12-04 22:24:45 basalt generate: elastic KV: 4096 cells backed per session, the other 5.12 GiB of KV are the expert cache's last 3110 slots until a request needs them",
+      "12-04 22:25:04 basalt serve: elastic KV: about 786432 cells fit in the 64 sessions (786432 at full context) before the expert cache reaches the 317 slots a prompt chunk needs"
+    ],
+    "sample_kv_budget_msg": null,
+    "cells": [
+      {
+        "tag": "A1-df2-r0-code",
+        "concurrency": 32,
+        "workload": "code",
+        "offered": 32,
+        "completed": 32,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8138,
+        "total_completion_tokens": 32768,
+        "wall_s": 61.22,
+        "agg_e2e_tps": 535.25,
+        "agg_decode_tps": 922.72,
+        "per_user_decode_tps_med": 29.2,
+        "ttft_s_med": 25.703,
+        "ttft_s_p95": 25.706,
+        "peak_vram_mib": 29532,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      },
+      {
+        "tag": "A1-df2-r0-code",
+        "concurrency": 64,
+        "workload": "code",
+        "offered": 64,
+        "completed": 64,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8138,
+        "total_completion_tokens": 65536,
+        "wall_s": 206.009,
+        "agg_e2e_tps": 318.12,
+        "agg_decode_tps": 319.4,
+        "per_user_decode_tps_med": 6.64,
+        "ttft_s_med": 51.904,
+        "ttft_s_p95": 51.915,
+        "peak_vram_mib": 31070,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      }
+    ],
+    "steady_blocks": [
+      {
+        "slots": 32.0,
+        "tok_per_win": 59.68,
+        "win_ms": 52.38,
+        "between_ms": 8.75,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 976.28
+      },
+      {
+        "slots": 32.0,
+        "tok_per_win": 56.93,
+        "win_ms": 54.37,
+        "between_ms": 8.73,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 902.22
+      },
+      {
+        "slots": 54.09,
+        "tok_per_win": 59.11,
+        "win_ms": 92.52,
+        "between_ms": 212.6,
+        "cpu_experts_per_layer": 13.35,
+        "steady_tok_s": 193.73
+      },
+      {
+        "slots": 64.0,
+        "tok_per_win": 64.0,
+        "win_ms": 155.18,
+        "between_ms": 0.2,
+        "cpu_experts_per_layer": 38.53,
+        "steady_tok_s": 411.89
+      },
+      {
+        "slots": 64.0,
+        "tok_per_win": 64.0,
+        "win_ms": 157.94,
+        "between_ms": 0.2,
+        "cpu_experts_per_layer": 39.8,
+        "steady_tok_s": 404.7
+      },
+      {
+        "slots": 64.0,
+        "tok_per_win": 64.0,
+        "win_ms": 162.02,
+        "between_ms": 0.22,
+        "cpu_experts_per_layer": 39.07,
+        "steady_tok_s": 394.48
+      }
+    ]
+  },
+  "df2_B": {
+    "min_expert_slots": 10240,
+    "shrink_events": 352,
+    "max_cpu_experts_per_layer": 0.0,
+    "kv_budget_refusals": 0,
+    "bwait_logs": 0,
+    "preemptions": 27,
+    "elastic_kv_startup": [
+      "12-04 22:29:39 basalt generate: elastic KV: 4096 cells backed per session, expert residency floor holds all 10240 slots (excess slots queue on KV budget instead of evicting resident experts)",
+      "12-04 22:29:43 basalt serve: elastic KV: about 594944 cells fit in the 64 sessions (786432 at full context) before the expert cache reaches the 10240 slots the expert residency floor keeps"
+    ],
+    "sample_kv_budget_msg": null,
+    "cells": [
+      {
+        "tag": "B-df2-r0-code",
+        "concurrency": 32,
+        "workload": "code",
+        "offered": 32,
+        "completed": 32,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8137,
+        "total_completion_tokens": 32768,
+        "wall_s": 61.516,
+        "agg_e2e_tps": 532.67,
+        "agg_decode_tps": 920.95,
+        "per_user_decode_tps_med": 29.16,
+        "ttft_s_med": 25.931,
+        "ttft_s_p95": 25.934,
+        "peak_vram_mib": 29522,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      },
+      {
+        "tag": "B-df2-r0-code",
+        "concurrency": 64,
+        "workload": "code",
+        "offered": 64,
+        "completed": 64,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8137,
+        "total_completion_tokens": 65536,
+        "wall_s": 126.073,
+        "agg_e2e_tps": 519.83,
+        "agg_decode_tps": 523.26,
+        "per_user_decode_tps_med": 24.34,
+        "ttft_s_med": 53.22,
+        "ttft_s_p95": 95.395,
+        "peak_vram_mib": 31028,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      }
+    ],
+    "steady_blocks": [
+      {
+        "slots": 32.0,
+        "tok_per_win": 59.26,
+        "win_ms": 52.25,
+        "between_ms": 8.73,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 971.79
+      },
+      {
+        "slots": 32.0,
+        "tok_per_win": 56.97,
+        "win_ms": 54.77,
+        "between_ms": 8.72,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 897.31
+      },
+      {
+        "slots": 40.84,
+        "tok_per_win": 58.96,
+        "win_ms": 53.57,
+        "between_ms": 226.16,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 210.77
+      },
+      {
+        "slots": 39.0,
+        "tok_per_win": 59.5,
+        "win_ms": 55.15,
+        "between_ms": 8.52,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 934.51
+      },
+      {
+        "slots": 39.98,
+        "tok_per_win": 59.2,
+        "win_ms": 55.64,
+        "between_ms": 10.98,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 888.62
+      },
+      {
+        "slots": 38.7,
+        "tok_per_win": 59.43,
+        "win_ms": 55.39,
+        "between_ms": 8.35,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 932.38
+      }
+    ]
+  },
+  "df2_A2": {
+    "min_expert_slots": 7176,
+    "shrink_events": 290,
+    "max_cpu_experts_per_layer": 40.08,
+    "kv_budget_refusals": 0,
+    "bwait_logs": 0,
+    "preemptions": 0,
+    "elastic_kv_startup": [
+      "12-04 22:32:56 basalt generate: elastic KV: 4096 cells backed per session, the other 5.12 GiB of KV are the expert cache's last 3110 slots until a request needs them",
+      "12-04 22:33:09 basalt serve: elastic KV: about 786432 cells fit in the 64 sessions (786432 at full context) before the expert cache reaches the 317 slots a prompt chunk needs"
+    ],
+    "sample_kv_budget_msg": null,
+    "cells": [
+      {
+        "tag": "A2-df2-r0-code",
+        "concurrency": 32,
+        "workload": "code",
+        "offered": 32,
+        "completed": 32,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8138,
+        "total_completion_tokens": 32768,
+        "wall_s": 62.106,
+        "agg_e2e_tps": 527.61,
+        "agg_decode_tps": 537.71,
+        "per_user_decode_tps_med": 29.02,
+        "ttft_s_med": 26.468,
+        "ttft_s_p95": 26.473,
+        "peak_vram_mib": 29534,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      },
+      {
+        "tag": "A2-df2-r0-code",
+        "concurrency": 64,
+        "workload": "code",
+        "offered": 64,
+        "completed": 64,
+        "failed": 0,
+        "sample_errors": [],
+        "prompt_tokens_median": 8138,
+        "total_completion_tokens": 65536,
+        "wall_s": 209.37,
+        "agg_e2e_tps": 313.02,
+        "agg_decode_tps": 314.26,
+        "per_user_decode_tps_med": 6.53,
+        "ttft_s_med": 52.579,
+        "ttft_s_p95": 52.588,
+        "peak_vram_mib": 31070,
+        "log_stats": {
+          "min_expert_slots": null,
+          "max_expert_slots": null,
+          "shrink_events": 0,
+          "max_cpu_experts_per_layer": 0.0,
+          "cpu_miss_blocks": 0,
+          "cpu_misses_logged": 0.0,
+          "mean_window_ms": null,
+          "mean_active_slots": null,
+          "bwait_wire_count": 0,
+          "bwait_log_count": 0,
+          "kv_budget_refusals": 0,
+          "preemptions": 0,
+          "doorbell_mentions": 0,
+          "error_lines_sample": [],
+          "batch_telemetry_sample": []
+        }
+      }
+    ],
+    "steady_blocks": [
+      {
+        "slots": 32.0,
+        "tok_per_win": 59.05,
+        "win_ms": 52.32,
+        "between_ms": 8.77,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 966.61
+      },
+      {
+        "slots": 32.0,
+        "tok_per_win": 57.05,
+        "win_ms": 54.65,
+        "between_ms": 8.74,
+        "cpu_experts_per_layer": 0.0,
+        "steady_tok_s": 899.98
+      },
+      {
+        "slots": 55.3,
+        "tok_per_win": 60.57,
+        "win_ms": 98.7,
+        "between_ms": 215.93,
+        "cpu_experts_per_layer": 13.66,
+        "steady_tok_s": 192.51
+      },
+      {
+        "slots": 64.0,
+        "tok_per_win": 64.0,
+        "win_ms": 168.07,
+        "between_ms": 0.23,
+        "cpu_experts_per_layer": 38.24,
+        "steady_tok_s": 380.27
+      },
+      {
+        "slots": 64.0,
+        "tok_per_win": 64.0,
+        "win_ms": 161.55,
+        "between_ms": 0.21,
+        "cpu_experts_per_layer": 40.08,
+        "steady_tok_s": 395.65
+      },
+      {
+        "slots": 64.0,
+        "tok_per_win": 64.0,
+        "win_ms": 155.78,
+        "between_ms": 0.19,
+        "cpu_experts_per_layer": 39.29,
+        "steady_tok_s": 410.34
+      }
+    ]
+  }
+}
