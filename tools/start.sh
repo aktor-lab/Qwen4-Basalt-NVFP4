@@ -36,7 +36,7 @@ Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt>
 Tiers:
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts, built-in MTP (--spec 8)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (8K/64K/512K; df2_max_t=40 at <=8704 ctx)
-  32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve
+  32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (#1263 rebase 40b56029; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (#1263 rebase 40b56029)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
 
@@ -166,6 +166,7 @@ case "$TIER" in
             --kv "$KV_FMT"
             --ple-io "$PLE_IO"
             --resident-experts
+            --expert-cache 10240
             --vram-reserve-mib 6200
             --ram-reserve-mib 4096
             --prompt-cache 0
@@ -256,7 +257,10 @@ case "$MODE" in
                 ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0")
                 ;;
             32gb-pro4500)
-                ARGS+=(--exp "df2_max_t=8")
+                # #1263 rebase champion (40b56029): 356.94 8K c=1, 517.58 8K c=4 agg, 350.53 32K c=1.
+                # For 32K c=4 (477.92 tok/s agg), override with:
+                #   -- --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=0 --vram-reserve-mib 5600
+                ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0,q80p_2048=1")
                 ;;
             spark)
                 # GB10 #1263 rebase champion (40b56029):

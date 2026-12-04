@@ -1,0 +1,155 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "item": 56,
+  "engine": "/cas/9faee67219811a376684c8c1377f00f1d93dd5bab74aed274601930fd3651eea/basalt",
+  "phase": "batchAA",
+  "slots": 128,
+  "runs": {
+    "S128-batch-s0-H-det0-A": {
+      "tag": "S128-batch-s0-H-det0-A",
+      "mode": "batch",
+      "spec": "s0",
+      "plan": "H",
+      "det": 0,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 400320,
+      "decode_hits": 18733,
+      "decode_misses": 381587,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "batch window for 1 rows",
+        "batch window for 2 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows"
+      ],
+      "batch_row_width_sequence": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "staging_lines": [
+        "basalt generate: PCIe probe: 13.6 GB/s host->device (best of 13.6 13.6 13.6 13.6) -> pcie_frac 0.38 (default 0.55)",
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 3124 ms (12.2 tok/s), 128 generated in 14485 ms (8.8 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1553 ms (63.1 tok/s), 128 generated in 28727 ms (4.5 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 458 ms (41.5 tok/s), 128 generated in 29933 ms (4.3 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1392 ms (39.5 tok/s), 128 generated in 28540 ms (4.5 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+      ],
+      "min_free_mib": 12065,
+      "max_power_w": 58.9,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-s0-H-det0-B": {
+      "tag": "S128-batch-s0-H-det0-B",
+      "mode": "batch",
+      "spec": "s0",
+      "plan": "H",
+      "det": 0,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 341440,
+      "decode_hits": 15090,
+      "decode_misses": 326350,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "batch window for 1 rows",
+        "batch window for 2 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows"
+      ],
+      "batch_row_width_sequence": [
+        1,
+        4,
+        2,
+        3
+      ],
+      "staging_lines": [
+        "basalt generate: PCIe probe: 13.0 GB/s host->device (best of 13.0 13.0 13.0 13.0) -> pcie_frac 0.36 (default 0.55)",
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 2632 ms (14.4 tok/s), 128 generated in 15057 ms (8.5 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1215 ms (80.7 tok/s), 128 generated in 23703 ms (5.4 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 409 ms (46.5 tok/s), 128 generated in 24572 ms (5.2 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1223 ms (45.0 tok/s), 128 generated in 24941 ms (5.1 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+      ],
+      "min_free_mib": 12065,
+      "max_power_w": 59.78,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    }
+  },
+  "comparisons": [
+    {
+      "name": "batch_s0_host_AA",
+      "a": "S128-batch-s0-H-det0-A",
+      "b": "S128-batch-s0-H-det0-B",
+      "matched": 362,
+      "total": 512,
+      "first_diff": [
+        46,
+        null,
+        90,
+        96
+      ],
+      "pass": false
+    },
+    {
+      "name": "batch_s0_device_AA",
+      "reason": "not_run_after_failure",
+      "pass": false
+    },
+    {
+      "name": "batch_s0_device_vs_host",
+      "reason": "not_run_after_failure",
+      "pass": false
+    }
+  ],
+  "cpu_tier_misses_all_runs": true,
+  "gate_matched": 362,
+  "gate_total": 512,
+  "gate_pass": false,
+  "gate_failed": [
+    "batch_s0_host_AA",
+    "batch_s0_device_AA",
+    "batch_s0_device_vs_host"
+  ]
+}

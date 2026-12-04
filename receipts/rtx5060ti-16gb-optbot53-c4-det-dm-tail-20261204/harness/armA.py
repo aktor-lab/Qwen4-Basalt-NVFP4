@@ -1,0 +1,16 @@
+"""Item #56 optbot53 Arm A: dec_moe_parity --a3b on brain:0 (GPU 0 only). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
+import json, re, subprocess, sys
+tag = sys.argv[1]
+TEST = '/cas/7cd52b4e31cba22a84d623362bb294b87dcf3923e31ac58cd7966c60213e6dc8/dec_moe_parity'
+p = subprocess.run([TEST, '--a3b'], capture_output=True, text=True)
+open(f'logs/{tag}.out', 'w').write(p.stdout)
+open(f'logs/{tag}.err', 'w').write(p.stderr)
+lines = p.stdout.splitlines()
+eq = [l for l in lines if 'bitwise equal (' in l]
+bad = [l for l in lines if re.search(r'differ', l) and 'bitwise equal (0 of' not in l]
+widths = sorted({int(m) for l in eq for m in re.findall(r'T=(\d+)', l)})
+ok = p.returncode == 0 and 'all bitwise equal' in p.stdout and not bad
+print(json.dumps(dict(authors=['Lasse (Maxrio9)', 'Niklas Lenz (Nipale-ai, @niklaslenz_ai)'], test=TEST, rc=p.returncode,
+                      checks_equal=len(eq), checks_bad=bad, widths=widths, all_bitwise_equal=ok,
+                      staged_checks=[l.strip() for l in eq if 'staged' in l])))
+sys.exit(0 if ok else 1)

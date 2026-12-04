@@ -1,0 +1,72 @@
+{
+  "run_id": "20261204T060813Z-0c377f",
+  "created_utc": "2026-12-04T06:08:13.071768+00:00",
+  "created_local": "2026-12-04T07:08:13.071768+01:00",
+  "history": [],
+  "question": "Does direct PLE on PRO 4500 preserve greedy IDs and improve decode under 27 GiB?",
+  "model_id": "Qwen4-35B-A3B-NVFP4",
+  "model_path": "<WORK_DIR>/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt",
+  "quant": "NVFP4",
+  "baseline": "9e738488",
+  "changed": null,
+  "engine": "Basalt",
+  "engine_version": null,
+  "engine_repo": null,
+  "image": null,
+  "launch_cmd": null,
+  "launch_file": "run-cell.sh",
+  "endpoint": null,
+  "thinking": "off",
+  "reasoning_effort": null,
+  "temperature": 0.0,
+  "top_p": null,
+  "top_k": null,
+  "max_tokens": 128,
+  "context": 33024,
+  "concurrency": 1,
+  "kv_quant": null,
+  "spec": null,
+  "drafter": null,
+  "datasets": null,
+  "harness": "cell.py",
+  "seed": 42,
+  "budget_min": null,
+  "owner": "Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)",
+  "notes": null,
+  "desktop_session": true,
+  "gpu_mem_used_mib_at_init": 3190.0,
+  "host": "omarchy-itxed",
+  "arch": "x86_64",
+  "kernel": "7.3.6-5-omarchy",
+  "gpu": {
+    "name": "RTX PRO 4500 Blackwell",
+    "compute_cap": "12.0",
+    "driver": "620.73.04",
+    "vram_total_mib": "32623 MiB"
+  },
+  "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
+  "ram_total_mib": 31984.7890625,
+  "python_version": "3.15.2",
+  "warnings": [],
+  "metrics": {
+    "memory_class": "32GB-VRAM+32GB-RAM"
+  },
+  "launch": {
+    "path": "run-cell.sh",
+    "sha256": "9e02015b528e81f0eb12eb50b1ebbc9583d9526f5390d7a9c34bee568944294a",
+    "text": "#!/bin/bash\nset -eu\ncd /home/lasse/Work/runs/pro4500-dflash2-wave4-20261204\nsource <WORK_DIR>/qwen4-basalt/env.sh\nwhile true; do\n    rc=0\n    python3 /home/lasse/.local/share/lab-research-lease/experiment_guard.py --timeout 420 -- \"$PY\" cell.py \"$@\" || rc=$?\n    [[ $rc == 75 ]] || exit \"$rc\"\n    sleep 15\ndone\n"
+  },
+  "model_files": {
+    "total_bytes": 45361087898,
+    "file_count": 1,
+    "sha256": {},
+    "largest_files": [
+      {
+        "name": "Qwen4-35B-A3B-NVFP4.basalt",
+        "bytes": 45361087898
+      }
+    ],
+    "warnings": []
+  },
+  "harness_git": null
+}
