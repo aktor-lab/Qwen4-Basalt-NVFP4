@@ -1,0 +1,73 @@
+{
+  "run_id": "20261204T180416Z-254431",
+  "created_utc": "2026-12-04T18:04:16.893479+00:00",
+  "created_local": "2026-12-04T19:04:16.893479+01:00",
+  "history": [],
+  "question": "Does wide Q8_0 LM-head tiling improve exact greedy 8K decode on RTX PRO 4500?",
+  "model_id": "Qwen4-35B-A3B",
+  "model_path": "./qwen4-basalt/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt",
+  "quant": "NVFP4",
+  "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "changed": "Q8_0 LM head register reuse for 9–64 columns",
+  "engine": "basalt",
+  "engine_version": "4cec02b51f78600f31088c925dfa4a4ed8fbbda9",
+  "engine_repo": "Maxrio9/basalt-lab",
+  "image": null,
+  "launch_cmd": "desktop-gpu --timeout 5400 -- bash ./qwen4-basalt/qwen4-basalt/item116-q80-wide/gpu-qualify.sh",
+  "launch_file": null,
+  "endpoint": null,
+  "thinking": "on",
+  "reasoning_effort": null,
+  "temperature": 0.0,
+  "top_p": null,
+  "top_k": null,
+  "max_tokens": 192,
+  "context": 8192,
+  "concurrency": 32,
+  "kv_quant": "int8",
+  "spec": "8",
+  "drafter": null,
+  "datasets": [
+    "Fixed exact-length Item #102 wire fixtures with per-stream nonces"
+  ],
+  "harness": "run_abba.py",
+  "seed": 42,
+  "budget_min": null,
+  "owner": "Lasse (Maxrio9) and Niklas Lenz (Nipale-ai)",
+  "notes": null,
+  "desktop_session": true,
+  "gpu_mem_used_mib_at_init": 28495.0,
+  "host": "omarchy-itxed",
+  "arch": "x86_64",
+  "kernel": "7.3.6-5-omarchy",
+  "gpu": {
+    "name": "NVIDIA RTX PRO 4500 Blackwell",
+    "compute_cap": "12.0",
+    "driver": "620.73.04",
+    "vram_total_mib": "32623 MiB"
+  },
+  "cpu_model": "AMD Ryzen 9 5900X 12-Core Processor",
+  "ram_total_mib": 31984.7890625,
+  "python_version": "3.14.4",
+  "warnings": [],
+  "gpu_device": "0",
+  "metrics": {
+    "metric_sources": {
+      "decode": "Basalt wire BT token timestamps",
+      "power": "nvidia-smi"
+    },
+    "memory_class": "32GB-VRAM+32GB-RAM"
+  },
+  "launch": {
+    "cmd": "desktop-gpu --timeout 5400 -- bash ./qwen4-basalt/qwen4-basalt/item116-q80-wide/gpu-qualify.sh"
+  },
+  "model_files": {
+    "total_bytes": 0,
+    "file_count": 0,
+    "sha256": {},
+    "largest_files": [],
+    "warnings": []
+  },
+  "engine_git": null,
+  "harness_git": null
+}

@@ -1,0 +1,192 @@
+{
+ "rows": [
+  {
+   "ctx": 8192,
+   "mode": "plain",
+   "c": 1,
+   "A1": 333.22,
+   "A1_batch": 333.22,
+   "B": 331.38,
+   "B_batch": 331.38,
+   "A2": 332.54,
+   "A2_batch": 332.54,
+   "delta_pct": -0.55,
+   "baseline_spread_pct": 0.2
+  },
+  {
+   "ctx": 8192,
+   "mode": "plain",
+   "c": 8,
+   "A1": 1064.91,
+   "A1_batch": 549.12,
+   "B": 1058.11,
+   "B_batch": 553.82,
+   "A2": 1106.24,
+   "A2_batch": 934.43,
+   "delta_pct": -4.35,
+   "baseline_spread_pct": 3.74
+  },
+  {
+   "ctx": 8192,
+   "mode": "plain",
+   "c": 16,
+   "A1": 1430.75,
+   "A1_batch": 641.52,
+   "B": 1422.54,
+   "B_batch": 639.38,
+   "A2": 1401.88,
+   "A2_batch": 354.66,
+   "delta_pct": -0.57,
+   "baseline_spread_pct": 2.02
+  },
+  {
+   "ctx": 8192,
+   "mode": "plain",
+   "c": 32,
+   "A1": 1673.64,
+   "A1_batch": 394.47,
+   "B": 1666.08,
+   "B_batch": 403.06,
+   "A2": 1671.61,
+   "A2_batch": 747.19,
+   "delta_pct": -0.45,
+   "baseline_spread_pct": 0.12
+  },
+  {
+   "ctx": 8192,
+   "mode": "plain",
+   "c": 64,
+   "A1": 1501.49,
+   "A1_batch": 346.4,
+   "B": 1488.38,
+   "B_batch": 345.93,
+   "A2": 1488.28,
+   "A2_batch": 345.69,
+   "delta_pct": -0.87,
+   "baseline_spread_pct": 0.88
+  },
+  {
+   "ctx": 8192,
+   "mode": "df2",
+   "c": 1,
+   "A1": 631.07,
+   "A1_batch": 631.07,
+   "B": 635.12,
+   "B_batch": 635.12,
+   "A2": 638.63,
+   "A2_batch": 638.63,
+   "delta_pct": -0.55,
+   "baseline_spread_pct": 1.18
+  },
+  {
+   "ctx": 2048,
+   "mode": "plain",
+   "c": 32,
+   "A1": 1721.86,
+   "A1_batch": 771.83,
+   "B": 1734.12,
+   "B_batch": 1196.16,
+   "A2": 1721.12,
+   "A2_batch": 771.5,
+   "delta_pct": 0.71,
+   "baseline_spread_pct": 0.04
+  },
+  {
+   "ctx": 2048,
+   "mode": "plain",
+   "c": 64,
+   "A1": 1925.08,
+   "A1_batch": 889.14,
+   "B": 1939.5,
+   "B_batch": 893.16,
+   "A2": 1897.92,
+   "A2_batch": 799.8,
+   "delta_pct": 0.75,
+   "baseline_spread_pct": 1.41
+  }
+ ],
+ "residency": {
+  "A1-df2-8192": {
+   "min_expert_cache_slots": 10240,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": null,
+   "peak_vram_mib": 21172,
+   "peak_vram_mib_board": 21328
+  },
+  "A1-plain-2048": {
+   "min_expert_cache_slots": 10240,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": 0.0,
+   "peak_vram_mib": 26512,
+   "peak_vram_mib_board": 26512
+  },
+  "A1-plain-8192": {
+   "min_expert_cache_slots": 9813,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": 4.77,
+   "peak_vram_mib": 20770,
+   "peak_vram_mib_board": 31086
+  },
+  "A2-df2-8192": {
+   "min_expert_cache_slots": 10240,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": null,
+   "peak_vram_mib": 21172,
+   "peak_vram_mib_board": 21328
+  },
+  "A2-plain-2048": {
+   "min_expert_cache_slots": 10240,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": 0.0,
+   "peak_vram_mib": 26522,
+   "peak_vram_mib_board": 26522
+  },
+  "A2-plain-8192": {
+   "min_expert_cache_slots": 9811,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": 4.13,
+   "peak_vram_mib": 20772,
+   "peak_vram_mib_board": 31088
+  },
+  "B-df2-8192": {
+   "min_expert_cache_slots": 10240,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": null,
+   "peak_vram_mib": 21172,
+   "peak_vram_mib_board": 21328
+  },
+  "B-plain-2048": {
+   "min_expert_cache_slots": 10240,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": 0.0,
+   "peak_vram_mib": 26512,
+   "peak_vram_mib_board": 26512
+  },
+  "B-plain-8192": {
+   "min_expert_cache_slots": 9811,
+   "max_expert_cache_slots": 10240,
+   "max_cpu_experts_per_layer": 4.13,
+   "peak_vram_mib": 20772,
+   "peak_vram_mib_board": 31088
+  }
+ },
+ "schema": "qwen4-abba-summary/1",
+ "item": 151,
+ "card": "rtx5090",
+ "host": "system-a",
+ "lease_epoch": 34,
+ "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+ "candidate": "849ba39e3b38aebdbfbe1bee58a76fe0f71f112a",
+ "baseline_sha256": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+ "candidate_sha256": "fea9945fad30acfd08b00a4ab12920040108d2380b05c14d3305cc19c96c4388",
+ "metric": "median over code+structured workloads of per-cell median sum-of-stream decode tok/s (2 reps)",
+ "delta_basis": "candidate vs faster of A1/A2",
+ "dflash2_drafts_accepted": {
+  "A1": "560/885",
+  "B": "566/904",
+  "A2": "566/902"
+ },
+ "verdict": "REJECT",
+ "tier": 2,
+ "collaborators": "Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+}

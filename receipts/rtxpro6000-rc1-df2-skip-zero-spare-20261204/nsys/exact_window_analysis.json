@@ -1,0 +1,90 @@
+{
+  "c64_skip0_off": {
+    "n_wins": 44,
+    "wall_ms": 1414.328,
+    "ms_per_win": 32.144,
+    "gpu_busy_ms": 1250.3,
+    "gpu_busy_pct": 88.4,
+    "gap_ms": 164.028,
+    "gap_ms_per_win": 3.728,
+    "commit_and_df2_kernels": [
+      {
+        "kernel": "basalt::kernels::<unnamed>::gdn_commit_layers_seg_kernel(basalt::kernels::GdnCommitSeg, int)",
+        "count": 44,
+        "total_ms": 13.576,
+        "us_per_win": 308.55
+      },
+      {
+        "kernel": "basalt::models::qwen4exp::<unnamed>::kv_commit_batch_kernel(const float *, const float *, const float *, float, basalt::",
+        "count": 221,
+        "total_ms": 5.229,
+        "us_per_win": 118.84
+      },
+      {
+        "kernel": "void basalt::kernels::q4_flash::<unnamed>::commit_seg<(bool)0>(basalt::kernels::QsaSegCommit, float, float, float, float",
+        "count": 45,
+        "total_ms": 0.296,
+        "us_per_win": 6.72
+      }
+    ],
+    "all_kernel_count": 96275,
+    "unique_kernels": 42
+  },
+  "c64_skip1_on": {
+    "n_wins": 44,
+    "wall_ms": 1361.344,
+    "ms_per_win": 30.94,
+    "gpu_busy_ms": 1243.455,
+    "gpu_busy_pct": 91.34,
+    "gap_ms": 117.889,
+    "gap_ms_per_win": 2.679,
+    "commit_and_df2_kernels": [
+      {
+        "kernel": "basalt::kernels::<unnamed>::gdn_commit_layers_seg_kernel(basalt::kernels::GdnCommitSeg, int)",
+        "count": 44,
+        "total_ms": 12.321,
+        "us_per_win": 280.01
+      },
+      {
+        "kernel": "void basalt::kernels::q4_flash::<unnamed>::commit_seg<(bool)0>(basalt::kernels::QsaSegCommit, float, float, float, float",
+        "count": 45,
+        "total_ms": 0.219,
+        "us_per_win": 4.97
+      }
+    ],
+    "all_kernel_count": 95701,
+    "unique_kernels": 37
+  },
+  "kernel_diffs_top15": [
+    {
+      "delta_us_per_win": 222.44,
+      "off_launches_per_win": 5.02,
+      "on_launches_per_win": 0.0,
+      "kernel": "void basalt::kernels::wgemm::detail::wgemm_kernel<(int)1, (int)64, (int)1, (int)256, (int)4, (int)8, (int)1, (int)1>(bas"
+    },
+    {
+      "delta_us_per_win": 216.64,
+      "off_launches_per_win": 1.0,
+      "on_launches_per_win": 0.0,
+      "kernel": "void basalt::kernels::wgemm::<unnamed>::norm_pack_kernel<float>(const T1 *, const float *, float, long, unsigned short *"
+    },
+    {
+      "delta_us_per_win": 118.84,
+      "off_launches_per_win": 5.02,
+      "on_launches_per_win": 0.0,
+      "kernel": "basalt::models::qwen4exp::<unnamed>::kv_commit_batch_kernel(const float *, const float *, const float *, float, basalt::"
+    },
+    {
+      "delta_us_per_win": 54.21,
+      "off_launches_per_win": 1.0,
+      "on_launches_per_win": 0.0,
+      "kernel": "void basalt::kernels::wgemm::detail::wgemm_kernel<(int)2, (int)64, (int)1, (int)128, (int)4, (int)4, (int)1, (int)2>(bas"
+    },
+    {
+      "delta_us_per_win": 8.8,
+      "off_launches_per_win": 1.0,
+      "on_launches_per_win": 0.0,
+      "kernel": "basalt::models::qwen4exp::<unnamed>::pack_tap_bf16_kernel(const float *, long, const int *, unsigned short *)"
+    }
+  ]
+}

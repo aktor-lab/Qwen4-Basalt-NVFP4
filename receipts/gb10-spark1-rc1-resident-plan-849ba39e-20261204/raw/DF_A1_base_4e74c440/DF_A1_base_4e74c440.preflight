@@ -1,0 +1,628 @@
+Fri Dec  4 20:37:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.99.02              Driver Version: 595.99.02      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GB10                    On  |   0000000F:01:00.0 Off |                  N/A |
+| N/A   66C    P0             10W /  N/A  | Not Supported          |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+    PID    PGID COMMAND         %CPU   RSS
+   3190    3190 dockerd          0.8 765912
+   2902    2902 hermes           3.8 684868
+   1962    1962 nvidia-persiste  0.0 614952
+ 420859  420859 MainThread       0.1 177820
+ 802384  802321 codex            0.2 160780
+2770947 2770947 2.1.330-b7102d5  0.1 145380
+4059119 4059119 node             3.6 115492
+    726     726 systemd-journal  0.0 88568
+   7940    7924 python3          0.4 81968
+   2932    2932 python3          0.0 74172
+   2901    2901 hermes           0.5 72284
+   2458    2458 tailscaled       2.2 68464
+  94386   94379 python3          0.4 52564
+1371682 1371674 python3          0.4 51092
+ 202762  202755 python3          0.4 46660
+3511141 3511134 python3          0.4 41448
+ 699755  699747 python3          0.4 41280
+ 460719  460712 python3          0.5 32952
+1536495 1536487 python3          0.5 32796
+2189844 2189834 python3          0.4 31608
+  17026   17026 fwupd            0.0 28292
+   3148    3148 containerd       0.2 28084
+   1999    1999 snapd            0.0 25604
+    768     768 multipathd       0.0 23956
+4041230 4041230 tailscaled       0.0 23428
+4041214 4041214 tailscaled       0.0 23204
+ 421461  421461 orca-agents      0.0 22292
+   8193    8192 nvidia-smi       100 21744
+   2897    2897 reason-network   0.3 20684
+   2899    2899 node             0.0 20388
+   2968    2968 python           0.0 20284
+4041254 4041230 codex            0.0 19132
+   3011    2897 reason           0.0 15400
+   2928    2928 python3          0.2 13420
+   2079    2079 NetworkManager   0.0 12436
+4020731 4020731 cups-browsed     0.0 12228
+   8186 3846504 python           0.0 11828
+      1       1 systemd          0.0 11508
+   2446    2446 nvidia-dgx-tele  0.0 10736
+   2134    2134 systemd-resolve  0.0 10160
+   1925    1925 dashboard-admin  0.0  9860
+  21541   21541 containerd-shim  0.1  9816
+4020727 4020727 cupsd            0.0  9576
+   2515    2515 systemd          0.0  8892
+3967219 3967219 tailscaled       0.0  8264
+3967155 3967155 tailscaled       0.0  8008
+2268580 2268580 server           0.0  7672
+  17030   17030 udisksd          0.0  7308
+   8190 4059119 ssh              0.0  6704
+   8194 4059119 ssh              0.0  6700
+3961031 3961031 python3          0.1  6552
+3315227 3315195 node-MainThread  0.0  6464
+    770     770 systemd-udevd    0.0  6264
+1648022 1648022 user-session-he  0.0  6188
+   2004    2004 systemd-logind   0.0  6072
+   9315    9015 node-MainThread  0.0  5808
+ 437103  437103 python3          0.0  5700
+   3347    2454 cups-proxyd      0.0  5664
+2337047 2330866 nvidia-smi       0.6  5652
+   1945    1945 polkitd          0.0  5236
+4059143 4059143 sshd             0.0  5080
+1526231 1526231 ssh              0.0  5028
+1526232 1526232 ssh              0.0  4824
+3967278 3967219 codex            0.0  4784
+   1924    1924 dbus-daemon      0.0  4748
+   2184    2184 ModemManager     0.0  4656
+4020729 4020729 dbus             0.0  4628
+ 383401  383395 gvfsd-fuse       0.0  4588
+3996596 3996596 python3          0.0  4476
+   3037    3037 xdg-document-po  0.0  4300
+ 383395  383395 gvfsd            0.0  4296
+   2080    2080 systemd-network  0.0  4288
+   3763    3763 gpg-agent        0.0  4276
+3996591 3996553 at-spi2-registr  0.0  4240
+4059400 4059143 sshd             0.3  4192
+3996553 3996553 at-spi-bus-laun  0.0  4140
+   2088    2088 rsyslogd         0.0  4068
+   2974    2974 dbus-daemon      0.0  4060
+3315169 3315169 python3          0.0  3768
+  17039   17039 upowerd          0.0  3760
+3648173    2452 sleep            0.0  3752
+   8203 3846504 ps               0.0  3700
+   2939    2939 wireplumber      0.0  3684
+2337028 2337028 bash             0.3  3424
+   1901    1901 systemd-timesyn  0.0  3396
+3996560 3996553 dbus-daemon      0.0  3356
+   1922    1922 bluetoothd       0.0  3264
+   3056    3056 xdg-permission-  0.0  3228
+1535731 1535731 ssh              0.1  3192
+   2736    2736 smbd             0.0  3172
+   2918    2918 pipewire         0.0  3152
+   3516    3516 sshd             0.0  3116
+  79131   79094 node-MainThread  0.0  3100
+4059178 4059178 ssh              0.1  3100
+   1921    1921 avahi-daemon     0.0  3056
+   2956    2956 pipewire-pulse   0.0  3028
+4059175 4059175 ssh              0.1  2968
+2771547 2770947 python3          0.0  2916
+3846507 3846504 bash             0.0  2908
+   8196    8196 bash             0.0  2900
+   8159 3846504 bash             0.0  2896
+   8192    8192 bash             0.0  2896
+3717361 3717361 rpcbind          0.0  2892
+  34586   34586 postgres         0.0  2864
+3846504 3846504 bash             0.0  2856
+3846506 3846504 bash             0.0  2856
+3717376 3717376 rpc.mountd       0.0  2804
+4059148 4059148 ssh              0.1  2788
+4059157 4059157 ssh              0.1  2748
+ 460712  460712 tailscaled       0.0  2716
+2189834 2189834 tailscaled       0.0  2712
+1536487 1536487 tailscaled       0.0  2708
+ 699747  699747 tailscaled       0.0  2688
+3511134 3511134 tailscaled       0.0  2688
+1536479 1536479 tailscaled       0.0  2640
+   3025    3025 rtkit-daemon     0.0  2392
+  34587   34587 postgres         0.0  2308
+   2916    2916 python3          0.0  2292
+3315195 3315195 npm exec @bitbo  0.0  2176
+   1989    1989 smartd           0.0  2168
+   2909    2909 python3          0.0  2152
+3717318 3717318 fsidd            0.0  1968
+   2444    2444 lldpd            0.0  1908
+   2500    2444 lldpd            0.0  1900
+3315171 3315171 python           0.0  1872
+3315187 3315187 python           0.0  1872
+3717355 3717355 rpc.idmapd       0.0  1856
+   1926    1926 dashboard-servi  0.0  1748
+   2474    2474 cron             0.0  1732
+   1136    1136 rdma-ndd         0.0  1716
+3717365 3717365 rpc.statd        0.0  1596
+   8163 2337028 sleep            0.0  1584
+3717377 3717377 nfsdcld          0.0  1580
+3315172 3315172 sh               0.0  1484
+ 802377  802321 node             0.0  1440
+   2920    2920 pipewire         0.0  1432
+ 421720  421720 sh               0.0  1424
+   2083    2083 wpa_supplicant   0.0  1372
+   9011    9011 python3          0.0  1360
+2549989    2902 python3          0.0  1260
+3315226 3315195 sh               0.0  1252
+3717339 3717339 blkmapd          0.0  1224
+   6198    6198 sh               0.0  1180
+  21565   21565 postgres         0.0  1116
+   9015    9015 npm exec @bitbo  0.0   964
+  79094   79094 npm exec @bitbo  0.0   964
+  22058   22058 postgres         0.0   912
+  22059   22059 postgres         0.0   912
+   6138    6138 python3          0.0   864
+   8626    8626 python3          0.0   864
+   8660    8660 python3          0.0   864
+   8728    8728 python3          0.0   864
+   8762    8762 python3          0.0   864
+   8796    8796 python3          0.0   864
+   8830    8830 python3          0.0   864
+   8864    8864 python3          0.0   864
+   8935    8935 python3          0.0   864
+   8969    8969 python3          0.0   864
+   8898    8898 python3          0.0   860
+   6202    6202 python           0.0   852
+   9035    9035 python           0.0   852
+  79090   79090 python           0.0   852
+   9013    9013 python           0.0   836
+ 202755  202755 tailscaled       0.0   824
+1371674 1371674 tailscaled       0.0   744
+   2814    2736 smbd-notifyd     0.0   740
+  94379   94379 tailscaled       0.0   740
+   2815    2736 smbd-cleanupd    0.0   736
+  34585   34585 postgres         0.0   716
+   3103    3103 fusermount3      0.0   680
+   7924    7924 tailscaled       0.0   672
+   1959    1959 rasdaemon        0.0   640
+   2566    2566 agetty           0.0   492
+   9313    9015 sh               0.0   488
+  79130   79094 sh               0.0   480
+   2666    2666 agetty           0.0   456
+   4215    2452 run-cups-browse  0.0   388
+   2491    2459 xrdp-sesman      0.0   368
+   2599    2525 xrdp             0.0   328
+   2647    2515 (sd-pam)         0.0   316
+   2071    1921 avahi-daemon     0.0   248
+  22055   22055 postgres         0.0    88
+  22056   22056 postgres         0.0    76
+  22057   22057 postgres         0.0    76
+   3346    2454 cupsd            0.0    16
+   2452    2452 run-cups-browse  0.0    12
+   2454    2454 run-cupsd        0.0    12
+2199602 2199602 codex-code-mode  0.0    12
+      2       0 kthreadd         0.0     0
+      3       0 pool_workqueue_  0.0     0
+      4       0 kworker/R-rcu_g  0.0     0
+      5       0 kworker/R-sync_  0.0     0
+      6       0 kworker/R-kvfre  0.0     0
+      7       0 kworker/R-slub_  0.0     0
+      8       0 kworker/R-netns  0.0     0
+     10       0 kworker/0:0H-kb  0.0     0
+     13       0 kworker/R-mm_pe  0.0     0
+     14       0 ksoftirqd/0      0.0     0
+     15       0 rcu_preempt      0.1     0
+     16       0 rcu_exp_par_gp_  0.0     0
+     17       0 rcu_exp_gp_kthr  0.0     0
+     18       0 migration/0      0.0     0
+     19       0 idle_inject/0    0.0     0
+     20       0 cpuhp/0          0.0     0
+     21       0 cpuhp/1          0.0     0
+     22       0 idle_inject/1    0.0     0
+     23       0 migration/1      0.0     0
+     24       0 ksoftirqd/1      0.0     0
+     26       0 kworker/1:0H-kb  0.0     0
+     27       0 cpuhp/2          0.0     0
+     28       0 idle_inject/2    0.0     0
+     29       0 migration/2      0.0     0
+     30       0 ksoftirqd/2      0.0     0
+     32       0 kworker/2:0H-kb  0.0     0
+     33       0 cpuhp/3          0.0     0
+     34       0 idle_inject/3    0.0     0
+     35       0 migration/3      0.0     0
+     36       0 ksoftirqd/3      0.0     0
+     38       0 kworker/3:0H-kb  0.0     0
+     39       0 cpuhp/4          0.0     0
+     40       0 idle_inject/4    0.0     0
+     41       0 migration/4      0.0     0
+     42       0 ksoftirqd/4      0.0     0
+     44       0 kworker/4:0H-kb  0.0     0
+     45       0 cpuhp/5          0.0     0
+     46       0 idle_inject/5    0.0     0
+     47       0 migration/5      0.0     0
+     48       0 ksoftirqd/5      0.0     0
+     50       0 kworker/5:0H-kb  0.0     0
+     51       0 cpuhp/6          0.0     0
+     52       0 idle_inject/6    0.0     0
+     53       0 migration/6      0.0     0
+     54       0 ksoftirqd/6      0.0     0
+     56       0 kworker/6:0H-kb  0.0     0
+     57       0 cpuhp/7          0.0     0
+     58       0 idle_inject/7    0.0     0
+     59       0 migration/7      0.0     0
+     60       0 ksoftirqd/7      0.0     0
+     62       0 kworker/7:0H-kb  0.0     0
+     63       0 cpuhp/8          0.0     0
+     64       0 idle_inject/8    0.0     0
+     65       0 migration/8      0.0     0
+     66       0 ksoftirqd/8      0.0     0
+     68       0 kworker/8:0H-kb  0.0     0
+     69       0 cpuhp/9          0.0     0
+     70       0 idle_inject/9    0.0     0
+     71       0 migration/9      0.0     0
+     72       0 ksoftirqd/9      0.0     0
+     74       0 kworker/9:0H-kb  0.0     0
+     75       0 cpuhp/10         0.0     0
+     76       0 idle_inject/10   0.0     0
+     77       0 migration/10     0.0     0
+     78       0 ksoftirqd/10     0.0     0
+     80       0 kworker/10:0H-k  0.0     0
+     81       0 rcu_exp_par_gp_  0.0     0
+     82       0 cpuhp/11         0.0     0
+     83       0 idle_inject/11   0.0     0
+     84       0 migration/11     0.0     0
+     85       0 ksoftirqd/11     0.0     0
+     87       0 kworker/11:0H-k  0.0     0
+     88       0 cpuhp/12         0.0     0
+     89       0 idle_inject/12   0.0     0
+     90       0 migration/12     0.0     0
+     91       0 ksoftirqd/12     0.0     0
+     93       0 kworker/12:0H-k  0.0     0
+     94       0 cpuhp/13         0.0     0
+     95       0 idle_inject/13   0.0     0
+     96       0 migration/13     0.0     0
+     97       0 ksoftirqd/13     0.0     0
+     99       0 kworker/13:0H-k  0.0     0
+    100       0 cpuhp/14         0.0     0
+    101       0 idle_inject/14   0.0     0
+    102       0 migration/14     0.0     0
+    103       0 ksoftirqd/14     0.0     0
+    105       0 kworker/14:0H-k  0.0     0
+    106       0 cpuhp/15         0.0     0
+    107       0 idle_inject/15   0.0     0
+    108       0 migration/15     0.0     0
+    109       0 ksoftirqd/15     0.0     0
+    111       0 kworker/15:0H-k  0.0     0
+    112       0 cpuhp/16         0.0     0
+    113       0 idle_inject/16   0.0     0
+    114       0 migration/16     0.0     0
+    115       0 ksoftirqd/16     0.0     0
+    117       0 kworker/16:0H-k  0.0     0
+    118       0 cpuhp/17         0.0     0
+    119       0 idle_inject/17   0.0     0
+    120       0 migration/17     0.0     0
+    121       0 ksoftirqd/17     0.0     0
+    123       0 kworker/17:0H-k  0.0     0
+    124       0 cpuhp/18         0.0     0
+    125       0 idle_inject/18   0.0     0
+    126       0 migration/18     0.0     0
+    127       0 ksoftirqd/18     0.0     0
+    129       0 kworker/18:0H-k  0.0     0
+    130       0 cpuhp/19         0.0     0
+    131       0 idle_inject/19   0.0     0
+    132       0 migration/19     0.0     0
+    133       0 ksoftirqd/19     0.0     0
+    135       0 kworker/19:0H-k  0.0     0
+    139       0 kdevtmpfs        0.0     0
+    140       0 kworker/R-inet_  0.0     0
+    141       0 rcu_tasks_kthre  0.0     0
+    142       0 rcu_tasks_rude_  0.0     0
+    143       0 kauditd          0.0     0
+    144       0 khungtaskd       0.0     0
+    146       0 oom_reaper       0.0     0
+    147       0 kworker/R-write  0.0     0
+    148       0 kcompactd0       0.2     0
+    149       0 ksmd             0.0     0
+    150       0 khugepaged       0.0     0
+    151       0 kworker/R-kbloc  0.0     0
+    152       0 kworker/R-blkcg  0.0     0
+    153       0 kworker/R-kinte  0.0     0
+    155       0 kworker/u83:0-h  0.0     0
+    156       0 kworker/R-tpm_d  0.0     0
+    157       0 kworker/R-ata_s  0.0     0
+    158       0 kworker/R-md_bi  0.0     0
+    159       0 kworker/R-md_ll  0.0     0
+    160       0 kworker/R-md_ll  0.0     0
+    161       0 kworker/R-edac-  0.0     0
+    163       0 kworker/R-devfr  0.0     0
+    165       0 watchdogd        0.0     0
+    167       0 kworker/R-quota  0.0     0
+    169       0 kworker/R-ffa_p  0.0     0
+    172       0 kswapd0          0.0     0
+    173       0 ecryptfs-kthrea  0.0     0
+    174       0 kworker/R-kthro  0.0     0
+    175       0 kworker/R-acpi_  0.0     0
+    178       0 pr/ttyS0         0.0     0
+    180       0 irq/13-arm-smmu  0.0     0
+    181       0 irq/14-arm-smmu  0.0     0
+    183       0 irq/17-arm-smmu  0.0     0
+    184       0 irq/18-arm-smmu  0.0     0
+    185       0 irq/21-arm-smmu  0.0     0
+    186       0 kworker/R-mld    0.0     0
+    187       0 kworker/R-ipv6_  0.0     0
+    188       0 kworker/R-kstrp  0.0     0
+    198       0 kworker/u84:0    0.0     0
+    199       0 kworker/u85:0    0.0     0
+    203       0 irq/277-aerdrv   0.0     0
+    204       0 irq/280-aerdrv   0.0     0
+    205       0 irq/283-aerdrv   0.0     0
+    206       0 irq/282-pciehp   0.0     0
+    207       0 irq/286-aerdrv   0.0     0
+    208       0 irq/285-pciehp   0.0     0
+    209       0 irq/289-aerdrv   0.0     0
+    210       0 irq/288-pciehp   0.0     0
+    211       0 irq/292-aerdrv   0.0     0
+    212       0 kworker/R-charg  0.0     0
+    273       0 kworker/R-tls-s  0.0     0
+    282       0 hwrng            0.0     0
+    286       0 kworker/R-nvme-  0.0     0
+    287       0 kworker/R-nvme-  0.0     0
+    288       0 kworker/R-nvme-  0.0     0
+    289       0 kworker/R-nvme-  0.0     0
+    437       0 kworker/R-mlx5_  0.0     0
+    443       0 kworker/R-mlx5_  0.0     0
+    444       0 kworker/R-mlx5_  0.0     0
+    445       0 kworker/R-mlx5_  0.0     0
+    458       0 kworker/R-mlx5_  0.0     0
+    459       0 ptp0             0.0     0
+    460       0 kworker/R-mlx5_  0.0     0
+    461       0 kworker/R-mlx5_  0.0     0
+    462       0 kworker/R-mlx5_  0.0     0
+    463       0 kworker/R-mlx5_  0.0     0
+    464       0 kworker/R-mlx5_  0.0     0
+    465       0 kworker/R-mlx5_  0.0     0
+    466       0 kworker/R-mlx5_  0.0     0
+    467       0 kworker/R-mlx5_  0.0     0
+    468       0 kworker/R-mlx5_  0.0     0
+    469       0 kworker/R-mlx5_  0.0     0
+    470       0 kworker/R-mlx5_  0.0     0
+    471       0 kworker/R-mlx5_  0.0     0
+    473       0 kworker/R-mlx5e  0.0     0
+    474       0 kworker/R-mlx5e  0.0     0
+    485       0 kworker/R-mlx5e  0.0     0
+    488       0 kworker/R-mlx5e  0.0     0
+    489       0 kworker/R-mlx5_  0.0     0
+    490       0 kworker/R-mlx5_  0.0     0
+    491       0 kworker/R-mlx5_  0.0     0
+    492       0 kworker/R-mlx5_  0.0     0
+    493       0 kworker/R-mlx5_  0.0     0
+    494       0 ptp1             0.0     0
+    495       0 kworker/R-mlx5_  0.0     0
+    496       0 kworker/R-mlx5_  0.0     0
+    497       0 kworker/R-mlx5_  0.0     0
+    498       0 kworker/R-mlx5_  0.0     0
+    499       0 kworker/R-mlx5_  0.0     0
+    500       0 kworker/R-mlx5_  0.0     0
+    501       0 kworker/R-mlx5_  0.0     0
+    502       0 kworker/R-mlx5_  0.0     0
+    503       0 kworker/R-mlx5_  0.0     0
+    504       0 kworker/R-mlx5_  0.0     0
+    505       0 kworker/R-mlx5_  0.0     0
+    506       0 kworker/R-mlx5_  0.0     0
+    508       0 kworker/R-mlx5e  0.0     0
+    509       0 kworker/R-mlx5e  0.0     0
+    510       0 kworker/R-mlx5e  0.0     0
+    511       0 kworker/R-mlx5e  0.0     0
+    512       0 kworker/R-mlx5_  0.0     0
+    513       0 kworker/R-mlx5_  0.0     0
+    514       0 kworker/R-mlx5_  0.0     0
+    515       0 kworker/R-mlx5_  0.0     0
+    516       0 kworker/R-mlx5_  0.0     0
+    517       0 ptp2             0.0     0
+    518       0 kworker/R-mlx5_  0.0     0
+    519       0 kworker/R-mlx5_  0.0     0
+    520       0 kworker/R-mlx5_  0.0     0
+    521       0 kworker/R-mlx5_  0.0     0
+    522       0 kworker/R-mlx5_  0.0     0
+    523       0 kworker/R-mlx5_  0.0     0
+    524       0 kworker/R-mlx5_  0.0     0
+    525       0 kworker/R-mlx5_  0.0     0
+    526       0 kworker/R-mlx5_  0.0     0
+    527       0 kworker/R-mlx5_  0.0     0
+    528       0 kworker/R-mlx5_  0.0     0
+    529       0 kworker/R-mlx5_  0.0     0
+    530       0 kworker/R-mlx5e  0.0     0
+    531       0 kworker/R-mlx5e  0.0     0
+    532       0 kworker/R-mlx5e  0.0     0
+    533       0 kworker/R-mlx5e  0.0     0
+    534       0 kworker/R-mlx5_  0.0     0
+    535       0 kworker/R-mlx5_  0.0     0
+    536       0 kworker/R-mlx5_  0.0     0
+    537       0 kworker/R-mlx5_  0.0     0
+    539       0 kworker/R-mlx5_  0.0     0
+    540       0 ptp3             0.0     0
+    541       0 kworker/R-mlx5_  0.0     0
+    542       0 kworker/R-mlx5_  0.0     0
+    543       0 kworker/R-mlx5_  0.0     0
+    544       0 kworker/R-mlx5_  0.0     0
+    545       0 kworker/R-mlx5_  0.0     0
+    546       0 kworker/R-mlx5_  0.0     0
+    547       0 kworker/R-mlx5_  0.0     0
+    548       0 kworker/R-mlx5_  0.0     0
+    549       0 kworker/R-mlx5_  0.0     0
+    550       0 kworker/R-mlx5_  0.0     0
+    551       0 kworker/R-mlx5_  0.0     0
+    552       0 kworker/R-mlx5_  0.0     0
+    553       0 kworker/R-mlx5e  0.0     0
+    554       0 kworker/R-mlx5e  0.0     0
+    555       0 kworker/R-mlx5e  0.0     0
+    556       0 kworker/R-mlx5e  0.0     0
+    557       0 kworker/R-ib-co  0.0     0
+    558       0 kworker/R-ib-co  0.0     0
+    559       0 kworker/R-ib_mc  0.0     0
+    560       0 kworker/R-ib_nl  0.0     0
+    562       0 kworker/R-ib_ma  0.0     0
+    563       0 kworker/R-mkey_  0.0     0
+    564       0 kworker/R-ib_ma  0.0     0
+    565       0 kworker/R-mkey_  0.0     0
+    566       0 kworker/R-ib_ma  0.0     0
+    567       0 kworker/R-mkey_  0.0     0
+    568       0 kworker/R-ib_ma  0.0     0
+    569       0 kworker/R-mkey_  0.0     0
+    598       0 kworker/R-raid5  0.0     0
+    648       0 kworker/4:1H-kb  0.0     0
+    649       0 kworker/19:1H-k  0.0     0
+    654       0 jbd2/nvme0n1p2-  0.0     0
+    655       0 kworker/R-ext4-  0.0     0
+    755       0 kworker/R-ipmi-  0.0     0
+    756       0 kworker/R-kmpat  0.0     0
+    757       0 kworker/R-kmpat  0.0     0
+    769       0 kworker/2:1H-kb  0.0     0
+    802       0 kworker/14:1H-k  0.0     0
+    806       0 kworker/15:1H-k  0.0     0
+    808       0 kworker/16:1H-k  0.0     0
+    810       0 psimon           0.0     0
+    833       0 kworker/12:1H-k  0.0     0
+    835       0 kworker/9:1H-kb  0.0     0
+    836       0 kworker/0:1H-kb  0.0     0
+    838       0 kworker/13:1H-k  0.0     0
+    847       0 kworker/6:1H-kb  0.0     0
+    848       0 kworker/11:1H-k  0.0     0
+    853       0 kworker/17:1H-k  0.0     0
+    858       0 kworker/1:1H-kb  0.0     0
+    897       0 kworker/8:1H-kb  0.0     0
+    908       0 kworker/7:1H-kb  0.0     0
+    937       0 kworker/10:1H-k  0.0     0
+    938       0 kworker/18:1H-k  0.0     0
+    979       0 kworker/5:1H-kb  0.0     0
+   1124       0 irq/131-pcie_ho  0.0     0
+   1125       0 irq/132-pcie_ho  0.0     0
+   1150       0 kworker/R-iw_cm  0.0     0
+   1156       0 kworker/R-rdma_  0.0     0
+   1200       0 kworker/R-dsa_o  0.0     0
+   1207       0 kworker/R-iscsi  0.0     0
+   1274       0 kworker/R-cfg80  0.0     0
+   1494       0 nv_queue         0.0     0
+   1495       0 nv_mem_pool_scr  0.0     0
+   1496       0 nv_mem_pool_scr  0.0     0
+   1497       0 nv_mem_pool_scr  0.0     0
+   1498       0 nv_queue         0.0     0
+   1500       0 nv_open_q        0.0     0
+   1503       0 kworker/R-rpcio  0.0     0
+   1504       0 kworker/R-xprti  0.0     0
+   1567       0 kworker/u83:1-h  0.0     0
+   1581       0 napi/phy0-0      0.0     0
+   1582       0 napi/phy0-0      0.0     0
+   1763       0 mt76-tx phy0     0.0     0
+   1848       0 nvidia-modeset/  0.0     0
+   1849       0 nvidia-modeset/  0.0     0
+   1887       0 UVM global queu  0.0     0
+   1888       0 UVM deferred re  0.0     0
+   1889       0 UVM Tools Event  0.0     0
+   1969       0 irq/429-nvidia   0.0     0
+   1970       0 irq/430-nvidia   0.0     0
+   1971       0 irq/431-nvidia   0.1     0
+   1972       0 irq/432-nvidia   0.0     0
+   1973       0 irq/433-nvidia   0.0     0
+   1974       0 irq/434-nvidia   0.0     0
+   1975       0 irq/435-nvidia   0.0     0
+   1976       0 irq/436-nvidia   0.0     0
+   1977       0 nvidia           0.0     0
+   1979       0 nv_queue         0.0     0
+   2330       0 kworker/3:1H-kb  0.0     0
+   3491       0 kworker/17:0-ev  0.0     0
+   3893       0 krfcommd         0.0     0
+   6215       0 kworker/u80:1    0.0     0
+   6267       0 kworker/R-cifsi  0.0     0
+   6268       0 kworker/R-smb3d  0.0     0
+   6269       0 kworker/R-cifsf  0.0     0
+   6270       0 kworker/R-cifso  0.0     0
+   6271       0 kworker/R-defer  0.0     0
+   6272       0 kworker/R-serve  0.0     0
+   6273       0 kworker/R-cfid_  0.0     0
+   6274       0 kworker/R-cifs-  0.0     0
+1753627       0 kworker/R-dio/n  0.0     0
+2058458       0 psimon           0.0     0
+3272203       0 kworker/u82:0-w  0.0     0
+3374441 3374441 python3          0.0     0
+3412199       0 kworker/13:2-ev  0.0     0
+3578094       0 kworker/u81:4-i  0.0     0
+3717383       0 lockd            0.0     0
+3717386       0 nfsd             0.0     0
+3717387       0 nfsd             0.0     0
+3717388       0 nfsd             0.0     0
+3717389       0 nfsd             0.0     0
+3717390       0 nfsd             0.0     0
+3717391       0 nfsd             0.0     0
+3717392       0 nfsd             0.0     0
+3717393       0 nfsd             0.0     0
+3732229       0 kworker/1:2-eve  0.0     0
+3773067       0 kworker/0:2-eve  0.0     0
+3773069       0 kworker/u81:0-f  0.0     0
+3825446       0 kworker/u82:1-e  0.0     0
+3828653       0 kworker/18:1-ev  0.0     0
+3841754       0 kworker/0:1-eve  0.0     0
+3846336       0 kworker/9:1-cgr  0.0     0
+3860827       0 kworker/16:0-ev  0.0     0
+3880778       0 kworker/3:1-cgr  0.0     0
+3887367       0 kworker/4:1-cgr  0.0     0
+3943896       0 kworker/u80:0-m  0.0     0
+3961747       0 kworker/19:1-ev  0.0     0
+3968809       0 kworker/11:0-ev  0.0     0
+3969666       0 kworker/6:1-eve  0.0     0
+3973571       0 kworker/10:2-ev  0.0     0
+3975134       0 kworker/u82:3-e  0.0     0
+3986328       0 kworker/8:0-eve  0.0     0
+3986515       0 kworker/2:1-eve  0.0     0
+3987212       0 kworker/13:0     0.0     0
+3988074       0 kworker/u81:3-f  0.0     0
+3991223       0 kworker/15:0-ev  0.0     0
+4007986       0 kworker/14:1-ev  0.0     0
+4030454       0 kworker/16:2-in  0.0     0
+4035365       0 kworker/17:2-ev  0.0     0
+4038913       0 kworker/11:1-cg  0.0     0
+4052326       0 kworker/8:2-eve  0.0     0
+4055568       0 kworker/10:0-ev  0.0     0
+4056715       0 kworker/2:0-cgr  0.0     0
+4060431       0 kworker/u81:1-i  0.0     0
+4074806       0 kworker/u82:2-f  0.0     0
+4076051       0 kworker/12:2-in  0.0     0
+4076057       0 kworker/12:3-cg  0.0     0
+4079732       0 kworker/19:2-ev  0.0     0
+4084910       0 kworker/14:0-ev  0.0     0
+4084936       0 kworker/7:1-eve  0.0     0
+4088259       0 kworker/1:1-eve  0.0     0
+4089024       0 kworker/5:2-eve  0.0     0
+4094465       0 kworker/6:0-cgr  0.0     0
+4097007       0 kworker/9:2-eve  0.0     0
+4104792       0 kworker/4:2-eve  0.0     0
+4110809       0 kworker/16:1-ev  0.0     0
+4115400       0 kworker/u80:2-m  0.0     0
+4125142       0 kworker/u81:2-e  0.0     0
+4126893       0 kworker/17:1-mm  0.0     0
+4127412       0 kworker/u82:4-e  0.0     0
+4129535       0 kworker/15:1-ev  0.0     0
+4134624       0 kworker/3:3-eve  0.0     0
+4142480       0 kworker/5:1-eve  0.0     0
+4145564       0 kworker/7:0-eve  0.0     0
+4145583       0 kworker/18:0-cg  0.0     0
+4150413       0 kworker/11:2-ev  0.0     0
+4150687       0 kworker/8:1-eve  0.0     0
+4155602       0 kworker/14:2     0.0     0
+4161179       0 kworker/12:0-ev  0.0     0
+4166372       0 kworker/1:0-eve  0.0     0
+4166453       0 kworker/0:0-eve  0.0     0
+4169009       0 kworker/4:0-cgr  0.0     0
+4174442       0 kworker/2:2-eve  0.0     0
+4175336       0 kworker/u81:5-f  0.0     0
+4175337       0 kworker/u81:6    0.0     0
+4179561       0 kworker/9:0-eve  0.0     0
+4186961       0 kworker/3:0-eve  0.0     0
+4191057       0 kworker/6:2-eve  0.0     0
+4191101       0 kworker/19:0-ev  0.0     0

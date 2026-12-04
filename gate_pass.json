@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-04T18:45:52Z",
+  "updated_at": "2026-12-04T21:08:37Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -99,7 +99,7 @@
     },
     "dgx_spark_gb10_121gib": {
       "public_branch": "qwen4-nvfp4-gb10",
-      "public_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+      "public_commit": "d77c9e3c4ada6f3f6efa464d5132da921ee582e6",
       "mode": "dflash2_mapped_ple_full_graph_q80p_2048",
       "c1_8k_solo_tok_s": 100.77,
       "c1_8k_balanced_tok_s": 93.45,
@@ -107,15 +107,15 @@
       "c8_8k_agg_tok_s": 107.5,
       "c1_32k_tok_s": 95.14,
       "c1_128k_tok_s": 90.75,
-      "parity": "2048/2048 c=1 exact + 90/90 dec_moe_parity + c=4 BGEN bit-exact (RC1)",
-      "receipt": "receipts/gb10-spark1-rc1-unified-4e74c440-tier23-20261204/RESULTS.md",
+      "parity": "6,912/6,912 exact across spec_0 & spec_8 DFlash2 (RC1 slot-0 fix)",
+      "receipt": "receipts/gb10-spark2-rc1-slot0-fix-d77c9e3c-20261204/RESULTS.md",
       "c1_8k_vs_1263_mtp_pct": 16.25,
       "c1_128k_ttft_s": 35.74,
       "min_mem_available_gib": 56.9,
       "memguard_kills": 0,
       "tier3_cold_abba": true,
       "solo_receipt": "receipts/spark1-sm121-rebase-1263-20261204/RESULTS.md",
-      "previous_receipt": "receipts/spark1-sm121-rebase1263-tier3-20261204/SUMMARY.md"
+      "previous_receipt": "receipts/gb10-spark1-rc1-unified-4e74c440-tier23-20261204/RESULTS.md"
     },
     "rtx_5060_ti_16gb": {
       "public_branch": "qwen4-nvfp4-opt-candidates",

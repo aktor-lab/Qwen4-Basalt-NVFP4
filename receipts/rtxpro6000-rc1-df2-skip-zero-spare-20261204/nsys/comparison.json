@@ -1,0 +1,252 @@
+{
+  "off": {
+    "tag": "c64_skip0_off",
+    "df2_skip_zero_spare": 0,
+    "decode_wall_ms": 1472.71,
+    "gpu_busy_ms": 487.98,
+    "gpu_gap_ms": 984.73,
+    "gpu_busy_pct": 33.14,
+    "tokens_in_window": 3008,
+    "window_tok_s": 2042.49,
+    "df2_kernel_launches": 85,
+    "df2_kernel_sum_ms": 1.979,
+    "df2_kernel_busy_ms": 1.979,
+    "df2_top_kernels": [
+      {
+        "kernel": "basalt::models::qwen4exp::<unnamed>::kv_commit_batch_kernel(const float *, const float *, const float *, float, basalt::",
+        "count": 85,
+        "total_ms": 1.979
+      }
+    ],
+    "top20_all_kernels": [
+      {
+        "kernel": "void basalt::kernels::<unnamed>::hc_fused_kernel<(int)8, (bool)0>(basalt::kernels::<unnamed>::HcLaunch)",
+        "count": 10839,
+        "total_ms": 162.648
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::rec_split_seg_kernel<(int)8, (int)8>(basalt::kernels::DecRecArgs, const basalt::kernels",
+        "count": 505,
+        "total_ms": 77.32
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_gu_stream_kernel<(int)40, (int)2048, (int)2>(const unsigned long long *, const i",
+        "count": 674,
+        "total_ms": 60.435
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::native_q80_mma_kernel(const basalt::kernels::<unnamed>::Q80Block *, const basalt::kernels::<",
+        "count": 136,
+        "total_ms": 54.502
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::dense_tc_one_kernel<(int)14, (int)24>(const unsigned char *, const unsigned char *, flo",
+        "count": 8096,
+        "total_ms": 51.282
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::swiglu_q8_1_entries_pdl_kernel(const float *, const float *, const int *, const int *, int, ",
+        "count": 674,
+        "total_ms": 46.299
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_down_stream_kernel<(int)40, (int)512, (bool)1, (int)2>(const unsigned long long ",
+        "count": 675,
+        "total_ms": 36.749
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>(basalt::kernels::<unnamed>::PairMat, ba",
+        "count": 4040,
+        "total_ms": 35.887
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_mmvq_tiles_kernel<basalt::kernels::<unnamed>::Q6KTraits, (int)2>(const T1::Block",
+        "count": 2023,
+        "total_ms": 34.919
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)4>(const float *, long, const unsigne",
+        "count": 1045,
+        "total_ms": 19.2
+      },
+      {
+        "kernel": "void basalt::kernels::q4_moe::<unnamed>::attn_chunk_v2<(int)1, (bool)1>(basalt::kernels::q4_moe::<unnamed>::AttnArgs)",
+        "count": 169,
+        "total_ms": 18.835
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::dense_tc_tile_kernel<(int)14>(const unsigned char *, const unsigned char *, float *, in",
+        "count": 1352,
+        "total_ms": 12.687
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::block_scores_seg_kernel(basalt::kernels::QsaSegTable, const float *, const int *, int, long,",
+        "count": 169,
+        "total_ms": 10.017
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::resident_plan_kernel(const int *, int, int, const int *, int, const unsigned char *, const u",
+        "count": 674,
+        "total_ms": 8.844
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::native_swiglu_quantize_q8_1_kernel(const float *, const float *, basalt::kernels::<unnamed>:",
+        "count": 674,
+        "total_ms": 7.295
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::rec_norm_kernel(basalt::kernels::DecRecArgs, int)",
+        "count": 505,
+        "total_ms": 5.71
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::gdn_commit_layers_seg_kernel(basalt::kernels::GdnCommitSeg, int)",
+        "count": 17,
+        "total_ms": 5.115
+      },
+      {
+        "kernel": "void basalt::kernels::wgemm::detail::wgemm_kernel<(int)1, (int)64, (int)1, (int)256, (int)4, (int)8, (int)1, (int)1>(bas",
+        "count": 85,
+        "total_ms": 3.835
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::gates_kernel<(int)8>(basalt::kernels::DecRecArgs, int, float *)",
+        "count": 505,
+        "total_ms": 2.916
+      },
+      {
+        "kernel": "void basalt::kernels::wgemm::<unnamed>::norm_pack_kernel<float>(const T1 *, const float *, float, long, unsigned short *",
+        "count": 17,
+        "total_ms": 2.466
+      }
+    ]
+  },
+  "on": {
+    "tag": "c64_skip1_on",
+    "df2_skip_zero_spare": 1,
+    "decode_wall_ms": 1420.64,
+    "gpu_busy_ms": 121.33,
+    "gpu_gap_ms": 1299.31,
+    "gpu_busy_pct": 8.54,
+    "tokens_in_window": 3008,
+    "window_tok_s": 2117.35,
+    "df2_kernel_launches": 5,
+    "df2_kernel_sum_ms": 0.109,
+    "df2_kernel_busy_ms": 0.109,
+    "df2_top_kernels": [
+      {
+        "kernel": "basalt::models::qwen4exp::<unnamed>::kv_commit_batch_kernel(const float *, const float *, const float *, float, basalt::",
+        "count": 5,
+        "total_ms": 0.109
+      }
+    ],
+    "top20_all_kernels": [
+      {
+        "kernel": "void basalt::kernels::<unnamed>::hc_fused_kernel<(int)8, (bool)0>(basalt::kernels::<unnamed>::HcLaunch)",
+        "count": 2551,
+        "total_ms": 38.197
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::rec_split_seg_kernel<(int)8, (int)8>(basalt::kernels::DecRecArgs, const basalt::kernels",
+        "count": 121,
+        "total_ms": 18.341
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::native_q80_mma_kernel(const basalt::kernels::<unnamed>::Q80Block *, const basalt::kernels::<",
+        "count": 40,
+        "total_ms": 15.97
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_gu_stream_kernel<(int)40, (int)2048, (int)2>(const unsigned long long *, const i",
+        "count": 163,
+        "total_ms": 15.438
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::dense_tc_one_kernel<(int)14, (int)24>(const unsigned char *, const unsigned char *, flo",
+        "count": 1952,
+        "total_ms": 12.266
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_mmvq_tiles_kernel<basalt::kernels::<unnamed>::Q6KTraits, (int)2>(const T1::Block",
+        "count": 489,
+        "total_ms": 10.539
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_down_stream_kernel<(int)40, (int)512, (bool)1, (int)2>(const unsigned long long ",
+        "count": 163,
+        "total_ms": 9.422
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::swiglu_q8_1_entries_pdl_kernel(const float *, const float *, const int *, const int *, int, ",
+        "count": 163,
+        "total_ms": 9.323
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>(basalt::kernels::<unnamed>::PairMat, ba",
+        "count": 968,
+        "total_ms": 8.553
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)4>(const float *, long, const unsigne",
+        "count": 253,
+        "total_ms": 4.776
+      },
+      {
+        "kernel": "void basalt::kernels::q4_moe::<unnamed>::attn_chunk_v2<(int)1, (bool)1>(basalt::kernels::q4_moe::<unnamed>::AttnArgs)",
+        "count": 41,
+        "total_ms": 4.541
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::dense_tc_tile_kernel<(int)14>(const unsigned char *, const unsigned char *, float *, in",
+        "count": 328,
+        "total_ms": 3.051
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::block_scores_seg_kernel(basalt::kernels::QsaSegTable, const float *, const int *, int, long,",
+        "count": 41,
+        "total_ms": 2.414
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::resident_plan_kernel(const int *, int, int, const int *, int, const unsigned char *, const u",
+        "count": 163,
+        "total_ms": 2.144
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::native_mmvq_multi_kernel<basalt::kernels::<unnamed>::Q6KTraits, (int)7, (int)4, (int)1>",
+        "count": 80,
+        "total_ms": 1.83
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::native_swiglu_quantize_q8_1_kernel(const float *, const float *, basalt::kernels::<unnamed>:",
+        "count": 163,
+        "total_ms": 1.586
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::gdn_commit_layers_seg_kernel(basalt::kernels::GdnCommitSeg, int)",
+        "count": 5,
+        "total_ms": 1.407
+      },
+      {
+        "kernel": "basalt::kernels::<unnamed>::rec_norm_kernel(basalt::kernels::DecRecArgs, int)",
+        "count": 121,
+        "total_ms": 1.352
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::hc_fused_kernel<(int)7, (bool)0>(basalt::kernels::<unnamed>::HcLaunch)",
+        "count": 81,
+        "total_ms": 1.212
+      },
+      {
+        "kernel": "void basalt::kernels::<unnamed>::gates_kernel<(int)8>(basalt::kernels::DecRecArgs, int, float *)",
+        "count": 121,
+        "total_ms": 0.695
+      }
+    ]
+  },
+  "wall_delta_ms": -52.07,
+  "wall_delta_pct": -3.54,
+  "gpu_busy_delta_ms": -366.65,
+  "gpu_gap_delta_ms": 314.58,
+  "df2_launches_delta": -80,
+  "df2_sum_ms_delta": -1.87
+}

@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "arch": "sm_120a",
+  "toolchain": "CUDA 13.0.88 / GCC 13.3.0",
+  "baseline_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "compare_units": 114,
+  "identical_objects": 0,
+  "max_smem_limit": 101376,
+  "max_static_smem": 48128,
+  "wide": {
+    "stack": 0,
+    "spill_stores": 0,
+    "spill_loads": 0,
+    "smem": 512,
+    "registers": 212,
+    "dynamic_smem": 73728,
+    "total_smem": 74240
+  },
+  "no_device_function_units": [
+    "CMakeFiles/core.dir/src/core/pinned.cu.o",
+    "CMakeFiles/kernels.dir/src/kernels/cuda/wait_abort.cu.o",
+    "CMakeFiles/mmq.dir/src/prefill/mmq/mmq_host.cu.o",
+    "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/gr.cu.o",
+    "CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/gemm.cu.o"
+  ],
+  "unknown_units": [],
+  "added_records": [
+    {
+      "unit": "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc_fused_a3b.cu.o",
+      "function": "_ZN6basalt7kernels48_GLOBAL__N___15_hc_fused_a3b_cu_20hc_fused_wide_kernelENS1_8HcLaunchE",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "smem": 512,
+      "registers": 212
+    }
+  ],
+  "removed_records": [],
+  "increased_stack_or_spills": [],
+  "removed_nonzero_records": [],
+  "baseline_ptxas_sha256": "3e8c2b0275b46a742e0c7bb418452aa406e2c16a7a080a4ba988a732a096690d",
+  "candidate_ptxas_sha256": "e5be5b2089c79c74fa3d27cbf5322d5e0fb043a85d24fc4b0de9bad830826fe6"
+}

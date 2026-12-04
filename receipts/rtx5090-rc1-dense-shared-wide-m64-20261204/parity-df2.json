@@ -1,0 +1,70 @@
+{
+  "mode": "df2",
+  "prompt_tokens_per_stream": 8192,
+  "greedy_tokens_per_stream": 128,
+  "overlap": {
+    "baseline": [
+      {
+        "round": "w1",
+        "width": 1,
+        "admitted_before_first_done": 1,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 0.777
+      }
+    ],
+    "candidate": [
+      {
+        "round": "w1",
+        "width": 1,
+        "admitted_before_first_done": 1,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 0.769
+      }
+    ]
+  },
+  "drafts": {
+    "baseline": [
+      85,
+      142
+    ],
+    "candidate": [
+      85,
+      142
+    ]
+  },
+  "residency": {
+    "base-a-df2": {
+      "expert_cache_lines": [
+        "basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is",
+        "                 PROFILE, ranked by routing frequency, no eviction.",
+        "basalt: FileExpertSource: 1329 of the prompt path's 1329 lendable slots keep their experts in RAM too",
+        "basalt generate: prompt path lends at most 85% of the cache (13% of the expert bytes pinned)",
+        "basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all"
+      ],
+      "full_10240": true
+    },
+    "cand-a-df2": {
+      "expert_cache_lines": [
+        "basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is",
+        "                 PROFILE, ranked by routing frequency, no eviction.",
+        "basalt: FileExpertSource: 1329 of the prompt path's 1329 lendable slots keep their experts in RAM too",
+        "basalt generate: prompt path lends at most 85% of the cache (13% of the expert bytes pinned)",
+        "basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all"
+      ],
+      "full_10240": true
+    }
+  },
+  "rows": [
+    {
+      "width": 1,
+      "slot": 0,
+      "fixture": 0,
+      "baseline_sha256": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f",
+      "candidate_sha256": "5488cae7b9d0a5220843d6c8c9c3571010415c4c58c66d474ace3f447bffba8f",
+      "matched_tokens": 128,
+      "first_difference": null
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+OK   S128-batch-s0-H-det1-A             rc=0 misses=624751/653760 dm_dev=False rg=[128, 0, 0, 0] t4=True drafts=0/0 min_free=11863
+OK   S128-batch-s0-H-det1-B             rc=0 misses=624751/653760 dm_dev=False rg=[128, 0, 0, 0] t4=True drafts=0/0 min_free=11859
+CMP  batch_s0_host_AA                             pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[128, 0, 0, 0] rg_eq=True
+OK   S128-batch-s0-D-det1-A             rc=0 misses=624751/653760 dm_dev=True rg=[128, 0, 0, 0] t4=True drafts=0/0 min_free=11885
+OK   S128-batch-s0-D-det1-B             rc=0 misses=624751/653760 dm_dev=True rg=[128, 0, 0, 0] t4=True drafts=0/0 min_free=11885
+CMP  batch_s0_device_AA                           pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[128, 0, 0, 0] rg_eq=True
+CMP  batch_s0_device_vs_host                      pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[128, 0, 0, 0] rg_eq=True
+GATE batchAA S128 PASS= True 1536 / 1536 failed= []

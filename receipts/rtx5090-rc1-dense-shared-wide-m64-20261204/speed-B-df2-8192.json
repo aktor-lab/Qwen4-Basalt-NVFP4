@@ -1,0 +1,113 @@
+{
+  "timestamp": "2026-12-04T20:10:57.014960+00:00",
+  "engine": "basalt-5e7b1b14",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtx5090",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1
+    ],
+    "workloads": [
+      "code",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 21172,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8231,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.476,
+      "median_stream_tok_s": 549.07,
+      "median_agg_decode_tok_s": 549.07,
+      "prompt_token_range": [
+        8231,
+        8231
+      ],
+      "completion_token_range": [
+        200,
+        200
+      ],
+      "median_sum_stream_decode_tok_s": 549.07,
+      "rep_agg_decode_tok_s": [
+        489.23,
+        608.91
+      ],
+      "rep_sum_stream_decode_tok_s": [
+        489.23,
+        608.91
+      ],
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8188,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": -0.049,
+      "median_stream_tok_s": 691.66,
+      "median_agg_decode_tok_s": 691.66,
+      "prompt_token_range": [
+        8188,
+        8188
+      ],
+      "completion_token_range": [
+        200,
+        200
+      ],
+      "median_sum_stream_decode_tok_s": 691.66,
+      "rep_agg_decode_tok_s": [
+        704.47,
+        678.85
+      ],
+      "rep_sum_stream_decode_tok_s": [
+        704.47,
+        678.85
+      ],
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": false,
+    "hits": 0,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 4
+  },
+  "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": null
+  },
+  "run_conditions": {
+    "peak_vram_mib": 21328,
+    "power_limits_w": [
+      450.0
+    ],
+    "temperature_range_c": [
+      53,
+      64
+    ],
+    "max_logged_window_avg_slots": null
+  }
+}

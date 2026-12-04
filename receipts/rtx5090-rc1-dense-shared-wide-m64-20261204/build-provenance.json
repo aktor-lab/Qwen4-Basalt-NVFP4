@@ -1,0 +1,21 @@
+{
+  "candidate": {
+    "sha256": "4f92e052637fb620a4bc0b0e95124d04434392578adae76f9a030c2745341523",
+    "arch": "sm_120",
+    "compiler": "GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "cuda_flags": "-Xptxas=-v --threads 4 -gencode arch=compute_120a,code=sm_120a",
+    "cpu_tests_passed": false,
+    "generic_tier0_passed": false,
+    "ptxas_scope": "21 wide entries with matched compiler comparison of all changed CUDA units",
+    "scoped_projection_ptxas_passed": true
+  },
+  "baseline": {
+    "sha256": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+    "arch": "sm_120",
+    "compiler": "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+    "cuda_flags": "-Xptxas=-v --threads 4 -gencode arch=compute_120a,code=sm_120a",
+    "cpu_tests_passed": true,
+    "generic_tier0_passed": true,
+    "ptxas_scope": "basalt and the CUDA objects reused by dec_moe_parity"
+  }
+}

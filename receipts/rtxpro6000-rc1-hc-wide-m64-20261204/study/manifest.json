@@ -1,0 +1,112 @@
+{
+  "run_id": "20261204T175213Z-adcc5c",
+  "created_utc": "2026-12-04T17:52:13.265512+00:00",
+  "created_local": "2026-12-04T18:52:13.265512+01:00",
+  "history": [
+    {
+      "at_utc": "2026-12-04T17:52:20.665565+00:00",
+      "changes": {
+        "metrics": {
+          "exactness_detail": "23808/23808 exact greedy token IDs across eight matrix cells and the active-wide-DFlash2 check"
+        }
+      }
+    }
+  ],
+  "question": "Does one A3B HC launch per wide read improve exact RC1 8K decode without regressing c1 to c8?",
+  "model_id": "jesdga/Qwen4-35B-A3B-Basalt",
+  "model_path": "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+  "quant": "NVFP4",
+  "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc, CAS 72cc3331",
+  "changed": "44149cfdf3a7714c7334d9c3f154d2239ddce0d8, CAS 10fbb3c4",
+  "engine": "Basalt",
+  "engine_version": "0.6.2",
+  "engine_repo": "/scratch/work/item115-hc-wide/src",
+  "image": null,
+  "launch_cmd": "CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash gpu-qualify.sh",
+  "launch_file": null,
+  "endpoint": null,
+  "thinking": "mixed",
+  "reasoning_effort": "template-defined; raw wire has no thinking budget or final-answer reserve",
+  "temperature": 0.0,
+  "top_p": null,
+  "top_k": null,
+  "max_tokens": 256,
+  "context": 8192,
+  "concurrency": 64,
+  "kv_quant": "int8",
+  "spec": "0 or 8 per matrix",
+  "drafter": "none or RadixArk Qwen4-35B-A3B-DFlash2 with df2_max_t=8",
+  "datasets": [
+    "Item #102 calibrated code/prose/structured token-ID fixtures, Item #115 per-slot nonce"
+  ],
+  "harness": "Item #115 run_abba.py, Basalt wire GEN/BGEN, 6 matched samples/cell/arm",
+  "seed": 42,
+  "budget_min": null,
+  "owner": "Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)",
+  "notes": [
+    "8K c=8,16,32,64 plain and c=1,4,8,16,32,64 DF2. Each arm writes command.json."
+  ],
+  "desktop_session": false,
+  "gpu_mem_used_mib_at_init": 21194.0,
+  "host": "thinkstation",
+  "arch": "x86_64",
+  "kernel": "7.0.0-44-generic",
+  "gpu": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "compute_cap": "12.0",
+    "driver": "580.178.04",
+    "vram_total_mib": "97887 MiB"
+  },
+  "cpu_model": "Intel(R) Xeon(R) w7-3465X",
+  "ram_total_mib": 125950.10546875,
+  "python_version": "3.14.4",
+  "warnings": [],
+  "gpu_device": "0",
+  "metrics": {
+    "exactness": "pass",
+    "exactness_detail": "23808/23808 exact greedy token IDs across eight matrix cells and the active-wide-DFlash2 check",
+    "metric_sources": {
+      "decode": "sum of stream rates after first emitted token"
+    },
+    "memory_class": "96GB-VRAM+128GB-RAM",
+    "host_ram_gbs": 226,
+    "host_pcie_gbs": 57
+  },
+  "launch": {
+    "cmd": "CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 bash gpu-qualify.sh"
+  },
+  "model_files": {
+    "total_bytes": 45373384493,
+    "file_count": 1,
+    "sha256": {},
+    "largest_files": [
+      {
+        "name": "Qwen4-35B-A3B-NVFP4.basalt",
+        "bytes": 45373384493
+      }
+    ],
+    "warnings": []
+  },
+  "engine_git": {
+    "commit": "44149cfdf3a7714c7334d9c3f154d2239ddce0d8",
+    "branch": "exp/qwen4-rc1-hc-wide-m64",
+    "dirty": false
+  },
+  "harness_git": null,
+  "status": "complete",
+  "summary": "All 10 cold ABBA cells and parity completed. Best plain c64 gain +4.12%. The candidate fell below the +5% gate.",
+  "results": {
+    "abba": "abba/summary.json"
+  },
+  "closed_utc": "2026-12-04T19:01:37.895016+00:00",
+  "wall_s": 4164.629504,
+  "gpu_summary": {
+    "peak_gpu_mem_mib": 36724.0,
+    "method": "thinkstation nvidia-smi sampled every 250 ms per ABBA arm"
+  },
+  "speed_summary": null,
+  "index_path": "/home/lasse/Work/runs/bench-index.jsonl",
+  "site_sync": {
+    "status": "deferred"
+  }
+}

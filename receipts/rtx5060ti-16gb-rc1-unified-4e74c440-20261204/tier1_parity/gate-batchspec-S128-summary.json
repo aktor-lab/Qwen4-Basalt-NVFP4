@@ -1,0 +1,939 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "item": 106,
+  "engine": "/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt",
+  "phase": "batchspec",
+  "slots": 128,
+  "runs": {
+    "S128-batch-s0-H-det1-A": {
+      "tag": "S128-batch-s0-H-det1-A",
+      "mode": "batch",
+      "spec": "s0",
+      "plan": "H",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 653760,
+      "decode_hits": 29009,
+      "decode_misses": 624751,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "batch window for 1 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows"
+      ],
+      "batch_row_width_sequence": [
+        1,
+        4,
+        3
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 1478 ms (25.7 tok/s), 128 generated in 25712 ms (5.0 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1473 ms (66.5 tok/s), 128 generated in 24372 ms (5.3 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 576 ms (33.0 tok/s), 128 generated in 23795 ms (5.4 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1277 ms (43.1 tok/s), 128 generated in 22519 ms (5.7 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+      ],
+      "min_free_mib": 11863,
+      "max_power_w": 55.36,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-mtp8-H-det1-A": {
+      "tag": "S128-batch-mtp8-H-det1-A",
+      "mode": "batch",
+      "spec": "mtp8",
+      "plan": "H",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 692800,
+      "decode_hits": 30283,
+      "decode_misses": 662517,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 5 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x76, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 231,
+      "drafts_offered": 290,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1458 ms (67.2 tok/s), 128 generated in 19704 ms (6.5 tok/s), drafts accepted 67 of 69, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 637 ms (86.4 tok/s), 128 generated in 20923 ms (6.1 tok/s), drafts accepted 60 of 69, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 231 ms (82.2 tok/s), 128 generated in 22525 ms (5.7 tok/s), drafts accepted 53 of 79, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 577 ms (65.9 tok/s), 128 generated in 24302 ms (5.3 tok/s), drafts accepted 51 of 73, 0 checkpoints"
+      ],
+      "min_free_mib": 11383,
+      "max_power_w": 48.91,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-mtp8-H-det1-B": {
+      "tag": "S128-batch-mtp8-H-det1-B",
+      "mode": "batch",
+      "spec": "mtp8",
+      "plan": "H",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 692800,
+      "decode_hits": 30283,
+      "decode_misses": 662517,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 5 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x76, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 231,
+      "drafts_offered": 290,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1472 ms (66.6 tok/s), 128 generated in 24699 ms (5.2 tok/s), drafts accepted 67 of 69, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1109 ms (49.6 tok/s), 128 generated in 24956 ms (5.1 tok/s), drafts accepted 60 of 69, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 289 ms (65.8 tok/s), 128 generated in 27042 ms (4.7 tok/s), drafts accepted 53 of 79, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 4138 ms (9.2 tok/s), 128 generated in 28883 ms (4.4 tok/s), drafts accepted 51 of 73, 0 checkpoints"
+      ],
+      "min_free_mib": 11383,
+      "max_power_w": 49.95,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-mtp8-D-det1-A": {
+      "tag": "S128-batch-mtp8-D-det1-A",
+      "mode": "batch",
+      "spec": "mtp8",
+      "plan": "D",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 692800,
+      "decode_hits": 30283,
+      "decode_misses": 662517,
+      "dm_tail_off_reasons": [],
+      "dm_tail_device": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 5 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x76, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 231,
+      "drafts_offered": 290,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1577 ms (62.2 tok/s), 128 generated in 20098 ms (6.4 tok/s), drafts accepted 67 of 69, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 746 ms (73.8 tok/s), 128 generated in 21064 ms (6.1 tok/s), drafts accepted 60 of 69, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 280 ms (67.9 tok/s), 128 generated in 22817 ms (5.6 tok/s), drafts accepted 53 of 79, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 908 ms (41.8 tok/s), 128 generated in 24748 ms (5.2 tok/s), drafts accepted 51 of 73, 0 checkpoints"
+      ],
+      "min_free_mib": 11435,
+      "max_power_w": 53.57,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-mtp8-D-det1-B": {
+      "tag": "S128-batch-mtp8-D-det1-B",
+      "mode": "batch",
+      "spec": "mtp8",
+      "plan": "D",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 692800,
+      "decode_hits": 30283,
+      "decode_misses": 662517,
+      "dm_tail_off_reasons": [],
+      "dm_tail_device": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 5 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x76, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 231,
+      "drafts_offered": 290,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1407 ms (69.6 tok/s), 128 generated in 17450 ms (7.3 tok/s), drafts accepted 67 of 69, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 838 ms (65.6 tok/s), 128 generated in 18066 ms (7.1 tok/s), drafts accepted 60 of 69, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 278 ms (68.3 tok/s), 128 generated in 20045 ms (6.4 tok/s), drafts accepted 53 of 79, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 4343 ms (8.8 tok/s), 128 generated in 21823 ms (5.9 tok/s), drafts accepted 51 of 73, 0 checkpoints"
+      ],
+      "min_free_mib": 11435,
+      "max_power_w": 56.3,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-df2t16-H-det1-A": {
+      "tag": "S128-batch-df2t16-H-det1-A",
+      "mode": "batch",
+      "spec": "df2t16",
+      "plan": "H",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 751040,
+      "decode_hits": 31950,
+      "decode_misses": 719090,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 10 rows",
+        "batch window for 11 rows",
+        "batch window for 12 rows",
+        "batch window for 13 rows",
+        "batch window for 14 rows",
+        "batch window for 15 rows",
+        "batch window for 16 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows",
+        "batch window for 9 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        16,
+        14,
+        15,
+        9,
+        13,
+        11,
+        10,
+        12,
+        7
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x60, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 321,
+      "drafts_offered": 488,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1558 ms (62.9 tok/s), 128 generated in 9750 ms (13.1 tok/s), drafts accepted 101 of 102, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 736 ms (74.7 tok/s), 128 generated in 14107 ms (9.1 tok/s), drafts accepted 82 of 123, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 287 ms (66.1 tok/s), 128 generated in 16613 ms (7.7 tok/s), drafts accepted 71 of 135, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 843 ms (45.1 tok/s), 128 generated in 18619 ms (6.9 tok/s), drafts accepted 67 of 128, 0 checkpoints"
+      ],
+      "min_free_mib": 10817,
+      "max_power_w": 42.52,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-df2t16-H-det1-B": {
+      "tag": "S128-batch-df2t16-H-det1-B",
+      "mode": "batch",
+      "spec": "df2t16",
+      "plan": "H",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 751360,
+      "decode_hits": 31952,
+      "decode_misses": 719408,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_device": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 10 rows",
+        "batch window for 11 rows",
+        "batch window for 12 rows",
+        "batch window for 13 rows",
+        "batch window for 14 rows",
+        "batch window for 15 rows",
+        "batch window for 16 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows",
+        "batch window for 9 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        16,
+        14,
+        15,
+        9,
+        13,
+        11,
+        10,
+        12,
+        7
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x60, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 321,
+      "drafts_offered": 489,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1418 ms (69.1 tok/s), 128 generated in 16804 ms (7.6 tok/s), drafts accepted 101 of 102, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 803 ms (68.5 tok/s), 128 generated in 18410 ms (7.0 tok/s), drafts accepted 82 of 123, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 263 ms (72.2 tok/s), 128 generated in 20406 ms (6.3 tok/s), drafts accepted 71 of 135, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 4969 ms (7.6 tok/s), 128 generated in 22230 ms (5.8 tok/s), drafts accepted 67 of 129, 0 checkpoints"
+      ],
+      "min_free_mib": 10815,
+      "max_power_w": 48.4,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-df2t16-D-det1-A": {
+      "tag": "S128-batch-df2t16-D-det1-A",
+      "mode": "batch",
+      "spec": "df2t16",
+      "plan": "D",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 751040,
+      "decode_hits": 31950,
+      "decode_misses": 719090,
+      "dm_tail_off_reasons": [],
+      "dm_tail_device": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 10 rows",
+        "batch window for 11 rows",
+        "batch window for 12 rows",
+        "batch window for 13 rows",
+        "batch window for 14 rows",
+        "batch window for 15 rows",
+        "batch window for 16 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows",
+        "batch window for 9 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        16,
+        14,
+        15,
+        9,
+        13,
+        11,
+        10,
+        12,
+        7
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x60, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 321,
+      "drafts_offered": 488,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1383 ms (70.8 tok/s), 128 generated in 8170 ms (15.7 tok/s), drafts accepted 101 of 102, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 639 ms (86.0 tok/s), 128 generated in 11839 ms (10.8 tok/s), drafts accepted 82 of 123, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 218 ms (87.3 tok/s), 128 generated in 14350 ms (8.9 tok/s), drafts accepted 71 of 135, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 993 ms (38.3 tok/s), 128 generated in 16114 ms (7.9 tok/s), drafts accepted 67 of 128, 0 checkpoints"
+      ],
+      "min_free_mib": 10879,
+      "max_power_w": 48.57,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "S128-batch-df2t16-D-det1-B": {
+      "tag": "S128-batch-df2t16-D-det1-B",
+      "mode": "batch",
+      "spec": "df2t16",
+      "plan": "D",
+      "det": 1,
+      "slots": 128,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 751360,
+      "decode_hits": 31952,
+      "decode_misses": 719408,
+      "dm_tail_off_reasons": [],
+      "dm_tail_device": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 10 rows",
+        "batch window for 11 rows",
+        "batch window for 12 rows",
+        "batch window for 13 rows",
+        "batch window for 14 rows",
+        "batch window for 15 rows",
+        "batch window for 16 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows",
+        "batch window for 9 rows"
+      ],
+      "batch_row_width_sequence": [
+        8,
+        2,
+        6,
+        4,
+        16,
+        14,
+        15,
+        9,
+        13,
+        11,
+        10,
+        12,
+        7
+      ],
+      "t4_overlap": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_ok": true,
+      "round_groups_line": "basalt batch: round groups: 1 groups x60, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+      "drafts_accepted": 321,
+      "drafts_offered": 489,
+      "staging_lines": [
+        "basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card",
+        "basalt load: stages cuda0 ram"
+      ],
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1513 ms (64.8 tok/s), 128 generated in 10063 ms (12.7 tok/s), drafts accepted 101 of 102, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 2102 ms (26.2 tok/s), 128 generated in 10354 ms (12.4 tok/s), drafts accepted 82 of 123, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 287 ms (66.3 tok/s), 128 generated in 23640 ms (5.4 tok/s), drafts accepted 71 of 135, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 3672 ms (10.3 tok/s), 128 generated in 25590 ms (5.0 tok/s), drafts accepted 67 of 129, 0 checkpoints"
+      ],
+      "min_free_mib": 10875,
+      "max_power_w": 55.94,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    }
+  },
+  "comparisons": [
+    {
+      "name": "batch_mtp8_host_A_vs_s0_host",
+      "a": "S128-batch-s0-H-det1-A",
+      "b": "S128-batch-mtp8-H-det1-A",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": false,
+      "require_same_groups": false,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_mtp8_host_AA",
+      "a": "S128-batch-mtp8-H-det1-A",
+      "b": "S128-batch-mtp8-H-det1-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": true,
+      "require_same_groups": true,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_mtp8_device_A_vs_s0_host",
+      "a": "S128-batch-s0-H-det1-A",
+      "b": "S128-batch-mtp8-D-det1-A",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": false,
+      "require_same_groups": false,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_mtp8_device_AA",
+      "a": "S128-batch-mtp8-D-det1-A",
+      "b": "S128-batch-mtp8-D-det1-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        76,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": true,
+      "require_same_groups": true,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_df2t16_host_A_vs_s0_host",
+      "a": "S128-batch-s0-H-det1-A",
+      "b": "S128-batch-df2t16-H-det1-A",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": false,
+      "require_same_groups": false,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_df2t16_host_AA",
+      "a": "S128-batch-df2t16-H-det1-A",
+      "b": "S128-batch-df2t16-H-det1-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": true,
+      "require_same_groups": true,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_df2t16_device_A_vs_s0_host",
+      "a": "S128-batch-s0-H-det1-A",
+      "b": "S128-batch-df2t16-D-det1-A",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        128,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": false,
+      "require_same_groups": false,
+      "t4_overlap_both": true,
+      "pass": true
+    },
+    {
+      "name": "batch_df2t16_device_AA",
+      "a": "S128-batch-df2t16-D-det1-A",
+      "b": "S128-batch-df2t16-D-det1-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round_groups_a": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_b": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "round_groups_equal": true,
+      "require_same_groups": true,
+      "t4_overlap_both": true,
+      "pass": true
+    }
+  ],
+  "cpu_tier_misses_all_runs": true,
+  "round_groups_and_t4_all_runs": true,
+  "draft_use_observed_all_spec_runs": true,
+  "gate_matched": 4096,
+  "gate_total": 4096,
+  "gate_pass": true,
+  "gate_failed": []
+}

@@ -1,0 +1,18 @@
+OK   S128-batch-s0-H-det1-A             rc=0 misses=624751/653760 dm_dev=False rg=[128, 0, 0, 0] t4=True drafts=0/0 min_free=11863
+OK   S128-batch-mtp8-H-det1-A           rc=0 misses=662517/692800 dm_dev=False rg=[76, 0, 0, 0] t4=True drafts=231/290 min_free=11383
+CMP  batch_mtp8_host_A_vs_s0_host                 pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[76, 0, 0, 0] rg_eq=False
+OK   S128-batch-mtp8-H-det1-B           rc=0 misses=662517/692800 dm_dev=False rg=[76, 0, 0, 0] t4=True drafts=231/290 min_free=11383
+CMP  batch_mtp8_host_AA                           pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[76, 0, 0, 0] rg_b=[76, 0, 0, 0] rg_eq=True
+OK   S128-batch-mtp8-D-det1-A           rc=0 misses=662517/692800 dm_dev=True rg=[76, 0, 0, 0] t4=True drafts=231/290 min_free=11435
+CMP  batch_mtp8_device_A_vs_s0_host               pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[76, 0, 0, 0] rg_eq=False
+OK   S128-batch-mtp8-D-det1-B           rc=0 misses=662517/692800 dm_dev=True rg=[76, 0, 0, 0] t4=True drafts=231/290 min_free=11435
+CMP  batch_mtp8_device_AA                         pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[76, 0, 0, 0] rg_b=[76, 0, 0, 0] rg_eq=True
+OK   S128-batch-df2t16-H-det1-A         rc=0 misses=719090/751040 dm_dev=False rg=[60, 0, 0, 0] t4=True drafts=321/488 min_free=10817
+CMP  batch_df2t16_host_A_vs_s0_host               pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[60, 0, 0, 0] rg_eq=False
+OK   S128-batch-df2t16-H-det1-B         rc=0 misses=719408/751360 dm_dev=False rg=[60, 0, 0, 0] t4=True drafts=321/489 min_free=10815
+CMP  batch_df2t16_host_AA                         pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[60, 0, 0, 0] rg_b=[60, 0, 0, 0] rg_eq=True
+OK   S128-batch-df2t16-D-det1-A         rc=0 misses=719090/751040 dm_dev=True rg=[60, 0, 0, 0] t4=True drafts=321/488 min_free=10879
+CMP  batch_df2t16_device_A_vs_s0_host             pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[128, 0, 0, 0] rg_b=[60, 0, 0, 0] rg_eq=False
+OK   S128-batch-df2t16-D-det1-B         rc=0 misses=719408/751360 dm_dev=True rg=[60, 0, 0, 0] t4=True drafts=321/489 min_free=10875
+CMP  batch_df2t16_device_AA                       pass=True  matched=512/512 first_diff=[None, None, None, None] rg_a=[60, 0, 0, 0] rg_b=[60, 0, 0, 0] rg_eq=True
+GATE batchspec S128 PASS= True 4096 / 4096 failed= []

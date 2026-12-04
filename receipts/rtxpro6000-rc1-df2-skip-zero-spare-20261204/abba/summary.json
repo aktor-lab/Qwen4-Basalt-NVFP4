@@ -1,0 +1,324 @@
+{
+  "timestamp": "2026-12-04T19:50:46.821302+00:00",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, sm_120)",
+  "commit": "610f2d7ac7502f3d4af810ffb48cbfab1b13a1b5",
+  "candidate_sha256": "a3a236670e47c6bfd4991a27a29e6f045b01cd3cf9b98a21b4cc1fc75e98dc85",
+  "context_tokens": 8192,
+  "output_tokens": 128,
+  "arms": {
+    "A": "df2_skip_zero_spare=0",
+    "B": "df2_skip_zero_spare=1"
+  },
+  "cells": {
+    "c1": {
+      "steady_arm_median_tok_s": {
+        "A1": 531.59,
+        "B1": 531.16,
+        "B2": 530.91,
+        "A2": 530.03
+      },
+      "steady_off_mean_tok_s": 530.81,
+      "steady_off_best_tok_s": 531.59,
+      "steady_on_mean_tok_s": 531.03,
+      "steady_delta_vs_mean_pct": 0.042,
+      "steady_delta_vs_best_pct": -0.104,
+      "steady_ci95_vs_mean_pct": [
+        -0.071,
+        0.135
+      ],
+      "cold_arm_tok_s": {
+        "A1": 732.26,
+        "B1": 731.43,
+        "B2": 732.43,
+        "A2": 728.52
+      },
+      "cold_off_mean_tok_s": 730.39,
+      "cold_on_mean_tok_s": 731.93,
+      "cold_delta_pct": 0.211,
+      "steady_ms_per_window": {
+        "A1": 1.881,
+        "B1": 1.883,
+        "B2": 1.884,
+        "A2": 1.887
+      },
+      "steady_passes_per_s": {
+        "A1": 531.585,
+        "B1": 531.164,
+        "B2": 530.911,
+        "A2": 530.031
+      },
+      "steady_dl": {
+        "A1": 1.0,
+        "B1": 1.0,
+        "B2": 1.0,
+        "A2": 1.0
+      },
+      "effective_cap": {
+        "A1": 8,
+        "B1": 8,
+        "B2": 8,
+        "A2": 8
+      },
+      "min_free_vram_mib": {
+        "A1": 75767.0,
+        "B1": 75767.0,
+        "B2": 75767.0,
+        "A2": 75767.0
+      },
+      "power_limit_w": {
+        "A1": 600.0,
+        "B1": 600.0,
+        "B2": 600.0,
+        "A2": 600.0
+      }
+    },
+    "c8": {
+      "steady_arm_median_tok_s": {
+        "A1": 1259.55,
+        "B1": 1198.17,
+        "B2": 1255.52,
+        "A2": 1258.17
+      },
+      "steady_off_mean_tok_s": 1258.86,
+      "steady_off_best_tok_s": 1259.55,
+      "steady_on_mean_tok_s": 1226.85,
+      "steady_delta_vs_mean_pct": -2.543,
+      "steady_delta_vs_best_pct": -2.597,
+      "steady_ci95_vs_mean_pct": [
+        -4.434,
+        8.952
+      ],
+      "cold_arm_tok_s": {
+        "A1": 1092.7,
+        "B1": 1085.25,
+        "B2": 1088.95,
+        "A2": 1088.62
+      },
+      "cold_off_mean_tok_s": 1090.66,
+      "cold_on_mean_tok_s": 1087.1,
+      "cold_delta_pct": -0.326,
+      "steady_ms_per_window": {
+        "A1": 15.958,
+        "B1": 17.016,
+        "B2": 16.009,
+        "A2": 15.976
+      },
+      "steady_passes_per_s": {
+        "A1": 62.664,
+        "B1": 58.769,
+        "B2": 62.464,
+        "A2": 62.596
+      },
+      "steady_dl": {
+        "A1": 2.5125,
+        "B1": 2.5125,
+        "B2": 2.5125,
+        "A2": 2.5125
+      },
+      "effective_cap": {
+        "A1": 40,
+        "B1": 40,
+        "B2": 40,
+        "A2": 40
+      },
+      "min_free_vram_mib": {
+        "A1": 74049.0,
+        "B1": 74049.0,
+        "B2": 74037.0,
+        "A2": 74031.0
+      },
+      "power_limit_w": {
+        "A1": 600.0,
+        "B1": 600.0,
+        "B2": 600.0,
+        "A2": 600.0
+      }
+    },
+    "c16": {
+      "steady_arm_median_tok_s": {
+        "A1": 1459.36,
+        "B1": 1467.31,
+        "B2": 1464.82,
+        "A2": 1465.97
+      },
+      "steady_off_mean_tok_s": 1462.66,
+      "steady_off_best_tok_s": 1465.97,
+      "steady_on_mean_tok_s": 1466.07,
+      "steady_delta_vs_mean_pct": 0.232,
+      "steady_delta_vs_best_pct": 0.006,
+      "steady_ci95_vs_mean_pct": [
+        -0.18,
+        1.346
+      ],
+      "cold_arm_tok_s": {
+        "A1": 1492.22,
+        "B1": 1493.11,
+        "B2": 1406.84,
+        "A2": 1490.48
+      },
+      "cold_off_mean_tok_s": 1491.35,
+      "cold_on_mean_tok_s": 1449.97,
+      "cold_delta_pct": -2.774,
+      "steady_ms_per_window": {
+        "A1": 20.845,
+        "B1": 20.914,
+        "B2": 20.899,
+        "A2": 20.892
+      },
+      "steady_passes_per_s": {
+        "A1": 47.972,
+        "B1": 47.816,
+        "B2": 47.85,
+        "A2": 47.866
+      },
+      "steady_dl": {
+        "A1": 1.9411,
+        "B1": 1.9411,
+        "B2": 1.9411,
+        "A2": 1.9411
+      },
+      "effective_cap": {
+        "A1": 40,
+        "B1": 40,
+        "B2": 40,
+        "A2": 40
+      },
+      "min_free_vram_mib": {
+        "A1": 72511.0,
+        "B1": 72477.0,
+        "B2": 72477.0,
+        "A2": 72511.0
+      },
+      "power_limit_w": {
+        "A1": 600.0,
+        "B1": 600.0,
+        "B2": 600.0,
+        "A2": 600.0
+      }
+    },
+    "c32": {
+      "steady_arm_median_tok_s": {
+        "A1": 1786.45,
+        "B1": 1786.07,
+        "B2": 1787.75,
+        "A2": 1784.95
+      },
+      "steady_off_mean_tok_s": 1785.7,
+      "steady_off_best_tok_s": 1786.45,
+      "steady_on_mean_tok_s": 1786.91,
+      "steady_delta_vs_mean_pct": 0.068,
+      "steady_delta_vs_best_pct": 0.026,
+      "steady_ci95_vs_mean_pct": [
+        -0.003,
+        0.068
+      ],
+      "cold_arm_tok_s": {
+        "A1": 1730.09,
+        "B1": 1731.88,
+        "B2": 1730.48,
+        "A2": 1731.83
+      },
+      "cold_off_mean_tok_s": 1730.96,
+      "cold_on_mean_tok_s": 1731.18,
+      "cold_delta_pct": 0.013,
+      "steady_ms_per_window": {
+        "A1": 20.963,
+        "B1": 20.991,
+        "B2": 20.948,
+        "A2": 20.99
+      },
+      "steady_passes_per_s": {
+        "A1": 47.703,
+        "B1": 47.64,
+        "B2": 47.738,
+        "A2": 47.642
+      },
+      "steady_dl": {
+        "A1": 1.1812,
+        "B1": 1.1812,
+        "B2": 1.1812,
+        "A2": 1.1812
+      },
+      "effective_cap": {
+        "A1": 40,
+        "B1": 40,
+        "B2": 40,
+        "A2": 40
+      },
+      "min_free_vram_mib": {
+        "A1": 69375.0,
+        "B1": 69375.0,
+        "B2": 69333.0,
+        "A2": 69375.0
+      },
+      "power_limit_w": {
+        "A1": 600.0,
+        "B1": 600.0,
+        "B2": 600.0,
+        "A2": 600.0
+      }
+    },
+    "c64": {
+      "steady_arm_median_tok_s": {
+        "A1": 2127.48,
+        "B1": 2128.49,
+        "B2": 2128.48,
+        "A2": 2127.03
+      },
+      "steady_off_mean_tok_s": 2127.26,
+      "steady_off_best_tok_s": 2127.48,
+      "steady_on_mean_tok_s": 2128.48,
+      "steady_delta_vs_mean_pct": 0.058,
+      "steady_delta_vs_best_pct": 0.047,
+      "steady_ci95_vs_mean_pct": [
+        0.058,
+        0.123
+      ],
+      "cold_arm_tok_s": {
+        "A1": 2106.13,
+        "B1": 2106.51,
+        "B2": 2108.61,
+        "A2": 2106.43
+      },
+      "cold_off_mean_tok_s": 2106.28,
+      "cold_on_mean_tok_s": 2107.56,
+      "cold_delta_pct": 0.061,
+      "steady_ms_per_window": {
+        "A1": 30.083,
+        "B1": 30.068,
+        "B2": 30.068,
+        "A2": 30.089
+      },
+      "steady_passes_per_s": {
+        "A1": 33.242,
+        "B1": 33.258,
+        "B2": 33.257,
+        "A2": 33.235
+      },
+      "steady_dl": {
+        "A1": 1.0,
+        "B1": 1.0,
+        "B2": 1.0,
+        "A2": 1.0
+      },
+      "effective_cap": {
+        "A1": 64,
+        "B1": 64,
+        "B2": 64,
+        "A2": 64
+      },
+      "min_free_vram_mib": {
+        "A1": 62971.0,
+        "B1": 62971.0,
+        "B2": 62971.0,
+        "A2": 62971.0
+      },
+      "power_limit_w": {
+        "A1": 600.0,
+        "B1": 600.0,
+        "B2": 600.0,
+        "A2": 600.0
+      }
+    }
+  }
+}

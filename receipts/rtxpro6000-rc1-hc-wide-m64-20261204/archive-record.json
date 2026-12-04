@@ -1,0 +1,22 @@
+{
+  "id": "basalt-pro6000-rc1-hc-wide-m64-item115",
+  "date": "2026-12-04",
+  "hardware": "thinkstation-rtx6000",
+  "sm_arch": "sm_120",
+  "engine": "basalt",
+  "model": "Qwen4-35B-A3B",
+  "model_arch": "qwen4exp",
+  "quant": "NVFP4",
+  "bottleneck_class": "launch_overhead",
+  "lever": "kernel_tiling_layout",
+  "knob": "Private basalt-lab exp/qwen4-rc1-hc-wide-m64 44149cfdf3a7714c7334d9c3f154d2239ddce0d8 replaces A3B width >8 tiled RC1 HC launch chains with one CTA work-queue kernel that reuses staged HC down/up/router weights across eight-row groups.",
+  "baseline": "RC1 4e74c440, official fully resident #1263 pack, int8 KV, cold 8,192-token inputs. plain-c8 1,089.31 tok/s, plain-c16 1,446.98 tok/s, plain-c32 1,815.12 tok/s, plain-c64 2,052.17 tok/s, df2-c1 537.77 tok/s, df2-c4 878.97 tok/s, df2-c8 1,111.99 tok/s, df2-c16 1,481.92 tok/s, df2-c32 1,822.70 tok/s, df2-c64 2,083.21 tok/s.",
+  "candidate": "plain-c8 1,087.48 tok/s, plain-c16 1,431.17 tok/s, plain-c32 1,855.96 tok/s, plain-c64 2,136.71 tok/s, df2-c1 536.83 tok/s, df2-c4 879.49 tok/s, df2-c8 1,114.77 tok/s, df2-c16 1,466.58 tok/s, df2-c32 1,862.24 tok/s, df2-c64 2,157.70 tok/s.",
+  "delta": "plain-c8 -0.17%, plain-c16 -1.09%, plain-c32 +2.25%, plain-c64 +4.12%, df2-c1 -0.17%, df2-c4 +0.06%, df2-c8 +0.25%, df2-c16 -1.03%, df2-c32 +2.17%, df2-c64 +3.58%. Protected cells with a statistically resolved slowdown were df2-c1.",
+  "verdict": "REJECT",
+  "mechanistic_why": "Matched plain c=64 Nsight graphs reduced HC nodes 648 to 81 and summed HC kernel time -48.51%. Summed GPU kernel time changed -12.61%.",
+  "reusable_rule": "Gate A3B wide HC changes against matched real batch widths and a genuinely drafted verify window. Keep the narrow path and compare per-replay HC node counts with stock-clock ABBA throughput.",
+  "evidence_ref": "Maxrio9/qwen4-nvfp4-recipes receipts/rtxpro6000-rc1-hc-wide-m64-20261204/RESULTS.md",
+  "quality_impact": "Exact greedy token IDs 23808/23808 including c=16 active DFlash2. Native wide HC outputs were bitwise exact in 48 cases.",
+  "notes": "Equal collaborators are Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)."
+}
