@@ -1,0 +1,594 @@
+{
+  "A1_fp16": {
+    "kv": "fp16",
+    "max_running": 8,
+    "start": "2026-12-04T12:28:08.834196+00:00",
+    "needle": {
+      "65536": {
+        "prompt_tokens": 64435,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 6945679\namber lynx: 6950786\ncobalt marten: 5385085\nivory falcon: 1323650\njade otter: 2593605\nsaffron ibis: 1879464",
+        "wall_s": 3.06,
+        "peak_vram_mib": 22850,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      },
+      "131072": {
+        "prompt_tokens": 129527,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 4554490\namber lynx: 7496810\ncobalt marten: 4217048\nivory falcon: 6631759\njade otter: 3018699\nsaffron ibis: 5395913",
+        "wall_s": 6.34,
+        "peak_vram_mib": 24210,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      }
+    },
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 24042,
+      "peak_vram_mib_receipt": 21612,
+      "c1": {
+        "e2e": 297.39,
+        "decode": 434.77,
+        "agg_decode": 434.77,
+        "prefill": 19530.9,
+        "ttft_s": 0.42,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c4": {
+        "e2e": 464.87,
+        "decode": 900.56,
+        "agg_decode": 533.26,
+        "prefill": 5007.4,
+        "ttft_s": 1.639,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c8": {
+        "e2e": 533.57,
+        "decode": 1169.44,
+        "agg_decode": 574.8,
+        "prefill": 2524.0,
+        "ttft_s": 3.252,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 24054,
+      "peak_vram_mib_receipt": 22526,
+      "c1": {
+        "e2e": 98.67,
+        "decode": 421.8,
+        "agg_decode": 421.8,
+        "prefill": 21118.3,
+        "ttft_s": 3.103,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "B1_int8": {
+    "kv": "int8",
+    "max_running": 8,
+    "start": "2026-12-04T12:31:26.040175+00:00",
+    "needle": {
+      "65536": {
+        "prompt_tokens": 64435,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 6945679\namber lynx: 6950786\ncobalt marten: 5385085\nivory falcon: 1323650\njade otter: 2593605\nsaffron ibis: 1879464",
+        "wall_s": 3.36,
+        "peak_vram_mib": 22272,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      },
+      "131072": {
+        "prompt_tokens": 129527,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 4554490\namber lynx: 7496810\ncobalt marten: 4217048\nivory falcon: 6631759\njade otter: 3018699\nsaffron ibis: 5395913",
+        "wall_s": 6.27,
+        "peak_vram_mib": 23006,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      }
+    },
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 23130,
+      "peak_vram_mib_receipt": 21598,
+      "c1": {
+        "e2e": 314.56,
+        "decode": 471.47,
+        "agg_decode": 471.47,
+        "prefill": 20032.0,
+        "ttft_s": 0.41,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c4": {
+        "e2e": 469.9,
+        "decode": 899.64,
+        "agg_decode": 535.36,
+        "prefill": 5119.4,
+        "ttft_s": 1.603,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c8": {
+        "e2e": 539.3,
+        "decode": 1178.29,
+        "agg_decode": 578.89,
+        "prefill": 2578.0,
+        "ttft_s": 3.184,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 22964,
+      "peak_vram_mib_receipt": 22092,
+      "c1": {
+        "e2e": 99.83,
+        "decode": 457.29,
+        "agg_decode": 457.29,
+        "prefill": 20906.8,
+        "ttft_s": 3.134,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "C_k8v5": {
+    "kv": "k8v5",
+    "max_running": 1,
+    "start": "2026-12-04T12:34:22.869294+00:00",
+    "needle": {
+      "65536": {
+        "prompt_tokens": 64435,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 6945679\namber lynx: 6950786\ncobalt marten: 5385085\nivory falcon: 1323650\njade otter: 2593605\nsaffron ibis: 1879464",
+        "wall_s": 4.09,
+        "peak_vram_mib": 21902,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      },
+      "131072": {
+        "prompt_tokens": 129527,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 4554490\namber lynx: 7496810\ncobalt marten: 4217048\nivory falcon: 6631759\njade otter: 3018699\nsaffron ibis: 5395913",
+        "wall_s": 7.57,
+        "peak_vram_mib": 22574,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      }
+    },
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 21346,
+      "peak_vram_mib_receipt": 21190,
+      "c1": {
+        "e2e": 272.22,
+        "decode": 400.41,
+        "agg_decode": 400.41,
+        "prefill": 17402.6,
+        "ttft_s": 0.472,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 21970,
+      "peak_vram_mib_receipt": 21190,
+      "c1": {
+        "e2e": 82.88,
+        "decode": 384.84,
+        "agg_decode": 384.84,
+        "prefill": 17350.6,
+        "ttft_s": 3.777,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "D_k8v4": {
+    "kv": "k8v4",
+    "max_running": 1,
+    "start": "2026-12-04T12:36:08.643122+00:00",
+    "needle": {
+      "65536": {
+        "prompt_tokens": 64435,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 6945679\namber lynx: 6950786\ncobalt marten: 5385085\nivory falcon: 1323650\njade otter: 2593605\nsaffron ibis: 1879464",
+        "wall_s": 3.99,
+        "peak_vram_mib": 21834,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      },
+      "131072": {
+        "prompt_tokens": 129527,
+        "completion_tokens": 83,
+        "correct": 6,
+        "n": 6,
+        "hits": {
+          "crimson heron": true,
+          "amber lynx": true,
+          "cobalt marten": true,
+          "ivory falcon": true,
+          "jade otter": true,
+          "saffron ibis": true
+        },
+        "answer": "crimson heron: 4554490\namber lynx: 7496810\ncobalt marten: 4217048\nivory falcon: 6631759\njade otter: 3018699\nsaffron ibis: 5395913",
+        "wall_s": 7.4,
+        "peak_vram_mib": 22438,
+        "prefill_tok_s": null,
+        "decode_tok_s": null,
+        "engine_line": null
+      }
+    },
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 21344,
+      "peak_vram_mib_receipt": 21192,
+      "c1": {
+        "e2e": 263.91,
+        "decode": 383.0,
+        "agg_decode": 383.0,
+        "prefill": 17631.6,
+        "ttft_s": 0.466,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 21898,
+      "peak_vram_mib_receipt": 21192,
+      "c1": {
+        "e2e": 84.47,
+        "decode": 379.1,
+        "agg_decode": 379.1,
+        "prefill": 17869.5,
+        "ttft_s": 3.667,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "B2_int8": {
+    "kv": "int8",
+    "max_running": 8,
+    "start": "2026-12-04T12:37:52.692365+00:00",
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 23122,
+      "peak_vram_mib_receipt": 21598,
+      "c1": {
+        "e2e": 304.48,
+        "decode": 449.85,
+        "agg_decode": 449.85,
+        "prefill": 19856.4,
+        "ttft_s": 0.413,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c4": {
+        "e2e": 470.33,
+        "decode": 891.71,
+        "agg_decode": 534.42,
+        "prefill": 5386.4,
+        "ttft_s": 1.54,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c8": {
+        "e2e": 545.99,
+        "decode": 1191.73,
+        "agg_decode": 586.66,
+        "prefill": 2588.2,
+        "ttft_s": 3.171,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 22360,
+      "peak_vram_mib_receipt": 21488,
+      "c1": {
+        "e2e": 98.15,
+        "decode": 437.31,
+        "agg_decode": 437.31,
+        "prefill": 20922.4,
+        "ttft_s": 3.132,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "A2_fp16": {
+    "kv": "fp16",
+    "max_running": 8,
+    "start": "2026-12-04T12:40:37.962266+00:00",
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 24042,
+      "peak_vram_mib_receipt": 21640,
+      "c1": {
+        "e2e": 301.43,
+        "decode": 439.9,
+        "agg_decode": 439.9,
+        "prefill": 19590.3,
+        "ttft_s": 0.419,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c4": {
+        "e2e": 462.17,
+        "decode": 897.73,
+        "agg_decode": 529.29,
+        "prefill": 5019.8,
+        "ttft_s": 1.635,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      },
+      "c8": {
+        "e2e": 530.84,
+        "decode": 1156.93,
+        "agg_decode": 569.66,
+        "prefill": 2529.1,
+        "ttft_s": 3.246,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 22994,
+      "peak_vram_mib_receipt": 21704,
+      "c1": {
+        "e2e": 99.5,
+        "decode": 439.55,
+        "agg_decode": 439.55,
+        "prefill": 21076.0,
+        "ttft_s": 3.109,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "C2_k8v5_mr8": {
+    "kv": "k8v5",
+    "max_running": 8,
+    "start": "2026-12-04T12:47:07.301313+00:00",
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 21724,
+      "peak_vram_mib_receipt": 21522,
+      "c1": {
+        "e2e": 262.27,
+        "decode": 383.28,
+        "agg_decode": 383.28,
+        "prefill": 17019.5,
+        "ttft_s": 0.482,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 22918,
+      "peak_vram_mib_receipt": 22126,
+      "c1": {
+        "e2e": 84.14,
+        "decode": 383.45,
+        "agg_decode": 383.45,
+        "prefill": 17612.4,
+        "ttft_s": 3.721,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  },
+  "D2_k8v4_mr8": {
+    "kv": "k8v4",
+    "max_running": 8,
+    "start": "2026-12-04T12:48:41.951952+00:00",
+    "speed8k": {
+      "peak_vram_mib_nvsmi": 21710,
+      "peak_vram_mib_receipt": 21516,
+      "c1": {
+        "e2e": 270.85,
+        "decode": 398.19,
+        "agg_decode": 398.19,
+        "prefill": 17302.7,
+        "ttft_s": 0.474,
+        "valid": true,
+        "prompt_tokens": [
+          8208,
+          8198,
+          8219
+        ]
+      }
+    },
+    "speed64k": {
+      "peak_vram_mib_nvsmi": 22784,
+      "peak_vram_mib_receipt": 22060,
+      "c1": {
+        "e2e": 85.61,
+        "decode": 397.36,
+        "agg_decode": 397.36,
+        "prefill": 17873.0,
+        "ttft_s": 3.666,
+        "valid": true,
+        "prompt_tokens": [
+          65503,
+          65547,
+          65514
+        ]
+      }
+    },
+    "done": true
+  }
+}
