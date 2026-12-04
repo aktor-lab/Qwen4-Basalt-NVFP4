@@ -13,9 +13,9 @@ Reproducible, stock-clock, bit-exact greedy parity-verified recipes for serving 
 | Hardware Tier | Supported GPUs / Platforms | Public `Maxrio9/basalt` Branch | `tools/start.sh` Tier | Recommended Setup |
 |---|---|---|---|---|
 | **16 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5060 Ti 16 GB, RTX 5070 Ti 16 GB, RTX 5080 16 GB | [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) (`9e738488`) | `--tier 16gb` | `--mmap-experts --ple-io direct --kv int8 --kv-resident 0`, built-in MTP (`--spec 8`), `128K+` context |
-| **24–32 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5090 32 GB, RTX PRO 4000 / 4500 / 5000 Blackwell | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) (`8e28b41e`) | `--tier 32gb-5090` or `--tier 32gb-pro4500` | All `10,240/10,240` experts resident + DFlash2 (`--ple-io direct --kv int8`), up to **512K** context on 32 GB |
+| **24–32 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX 5090 32 GB, RTX PRO 4000 / 4500 / 5000 Blackwell | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) (`40b56029`) | `--tier 32gb-5090` or `--tier 32gb-pro4500` | All `10,240/10,240` experts resident + DFlash2 (`--ple-io direct --kv int8`), **609.60 tok/s** 8K `c=1`, up to **512K** context on 32 GB |
 | **48–96 GB Blackwell (`sm_120`, Linux & Windows x64)** | RTX PRO 6000 Blackwell 96 GB | [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) (`66b9a36b`) | `--tier 96gb` | Full residency + RAM PLE (`--ple-io ram --kv fp16`) + DFlash2, high concurrency (`c=8`) |
-| **Unified-Memory Arm64 & Windows-on-Arm (`sm_121`)** | NVIDIA DGX Spark GB10 121 GiB; RTX Spark / N1X laptops (source build) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) (`00ca40e3`) | `--tier spark` | Zero-copy `--ple-io mapped` + full-graph DFlash2, `128K+` context at `<=44 W` |
+| **Unified-Memory Arm64 & Windows-on-Arm (`sm_121`)** | NVIDIA DGX Spark GB10 121 GiB; RTX Spark / N1X laptops (source build) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) (`40b56029`) | `--tier spark` | Zero-copy `--ple-io mapped` + full-graph DFlash2 (`--exp q80p_2048=1`), **100.77 tok/s** solo / **97.51 tok/s** balanced, `128K+` context at `<=44 W` |
 | **Multi-GPU Blackwell** | 2+ Blackwell GPUs (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) | Add `-- --gpu 0,1 --gpu-mode peer` | Peer expert tiering across multiple GPUs |
 
 > [!IMPORTANT]
@@ -160,14 +160,19 @@ curl -s http://127.0.0.1:8080/v1/chat/completions \
 
 ## Verified 5-Card Benchmark Summary (Stock Clocks, Bit-Exact Greedy Parity)
 
-All results below are measured on **stock factory clocks** (`0 MHz` OC offsets), cold engine launches, exact token-ID prompt depths, `--prompt-cache 0`, `--answer-room 0` (HTTP), and **100% bit-exact greedy token-ID parity** against pinned control `9e738488`.
+> [!TIP]
+> **Latest `#1263` Rebase Breakthroughs (`40b56029` — Lasse `Maxrio9` / `@lasse_ai` & Niklas Lenz `Nipale-ai` / `@niklaslenz_ai`):**
+> - **RTX 5090 32 GB (`qwen4-nvfp4` @ `40b56029`):** **609.60 tok/s** `c=1` 8K DFlash2 (`+43.4%` vs prior `425.21`), **474.61 tok/s** `c=4` agg (`+18.2%`), **525.50 tok/s** `c=8` agg (`+21.1%`) with `1024/1024` spec 0 & spec 8 bit-exact parity vs upstream `#1263` (`af7153c7`).
+> - **DGX Spark GB10 121 GiB (`qwen4-nvfp4-gb10` @ `40b56029`):** **100.77 tok/s** `c=1` 8K DFlash2 solo (`--exp q80p_2048=1,a3b_down_stream_min=1000000`), **97.51 tok/s** balanced default (`+13.5%`, `--exp q80p_2048=1`), **90.95 tok/s** `c=4` agg (`+10.8%`), **102.86 tok/s** `c=8` agg (`+10.7%`) with `1536/1536 (3x512)` bit-exact parity vs upstream `#1263` (`af7153c7`).
+
+All results below are measured on **stock factory clocks** (`0 MHz` OC offsets), cold engine launches, exact token-ID prompt depths, `--prompt-cache 0`, `--answer-room 0` (HTTP), and **100% bit-exact greedy token-ID parity** (against upstream `#1263` `af7153c7` for `#1263` rebase builds `40b56029`, and against pinned control `9e738488` for pre-rebase builds).
 
 | GPU Tier | VRAM / Arch | Public Engine Branch / Commit | Speculative Mode & Placement | 8K `c=1` Decode | 8K `c=4` / `c=8` Agg | Long-Context `c=1` | Peak Memory | Parity & Receipt |
 |---|---|---|---|---:|---:|---|---:|---|
-| **RTX 5090 32 GB** | 32 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`8e28b41e`](https://github.com/Maxrio9/basalt/commit/8e28b41efd3ec84ef41bb6021ce8e6968640b859)) | DFlash2 (`df2_max_t=8,df2_solo_policy=0`), `10,240/10,240` resident, `--kv int8`, `--ple-io ram` / `direct` | **428.55 tok/s** (`ram+int8`) · **426.25 tok/s** (`direct+int8`, `1.737x` vs plain `245.37`) · **810.04 tok/s** native structured | **402.20** (`c=4`) / **434.67** (`c=8`) tok/s | **64K:** `425.48` (`c=1`) / `393.72` (`max_running=4`) · **512K:** `335.41 tok/s` (`1.547x` vs plain `216.85`) | 21.3 GiB (8K) · 26.5 GiB (512K) | 18/18 `512/512` bit-exact · [Receipt](receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md) |
+| **RTX 5090 32 GB** | 32 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`40b56029`](https://github.com/Maxrio9/basalt/commit/40b560297b5a9730c86497d266a8801aacdb2d17)) | DFlash2 (`df2_max_t=8,df2_solo_policy=0`), `10,240/10,240` resident, `--kv int8`, `--ple-io direct` | **609.60 tok/s** (`+43.4%` vs prior `425.21`: `572.72` code / `532.79` prose / `723.29` struct) | **474.61** (`c=4`, `+18.2%`) / **525.50** (`c=8`, `+21.1%`) tok/s | **64K:** `425.48` · **512K:** `335.41 tok/s` *(Wave-4 receipt)* | 20.9 GiB (8K) · 26.5 GiB (512K) | `1024/1024` spec 0 & spec 8 bit-exact vs `#1263` (`af7153c7`) · [Receipt](receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md) |
 | **RTX PRO 6000 96 GB** | 96 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) ([`66b9a36b`](https://github.com/Maxrio9/basalt/commit/66b9a36b0a99a67eab892b5ebb6312f1de739c0c)) | DFlash2 (`df2_max_t=8`), `10,240/10,240` resident, `--kv fp16`, `--ple-io ram` | **387.86 tok/s** (`342.65` code / `427.25–428.72` prose / `393.69` struct; prefill `19,741 tok/s`) | **428.7** (`c=4`) / **476.48–478.33** (`c=8`) tok/s | Full 96 GB headroom (`21.7 GiB` peak at 8K) | 21.7 GiB (8K) | 6/6 control + same-bin bit-exact · [Receipt](receipts/rtxpro6000-wave3-20261204/RESULTS.md) |
 | **RTX PRO 4500 32 GB** | 32 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`8e28b41e`](https://github.com/Maxrio9/basalt/commit/8e28b41efd3ec84ef41bb6021ce8e6968640b859)) | DFlash2 (`df2_max_t=8`/`16`), `10,240/10,240` resident, `--kv int8`, `--ple-io direct` (`<=27 GiB` desktop cap) | **272.21 tok/s** (`t=16`) · **269.51 tok/s** (`t=8`) · **260.65 tok/s** (`+32.0%` vs MTP `197.40`) | **403.80 tok/s** (`c=4` decode, `t=8`, `+20.5%` vs plain `335.14`) | **32K:** `273.81 tok/s` (`c=1`, `+36.0%` vs MTP `201.30`) · `377.82 tok/s` (`c=4` decode) | 24.6 GiB (8K) · 26.3 GiB (32K `c=4`) | 100% bit-exact (`512/512` `c=1`/`c=4`, `384/384` 8K/32K) · [Receipt](receipts/rtx-pro-4500-dflash2-wave4-20261204/README.md) |
-| **DGX Spark GB10 121 GiB** | 121 GiB LPDDR5X (`sm_121`) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`00ca40e3`](https://github.com/Maxrio9/basalt/commit/00ca40e3284a2ac154be54e4372f59e453b245ce)) | Full-graph DFlash2, `10,240/10,240` resident, zero-copy `--ple-io mapped`, `df2_busy_slots=8` | **87.92 tok/s** mean (`--max-running 1`: `86.44` code / `91.75` prose / `85.58` struct, `+41.5%` vs plain `62.13`) · **84.33 tok/s** (`--max-running 8`) | **85.61** (`c=4`) / **100.24** (`c=8`) tok/s | **32K:** `91.77 tok/s` (`+48.5%` vs plain, `64.89 GiB` free) · **128K:** `79.89 tok/s` (`+35.2%`, `57.14 GiB` free) | `<=44.3 W` · `>=57.1 GiB` free | 6/6 bit-exact (`384/384`, `512/512`, `1,024/1,024`) · [Receipt](receipts/spark1-sm121-opt-20261204/RESULTS.md) |
+| **DGX Spark GB10 121 GiB** | 121 GiB LPDDR5X (`sm_121`) | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`40b56029`](https://github.com/Maxrio9/basalt/commit/40b560297b5a9730c86497d266a8801aacdb2d17)) | Full-graph DFlash2, `10,240/10,240` resident, zero-copy `--ple-io mapped`, `--exp q80p_2048=1` | **100.77 tok/s** solo (`a3b_down_stream_min=1000000`) · **97.51 tok/s** balanced (`+13.5%` vs prior `85.89`: `98.20` code / `94.88` prose / `99.44` struct) | **90.95** (`c=4`, `+10.8%`) / **102.86** (`c=8`, `+10.7%`) tok/s | **32K:** `91.77 tok/s` · **128K:** `79.89 tok/s` *(prior `sm_121` receipt)* | `<=44.3 W` · `>=57.1 GiB` free | `1536/1536 (3x512)` bit-exact vs `#1263` (`af7153c7`) · [Receipt](receipts/spark1-sm121-rebase-1263-20261204/RESULTS.md) |
 | **RTX 5060 Ti 16 GB** | 16 GB GDDR7 (`sm_120`) | [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) ([`9e738488`](https://github.com/Maxrio9/basalt/commit/9e73848824f1dee1f1fdd4bbc0feed39036e488d)) | Built-in **MTP (`--spec 8`)**, `--mmap-experts`, `--kv int8 --kv-resident 0`, `--ple-io direct`, `5,600–7,000` cached slots | **82.36–142.69 tok/s** MTP (`70.10–73.74` plain, `400`-tok cold runs) | **128.88–135.88 tok/s** (`c=4` MTP, `113.42–123.59` plain) | **32K:** `82.61–139.20 tok/s` (`c=1`), `115.94–133.60` (`c=4`) · **128K:** `103.12 tok/s` MTP (`64.50` plain) | `<=14.4 GiB` (`14,766 MiB` max) | `384/384` plain bit-exact · [Receipt](receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md) |
 
 > [!NOTE]
@@ -192,9 +197,9 @@ This work builds directly on the open-source ecosystem and would not exist witho
 - **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — NVFP4 ModelOpt checkpoint
 - **[`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)** — DFlash2 speculative drafter weights (`754 MiB`)
 - **Public engine fork ([`Maxrio9/basalt`](https://github.com/Maxrio9/basalt)):**
-  - [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`8e28b41e`](https://github.com/Maxrio9/basalt/commit/8e28b41efd3ec84ef41bb6021ce8e6968640b859)) — primary `sm_120` DFlash2 champion (RTX 5090 & RTX PRO 4500)
+  - [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`40b56029`](https://github.com/Maxrio9/basalt/commit/40b560297b5a9730c86497d266a8801aacdb2d17)) — primary `sm_120` `#1263` rebase DFlash2 champion (RTX 5090 & RTX PRO 4500)
   - [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) ([`66b9a36b`](https://github.com/Maxrio9/basalt/commit/66b9a36b0a99a67eab892b5ebb6312f1de739c0c)) — RTX PRO 6000 96 GB `fp16` champion
-  - [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`00ca40e3`](https://github.com/Maxrio9/basalt/commit/00ca40e3284a2ac154be54e4372f59e453b245ce)) — DGX Spark GB10 `sm_121` champion
+  - [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) ([`40b56029`](https://github.com/Maxrio9/basalt/commit/40b560297b5a9730c86497d266a8801aacdb2d17)) — DGX Spark GB10 `sm_121` `#1263` rebase champion
   - [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) ([`9e738488`](https://github.com/Maxrio9/basalt/commit/9e73848824f1dee1f1fdd4bbc0feed39036e488d)) — pinned parity control & 16 GB RTX 5060 Ti MTP recipe
 
 ---
@@ -203,7 +208,7 @@ This work builds directly on the open-source ecosystem and would not exist witho
 
 ### 1. RTX 5090 32 GB (`sm_120`)
 
-**8K / 64K unified low-VRAM (`direct + int8`, `426.25 tok/s` `c=1`, `434.22 tok/s` `c=8`):**
+**8K / 64K unified low-VRAM (`direct + int8`, `609.60 tok/s` `c=1`, `474.61 tok/s` `c=4`, `525.50 tok/s` `c=8`):**
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
 bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
@@ -214,7 +219,7 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --exp df2_max_t=8,df2_solo_policy=0 \
   --max-context 8704 --max-running 8 --prompt-cache 0
 ```
-*(Swap `--ple-io direct` to `--ple-io ram` for peak `428.55 tok/s` 8K `c=1`. For **512K** context on 32 GB at `335.41 tok/s` / `26.5 GiB` peak, set `--max-context 524288 --max-running 1 --kv-resident 0`.)*
+*(For **512K** context on 32 GB at `335.41 tok/s` / `26.5 GiB` peak, set `--max-context 524288 --max-running 1 --kv-resident 0`.)*
 
 ### 2. RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
@@ -246,7 +251,7 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
 
 ### 4. DGX Spark GB10 121 GiB (`sm_121`, `aarch64`)
 
-Uses zero-copy unified-memory PLE (`--ple-io mapped`) and full-graph DFlash2:
+Uses zero-copy unified-memory PLE (`--ple-io mapped`), full-graph DFlash2, and `--exp q80p_2048=1` (**97.51 tok/s** `c=1`, **90.95 tok/s** `c=4`, **102.86 tok/s** `c=8` balanced default):
 ```bash
 bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --host 127.0.0.1 --port 8080 \
@@ -254,9 +259,10 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --ple-io mapped --expert-cache 10240 --vram-elastic \
   --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 \
   --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
+  --exp q80p_2048=1 \
   --max-context 8704 --max-running 8
 ```
-*(Use `--max-running 1` for solo interactive `87.92 tok/s` mean; supports up to `131,072` context with `>= 57.1 GiB` host `MemAvailable`.)*
+*(For solo `c=1` peak **100.77 tok/s** at 8K, pass `--exp q80p_2048=1,a3b_down_stream_min=1000000` — or simply `--tier spark --max-running 1` in `tools/start.sh`. Supports up to `131,072` context with `>= 57.1 GiB` host `MemAvailable`.)*
 
 ### 5. RTX 5060 Ti 16 GB (`sm_120`)
 

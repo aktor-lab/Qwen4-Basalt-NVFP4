@@ -14,13 +14,13 @@
   "engine": {
     "repo_url": "https://github.com/Maxrio9/basalt.git",
     "release_tag": "qwen4-nvfp4",
-    "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+    "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
     "cmake_models": "qwen4exp",
     "cmake_targets": ["basalt", "basalt-probe", "basalt-plan"],
     "pins": {
       "qwen4-nvfp4": {
         "branch": "qwen4-nvfp4",
-        "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+        "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "cuda_cc": "120",
         "vram_tier": "24-48gb",
         "launcher_tiers": ["32gb-5090", "32gb-pro4500"],
@@ -38,7 +38,7 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "00ca40e3284a2ac154be54e4372f59e453b245ce",
+        "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": ["spark"],
@@ -90,19 +90,19 @@
       "rtx5090_32gb": {
         "card": "RTX 5090 32 GB",
         "branch": "qwen4-nvfp4",
-        "commit_sha": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
+        "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "clocks": "stock",
-        "c1_8k_dflash2_ram_int8_tok_s": 428.55,
-        "c1_8k_dflash2_direct_int8_tok_s": 426.25,
-        "native_structured_tok_s": 810.04,
-        "c4_8k_agg_tok_s": 402.20,
-        "c8_8k_agg_tok_s": 434.67,
+        "c1_8k_dflash2_direct_int8_tok_s": 609.60,
+        "c4_8k_agg_tok_s": 474.61,
+        "c8_8k_agg_tok_s": 525.50,
         "c1_64k_tok_s": 425.48,
         "c1_512k_tok_s": 335.41,
-        "peak_vram_gib_8k": 21.3,
+        "peak_vram_gib_8k": 20.9,
         "peak_vram_gib_512k": 26.5,
-        "greedy_parity": "18/18 512/512 bit-exact",
-        "receipt_path": "receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md"
+        "flags": "--ple-io direct --kv int8 --spec 8 --exp df2_max_t=8,df2_solo_policy=0",
+        "greedy_parity": "1024/1024 spec 0 & spec 8 bit-exact vs upstream #1263 (af7153c7)",
+        "receipt_path": "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md",
+        "long_context_receipt_path": "receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md"
       },
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
@@ -135,17 +135,21 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "00ca40e3284a2ac154be54e4372f59e453b245ce",
+        "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "clocks": "stock",
-        "c1_8k_dflash2_tok_s": 87.92,
+        "c1_8k_dflash2_solo_tok_s": 100.77,
+        "c1_8k_dflash2_tok_s": 97.51,
         "c1_32k_dflash2_tok_s": 91.77,
         "c1_128k_dflash2_tok_s": 79.89,
-        "c4_8k_agg_tok_s": 85.61,
-        "c8_8k_agg_tok_s": 100.24,
+        "c4_8k_agg_tok_s": 90.95,
+        "c8_8k_agg_tok_s": 102.86,
         "max_power_w": 44.3,
         "min_mem_available_gib": 57.14,
-        "greedy_parity": "6/6 bit-exact (384/384, 512/512, 1024/1024)",
-        "receipt_path": "receipts/spark1-sm121-opt-20261204/RESULTS.md"
+        "flags_balanced": "--ple-io mapped --spec 8 --exp q80p_2048=1",
+        "flags_solo": "--ple-io mapped --spec 8 --exp q80p_2048=1,a3b_down_stream_min=1000000",
+        "greedy_parity": "1536/1536 (3x512) bit-exact vs upstream #1263 (af7153c7)",
+        "receipt_path": "receipts/spark1-sm121-rebase-1263-20261204/RESULTS.md",
+        "long_context_receipt_path": "receipts/spark1-sm121-opt-20261204/RESULTS.md"
       },
       "rtx5060ti_16gb": {
         "card": "RTX 5060 Ti 16 GB",

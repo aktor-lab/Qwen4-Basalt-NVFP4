@@ -38,7 +38,7 @@ Tiers:
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (8K/64K/512K)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2, RAM PLE + FP16 KV
-  spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2
+  spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
 
 Options:
   --tier <name>          Hardware tier (required)
@@ -244,7 +244,14 @@ case "$MODE" in
                 ARGS+=(--exp "df2_max_t=8")
                 ;;
             spark)
-                # GB10 champion defaults: df2_full_graph=1, df2_busy_slots=8, df2_busy_window=1
+                # GB10 #1263 rebase champion (40b56029):
+                #   Balanced default (c=1..8): --exp q80p_2048=1 (97.51 c=1, 90.95 c=4, 102.86 c=8)
+                #   Solo c=1 peak (100.77 tok/s): --exp q80p_2048=1,a3b_down_stream_min=1000000
+                if (( MAX_RUNNING == 1 )); then
+                    ARGS+=(--exp "q80p_2048=1,a3b_down_stream_min=1000000")
+                else
+                    ARGS+=(--exp "q80p_2048=1")
+                fi
                 ;;
         esac
         ;;

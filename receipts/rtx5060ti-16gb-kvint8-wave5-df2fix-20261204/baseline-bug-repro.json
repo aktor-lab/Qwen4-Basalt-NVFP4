@@ -1,0 +1,33 @@
+{
+  "c4_df2_t16_completed": true,
+  "c4_df2_t16_err_tail": [
+    "basalt serve: elastic KV: 1024 -> 0 cells backed, the expert cache 5600 -> 5600 slots, in 0.5 ms",
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 355 ms (107.0 tok/s), 128 generated in 5454 ms (23.5 tok/s), drafts accepted 51 of 111, 0 checkpoints",
+    "basalt serve: decode expert cache hit rate: 54.7% (112531 hits / 205760 lookups)",
+    "basalt serve: elastic KV: 4096 -> 0 cells backed, the expert cache 5600 -> 5600 slots, in 1.0 ms",
+    "basalt crash: error: SIGSEGV in idle",
+    "/work/bins/wave5vram(+0xcb7a70) [0x5572ff6c4a70]",
+    "/lib/x86_64-linux-gnu/libc.so.6(+0x3fd70) [0x7f9356de5d70]",
+    "/lib/x86_64-linux-gnu/libc.so.6(+0xa03be) [0x7f9356e463be]",
+    "/lib/x86_64-linux-gnu/libc.so.6(__libc_free+0x180) [0x7f9356e49140]",
+    "/lib/x86_64-linux-gnu/libc.so.6(+0xa3251) [0x7f9356e49251]",
+    "/lib/x86_64-linux-gnu/libc.so.6(+0x92793) [0x7f9356e38793]",
+    "/lib/x86_64-linux-gnu/libc.so.6(__clone+0x40) [0x7f9356eb6370]"
+  ],
+  "solo_s0_e128_vs_e6300": {
+    "pass": false,
+    "first_diff": [
+      0,
+      1,
+      0
+    ]
+  },
+  "solo_df2t8_vs_s0_e6300": {
+    "pass": false,
+    "first_diff": [
+      3,
+      3,
+      1
+    ]
+  }
+}

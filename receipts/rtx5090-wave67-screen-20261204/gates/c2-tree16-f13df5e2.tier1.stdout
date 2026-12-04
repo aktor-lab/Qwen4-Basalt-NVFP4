@@ -1,0 +1,39 @@
+Traceback (most recent call last):
+  File "/home/lasse/qwen4-work/wave67-screen/fast_gate.py", line 436, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/lasse/qwen4-work/wave67-screen/fast_gate.py", line 414, in main
+    result = run_fast_gate(
+        candidate=args.candidate,
+    ...<13 lines>...
+        out_path=args.out,
+    )
+  File "/home/lasse/qwen4-work/wave67-screen/fast_gate.py", line 278, in run_fast_gate
+    stage2 = _run_parity()
+  File "/home/lasse/qwen4-work/wave67-screen/fast_gate.py", line 245, in _run_parity
+    res8 = _run_json_cmd(parity_cmd_spec8, timeout_s=eff_timeout)
+  File "/home/lasse/qwen4-work/wave67-screen/fast_gate.py", line 184, in _run_json_cmd
+    raise RuntimeError(f"command exited {proc.returncode}: {proc.stderr.strip() or proc.stdout.strip()}")
+RuntimeError: command exited 1: Traceback (most recent call last):
+  File "/home/lasse/qwen4-work/wave67-screen/cell67.py", line 66, in <module>
+    start=time.monotonic(); rows[name]=solo(name); rows[name]['elapsed_s']=time.monotonic()-start
+                                       ~~~~^^^^^^
+  File "/home/lasse/qwen4-work/wave67-screen/cell67.py", line 35, in solo
+    t=line()
+  File "/home/lasse/qwen4-work/wave67-screen/cell67.py", line 25, in line
+    if s.startswith(('ERR','BWAIT')): raise RuntimeError(s)
+                                      ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ERR verify: commit count out of range
+
+Traceback (most recent call last):
+  File "/home/lasse/qwen4-work/wave67-screen/parity_cmd.py", line 28, in <module>
+    subprocess.run([sys.executable, str(H / "cell67.py"), "--binary", a.binary, "--out", str(out), "--kind", kind,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    "--ctx", "8448", "--spec", str(a.spec), "--width", str(a.width)], cwd=L, env=env, check=True,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   stdout=subprocess.DEVNULL)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/lasse/qwen4-work/wave67-screen/cell67.py', '--binary', 'bins/w67/wave5-carbon2', '--out', '/home/lasse/qwen4-work/wave67-screen/trials/c2-tree16-f13df5e2-direct-int8-8-short', '--kind', 'short', '--ctx', '8448', '--spec', '8', '--width', '8']' returned non-zero exit status 1.

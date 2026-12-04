@@ -1,0 +1,574 @@
+{
+  "reference": {
+    "commit": "9e738488",
+    "short_prompts": [
+      "conv",
+      "struct",
+      "prose",
+      "code"
+    ],
+    "batch_prompts": [
+      "conv",
+      "struct",
+      "prose",
+      "code"
+    ],
+    "depth8k_prompts": [
+      "8192-code",
+      "8192-prose",
+      "8192-structured"
+    ]
+  },
+  "suites": {
+    "clean": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 227.07,
+            "struct": 226.79,
+            "prose": 227.15,
+            "code": 226.55
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 203.08,
+            "8192-prose": 221.61,
+            "8192-structured": 221.65
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 323.89,
+            "struct": 726.04,
+            "prose": 330.32,
+            "code": 380.5
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 296.71,
+            "8192-prose": 318.96,
+            "8192-structured": 452.94
+          }
+        }
+      },
+      "spec_16": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 326.03,
+            "struct": 735.21,
+            "prose": 332.38,
+            "code": 387.76
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "status": "NOT_RUN"
+        }
+      }
+    },
+    "stack1": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 241.78,
+            "struct": 241.87,
+            "prose": 241.97,
+            "code": 241.65
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 216.25,
+            "8192-prose": 235.94,
+            "8192-structured": 235.99
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 359.96,
+            "struct": 730.59,
+            "prose": 343.99,
+            "code": 417.07
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 350.88,
+            "8192-prose": 350.4,
+            "8192-structured": 578.14
+          }
+        }
+      }
+    },
+    "stack2": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 241.97,
+            "struct": 241.83,
+            "prose": 242.01,
+            "code": 241.92
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 206.79,
+            "8192-prose": 235.81,
+            "8192-structured": 235.77
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 360.66,
+            "struct": 759.64,
+            "prose": 348.68,
+            "code": 435.97
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 363.74,
+            "8192-prose": 366.76,
+            "8192-structured": 583.14
+          }
+        }
+      }
+    },
+    "stack3vram": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 243.76,
+            "struct": 243.44,
+            "prose": 243.76,
+            "code": 243.67
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 217.87,
+            "8192-prose": 237.48,
+            "8192-structured": 237.26
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 363.84,
+            "struct": 760.1,
+            "prose": 352.52,
+            "code": 431.85
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 365.51,
+            "8192-prose": 369.52,
+            "8192-structured": 587.43
+          }
+        }
+      }
+    },
+    "c2-b0": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 244.04,
+            "struct": 244.0,
+            "prose": 243.9,
+            "code": 243.62
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 218.47,
+            "8192-prose": 237.83,
+            "8192-structured": 237.87
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 383.23,
+            "struct": 789.64,
+            "prose": 371.55,
+            "code": 453.1
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 364.98,
+            "8192-prose": 387.06,
+            "8192-structured": 613.32
+          }
+        }
+      },
+      "spec_16": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 385.54,
+            "struct": 800.5,
+            "prose": 373.29,
+            "code": 457.8
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 380.39,
+            "8192-prose": 394.94,
+            "8192-structured": 637.77
+          }
+        }
+      }
+    },
+    "w7pk": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 242.24,
+            "struct": 242.1,
+            "prose": 241.87,
+            "code": 241.83
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 217.95,
+            "8192-prose": 235.94,
+            "8192-structured": 236.03
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 372.53,
+            "struct": 746.79,
+            "prose": 357.44,
+            "code": 428.38
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 377.58,
+            "8192-prose": 382.55,
+            "8192-structured": 609.52
+          }
+        }
+      }
+    },
+    "w7mc": {
+      "spec_0": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 243.72,
+            "struct": 243.62,
+            "prose": 243.67,
+            "code": 243.72
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 206.29,
+            "8192-prose": 236.64,
+            "8192-structured": 237.61
+          }
+        }
+      },
+      "spec_8": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 382.43,
+            "struct": 789.64,
+            "prose": 367.18,
+            "code": 458.62
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 379.48,
+            "8192-prose": 391.44,
+            "8192-structured": 617.76
+          }
+        }
+      },
+      "spec_16": {
+        "short": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {
+            "conv": 385.43,
+            "struct": 801.0,
+            "prose": 373.4,
+            "code": 458.29
+          }
+        },
+        "batch": {
+          "prompts_matched": "4/4",
+          "tokens_matched": "512/512",
+          "self0_matched": "4/4",
+          "pass": true,
+          "rates_tok_s": {}
+        },
+        "depth8k": {
+          "prompts_matched": "3/3",
+          "tokens_matched": "384/384",
+          "self0_matched": "3/3",
+          "pass": true,
+          "rates_tok_s": {
+            "8192-code": 285.52,
+            "8192-prose": 394.94,
+            "8192-structured": 636.82
+          }
+        }
+      }
+    }
+  }
+}

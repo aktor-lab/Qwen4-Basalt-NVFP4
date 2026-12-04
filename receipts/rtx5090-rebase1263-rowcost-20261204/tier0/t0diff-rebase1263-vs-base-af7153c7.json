@@ -1,0 +1,304 @@
+{
+ "compared_objects": [
+  "CMakeFiles/core.dir/src/core/device.cu.o",
+  "CMakeFiles/core.dir/src/core/pinned.cu.o",
+  "CMakeFiles/core.dir/src/core/region_copy.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/bf16_gemv.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/dense_ops.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/dequant_bf16.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/elementwise.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/exl3_kernels.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/expert_plan.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/gdn_commit.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/gdn_prompt.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/gdn_window.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/gqa_attn.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/iq_kernels.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/logprobs.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/mhc.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/mhc_plain.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/moe_ffn.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/native_bf16.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/native_mmvq.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/nvfp4_planes.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/q80_screen.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/quantize_act.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/route_tail_skip.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/router.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/row_norm.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/sampler.cu.o",
+  "CMakeFiles/kernels.dir/src/kernels/cuda/wait_abort.cu.o",
+  "CMakeFiles/kernels_tile.dir/src/kernels/cuda/moe_tile.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq1_m.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq1_s.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq2_s.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq2_xs.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq2_xxs.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq3_s.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq3_xxs.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq4_nl.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_iq4_xs.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_mxfp4.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_nvfp4.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q2_0.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q2_k.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q3_k.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q4_k.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q5_0.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q5_1.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q5_k.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q6_k.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/instances/mmq_q8_0.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/mmq_host.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/mmq/quantize.cu.o",
+  "CMakeFiles/mmq.dir/src/prefill/moe_mmq.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/cvec.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m0.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m1.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m0.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m1.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dense_tc.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dflash2_tap.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/fused_gdn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/fused_gr.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/gdn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/gr.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc8_gr.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc_fused.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/hc_fused_a3b.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_k8v5.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_q4.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_q8.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_stream.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/mid_chain.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/mid_chain_a3b.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gdn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gdn_preprocess.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gr_norm.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_gr_postops.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_moe.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_ple_postops.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_qsa.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_qsa_indexer.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_rope.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_router.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/ple.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q5k_head.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q6k_head.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q80_proxy.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/q80_vhead.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_dec_attn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_dec_fused.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_decode_attn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_mid.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_prompt_attn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_select.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_select_wide.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/rope.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/router_top10.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s2_expert_grouped.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s2_gemv_q8.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s_gemv.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/shared_expert.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/verify_kernels.cu.o",
+  "CMakeFiles/model_qwen4exp_moe_fused.dir/src/models/qwen4exp/prefill/moe_fused.cu.o",
+  "CMakeFiles/model_qwen4exp_moe_fused.dir/src/models/qwen4exp/prefill/moe_fused_iq.cu.o",
+  "CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/gemm.cu.o",
+  "CMakeFiles/model_qwen4exp_prefill.dir/src/models/qwen4exp/prefill/kernels.cu.o",
+  "CMakeFiles/prefill_fp4.dir/src/prefill/fp4_dense.cu.o",
+  "CMakeFiles/prefill_fp4.dir/src/prefill/moe_fp4.cu.o",
+  "CMakeFiles/window_gemm.dir/src/kernels/cuda/window_gemm.cu.o",
+  "CMakeFiles/window_gemm.dir/src/kernels/cuda/window_gemm_f8.cu.o",
+  "CMakeFiles/window_gemm.dir/src/kernels/cuda/window_gemm_nvfp4.cu.o",
+  "tools/vision/CMakeFiles/vision_cuda.dir/__/__/src/vision/encoder_cuda.cu.o",
+  "tools/vision/CMakeFiles/vision_cuda.dir/__/__/src/vision/vision_kernels.cu.o"
+ ],
+ "strict": {
+  "candidate_passed": false,
+  "candidate_violations": 818,
+  "control_passed": false,
+  "control_violations": 817
+ },
+ "smem": {
+  "candidate_max": 48128,
+  "control_max": 48128,
+  "limit": 101376,
+  "passed": true
+ },
+ "kernels": {
+  "candidate": 4023,
+  "control": 3988,
+  "new": 65,
+  "removed": 30
+ },
+ "new_kernels_with_spill_or_stack": [
+  {
+   "kernel": "_ZN6basalt7kernels45ANON_q80_vhead16q80p_rows_kernelILi64ELi4EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+   "spill": 16,
+   "stack": 8,
+   "smem": 4112,
+   "regs": 80
+  },
+  {
+   "kernel": "_ZN6basalt7kernels45ANON_q80_vhead16q80p_rows_kernelILi64ELi7EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+   "spill": 16,
+   "stack": 8,
+   "smem": 4112,
+   "regs": 80
+  },
+  {
+   "kernel": "_ZN6basalt7kernels45ANON_q80_vhead18q80p_screen_kernelILi64ELi4EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+   "spill": 8,
+   "stack": 8,
+   "smem": 12448,
+   "regs": 80
+  },
+  {
+   "kernel": "_ZN6basalt7kernels45ANON_q80_vhead18q80p_screen_kernelILi64ELi5EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+   "spill": 8,
+   "stack": 8,
+   "smem": 15552,
+   "regs": 80
+  },
+  {
+   "kernel": "_ZN6basalt7kernels45ANON_q80_vhead18q80p_screen_kernelILi80ELi8EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+   "spill": 16,
+   "stack": 8,
+   "smem": 31024,
+   "regs": 128
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels22native_gu_multi_kernelILi40ELb0ELi128EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPfSB_",
+   "spill": 0,
+   "stack": 8,
+   "smem": 0,
+   "regs": 64
+  }
+ ],
+ "worse_than_control": [
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi6ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 48,
+    "stack": 24,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi6ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 52,
+    "stack": 24,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi7ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi7ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi6ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 48,
+    "stack": 24,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi6ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 52,
+    "stack": 24,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi7ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi7ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4352,
+    "regs": 64
+   }
+  }
+ ],
+ "improved_vs_control": 8,
+ "differential_passed": false
+}

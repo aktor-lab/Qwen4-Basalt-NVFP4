@@ -1,0 +1,161 @@
+{
+ "compared_objects": [
+  "CMakeFiles/kernels.dir/src/kernels/cuda/iq_kernels.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m0.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m1.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m0.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m1.cu.o"
+ ],
+ "strict": {
+  "candidate_passed": false,
+  "candidate_violations": 361,
+  "control_passed": false,
+  "control_violations": 368
+ },
+ "smem": {
+  "candidate_max": 48128,
+  "control_max": 48128,
+  "limit": 101376,
+  "passed": true
+ },
+ "kernels": {
+  "candidate": 590,
+  "control": 583,
+  "new": 19,
+  "removed": 12
+ },
+ "new_kernels_with_spill_or_stack": [
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels22native_gu_multi_kernelILi40ELb0ELi128EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPfSB_",
+   "spill": 0,
+   "stack": 8,
+   "smem": 0,
+   "regs": 64
+  }
+ ],
+ "worse_than_control": [
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi6ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 48,
+    "stack": 24,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi6ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 52,
+    "stack": 24,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi7ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi7ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi6ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 48,
+    "stack": 24,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi6ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 52,
+    "stack": 24,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi7ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi7ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 8,
+    "smem": 4352,
+    "regs": 64
+   }
+  }
+ ],
+ "improved_vs_control": 8,
+ "differential_passed": false
+}

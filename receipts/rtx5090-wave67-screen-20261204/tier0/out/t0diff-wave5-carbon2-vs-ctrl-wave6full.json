@@ -1,0 +1,208 @@
+{
+ "compared_objects": [
+  "CMakeFiles/kernels.dir/src/kernels/cuda/iq_kernels.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m0.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q0_m1.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m0.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dec_moe_peer_q1_m1.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/dflash2_q4.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/fused_gr.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/kv_stream.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_ple_postops.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/native_qsa_indexer.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/ple.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_dec_attn.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_dec_fused.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_select.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/qsa_select_wide.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/s2_expert_grouped.cu.o",
+  "CMakeFiles/model_qwen4exp_kernels.dir/src/models/qwen4exp/kernels/verify_kernels.cu.o"
+ ],
+ "strict": {
+  "candidate_passed": false,
+  "candidate_violations": 398,
+  "control_passed": false,
+  "control_violations": 383
+ },
+ "smem": {
+  "candidate_max": 48128,
+  "control_max": 48128,
+  "limit": 101376,
+  "passed": true
+ },
+ "kernels": {
+  "candidate": 825,
+  "control": 820,
+  "new": 23,
+  "removed": 18
+ },
+ "new_kernels_with_spill_or_stack": [
+  {
+   "kernel": "_ZN6basalt7kernels38ANON_ple26ngram_gather_device_kernelEPKiS3_NS0_9PleConstsEPKhmiiPf",
+   "spill": 0,
+   "stack": 24,
+   "smem": 4,
+   "regs": 40
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_qsa_select24block_scores_tree_kernelILi128ELb0EEEvPKfS4_S4_S4_S4_S4_PKiS6_S6_lfffffffS6_NS0_7RopeTabEPf",
+   "spill": 0,
+   "stack": 32,
+   "smem": 4096,
+   "regs": 46
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_qsa_select24block_scores_tree_kernelILi128ELb1EEEvPKfS4_S4_S4_S4_S4_PKiS6_S6_lfffffffS6_NS0_7RopeTabEPf",
+   "spill": 0,
+   "stack": 32,
+   "smem": 4096,
+   "regs": 46
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_qsa_select24block_scores_tree_kernelILi256ELb0EEEvPKfS4_S4_S4_S4_S4_PKiS6_S6_lfffffffS6_NS0_7RopeTabEPf",
+   "spill": 0,
+   "stack": 32,
+   "smem": 8192,
+   "regs": 48
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_qsa_select24block_scores_tree_kernelILi256ELb1EEEvPKfS4_S4_S4_S4_S4_PKiS6_S6_lfffffffS6_NS0_7RopeTabEPf",
+   "spill": 32,
+   "stack": 48,
+   "smem": 8192,
+   "regs": 40
+  },
+  {
+   "kernel": "_ZN6basalt7kernels50ANON_verify_kernels30tree_compact_float_rows_kernelEPfliNS0_15TreeCompactPathE",
+   "spill": 0,
+   "stack": 72,
+   "smem": 0,
+   "regs": 40
+  }
+ ],
+ "worse_than_control": [
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi20ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi20ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 80
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 80
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi40ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 78
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels43ANON_dec_moe24native_down_multi_kernelILi40ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4320,
+    "regs": 77
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi20ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi20ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 80
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 80
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi40ELb0ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 16,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 78
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels46ANON_iq_kernels24native_down_multi_kernelILi40ELb1ELi0EEEvPKyPKiS6_S6_PK10block_q8_1NS0_18NativeExpertLayoutEPf",
+   "cand": {
+    "spill": 20,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 64
+   },
+   "ctrl": {
+    "spill": 0,
+    "stack": 16,
+    "smem": 4352,
+    "regs": 77
+   }
+  }
+ ],
+ "improved_vs_control": 8,
+ "differential_passed": false
+}

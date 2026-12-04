@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-04T09:30:00Z",
+  "updated_at": "2026-12-04T11:37:00Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -19,15 +19,16 @@
   "verified_cards": {
     "rtx_5090_32gb": {
       "public_branch": "qwen4-nvfp4",
-      "public_commit": "8e28b41efd3ec84ef41bb6021ce8e6968640b859",
-      "mode": "dflash2_int8_kv",
-      "c1_8k_tok_s": 428.55,
-      "c1_8k_direct_int8_tok_s": 426.25,
-      "c8_8k_agg_tok_s": 434.67,
+      "public_commit": "40b560297b5a9730c86497d266a8801aacdb2d17",
+      "mode": "dflash2_direct_int8_kv",
+      "c1_8k_tok_s": 609.60,
+      "c1_8k_direct_int8_tok_s": 609.60,
+      "c4_8k_agg_tok_s": 474.61,
+      "c8_8k_agg_tok_s": 525.50,
       "c1_64k_tok_s": 425.48,
       "c1_512k_tok_s": 335.41,
-      "parity": "18/18 (512/512 bit-exact greedy IDs)",
-      "receipt": "receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md"
+      "parity": "1024/1024 spec 0 & spec 8 bit-exact vs upstream #1263 (af7153c7)",
+      "receipt": "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md"
     },
     "rtx_pro_6000_96gb": {
       "public_branch": "qwen4-nvfp4-pro6000",
@@ -51,15 +52,16 @@
     },
     "dgx_spark_gb10_121gib": {
       "public_branch": "qwen4-nvfp4-gb10",
-      "public_commit": "00ca40e3284a2ac154be54e4372f59e453b245ce",
-      "mode": "dflash2_mapped_ple_full_graph",
-      "c1_8k_max_running_1_tok_s": 87.92,
-      "c1_8k_max_running_8_tok_s": 84.33,
-      "c8_8k_agg_tok_s": 100.24,
+      "public_commit": "40b560297b5a9730c86497d266a8801aacdb2d17",
+      "mode": "dflash2_mapped_ple_full_graph_q80p_2048",
+      "c1_8k_solo_tok_s": 100.77,
+      "c1_8k_balanced_tok_s": 97.51,
+      "c4_8k_agg_tok_s": 90.95,
+      "c8_8k_agg_tok_s": 102.86,
       "c1_32k_tok_s": 91.77,
       "c1_128k_tok_s": 79.89,
-      "parity": "6/6 bit-exact greedy IDs (384/384, 512/512, 1024/1024)",
-      "receipt": "receipts/spark1-sm121-opt-20261204/RESULTS.md"
+      "parity": "1536/1536 (3x512) bit-exact vs upstream #1263 (af7153c7)",
+      "receipt": "receipts/spark1-sm121-rebase-1263-20261204/RESULTS.md"
     },
     "rtx_5060_ti_16gb": {
       "public_branch": "qwen4-nvfp4-opt-candidates",

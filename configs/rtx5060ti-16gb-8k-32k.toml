@@ -1,6 +1,11 @@
-title = "Qwen4-35B-A3B RTX 5060 Ti 8K and 32K measured presets"
+title = "Qwen4-35B-A3B RTX 5060 Ti 16 GB Plain & MTP Verified Presets (--kv int8, Wave-5 + 6b8c080c)"
 authors = ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"]
-revision = "9e73848824f1dee1f1fdd4bbc0feed39036e488d"
+status = "verified"
+greedy_parity_passed = true
+branch = "fix/16gb-partial-residency-dflash2"
+base_revision = "388803c7029530dace56d63151691be317c611c8"
+revision = "6b8c080ce18bec4c1b0c9e0bc128169798a28b38"
+binary_sha256 = "8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1"
 model_sha256 = "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5"
 profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
 expert_profile = "profiles/qwen4exp-40x256.prof"
@@ -8,55 +13,80 @@ expert_profile = "profiles/qwen4exp-40x256.prof"
 [presets.ctx8192_c1_spec0]
 input_tokens = 8192
 streams = 1
-complete_runs = 8
+complete_runs = 6
 fully_repeated_panel = true
+mean_decode_tps = 71.51
+min_free_gpu_mib = 1397
 engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "0", "--kv", "int8", "--max-running", "1", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "7000", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
 [presets.ctx8192_c1_spec8]
 input_tokens = 8192
 streams = 1
 complete_runs = 6
-fully_repeated_panel = false
+fully_repeated_panel = true
+mean_decode_tps = 91.15
+min_free_gpu_mib = 1957
 engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6400", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
 [presets.ctx8192_c4_spec0]
 input_tokens = 8192
 streams = 4
-complete_runs = 6
+complete_runs = 8
 fully_repeated_panel = true
+mean_decode_tps = 118.46
+min_free_gpu_mib = 1171
 engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "0", "--kv", "int8", "--max-running", "4", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6800", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
 [presets.ctx8192_c4_spec8]
 input_tokens = 8192
 streams = 4
-complete_runs = 6
+complete_runs = 8
 fully_repeated_panel = true
-engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5600", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
+mean_decode_tps = 111.73
+min_free_gpu_mib = 2039
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6000", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
 [presets.ctx32768_c1_spec0]
 input_tokens = 32768
 streams = 1
 complete_runs = 6
 fully_repeated_panel = true
+mean_decode_tps = 72.24
+min_free_gpu_mib = 1125
 engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "0", "--kv", "int8", "--max-running", "1", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "7000", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
 [presets.ctx32768_c1_spec8]
 input_tokens = 32768
 streams = 1
 complete_runs = 6
-fully_repeated_panel = false
-engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6000", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
+fully_repeated_panel = true
+mean_decode_tps = 94.18
+min_free_gpu_mib = 1577
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6400", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
 [presets.ctx32768_c4_spec0]
 input_tokens = 32768
 streams = 4
-complete_runs = 6
+complete_runs = 8
 fully_repeated_panel = true
-engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "0", "--kv", "int8", "--max-running", "4", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6400", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
+mean_decode_tps = 100.79
+min_free_gpu_mib = 1125
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "0", "--kv", "int8", "--max-running", "4", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6200", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
 
-[presets.ctx32768_c4_spec8]
-input_tokens = 32768
-streams = 4
+[presets.ctx131072_c1_spec0]
+input_tokens = 131072
+streams = 1
 complete_runs = 6
 fully_repeated_panel = true
-engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "33280", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5600", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
+mean_decode_tps = 68.29
+min_free_gpu_mib = 1125
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "0", "--kv", "int8", "--max-running", "1", "--max-context", "131584", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6400", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
+
+[presets.ctx131072_c1_spec8]
+input_tokens = 131072
+streams = 1
+complete_runs = 8
+fully_repeated_panel = true
+mean_decode_tps = 88.76
+min_free_gpu_mib = 1309
+engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "131584", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "5800", "--pool-workers", "8", "--adapt-swaps", "0", "--prefill-cpu-share", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof"]
