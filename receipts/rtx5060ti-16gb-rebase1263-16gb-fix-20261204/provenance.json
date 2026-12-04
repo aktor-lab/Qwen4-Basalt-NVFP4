@@ -1,0 +1,27 @@
+{
+  "authors": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
+  "coauthor_trailer": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>",
+  "item": 36,
+  "status": "rejected_batch_parity",
+  "greedy_parity_passed": false,
+  "solo_parity_passed": true,
+  "batch_parity_passed": false,
+  "crash_arms_passed": true,
+  "speed_ab_run": false,
+  "queue_card": "queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json",
+  "lease_epoch": 2,
+  "gpu": {"host": "brain", "device_index": 0, "name": "NVIDIA GeForce RTX 5060 Ti", "architecture": "sm_120",
+          "gpu1_isolation": "CUDA_VISIBLE_DEVICES=0 + CDI nvidia.com/gpu=0, test ! -e /dev/nvidia1 in every container; Vault compute-app list identical before/after all 95 launches"},
+  "binaries": {
+    "candidate": {"repository": "Maxrio9/basalt-lab", "branch": "rebase/qwen4-1263-dflash2-16gb-fix", "revision": "19f107de15be41527ee2d235626d659bc42659ec", "sha256": "4ccd6691dd9db1e5ad59f6d1a883419e408c79a205576d83776397e7fc7e9760",
+                  "build": "qwen4-deb13-builder on omarchy-itxed CCD1 (cpuset 6-11,18-23, nice 15), CUDA 13.3, incremental in build-rebase1263; replaces ThinkStation CAS 1d3204a3 (manifest only, no binary; Ubuntu glibc 2.43)"},
+    "port_only": {"revision": "e79eee78115395dbb7b5f19942d50f267ca993df", "sha256": "fb57ed8a568fbdda73223645d69834a78d9e50b9984cf268fa0c2b8df043b909"},
+    "upstream_plus_1290": {"revision": "af7153c7a74427d1bcf4e1987166cdaafa551a76 + 19f107de diff (local, uncommitted)", "sha256": "04066aab2e8a995fa71196fb6afe0809aa7b88cb7aa901a041e2af22131ecaa1"},
+    "parity_baseline": {"revision": "af7153c7a74427d1bcf4e1987166cdaafa551a76", "sha256": "af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a"},
+    "champion": {"branch": "fix/16gb-partial-residency-dflash2", "fix_revision": "6b8c080ce18bec4c1b0c9e0bc128169798a28b38", "sha256": "8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1"}
+  },
+  "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (pre-#1263 pack)",
+  "settings": "--serve --gpu 0 --kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --expert-profile",
+  "guardrails": {"root_avail_min_bytes": 16465854464, "root_floor_bytes": 16000000000, "vault_changed_launches": 0, "launches": 95, "builds_on_nas_or_brain": 0},
+  "run_dir": "brain:/home/lasse/runs/basalt-16gb-r1263fix (tank/home)"
+}

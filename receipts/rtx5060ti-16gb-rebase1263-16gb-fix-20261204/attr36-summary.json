@@ -1,0 +1,424 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "bins": {
+    "base": "/work/bins/base-af7153c7",
+    "cand": "/work/bins/fix16gb-19f107de",
+    "champ": "/work/bins/champ-4849207c8c",
+    "b1290": "/work/bins/base-af7153c7-pr1290",
+    "port": "/work/bins/port-e79eee78"
+  },
+  "runs": {
+    "id-b1290-solo-s0-e128-det0-A": {
+      "tag": "id-b1290-solo-s0-e128-det0-A",
+      "bin": "b1290",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12399,
+      "root_avail_bytes": 16465854464,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-port-solo-s0-e128-det0-A": {
+      "tag": "id-port-solo-s0-e128-det0-A",
+      "bin": "port",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12399,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-solo-s0-e256-det0-A": {
+      "tag": "id-b1290-solo-s0-e256-det0-A",
+      "bin": "b1290",
+      "slots": 256,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12183,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-port-solo-s0-e256-det0-A": {
+      "tag": "id-port-solo-s0-e256-det0-A",
+      "bin": "port",
+      "slots": 256,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12183,
+      "root_avail_bytes": 16465854464,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-solo-s0-e6300-det0-A": {
+      "tag": "id-b1290-solo-s0-e6300-det0-A",
+      "bin": "b1290",
+      "slots": 6300,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2611,
+      "root_avail_bytes": 16465854464,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-port-solo-s0-e6300-det0-A": {
+      "tag": "id-port-solo-s0-e6300-det0-A",
+      "bin": "port",
+      "slots": 6300,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2611,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-solo-s0-e128-det0-B": {
+      "tag": "id-b1290-solo-s0-e128-det0-B",
+      "bin": "b1290",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12399,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-batch-s0-e128-det0-A": {
+      "tag": "id-b1290-batch-s0-e128-det0-A",
+      "bin": "b1290",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "min_free_mib": 12073,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt serve: elastic KV: 1024 -> 1024 cells backed, the expert cache 128 -> 128 slots, in 0.0 ms",
+        "basalt batch: slot 3 takes 54 tokens (copied in 0.0 ms)",
+        "basalt verify: captured the batch window for 4 rows (4.0 MiB)",
+        "",
+        "HARNESS-ABORT: ERR verify: batch commit: an illegal memory access was encountered",
+        ""
+      ]
+    },
+    "id-port-batch-s0-e128-det0-A": {
+      "tag": "id-port-batch-s0-e128-det0-A",
+      "bin": "port",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12065,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-batch-s0-e5600-det0-A": {
+      "tag": "id-b1290-batch-s0-e5600-det0-A",
+      "bin": "b1290",
+      "slots": 5600,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 3459,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-port-batch-s0-e5600-det0-A": {
+      "tag": "id-port-batch-s0-e5600-det0-A",
+      "bin": "port",
+      "slots": 5600,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 3459,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-solo-mtp8-e128-det0-A": {
+      "tag": "id-b1290-solo-mtp8-e128-det0-A",
+      "bin": "b1290",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11955,
+      "root_avail_bytes": 16465854464,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-b1290-solo-mtp8-e128-det0-B": {
+      "tag": "id-b1290-solo-mtp8-e128-det0-B",
+      "bin": "b1290",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11955,
+      "root_avail_bytes": 16465858560,
+      "vault_unchanged": true,
+      "err_tail": []
+    }
+  },
+  "comparisons": [
+    {
+      "name": "ATTR_solo_e128_s0_cand_vs_b1290",
+      "a": "id-b1290-solo-s0-e128-det0-A",
+      "b": "id-cand-solo-s0-e128-det0-A",
+      "matched": 9,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e128_s0_port_vs_base",
+      "a": "id-base-solo-s0-e128-det0-A",
+      "b": "id-port-solo-s0-e128-det0-A",
+      "matched": 9,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e128_s0_port_vs_cand",
+      "a": "id-port-solo-s0-e128-det0-A",
+      "b": "id-cand-solo-s0-e128-det0-A",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "ATTR_solo_e256_s0_cand_vs_b1290",
+      "a": "id-b1290-solo-s0-e256-det0-A",
+      "b": "id-cand-solo-s0-e256-det0-A",
+      "matched": 7,
+      "total": 384,
+      "first_diff": [
+        1,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e256_s0_port_vs_base",
+      "a": "id-base-solo-s0-e256-det0-A",
+      "b": "id-port-solo-s0-e256-det0-A",
+      "matched": 7,
+      "total": 384,
+      "first_diff": [
+        1,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e256_s0_port_vs_cand",
+      "a": "id-port-solo-s0-e256-det0-A",
+      "b": "id-cand-solo-s0-e256-det0-A",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "ATTR_solo_e6300_s0_cand_vs_b1290",
+      "a": "id-b1290-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-s0-e6300-det0-A",
+      "matched": 4,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e6300_s0_port_vs_base",
+      "a": "id-base-solo-s0-e6300-det0-A",
+      "b": "id-port-solo-s0-e6300-det0-A",
+      "matched": 4,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e6300_s0_port_vs_cand",
+      "a": "id-port-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-s0-e6300-det0-A",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "ATTR_solo_e128_s0_b1290_AA",
+      "a": "id-b1290-solo-s0-e128-det0-A",
+      "b": "id-b1290-solo-s0-e128-det0-B",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "ATTR_solo_e128_mtp8_b1290_AA",
+      "a": "id-b1290-solo-mtp8-e128-det0-A",
+      "b": "id-b1290-solo-mtp8-e128-det0-B",
+      "matched": 28,
+      "total": 384,
+      "first_diff": [
+        11,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_solo_e128_mtp8_vs_s0_b1290",
+      "a": "id-b1290-solo-s0-e128-det0-A",
+      "b": "id-b1290-solo-mtp8-e128-det0-A",
+      "matched": 17,
+      "total": 384,
+      "first_diff": [
+        0,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_batch_e128_s0_cand_vs_b1290",
+      "a": "id-b1290-batch-s0-e128-det0-A",
+      "b": "id-cand-batch-s0-e128-det0-A",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "ATTR_batch_e128_s0_port_vs_cand",
+      "a": "id-port-batch-s0-e128-det0-A",
+      "b": "id-cand-batch-s0-e128-det0-A",
+      "matched": 354,
+      "total": 512,
+      "first_diff": [
+        38,
+        null,
+        34,
+        null
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_batch_e5600_s0_cand_vs_b1290",
+      "a": "id-b1290-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-s0-e5600-det0-A",
+      "matched": 12,
+      "total": 512,
+      "first_diff": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "ATTR_batch_e5600_s0_port_vs_cand",
+      "a": "id-port-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-s0-e5600-det0-A",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    }
+  ]
+}

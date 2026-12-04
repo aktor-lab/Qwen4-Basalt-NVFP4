@@ -127,11 +127,15 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     )
 
     spark_solo = float(rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"])
-    spark_bal = float(rspark["c1_8k_dflash2_tok_s"])
+    spark_128k = rspark.get("c1_128k_dflash2_tok_s")
+    if spark_128k is not None:
+        spark_sub = f"DGX Spark · {float(spark_128k):.1f} @ 128K"
+    else:
+        spark_sub = f"DGX Spark · {float(rspark['c1_8k_dflash2_tok_s']):.1f} bal"
     card3 = StatCard(
         key="dgx_spark_gb10",
         headline=f"{spark_solo:.1f} tok/s",
-        subline=f"DGX Spark · {spark_bal:.1f} bal",
+        subline=spark_sub,
     )
 
     model = BannerModel(

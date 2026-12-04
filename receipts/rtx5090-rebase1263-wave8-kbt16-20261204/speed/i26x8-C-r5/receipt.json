@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-12-04T13:15:53.852032+00:00",
+  "host": "forge",
+  "engine": "bins/i26/w8hc",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtx5090",
+  "drafter": "spec8-df2_max_t=40,df2_solo_policy=0-direct-int8",
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 21478,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_stream_tok_s": 183.92,
+      "median_agg_tok_s": 540.46,
+      "median_ttft_s": 3.751,
+      "median_prefill_tok_s": 2183.8,
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 8,
+      "median_stream_tok_s": 174.21,
+      "median_agg_tok_s": 529.2,
+      "median_ttft_s": 3.744,
+      "median_prefill_tok_s": 2188.0,
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_stream_tok_s": 224.13,
+      "median_agg_tok_s": 578.37,
+      "median_ttft_s": 3.749,
+      "median_prefill_tok_s": 2185.3,
+      "valid": true,
+      "ceiling_pct": null
+    }
+  ]
+}

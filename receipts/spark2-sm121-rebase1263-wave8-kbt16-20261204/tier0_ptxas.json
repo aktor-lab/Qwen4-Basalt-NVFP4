@@ -1,0 +1,99 @@
+{
+  "toolchain": "Build cuda_13.0.r13.0/compiler.36424714_0",
+  "smem_cap_bytes": 101376,
+  "full_tree": {
+    "base_40b56029": {
+      "n_kernels": 4046,
+      "max_smem_bytes": 48128,
+      "max_stack_bytes": 688,
+      "n_spill_kernels": 266,
+      "spill_store_bytes": 37036,
+      "spill_load_bytes": 83128
+    },
+    "cand_6bd4e414": {
+      "n_kernels": 4059,
+      "max_smem_bytes": 48128,
+      "max_stack_bytes": 688,
+      "n_spill_kernels": 266,
+      "spill_store_bytes": 37036,
+      "spill_load_bytes": 83128
+    }
+  },
+  "modified_tus": {
+    "src/prefill/fp4_dense.cu": {
+      "base": {
+        "n_kernels": 9,
+        "max_smem_bytes": 0,
+        "max_stack_bytes": 0,
+        "n_spill_kernels": 0,
+        "spill_store_bytes": 0,
+        "spill_load_bytes": 0
+      },
+      "cand": {
+        "n_kernels": 22,
+        "max_smem_bytes": 0,
+        "max_stack_bytes": 0,
+        "n_spill_kernels": 0,
+        "spill_store_bytes": 0,
+        "spill_load_bytes": 0
+      },
+      "new_kernels": 18,
+      "removed_kernels": 5,
+      "cand_kernels_with_stack_or_spill_or_regression": {},
+      "pass": true
+    },
+    "src/models/qwen4exp/kernels/hc_fused.cu": {
+      "base": {
+        "n_kernels": 21,
+        "max_smem_bytes": 512,
+        "max_stack_bytes": 0,
+        "n_spill_kernels": 0,
+        "spill_store_bytes": 0,
+        "spill_load_bytes": 0
+      },
+      "cand": {
+        "n_kernels": 21,
+        "max_smem_bytes": 512,
+        "max_stack_bytes": 0,
+        "n_spill_kernels": 0,
+        "spill_store_bytes": 0,
+        "spill_load_bytes": 0
+      },
+      "new_kernels": 2,
+      "removed_kernels": 2,
+      "cand_kernels_with_stack_or_spill_or_regression": {},
+      "pass": true
+    },
+    "src/models/qwen4exp/kernels/hc_fused_a3b.cu": {
+      "base": {
+        "n_kernels": 18,
+        "max_smem_bytes": 512,
+        "max_stack_bytes": 0,
+        "n_spill_kernels": 0,
+        "spill_store_bytes": 0,
+        "spill_load_bytes": 0
+      },
+      "cand": {
+        "n_kernels": 18,
+        "max_smem_bytes": 512,
+        "max_stack_bytes": 0,
+        "n_spill_kernels": 0,
+        "spill_store_bytes": 0,
+        "spill_load_bytes": 0
+      },
+      "new_kernels": 2,
+      "removed_kernels": 2,
+      "cand_kernels_with_stack_or_spill_or_regression": {},
+      "pass": true
+    }
+  },
+  "full_tree_differential": {
+    "n_kernels": 13,
+    "max_smem_bytes": 0,
+    "max_stack_bytes": 0,
+    "n_spill_kernels": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0
+  },
+  "tier0_pass": true
+}

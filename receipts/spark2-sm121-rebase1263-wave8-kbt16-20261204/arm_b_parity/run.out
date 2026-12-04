@@ -1,0 +1,132 @@
+{
+  "tokens_per_request": 512,
+  "request_order": [
+    "conv",
+    "struct",
+    "prose",
+    "conv",
+    "struct"
+  ],
+  "extra_common": [
+    "--prompt-cache",
+    "0"
+  ],
+  "arms": {
+    "ref_40b56029_spec0_reset": {
+      "pass": true,
+      "conv_repeat_equal": true,
+      "struct_repeat_equal": true
+    },
+    "base_40b56029_det_dflash2_vs_spec0": {
+      "pass": true,
+      "matched": 2560,
+      "total": 2560,
+      "lengths_ref": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "lengths_cand": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "diffs": []
+    },
+    "cand_6bd4e414_det_dflash2_vs_base_det": {
+      "pass": true,
+      "matched": 2560,
+      "total": 2560,
+      "lengths_ref": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "lengths_cand": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "diffs": []
+    },
+    "cand_6bd4e414_det_dflash2_vs_spec0": {
+      "pass": true,
+      "matched": 2560,
+      "total": 2560,
+      "lengths_ref": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "lengths_cand": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "diffs": []
+    },
+    "cand_6bd4e414_det_dflash2_zero_slot_reset": {
+      "pass": true,
+      "conv_repeat_equal": true,
+      "struct_repeat_equal": true
+    },
+    "cand_6bd4e414_mapped_q80p_vs_base_mapped_q80p": {
+      "pass": true,
+      "matched": 2560,
+      "total": 2560,
+      "lengths_ref": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "lengths_cand": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "diffs": []
+    },
+    "cand_6bd4e414_mapped_q80p_vs_spec0": {
+      "pass": true,
+      "matched": 2560,
+      "total": 2560,
+      "lengths_ref": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "lengths_cand": [
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "diffs": []
+    },
+    "cand_6bd4e414_mapped_q80p_zero_slot_reset": {
+      "pass": true,
+      "conv_repeat_equal": true,
+      "struct_repeat_equal": true
+    }
+  },
+  "pass": true
+}

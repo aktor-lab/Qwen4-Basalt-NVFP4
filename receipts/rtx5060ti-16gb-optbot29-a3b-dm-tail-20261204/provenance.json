@@ -1,0 +1,25 @@
+{
+  "authors": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
+  "coauthor_trailer": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>",
+  "item": 46,
+  "queue_card": "queue/basalt-sm120/001-optbot29-a3b-dm-tail.json",
+  "lease_epoch": 3,
+  "status": "rejected_batch_parity",
+  "arm_a_passed": true,
+  "solo_parity_passed": true,
+  "batch_parity_passed": false,
+  "speed_abba_run": false,
+  "gpu": {"host": "brain", "device_index": 0, "name": "NVIDIA GeForce RTX 5060 Ti 16 GB", "architecture": "sm_120", "power_limit_w": 180.0,
+          "gpu1_isolation": "CUDA_VISIBLE_DEVICES=0 + CDI nvidia.com/gpu=0, test ! -e /dev/nvidia1 in every container; Vault compute-app list identical before/after all 15 launches"},
+  "binaries": {
+    "candidate": {"repository": "Maxrio9/basalt-lab", "branch": "rebase/qwen4-1263-a3b-1284-1290-1293-dm-tail", "revision": "e5a59abf41122a5f2e0b39e573872def449dec1e",
+                  "parent": "40b560297b5a9730c86497d266a8801aacdb2d17", "sha256": "0f716fe2e9a0ed9a58531b50950d8a0a1f15f303dac62b9a9337ec4b2bb80a87",
+                  "build": "ThinkStation CPU-only Tier-0 (CAS manifest: tier0_passed, ptxas_gate passed, max static SMEM 48128 B); GLIBC_2.38 max, runs in python:3.12-slim"},
+    "test": {"name": "dec_moe_parity", "sha256": "7cd52b4e31cba22a84d623362bb294b87dcf3923e31ac58cd7966c60213e6dc8"}
+  },
+  "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (brain:/home/lasse/runs/basalt5090/models, same pack as Items #12/#36)",
+  "drafters": {"mtp": "pack MTP (--drafter mtp)", "dflash2": "--dflash2 brain:/home/lasse/runs/basalt-16gb-dflash2/dflash2 (local NVFP4 DFlash2), df2_max_t=16,df2_solo_policy=0"},
+  "settings": "--serve --gpu 0 --expert-profile data/profiles/qwen4exp-40x256.prof (e5a59abf) --expert-cache 128 --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --kv-resident 0 --ple-io direct --suffix-draft 0 --prompt-cache 0 --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --max-context 8192; --exp host_moe_plan={1,0},a3b_down_stream_min=65; solo --deterministic-parity, batch c=4 --max-running 4 without it (the flag forces o.batch=0)",
+  "guardrails": {"root_avail_min_bytes": 16465854464, "root_floor_bytes": 16000000000, "vault_changed_launches": 0, "launches": 15, "builds_on_nas_or_brain": 0},
+  "run_dir": "brain:/home/lasse/runs/basalt-16gb-optbot29 (tank/home)"
+}

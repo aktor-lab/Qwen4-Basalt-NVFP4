@@ -1,0 +1,413 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "engine": "/cas/0f716fe2e9a0ed9a58531b50950d8a0a1f15f303dac62b9a9337ec4b2bb80a87/basalt",
+  "slots": "128",
+  "runs": {
+    "B-batch-s0-H-det0-A": {
+      "tag": "B-batch-s0-H-det0-A",
+      "mode": "batch",
+      "spec": "s0",
+      "plan": "H",
+      "det": 0,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 403520,
+      "decode_hits": 17294,
+      "decode_misses": 386226,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_active": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "batch window for 1 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 2453 ms (15.5 tok/s), 128 generated in 14373 ms (8.9 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1205 ms (81.3 tok/s), 128 generated in 14458 ms (8.9 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 396 ms (48.0 tok/s), 128 generated in 15079 ms (8.5 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1440 ms (38.2 tok/s), 128 generated in 23983 ms (5.3 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+      ],
+      "min_free_mib": 12065,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "B-batch-s0-H-det0-B": {
+      "tag": "B-batch-s0-H-det0-B",
+      "mode": "batch",
+      "spec": "s0",
+      "plan": "H",
+      "det": 0,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 348480,
+      "decode_hits": 15260,
+      "decode_misses": 333220,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_active": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "batch window for 1 rows",
+        "batch window for 2 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 1872 ms (20.3 tok/s), 128 generated in 18840 ms (6.8 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1455 ms (67.3 tok/s), 128 generated in 26756 ms (4.8 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 987 ms (19.3 tok/s), 128 generated in 26412 ms (4.8 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1306 ms (42.1 tok/s), 128 generated in 25129 ms (5.1 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+      ],
+      "min_free_mib": 12065,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "B-batch-s0-D-det0-A": {
+      "tag": "B-batch-s0-D-det0-A",
+      "mode": "batch",
+      "spec": "s0",
+      "plan": "D",
+      "det": 0,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 502720,
+      "decode_hits": 22452,
+      "decode_misses": 480268,
+      "dm_tail_off_reasons": [],
+      "dm_tail_active": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "batch window for 1 rows",
+        "batch window for 2 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 2542 ms (14.9 tok/s), 128 generated in 12374 ms (10.3 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1275 ms (76.9 tok/s), 128 generated in 13961 ms (9.2 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 504 ms (37.7 tok/s), 128 generated in 13722 ms (9.3 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 1276 ms (43.1 tok/s), 128 generated in 12591 ms (10.2 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+      ],
+      "min_free_mib": 12089,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "B-batch-mtp8-H-det0-A": {
+      "tag": "B-batch-mtp8-H-det0-A",
+      "mode": "batch",
+      "spec": "mtp8",
+      "plan": "H",
+      "det": 0,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 339840,
+      "decode_hits": 13978,
+      "decode_misses": 325862,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_active": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 2 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 986 ms (38.5 tok/s), 128 generated in 12841 ms (10.0 tok/s), drafts accepted 50 of 69, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1511 ms (64.9 tok/s), 128 generated in 24834 ms (5.2 tok/s), drafts accepted 69 of 82, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 343 ms (55.5 tok/s), 128 generated in 27493 ms (4.7 tok/s), drafts accepted 45 of 71, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 5608 ms (9.8 tok/s), 128 generated in 24851 ms (5.2 tok/s), drafts accepted 53 of 64, 0 checkpoints"
+      ],
+      "min_free_mib": 11633,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "B-batch-mtp8-D-det0-A": {
+      "tag": "B-batch-mtp8-D-det0-A",
+      "mode": "batch",
+      "spec": "mtp8",
+      "plan": "D",
+      "det": 0,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 477120,
+      "decode_hits": 20902,
+      "decode_misses": 456218,
+      "dm_tail_off_reasons": [],
+      "dm_tail_active": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 1 rows",
+        "batch window for 2 rows",
+        "batch window for 3 rows",
+        "batch window for 4 rows",
+        "batch window for 5 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows"
+      ],
+      "serve_lines": [
+        "prompt 38 tokens = 0 reused + 38 read in 2252 ms (16.9 tok/s), 128 generated in 13508 ms (9.5 tok/s), drafts accepted 44 of 60, 0 checkpoints",
+        "prompt 98 tokens = 0 reused + 98 read in 1232 ms (79.6 tok/s), 128 generated in 15314 ms (8.4 tok/s), drafts accepted 60 of 63, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 204 ms (93.1 tok/s), 128 generated in 16921 ms (7.6 tok/s), drafts accepted 41 of 61, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 537 ms (102.5 tok/s), 128 generated in 17827 ms (7.2 tok/s), drafts accepted 47 of 58, 0 checkpoints"
+      ],
+      "min_free_mib": 11671,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "B-batch-df2t16-H-det0-A": {
+      "tag": "B-batch-df2t16-H-det0-A",
+      "mode": "batch",
+      "spec": "df2t16",
+      "plan": "H",
+      "det": 0,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 751040,
+      "decode_hits": 31950,
+      "decode_misses": 719090,
+      "dm_tail_off_reasons": [
+        "host planning requested"
+      ],
+      "dm_tail_active": false,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 10 rows",
+        "batch window for 11 rows",
+        "batch window for 12 rows",
+        "batch window for 13 rows",
+        "batch window for 14 rows",
+        "batch window for 15 rows",
+        "batch window for 16 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows",
+        "batch window for 9 rows"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1415 ms (69.3 tok/s), 128 generated in 7787 ms (16.4 tok/s), drafts accepted 101 of 102, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 797 ms (69.0 tok/s), 128 generated in 12062 ms (10.6 tok/s), drafts accepted 82 of 123, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 281 ms (67.6 tok/s), 128 generated in 14691 ms (8.7 tok/s), drafts accepted 71 of 135, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 4453 ms (8.5 tok/s), 128 generated in 16543 ms (7.7 tok/s), drafts accepted 67 of 128, 0 checkpoints"
+      ],
+      "min_free_mib": 11059,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "B-batch-df2t16-D-det0-A": {
+      "tag": "B-batch-df2t16-D-det0-A",
+      "mode": "batch",
+      "spec": "df2t16",
+      "plan": "D",
+      "det": 0,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 751040,
+      "decode_hits": 31950,
+      "decode_misses": 719090,
+      "dm_tail_off_reasons": [],
+      "dm_tail_active": true,
+      "windows": [
+        "1-token window",
+        "2-token window",
+        "3-token window",
+        "4-token window",
+        "5-token window",
+        "6-token window",
+        "7-token window",
+        "8-token window",
+        "batch window for 10 rows",
+        "batch window for 11 rows",
+        "batch window for 12 rows",
+        "batch window for 13 rows",
+        "batch window for 14 rows",
+        "batch window for 15 rows",
+        "batch window for 16 rows",
+        "batch window for 2 rows",
+        "batch window for 4 rows",
+        "batch window for 6 rows",
+        "batch window for 7 rows",
+        "batch window for 8 rows",
+        "batch window for 9 rows"
+      ],
+      "serve_lines": [
+        "prompt 98 tokens = 0 reused + 98 read in 1478 ms (66.3 tok/s), 128 generated in 11181 ms (11.4 tok/s), drafts accepted 101 of 102, 0 checkpoints",
+        "prompt 55 tokens = 0 reused + 55 read in 3002 ms (18.3 tok/s), 128 generated in 13483 ms (9.5 tok/s), drafts accepted 82 of 123, 0 checkpoints",
+        "prompt 19 tokens = 0 reused + 19 read in 278 ms (68.4 tok/s), 128 generated in 18343 ms (7.0 tok/s), drafts accepted 71 of 135, 0 checkpoints",
+        "prompt 38 tokens = 0 reused + 38 read in 4475 ms (8.5 tok/s), 128 generated in 20272 ms (6.3 tok/s), drafts accepted 67 of 128, 0 checkpoints"
+      ],
+      "min_free_mib": 11107,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    }
+  },
+  "comparisons": [
+    {
+      "name": "GATE_batch_s0_host_AA",
+      "a": "B-batch-s0-H-det0-A",
+      "b": "B-batch-s0-H-det0-B",
+      "gating": true,
+      "matched": 392,
+      "total": 512,
+      "first_diff": [
+        38,
+        null,
+        null,
+        96
+      ],
+      "pass": false
+    },
+    {
+      "name": "GATE_batch_s0_device_vs_s0_host",
+      "a": "B-batch-s0-H-det0-A",
+      "b": "B-batch-s0-D-det0-A",
+      "gating": true,
+      "matched": 391,
+      "total": 512,
+      "first_diff": [
+        38,
+        null,
+        null,
+        96
+      ],
+      "pass": false
+    },
+    {
+      "name": "GATE_batch_mtp8_host_vs_s0_host",
+      "a": "B-batch-s0-H-det0-A",
+      "b": "B-batch-mtp8-H-det0-A",
+      "gating": true,
+      "matched": 286,
+      "total": 512,
+      "first_diff": [
+        14,
+        null,
+        61,
+        80
+      ],
+      "pass": false
+    },
+    {
+      "name": "GATE_batch_mtp8_device_vs_s0_host",
+      "a": "B-batch-s0-H-det0-A",
+      "b": "B-batch-mtp8-D-det0-A",
+      "gating": true,
+      "matched": 366,
+      "total": 512,
+      "first_diff": [
+        14,
+        null,
+        null,
+        96
+      ],
+      "pass": false
+    },
+    {
+      "name": "GATE_batch_df2t16_host_vs_s0_host",
+      "a": "B-batch-s0-H-det0-A",
+      "b": "B-batch-df2t16-H-det0-A",
+      "gating": true,
+      "matched": 366,
+      "total": 512,
+      "first_diff": [
+        14,
+        null,
+        null,
+        96
+      ],
+      "pass": false
+    },
+    {
+      "name": "GATE_batch_df2t16_device_vs_s0_host",
+      "a": "B-batch-s0-H-det0-A",
+      "b": "B-batch-df2t16-D-det0-A",
+      "gating": true,
+      "matched": 366,
+      "total": 512,
+      "first_diff": [
+        14,
+        null,
+        null,
+        96
+      ],
+      "pass": false
+    }
+  ],
+  "cpu_tier_misses_all_runs": true,
+  "gate_matched": 2167,
+  "gate_total": 3072,
+  "gate_pass": false,
+  "gate_failed": [
+    "GATE_batch_s0_host_AA",
+    "GATE_batch_s0_device_vs_s0_host",
+    "GATE_batch_mtp8_host_vs_s0_host",
+    "GATE_batch_mtp8_device_vs_s0_host",
+    "GATE_batch_df2t16_host_vs_s0_host",
+    "GATE_batch_df2t16_device_vs_s0_host"
+  ]
+}
