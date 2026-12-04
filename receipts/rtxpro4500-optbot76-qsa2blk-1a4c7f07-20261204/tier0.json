@@ -1,0 +1,60 @@
+{
+  "baseline": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20456,
+    "spill_stores_bytes": 37008,
+    "spill_loads_bytes": 83104
+  },
+  "candidate": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20456,
+    "spill_stores_bytes": 37008,
+    "spill_loads_bytes": 83104
+  },
+  "candidate_added_records": [],
+  "candidate_removed_records": [],
+  "candidate_missing_units": [],
+  "new_or_increased_stack_spill_records": [],
+  "max_static_smem_limit_bytes": 101376,
+  "passed": true,
+  "int8_qsa_prompt_attention": {
+    "baseline": {
+      "dynamic_smem_bytes_by_shape": {
+        "Flash": 76304,
+        "MoE/A3B": 76304
+      },
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_loads_bytes": 0,
+      "spill_stores_bytes": 0,
+      "registers_by_shape": {
+        "MoE/A3B": 255,
+        "Flash": 255
+      }
+    },
+    "candidate": {
+      "dynamic_smem_bytes_by_shape": {
+        "Flash": 42512,
+        "MoE/A3B": 42512
+      },
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_loads_bytes": 0,
+      "spill_stores_bytes": 0,
+      "registers_by_shape": {
+        "MoE/A3B": 251,
+        "Flash": 251
+      }
+    }
+  },
+  "ptxas_log_sha256": {
+    "baseline": "f3faee3d42a9b65d0486b452ec36818e436410e7456da7343e1d7c3745888041",
+    "candidate": "a4c5efa34e3e1ac0cdb640ff2ae2c92788a3323e2c03597e678de16b4ccbfb05"
+  },
+  "cpu_tests_passed": 6,
+  "toolchain": "Ubuntu 24.04, GCC 13.3.0, CUDA 13.0.88, sm_120a"
+}

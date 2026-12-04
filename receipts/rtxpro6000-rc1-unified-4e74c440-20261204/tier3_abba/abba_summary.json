@@ -1,0 +1,259 @@
+{
+  "timestamp_utc": "2026-12-04T16:48:01.249890+00:00",
+  "card": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, sm_120)",
+  "model": "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+  "model_sha256": "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625",
+  "dflash2_dir": "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2",
+  "dflash2_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+  "exp_fixed": "a3b_down_stream_min=65,df2_max_t=8",
+  "baseline_commit": "1a4c7f073aabe5f684a9faf156c2b479f0999675",
+  "baseline_sha256": "0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be",
+  "rc1_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "rc1_sha256": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+  "arm_A_base_1a4c7f07": {
+    "by_c": {
+      "1": {
+        "cold": {
+          "agg_decode_tok_s": 495.49,
+          "agg_e2e_tok_s": 280.22,
+          "stream_decode_tok_s": 495.49,
+          "ttft_s": 0.396,
+          "prefill_tok_s": 20795.2,
+          "acceptance_pct": 38.0,
+          "kept_tokens_per_window_per_slot": 2.633,
+          "kept_tokens_per_window_agg": 2.63,
+          "passes_per_s": 188.16,
+          "ms_per_window": 5.315
+        },
+        "warm_steady": {
+          "agg_decode_tok_s": 497.22,
+          "agg_e2e_tok_s": 280.02,
+          "stream_decode_tok_s": 497.22,
+          "ttft_s": 0.4,
+          "prefill_tok_s": 20590.0,
+          "acceptance_pct": 39.5,
+          "kept_tokens_per_window_per_slot": 2.533,
+          "kept_tokens_per_window_agg": 2.53,
+          "passes_per_s": 196.27,
+          "ms_per_window": 5.095
+        },
+        "overall_median_mean_e2e": 279.68,
+        "overall_median_mean_decode": 492.38
+      },
+      "4": {
+        "cold": {
+          "agg_decode_tok_s": 543.49,
+          "agg_e2e_tok_s": 387.05,
+          "stream_decode_tok_s": 233.72,
+          "ttft_s": 1.516,
+          "prefill_tok_s": 5490.6,
+          "acceptance_pct": 69.25,
+          "kept_tokens_per_window_per_slot": 1.712,
+          "kept_tokens_per_window_agg": 6.85,
+          "passes_per_s": 136.48,
+          "ms_per_window": 7.327
+        },
+        "warm_steady": {
+          "agg_decode_tok_s": 623.22,
+          "agg_e2e_tok_s": 389.32,
+          "stream_decode_tok_s": 231.24,
+          "ttft_s": 1.468,
+          "prefill_tok_s": 5893.0,
+          "acceptance_pct": 67.08,
+          "kept_tokens_per_window_per_slot": 1.683,
+          "kept_tokens_per_window_agg": 6.73,
+          "passes_per_s": 137.37,
+          "ms_per_window": 7.28
+        },
+        "overall_median_mean_e2e": 387.89,
+        "overall_median_mean_decode": 538.91
+      },
+      "8": {
+        "cold": {
+          "agg_decode_tok_s": 593.34,
+          "agg_e2e_tok_s": 426.95,
+          "stream_decode_tok_s": 151.91,
+          "ttft_s": 3.111,
+          "prefill_tok_s": 2646.3,
+          "acceptance_pct": 70.38,
+          "kept_tokens_per_window_per_slot": 1.0,
+          "kept_tokens_per_window_agg": 8.0,
+          "passes_per_s": 151.91,
+          "ms_per_window": 6.583
+        },
+        "warm_steady": {
+          "agg_decode_tok_s": 472.74,
+          "agg_e2e_tok_s": 424.98,
+          "stream_decode_tok_s": 152.93,
+          "ttft_s": 3.147,
+          "prefill_tok_s": 2617.3,
+          "acceptance_pct": 70.47,
+          "kept_tokens_per_window_per_slot": 1.0,
+          "kept_tokens_per_window_agg": 8.0,
+          "passes_per_s": 152.93,
+          "ms_per_window": 6.539
+        },
+        "overall_median_mean_e2e": 425.8,
+        "overall_median_mean_decode": 463.87
+      }
+    },
+    "peak_vram_mib": 23126.0,
+    "min_free_vram_mib": 74123.0
+  },
+  "arm_B_rc1_4e74c440": {
+    "by_c": {
+      "1": {
+        "cold": {
+          "agg_decode_tok_s": 493.08,
+          "agg_e2e_tok_s": 271.72,
+          "stream_decode_tok_s": 493.08,
+          "ttft_s": 0.42,
+          "prefill_tok_s": 19868.0,
+          "acceptance_pct": 38.0,
+          "kept_tokens_per_window_per_slot": 2.633,
+          "kept_tokens_per_window_agg": 2.63,
+          "passes_per_s": 187.24,
+          "ms_per_window": 5.341
+        },
+        "warm_steady": {
+          "agg_decode_tok_s": 493.02,
+          "agg_e2e_tok_s": 278.68,
+          "stream_decode_tok_s": 493.02,
+          "ttft_s": 0.4,
+          "prefill_tok_s": 20572.6,
+          "acceptance_pct": 39.5,
+          "kept_tokens_per_window_per_slot": 2.533,
+          "kept_tokens_per_window_agg": 2.53,
+          "passes_per_s": 194.61,
+          "ms_per_window": 5.138
+        },
+        "overall_median_mean_e2e": 278.98,
+        "overall_median_mean_decode": 491.81
+      },
+      "4": {
+        "cold": {
+          "agg_decode_tok_s": 454.42,
+          "agg_e2e_tok_s": 386.64,
+          "stream_decode_tok_s": 230.81,
+          "ttft_s": 1.51,
+          "prefill_tok_s": 5513.8,
+          "acceptance_pct": 69.25,
+          "kept_tokens_per_window_per_slot": 1.712,
+          "kept_tokens_per_window_agg": 6.85,
+          "passes_per_s": 134.78,
+          "ms_per_window": 7.419
+        },
+        "warm_steady": {
+          "agg_decode_tok_s": 492.48,
+          "agg_e2e_tok_s": 385.3,
+          "stream_decode_tok_s": 227.66,
+          "ttft_s": 1.494,
+          "prefill_tok_s": 5720.1,
+          "acceptance_pct": 66.92,
+          "kept_tokens_per_window_per_slot": 1.681,
+          "kept_tokens_per_window_agg": 6.72,
+          "passes_per_s": 135.41,
+          "ms_per_window": 7.385
+        },
+        "overall_median_mean_e2e": 387.39,
+        "overall_median_mean_decode": 455.88
+      },
+      "8": {
+        "cold": {
+          "agg_decode_tok_s": 461.51,
+          "agg_e2e_tok_s": 423.9,
+          "stream_decode_tok_s": 151.07,
+          "ttft_s": 3.137,
+          "prefill_tok_s": 2625.1,
+          "acceptance_pct": 64.93,
+          "kept_tokens_per_window_per_slot": 1.0,
+          "kept_tokens_per_window_agg": 8.0,
+          "passes_per_s": 151.07,
+          "ms_per_window": 6.62
+        },
+        "warm_steady": {
+          "agg_decode_tok_s": 463.99,
+          "agg_e2e_tok_s": 423.66,
+          "stream_decode_tok_s": 151.5,
+          "ttft_s": 3.143,
+          "prefill_tok_s": 2619.6,
+          "acceptance_pct": 76.11,
+          "kept_tokens_per_window_per_slot": 1.0,
+          "kept_tokens_per_window_agg": 8.0,
+          "passes_per_s": 151.5,
+          "ms_per_window": 6.601
+        },
+        "overall_median_mean_e2e": 423.57,
+        "overall_median_mean_decode": 461.15
+      }
+    },
+    "peak_vram_mib": 23126.0,
+    "min_free_vram_mib": 74123.0
+  },
+  "deltas_RC1_vs_base": {
+    "1": {
+      "cold": {
+        "agg_decode_pct": -0.49,
+        "agg_e2e_pct": -3.03
+      },
+      "warm_steady": {
+        "agg_decode_pct": -0.84,
+        "agg_e2e_pct": -0.48
+      }
+    },
+    "4": {
+      "cold": {
+        "agg_decode_pct": -16.39,
+        "agg_e2e_pct": -0.11
+      },
+      "warm_steady": {
+        "agg_decode_pct": -20.98,
+        "agg_e2e_pct": -1.03
+      }
+    },
+    "8": {
+      "cold": {
+        "agg_decode_pct": -22.22,
+        "agg_e2e_pct": -0.71
+      },
+      "warm_steady": {
+        "agg_decode_pct": -1.85,
+        "agg_e2e_pct": -0.31
+      }
+    }
+  },
+  "per_run_gpu": {
+    "A1_base_1a4c": {
+      "peak_vram_mib": 23126.0,
+      "min_free_vram_mib": 74123.0,
+      "max_temp_c": 71.0,
+      "median_sm_mhz": 2670.0,
+      "max_power_w": 549.5,
+      "power_limit_w": 600.0
+    },
+    "B1_rc1_4e74": {
+      "peak_vram_mib": 23118.0,
+      "min_free_vram_mib": 74131.0,
+      "max_temp_c": 75.0,
+      "median_sm_mhz": 2632.0,
+      "max_power_w": 561.4,
+      "power_limit_w": 600.0
+    },
+    "B2_rc1_4e74": {
+      "peak_vram_mib": 23126.0,
+      "min_free_vram_mib": 74123.0,
+      "max_temp_c": 77.0,
+      "median_sm_mhz": 2632.0,
+      "max_power_w": 561.7,
+      "power_limit_w": 600.0
+    },
+    "A2_base_1a4c": {
+      "peak_vram_mib": 23126.0,
+      "min_free_vram_mib": 74123.0,
+      "max_temp_c": 79.0,
+      "median_sm_mhz": 2625.0,
+      "max_power_w": 562.4,
+      "power_limit_w": 600.0
+    }
+  }
+}

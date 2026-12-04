@@ -1,0 +1,75 @@
+title = "Qwen4-35B-A3B RTX PRO 6000 Blackwell 96 GB — Qwen4 RC1 Unified (4e74c440) Official #1263 Pack Tier-3 Qualification"
+authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+engine = "https://github.com/Maxrio9/basalt"
+branch = "qwen4-nvfp4-pro6000"
+revision = "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc"
+release_branch = "release/qwen4-rc1-unified"
+upstream = "https://github.com/jesdga95/basalt main (9de6226b) + PR #1263"
+model = "Qwen4-35B-A3B-NVFP4.basalt"
+model_sha256 = "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+dflash2_model_sha256 = "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+cuda_device_order = "PCI_BUS_ID"
+cuda_visible_devices = "0"
+exp = "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0"
+engine_args = [
+  "serve", "--gpu", "0", "--spec", "8", "--kv", "int8", "--max-context", "131072",
+  "--ple-io", "direct", "--resident-experts", "--expert-cache", "10240",
+  "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prompt-cache", "0",
+  "--answer-room", "0", "--max-running", "8",
+  "--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>",
+  "--exp", "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
+]
+high_concurrency_args = [
+  "serve", "--gpu", "0", "--spec", "8", "--kv", "int8", "--max-context", "16384",
+  "--ple-io", "direct", "--resident-experts", "--expert-cache", "10240",
+  "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prompt-cache", "0",
+  "--answer-room", "0", "--max-running", "64",
+  "--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>",
+  "--exp", "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
+]
+mtp_alt_args = [
+  "serve", "--gpu", "0", "--spec", "8", "--drafter", "mtp", "--kv", "int8", "--max-context", "131072",
+  "--ple-io", "direct", "--resident-experts", "--expert-cache", "10240",
+  "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prompt-cache", "0",
+  "--answer-room", "0", "--max-running", "8",
+  "--exp", "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
+]
+tested_spec = [0, 8]
+tested_ple_io = ["direct"]
+stock_p0_clock_offsets_mhz = [0, 0]
+measured_power_limit_w = 600
+greedy_parity = "100% exact: cold A/A 1024/1024 solo + 512/512 c=4 BGEN; 1024/1024 vs 1a4c7f07 --spec 0 across spec 0 / MTP / DFlash2; 32K int8 QSA 128/128; c=64 partial-residency 4096/4096 + 2048/2048 2-wave slot reuse (33.62M CPU misses)"
+receipt = "receipts/rtxpro6000-rc1-unified-4e74c440-20261204/RESULTS.md"
+previous_receipt = "receipts/rtxpro6000-official1263-wave8-champion-6fea4593-20261204/RESULTS.md"
+
+[results.rc1_tier3]
+# 4e74c440 Tier-3 cold ABBA vs 1a4c7f07 (warm-steady, 8K, DFlash2 df2_max_t=8): per-stream decode tok/s
+c1_stream_decode = 493.02
+c4_stream_decode = 227.66
+c8_stream_decode = 151.50
+peak_vram_mib_8k = 23126
+# c=1 calibrated int8 QSA 2-blocks/SM prefill [code, prose]
+prefill_32k_tok_s = [22185.7, 22112.8]
+ttft_32k_s = [1.479, 1.484]
+prefill_131k_tok_s = [21677.2, 21565.6]
+ttft_131k_s = [6.048, 6.079]
+
+[results.dflash2]
+# Measured on 6fea4593; 4e74c440 is speed-neutral vs 6fea4593 (8K c=1 493.02 vs 493.03, identical VRAM).
+# concurrency = [e2e_agg_tok_s, decode_agg_tok_s]
+c1 = [329.32, 493.03]
+c4 = [485.78, 957.52]
+c8 = [551.71, 1215.40]
+c32 = [624.63, 1707.09]
+c64 = [678.53, 2114.45]
+peak_vram_mib_8k = 23126
+peak_vram_mib_c64 = 37306
+
+[results.mtp]
+# Measured on 6fea4593 (speed-neutral carry-over).
+c1 = [323.24, 481.31]
+c4 = [438.61, 783.93]
+c8 = [539.74, 1174.87]
+peak_vram_mib_8k = 23032

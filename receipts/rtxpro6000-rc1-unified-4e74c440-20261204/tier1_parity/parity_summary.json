@@ -1,0 +1,1013 @@
+{
+  "exp_fixed": "a3b_down_stream_min=65,df2_max_t=8",
+  "rc1_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "base_commit": "1a4c7f073aabe5f684a9faf156c2b479f0999675",
+  "cli_probes": {
+    "rc1_drafter_dflash2_no_ext": {
+      "tag": "rc1_drafter_dflash2_no_ext",
+      "returncode": 1,
+      "stderr": "basalt: system: Linux, CUDA driver 13.0 / runtime 13.1\nbasalt: gpus: RTX PRO 6000 Blackwell Workstation Edition (nvidia-smi 0)\nbasalt: error: /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section"
+    },
+    "rc1_drafter_dflash2_nvfp4_no_ext": {
+      "tag": "rc1_drafter_dflash2_nvfp4_no_ext",
+      "returncode": 1,
+      "stderr": "basalt: system: Linux, CUDA driver 13.0 / runtime 13.1\nbasalt: gpus: RTX PRO 6000 Blackwell Workstation Edition (nvidia-smi 0)\nbasalt: error: /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section (--drafter dflash2-nvfp4; or --dflash2 <dir>)"
+    }
+  },
+  "meta": {
+    "rc1_s0_aa1_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76914,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 10.07
+    },
+    "rc1_s0_aa2_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76914,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 9.7
+    },
+    "rc1_s0_aa1_batch": {
+      "round_groups": [
+        "1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+      ],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 4,
+      "bt_slot_switches": 510,
+      "free_vram_mib_loaded": 76408,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: fixed batch scheduling, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 7.49
+    },
+    "rc1_s0_aa2_batch": {
+      "round_groups": [
+        "1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+      ],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 4,
+      "bt_slot_switches": 510,
+      "free_vram_mib_loaded": 76408,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: fixed batch scheduling, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 7.58
+    },
+    "base_1a4c_s0_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76914,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 10.07
+    },
+    "base_1a4c_df2_ext_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 686,
+      "drafts_proposed_total": 2408,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76048,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 9.15
+    },
+    "rc1_mtp_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 586,
+      "drafts_proposed_total": 3038,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76238,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 9.52
+    },
+    "rc1_mtp_batch": {
+      "round_groups": [
+        "1 groups x81, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+      ],
+      "drafts_accepted_total": 234,
+      "drafts_proposed_total": 281,
+      "max_running_observed": 4,
+      "bt_slot_switches": 269,
+      "free_vram_mib_loaded": 75696,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: fixed batch scheduling, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 7.35
+    },
+    "rc1_drafter_df2_ext_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 686,
+      "drafts_proposed_total": 2408,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76048,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 9.23
+    },
+    "rc1_drafter_df2_ext_batch": {
+      "round_groups": [
+        "1 groups x76, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+      ],
+      "drafts_accepted_total": 224,
+      "drafts_proposed_total": 306,
+      "max_running_observed": 4,
+      "bt_slot_switches": 287,
+      "free_vram_mib_loaded": 75464,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: fixed batch scheduling, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 7.3
+    },
+    "rc1_df2_ext_solo": {
+      "round_groups": [],
+      "drafts_accepted_total": 686,
+      "drafts_proposed_total": 2408,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76048,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 8.93
+    },
+    "rc1_df2_ext_batch": {
+      "round_groups": [
+        "1 groups x76, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+      ],
+      "drafts_accepted_total": 224,
+      "drafts_proposed_total": 306,
+      "max_running_observed": 4,
+      "bt_slot_switches": 287,
+      "free_vram_mib_loaded": 75464,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: fixed batch scheduling, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 7.48
+    },
+    "qsa32k_base_s0": {
+      "round_groups": [],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76576,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 10.83
+    },
+    "qsa32k_rc1_s0": {
+      "round_groups": [],
+      "drafts_accepted_total": 0,
+      "drafts_proposed_total": 0,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 76576,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 11.13
+    },
+    "qsa32k_rc1_df2": {
+      "round_groups": [],
+      "drafts_accepted_total": 74,
+      "drafts_proposed_total": 399,
+      "max_running_observed": 0,
+      "bt_slot_switches": 0,
+      "free_vram_mib_loaded": 75710,
+      "expert_prefilled": [
+        "10240",
+        "10240"
+      ],
+      "misses_values": [],
+      "cpu_miss_sample_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+        "basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot",
+        "basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,"
+      ],
+      "wall_s": 11.4
+    }
+  },
+  "checks": {
+    "cold_aa_rc1_solo": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "4_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "5_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "6_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "7_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "cold_aa_rc1_batch": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "cold_aa_rc1_batch_hist_match": true,
+    "cold_aa_rc1_batch_overlap": true,
+    "rc1_s0_aa1_solo_vs_base_s0": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "4_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "5_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "6_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "7_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_s0_aa1_zeroslot_repeat": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "base_1a4c_df2_ext_solo_vs_base_s0": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "4_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "5_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "6_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "7_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "base_1a4c_df2_ext_zeroslot_repeat": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_mtp_solo_vs_base_s0": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "4_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "5_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "6_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "7_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_mtp_zeroslot_repeat": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_drafter_df2_ext_solo_vs_base_s0": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "4_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "5_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "6_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "7_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_drafter_df2_ext_zeroslot_repeat": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_df2_ext_solo_vs_base_s0": {
+      "matched": 1024,
+      "total": 1024,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "4_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "5_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "6_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "7_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_df2_ext_zeroslot_repeat": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "0_conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "1_struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "2_prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "3_code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_s0_aa1_batch_vs_rc1_solo_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_s0_aa1_batch_vs_rc1_batch_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_mtp_batch_vs_rc1_solo_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_mtp_batch_vs_rc1_batch_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_drafter_df2_ext_batch_vs_rc1_solo_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_drafter_df2_ext_batch_vs_rc1_batch_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_df2_ext_batch_vs_rc1_solo_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "rc1_df2_ext_batch_vs_rc1_batch_s0": {
+      "matched": 512,
+      "total": 512,
+      "exact": true,
+      "details": {
+        "conv": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "struct": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "prose": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        },
+        "code": {
+          "matched_prefix": 128,
+          "total": 128,
+          "first_diff": null
+        }
+      }
+    },
+    "qsa32k_rc1_s0_vs_base": {
+      "matched": 128,
+      "total": 128,
+      "exact": true,
+      "details": {
+        "32768-prose": {
+          "matched_prefix": 64,
+          "total": 64,
+          "first_diff": null
+        },
+        "32768-code": {
+          "matched_prefix": 64,
+          "total": 64,
+          "first_diff": null
+        }
+      }
+    },
+    "qsa32k_rc1_df2_vs_base": {
+      "matched": 128,
+      "total": 128,
+      "exact": true,
+      "details": {
+        "32768-prose": {
+          "matched_prefix": 64,
+          "total": 64,
+          "first_diff": null
+        },
+        "32768-code": {
+          "matched_prefix": 64,
+          "total": 64,
+          "first_diff": null
+        }
+      }
+    }
+  },
+  "all_passed": true
+}

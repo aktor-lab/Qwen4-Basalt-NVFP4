@@ -1,0 +1,779 @@
+{
+ "legs": {
+  "dec-B1": {
+   "peak_vram_mib": 23218,
+   "min_free_vram_mib": 9389,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "dec-C1": {
+   "peak_vram_mib": 23220,
+   "min_free_vram_mib": 9387,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "dec-C2": {
+   "peak_vram_mib": 23222,
+   "min_free_vram_mib": 9385,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "dec-B2": {
+   "peak_vram_mib": 23218,
+   "min_free_vram_mib": 9389,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "pf-B1": {
+   "peak_vram_mib": 22820,
+   "min_free_vram_mib": 9787,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "pf-C1": {
+   "peak_vram_mib": 22820,
+   "min_free_vram_mib": 9787,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "pf-C2": {
+   "peak_vram_mib": 22820,
+   "min_free_vram_mib": 9787,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "pf-B2": {
+   "peak_vram_mib": 22820,
+   "min_free_vram_mib": 9787,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "450.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  }
+ },
+ "decode": {
+  "1": {
+   "median_stream_tok_s": {
+    "B1": 582.15,
+    "C1": 577.007,
+    "C2": 574.84,
+    "B2": 578.087,
+    "baseline": 580.119,
+    "rc": 575.923,
+    "delta_pct": -0.72
+   },
+   "median_agg_tok_s": {
+    "B1": 346.457,
+    "C1": 343.797,
+    "C2": 342.377,
+    "B2": 343.463,
+    "baseline": 344.96,
+    "rc": 343.087,
+    "delta_pct": -0.54
+   },
+   "median_agg_decode_tok_s": {
+    "B1": 582.15,
+    "C1": 577.007,
+    "C2": 574.84,
+    "B2": 578.087,
+    "baseline": 580.119,
+    "rc": 575.923,
+    "delta_pct": -0.72
+   },
+   "median_ttft_s": {
+    "B1": 0.467,
+    "C1": 0.472,
+    "C2": 0.473,
+    "B2": 0.472,
+    "baseline": 0.47,
+    "rc": 0.472,
+    "delta_pct": 0.43
+   },
+   "median_prefill_tok_s": {
+    "B1": 17616.633,
+    "C1": 17429.1,
+    "C2": 17401.433,
+    "B2": 17416.767,
+    "baseline": 17516.7,
+    "rc": 17415.266,
+    "delta_pct": -0.58
+   },
+   "cold_agg_tok_s": {
+    "B1": 343.557,
+    "C1": 342.62,
+    "C2": 342.017,
+    "B2": 344.643,
+    "baseline": 344.1,
+    "rc": 342.318,
+    "delta_pct": -0.52
+   },
+   "warm_agg_tok_s": {
+    "B1": 345.877,
+    "C1": 343.725,
+    "C2": 343.218,
+    "B2": 343.28,
+    "baseline": 344.578,
+    "rc": 343.471,
+    "delta_pct": -0.32
+   },
+   "cold_agg_decode_tok_s": {
+    "B1": 574.947,
+    "C1": 571.4,
+    "C2": 571.047,
+    "B2": 577.607,
+    "baseline": 576.277,
+    "rc": 571.224,
+    "delta_pct": -0.88
+   },
+   "warm_agg_decode_tok_s": {
+    "B1": 580.902,
+    "C1": 578.768,
+    "C2": 577.58,
+    "B2": 577.938,
+    "baseline": 579.42,
+    "rc": 578.174,
+    "delta_pct": -0.22
+   },
+   "cold_stream_tok_s": {
+    "B1": 574.947,
+    "C1": 571.4,
+    "C2": 571.047,
+    "B2": 577.607,
+    "baseline": 576.277,
+    "rc": 571.224,
+    "delta_pct": -0.88
+   },
+   "warm_stream_tok_s": {
+    "B1": 580.902,
+    "C1": 578.768,
+    "C2": 577.58,
+    "B2": 577.938,
+    "baseline": 579.42,
+    "rc": 578.174,
+    "delta_pct": -0.22
+   },
+   "cold_ttft_s": {
+    "B1": 0.465,
+    "C1": 0.467,
+    "C2": 0.468,
+    "B2": 0.466,
+    "baseline": 0.466,
+    "rc": 0.468,
+    "delta_pct": 0.43
+   },
+   "warm_ttft_s": {
+    "B1": 0.468,
+    "C1": 0.473,
+    "C2": 0.473,
+    "B2": 0.473,
+    "baseline": 0.471,
+    "rc": 0.473,
+    "delta_pct": 0.42
+   },
+   "n_requests": {
+    "B1": 9,
+    "C1": 9,
+    "C2": 9,
+    "B2": 9,
+    "baseline": 9,
+    "rc": 9,
+    "delta_pct": 0.0
+   },
+   "acceptance_pct": {
+    "B1": 58.222,
+    "C1": 58.222,
+    "C2": 58.444,
+    "B2": 58.333,
+    "baseline": 58.278,
+    "rc": 58.333,
+    "delta_pct": 0.09
+   },
+   "kept_tokens_per_window": {
+    "B1": 2.811,
+    "C1": 2.833,
+    "C2": 2.8,
+    "B2": 2.844,
+    "baseline": 2.827,
+    "rc": 2.817,
+    "delta_pct": -0.35
+   },
+   "server_stream_tok_s": {
+    "B1": 573.444,
+    "C1": 570.556,
+    "C2": 568.7,
+    "B2": 571.356,
+    "baseline": 572.4,
+    "rc": 569.628,
+    "delta_pct": -0.48
+   },
+   "passes_s_per_stream": {
+    "B1": 204.0,
+    "C1": 201.4,
+    "C2": 203.11,
+    "B2": 200.9,
+    "baseline": 202.45,
+    "rc": 202.255,
+    "delta_pct": -0.1
+   },
+   "ms_per_window": {
+    "B1": 4.902,
+    "C1": 4.965,
+    "C2": 4.924,
+    "B2": 4.978,
+    "baseline": 4.94,
+    "rc": 4.944,
+    "delta_pct": 0.08
+   }
+  },
+  "4": {
+   "median_stream_tok_s": {
+    "B1": 234.857,
+    "C1": 240.65,
+    "C2": 234.647,
+    "B2": 229.873,
+    "baseline": 232.365,
+    "rc": 237.649,
+    "delta_pct": 2.27
+   },
+   "median_agg_tok_s": {
+    "B1": 452.137,
+    "C1": 451.207,
+    "C2": 450.13,
+    "B2": 451.447,
+    "baseline": 451.792,
+    "rc": 450.668,
+    "delta_pct": -0.25
+   },
+   "median_agg_decode_tok_s": {
+    "B1": 520.563,
+    "C1": 723.447,
+    "C2": 518.423,
+    "B2": 596.527,
+    "baseline": 558.545,
+    "rc": 620.935,
+    "delta_pct": 11.17
+   },
+   "median_ttft_s": {
+    "B1": 1.844,
+    "C1": 1.845,
+    "C2": 1.853,
+    "B2": 1.693,
+    "baseline": 1.768,
+    "rc": 1.849,
+    "delta_pct": 4.58
+   },
+   "median_prefill_tok_s": {
+    "B1": 4462.067,
+    "C1": 4459.433,
+    "C2": 4439.9,
+    "B2": 5171.867,
+    "baseline": 4816.967,
+    "rc": 4449.666,
+    "delta_pct": -7.63
+   },
+   "cold_agg_tok_s": {
+    "B1": 447.383,
+    "C1": 445.247,
+    "C2": 445.253,
+    "B2": 443.627,
+    "baseline": 445.505,
+    "rc": 445.25,
+    "delta_pct": -0.06
+   },
+   "warm_agg_tok_s": {
+    "B1": 453.985,
+    "C1": 452.808,
+    "C2": 451.248,
+    "B2": 451.898,
+    "baseline": 452.942,
+    "rc": 452.028,
+    "delta_pct": -0.2
+   },
+   "cold_agg_decode_tok_s": {
+    "B1": 514.0,
+    "C1": 652.76,
+    "C2": 512.033,
+    "B2": 509.807,
+    "baseline": 511.904,
+    "rc": 582.397,
+    "delta_pct": 13.77
+   },
+   "warm_agg_decode_tok_s": {
+    "B1": 537.475,
+    "C1": 757.927,
+    "C2": 519.852,
+    "B2": 704.642,
+    "baseline": 621.059,
+    "rc": 638.889,
+    "delta_pct": 2.87
+   },
+   "cold_stream_tok_s": {
+    "B1": 222.1,
+    "C1": 223.737,
+    "C2": 220.873,
+    "B2": 200.457,
+    "baseline": 211.279,
+    "rc": 222.305,
+    "delta_pct": 5.22
+   },
+   "warm_stream_tok_s": {
+    "B1": 239.585,
+    "C1": 246.363,
+    "C2": 237.155,
+    "B2": 238.972,
+    "baseline": 239.279,
+    "rc": 241.759,
+    "delta_pct": 1.04
+   },
+   "cold_ttft_s": {
+    "B1": 1.697,
+    "C1": 1.701,
+    "C2": 1.707,
+    "B2": 1.481,
+    "baseline": 1.589,
+    "rc": 1.704,
+    "delta_pct": 7.24
+   },
+   "warm_ttft_s": {
+    "B1": 1.769,
+    "C1": 1.846,
+    "C2": 1.816,
+    "B2": 1.773,
+    "baseline": 1.771,
+    "rc": 1.831,
+    "delta_pct": 3.39
+   },
+   "n_requests": {
+    "B1": 36,
+    "C1": 36,
+    "C2": 36,
+    "B2": 36,
+    "baseline": 36,
+    "rc": 36,
+    "delta_pct": 0.0
+   },
+   "acceptance_pct": {
+    "B1": 61.25,
+    "C1": 61.139,
+    "C2": 61.25,
+    "B2": 61.139,
+    "baseline": 61.195,
+    "rc": 61.195,
+    "delta_pct": 0.0
+   },
+   "kept_tokens_per_window": {
+    "B1": 2.753,
+    "C1": 2.753,
+    "C2": 2.753,
+    "B2": 2.756,
+    "baseline": 2.755,
+    "rc": 2.753,
+    "delta_pct": -0.07
+   },
+   "server_stream_tok_s": {
+    "B1": 183.422,
+    "C1": 183.061,
+    "C2": 182.239,
+    "B2": 183.164,
+    "baseline": 183.293,
+    "rc": 182.65,
+    "delta_pct": -0.35
+   },
+   "passes_s_per_stream": {
+    "B1": 66.63,
+    "C1": 66.5,
+    "C2": 66.2,
+    "B2": 66.46,
+    "baseline": 66.545,
+    "rc": 66.35,
+    "delta_pct": -0.29
+   },
+   "ms_per_window": {
+    "B1": 15.009,
+    "C1": 15.039,
+    "C2": 15.107,
+    "B2": 15.047,
+    "baseline": 15.028,
+    "rc": 15.073,
+    "delta_pct": 0.3
+   }
+  },
+  "8": {
+   "median_stream_tok_s": {
+    "B1": 150.64,
+    "C1": 148.33,
+    "C2": 148.47,
+    "B2": 149.647,
+    "baseline": 150.143,
+    "rc": 148.4,
+    "delta_pct": -1.16
+   },
+   "median_agg_tok_s": {
+    "B1": 495.847,
+    "C1": 494.503,
+    "C2": 494.007,
+    "B2": 494.417,
+    "baseline": 495.132,
+    "rc": 494.255,
+    "delta_pct": -0.18
+   },
+   "median_agg_decode_tok_s": {
+    "B1": 534.613,
+    "C1": 532.873,
+    "C2": 532.99,
+    "B2": 532.39,
+    "baseline": 533.502,
+    "rc": 532.932,
+    "delta_pct": -0.11
+   },
+   "median_ttft_s": {
+    "B1": 3.677,
+    "C1": 3.687,
+    "C2": 3.69,
+    "B2": 3.691,
+    "baseline": 3.684,
+    "rc": 3.688,
+    "delta_pct": 0.11
+   },
+   "median_prefill_tok_s": {
+    "B1": 2237.833,
+    "C1": 2231.6,
+    "C2": 2230.133,
+    "B2": 2229.667,
+    "baseline": 2233.75,
+    "rc": 2230.867,
+    "delta_pct": -0.13
+   },
+   "cold_agg_tok_s": {
+    "B1": 493.847,
+    "C1": 492.883,
+    "C2": 492.277,
+    "B2": 492.443,
+    "baseline": 493.145,
+    "rc": 492.58,
+    "delta_pct": -0.11
+   },
+   "warm_agg_tok_s": {
+    "B1": 496.665,
+    "C1": 495.035,
+    "C2": 494.552,
+    "B2": 494.733,
+    "baseline": 495.699,
+    "rc": 494.793,
+    "delta_pct": -0.18
+   },
+   "cold_agg_decode_tok_s": {
+    "B1": 531.563,
+    "C1": 614.067,
+    "C2": 560.35,
+    "B2": 634.903,
+    "baseline": 583.233,
+    "rc": 587.208,
+    "delta_pct": 0.68
+   },
+   "warm_agg_decode_tok_s": {
+    "B1": 655.967,
+    "C1": 533.04,
+    "C2": 532.52,
+    "B2": 647.992,
+    "baseline": 651.979,
+    "rc": 532.78,
+    "delta_pct": -18.28
+   },
+   "cold_stream_tok_s": {
+    "B1": 146.437,
+    "C1": 148.33,
+    "C2": 146.823,
+    "B2": 146.693,
+    "baseline": 146.565,
+    "rc": 147.577,
+    "delta_pct": 0.69
+   },
+   "warm_stream_tok_s": {
+    "B1": 151.998,
+    "C1": 149.653,
+    "C2": 150.02,
+    "B2": 150.61,
+    "baseline": 151.304,
+    "rc": 149.837,
+    "delta_pct": -0.97
+   },
+   "cold_ttft_s": {
+    "B1": 3.676,
+    "C1": 3.684,
+    "C2": 3.687,
+    "B2": 3.687,
+    "baseline": 3.681,
+    "rc": 3.686,
+    "delta_pct": 0.14
+   },
+   "warm_ttft_s": {
+    "B1": 3.675,
+    "C1": 3.688,
+    "C2": 3.687,
+    "B2": 3.687,
+    "baseline": 3.681,
+    "rc": 3.688,
+    "delta_pct": 0.19
+   },
+   "n_requests": {
+    "B1": 72,
+    "C1": 72,
+    "C2": 72,
+    "B2": 72,
+    "baseline": 72,
+    "rc": 72,
+    "delta_pct": 0.0
+   },
+   "acceptance_pct": {
+    "B1": 65.25,
+    "C1": 65.222,
+    "C2": 65.167,
+    "B2": 65.194,
+    "baseline": 65.222,
+    "rc": 65.195,
+    "delta_pct": -0.04
+   },
+   "kept_tokens_per_window": {
+    "B1": 2.638,
+    "C1": 2.638,
+    "C2": 2.638,
+    "B2": 2.636,
+    "baseline": 2.637,
+    "rc": 2.638,
+    "delta_pct": 0.04
+   },
+   "server_stream_tok_s": {
+    "B1": 101.974,
+    "C1": 101.45,
+    "C2": 101.499,
+    "B2": 101.74,
+    "baseline": 101.857,
+    "rc": 101.475,
+    "delta_pct": -0.38
+   },
+   "passes_s_per_stream": {
+    "B1": 38.66,
+    "C1": 38.46,
+    "C2": 38.48,
+    "B2": 38.6,
+    "baseline": 38.63,
+    "rc": 38.47,
+    "delta_pct": -0.41
+   },
+   "ms_per_window": {
+    "B1": 25.869,
+    "C1": 26.003,
+    "C2": 25.99,
+    "B2": 25.909,
+    "baseline": 25.889,
+    "rc": 25.996,
+    "delta_pct": 0.41
+   }
+  }
+ },
+ "prefill": {
+  "32768": {
+   "ttft_s": {
+    "B1": 1.795,
+    "C1": 1.793,
+    "C2": 1.794,
+    "B2": 1.794,
+    "baseline": 1.794,
+    "rc": 1.793,
+    "delta_pct": -0.06
+   },
+   "wall_prompt_per_ttft_tok_s": {
+    "B1": 18285.2,
+    "C1": 18299.033,
+    "C2": 18289.533,
+    "B2": 18291.333,
+    "baseline": 18288.266,
+    "rc": 18294.283,
+    "delta_pct": 0.03
+   },
+   "cold_ttft_s": {
+    "B1": 1.794,
+    "C1": 1.793,
+    "C2": 1.794,
+    "B2": 1.794,
+    "baseline": 1.794,
+    "rc": 1.793,
+    "delta_pct": -0.06
+   },
+   "warm_ttft_s": {
+    "B1": 1.795,
+    "C1": 1.794,
+    "C2": 1.794,
+    "B2": 1.794,
+    "baseline": 1.794,
+    "rc": 1.794,
+    "delta_pct": 0.0
+   },
+   "engine_pp_tok_s": {
+    "B1": 18345.0,
+    "C1": 18360.5,
+    "C2": 18355.5,
+    "B2": 18351.0,
+    "baseline": 18348.0,
+    "rc": 18358.0,
+    "delta_pct": 0.05
+   },
+   "engine_pp_n": {
+    "B1": 12,
+    "C1": 12,
+    "C2": 12,
+    "B2": 12,
+    "baseline": 12,
+    "rc": 12,
+    "delta_pct": 0.0
+   },
+   "prompt_tokens": {
+    "B1": [
+     32799,
+     32843,
+     32810
+    ],
+    "C1": [
+     32799,
+     32843,
+     32810
+    ],
+    "C2": [
+     32799,
+     32843,
+     32810
+    ],
+    "B2": [
+     32799,
+     32843,
+     32810
+    ]
+   }
+  },
+  "131072": {
+   "ttft_s": {
+    "B1": 7.382,
+    "C1": 7.386,
+    "C2": 7.386,
+    "B2": 7.389,
+    "baseline": 7.386,
+    "rc": 7.386,
+    "delta_pct": 0.0
+   },
+   "wall_prompt_per_ttft_tok_s": {
+    "B1": 17755.067,
+    "C1": 17745.2,
+    "C2": 17743.5,
+    "B2": 17738.2,
+    "baseline": 17746.633,
+    "rc": 17744.35,
+    "delta_pct": -0.01
+   },
+   "cold_ttft_s": {
+    "B1": 7.379,
+    "C1": 7.385,
+    "C2": 7.383,
+    "B2": 7.389,
+    "baseline": 7.384,
+    "rc": 7.384,
+    "delta_pct": 0.0
+   },
+   "warm_ttft_s": {
+    "B1": 7.383,
+    "C1": 7.386,
+    "C2": 7.387,
+    "B2": 7.388,
+    "baseline": 7.386,
+    "rc": 7.386,
+    "delta_pct": 0.0
+   },
+   "engine_pp_tok_s": {
+    "B1": 17779.5,
+    "C1": 17773.0,
+    "C2": 17767.5,
+    "B2": 17762.0,
+    "baseline": 17770.75,
+    "rc": 17770.25,
+    "delta_pct": -0.0
+   },
+   "engine_pp_n": {
+    "B1": 12,
+    "C1": 12,
+    "C2": 12,
+    "B2": 12,
+    "baseline": 12,
+    "rc": 12,
+    "delta_pct": 0.0
+   },
+   "prompt_tokens": {
+    "B1": [
+     131080,
+     131070,
+     131037
+    ],
+    "C1": [
+     131080,
+     131070,
+     131037
+    ],
+    "C2": [
+     131080,
+     131070,
+     131037
+    ],
+    "B2": [
+     131080,
+     131070,
+     131037
+    ]
+   }
+  }
+ }
+}
