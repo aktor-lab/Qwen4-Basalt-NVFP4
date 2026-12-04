@@ -1,0 +1,175 @@
+{
+  "passed": true,
+  "binary": "<WORK_DIR>/qwen4-basalt/item79-df2t40cap8/bin/basalt-cand-6fea4593",
+  "exp_base": "a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8,df2_solo_policy=0",
+  "exp_cand": "a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8,df2_solo_policy=0",
+  "gen_tokens": 256,
+  "cells": [
+    {
+      "conc": 1,
+      "cand": "cand_t40cap8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 1536,
+      "total": 1536,
+      "exact_match": true,
+      "mismatches": []
+    },
+    {
+      "conc": 1,
+      "cand": "base_t8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 1536,
+      "total": 1536,
+      "exact_match": true,
+      "mismatches": []
+    },
+    {
+      "conc": 1,
+      "cand": "cand_t40cap8",
+      "ref": "base_t8",
+      "gate": true,
+      "matched": 1536,
+      "total": 1536,
+      "exact_match": true,
+      "mismatches": []
+    },
+    {
+      "conc": 4,
+      "cand": "cand_t40cap8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 1638,
+      "total": 2048,
+      "exact_match": false,
+      "mismatches": [
+        {
+          "fixture": "r0_0_conv",
+          "pos": 66,
+          "cand": 50260,
+          "ref": 58001
+        },
+        {
+          "fixture": "r0_2_prose",
+          "pos": 254,
+          "cand": 11,
+          "ref": 25133
+        },
+        {
+          "fixture": "r1_0_conv",
+          "pos": 0,
+          "cand": 4350,
+          "ref": 2
+        },
+        {
+          "fixture": "r1_2_prose",
+          "pos": 254,
+          "cand": 11,
+          "ref": 25133
+        }
+      ]
+    },
+    {
+      "conc": 4,
+      "cand": "base_t8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 1638,
+      "total": 2048,
+      "exact_match": false,
+      "mismatches": [
+        {
+          "fixture": "r0_0_conv",
+          "pos": 66,
+          "cand": 50260,
+          "ref": 58001
+        },
+        {
+          "fixture": "r0_2_prose",
+          "pos": 254,
+          "cand": 11,
+          "ref": 25133
+        },
+        {
+          "fixture": "r1_0_conv",
+          "pos": 0,
+          "cand": 4350,
+          "ref": 2
+        },
+        {
+          "fixture": "r1_2_prose",
+          "pos": 254,
+          "cand": 11,
+          "ref": 25133
+        }
+      ]
+    },
+    {
+      "conc": 4,
+      "cand": "cand_t40cap8",
+      "ref": "base_t8",
+      "gate": true,
+      "matched": 2048,
+      "total": 2048,
+      "exact_match": true,
+      "mismatches": []
+    },
+    {
+      "conc": 8,
+      "cand": "cand_t40cap8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 3868,
+      "total": 4096,
+      "exact_match": false,
+      "mismatches": [
+        {
+          "fixture": "r0_0_conv",
+          "pos": 66,
+          "cand": 50260,
+          "ref": 58001
+        },
+        {
+          "fixture": "r1_0_conv",
+          "pos": 174,
+          "cand": 314,
+          "ref": 440
+        }
+      ]
+    },
+    {
+      "conc": 8,
+      "cand": "base_t8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 3868,
+      "total": 4096,
+      "exact_match": false,
+      "mismatches": [
+        {
+          "fixture": "r0_0_conv",
+          "pos": 66,
+          "cand": 50260,
+          "ref": 58001
+        },
+        {
+          "fixture": "r1_0_conv",
+          "pos": 174,
+          "cand": 314,
+          "ref": 440
+        }
+      ]
+    },
+    {
+      "conc": 8,
+      "cand": "cand_t40cap8",
+      "ref": "base_t8",
+      "gate": true,
+      "matched": 4096,
+      "total": 4096,
+      "exact_match": true,
+      "mismatches": []
+    }
+  ]
+}

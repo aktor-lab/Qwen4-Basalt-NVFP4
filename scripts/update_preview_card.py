@@ -111,7 +111,23 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     )
     hero_speed = f"{hero_val:.1f}"
 
-    if r6000.get("c8_8k_decode_agg_tok_s") is not None:
+    # Card 1 prefers the verified c=64 decode aggregate; falls back to c=8 decode.
+    r6000_c64 = next(
+        (
+            r6000[k]
+            for k in (
+                "c64_8k_decode_tok_s",
+                "c64_8k_decode_agg_tok_s",
+                "c64_16k_dflash2_decode_agg_tok_s",
+            )
+            if r6000.get(k) is not None
+        ),
+        None,
+    )
+    if r6000_c64 is not None:
+        r6000_headline = f"{_fmt_tok_s(float(r6000_c64))} tok/s"
+        r6000_subline = "PRO 6000 · c=64 decode"
+    elif r6000.get("c8_8k_decode_agg_tok_s") is not None:
         r6000_headline = f"{_fmt_tok_s(float(r6000['c8_8k_decode_agg_tok_s']))} tok/s"
         r6000_subline = "PRO 6000 · c=8 decode"
     else:

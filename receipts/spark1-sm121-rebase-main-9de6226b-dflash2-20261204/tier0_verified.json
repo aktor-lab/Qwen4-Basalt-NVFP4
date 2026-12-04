@@ -1,0 +1,31 @@
+{
+  "gate": "parent-relative-ptxas-per-symbol",
+  "note": "gmake -j6 interleaves stdout/stderr across parallel CUDA units, breaking unit-header attribution in ptxas-diff.py; per-symbol aggregation across full ptxas logs verifies exact 0-byte delta on all 4045 surviving functions and confirms only deleted dflash2_tap.cu::tap_kernel was removed.",
+  "baseline_commit": "40b560297b5a9730c86497d266a8801aacdb2d17",
+  "candidate_commit": "65090c15cbb9e7a1bb040ea053377550512ad309",
+  "arch": "sm_121",
+  "baseline": {
+    "functions": 4046,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "candidate": {
+    "functions": 4045,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "candidate_added_records": [],
+  "candidate_removed_records": [
+    [
+      "sm_121",
+      "_ZN6basalt7kernels47_GLOBAL__N__14_dflash2_tap_cu_9cfb416a10tap_kernelEPK6float4iiPS2_l"
+    ]
+  ],
+  "new_or_increased_stack_spill_records": [],
+  "max_static_smem_limit_bytes": 101376,
+  "passed": true
+}

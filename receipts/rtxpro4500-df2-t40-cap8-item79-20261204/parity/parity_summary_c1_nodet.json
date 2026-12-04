@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "binary": "<WORK_DIR>/qwen4-basalt/item79-df2t40cap8/bin/basalt-cand-6fea4593",
+  "exp_base": "a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8,df2_solo_policy=0",
+  "exp_cand": "a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8,df2_solo_policy=0",
+  "gen_tokens": 256,
+  "cells": [
+    {
+      "conc": 101,
+      "cand": "cand_t40cap8",
+      "ref": "oracle_spec0",
+      "gate": true,
+      "matched": 1536,
+      "total": 1536,
+      "exact_match": true,
+      "mismatches": []
+    },
+    {
+      "conc": 101,
+      "cand": "base_t8",
+      "ref": "oracle_spec0",
+      "gate": false,
+      "matched": 1536,
+      "total": 1536,
+      "exact_match": true,
+      "mismatches": []
+    },
+    {
+      "conc": 101,
+      "cand": "cand_t40cap8",
+      "ref": "base_t8",
+      "gate": true,
+      "matched": 1536,
+      "total": 1536,
+      "exact_match": true,
+      "mismatches": []
+    }
+  ]
+}
