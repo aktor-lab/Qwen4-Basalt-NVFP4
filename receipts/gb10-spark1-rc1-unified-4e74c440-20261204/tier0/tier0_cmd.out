@@ -1,0 +1,39 @@
+ 118:	aa1b03e5 	mov	x5, x27
+ 11c:	aa0303e1 	mov	x1, x3
+ 120:	f2c00022 	movk	x2, #0x1, lsl #32
+ 124:	d294c204 	mov	x4, #0xa610                	// #42512
+ 128:	b9008be6 	str	w6, [sp, #136]
+ 12c:	0ea12800 	xtn	v0.2s, v0.2d
+ 130:	fd004be8 	str	d8, [sp, #144]
+ 134:	b9009be6 	str	w6, [sp, #152]
+--
+ 2f8:	17ffffba 	b	1e0 <bool basalt::kernels::q4_flash::(anonymous namespace)::launch_warp<false>(float const*, basalt::kernels::QsaAttnPools const&, int const*, int const*, long, basalt::kernels::QsaShapes const&, float*, long, CUstream_st*)+0x1e0>
+ 2fc:	90000000 	adrp	x0, 0 <bool basalt::kernels::q4_flash::(anonymous namespace)::launch_warp<false>(float const*, basalt::kernels::QsaAttnPools const&, int const*, int const*, long, basalt::kernels::QsaShapes const&, float*, long, CUstream_st*)>
+			2fc: R_AARCH64_ADR_PREL_PG_HI21	.text+0x10
+ 300:	5294c202 	mov	w2, #0xa610                	// #42512
+ 304:	91000000 	add	x0, x0, #0x0
+			304: R_AARCH64_ADD_ABS_LO12_NC	.text+0x10
+ 308:	52800101 	mov	w1, #0x8                   	// #8
+ 30c:	94000000 	bl	0 <cudaFuncSetAttribute>
+--
+ 118:	aa1b03e5 	mov	x5, x27
+ 11c:	aa0303e1 	mov	x1, x3
+ 120:	f2c00022 	movk	x2, #0x1, lsl #32
+ 124:	d294c204 	mov	x4, #0xa610                	// #42512
+ 128:	b9008be6 	str	w6, [sp, #136]
+ 12c:	0ea12800 	xtn	v0.2s, v0.2d
+ 130:	fd004be8 	str	d8, [sp, #144]
+ 134:	b9009be6 	str	w6, [sp, #152]
+--
+ 2f8:	17ffffba 	b	1e0 <bool basalt::kernels::q4_moe::(anonymous namespace)::launch_warp<false>(float const*, basalt::kernels::QsaAttnPools const&, int const*, int const*, long, basalt::kernels::QsaShapes const&, float*, long, CUstream_st*)+0x1e0>
+ 2fc:	90000000 	adrp	x0, 0 <bool basalt::kernels::q4_moe::(anonymous namespace)::launch_warp<false>(float const*, basalt::kernels::QsaAttnPools const&, int const*, int const*, long, basalt::kernels::QsaShapes const&, float*, long, CUstream_st*)>
+			2fc: R_AARCH64_ADR_PREL_PG_HI21	.text+0xb00
+ 300:	5294c202 	mov	w2, #0xa610                	// #42512
+ 304:	91000000 	add	x0, x0, #0x0
+			304: R_AARCH64_ADD_ABS_LO12_NC	.text+0xb00
+ 308:	52800101 	mov	w1, #0x8                   	// #8
+ 30c:	94000000 	bl	0 <cudaFuncSetAttribute>
+src/bin/basalt:           ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=fc6f274c067477e62998927d55df16ac9584e5b7, for GNU/Linux 3.7.0, not stripped
+build-src/dec_moe_parity: ELF 64-bit LSB pie executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=856de0d3bfad7fed049da687763eb1729d805cfe, for GNU/Linux 3.7.0, not stripped
+481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d  src/bin/basalt
+90cc759d42be3ad99f48dbee1d90ef85646582f05e65f8af3cb81d019271924d  build-src/dec_moe_parity

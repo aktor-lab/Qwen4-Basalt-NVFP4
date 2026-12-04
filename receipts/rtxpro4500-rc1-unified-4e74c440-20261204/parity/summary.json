@@ -1,0 +1,1493 @@
+{
+  "rc": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "baseline": "1a4c7f073aabe5f684a9faf156c2b479f0999675",
+  "exp": "a3b_down_stream_min=65,df2_max_t=8",
+  "common": [
+    "--kv",
+    "int8",
+    "--prompt-cache",
+    "0",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--ple-io",
+    "direct",
+    "--expert-cache",
+    "10240",
+    "--expert-profile",
+    "./qwen4-basalt/qwen4-basalt/qwen4exp-40x256.prof",
+    "--resident-experts",
+    "--ram-reserve-mib",
+    "4096",
+    "--vram-reserve-mib",
+    "1024",
+    "--pool-workers",
+    "4",
+    "--prefill-cpu-share",
+    "0",
+    "--checkpoint-pool-mib",
+    "0",
+    "--eos-ids",
+    "2147483647",
+    "--deterministic-parity",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+  ],
+  "sequence_c1": [
+    "conv",
+    "struct",
+    "prose",
+    "code",
+    "32k",
+    "conv",
+    "struct",
+    "prose",
+    "code",
+    "32k"
+  ],
+  "batch_c4": [
+    "conv",
+    "struct",
+    "prose",
+    "code"
+  ],
+  "n_tokens": 128,
+  "modes": {
+    "c1-spec0": {
+      "elapsed_s": {
+        "rc_a": 35.28,
+        "rc_b": 33.11,
+        "base": 27.49
+      },
+      "rc_aa": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_base": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_b_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "base_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "drafts_rc_a": [
+        0,
+        0
+      ],
+      "drafts_rc_b": [
+        0,
+        0
+      ],
+      "drafts_base": [
+        0,
+        0
+      ],
+      "placement": {
+        "rc-a-c1-spec0": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "rc-b-c1-spec0": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "base-c1-spec0": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        }
+      },
+      "zero_slot_reuse": [
+        {
+          "key": "5_conv",
+          "match": true
+        },
+        {
+          "key": "6_struct",
+          "match": true
+        },
+        {
+          "key": "7_prose",
+          "match": true
+        },
+        {
+          "key": "8_code",
+          "match": true
+        },
+        {
+          "key": "9_32k",
+          "match": true
+        }
+      ],
+      "matched_rc_vs_base": 1280,
+      "total": 1280
+    },
+    "c1-mtp": {
+      "elapsed_s": {
+        "rc_a": 29.83,
+        "rc_b": 30.01,
+        "base": 31.2
+      },
+      "rc_aa": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_base": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_b_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "base_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "drafts_rc_a": [
+        734,
+        3808
+      ],
+      "drafts_rc_b": [
+        734,
+        3808
+      ],
+      "drafts_base": [
+        734,
+        3808
+      ],
+      "placement": {
+        "rc-a-c1-mtp": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "rc-b-c1-mtp": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "base-c1-mtp": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        }
+      },
+      "zero_slot_reuse": [
+        {
+          "key": "5_conv",
+          "match": true
+        },
+        {
+          "key": "6_struct",
+          "match": true
+        },
+        {
+          "key": "7_prose",
+          "match": true
+        },
+        {
+          "key": "8_code",
+          "match": true
+        },
+        {
+          "key": "9_32k",
+          "match": true
+        }
+      ],
+      "matched_rc_vs_base": 1280,
+      "total": 1280
+    },
+    "c1-dflash2_ext": {
+      "elapsed_s": {
+        "rc_a": 27.03,
+        "rc_b": 26.72,
+        "base": 26.63
+      },
+      "rc_aa": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_base": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_b_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "base_vs_rc_spec0_c1": [
+        {
+          "key": "0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "4_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "5_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "6_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "7_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "8_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "9_32k",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "drafts_rc_a": [
+        906,
+        2786
+      ],
+      "drafts_rc_b": [
+        906,
+        2786
+      ],
+      "drafts_base": [
+        906,
+        2786
+      ],
+      "placement": {
+        "rc-a-c1-dflash2_ext": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "rc-b-c1-dflash2_ext": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "base-c1-dflash2_ext": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        }
+      },
+      "zero_slot_reuse": [
+        {
+          "key": "5_conv",
+          "match": true
+        },
+        {
+          "key": "6_struct",
+          "match": true
+        },
+        {
+          "key": "7_prose",
+          "match": true
+        },
+        {
+          "key": "8_code",
+          "match": true
+        },
+        {
+          "key": "9_32k",
+          "match": true
+        }
+      ],
+      "matched_rc_vs_base": 1280,
+      "total": 1280
+    },
+    "c4-spec0": {
+      "elapsed_s": {
+        "rc_a": 13.07,
+        "rc_b": 12.71,
+        "base": null
+      },
+      "rc_aa": [
+        {
+          "key": "r0_0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r0_1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r0_2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r0_3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r1_0_conv",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r1_1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r1_2_prose",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r1_3_code",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        }
+      ],
+      "rc_vs_base": null,
+      "rc_vs_rc_spec0_c1": [
+        {
+          "key": "r0_0_conv",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            29,
+            10551,
+            41080
+          ]
+        },
+        {
+          "key": "r0_1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r0_2_prose",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            54,
+            12838,
+            13437
+          ]
+        },
+        {
+          "key": "r0_3_code",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            9,
+            6251,
+            7530
+          ]
+        },
+        {
+          "key": "r1_0_conv",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            0,
+            2,
+            4350
+          ]
+        },
+        {
+          "key": "r1_1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r1_2_prose",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            54,
+            12838,
+            13437
+          ]
+        },
+        {
+          "key": "r1_3_code",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            9,
+            6251,
+            7530
+          ]
+        }
+      ],
+      "rc_b_vs_rc_spec0_c1": [
+        {
+          "key": "r0_0_conv",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            29,
+            10551,
+            41080
+          ]
+        },
+        {
+          "key": "r0_1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r0_2_prose",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            54,
+            12838,
+            13437
+          ]
+        },
+        {
+          "key": "r0_3_code",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            9,
+            6251,
+            7530
+          ]
+        },
+        {
+          "key": "r1_0_conv",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            0,
+            2,
+            4350
+          ]
+        },
+        {
+          "key": "r1_1_struct",
+          "n": 128,
+          "match": true,
+          "first_diff": null
+        },
+        {
+          "key": "r1_2_prose",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            54,
+            12838,
+            13437
+          ]
+        },
+        {
+          "key": "r1_3_code",
+          "n": 128,
+          "match": false,
+          "first_diff": [
+            9,
+            6251,
+            7530
+          ]
+        }
+      ],
+      "base_vs_rc_spec0_c1": null,
+      "drafts_rc_a": [
+        0,
+        1022
+      ],
+      "drafts_rc_b": [
+        0,
+        1022
+      ],
+      "drafts_base": [
+        0,
+        0
+      ],
+      "placement": {
+        "rc-a-c4-spec0": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "rc-b-c4-spec0": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        },
+        "base-c4-spec0": {
+          "placement": [
+            [
+              "100",
+              "0.0",
+              "0.0"
+            ]
+          ],
+          "spill": []
+        }
+      },
+      "overlap": {
+        "rc_a": true,
+        "rc_b": true
+      },
+      "ffh": {
+        "rc-a-c4-spec0": [
+          "basalt batch: round groups: 1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+          "basalt batch: round groups: 1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+        ],
+        "rc-b-c4-spec0": [
+          "basalt batch: round groups: 1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:",
+          "basalt batch: round groups: 1 groups x128, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups:"
+        ]
+      },
+      "ffh_nonzero": true,
+      "ffh_aa_match": true,
+      "matched_rc_vs_base": null,
+      "total": 1024
+    }
+  },
+  "passed": false,
+  "unsupported": {
+    "dflash2_pack": "engine refused start rc=1: basalt: system: Linux, CUDA driver 13.5 / runtime 13.4\nbasalt: gpus: RTX PRO 4500 Blackwell (nvidia-smi 0)\nbasalt: error: ./qwen4-basalt/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section\n",
+    "dflash2_nvfp4": "engine refused start rc=1: basalt: system: Linux, CUDA driver 13.5 / runtime 13.4\nbasalt: gpus: RTX PRO 4500 Blackwell (nvidia-smi 0)\nbasalt: error: ./qwen4-basalt/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section (--drafter dflash2-nvfp4; or --dflash2 <dir>)\n"
+  },
+  "base_c4_unsupported": {
+    "c4-spec0": "engine error: ERR BGEN: no such free slot (--batch 0) or a bad max_new"
+  },
+  "fail_reason": "c4-spec0 RC vs RC spec-0 oracle mismatch"
+}

@@ -1,0 +1,144 @@
+{
+  "timestamp": "2026-12-04T17:06:17.615295+00:00",
+  "host": "thinkstation",
+  "engine": "basalt-rc1-4e74c440-dflash2",
+  "model": "jesdga--Qwen4-35B-A3B-Basalt",
+  "quant": "nvfp4",
+  "card": "rtxpro6000",
+  "drafter": "dflash2",
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 23338,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8202,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.122,
+      "median_stream_tok_s": 435.47,
+      "median_agg_tok_s": 261.57,
+      "median_agg_decode_tok_s": 435.47,
+      "median_ttft_s": 0.391,
+      "median_prefill_tok_s": 20961.2,
+      "cold_agg_tok_s": 270.7,
+      "cold_agg_decode_tok_s": 460.9,
+      "cold_stream_tok_s": 460.9,
+      "cold_ttft_s": 0.391,
+      "cold_prefill_tok_s": 20981.5,
+      "warm_agg_tok_s": 252.43,
+      "warm_agg_decode_tok_s": 410.04,
+      "warm_stream_tok_s": 410.04,
+      "warm_ttft_s": 0.392,
+      "warm_prefill_tok_s": 20940.9,
+      "per_rep": [
+        {
+          "rep": 0,
+          "agg_tok_s": 270.7,
+          "agg_decode_tok_s": 460.9,
+          "stream_tok_s": 460.9,
+          "ttft_s": 0.391,
+          "prefill_tok_s": 20981.5
+        },
+        {
+          "rep": 1,
+          "agg_tok_s": 252.43,
+          "agg_decode_tok_s": 410.04,
+          "stream_tok_s": 410.04,
+          "ttft_s": 0.392,
+          "prefill_tok_s": 20940.9
+        }
+      ],
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 8246,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.659,
+      "median_stream_tok_s": 481.1,
+      "median_agg_tok_s": 277.51,
+      "median_agg_decode_tok_s": 481.1,
+      "median_ttft_s": 0.392,
+      "median_prefill_tok_s": 21046.0,
+      "cold_agg_tok_s": 272.91,
+      "cold_agg_decode_tok_s": 467.54,
+      "cold_stream_tok_s": 467.54,
+      "cold_ttft_s": 0.392,
+      "cold_prefill_tok_s": 21027.6,
+      "warm_agg_tok_s": 282.1,
+      "warm_agg_decode_tok_s": 494.66,
+      "warm_stream_tok_s": 494.66,
+      "warm_ttft_s": 0.391,
+      "warm_prefill_tok_s": 21064.3,
+      "per_rep": [
+        {
+          "rep": 0,
+          "agg_tok_s": 272.91,
+          "agg_decode_tok_s": 467.54,
+          "stream_tok_s": 467.54,
+          "ttft_s": 0.392,
+          "prefill_tok_s": 21027.6
+        },
+        {
+          "rep": 1,
+          "agg_tok_s": 282.1,
+          "agg_decode_tok_s": 494.66,
+          "stream_tok_s": 494.66,
+          "ttft_s": 0.391,
+          "prefill_tok_s": 21064.3
+        }
+      ],
+      "valid": true,
+      "ceiling_pct": null
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8213,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.256,
+      "median_stream_tok_s": 516.34,
+      "median_agg_tok_s": 288.36,
+      "median_agg_decode_tok_s": 516.34,
+      "median_ttft_s": 0.391,
+      "median_prefill_tok_s": 20979.4,
+      "cold_agg_tok_s": 273.29,
+      "cold_agg_decode_tok_s": 467.84,
+      "cold_stream_tok_s": 467.84,
+      "cold_ttft_s": 0.391,
+      "cold_prefill_tok_s": 20993.9,
+      "warm_agg_tok_s": 303.42,
+      "warm_agg_decode_tok_s": 564.84,
+      "warm_stream_tok_s": 564.84,
+      "warm_ttft_s": 0.392,
+      "warm_prefill_tok_s": 20964.9,
+      "per_rep": [
+        {
+          "rep": 0,
+          "agg_tok_s": 273.29,
+          "agg_decode_tok_s": 467.84,
+          "stream_tok_s": 467.84,
+          "ttft_s": 0.391,
+          "prefill_tok_s": 20993.9
+        },
+        {
+          "rep": 1,
+          "agg_tok_s": 303.42,
+          "agg_decode_tok_s": 564.84,
+          "stream_tok_s": 564.84,
+          "ttft_s": 0.392,
+          "prefill_tok_s": 20964.9
+        }
+      ],
+      "valid": true,
+      "ceiling_pct": null
+    }
+  ]
+}

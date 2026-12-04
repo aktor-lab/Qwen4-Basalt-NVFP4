@@ -1,0 +1,67 @@
+{
+  "baseline": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20456,
+    "spill_stores_bytes": 37008,
+    "spill_loads_bytes": 83104
+  },
+  "candidate": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20456,
+    "spill_stores_bytes": 37008,
+    "spill_loads_bytes": 83104
+  },
+  "candidate_added_records": [],
+  "candidate_removed_records": [],
+  "candidate_missing_units": [],
+  "new_or_increased_stack_spill_records": [],
+  "max_static_smem_limit_bytes": 101376,
+  "passed": true,
+  "int8_qsa_prompt_attention": {
+    "baseline": {
+      "dynamic_smem_bytes_by_shape": {
+        "q4_flash": 42512,
+        "q4_moe": 42512
+      },
+      "registers": 251,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    },
+    "candidate": {
+      "dynamic_smem_bytes_by_shape": {
+        "q4_flash": 42512,
+        "q4_moe": 42512
+      },
+      "registers": 251,
+      "static_smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0
+    }
+  },
+  "commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "parent_commit": "1a4c7f073aabe5f684a9faf156c2b479f0999675",
+  "sm_arch": "sm_120",
+  "build_host": "thinkstation",
+  "toolchain": "Ubuntu 24.04, GCC 13.3.0, CUDA 13.0.88, sm_120a",
+  "ptxas_log_sha256": {
+    "baseline": "a4c5efa34e3e1ac0cdb640ff2ae2c92788a3323e2c03597e678de16b4ccbfb05",
+    "candidate": "3e8c2b0275b46a742e0c7bb418452aa406e2c16a7a080a4ba988a732a096690d"
+  },
+  "cpu_tests": {
+    "ctest_passed": 8,
+    "converter_passed": 108,
+    "converter_subtests_passed": 12
+  },
+  "dec_moe_parity": "Linked with the already-audited CUDA objects and added no CUDA compilation.",
+  "artifacts": {
+    "basalt": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+    "dec_moe_parity": "45ce062d72d5b4beeff8b885a75564fd5ddcadf3e9e907e65f306c38bf8abec3"
+  }
+}

@@ -1,0 +1,1436 @@
+{
+  "df2_c1": {
+    "tag": "df2_c1",
+    "c": 1,
+    "decode_wall_ms": 121.01,
+    "gpu_busy_ms": 92.18,
+    "gpu_gap_ms": 28.84,
+    "gpu_busy_pct": 76.17,
+    "gpu_gap_pct": 23.83,
+    "sum_kernel_ms": 140.96,
+    "overlap_ratio": 1.529,
+    "graph_launches": 68,
+    "gaps_gt_50us_count": 48,
+    "gaps_gt_50us_total_ms": 28.31,
+    "gaps_gt_50us_median_us": 127.3,
+    "categories": {
+      "Dense / Shared GEMM": {
+        "ms": 45.4,
+        "pct_gpu": 32.21,
+        "pct_wall": 37.51,
+        "instances": 5247
+      },
+      "MoE NVFP4 GEMM & Routing": {
+        "ms": 29.68,
+        "pct_gpu": 21.05,
+        "pct_wall": 24.52,
+        "instances": 2720
+      },
+      "HC / Norms / RoPE": {
+        "ms": 24.24,
+        "pct_gpu": 17.2,
+        "pct_wall": 20.03,
+        "instances": 2049
+      },
+      "Other / Utility": {
+        "ms": 16.07,
+        "pct_gpu": 11.4,
+        "pct_wall": 13.28,
+        "instances": 4560
+      },
+      "GDN (Gated DeltaNet)": {
+        "ms": 12.69,
+        "pct_gpu": 9.0,
+        "pct_wall": 10.49,
+        "instances": 503
+      },
+      "LM Head / Logits / Sampling": {
+        "ms": 6.11,
+        "pct_gpu": 4.34,
+        "pct_wall": 5.05,
+        "instances": 32
+      },
+      "QSA Attention & Indexer": {
+        "ms": 6.02,
+        "pct_gpu": 4.27,
+        "pct_wall": 4.97,
+        "instances": 510
+      },
+      "DFlash2 Draft/Verify": {
+        "ms": 0.76,
+        "pct_gpu": 0.54,
+        "pct_wall": 0.63,
+        "instances": 181
+      }
+    },
+    "top15": [
+      {
+        "kernel": "native_gu_multi_kernel<(int)40, (bool)0, (int)128>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 680,
+        "ms": 16.76,
+        "avg_us": 24.7,
+        "pct_gpu": 11.89,
+        "pct_wall": 13.85
+      },
+      {
+        "kernel": "dense_tc_one_kernel<(int)14, (int)24>",
+        "cat": "Dense / Shared GEMM",
+        "n": 960,
+        "ms": 10.68,
+        "avg_us": 11.1,
+        "pct_gpu": 7.58,
+        "pct_wall": 8.83
+      },
+      {
+        "kernel": "hc_fused_kernel<(int)8, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 648,
+        "ms": 10.32,
+        "avg_us": 15.9,
+        "pct_gpu": 7.32,
+        "pct_wall": 8.52
+      },
+      {
+        "kernel": "dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>",
+        "cat": "Dense / Shared GEMM",
+        "n": 450,
+        "ms": 9.44,
+        "avg_us": 21.0,
+        "pct_gpu": 6.7,
+        "pct_wall": 7.8
+      },
+      {
+        "kernel": "native_down_multi_kernel<(int)40, (bool)1, (int)0>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 680,
+        "ms": 8.59,
+        "avg_us": 12.6,
+        "pct_gpu": 6.09,
+        "pct_wall": 7.1
+      },
+      {
+        "kernel": "gdn_commit_layers_dyn_kernel",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 18,
+        "ms": 6.36,
+        "avg_us": 353.6,
+        "pct_gpu": 4.51,
+        "pct_wall": 5.26
+      },
+      {
+        "kernel": "rec_kernel<(int)8, (int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 450,
+        "ms": 6.2,
+        "avg_us": 13.8,
+        "pct_gpu": 4.4,
+        "pct_wall": 5.13
+      },
+      {
+        "kernel": "native_q80_mma_kernel",
+        "cat": "LM Head / Logits / Sampling",
+        "n": 15,
+        "ms": 6.01,
+        "avg_us": 400.6,
+        "pct_gpu": 4.26,
+        "pct_wall": 4.97
+      },
+      {
+        "kernel": "bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)1>",
+        "cat": "Dense / Shared GEMM",
+        "n": 930,
+        "ms": 5.4,
+        "avg_us": 5.8,
+        "pct_gpu": 3.83,
+        "pct_wall": 4.47
+      },
+      {
+        "kernel": "hc_fused_kernel<(int)7, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 324,
+        "ms": 4.85,
+        "avg_us": 15.0,
+        "pct_gpu": 3.44,
+        "pct_wall": 4.01
+      },
+      {
+        "kernel": "qproj_half_kernel<(int)14>",
+        "cat": "Other / Utility",
+        "n": 340,
+        "ms": 4.04,
+        "avg_us": 11.9,
+        "pct_gpu": 2.87,
+        "pct_wall": 3.34
+      },
+      {
+        "kernel": "q4_moe::attn_chunk_v2<(int)1, (bool)0>",
+        "cat": "QSA Attention & Indexer",
+        "n": 170,
+        "ms": 3.54,
+        "avg_us": 20.8,
+        "pct_gpu": 2.51,
+        "pct_wall": 2.93
+      },
+      {
+        "kernel": "basalt::kernels::wgemm::detail::wgemm_kernel<(int)1, (int)64, (int)1, (int)25...",
+        "cat": "Dense / Shared GEMM",
+        "n": 325,
+        "ms": 3.54,
+        "avg_us": 10.9,
+        "pct_gpu": 2.51,
+        "pct_wall": 2.93
+      },
+      {
+        "kernel": "basalt::prefill::fp4_dense::<unnamed>::kernel<(int)16, (bool)0, (bool)0, (boo...",
+        "cat": "Dense / Shared GEMM",
+        "n": 16,
+        "ms": 3.06,
+        "avg_us": 191.3,
+        "pct_gpu": 2.17,
+        "pct_wall": 2.53
+      },
+      {
+        "kernel": "native_mmvq_multi_kernel<Q6KTraits, (int)8, (int)4, (int)1>",
+        "cat": "Dense / Shared GEMM",
+        "n": 640,
+        "ms": 2.35,
+        "avg_us": 3.7,
+        "pct_gpu": 1.67,
+        "pct_wall": 1.94
+      }
+    ],
+    "top_api": [
+      {
+        "api": "cudaStreamSynchronize_v3020",
+        "n": 33,
+        "ms": 90.47,
+        "avg_us": 2741.5
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "n": 68,
+        "ms": 19.29,
+        "avg_us": 283.7
+      },
+      {
+        "api": "cudaLaunchKernel_v7000",
+        "n": 13,
+        "ms": 1.72,
+        "avg_us": 132.6
+      },
+      {
+        "api": "cuLibraryLoadData",
+        "n": 2,
+        "ms": 1.63,
+        "avg_us": 817.5
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "n": 6,
+        "ms": 1.23,
+        "avg_us": 205.7
+      },
+      {
+        "api": "cudaLaunchKernelExC_v11060",
+        "n": 132,
+        "ms": 0.34,
+        "avg_us": 2.6
+      }
+    ]
+  },
+  "df2_c8": {
+    "tag": "df2_c8",
+    "c": 8,
+    "decode_wall_ms": 454.34,
+    "gpu_busy_ms": 366.87,
+    "gpu_gap_ms": 87.48,
+    "gpu_busy_pct": 80.75,
+    "gpu_gap_pct": 19.25,
+    "sum_kernel_ms": 491.73,
+    "overlap_ratio": 1.34,
+    "graph_launches": 190,
+    "gaps_gt_50us_count": 76,
+    "gaps_gt_50us_total_ms": 83.54,
+    "gaps_gt_50us_median_us": 1115.0,
+    "categories": {
+      "Dense / Shared GEMM": {
+        "ms": 138.76,
+        "pct_gpu": 28.22,
+        "pct_wall": 30.54,
+        "instances": 18214
+      },
+      "MoE NVFP4 GEMM & Routing": {
+        "ms": 118.09,
+        "pct_gpu": 24.01,
+        "pct_wall": 25.99,
+        "instances": 10080
+      },
+      "HC / Norms / RoPE": {
+        "ms": 88.06,
+        "pct_gpu": 17.91,
+        "pct_wall": 19.38,
+        "instances": 7056
+      },
+      "GDN (Gated DeltaNet)": {
+        "ms": 58.19,
+        "pct_gpu": 11.83,
+        "pct_wall": 12.81,
+        "instances": 3843
+      },
+      "Other / Utility": {
+        "ms": 38.63,
+        "pct_gpu": 7.86,
+        "pct_wall": 8.5,
+        "instances": 16066
+      },
+      "LM Head / Logits / Sampling": {
+        "ms": 26.14,
+        "pct_gpu": 5.32,
+        "pct_wall": 5.75,
+        "instances": 126
+      },
+      "QSA Attention & Indexer": {
+        "ms": 22.56,
+        "pct_gpu": 4.59,
+        "pct_wall": 4.97,
+        "instances": 1890
+      },
+      "DFlash2 Draft/Verify": {
+        "ms": 1.31,
+        "pct_gpu": 0.27,
+        "pct_wall": 0.29,
+        "instances": 320
+      }
+    },
+    "top15": [
+      {
+        "kernel": "hc_fused_kernel<(int)8, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 5022,
+        "ms": 79.98,
+        "avg_us": 15.9,
+        "pct_gpu": 16.27,
+        "pct_wall": 17.6
+      },
+      {
+        "kernel": "native_gu_multi_kernel<(int)40, (bool)0, (int)128>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2520,
+        "ms": 66.47,
+        "avg_us": 26.4,
+        "pct_gpu": 13.52,
+        "pct_wall": 14.63
+      },
+      {
+        "kernel": "native_down_multi_kernel<(int)40, (bool)1, (int)0>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2520,
+        "ms": 34.6,
+        "avg_us": 13.7,
+        "pct_gpu": 7.04,
+        "pct_wall": 7.61
+      },
+      {
+        "kernel": "dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>",
+        "cat": "Dense / Shared GEMM",
+        "n": 1890,
+        "ms": 31.32,
+        "avg_us": 16.6,
+        "pct_gpu": 6.37,
+        "pct_wall": 6.89
+      },
+      {
+        "kernel": "rec_split_seg_kernel<(int)8, (int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1890,
+        "ms": 31.14,
+        "avg_us": 16.5,
+        "pct_gpu": 6.33,
+        "pct_wall": 6.85
+      },
+      {
+        "kernel": "dense_tc_one_kernel<(int)14, (int)24>",
+        "cat": "Dense / Shared GEMM",
+        "n": 3780,
+        "ms": 31.05,
+        "avg_us": 8.2,
+        "pct_gpu": 6.31,
+        "pct_wall": 6.83
+      },
+      {
+        "kernel": "native_q80_mma_kernel",
+        "cat": "LM Head / Logits / Sampling",
+        "n": 63,
+        "ms": 25.73,
+        "avg_us": 408.4,
+        "pct_gpu": 5.23,
+        "pct_wall": 5.66
+      },
+      {
+        "kernel": "gates_kernel<(int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1890,
+        "ms": 23.81,
+        "avg_us": 12.6,
+        "pct_gpu": 4.84,
+        "pct_wall": 5.24
+      },
+      {
+        "kernel": "bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)1>",
+        "cat": "Dense / Shared GEMM",
+        "n": 3906,
+        "ms": 22.79,
+        "avg_us": 5.8,
+        "pct_gpu": 4.63,
+        "pct_wall": 5.02
+      },
+      {
+        "kernel": "native_mmvq_multi_kernel<Q6KTraits, (int)8, (int)4, (int)1>",
+        "cat": "Dense / Shared GEMM",
+        "n": 4960,
+        "ms": 19.3,
+        "avg_us": 3.9,
+        "pct_gpu": 3.92,
+        "pct_wall": 4.25
+      },
+      {
+        "kernel": "native_mmvq_multi_kernel<Q6KTraits, (int)8, (int)4, (int)2>",
+        "cat": "Dense / Shared GEMM",
+        "n": 2480,
+        "ms": 15.5,
+        "avg_us": 6.2,
+        "pct_gpu": 3.15,
+        "pct_wall": 3.41
+      },
+      {
+        "kernel": "rec_norm_kernel",
+        "cat": "Other / Utility",
+        "n": 1890,
+        "ms": 14.8,
+        "avg_us": 7.8,
+        "pct_gpu": 3.01,
+        "pct_wall": 3.26
+      },
+      {
+        "kernel": "q4_moe::attn_chunk_v2<(int)1, (bool)1>",
+        "cat": "QSA Attention & Indexer",
+        "n": 630,
+        "ms": 11.93,
+        "avg_us": 18.9,
+        "pct_gpu": 2.43,
+        "pct_wall": 2.63
+      },
+      {
+        "kernel": "dense_tc_tile_kernel<(int)14>",
+        "cat": "Dense / Shared GEMM",
+        "n": 630,
+        "ms": 11.26,
+        "avg_us": 17.9,
+        "pct_gpu": 2.29,
+        "pct_wall": 2.48
+      },
+      {
+        "kernel": "block_scores_seg_kernel",
+        "cat": "QSA Attention & Indexer",
+        "n": 630,
+        "ms": 8.79,
+        "avg_us": 14.0,
+        "pct_gpu": 1.79,
+        "pct_wall": 1.93
+      }
+    ],
+    "top_api": [
+      {
+        "api": "cudaStreamSynchronize_v3020",
+        "n": 632,
+        "ms": 361.7,
+        "avg_us": 572.3
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "n": 190,
+        "ms": 56.91,
+        "avg_us": 299.5
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "n": 2,
+        "ms": 6.31,
+        "avg_us": 3153.7
+      },
+      {
+        "api": "cudaLaunchKernel_v7000",
+        "n": 600,
+        "ms": 0.98,
+        "avg_us": 1.6
+      },
+      {
+        "api": "cuMemUnmap",
+        "n": 17,
+        "ms": 0.69,
+        "avg_us": 40.4
+      },
+      {
+        "api": "cudaLaunchKernelExC_v11060",
+        "n": 314,
+        "ms": 0.51,
+        "avg_us": 1.6
+      }
+    ]
+  },
+  "df2_c16": {
+    "tag": "df2_c16",
+    "c": 16,
+    "decode_wall_ms": 664.84,
+    "gpu_busy_ms": 548.65,
+    "gpu_gap_ms": 116.2,
+    "gpu_busy_pct": 82.52,
+    "gpu_gap_pct": 17.48,
+    "sum_kernel_ms": 741.45,
+    "overlap_ratio": 1.351,
+    "graph_launches": 190,
+    "gaps_gt_50us_count": 115,
+    "gaps_gt_50us_total_ms": 113.68,
+    "gaps_gt_50us_median_us": 1305.3,
+    "categories": {
+      "Dense / Shared GEMM": {
+        "ms": 211.92,
+        "pct_gpu": 28.58,
+        "pct_wall": 31.88,
+        "instances": 24634
+      },
+      "HC / Norms / RoPE": {
+        "ms": 176.8,
+        "pct_gpu": 23.85,
+        "pct_wall": 26.59,
+        "instances": 12159
+      },
+      "MoE NVFP4 GEMM & Routing": {
+        "ms": 141.9,
+        "pct_gpu": 19.14,
+        "pct_wall": 21.34,
+        "instances": 10080
+      },
+      "GDN (Gated DeltaNet)": {
+        "ms": 69.48,
+        "pct_gpu": 9.37,
+        "pct_wall": 10.45,
+        "instances": 3843
+      },
+      "LM Head / Logits / Sampling": {
+        "ms": 51.01,
+        "pct_gpu": 6.88,
+        "pct_wall": 7.67,
+        "instances": 189
+      },
+      "Other / Utility": {
+        "ms": 49.76,
+        "pct_gpu": 6.71,
+        "pct_wall": 7.49,
+        "instances": 16066
+      },
+      "QSA Attention & Indexer": {
+        "ms": 38.85,
+        "pct_gpu": 5.24,
+        "pct_wall": 5.84,
+        "instances": 1890
+      },
+      "DFlash2 Draft/Verify": {
+        "ms": 1.71,
+        "pct_gpu": 0.23,
+        "pct_wall": 0.26,
+        "instances": 320
+      }
+    },
+    "top15": [
+      {
+        "kernel": "hc_fused_kernel<(int)8, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 10125,
+        "ms": 166.08,
+        "avg_us": 16.4,
+        "pct_gpu": 22.4,
+        "pct_wall": 24.98
+      },
+      {
+        "kernel": "native_gu_multi_kernel<(int)40, (bool)0, (int)128>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2520,
+        "ms": 81.82,
+        "avg_us": 32.5,
+        "pct_gpu": 11.04,
+        "pct_wall": 12.31
+      },
+      {
+        "kernel": "native_mmvq_tiles_kernel<Q6KTraits, (int)2>",
+        "cat": "Dense / Shared GEMM",
+        "n": 7560,
+        "ms": 60.2,
+        "avg_us": 8.0,
+        "pct_gpu": 8.12,
+        "pct_wall": 9.06
+      },
+      {
+        "kernel": "rec_split_seg_kernel<(int)8, (int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1890,
+        "ms": 58.43,
+        "avg_us": 30.9,
+        "pct_gpu": 7.88,
+        "pct_wall": 8.79
+      },
+      {
+        "kernel": "dense_tc_one_kernel<(int)14, (int)24>",
+        "cat": "Dense / Shared GEMM",
+        "n": 7560,
+        "ms": 55.27,
+        "avg_us": 7.3,
+        "pct_gpu": 7.45,
+        "pct_wall": 8.31
+      },
+      {
+        "kernel": "native_q80_mma_kernel",
+        "cat": "LM Head / Logits / Sampling",
+        "n": 126,
+        "ms": 50.26,
+        "avg_us": 398.9,
+        "pct_gpu": 6.78,
+        "pct_wall": 7.56
+      },
+      {
+        "kernel": "dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>",
+        "cat": "Dense / Shared GEMM",
+        "n": 3780,
+        "ms": 46.56,
+        "avg_us": 12.3,
+        "pct_gpu": 6.28,
+        "pct_wall": 7.0
+      },
+      {
+        "kernel": "native_down_stream_kernel<(int)40, (int)512, (bool)1, (int)1>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2520,
+        "ms": 45.22,
+        "avg_us": 17.9,
+        "pct_gpu": 6.1,
+        "pct_wall": 6.8
+      },
+      {
+        "kernel": "bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)2>",
+        "cat": "Dense / Shared GEMM",
+        "n": 3906,
+        "ms": 26.73,
+        "avg_us": 6.8,
+        "pct_gpu": 3.61,
+        "pct_wall": 4.02
+      },
+      {
+        "kernel": "q4_moe::attn_chunk_v2<(int)1, (bool)1>",
+        "cat": "QSA Attention & Indexer",
+        "n": 630,
+        "ms": 19.73,
+        "avg_us": 31.3,
+        "pct_gpu": 2.66,
+        "pct_wall": 2.97
+      },
+      {
+        "kernel": "rec_norm_kernel",
+        "cat": "Other / Utility",
+        "n": 1890,
+        "ms": 17.62,
+        "avg_us": 9.3,
+        "pct_gpu": 2.38,
+        "pct_wall": 2.65
+      },
+      {
+        "kernel": "block_scores_seg_kernel",
+        "cat": "QSA Attention & Indexer",
+        "n": 630,
+        "ms": 16.72,
+        "avg_us": 26.5,
+        "pct_gpu": 2.26,
+        "pct_wall": 2.52
+      },
+      {
+        "kernel": "dense_tc_tile_kernel<(int)14>",
+        "cat": "Dense / Shared GEMM",
+        "n": 1260,
+        "ms": 13.73,
+        "avg_us": 10.9,
+        "pct_gpu": 1.85,
+        "pct_wall": 2.07
+      },
+      {
+        "kernel": "resident_plan_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2520,
+        "ms": 9.86,
+        "avg_us": 3.9,
+        "pct_gpu": 1.33,
+        "pct_wall": 1.48
+      },
+      {
+        "kernel": "gates_kernel<(int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1890,
+        "ms": 7.26,
+        "avg_us": 3.8,
+        "pct_gpu": 0.98,
+        "pct_wall": 1.09
+      }
+    ],
+    "top_api": [
+      {
+        "api": "cudaStreamSynchronize_v3020",
+        "n": 1136,
+        "ms": 541.22,
+        "avg_us": 476.4
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "n": 190,
+        "ms": 76.93,
+        "avg_us": 404.9
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "n": 2,
+        "ms": 7.44,
+        "avg_us": 3721.6
+      },
+      {
+        "api": "cudaLaunchKernel_v7000",
+        "n": 722,
+        "ms": 1.15,
+        "avg_us": 1.6
+      },
+      {
+        "api": "cudaLaunchKernelExC_v11060",
+        "n": 494,
+        "ms": 0.81,
+        "avg_us": 1.6
+      },
+      {
+        "api": "cuMemUnmap",
+        "n": 17,
+        "ms": 0.68,
+        "avg_us": 40.0
+      }
+    ]
+  },
+  "df2_c32": {
+    "tag": "df2_c32",
+    "c": 32,
+    "decode_wall_ms": 851.04,
+    "gpu_busy_ms": 705.7,
+    "gpu_gap_ms": 145.34,
+    "gpu_busy_pct": 82.92,
+    "gpu_gap_pct": 17.08,
+    "sum_kernel_ms": 1012.65,
+    "overlap_ratio": 1.435,
+    "graph_launches": 142,
+    "gaps_gt_50us_count": 95,
+    "gaps_gt_50us_total_ms": 143.8,
+    "gaps_gt_50us_median_us": 152.1,
+    "categories": {
+      "Dense / Shared GEMM": {
+        "ms": 324.88,
+        "pct_gpu": 32.08,
+        "pct_wall": 38.17,
+        "instances": 27810
+      },
+      "HC / Norms / RoPE": {
+        "ms": 242.82,
+        "pct_gpu": 23.98,
+        "pct_wall": 28.53,
+        "instances": 16685
+      },
+      "MoE NVFP4 GEMM & Routing": {
+        "ms": 161.05,
+        "pct_gpu": 15.9,
+        "pct_wall": 18.92,
+        "instances": 7520
+      },
+      "GDN (Gated DeltaNet)": {
+        "ms": 115.15,
+        "pct_gpu": 11.37,
+        "pct_wall": 13.53,
+        "instances": 2867
+      },
+      "LM Head / Logits / Sampling": {
+        "ms": 75.78,
+        "pct_gpu": 7.48,
+        "pct_wall": 8.9,
+        "instances": 235
+      },
+      "QSA Attention & Indexer": {
+        "ms": 45.53,
+        "pct_gpu": 4.5,
+        "pct_wall": 5.35,
+        "instances": 1410
+      },
+      "Other / Utility": {
+        "ms": 44.84,
+        "pct_gpu": 4.43,
+        "pct_wall": 5.27,
+        "instances": 11986
+      },
+      "DFlash2 Draft/Verify": {
+        "ms": 2.61,
+        "pct_gpu": 0.26,
+        "pct_wall": 0.31,
+        "instances": 240
+      }
+    },
+    "top15": [
+      {
+        "kernel": "hc_fused_kernel<(int)8, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 15147,
+        "ms": 235.07,
+        "avg_us": 15.5,
+        "pct_gpu": 23.21,
+        "pct_wall": 27.62
+      },
+      {
+        "kernel": "native_mmvq_tiles_kernel<Q6KTraits, (int)2>",
+        "cat": "Dense / Shared GEMM",
+        "n": 5640,
+        "ms": 128.87,
+        "avg_us": 22.9,
+        "pct_gpu": 12.73,
+        "pct_wall": 15.14
+      },
+      {
+        "kernel": "rec_split_seg_kernel<(int)8, (int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1410,
+        "ms": 102.79,
+        "avg_us": 72.9,
+        "pct_gpu": 10.15,
+        "pct_wall": 12.08
+      },
+      {
+        "kernel": "native_gu_stream_kernel<(int)40, (int)2048, (int)2>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 83.72,
+        "avg_us": 44.5,
+        "pct_gpu": 8.27,
+        "pct_wall": 9.84
+      },
+      {
+        "kernel": "dense_tc_one_kernel<(int)14, (int)24>",
+        "cat": "Dense / Shared GEMM",
+        "n": 11280,
+        "ms": 79.38,
+        "avg_us": 7.0,
+        "pct_gpu": 7.84,
+        "pct_wall": 9.33
+      },
+      {
+        "kernel": "native_q80_mma_kernel",
+        "cat": "LM Head / Logits / Sampling",
+        "n": 188,
+        "ms": 74.69,
+        "avg_us": 397.3,
+        "pct_gpu": 7.38,
+        "pct_wall": 8.78
+      },
+      {
+        "kernel": "dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>",
+        "cat": "Dense / Shared GEMM",
+        "n": 5640,
+        "ms": 56.61,
+        "avg_us": 10.0,
+        "pct_gpu": 5.59,
+        "pct_wall": 6.65
+      },
+      {
+        "kernel": "native_down_stream_kernel<(int)40, (int)512, (bool)1, (int)2>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 52.14,
+        "avg_us": 27.7,
+        "pct_gpu": 5.15,
+        "pct_wall": 6.13
+      },
+      {
+        "kernel": "q4_moe::attn_chunk_v2<(int)1, (bool)1>",
+        "cat": "QSA Attention & Indexer",
+        "n": 470,
+        "ms": 26.43,
+        "avg_us": 56.2,
+        "pct_gpu": 2.61,
+        "pct_wall": 3.11
+      },
+      {
+        "kernel": "bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)4>",
+        "cat": "Dense / Shared GEMM",
+        "n": 2914,
+        "ms": 26.2,
+        "avg_us": 9.0,
+        "pct_gpu": 2.59,
+        "pct_wall": 3.08
+      },
+      {
+        "kernel": "dense_tc_tile_kernel<(int)14>",
+        "cat": "Dense / Shared GEMM",
+        "n": 1880,
+        "ms": 21.81,
+        "avg_us": 11.6,
+        "pct_gpu": 2.15,
+        "pct_wall": 2.56
+      },
+      {
+        "kernel": "block_scores_seg_kernel",
+        "cat": "QSA Attention & Indexer",
+        "n": 470,
+        "ms": 16.39,
+        "avg_us": 34.9,
+        "pct_gpu": 1.62,
+        "pct_wall": 1.93
+      },
+      {
+        "kernel": "swiglu_q8_1_entries_pdl_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 14.76,
+        "avg_us": 7.9,
+        "pct_gpu": 1.46,
+        "pct_wall": 1.73
+      },
+      {
+        "kernel": "rec_norm_kernel",
+        "cat": "Other / Utility",
+        "n": 1410,
+        "ms": 14.09,
+        "avg_us": 10.0,
+        "pct_gpu": 1.39,
+        "pct_wall": 1.66
+      },
+      {
+        "kernel": "resident_plan_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 10.42,
+        "avg_us": 5.5,
+        "pct_gpu": 1.03,
+        "pct_wall": 1.22
+      }
+    ],
+    "top_api": [
+      {
+        "api": "cudaStreamSynchronize_v3020",
+        "n": 1600,
+        "ms": 694.87,
+        "avg_us": 434.3
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "n": 142,
+        "ms": 88.11,
+        "avg_us": 620.5
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "n": 2,
+        "ms": 11.37,
+        "avg_us": 5684.5
+      },
+      {
+        "api": "cudaLaunchKernelExC_v11060",
+        "n": 844,
+        "ms": 1.56,
+        "avg_us": 1.8
+      },
+      {
+        "api": "cudaLaunchKernel_v7000",
+        "n": 736,
+        "ms": 1.15,
+        "avg_us": 1.6
+      },
+      {
+        "api": "cudaGraphUpload_v10000",
+        "n": 2,
+        "ms": 0.87,
+        "avg_us": 432.7
+      }
+    ]
+  },
+  "df2_c64": {
+    "tag": "df2_c64",
+    "c": 64,
+    "decode_wall_ms": 1474.19,
+    "gpu_busy_ms": 1304.89,
+    "gpu_gap_ms": 169.3,
+    "gpu_busy_pct": 88.52,
+    "gpu_gap_pct": 11.48,
+    "sum_kernel_ms": 1787.48,
+    "overlap_ratio": 1.37,
+    "graph_launches": 142,
+    "gaps_gt_50us_count": 94,
+    "gaps_gt_50us_total_ms": 168.05,
+    "gaps_gt_50us_median_us": 1016.7,
+    "categories": {
+      "HC / Norms / RoPE": {
+        "ms": 461.2,
+        "pct_gpu": 25.8,
+        "pct_wall": 31.29,
+        "instances": 31913
+      },
+      "Dense / Shared GEMM": {
+        "ms": 441.72,
+        "pct_gpu": 24.71,
+        "pct_wall": 29.96,
+        "instances": 46610
+      },
+      "MoE NVFP4 GEMM & Routing": {
+        "ms": 319.43,
+        "pct_gpu": 17.87,
+        "pct_wall": 21.67,
+        "instances": 7520
+      },
+      "GDN (Gated DeltaNet)": {
+        "ms": 258.33,
+        "pct_gpu": 14.45,
+        "pct_wall": 17.52,
+        "instances": 2867
+      },
+      "LM Head / Logits / Sampling": {
+        "ms": 152.19,
+        "pct_gpu": 8.51,
+        "pct_wall": 10.32,
+        "instances": 423
+      },
+      "QSA Attention & Indexer": {
+        "ms": 88.05,
+        "pct_gpu": 4.93,
+        "pct_wall": 5.97,
+        "instances": 1410
+      },
+      "Other / Utility": {
+        "ms": 61.26,
+        "pct_gpu": 3.43,
+        "pct_wall": 4.16,
+        "instances": 11986
+      },
+      "DFlash2 Draft/Verify": {
+        "ms": 5.3,
+        "pct_gpu": 0.3,
+        "pct_wall": 0.36,
+        "instances": 240
+      }
+    },
+    "top15": [
+      {
+        "kernel": "hc_fused_kernel<(int)8, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 30375,
+        "ms": 452.35,
+        "avg_us": 14.9,
+        "pct_gpu": 25.31,
+        "pct_wall": 30.68
+      },
+      {
+        "kernel": "rec_split_seg_kernel<(int)8, (int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1410,
+        "ms": 236.76,
+        "avg_us": 167.9,
+        "pct_gpu": 13.25,
+        "pct_wall": 16.06
+      },
+      {
+        "kernel": "native_q80_mma_kernel",
+        "cat": "LM Head / Logits / Sampling",
+        "n": 376,
+        "ms": 150.1,
+        "avg_us": 399.2,
+        "pct_gpu": 8.4,
+        "pct_wall": 10.18
+      },
+      {
+        "kernel": "dense_tc_one_kernel<(int)14, (int)24>",
+        "cat": "Dense / Shared GEMM",
+        "n": 22560,
+        "ms": 142.72,
+        "avg_us": 6.3,
+        "pct_gpu": 7.98,
+        "pct_wall": 9.68
+      },
+      {
+        "kernel": "native_gu_stream_kernel<(int)40, (int)2048, (int)2>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 122.25,
+        "avg_us": 65.0,
+        "pct_gpu": 6.84,
+        "pct_wall": 8.29
+      },
+      {
+        "kernel": "swiglu_q8_1_entries_pdl_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 103.32,
+        "avg_us": 55.0,
+        "pct_gpu": 5.78,
+        "pct_wall": 7.01
+      },
+      {
+        "kernel": "dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>",
+        "cat": "Dense / Shared GEMM",
+        "n": 11280,
+        "ms": 100.58,
+        "avg_us": 8.9,
+        "pct_gpu": 5.63,
+        "pct_wall": 6.82
+      },
+      {
+        "kernel": "native_mmvq_tiles_kernel<Q6KTraits, (int)2>",
+        "cat": "Dense / Shared GEMM",
+        "n": 5640,
+        "ms": 94.92,
+        "avg_us": 16.8,
+        "pct_gpu": 5.31,
+        "pct_wall": 6.44
+      },
+      {
+        "kernel": "native_down_stream_kernel<(int)40, (int)512, (bool)1, (int)2>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 71.67,
+        "avg_us": 38.1,
+        "pct_gpu": 4.01,
+        "pct_wall": 4.86
+      },
+      {
+        "kernel": "q4_moe::attn_chunk_v2<(int)1, (bool)1>",
+        "cat": "QSA Attention & Indexer",
+        "n": 470,
+        "ms": 52.56,
+        "avg_us": 111.8,
+        "pct_gpu": 2.94,
+        "pct_wall": 3.57
+      },
+      {
+        "kernel": "bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)4>",
+        "cat": "Dense / Shared GEMM",
+        "n": 2914,
+        "ms": 47.97,
+        "avg_us": 16.5,
+        "pct_gpu": 2.68,
+        "pct_wall": 3.25
+      },
+      {
+        "kernel": "dense_tc_tile_kernel<(int)14>",
+        "cat": "Dense / Shared GEMM",
+        "n": 3760,
+        "ms": 35.85,
+        "avg_us": 9.5,
+        "pct_gpu": 2.01,
+        "pct_wall": 2.43
+      },
+      {
+        "kernel": "block_scores_seg_kernel",
+        "cat": "QSA Attention & Indexer",
+        "n": 470,
+        "ms": 29.9,
+        "avg_us": 63.6,
+        "pct_gpu": 1.67,
+        "pct_wall": 2.03
+      },
+      {
+        "kernel": "resident_plan_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 1880,
+        "ms": 22.19,
+        "avg_us": 11.8,
+        "pct_gpu": 1.24,
+        "pct_wall": 1.51
+      },
+      {
+        "kernel": "rec_norm_kernel",
+        "cat": "Other / Utility",
+        "n": 1410,
+        "ms": 15.88,
+        "avg_us": 11.3,
+        "pct_gpu": 0.89,
+        "pct_wall": 1.08
+      }
+    ],
+    "top_api": [
+      {
+        "api": "cudaStreamSynchronize_v3020",
+        "n": 3104,
+        "ms": 1284.96,
+        "avg_us": 414.0
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "n": 142,
+        "ms": 125.24,
+        "avg_us": 882.0
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "n": 2,
+        "ms": 14.72,
+        "avg_us": 7361.3
+      },
+      {
+        "api": "cudaLaunchKernelExC_v11060",
+        "n": 1564,
+        "ms": 2.39,
+        "avg_us": 1.5
+      },
+      {
+        "api": "cudaGraphUpload_v10000",
+        "n": 2,
+        "ms": 1.26,
+        "avg_us": 628.5
+      },
+      {
+        "api": "cudaLaunchKernel_v7000",
+        "n": 744,
+        "ms": 1.15,
+        "avg_us": 1.6
+      }
+    ]
+  },
+  "plain_c64": {
+    "tag": "plain_c64",
+    "c": 64,
+    "decode_wall_ms": 1610.86,
+    "gpu_busy_ms": 1336.56,
+    "gpu_gap_ms": 274.29,
+    "gpu_busy_pct": 82.97,
+    "gpu_gap_pct": 17.03,
+    "sum_kernel_ms": 1791.28,
+    "overlap_ratio": 1.34,
+    "graph_launches": 122,
+    "gaps_gt_50us_count": 119,
+    "gaps_gt_50us_total_ms": 263.52,
+    "gaps_gt_50us_median_us": 522.6,
+    "categories": {
+      "HC / Norms / RoPE": {
+        "ms": 470.6,
+        "pct_gpu": 26.27,
+        "pct_wall": 29.21,
+        "instances": 32833
+      },
+      "Dense / Shared GEMM": {
+        "ms": 440.81,
+        "pct_gpu": 24.61,
+        "pct_wall": 27.36,
+        "instances": 50342
+      },
+      "MoE NVFP4 GEMM & Routing": {
+        "ms": 316.26,
+        "pct_gpu": 17.66,
+        "pct_wall": 19.63,
+        "instances": 9760
+      },
+      "GDN (Gated DeltaNet)": {
+        "ms": 251.72,
+        "pct_gpu": 14.05,
+        "pct_wall": 15.63,
+        "instances": 3489
+      },
+      "LM Head / Logits / Sampling": {
+        "ms": 152.74,
+        "pct_gpu": 8.53,
+        "pct_wall": 9.48,
+        "instances": 439
+      },
+      "QSA Attention & Indexer": {
+        "ms": 90.26,
+        "pct_gpu": 5.04,
+        "pct_wall": 5.6,
+        "instances": 1830
+      },
+      "Other / Utility": {
+        "ms": 68.9,
+        "pct_gpu": 3.85,
+        "pct_wall": 4.28,
+        "instances": 15558
+      }
+    },
+    "top15": [
+      {
+        "kernel": "hc_fused_kernel<(int)8, (bool)0>",
+        "cat": "HC / Norms / RoPE",
+        "n": 29727,
+        "ms": 444.38,
+        "avg_us": 14.9,
+        "pct_gpu": 24.81,
+        "pct_wall": 27.59
+      },
+      {
+        "kernel": "rec_split_seg_kernel<(int)8, (int)8>",
+        "cat": "GDN (Gated DeltaNet)",
+        "n": 1710,
+        "ms": 229.46,
+        "avg_us": 134.2,
+        "pct_gpu": 12.81,
+        "pct_wall": 14.24
+      },
+      {
+        "kernel": "native_q80_mma_kernel",
+        "cat": "LM Head / Logits / Sampling",
+        "n": 378,
+        "ms": 150.62,
+        "avg_us": 398.5,
+        "pct_gpu": 8.41,
+        "pct_wall": 9.35
+      },
+      {
+        "kernel": "dense_tc_one_kernel<(int)14, (int)24>",
+        "cat": "Dense / Shared GEMM",
+        "n": 22800,
+        "ms": 128.04,
+        "avg_us": 5.6,
+        "pct_gpu": 7.15,
+        "pct_wall": 7.95
+      },
+      {
+        "kernel": "native_gu_stream_kernel<(int)40, (int)2048, (int)2>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2120,
+        "ms": 123.44,
+        "avg_us": 58.2,
+        "pct_gpu": 6.89,
+        "pct_wall": 7.66
+      },
+      {
+        "kernel": "native_mmvq_tiles_kernel<Q6KTraits, (int)2>",
+        "cat": "Dense / Shared GEMM",
+        "n": 6840,
+        "ms": 108.43,
+        "avg_us": 15.9,
+        "pct_gpu": 6.05,
+        "pct_wall": 6.73
+      },
+      {
+        "kernel": "dense_tc_pair_kernel<(bool)1, (bool)1, (bool)0>",
+        "cat": "Dense / Shared GEMM",
+        "n": 11340,
+        "ms": 104.23,
+        "avg_us": 9.2,
+        "pct_gpu": 5.82,
+        "pct_wall": 6.47
+      },
+      {
+        "kernel": "swiglu_q8_1_entries_pdl_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2440,
+        "ms": 86.95,
+        "avg_us": 35.6,
+        "pct_gpu": 4.85,
+        "pct_wall": 5.4
+      },
+      {
+        "kernel": "native_down_stream_kernel<(int)40, (int)512, (bool)1, (int)2>",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2120,
+        "ms": 72.92,
+        "avg_us": 34.4,
+        "pct_gpu": 4.07,
+        "pct_wall": 4.53
+      },
+      {
+        "kernel": "q4_moe::attn_chunk_v2<(int)1, (bool)1>",
+        "cat": "QSA Attention & Indexer",
+        "n": 570,
+        "ms": 52.78,
+        "avg_us": 92.6,
+        "pct_gpu": 2.95,
+        "pct_wall": 3.28
+      },
+      {
+        "kernel": "bf16_f32_mmvf_multi_kernel<(int)256, (int)8, (int)4>",
+        "cat": "Dense / Shared GEMM",
+        "n": 2914,
+        "ms": 46.22,
+        "avg_us": 15.9,
+        "pct_gpu": 2.58,
+        "pct_wall": 2.87
+      },
+      {
+        "kernel": "dense_tc_tile_kernel<(int)14>",
+        "cat": "Dense / Shared GEMM",
+        "n": 3780,
+        "ms": 36.63,
+        "avg_us": 9.7,
+        "pct_gpu": 2.04,
+        "pct_wall": 2.27
+      },
+      {
+        "kernel": "block_scores_seg_kernel",
+        "cat": "QSA Attention & Indexer",
+        "n": 570,
+        "ms": 30.76,
+        "avg_us": 54.0,
+        "pct_gpu": 1.72,
+        "pct_wall": 1.91
+      },
+      {
+        "kernel": "resident_plan_kernel",
+        "cat": "MoE NVFP4 GEMM & Routing",
+        "n": 2440,
+        "ms": 23.17,
+        "avg_us": 9.5,
+        "pct_gpu": 1.29,
+        "pct_wall": 1.44
+      },
+      {
+        "kernel": "rec_norm_kernel",
+        "cat": "Other / Utility",
+        "n": 1710,
+        "ms": 15.59,
+        "avg_us": 9.1,
+        "pct_gpu": 0.87,
+        "pct_wall": 0.97
+      }
+    ],
+    "top_api": [
+      {
+        "api": "cudaStreamSynchronize_v3020",
+        "n": 3070,
+        "ms": 1339.43,
+        "avg_us": 436.3
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "n": 122,
+        "ms": 135.41,
+        "avg_us": 1109.9
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "n": 6,
+        "ms": 58.24,
+        "avg_us": 9707.0
+      },
+      {
+        "api": "cudaLaunchKernelExC_v11060",
+        "n": 4646,
+        "ms": 7.31,
+        "avg_us": 1.6
+      },
+      {
+        "api": "cudaLaunchKernel_v7000",
+        "n": 4152,
+        "ms": 6.64,
+        "avg_us": 1.6
+      },
+      {
+        "api": "cudaGraphUpload_v10000",
+        "n": 12,
+        "ms": 4.3,
+        "avg_us": 358.6
+      }
+    ]
+  }
+}

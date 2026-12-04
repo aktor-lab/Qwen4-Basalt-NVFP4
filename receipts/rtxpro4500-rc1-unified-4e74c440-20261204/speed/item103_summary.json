@@ -1,0 +1,788 @@
+{
+ "legs": {
+  "dec-B1": {
+   "peak_vram_mib": 26769,
+   "min_free_vram_mib": 5854,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "dec-C1": {
+   "peak_vram_mib": 26617,
+   "min_free_vram_mib": 6006,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "dec-C2": {
+   "peak_vram_mib": 26263,
+   "min_free_vram_mib": 6360,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "dec-B2": {
+   "peak_vram_mib": 26323,
+   "min_free_vram_mib": 6300,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "pf-B1": {
+   "peak_vram_mib": 26290,
+   "min_free_vram_mib": 6333,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "pf-C1": {
+   "peak_vram_mib": 26581,
+   "min_free_vram_mib": 6042,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "pf-C2": {
+   "peak_vram_mib": 26499,
+   "min_free_vram_mib": 6124,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  },
+  "pf-B2": {
+   "peak_vram_mib": 26729,
+   "min_free_vram_mib": 5894,
+   "free_after_load_mib": null,
+   "power_limit_w": [
+    "200.00"
+   ],
+   "fallback_lines": [
+    "N-N N:N:N basalt: warning: RAM low: N MiB free < N MiB guard",
+    "[server] warning: max tokens reached while thinking, no answer (set reasoning_budget_tokens, or start with --reasoning-budget-tokens)",
+    "[server] warning: the device-planned MoE tail is off: every expert is resident",
+    "[server] warning: this CPU has no AVX-N: the expert kernels run on AVX-N (multi-token for the i-quant gate/up rows)"
+   ]
+  }
+ },
+ "decode": {
+  "1": {
+   "median_stream_tok_s": {
+    "B1": 277.527,
+    "C1": 286.003,
+    "C2": 283.757,
+    "B2": 286.403,
+    "baseline": 281.965,
+    "rc": 284.88,
+    "delta_pct": 1.03
+   },
+   "median_agg_tok_s": {
+    "B1": 175.05,
+    "C1": 178.74,
+    "C2": 177.827,
+    "B2": 177.84,
+    "baseline": 176.445,
+    "rc": 178.284,
+    "delta_pct": 1.04
+   },
+   "median_agg_decode_tok_s": {
+    "B1": 277.527,
+    "C1": 286.003,
+    "C2": 283.757,
+    "B2": 286.403,
+    "baseline": 281.965,
+    "rc": 284.88,
+    "delta_pct": 1.03
+   },
+   "median_ttft_s": {
+    "B1": 0.847,
+    "C1": 0.84,
+    "C2": 0.84,
+    "B2": 0.852,
+    "baseline": 0.849,
+    "rc": 0.84,
+    "delta_pct": -1.06
+   },
+   "median_prefill_tok_s": {
+    "B1": 9698.367,
+    "C1": 9783.733,
+    "C2": 9785.833,
+    "B2": 9649.967,
+    "baseline": 9674.167,
+    "rc": 9784.783,
+    "delta_pct": 1.14
+   },
+   "cold_agg_tok_s": {
+    "B1": 178.653,
+    "C1": 181.15,
+    "C2": 181.95,
+    "B2": 180.647,
+    "baseline": 179.65,
+    "rc": 181.55,
+    "delta_pct": 1.06
+   },
+   "warm_agg_tok_s": {
+    "B1": 173.783,
+    "C1": 177.073,
+    "C2": 175.543,
+    "B2": 175.832,
+    "baseline": 174.808,
+    "rc": 176.308,
+    "delta_pct": 0.86
+   },
+   "cold_agg_decode_tok_s": {
+    "B1": 287.087,
+    "C1": 291.57,
+    "C2": 293.863,
+    "B2": 293.63,
+    "baseline": 290.358,
+    "rc": 292.716,
+    "delta_pct": 0.81
+   },
+   "warm_agg_decode_tok_s": {
+    "B1": 274.887,
+    "C1": 281.603,
+    "C2": 278.25,
+    "B2": 280.25,
+    "baseline": 277.568,
+    "rc": 279.927,
+    "delta_pct": 0.85
+   },
+   "cold_stream_tok_s": {
+    "B1": 287.087,
+    "C1": 291.57,
+    "C2": 293.863,
+    "B2": 293.63,
+    "baseline": 290.358,
+    "rc": 292.716,
+    "delta_pct": 0.81
+   },
+   "warm_stream_tok_s": {
+    "B1": 274.887,
+    "C1": 281.603,
+    "C2": 278.25,
+    "B2": 280.25,
+    "baseline": 277.568,
+    "rc": 279.927,
+    "delta_pct": 0.85
+   },
+   "cold_ttft_s": {
+    "B1": 0.848,
+    "C1": 0.839,
+    "C2": 0.84,
+    "B2": 0.854,
+    "baseline": 0.851,
+    "rc": 0.839,
+    "delta_pct": -1.41
+   },
+   "warm_ttft_s": {
+    "B1": 0.851,
+    "C1": 0.841,
+    "C2": 0.844,
+    "B2": 0.849,
+    "baseline": 0.85,
+    "rc": 0.843,
+    "delta_pct": -0.82
+   },
+   "n_requests": {
+    "B1": 9,
+    "C1": 9,
+    "C2": 9,
+    "B2": 9,
+    "baseline": 9,
+    "rc": 9,
+    "delta_pct": 0.0
+   },
+   "acceptance_pct": {
+    "B1": 39.889,
+    "C1": 39.889,
+    "C2": 39.889,
+    "B2": 39.889,
+    "baseline": 39.889,
+    "rc": 39.889,
+    "delta_pct": 0.0
+   },
+   "kept_tokens_per_window": {
+    "B1": 2.656,
+    "C1": 2.656,
+    "C2": 2.656,
+    "B2": 2.656,
+    "baseline": 2.656,
+    "rc": 2.656,
+    "delta_pct": 0.0
+   },
+   "server_stream_tok_s": {
+    "B1": 276.922,
+    "C1": 282.778,
+    "C2": 281.567,
+    "B2": 282.811,
+    "baseline": 279.866,
+    "rc": 282.173,
+    "delta_pct": 0.82
+   },
+   "passes_s_per_stream": {
+    "B1": 104.26,
+    "C1": 106.47,
+    "C2": 106.01,
+    "B2": 106.48,
+    "baseline": 105.37,
+    "rc": 106.24,
+    "delta_pct": 0.83
+   },
+   "ms_per_window": {
+    "B1": 9.591,
+    "C1": 9.393,
+    "C2": 9.433,
+    "B2": 9.391,
+    "baseline": 9.491,
+    "rc": 9.413,
+    "delta_pct": -0.82
+   }
+  },
+  "4": {
+   "median_stream_tok_s": {
+    "B1": 129.787,
+    "C1": 130.553,
+    "C2": 125.14,
+    "B2": 127.28,
+    "baseline": 128.534,
+    "rc": 127.846,
+    "delta_pct": -0.54
+   },
+   "median_agg_tok_s": {
+    "B1": 248.433,
+    "C1": 249.227,
+    "C2": 245.61,
+    "B2": 242.973,
+    "baseline": 245.703,
+    "rc": 247.418,
+    "delta_pct": 0.7
+   },
+   "median_agg_decode_tok_s": {
+    "B1": 289.23,
+    "C1": 363.673,
+    "C2": 283.58,
+    "B2": 282.407,
+    "baseline": 285.818,
+    "rc": 323.626,
+    "delta_pct": 13.23
+   },
+   "median_ttft_s": {
+    "B1": 3.344,
+    "C1": 3.327,
+    "C2": 3.363,
+    "B2": 3.393,
+    "baseline": 3.369,
+    "rc": 3.345,
+    "delta_pct": -0.71
+   },
+   "median_prefill_tok_s": {
+    "B1": 2457.8,
+    "C1": 2470.333,
+    "C2": 2443.967,
+    "B2": 2422.1,
+    "baseline": 2439.95,
+    "rc": 2457.15,
+    "delta_pct": 0.7
+   },
+   "cold_agg_tok_s": {
+    "B1": 247.937,
+    "C1": 246.663,
+    "C2": 243.247,
+    "B2": 242.527,
+    "baseline": 245.232,
+    "rc": 244.955,
+    "delta_pct": -0.11
+   },
+   "warm_agg_tok_s": {
+    "B1": 249.833,
+    "C1": 250.748,
+    "C2": 246.28,
+    "B2": 244.79,
+    "baseline": 247.311,
+    "rc": 248.514,
+    "delta_pct": 0.49
+   },
+   "cold_agg_decode_tok_s": {
+    "B1": 284.643,
+    "C1": 360.283,
+    "C2": 346.34,
+    "B2": 366.077,
+    "baseline": 325.36,
+    "rc": 353.312,
+    "delta_pct": 8.59
+   },
+   "warm_agg_decode_tok_s": {
+    "B1": 344.31,
+    "C1": 410.775,
+    "C2": 322.548,
+    "B2": 319.23,
+    "baseline": 331.77,
+    "rc": 366.661,
+    "delta_pct": 10.52
+   },
+   "cold_stream_tok_s": {
+    "B1": 122.347,
+    "C1": 120.28,
+    "C2": 118.603,
+    "B2": 125.727,
+    "baseline": 124.037,
+    "rc": 119.441,
+    "delta_pct": -3.71
+   },
+   "warm_stream_tok_s": {
+    "B1": 127.915,
+    "C1": 133.247,
+    "C2": 122.553,
+    "B2": 128.663,
+    "baseline": 128.289,
+    "rc": 127.9,
+    "delta_pct": -0.3
+   },
+   "cold_ttft_s": {
+    "B1": 3.077,
+    "C1": 3.06,
+    "C2": 3.092,
+    "B2": 3.386,
+    "baseline": 3.232,
+    "rc": 3.076,
+    "delta_pct": -4.83
+   },
+   "warm_ttft_s": {
+    "B1": 3.202,
+    "C1": 3.342,
+    "C2": 3.121,
+    "B2": 3.395,
+    "baseline": 3.298,
+    "rc": 3.232,
+    "delta_pct": -2.0
+   },
+   "n_requests": {
+    "B1": 36,
+    "C1": 36,
+    "C2": 36,
+    "B2": 36,
+    "baseline": 36,
+    "rc": 36,
+    "delta_pct": 0.0
+   },
+   "acceptance_pct": {
+    "B1": 68.917,
+    "C1": 68.111,
+    "C2": 69.278,
+    "B2": 68.472,
+    "baseline": 68.695,
+    "rc": 68.695,
+    "delta_pct": 0.0
+   },
+   "kept_tokens_per_window": {
+    "B1": 1.7,
+    "C1": 1.697,
+    "C2": 1.708,
+    "B2": 1.7,
+    "baseline": 1.7,
+    "rc": 1.703,
+    "delta_pct": 0.18
+   },
+   "server_stream_tok_s": {
+    "B1": 98.433,
+    "C1": 98.206,
+    "C2": 96.839,
+    "B2": 95.714,
+    "baseline": 97.073,
+    "rc": 97.523,
+    "delta_pct": 0.46
+   },
+   "passes_s_per_stream": {
+    "B1": 57.9,
+    "C1": 57.87,
+    "C2": 56.7,
+    "B2": 56.3,
+    "baseline": 57.1,
+    "rc": 57.285,
+    "delta_pct": 0.32
+   },
+   "ms_per_window": {
+    "B1": 17.271,
+    "C1": 17.28,
+    "C2": 17.638,
+    "B2": 17.761,
+    "baseline": 17.516,
+    "rc": 17.459,
+    "delta_pct": -0.33
+   }
+  },
+  "8": {
+   "median_stream_tok_s": {
+    "B1": 81.26,
+    "C1": 81.117,
+    "C2": 80.58,
+    "B2": 80.297,
+    "baseline": 80.779,
+    "rc": 80.849,
+    "delta_pct": 0.09
+   },
+   "median_agg_tok_s": {
+    "B1": 277.227,
+    "C1": 276.363,
+    "C2": 273.997,
+    "B2": 273.503,
+    "baseline": 275.365,
+    "rc": 275.18,
+    "delta_pct": -0.07
+   },
+   "median_agg_decode_tok_s": {
+    "B1": 299.617,
+    "C1": 298.143,
+    "C2": 297.82,
+    "B2": 295.087,
+    "baseline": 297.352,
+    "rc": 297.981,
+    "delta_pct": 0.21
+   },
+   "median_ttft_s": {
+    "B1": 6.628,
+    "C1": 6.642,
+    "C2": 6.718,
+    "B2": 6.723,
+    "baseline": 6.675,
+    "rc": 6.68,
+    "delta_pct": 0.07
+   },
+   "median_prefill_tok_s": {
+    "B1": 1239.8,
+    "C1": 1237.233,
+    "C2": 1223.3,
+    "B2": 1222.267,
+    "baseline": 1231.034,
+    "rc": 1230.266,
+    "delta_pct": -0.06
+   },
+   "cold_agg_tok_s": {
+    "B1": 277.583,
+    "C1": 275.58,
+    "C2": 272.147,
+    "B2": 269.973,
+    "baseline": 273.778,
+    "rc": 273.863,
+    "delta_pct": 0.03
+   },
+   "warm_agg_tok_s": {
+    "B1": 277.493,
+    "C1": 277.422,
+    "C2": 275.405,
+    "B2": 274.192,
+    "baseline": 275.842,
+    "rc": 276.413,
+    "delta_pct": 0.21
+   },
+   "cold_agg_decode_tok_s": {
+    "B1": 407.717,
+    "C1": 339.433,
+    "C2": 409.463,
+    "B2": 308.02,
+    "baseline": 357.868,
+    "rc": 374.448,
+    "delta_pct": 4.63
+   },
+   "warm_agg_decode_tok_s": {
+    "B1": 298.568,
+    "C1": 298.452,
+    "C2": 304.315,
+    "B2": 299.165,
+    "baseline": 298.866,
+    "rc": 301.384,
+    "delta_pct": 0.84
+   },
+   "cold_stream_tok_s": {
+    "B1": 81.477,
+    "C1": 80.36,
+    "C2": 79.977,
+    "B2": 78.85,
+    "baseline": 80.163,
+    "rc": 80.168,
+    "delta_pct": 0.01
+   },
+   "warm_stream_tok_s": {
+    "B1": 81.483,
+    "C1": 81.842,
+    "C2": 81.182,
+    "B2": 80.735,
+    "baseline": 81.109,
+    "rc": 81.512,
+    "delta_pct": 0.5
+   },
+   "cold_ttft_s": {
+    "B1": 6.626,
+    "C1": 6.642,
+    "C2": 6.764,
+    "B2": 6.79,
+    "baseline": 6.708,
+    "rc": 6.703,
+    "delta_pct": -0.07
+   },
+   "warm_ttft_s": {
+    "B1": 6.626,
+    "C1": 6.653,
+    "C2": 6.699,
+    "B2": 6.723,
+    "baseline": 6.675,
+    "rc": 6.676,
+    "delta_pct": 0.01
+   },
+   "n_requests": {
+    "B1": 72,
+    "C1": 72,
+    "C2": 72,
+    "B2": 72,
+    "baseline": 72,
+    "rc": 72,
+    "delta_pct": 0.0
+   },
+   "acceptance_pct": {
+    "B1": 66.103,
+    "C1": 72.8,
+    "C2": 76.656,
+    "B2": 81.415,
+    "baseline": 73.759,
+    "rc": 74.728,
+    "delta_pct": 1.31
+   },
+   "kept_tokens_per_window": {
+    "B1": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "B2": 1.0,
+    "baseline": 1.0,
+    "rc": 1.0,
+    "delta_pct": 0.0
+   },
+   "server_stream_tok_s": {
+    "B1": 54.735,
+    "C1": 54.624,
+    "C2": 54.2,
+    "B2": 53.819,
+    "baseline": 54.277,
+    "rc": 54.412,
+    "delta_pct": 0.25
+   },
+   "passes_s_per_stream": {
+    "B1": 54.73,
+    "C1": 54.62,
+    "C2": 54.2,
+    "B2": 53.82,
+    "baseline": 54.275,
+    "rc": 54.41,
+    "delta_pct": 0.25
+   },
+   "ms_per_window": {
+    "B1": 18.27,
+    "C1": 18.307,
+    "C2": 18.45,
+    "B2": 18.581,
+    "baseline": 18.425,
+    "rc": 18.378,
+    "delta_pct": -0.26
+   }
+  }
+ },
+ "prefill": {
+  "32768": {
+   "ttft_s": {
+    "B1": 3.254,
+    "C1": 3.188,
+    "C2": 3.22,
+    "B2": 3.261,
+    "baseline": 3.258,
+    "rc": 3.204,
+    "delta_pct": -1.66
+   },
+   "wall_prompt_per_ttft_tok_s": {
+    "B1": 10089.7,
+    "C1": 10294.967,
+    "C2": 10192.167,
+    "B2": 10066.0,
+    "baseline": 10077.85,
+    "rc": 10243.567,
+    "delta_pct": 1.64
+   },
+   "cold_ttft_s": {
+    "B1": 3.27,
+    "C1": 3.191,
+    "C2": 3.204,
+    "B2": 3.267,
+    "baseline": 3.268,
+    "rc": 3.197,
+    "delta_pct": -2.17
+   },
+   "warm_ttft_s": {
+    "B1": 3.267,
+    "C1": 3.19,
+    "C2": 3.223,
+    "B2": 3.263,
+    "baseline": 3.265,
+    "rc": 3.207,
+    "delta_pct": -1.78
+   },
+   "engine_pp_tok_s": {
+    "B1": 10040.0,
+    "C1": 10335.5,
+    "C2": 10238.0,
+    "B2": 10081.5,
+    "baseline": 10060.75,
+    "rc": 10286.75,
+    "delta_pct": 2.25
+   },
+   "engine_pp_n": {
+    "B1": 12,
+    "C1": 12,
+    "C2": 12,
+    "B2": 12,
+    "baseline": 12,
+    "rc": 12,
+    "delta_pct": 0.0
+   },
+   "prompt_tokens": {
+    "B1": [
+     32824,
+     32814,
+     32835
+    ],
+    "C1": [
+     32824,
+     32814,
+     32835
+    ],
+    "C2": [
+     32824,
+     32814,
+     32835
+    ],
+    "B2": [
+     32824,
+     32814,
+     32835
+    ]
+   }
+  },
+  "131072": {
+   "ttft_s": {
+    "B1": 13.49,
+    "C1": 13.651,
+    "C2": 13.613,
+    "B2": 13.598,
+    "baseline": 13.544,
+    "rc": 13.632,
+    "delta_pct": 0.65
+   },
+   "wall_prompt_per_ttft_tok_s": {
+    "B1": 9716.067,
+    "C1": 9603.633,
+    "C2": 9629.167,
+    "B2": 9639.533,
+    "baseline": 9677.8,
+    "rc": 9616.4,
+    "delta_pct": -0.63
+   },
+   "cold_ttft_s": {
+    "B1": 13.552,
+    "C1": 13.702,
+    "C2": 13.586,
+    "B2": 13.56,
+    "baseline": 13.556,
+    "rc": 13.644,
+    "delta_pct": 0.65
+   },
+   "warm_ttft_s": {
+    "B1": 13.559,
+    "C1": 13.716,
+    "C2": 13.636,
+    "B2": 13.62,
+    "baseline": 13.589,
+    "rc": 13.676,
+    "delta_pct": 0.64
+   },
+   "engine_pp_tok_s": {
+    "B1": 9688.0,
+    "C1": 9546.0,
+    "C2": 9654.5,
+    "B2": 9655.0,
+    "baseline": 9671.5,
+    "rc": 9600.25,
+    "delta_pct": -0.74
+   },
+   "engine_pp_n": {
+    "B1": 12,
+    "C1": 12,
+    "C2": 12,
+    "B2": 12,
+    "baseline": 12,
+    "rc": 12,
+    "delta_pct": 0.0
+   },
+   "prompt_tokens": {
+    "B1": [
+     131051,
+     131095,
+     131062
+    ],
+    "C1": [
+     131051,
+     131095,
+     131062
+    ],
+    "C2": [
+     131051,
+     131095,
+     131062
+    ],
+    "B2": [
+     131051,
+     131095,
+     131062
+    ]
+   }
+  }
+ }
+}

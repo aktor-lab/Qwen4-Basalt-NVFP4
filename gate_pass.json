@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-04T23:59:00Z",
+  "updated_at": "2026-12-04T17:51:32Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -83,7 +83,7 @@
     },
     "rtx_pro_4500_32gb": {
       "public_branch": "qwen4-nvfp4",
-      "public_commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+      "public_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
       "mode": "dflash2_direct_int8_kv_df2_max_t8_solo_policy0_q80p_2048",
       "c1_8k_tok_s": 358.3,
       "c1_8k_pooled_tok_s": 354.73,
@@ -93,8 +93,9 @@
       "peak_vram_gib_max": 26.6,
       "flags": "--kv int8 --ple-io direct --expert-cache 10240 --max-running 4 --spec 8 --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=1",
       "flags_32k_c4": "--kv int8 --ple-io direct --expert-cache 10240 --max-running 4 --vram-reserve-mib 5600 --spec 8 --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=0",
-      "parity": "512/512 (100%) bit-exact greedy IDs vs upstream #1263 (af7153c7) on short c=1, 384/384 on 8K/32K c=1, 512/512 cross-arm batch, and 512/512 --deterministic-parity (zero_slot race fixed)",
-      "receipt": "receipts/rtx-pro-4500-rebase1263-wave8-20261204/RESULTS.md"
+      "parity": "1280/1280 c=1 + 1024/1024 c=4 BGEN exact greedy (RC1 official #1263 pack)",
+      "receipt": "receipts/rtxpro4500-rc1-unified-4e74c440-20261204/RESULTS.md",
+      "previous_receipt": "receipts/rtx-pro-4500-rebase1263-wave8-20261204/RESULTS.md"
     },
     "dgx_spark_gb10_121gib": {
       "public_branch": "qwen4-nvfp4-gb10",
