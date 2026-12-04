@@ -35,9 +35,9 @@ Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt>
 
 Tiers:
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts, built-in MTP (--spec 8)
-  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (8K/64K/512K)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (8K/64K/512K; df2_max_t=40 at <=8704 ctx)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve
-  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2, RAM PLE + FP16 KV
+  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (#1263 rebase 40b56029)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
 
 Options:
@@ -177,13 +177,16 @@ case "$TIER" in
         : "${MODE:=dflash2}"
         : "${CONTEXT:=8704}"
         : "${MAX_RUNNING:=8}"
-        : "${PLE_IO:=ram}"
-        : "${KV_FMT:=fp16}"
+        : "${PLE_IO:=direct}"
+        : "${KV_FMT:=int8}"
         ARGS+=(
             --gpu "$GPU_INDEX"
             --kv "$KV_FMT"
             --ple-io "$PLE_IO"
             --resident-experts
+            --expert-cache 10240
+            --adapt-swaps 0
+            --peer-adapt-swaps 0
             --prompt-cache 0
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
@@ -238,9 +241,21 @@ case "$MODE" in
         ARGS+=(--spec 8 --dflash2 "$DRAFTER")
         case "$TIER" in
             32gb-5090)
+                # #1263 rebase champion (40b56029), 8K: df2_max_t=40 lifts c=4 474.61 -> 485.12
+                # and c=8 525.50 -> 546.78 tok/s, c=1 unchanged (607.83). 64K/512K receipts
+                # were measured with df2_max_t=8, so longer contexts keep it.
+                if (( CONTEXT <= 8704 )); then
+                    ARGS+=(--exp "df2_max_t=40,df2_solo_policy=0")
+                else
+                    ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0")
+                fi
+                ;;
+            96gb)
+                # #1263 rebase champion (40b56029): 439.16 c=1 / 874.67 c=4 / 1155.15 c=8 decode.
+                # df2_max_t=40 was REJECTED on PRO 6000 (c=4/c=8 regress, +514 MiB).
                 ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0")
                 ;;
-            32gb-pro4500|96gb)
+            32gb-pro4500)
                 ARGS+=(--exp "df2_max_t=8")
                 ;;
             spark)

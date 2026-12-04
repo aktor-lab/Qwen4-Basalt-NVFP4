@@ -7,7 +7,10 @@
     "Niklas Lenz (@niklaslenz_ai)"
   ],
   "git_attribution": {
-    "github_handles": ["Maxrio9", "Nipale-ai"],
+    "github_handles": [
+      "Maxrio9",
+      "Nipale-ai"
+    ],
     "co_authored_by_lasse": "Co-authored-by: Maxrio9 <70799635+Maxrio9@users.noreply.github.com>",
     "co_authored_by_niklas": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>"
   },
@@ -16,24 +19,38 @@
     "release_tag": "qwen4-nvfp4",
     "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
     "cmake_models": "qwen4exp",
-    "cmake_targets": ["basalt", "basalt-probe", "basalt-plan"],
+    "cmake_targets": [
+      "basalt",
+      "basalt-probe",
+      "basalt-plan"
+    ],
     "pins": {
       "qwen4-nvfp4": {
         "branch": "qwen4-nvfp4",
         "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "cuda_cc": "120",
         "vram_tier": "24-48gb",
-        "launcher_tiers": ["32gb-5090", "32gb-pro4500"],
-        "cards": ["RTX 5090 32 GB", "RTX PRO 4000 / 4500 / 5000 Blackwell"],
+        "launcher_tiers": [
+          "32gb-5090",
+          "32gb-pro4500"
+        ],
+        "cards": [
+          "RTX 5090 32 GB",
+          "RTX PRO 4000 / 4500 / 5000 Blackwell"
+        ],
         "speculative_mode": "dflash2"
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "4849207c8c87c6ea02cdc9becf9b659561848569",
+        "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
-        "launcher_tiers": ["96gb"],
-        "cards": ["RTX PRO 6000 Blackwell 96 GB"],
+        "launcher_tiers": [
+          "96gb"
+        ],
+        "cards": [
+          "RTX PRO 6000 Blackwell 96 GB"
+        ],
         "speculative_mode": "dflash2"
       },
       "qwen4-nvfp4-gb10": {
@@ -41,8 +58,12 @@
         "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
-        "launcher_tiers": ["spark"],
-        "cards": ["NVIDIA DGX Spark GB10 121 GiB"],
+        "launcher_tiers": [
+          "spark"
+        ],
+        "cards": [
+          "NVIDIA DGX Spark GB10 121 GiB"
+        ],
         "speculative_mode": "dflash2"
       },
       "qwen4-nvfp4-opt-candidates": {
@@ -50,8 +71,14 @@
         "commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
         "cuda_cc": "120",
         "vram_tier": "16gb",
-        "launcher_tiers": ["16gb"],
-        "cards": ["RTX 5060 Ti 16 GB", "RTX 5070 Ti 16 GB", "RTX 5080 16 GB"],
+        "launcher_tiers": [
+          "16gb"
+        ],
+        "cards": [
+          "RTX 5060 Ti 16 GB",
+          "RTX 5070 Ti 16 GB",
+          "RTX 5080 16 GB"
+        ],
         "speculative_mode": "mtp"
       }
     },
@@ -60,14 +87,21 @@
         "cuda_cc": "120",
         "min_cuda": "13.0",
         "tested_cuda": "13.3",
-        "cards": ["pro6000", "5090", "pro4500", "5060ti-16gb"],
+        "cards": [
+          "pro6000",
+          "5090",
+          "pro4500",
+          "5060ti-16gb"
+        ],
         "toolchain_note": "If system GCC is 16.x, pass CC=gcc-15 CXX=g++-15 and CMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-15."
       },
       "sm_121": {
         "cuda_cc": "121",
         "min_cuda": "13.0",
         "tested_cuda": "13.0",
-        "cards": ["dgx-spark"],
+        "cards": [
+          "dgx-spark"
+        ],
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     }
@@ -92,31 +126,48 @@
         "branch": "qwen4-nvfp4",
         "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "clocks": "stock",
-        "c1_8k_dflash2_direct_int8_tok_s": 609.60,
-        "c4_8k_agg_tok_s": 474.61,
-        "c8_8k_agg_tok_s": 525.50,
+        "c1_8k_dflash2_direct_int8_tok_s": 607.83,
+        "c4_8k_agg_tok_s": 485.12,
+        "c8_8k_agg_tok_s": 546.78,
+        "df2_max_t8_c1_c4_c8_tok_s": [
+          609.6,
+          474.61,
+          525.5
+        ],
+        "df2_max_t8_receipt_path": "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md",
         "c1_64k_tok_s": 425.48,
         "c1_512k_tok_s": 335.41,
         "peak_vram_gib_8k": 20.9,
+        "peak_vram_mib_8k_df2_max_t40": [
+          21276,
+          21548
+        ],
         "peak_vram_gib_512k": 26.5,
-        "flags": "--ple-io direct --kv int8 --spec 8 --exp df2_max_t=8,df2_solo_policy=0",
-        "greedy_parity": "1024/1024 spec 0 & spec 8 bit-exact vs upstream #1263 (af7153c7)",
-        "receipt_path": "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md",
+        "flags": "--ple-io direct --kv int8 --spec 8 --exp df2_max_t=40,df2_solo_policy=0",
+        "long_context_flags": "--exp df2_max_t=8,df2_solo_policy=0 (64K/512K measured with df2_max_t=8)",
+        "greedy_parity": "1024/1024 spec 0 & spec 8 (df2_max_t=8 and df2_max_t=40) bit-exact vs upstream #1263 (af7153c7); HTTP sanity PASS",
+        "receipt_path": "receipts/rtx5090-rebase1263-carbon2-20261204/RESULTS.md",
         "long_context_receipt_path": "receipts/rtx5090-dflash2-wave4-20261204/RESULTS.md"
       },
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "4849207c8c87c6ea02cdc9becf9b659561848569",
+        "commit_sha": "40b560297b5a9730c86497d266a8801aacdb2d17",
         "clocks": "stock",
-        "c1_8k_dflash2_tok_s": 335.91,
-        "c8_8k_agg_tok_s": 405.40,
-        "c8_8k_e2e_agg_tok_s": 405.40,
-        "c8_8k_decode_agg_tok_s": 712.33,
-        "prefill_tok_s": 19497,
-        "peak_vram_gib_8k": 21.7,
-        "greedy_parity": "384/384 GREEDY IDENTICAL (spec=0 & spec=8) bit-exact",
-        "receipt_path": "receipts/rtxpro6000-wave6-4849207c8c-20261204/RESULTS.md"
+        "c1_8k_dflash2_tok_s": 301.52,
+        "c1_8k_decode_tok_s": 439.16,
+        "c4_8k_e2e_agg_tok_s": 461.73,
+        "c4_8k_decode_agg_tok_s": 874.67,
+        "c8_8k_agg_tok_s": 534.46,
+        "c8_8k_e2e_agg_tok_s": 534.46,
+        "c8_8k_decode_agg_tok_s": 1155.15,
+        "peak_vram_mib_8k": 21606,
+        "peak_vram_gib_8k": 21.1,
+        "flags": "--ple-io direct --kv int8 --spec 8 --exp df2_max_t=8,df2_solo_policy=0",
+        "rejected_flags": "df2_max_t=40 (c=4 -4.22% / c=8 -3.18% decode, +514 MiB)",
+        "greedy_parity": "1024/1024 spec 0 & spec 8 bit-exact vs upstream #1263 (af7153c7)",
+        "receipt_path": "receipts/rtxpro6000-rebase1263-tier3-20261204/RESULTS.md",
+        "previous_receipt_path": "receipts/rtxpro6000-wave6-4849207c8c-20261204/RESULTS.md"
       },
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",
@@ -125,7 +176,7 @@
         "clocks": "stock",
         "c1_8k_dflash2_t16_tok_s": 272.21,
         "c1_8k_dflash2_t8_tok_s": 269.51,
-        "c4_8k_decode_tok_s": 403.80,
+        "c4_8k_decode_tok_s": 403.8,
         "c1_32k_dflash2_tok_s": 273.81,
         "c4_32k_decode_tok_s": 377.82,
         "peak_vram_gib_8k": 24.6,
@@ -157,9 +208,18 @@
         "branch": "qwen4-nvfp4-opt-candidates",
         "commit_sha": "9e73848824f1dee1f1fdd4bbc0feed39036e488d",
         "clocks": "stock",
-        "c1_8k_mtp_tok_s": [82.36, 142.69],
-        "c4_8k_mtp_agg_tok_s": [128.88, 135.88],
-        "c1_32k_mtp_tok_s": [82.61, 139.20],
+        "c1_8k_mtp_tok_s": [
+          82.36,
+          142.69
+        ],
+        "c4_8k_mtp_agg_tok_s": [
+          128.88,
+          135.88
+        ],
+        "c1_32k_mtp_tok_s": [
+          82.61,
+          139.2
+        ],
         "c1_128k_mtp_tok_s": 103.12,
         "peak_vram_gib": 14.4,
         "greedy_parity": "384/384 plain bit-exact",

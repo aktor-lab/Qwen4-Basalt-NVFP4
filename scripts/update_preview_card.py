@@ -76,6 +76,12 @@ def _max_num(value: Any) -> float:
     return float(value)
 
 
+def _fmt_tok_s(value: float) -> str:
+    # 4+ digit rates drop the decimal and use a thousands separator ("1,155") so the
+    # card headline keeps the same glyph count, and Space Grotesk size, as "712.3".
+    return f"{value:,.0f}" if value >= 1000 else f"{value:.1f}"
+
+
 def parse_engine_pin(pin_path: Path) -> BannerModel:
     pin = json.loads(pin_path.read_text(encoding="utf-8"))
     weights = pin.get("weights") or {}
@@ -106,7 +112,7 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     hero_speed = f"{hero_val:.1f}"
 
     if r6000.get("c8_8k_decode_agg_tok_s") is not None:
-        r6000_headline = f"{float(r6000['c8_8k_decode_agg_tok_s']):.1f} tok/s"
+        r6000_headline = f"{_fmt_tok_s(float(r6000['c8_8k_decode_agg_tok_s']))} tok/s"
         r6000_subline = "PRO 6000 · c=8 decode"
     else:
         r6000_headline = f"{_max_num(r6000['c8_8k_agg_tok_s']):.1f} tok/s"

@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-04T11:50:00Z",
+  "updated_at": "2026-12-04T18:00:00Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -20,26 +20,36 @@
     "rtx_5090_32gb": {
       "public_branch": "qwen4-nvfp4",
       "public_commit": "40b560297b5a9730c86497d266a8801aacdb2d17",
-      "mode": "dflash2_direct_int8_kv",
-      "c1_8k_tok_s": 609.60,
-      "c1_8k_direct_int8_tok_s": 609.60,
-      "c4_8k_agg_tok_s": 474.61,
-      "c8_8k_agg_tok_s": 525.50,
+      "mode": "dflash2_direct_int8_kv_df2_max_t40",
+      "c1_8k_tok_s": 607.83,
+      "c1_8k_direct_int8_tok_s": 607.83,
+      "c4_8k_agg_tok_s": 485.12,
+      "c8_8k_agg_tok_s": 546.78,
       "c1_64k_tok_s": 425.48,
       "c1_512k_tok_s": 335.41,
-      "parity": "1024/1024 spec 0 & spec 8 bit-exact vs upstream #1263 (af7153c7)",
-      "receipt": "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md"
+      "parity": "1024/1024 spec 0 & spec 8 (df2_max_t=8 and 40) bit-exact vs upstream #1263 (af7153c7); HTTP sanity PASS",
+      "receipt": "receipts/rtx5090-rebase1263-carbon2-20261204/RESULTS.md",
+      "flags": "--ple-io direct --kv int8 --spec 8 --exp df2_max_t=40,df2_solo_policy=0",
+      "peak_vram_mib_8k": [
+        21276,
+        21548
+      ],
+      "df2_max_t8_receipt": "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md"
     },
     "rtx_pro_6000_96gb": {
       "public_branch": "qwen4-nvfp4-pro6000",
-      "public_commit": "4849207c8c87c6ea02cdc9becf9b659561848569",
-      "mode": "dflash2_ram_fp16_kv_wave6_full",
-      "c1_8k_tok_s": 335.91,
-      "c8_8k_e2e_agg_tok_s": 405.40,
-      "c8_8k_decode_agg_tok_s": 712.33,
-      "prefill_8k_tok_s": 19497,
-      "parity": "384/384 GREEDY IDENTICAL (spec=0 & spec=8) bit-exact",
-      "receipt": "receipts/rtxpro6000-wave6-4849207c8c-20261204/RESULTS.md"
+      "public_commit": "40b560297b5a9730c86497d266a8801aacdb2d17",
+      "mode": "dflash2_direct_int8_kv_df2_max_t8_solo_policy0",
+      "c1_8k_tok_s": 301.52,
+      "c1_8k_decode_tok_s": 439.16,
+      "c4_8k_e2e_agg_tok_s": 461.73,
+      "c4_8k_decode_agg_tok_s": 874.67,
+      "c8_8k_e2e_agg_tok_s": 534.46,
+      "c8_8k_decode_agg_tok_s": 1155.15,
+      "peak_vram_mib_8k": 21606,
+      "flags": "--ple-io direct --kv int8 --spec 8 --exp df2_max_t=8,df2_solo_policy=0",
+      "parity": "1024/1024 spec 0 & spec 8 bit-exact vs upstream #1263 (af7153c7)",
+      "receipt": "receipts/rtxpro6000-rebase1263-tier3-20261204/RESULTS.md"
     },
     "rtx_pro_4500_32gb": {
       "public_branch": "qwen4-nvfp4",
@@ -47,7 +57,7 @@
       "mode": "dflash2_direct_int8_kv",
       "c1_8k_tok_s": 272.21,
       "c1_32k_tok_s": 273.81,
-      "c4_8k_agg_decode_tok_s": 403.80,
+      "c4_8k_agg_decode_tok_s": 403.8,
       "parity": "100% bit-exact greedy IDs (512/512 c=1 & c=4, 384/384 8K/32K)",
       "receipt": "receipts/rtx-pro-4500-dflash2-wave4-20261204/README.md"
     },

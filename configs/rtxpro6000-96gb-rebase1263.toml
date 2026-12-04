@@ -1,0 +1,25 @@
+title = "Qwen4-35B-A3B RTX PRO 6000 Blackwell 96 GB — #1263 rebase Tier-3 cold ABBA champion"
+authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+engine = "https://github.com/Maxrio9/basalt"
+branch = "qwen4-nvfp4-pro6000"
+revision = "40b560297b5a9730c86497d266a8801aacdb2d17"
+upstream = "https://github.com/jesdga95/basalt/pull/1263 (af7153c7)"
+model = "Qwen4-35B-A3B-NVFP4.basalt"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+cuda_device_order = "PCI_BUS_ID"
+cuda_visible_devices = "0"
+engine_args = [
+  "serve", "--gpu", "0", "--spec", "8", "--kv", "int8", "--max-context", "131072",
+  "--ple-io", "direct", "--resident-experts", "--expert-cache", "10240",
+  "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prompt-cache", "0",
+  "--answer-room", "0", "--max-running", "8",
+  "--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>",
+  "--exp", "df2_max_t=8,df2_solo_policy=0",
+]
+rejected_exp = ["df2_max_t=40"]
+tested_spec = [0, 8]
+tested_ple_io = ["direct"]
+stock_p0_clock_offsets_mhz = [0, 0]
+measured_power_limit_w = 600
+receipt = "receipts/rtxpro6000-rebase1263-tier3-20261204/RESULTS.md"

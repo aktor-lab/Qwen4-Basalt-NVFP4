@@ -1,0 +1,842 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "runs": {
+    "id-base-solo-mtp8-e128-det0-B": {
+      "tag": "id-base-solo-mtp8-e128-det0-B",
+      "bin": "base",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11955,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-mtp8-e128-det0-B": {
+      "tag": "id-cand-solo-mtp8-e128-det0-B",
+      "bin": "cand",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11955,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-df2t8-e128-det0-B": {
+      "tag": "id-cand-solo-df2t8-e128-det0-B",
+      "bin": "cand",
+      "slots": 128,
+      "spec": "df2t8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11519,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-mtp8-e128-det1-B": {
+      "tag": "id-cand-solo-mtp8-e128-det1-B",
+      "bin": "cand",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 1,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11987,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-base-solo-s0-e128-det0-B": {
+      "tag": "id-base-solo-s0-e128-det0-B",
+      "bin": "base",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 12399,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-batch-s0-e128-det0-B": {
+      "tag": "id-cand-batch-s0-e128-det0-B",
+      "bin": "cand",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "min_free_mib": 12069,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt serve: elastic KV: 1024 -> 1024 cells backed, the expert cache 128 -> 128 slots, in 0.0 ms",
+        "basalt batch: slot 3 takes 54 tokens (copied in 0.0 ms)",
+        "basalt verify: captured the batch window for 4 rows (4.0 MiB)",
+        "",
+        "HARNESS-ABORT: ERR verify: batch commit: an illegal memory access was encountered",
+        ""
+      ]
+    },
+    "id-base-batch-s0-e128-det0-B": {
+      "tag": "id-base-batch-s0-e128-det0-B",
+      "bin": "base",
+      "slots": 128,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "min_free_mib": 12073,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt serve: elastic KV: 1024 -> 1024 cells backed, the expert cache 128 -> 128 slots, in 0.0 ms",
+        "basalt batch: slot 3 takes 54 tokens (copied in 0.0 ms)",
+        "basalt verify: captured the batch window for 4 rows (4.0 MiB)",
+        "",
+        "HARNESS-ABORT: ERR verify: batch commit: an illegal memory access was encountered",
+        ""
+      ]
+    },
+    "id-base-batch-mtp8-e128-det0-B": {
+      "tag": "id-base-batch-mtp8-e128-det0-B",
+      "bin": "base",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11633,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-batch-mtp8-e128-det0-B": {
+      "tag": "id-cand-batch-mtp8-e128-det0-B",
+      "bin": "cand",
+      "slots": 128,
+      "spec": "mtp8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11633,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-batch-df2t8-e128-det0-B": {
+      "tag": "id-cand-batch-df2t8-e128-det0-B",
+      "bin": "cand",
+      "slots": 128,
+      "spec": "df2t8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 11113,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-base-solo-s0-e6300-det0-A": {
+      "tag": "id-base-solo-s0-e6300-det0-A",
+      "bin": "base",
+      "slots": 6300,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2611,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-s0-e6300-det0-A": {
+      "tag": "id-cand-solo-s0-e6300-det0-A",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2611,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-s0-e6300-det1-A": {
+      "tag": "id-cand-solo-s0-e6300-det1-A",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 1,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2595,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-base-solo-mtp8-e6300-det0-A": {
+      "tag": "id-base-solo-mtp8-e6300-det0-A",
+      "bin": "base",
+      "slots": 6300,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2167,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-mtp8-e6300-det0-A": {
+      "tag": "id-cand-solo-mtp8-e6300-det0-A",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2167,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-mtp8-e6300-det0-B": {
+      "tag": "id-cand-solo-mtp8-e6300-det0-B",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2167,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-mtp8-e6300-det1-A": {
+      "tag": "id-cand-solo-mtp8-e6300-det1-A",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "mtp8",
+      "mode": "solo",
+      "det": 1,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2199,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-df2t8-e6300-det0-A": {
+      "tag": "id-cand-solo-df2t8-e6300-det0-A",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "df2t8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 1731,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-df2t8-e6300-det0-B": {
+      "tag": "id-cand-solo-df2t8-e6300-det0-B",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "df2t8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 1729,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-solo-df2t8-e6300-det1-A": {
+      "tag": "id-cand-solo-df2t8-e6300-det1-A",
+      "bin": "cand",
+      "slots": 6300,
+      "spec": "df2t8",
+      "mode": "solo",
+      "det": 1,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 1747,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-champ-solo-s0-e6300-det0-A": {
+      "tag": "id-champ-solo-s0-e6300-det0-A",
+      "bin": "champ",
+      "slots": 6300,
+      "spec": "s0",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2619,
+      "root_avail_bytes": 16465874944,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-champ-solo-df2t8-e6300-det0-A": {
+      "tag": "id-champ-solo-df2t8-e6300-det0-A",
+      "bin": "champ",
+      "slots": 6300,
+      "spec": "df2t8",
+      "mode": "solo",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 1743,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-base-batch-s0-e5600-det0-A": {
+      "tag": "id-base-batch-s0-e5600-det0-A",
+      "bin": "base",
+      "slots": 5600,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 1,
+      "crashed": false,
+      "complete": false,
+      "min_free_mib": 3459,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/work/identity.py\", line 126, in <module>",
+        "    assert overlap and len(admissions) == 4 and all(len(o) == 128 for o in outputs), (overlap, len(admissions), list(map(len, outputs)))",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: (True, 4, [128, 86, 128, 128])",
+        ""
+      ]
+    },
+    "id-cand-batch-s0-e5600-det0-A": {
+      "tag": "id-cand-batch-s0-e5600-det0-A",
+      "bin": "cand",
+      "slots": 5600,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 1,
+      "crashed": false,
+      "complete": false,
+      "min_free_mib": 3459,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/work/identity.py\", line 126, in <module>",
+        "    assert overlap and len(admissions) == 4 and all(len(o) == 128 for o in outputs), (overlap, len(admissions), list(map(len, outputs)))",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: (True, 4, [128, 86, 128, 128])",
+        ""
+      ]
+    },
+    "id-cand-batch-s0-e5600-det0-B": {
+      "tag": "id-cand-batch-s0-e5600-det0-B",
+      "bin": "cand",
+      "slots": 5600,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 1,
+      "crashed": false,
+      "complete": false,
+      "min_free_mib": 3459,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/work/identity.py\", line 126, in <module>",
+        "    assert overlap and len(admissions) == 4 and all(len(o) == 128 for o in outputs), (overlap, len(admissions), list(map(len, outputs)))",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: (True, 4, [128, 86, 128, 128])",
+        ""
+      ]
+    },
+    "id-base-batch-mtp8-e5600-det0-A": {
+      "tag": "id-base-batch-mtp8-e5600-det0-A",
+      "bin": "base",
+      "slots": 5600,
+      "spec": "mtp8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 3031,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-batch-mtp8-e5600-det0-A": {
+      "tag": "id-cand-batch-mtp8-e5600-det0-A",
+      "bin": "cand",
+      "slots": 5600,
+      "spec": "mtp8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 3031,
+      "root_avail_bytes": 16465866752,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-batch-df2t8-e5600-det0-A": {
+      "tag": "id-cand-batch-df2t8-e5600-det0-A",
+      "bin": "cand",
+      "slots": 5600,
+      "spec": "df2t8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2507,
+      "root_avail_bytes": 16465866752,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-cand-batch-df2t8-e5600-det0-B": {
+      "tag": "id-cand-batch-df2t8-e5600-det0-B",
+      "bin": "cand",
+      "slots": 5600,
+      "spec": "df2t8",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 2507,
+      "root_avail_bytes": 16465866752,
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "id-champ-batch-s0-e5600-det0-A": {
+      "tag": "id-champ-batch-s0-e5600-det0-A",
+      "bin": "champ",
+      "slots": 5600,
+      "spec": "s0",
+      "mode": "batch",
+      "det": 0,
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "min_free_mib": 3467,
+      "root_avail_bytes": 16465870848,
+      "vault_unchanged": true,
+      "err_tail": []
+    }
+  },
+  "comparisons": [
+    {
+      "name": "AA_base_solo_mtp8_e128_det0",
+      "a": "id-base-solo-mtp8-e128-det0-A",
+      "b": "id-base-solo-mtp8-e128-det0-B",
+      "matched": 57,
+      "total": 384,
+      "first_diff": [
+        21,
+        2,
+        4
+      ],
+      "pass": false
+    },
+    {
+      "name": "AA_cand_solo_mtp8_e128_det0",
+      "a": "id-cand-solo-mtp8-e128-det0-A",
+      "b": "id-cand-solo-mtp8-e128-det0-B",
+      "matched": 142,
+      "total": 384,
+      "first_diff": [
+        null,
+        3,
+        1
+      ],
+      "pass": false
+    },
+    {
+      "name": "AA_cand_solo_mtp8_e128_det1",
+      "a": "id-cand-solo-mtp8-e128-det1-A",
+      "b": "id-cand-solo-mtp8-e128-det1-B",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "AA_cand_solo_df2t8_e128_det0",
+      "a": "id-cand-solo-df2t8-e128-det0-A",
+      "b": "id-cand-solo-df2t8-e128-det0-B",
+      "matched": 35,
+      "total": 384,
+      "first_diff": [
+        8,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "AA_base_solo_s0_e128_det0",
+      "a": "id-base-solo-s0-e128-det0-A",
+      "b": "id-base-solo-s0-e128-det0-B",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "AA_base_batch_mtp8_e128",
+      "a": "id-base-batch-mtp8-e128-det0-A",
+      "b": "id-base-batch-mtp8-e128-det0-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "AA_cand_batch_mtp8_e128",
+      "a": "id-cand-batch-mtp8-e128-det0-A",
+      "b": "id-cand-batch-mtp8-e128-det0-B",
+      "matched": 76,
+      "total": 512,
+      "first_diff": [
+        11,
+        4,
+        4,
+        4
+      ],
+      "pass": false
+    },
+    {
+      "name": "AA_cand_batch_df2t8_e128",
+      "a": "id-cand-batch-df2t8-e128-det0-A",
+      "b": "id-cand-batch-df2t8-e128-det0-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "X_batch_mtp8_e128_cand_vs_base",
+      "a": "id-base-batch-mtp8-e128-det0-A",
+      "b": "id-cand-batch-mtp8-e128-det0-A",
+      "matched": 76,
+      "total": 512,
+      "first_diff": [
+        11,
+        4,
+        4,
+        4
+      ],
+      "pass": false
+    },
+    {
+      "name": "X_batch_s0_e128_cand_vs_base",
+      "a": "id-base-batch-s0-e128-det0-B",
+      "b": "id-cand-batch-s0-e128-det0-B",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "X_solo_s0_e6300_cand_vs_base",
+      "a": "id-base-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-s0-e6300-det0-A",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "X_solo_mtp8_e6300_cand_vs_base",
+      "a": "id-base-solo-mtp8-e6300-det0-A",
+      "b": "id-cand-solo-mtp8-e6300-det0-A",
+      "matched": 15,
+      "total": 384,
+      "first_diff": [
+        5,
+        6,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "AA_cand_solo_mtp8_e6300",
+      "a": "id-cand-solo-mtp8-e6300-det0-A",
+      "b": "id-cand-solo-mtp8-e6300-det0-B",
+      "matched": 153,
+      "total": 384,
+      "first_diff": [
+        120,
+        8,
+        4
+      ],
+      "pass": false
+    },
+    {
+      "name": "AA_cand_solo_df2t8_e6300",
+      "a": "id-cand-solo-df2t8-e6300-det0-A",
+      "b": "id-cand-solo-df2t8-e6300-det0-B",
+      "matched": 22,
+      "total": 384,
+      "first_diff": [
+        16,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "L_cand_solo_mtp8_vs_s0_e6300",
+      "a": "id-cand-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-mtp8-e6300-det0-A",
+      "matched": 9,
+      "total": 384,
+      "first_diff": [
+        0,
+        2,
+        2
+      ],
+      "pass": false
+    },
+    {
+      "name": "L_cand_solo_df2t8_vs_s0_e6300",
+      "a": "id-cand-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-df2t8-e6300-det0-A",
+      "matched": 11,
+      "total": 384,
+      "first_diff": [
+        0,
+        2,
+        2
+      ],
+      "pass": false
+    },
+    {
+      "name": "L_base_solo_mtp8_vs_s0_e6300",
+      "a": "id-base-solo-s0-e6300-det0-A",
+      "b": "id-base-solo-mtp8-e6300-det0-A",
+      "matched": 11,
+      "total": 384,
+      "first_diff": [
+        0,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "L_cand_det1_solo_mtp8_vs_s0_e6300",
+      "a": "id-cand-solo-s0-e6300-det1-A",
+      "b": "id-cand-solo-mtp8-e6300-det1-A",
+      "matched": 10,
+      "total": 384,
+      "first_diff": [
+        0,
+        0,
+        4
+      ],
+      "pass": false
+    },
+    {
+      "name": "L_cand_det1_solo_df2t8_vs_s0_e6300",
+      "a": "id-cand-solo-s0-e6300-det1-A",
+      "b": "id-cand-solo-df2t8-e6300-det1-A",
+      "matched": 9,
+      "total": 384,
+      "first_diff": [
+        0,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "D_cand_solo_s0_e6300_det1_vs_det0",
+      "a": "id-cand-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-s0-e6300-det1-A",
+      "matched": 134,
+      "total": 384,
+      "first_diff": [
+        null,
+        2,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "L_champ_solo_df2t8_vs_s0_e6300",
+      "a": "id-champ-solo-s0-e6300-det0-A",
+      "b": "id-champ-solo-df2t8-e6300-det0-A",
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "NOTE_solo_s0_e6300_cand_vs_champ",
+      "a": "id-champ-solo-s0-e6300-det0-A",
+      "b": "id-cand-solo-s0-e6300-det0-A",
+      "matched": 6,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ],
+      "pass": false
+    },
+    {
+      "name": "X_batch_s0_e5600_cand_vs_base",
+      "a": "id-base-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-s0-e5600-det0-A",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "AA_cand_batch_s0_e5600",
+      "a": "id-cand-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-s0-e5600-det0-B",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "X_batch_mtp8_e5600_cand_vs_base",
+      "a": "id-base-batch-mtp8-e5600-det0-A",
+      "b": "id-cand-batch-mtp8-e5600-det0-A",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "L_cand_batch_mtp8_vs_s0_e5600",
+      "a": "id-cand-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-mtp8-e5600-det0-A",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "L_cand_batch_df2t8_vs_s0_e5600",
+      "a": "id-cand-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-df2t8-e5600-det0-A",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "AA_cand_batch_df2t8_e5600",
+      "a": "id-cand-batch-df2t8-e5600-det0-A",
+      "b": "id-cand-batch-df2t8-e5600-det0-B",
+      "matched": 512,
+      "total": 512,
+      "first_diff": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "NOTE_batch_s0_e5600_cand_vs_champ",
+      "a": "id-champ-batch-s0-e5600-det0-A",
+      "b": "id-cand-batch-s0-e5600-det0-A",
+      "pass": false,
+      "reason": "incomplete_or_crashed"
+    }
+  ]
+}
