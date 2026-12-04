@@ -1,0 +1,47 @@
+{
+  "schema": "qwen4-receipt-provenance/1",
+  "date": "2026-12-04",
+  "item": 62,
+  "worker": "brain0-p0-wave8-champion-6fea4593",
+  "lease_epoch": 5,
+  "queue_card": "queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json",
+  "collaborators": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "hardware": {
+    "host": "brain",
+    "gpu_index": 0,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_mib": 16311,
+    "sm_arch": "sm_120",
+    "driver": "595.71.05",
+    "power_limit_w": 180.0
+  },
+  "candidate": {
+    "repo": "Maxrio9/basalt-lab",
+    "branch": "rebase/qwen4-main-9de6226b-wave8-champion",
+    "commit": "6fea45931921c69e71ea48935dcafc3044f28420",
+    "cas_path": "thinkstation:/scratch/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05/basalt",
+    "sha256": "13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05"
+  },
+  "reference": {
+    "commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+    "path": "thinkstation:/scratch/work/optbot52/reference-portable/basalt",
+    "sha256": "41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463"
+  },
+  "verdict": {
+    "solo_and_zeroslot_parity": "PASS (384/384 on S128 and S6300)",
+    "batch_c4_parity_16gb": "FAIL_PREEXISTING_SPEC0_DRIFT (dflash2_ext A/A 512/512; spec0 A/A 431-433/512)",
+    "reference_16gb_validity": "INVALID_ORACLE (ref dflash2_ext vs spec0 10/384 S128, 14/384 S6300)",
+    "overall_16gb_screen": "CONDITIONAL_PASS",
+    "queue_card_action": "LEFT_OPEN_FOR_32GB_96GB_ABBA"
+  },
+  "guardrails": {
+    "launches": 79,
+    "vault_mismatches": 0,
+    "min_root_avail_bytes": 16457453568,
+    "post_cleanup_root_avail_bytes": 16457457664,
+    "post_cleanup_gpu0_used_mib": 2
+  }
+}

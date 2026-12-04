@@ -1,7 +1,7 @@
-title = "Qwen4-35B-A3B RTX 5090 32 GB, tested 8192-token input"
+title = "Qwen4-35B-A3B RTX 5090 32 GB, tested 8192-token input (Wave-8 6bd4e414)"
 authors = ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"]
 engine = "https://github.com/Maxrio9/basalt"
-revision = "40b560297b5a9730c86497d266a8801aacdb2d17"
+revision = "6bd4e4148035c62dc48501e44976f39dec952ab3"
 model = "Qwen4-35B-A3B-NVFP4.basalt"
 model_sha256 = "e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5"
 expert_profile = "profiles/qwen4exp-40x256.prof"
@@ -11,11 +11,12 @@ engine_args = [
   "--serve", "--gpu", "0", "--spec", "8", "--kv", "int8", "--max-context", "8704",
   "--ple-io", "direct", "--resident-experts", "--prompt-cache", "0", "--max-running", "8",
   "--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>",
-  "--exp", "df2_max_t=40,df2_solo_policy=0",
+  "--exp", "df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
 ]
 tested_spec = [0, 8]
 tested_ple_io = ["direct", "ram"]
 stock_p0_clock_offsets_mhz = [0, 0]
 measured_power_limit_w = 450
-receipt = "receipts/rtx5090-rebase1263-carbon2-20261204/RESULTS.md"
+receipt = "receipts/rtx5090-rebase1263-wave8-kbt16-20261204/RESULTS.md"
+previous_receipt = "receipts/rtx5090-rebase1263-carbon2-20261204/RESULTS.md"
 df2_max_t8_receipt = "receipts/rtx5090-rebase1263-rowcost-20261204/RESULTS.md"

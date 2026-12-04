@@ -1,0 +1,562 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "candidate_commit": "6fea45931921c69e71ea48935dcafc3044f28420",
+  "candidate_sha256": "13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05",
+  "reference_commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+  "reference_sha256": "41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463",
+  "passed": false,
+  "comparisons": [
+    {
+      "name": "S128 solo spec0: cand vs ref",
+      "a": "t1-ref-S128-solo-spec0-det1",
+      "b": "t1-cand-S128-solo-spec0-det1",
+      "passed": false,
+      "matched": 3,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "S128 solo dflash2_ext: cand vs ref",
+      "a": "t1-ref-S128-solo-dflash2_ext-det1",
+      "b": "t1-cand-S128-solo-dflash2_ext-det1",
+      "passed": false,
+      "matched": 9,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "S128 solo dflash2_ext vs cand spec0",
+      "a": "t1-cand-S128-solo-spec0-det1",
+      "b": "t1-cand-S128-solo-dflash2_ext-det1",
+      "passed": true,
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "S128 solo drafter_df2: cand vs ref",
+      "a": "t1-ref-S128-solo-drafter_df2-det1",
+      "b": "t1-cand-S128-solo-drafter_df2-det1",
+      "passed": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "S128 solo drafter_df2_ext: cand vs ref",
+      "a": "t1-ref-S128-solo-drafter_df2_ext-det1",
+      "b": "t1-cand-S128-solo-drafter_df2_ext-det1",
+      "passed": false,
+      "matched": 9,
+      "total": 384,
+      "first_diff": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "S128 solo drafter_df2_ext vs cand spec0",
+      "a": "t1-cand-S128-solo-spec0-det1",
+      "b": "t1-cand-S128-solo-drafter_df2_ext-det1",
+      "passed": true,
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "S128 zeroslot spec0: cand vs ref",
+      "a": "t1-ref-S128-zeroslot-spec0-det1",
+      "b": "t1-cand-S128-zeroslot-spec0-det1",
+      "passed": false,
+      "matched": 6,
+      "total": 768,
+      "first_diff": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "S128 zeroslot spec0: cand repeat[3..5] vs [0..2]",
+      "tag": "t1-cand-S128-zeroslot-spec0-det1",
+      "passed": true,
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "S128 zeroslot dflash2_ext: cand vs ref",
+      "a": "t1-ref-S128-zeroslot-dflash2_ext-det1",
+      "b": "t1-cand-S128-zeroslot-dflash2_ext-det1",
+      "passed": false,
+      "matched": 18,
+      "total": 768,
+      "first_diff": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "S128 zeroslot dflash2_ext: cand repeat[3..5] vs [0..2]",
+      "tag": "t1-cand-S128-zeroslot-dflash2_ext-det1",
+      "passed": true,
+      "matched": 384,
+      "total": 384,
+      "first_diff": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "name": "S128 zeroslot drafter_df2: cand vs ref",
+      "a": "t1-ref-S128-zeroslot-drafter_df2-det1",
+      "b": "t1-cand-S128-zeroslot-drafter_df2-det1",
+      "passed": false,
+      "reason": "incomplete_or_crashed"
+    },
+    {
+      "name": "S128 zeroslot drafter_df2: cand repeat[3..5] vs [0..2]",
+      "tag": "t1-cand-S128-zeroslot-drafter_df2-det1",
+      "passed": false,
+      "reason": "incomplete"
+    }
+  ],
+  "runs": {
+    "t1-ref-S128-solo-spec0-det1": {
+      "tag": "t1-ref-S128-solo-spec0-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "spec0",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 122880,
+      "decode_hits": 5662,
+      "decode_misses": 117218,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 12383,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-cand-S128-solo-spec0-det1": {
+      "tag": "t1-cand-S128-solo-spec0-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "spec0",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 122880,
+      "decode_hits": 6700,
+      "decode_misses": 116180,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 12383,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-ref-S128-solo-dflash2_ext-det1": {
+      "tag": "t1-ref-S128-solo-dflash2_ext-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "dflash2_ext",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 257920,
+      "decode_hits": 9665,
+      "decode_misses": 248255,
+      "drafts_accepted": 289,
+      "drafts_offered": 697,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 11539,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-cand-S128-solo-dflash2_ext-det1": {
+      "tag": "t1-cand-S128-solo-dflash2_ext-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "dflash2_ext",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 298880,
+      "decode_hits": 12961,
+      "decode_misses": 285919,
+      "drafts_accepted": 271,
+      "drafts_offered": 809,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 11539,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-ref-S128-solo-drafter_df2-det1": {
+      "tag": "t1-ref-S128-solo-drafter_df2-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "drafter_df2",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "decode_lookups": 0,
+      "decode_hits": 0,
+      "decode_misses": 0,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [],
+      "drafter_lines": [
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section"
+      ],
+      "min_free_mib": 15716,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt: system: Linux, CUDA driver 13.2 / runtime 13.3",
+        "basalt: gpus: RTX 5060 Ti (nvidia-smi 0)",
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section",
+        "",
+        ""
+      ]
+    },
+    "t1-cand-S128-solo-drafter_df2-det1": {
+      "tag": "t1-cand-S128-solo-drafter_df2-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "drafter_df2",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "decode_lookups": 0,
+      "decode_hits": 0,
+      "decode_misses": 0,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [],
+      "drafter_lines": [
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section"
+      ],
+      "min_free_mib": 15849,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt: system: Linux, CUDA driver 13.2 / runtime 13.3",
+        "basalt: gpus: RTX 5060 Ti (nvidia-smi 0)",
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section",
+        "",
+        ""
+      ]
+    },
+    "t1-ref-S128-solo-drafter_df2_ext-det1": {
+      "tag": "t1-ref-S128-solo-drafter_df2_ext-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "drafter_df2_ext",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 257920,
+      "decode_hits": 9665,
+      "decode_misses": 248255,
+      "drafts_accepted": 289,
+      "drafts_offered": 697,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 11539,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-cand-S128-solo-drafter_df2_ext-det1": {
+      "tag": "t1-cand-S128-solo-drafter_df2_ext-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "solo",
+      "drafter": "drafter_df2_ext",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 298880,
+      "decode_hits": 12961,
+      "decode_misses": 285919,
+      "drafts_accepted": 271,
+      "drafts_offered": 809,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 11539,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-ref-S128-zeroslot-spec0-det1": {
+      "tag": "t1-ref-S128-zeroslot-spec0-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "zeroslot",
+      "drafter": "spec0",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 245760,
+      "decode_hits": 11324,
+      "decode_misses": 234436,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 12383,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-cand-S128-zeroslot-spec0-det1": {
+      "tag": "t1-cand-S128-zeroslot-spec0-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "zeroslot",
+      "drafter": "spec0",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 245760,
+      "decode_hits": 13400,
+      "decode_misses": 232360,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 12383,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-ref-S128-zeroslot-dflash2_ext-det1": {
+      "tag": "t1-ref-S128-zeroslot-dflash2_ext-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "zeroslot",
+      "drafter": "dflash2_ext",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 515840,
+      "decode_hits": 19330,
+      "decode_misses": 496510,
+      "drafts_accepted": 578,
+      "drafts_offered": 1394,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 11539,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-cand-S128-zeroslot-dflash2_ext-det1": {
+      "tag": "t1-cand-S128-zeroslot-dflash2_ext-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "zeroslot",
+      "drafter": "dflash2_ext",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "decode_lookups": 597760,
+      "decode_hits": 25922,
+      "decode_misses": 571838,
+      "drafts_accepted": 542,
+      "drafts_offered": 1618,
+      "expert_cache_lines": [
+        "basalt generate: expert cache 128 slots, 0.21 GiB of VRAM; policy is"
+      ],
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses"
+      ],
+      "min_free_mib": 11537,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": []
+    },
+    "t1-ref-S128-zeroslot-drafter_df2-det1": {
+      "tag": "t1-ref-S128-zeroslot-drafter_df2-det1",
+      "role": "ref",
+      "slots": 128,
+      "mode": "zeroslot",
+      "drafter": "drafter_df2",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "decode_lookups": 0,
+      "decode_hits": 0,
+      "decode_misses": 0,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [],
+      "drafter_lines": [
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section"
+      ],
+      "min_free_mib": 15849,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt: system: Linux, CUDA driver 13.2 / runtime 13.3",
+        "basalt: gpus: RTX 5060 Ti (nvidia-smi 0)",
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section",
+        "",
+        ""
+      ]
+    },
+    "t1-cand-S128-zeroslot-drafter_df2-det1": {
+      "tag": "t1-cand-S128-zeroslot-drafter_df2-det1",
+      "role": "cand",
+      "slots": 128,
+      "mode": "zeroslot",
+      "drafter": "drafter_df2",
+      "det": 1,
+      "exp": "a3b_down_stream_min=65,df2_max_t=8",
+      "rc": 2,
+      "crashed": false,
+      "complete": false,
+      "decode_lookups": 0,
+      "decode_hits": 0,
+      "decode_misses": 0,
+      "drafts_accepted": 0,
+      "drafts_offered": 0,
+      "expert_cache_lines": [],
+      "drafter_lines": [
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section"
+      ],
+      "min_free_mib": 15849,
+      "power_limit_w": "180.00",
+      "vault_unchanged": true,
+      "err_tail": [
+        "basalt: system: Linux, CUDA driver 13.2 / runtime 13.3",
+        "basalt: gpus: RTX 5060 Ti (nvidia-smi 0)",
+        "basalt: error: /data/models/Qwen4-35B-A3B-NVFP4.basalt has no dflash2 section",
+        "",
+        ""
+      ]
+    }
+  }
+}

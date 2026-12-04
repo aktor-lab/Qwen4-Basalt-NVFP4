@@ -1,0 +1,242 @@
+{
+  "timestamp_utc": "2026-12-04T14:43:10.186692+00:00",
+  "model": "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+  "model_sha256": "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625",
+  "baseline_commit": "40b560297b5a9730c86497d266a8801aacdb2d17",
+  "baseline_binary": "/scratch/work/basalt-1263-rebase/repo/bin/basalt",
+  "baseline_sha256": "a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d",
+  "candidate_commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+  "candidate_binary": "/scratch/cas/e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70/basalt",
+  "candidate_sha256": "e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70",
+  "nonce_seed": "abba-v1",
+  "bracket_mtp": {
+    "arm_A_40b56029": {
+      "peak_vram_mib": 23034.0,
+      "by_c": {
+        "1": {
+          "e2e_mean": 320.25,
+          "decode_mean": 471.7,
+          "by_workload_e2e": {
+            "code": 320.75,
+            "prose": 323.14,
+            "structured": 316.87
+          },
+          "by_workload_decode": {
+            "code": 471.42,
+            "prose": 477.72,
+            "structured": 465.95
+          }
+        },
+        "4": {
+          "e2e_mean": 442.09,
+          "decode_mean": 792.76,
+          "by_workload_e2e": {
+            "code": 437.26,
+            "prose": 447.39,
+            "structured": 441.63
+          },
+          "by_workload_decode": {
+            "code": 777.56,
+            "prose": 813.18,
+            "structured": 787.54
+          }
+        },
+        "8": {
+          "e2e_mean": 548.25,
+          "decode_mean": 1187.49,
+          "by_workload_e2e": {
+            "code": 551.36,
+            "prose": 547.42,
+            "structured": 545.97
+          },
+          "by_workload_decode": {
+            "code": 1203.24,
+            "prose": 1185.04,
+            "structured": 1174.2
+          }
+        }
+      }
+    },
+    "arm_B_6bd4e414": {
+      "peak_vram_mib": 23032.0,
+      "by_c": {
+        "1": {
+          "e2e_mean": 324.52,
+          "decode_mean": 481.23,
+          "by_workload_e2e": {
+            "code": 327.01,
+            "prose": 325.44,
+            "structured": 321.1
+          },
+          "by_workload_decode": {
+            "code": 486.13,
+            "prose": 484.06,
+            "structured": 473.51
+          }
+        },
+        "4": {
+          "e2e_mean": 436.94,
+          "decode_mean": 791.74,
+          "by_workload_e2e": {
+            "code": 433.99,
+            "prose": 435.89,
+            "structured": 440.94
+          },
+          "by_workload_decode": {
+            "code": 784.6,
+            "prose": 792.42,
+            "structured": 798.2
+          }
+        },
+        "8": {
+          "e2e_mean": 544.49,
+          "decode_mean": 1185.57,
+          "by_workload_e2e": {
+            "code": 543.11,
+            "prose": 546.36,
+            "structured": 544.0
+          },
+          "by_workload_decode": {
+            "code": 1198.0,
+            "prose": 1184.28,
+            "structured": 1174.44
+          }
+        }
+      }
+    },
+    "deltas_B_vs_A": {
+      "1": {
+        "e2e_pct": 1.33,
+        "decode_pct": 2.02
+      },
+      "4": {
+        "e2e_pct": -1.16,
+        "decode_pct": -0.13
+      },
+      "8": {
+        "e2e_pct": -0.69,
+        "decode_pct": -0.16
+      }
+    }
+  },
+  "bracket_dflash2_t40": {
+    "arm_A_40b56029": {
+      "peak_vram_mib": 23672.0,
+      "by_c": {
+        "1": {
+          "e2e_mean": 317.33,
+          "decode_mean": 466.58,
+          "by_workload_e2e": {
+            "code": 308.56,
+            "prose": 325.38,
+            "structured": 318.04
+          },
+          "by_workload_decode": {
+            "code": 446.61,
+            "prose": 485.25,
+            "structured": 467.89
+          }
+        },
+        "4": {
+          "e2e_mean": 459.01,
+          "decode_mean": 878.76,
+          "by_workload_e2e": {
+            "code": 449.42,
+            "prose": 458.45,
+            "structured": 469.16
+          },
+          "by_workload_decode": {
+            "code": 858.82,
+            "prose": 888.76,
+            "structured": 888.7
+          }
+        },
+        "8": {
+          "e2e_mean": 528.93,
+          "decode_mean": 1153.65,
+          "by_workload_e2e": {
+            "code": 522.65,
+            "prose": 534.04,
+            "structured": 530.1
+          },
+          "by_workload_decode": {
+            "code": 1121.44,
+            "prose": 1196.04,
+            "structured": 1143.48
+          }
+        }
+      }
+    },
+    "arm_B_6bd4e414": {
+      "peak_vram_mib": 23658.0,
+      "by_c": {
+        "1": {
+          "e2e_mean": 330.42,
+          "decode_mean": 494.8,
+          "by_workload_e2e": {
+            "code": 320.79,
+            "prose": 339.47,
+            "structured": 331.01
+          },
+          "by_workload_decode": {
+            "code": 472.61,
+            "prose": 515.81,
+            "structured": 495.98
+          }
+        },
+        "4": {
+          "e2e_mean": 461.19,
+          "decode_mean": 889.09,
+          "by_workload_e2e": {
+            "code": 456.37,
+            "prose": 460.19,
+            "structured": 467.0
+          },
+          "by_workload_decode": {
+            "code": 892.42,
+            "prose": 888.82,
+            "structured": 886.04
+          }
+        },
+        "8": {
+          "e2e_mean": 528.34,
+          "decode_mean": 1144.43,
+          "by_workload_e2e": {
+            "code": 522.12,
+            "prose": 533.06,
+            "structured": 529.84
+          },
+          "by_workload_decode": {
+            "code": 1115.24,
+            "prose": 1186.12,
+            "structured": 1131.92
+          }
+        }
+      }
+    },
+    "deltas_B_vs_A": {
+      "1": {
+        "e2e_pct": 4.13,
+        "decode_pct": 6.05
+      },
+      "4": {
+        "e2e_pct": 0.47,
+        "decode_pct": 1.18
+      },
+      "8": {
+        "e2e_pct": -0.11,
+        "decode_pct": -0.8
+      }
+    }
+  },
+  "per_run_peak_vram_mib": {
+    "A1_40b5_mtp": 23034.0,
+    "B1_6bd4_mtp": 23032.0,
+    "B2_6bd4_mtp": 23032.0,
+    "A2_40b5_mtp": 23034.0,
+    "A1_40b5_df2": 23672.0,
+    "B1_6bd4_df2": 23658.0,
+    "B2_6bd4_df2": 23658.0,
+    "A2_40b5_df2": 23672.0
+  }
+}

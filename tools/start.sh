@@ -35,9 +35,9 @@ Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt>
 
 Tiers:
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts, built-in MTP (--spec 8)
-  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (8K/64K/512K; df2_max_t=40 at <=8704 ctx)
-  32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (#1263 rebase 40b56029; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
-  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (#1263 rebase 40b56029)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (Wave-8 6bd4e414; df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx)
+  32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 6bd4e414; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
+  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (df2_max_t=40; 494.80 c=1 / 1,144.43 c=8 decode) or --mode mtp (1,185.57 c=8 decode, -626 MiB), direct PLE + INT8 KV (Wave-8 6bd4e414)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
 
 Options:
@@ -229,6 +229,9 @@ case "$MODE" in
         ;;
     mtp)
         ARGS+=(--spec 8)
+        if [[ "$TIER" == "96gb" ]]; then
+            ARGS+=(--drafter mtp)
+        fi
         ;;
     dflash2)
         if [[ -z "$DRAFTER" ]]; then
@@ -242,23 +245,24 @@ case "$MODE" in
         ARGS+=(--spec 8 --dflash2 "$DRAFTER")
         case "$TIER" in
             32gb-5090)
-                # #1263 rebase champion (40b56029), 8K: df2_max_t=40 lifts c=4 474.61 -> 485.12
-                # and c=8 525.50 -> 546.78 tok/s, c=1 unchanged (607.83). 64K/512K receipts
+                # Wave-8 champion (6bd4e414), 8K: +9-12% c=1 decode over 40b56029 + zero_slot race fix.
+                # Best 8K flags: df2_max_t=40,df2_solo_policy=0,q80p_2048=1. 64K/512K receipts
                 # were measured with df2_max_t=8, so longer contexts keep it.
                 if (( CONTEXT <= 8704 )); then
-                    ARGS+=(--exp "df2_max_t=40,df2_solo_policy=0")
+                    ARGS+=(--exp "df2_max_t=40,df2_solo_policy=0,q80p_2048=1")
                 else
                     ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0")
                 fi
                 ;;
             96gb)
-                # #1263 rebase champion (40b56029): 439.16 c=1 / 874.67 c=4 / 1155.15 c=8 decode.
-                # df2_max_t=40 was REJECTED on PRO 6000 (c=4/c=8 regress, +514 MiB).
-                ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0")
+                # Wave-8 champion (6bd4e414) on official #1263 pack:
+                #   DFlash2 (df2_max_t=40): 494.80 c=1 (+6.05%) / 889.09 c=4 / 1,144.43 c=8 decode (23,658 MiB).
+                #   MTP (--mode mtp):       481.23 c=1 / 1,185.57 c=8 decode (23,032 MiB, -626 MiB).
+                ARGS+=(--exp "df2_max_t=40")
                 ;;
             32gb-pro4500)
-                # #1263 rebase champion (40b56029): 356.94 8K c=1, 517.58 8K c=4 agg, 350.53 32K c=1.
-                # For 32K c=4 (477.92 tok/s agg), override with:
+                # Wave-8 champion (6bd4e414): 358.30 8K c=1 (354.73 pooled), 523.00 8K c=4 agg, 356.69 32K c=1.
+                # For 32K c=4 (491.33 tok/s agg), override with:
                 #   -- --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=0 --vram-reserve-mib 5600
                 ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0,q80p_2048=1")
                 ;;
