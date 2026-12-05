@@ -19,7 +19,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - **For 16 GB:** carry the `0b319831` QSA and session-cache fixes onto RC2 `6278d542` rather than shipping `87f04e88` itself.
 > - **Production IDs match across all three arms** at every slot count and every c. Candidate vs parent diverges in 0 / 4 and 0 / 32 streams, and candidate vs champion also in 0 / 4 and 0 / 32.
 
-Queue item: Internal run. The card is `queue/basalt-sm120/015-upstream-0b319831-qsa-fixes-sm121-sm120-cross-brain0-16gb.json` (`tier_class: exact`, `RTX 5060 Ti box`, `lease_epoch=14`).
+Queue item: Internal run. The card is internal run card (`tier_class: exact`, `RTX 5060 Ti box`, `lease_epoch=14`).
 
 ## Binaries and setup
 

@@ -29,7 +29,7 @@
 | Field | Value |
 |---|---|
 | Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=15` |
-| Queue Card | `queue/basalt-sm121/001-gb10-stack-callita-pair-on-rc2-6278d542-sm121.json` |
+| Queue Card | internal run card |
 | Candidate Branch & SHA | `private lab engine` `neon/rc2-6278d542-callita-pair` @ `23f161be6309adb93b10ecdedd867e9d7462713c` |
 | Parent Baseline (RC2) | `private lab engine` `release/qwen4-rc2-unified` @ `6278d54247f615a6103b7b917b87d6d173cfa13d` |
 | Candidate Binary (`sm_121a`) | CAS SHA-256 `9496a3a1a272ad9526e912d14b673f0bdc7bcc18abaedef148862a43bae64c79` (built on `DGX Spark #4` Grace cores 12–19 via `tools/basalt_build.sh`, CUDA 13.0.88, GCC 13.3.0, Ninja, `121a-real`, `-DBASALT_MODELS=qwen4exp`, `-Xptxas=-v`) |

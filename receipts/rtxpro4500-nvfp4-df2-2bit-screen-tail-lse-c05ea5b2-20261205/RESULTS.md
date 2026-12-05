@@ -21,7 +21,7 @@
 
 | Artifact | Value |
 |---|---|
-| **Queue Card** | `queue/basalt-sm120/012-optbot171-nvfp4-df2-2bit-screen-tail-lse-sm121-sm120-cross.json` (internal run) |
+| **Queue Card** | internal run card (internal run) |
 | **Original `sm_121` KEEP** | `private lab engine @ 4c32380d518044bd832900140fe5dbd625501ecc` (parent `02399f7bb59b52c69e1feed5a869e640efb47bd9`, archive `basalt-gb10-gb10-n2-nvfp4-df2-2bit-screen-tail-lse-4c32380d`) |
 | **RC2 Champion Baseline** | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_120a` CAS SHA-256 `32a97ea77cef4625b103b74c56810e3a651e712e9c594b3ab321fa397fa1613b` |
 | **Rebased RC2 Stack (pre-spill fix)** | `84a9e50b94474333d298c3d7287198cac8d9fd2a` (parent `165cd3cc33c25e105fe1ac1fcd2c7cb462b35a7f`, 0 conflicts vs `6278d542`; caught 16 B spill on `sm_120a`) |

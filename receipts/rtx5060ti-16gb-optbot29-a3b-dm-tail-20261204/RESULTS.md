@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 >
 > This is the same batched partial-residency nondeterminism that rejected `19f107de` (internal run, 354/512 at 128 slots). The device-planned tail did not cause it: DFlash2 gives the same 512 of 512 IDs under the host and the device planner.
 
-Queue card: `queue/basalt-sm120/001-optbot29-a3b-dm-tail.json` (internal run, `lease_epoch=3`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
+Queue card: internal run card (internal run, `lease_epoch=3`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
 
 ## Binaries and settings
 

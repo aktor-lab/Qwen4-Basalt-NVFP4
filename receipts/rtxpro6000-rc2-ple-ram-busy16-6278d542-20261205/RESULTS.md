@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 Upstream credit for the `--ple-io ram` launch lever: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`), used without its `sudo -n prlimit` line.
 
-Queue card `basalt-sm120/002-rc2-pro6000-ple-io-ram-and-df2-busy16`. Follow-up to internal run (`receipts/rtxpro6000-callita-ple-io-ram-4e74c440-20261205/`, RC1 `4e74c440`).
+Queue card internal run card. Follow-up to internal run (`receipts/rtxpro6000-callita-ple-io-ram-4e74c440-20261205/`, RC1 `4e74c440`).
 
 ## Summary
 

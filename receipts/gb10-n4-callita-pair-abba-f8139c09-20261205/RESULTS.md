@@ -22,7 +22,7 @@
 | Field | Value |
 |---|---|
 | Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=14` |
-| Queue Card | `queue/basalt-sm121/012-neon-callita-per-flag-kernel-abba-sm120-sm121-cross.json` |
+| Queue Card | internal run card |
 | Candidate Branch & SHA | `private lab engine` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d` (parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) |
 | Identical A/B Binary (`sm_121a`) | CAS SHA-256 `da892c503a3b8bce41ac151e1ef56b7f929d0b5c318c5a46a383554dfdbddc2c` (built on `DGX Spark #4` Grace cores 12–19 via `tools/basalt_build.sh`, CUDA 13.0.88, GCC 13.3.0, Ninja, `121a-real`, `-DBASALT_MODELS=qwen4exp`, `-Xptxas=-v`) |
 | Parent Reference Binary (`4e74c440`) | SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` (used for Tier-0 `cuobjdump`/`ptxas` diff & `c=8` neutral-path parity) |

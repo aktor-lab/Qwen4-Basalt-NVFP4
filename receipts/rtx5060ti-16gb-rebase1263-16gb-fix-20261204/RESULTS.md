@@ -5,7 +5,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 > [!WARNING]
 > **Verdict: REJECT for 16 GB (batch parity). Speed A/B not run.** Porting `6b8c080c` fixes the solo path at partial residency. MTP and DFlash2 (`df2_max_t` 8, 16 and 40) now equal `--spec 0` on 384/384 IDs and repeat 384/384 from launch to launch at 128, 256 and 6300 expert slots. The three batched-verify crashes from internal run are gone. The batched path (`c=4`) is still not lossless, though. Batch MTP and DFlash2 differ from batch `--spec 0` at 128, 256 and 5600 slots, and at 128 and 256 slots batch `--spec 0` and batch MTP do not repeat between launches. The RTX 5060 Ti box champion passes all of these batch checks (512/512 on every one), so the candidate is a regression against it. Because the parity gate failed, the 8K speed A/B was not run.
 
-Queue card: `queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json` (internal run, `lease_epoch=2`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-gate-20261204/`.
+Queue card: internal run card (internal run, `lease_epoch=2`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-gate-20261204/`.
 
 ## Binaries
 

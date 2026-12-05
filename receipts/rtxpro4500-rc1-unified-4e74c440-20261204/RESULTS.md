@@ -12,7 +12,7 @@
 > - **Tier-3 Cold ABBA 8K decode (`B1/C1/C2/B2`, `c=1,4,8`, DFlash2 `df2_max_t=8,a3b_down_stream_min=65`)**: median aggregate E2E is **+1.04% / +0.70% / −0.07%** (cold: `+1.06% / −0.11% / +0.03%`; warm-steady: `+0.86% / +0.49% / +0.21%`). Acceptance and kept tokens/window are identical (`39.89% / 2.656` at `c=1`; `68.70% / 1.703` at `c=4`), `ms/window` is −0.82% / −0.33% / −0.26%.
 > - **Tier-3 Cold ABBA calibrated `int8` prefill (`c=1`, `--max-tokens 1`)**: engine prompt processing is **+2.25% at 32K** (`10060.8 → 10286.8 tok/s`, TTFT `3.258 → 3.204 s`, −1.66%) and **−0.74% at 131K** (`9671.5 → 9600.3 tok/s`, TTFT `13.544 → 13.632 s`, +0.65%). **131,072 tokens fits cleanly** in 32 GB (peak board VRAM `26,290–26,729 MiB`, min free VRAM `5,894 MiB`, including ~3.6 GiB live desktop).
 
-**Queue Item:** Internal run (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-rc1-unified-4e74c440`, `lease_epoch=9`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+**Queue Item:** Internal run (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-rc1-unified-4e74c440`, `lease_epoch=9`, card internal run card).
 
 ---
 

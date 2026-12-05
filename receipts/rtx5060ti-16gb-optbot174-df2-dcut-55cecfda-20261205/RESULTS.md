@@ -26,7 +26,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Memory and safety:** minimum free VRAM was **10,373 MiB** for `dcut1` at c=8, vs 10,375 MiB for RC1 and `dcut0`. Root `/` kept at least **16.48 GB** free (16,480,649,216 B minimum). There was no OOM, crash, ERR or BWAIT, and the device tail ran in every launch. GPU 1 (Vault) was never touched or probed.
 > - **≥+5% breakthrough on this card: NO.**
 
-Queue item: Internal run, card `queue/basalt-sm120/015-optbot174-df2-dcut-adaptive-verify-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=11`).
+Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoch=11`).
 
 ## Binaries and setup
 

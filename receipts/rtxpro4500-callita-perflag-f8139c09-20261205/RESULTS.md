@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| Queue card | `basalt-sm120/001-neon-callita-per-flag-kernel-abba-sm120` (P1 internal run) |
+| Queue card | internal run card (P1 internal run) |
 | Candidate | `private lab engine @ f8139c0964d6ce33706b8f04aff020a3db16ae9d` (`neon/callita-5090-flags-on-4e74c440`), CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` |
 | Baseline | untouched `4e74c440` CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 | GPU | RTX PRO 4500 box, RTX PRO 4500 Blackwell 32 GB, sm_120a, stock 200 W / stock clocks (never modified) |

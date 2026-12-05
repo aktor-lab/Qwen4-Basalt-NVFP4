@@ -34,7 +34,7 @@
 | Field | Value |
 |---|---|
 | Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified, `sm_121a`), lane `basalt-sm121`, internal run, `lease_epoch=20` |
-| Queue card | `queue/basalt-sm121/002-gb10-cea5baa9-df2-exact-auto-default-tier3-qualify.json` (Neon audit internal run APPROVED) |
+| Queue card | internal run card (Neon audit internal run APPROVED) |
 | Candidate (B) | `private lab engine @ cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`neon/gb10-df2-nvfp4-c8-exact-6278d542`: `d72817f5` fix + `801d80df`/`cea5baa9` auto-DF2 default), `sm_121a` CAS SHA-256 `c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4` |
 | Baseline (A) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, `sm_121a` CAS SHA-256 `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` |
 | Binaries | Matched-toolchain pair from internal run on DGX Spark #6 (`nvcc 13.0.88`, `GCC 13.3.0`, receipt `private recipe repo @ 0e6f1fc`). Copied to DGX Spark #1 and SHA-256 re-verified. `ldd`: 0 missing libraries (glibc 2.39 on both hosts). `--version` `v0.6.2`, `--help` rc 0. **No rebuild.** Diff: `git_log_diff_stat.txt` (14 files). |

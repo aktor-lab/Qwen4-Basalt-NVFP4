@@ -12,7 +12,7 @@ structured at c=1 (within ±0.8 %).
 - Candidate: `private lab engine` `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9` (fix `d72817f5` + auto-DF2 default
   `801d80df`/`cea5baa9`). Parent: RC2 `6278d542`. Zero source/kernel edits.
 - Pack `Qwen4-35B-A3B-NVFP4.basalt` (sha256 `3e69f13e…`), external DFlash 2 drafter dir `qwen4-basalt/dflash2`.
-- Queue card: `queue/basalt-sm120/012-df2-nvfp4-c8-greedy-exactness-sm121-sm120-cross.json` (promoted from internal run).
+- Queue card: internal run card (promoted from internal run).
 
 ## Build and Tier 0
 

@@ -3,7 +3,7 @@
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
 **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
-**Queue Card:** `queue/basalt-sm120/000-optbot114-rc1-df2-skip-zero-spare.json` (P0 internal run / SM120 High-Concurrency Audit Ticket #2)  
+**Queue Card:** internal run card (P0 internal run / SM120 High-Concurrency Audit Ticket #2)  
 **Verdict:** **REJECT** (does **not** cross the `>= +5%` breakthrough threshold; peak steady-state gain at saturated `c=64` is `+0.06%`, CI95 `[+0.06%, +0.12%]`)
 
 ## Provenance

@@ -2,7 +2,7 @@
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Card: `queue/basalt-sm121/012-rc2-6278d542-plus-upstream-0b319831-qsa-fixes-16gb-sm121-cross.json` (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the `basalt-sm120` Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
+Card: internal run card (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the `basalt-sm120` Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
 
 ## Summary
 

@@ -6,7 +6,7 @@
 
 **Date:** 2026-12-04  
 **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB GDDR7, `sm_120`, GPU 0 only; `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, 600 W stock power limit)  
-**Queue Card:** `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json` (internal run)  
+**Queue Card:** internal run card (internal run)  
 **Verdict:** **KEEP (QUALIFIED)** — 100% exact greedy parity across all Tier-1 solo/zeroslot/c=4 BGEN/32K QSA and Tier-3 `c=64` partial-residency stress lanes; cold ABBA 8K `c=1,4,8` and 32K/131K prefill within ~1% run-to-run variance with zero regression and identical VRAM footprint.
 
 ---

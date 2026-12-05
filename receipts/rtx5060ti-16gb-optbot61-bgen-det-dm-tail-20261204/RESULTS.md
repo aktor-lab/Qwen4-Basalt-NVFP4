@@ -12,7 +12,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 
 ## Candidate & Provenance
 
-- **Item:** #67 (`queue/basalt-sm120/001-optbot61-16gb-bgen-det-dm-tail.json`), `lease_epoch=6`, worker `brain0-optbot61-16gb-bgen-det`
+- **Item:** #67 (internal run card), `lease_epoch=6`, worker `brain0-optbot61-16gb-bgen-det`
 - **Repository / Branch / Commit:** `private lab engine` `fix/qwen4-1263-16gb-bgen-round-group-det` `7e145fe3aa5707d58eb8101a3e5d321945d6995c` (parent `9876d94a979bcdd6813e82a9be7c7c91a5a21712`)
 - **Verified digests (`binaries.sha256`):**
   - `basalt`: `2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59`

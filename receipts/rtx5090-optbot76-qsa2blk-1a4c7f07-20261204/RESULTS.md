@@ -9,7 +9,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA decode sanity (8K, `c=1,4,8`, DFlash2 `df2_max_t=40`)**: aggregate E2E is **+0.56% / +0.84% / +1.17%**. Acceptance (62.7% vs 62.7%) and `dl` (2.660 vs 2.664) are unchanged. Speed is neutral within noise.
 > - **Split-slot regression**: N/A on a single-GPU RTX 5090. No non-Vault layer-split configuration exists on this lane, and `--deterministic-parity` does not cover `--gpu-mode split`. That arm stays open for multi-GPU hosts.
 
-Queue item: Internal run (`RTX 5090 box`, worker `rtx5090-5090-optbot76-qsa2blk`, `lease_epoch=26`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
+Queue item: Internal run (`RTX 5090 box`, worker `rtx5090-5090-optbot76-qsa2blk`, `lease_epoch=26`, card internal run card).
 
 ## Binaries and fixed setup
 

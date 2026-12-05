@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 
 ## Candidate & Provenance
 
-- **Item:** #56 (`queue/basalt-sm120/001-optbot53-16gb-c4-det-dm-tail.json`), `lease_epoch=4`
+- **Item:** #56 (internal run card), `lease_epoch=4`
 - **Repository / Branch / Commit:** `private lab engine` `fix/qwen4-1263-16gb-batch-c4-determinism` `9876d94a979bcdd6813e82a9be7c7c91a5a21712` (parent `e5a59abf41122a5f2e0b39e573872def449dec1e`)
 - **Verified digests (`binaries.sha256`):**
   - `basalt`: `9faee67219811a376684c8c1377f00f1d93dd5bab74aed274601930fd3651eea`

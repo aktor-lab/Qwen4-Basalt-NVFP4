@@ -38,7 +38,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - The c=1 percentages compare different accepted-token mixes and should be read as indicative.
 > - **Startup cost:** RC2 takes about 1.1 s longer to start (4.9 s vs 3.8 s at c=8; 5.4 s vs 3.7 s at c=4). This is likely the cost of the cold-mmap fix doing its work up front instead of during decode. It is not counted in decode or E2E.
 
-Queue item: Internal run, card `queue/basalt-sm120/015-release-qwen4-rc2-unified-stack-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=12`).
+Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoch=12`).
 
 ## Binaries and setup
 

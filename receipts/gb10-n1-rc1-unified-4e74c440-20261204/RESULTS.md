@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (Maxrio9 / @lasse_ai)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
 
-Queue item: Internal run, card `queue/basalt-sm121/000-release-qwen4-rc1-unified-sm121.json`, `DGX Spark #1`, worker `gb10-n1-gb10-rc1-unified-4e74c440`, lease_epoch 9, 2026-12-04.
+Queue item: Internal run, card internal run card, `DGX Spark #1`, worker `gb10-n1-gb10-rc1-unified-4e74c440`, lease_epoch 9, 2026-12-04.
 
 ## Verdict
 

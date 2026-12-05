@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Interpretation:** the wide LM head saves about one 540 MB weight pass per verify window with ≥9 rows. On this card that is about 1.2 ms out of a 300–600 ms window, which is dominated by CPU-tier expert misses (~98%). A gain of 0.2–0.4% is expected and is below the noise floor. The breakthrough measured on the RTX PRO 4500, RTX PRO 6000 and GB10 needs M>8 on a bandwidth-bound card. That does not apply to the 16 GB S128 recipe at c≤8.
 > - **Follow-up:** re-check cold c=8 H0 once the candidate is rebased onto the `1f760013` MADV fix, where the stalls disappear. If the −7.6% survives without stalls, treat it as a regression on this card.
 
-Queue item: Internal run, card `queue/basalt-sm120/015-lm-head-q80-mma-wide-m64-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=10`).
+Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoch=10`).
 
 ## Binaries and setup
 

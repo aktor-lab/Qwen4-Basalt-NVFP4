@@ -22,7 +22,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 >   - `dm=device` was confirmed in every device arm. Host arms log `device-planned MoE tail is off: host planning requested`.
 > - **Resources:** minimum free VRAM was **9,985 MiB** overall; RC device arms stayed at ≥10,035 MiB. There was no OOM, no preemption, and no BWAIT/ERR. Root `/` kept ≥16.489 GB free. GPU 1 (Vault) was never probed.
 
-Queue item: Internal run (`RTX 5060 Ti box`, worker `brain0-16gb-rc1-unified-4e74c440`, `lease_epoch=8`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+Queue item: Internal run (`RTX 5060 Ti box`, worker `brain0-16gb-rc1-unified-4e74c440`, `lease_epoch=8`, card internal run card).
 
 ## Binaries and fixed setup
 

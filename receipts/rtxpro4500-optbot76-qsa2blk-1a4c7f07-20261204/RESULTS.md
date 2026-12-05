@@ -9,7 +9,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA decode sanity (8K, `c=1,4,8`, DFlash2 `df2_max_t=8`)**: the raw means are +4.45% / +2.58% / +3.25% E2E. This comes from a slow first baseline leg (B1 c=1 decode 254 tok/s vs 292 tok/s on B2). Comparing B2 with the mean of C1 and C2 gives **-0.3% / +0.9% / +1.4%** E2E, which is **neutral**. Decode does not use the QSA prompt-attention path.
 > - **Split-slot regression**: **N/A** on a single-GPU RTX PRO 4500.
 
-Queue item: Internal run (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-optbot76-qsa2blk`, `lease_epoch=8`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
+Queue item: Internal run (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-optbot76-qsa2blk`, `lease_epoch=8`, card internal run card).
 
 ## Binaries and fixed setup
 

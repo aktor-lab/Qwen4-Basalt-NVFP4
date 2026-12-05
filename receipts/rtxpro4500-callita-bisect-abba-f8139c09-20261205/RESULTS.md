@@ -22,7 +22,7 @@
 
 | Item | Value |
 |---|---|
-| **Queue Card** | `queue/basalt-sm120/001-neon-callita-per-flag-kernel-abba-sm120.json` (P1 internal run / #219) |
+| **Queue Card** | internal run card (P1 internal run / #219) |
 | **Candidate Binary** | `private lab engine` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d` (`neon/callita-5090-flags-on-4e74c440`), CAS SHA-256 `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` (verified on host) |
 | **Baseline Binary** | Untouched RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` (verified on host) |
 | **Build Policy** | **Zero builds** — pure pre-staged `sm_120a` CAS binaries (identical Ubuntu 24.04 / CUDA 13.0.88 / GCC 13.3 toolchain) |

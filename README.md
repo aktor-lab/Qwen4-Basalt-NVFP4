@@ -97,7 +97,7 @@ Step 5 — Clone recipes, dry-run, launch & smoke test:
 - Report back: measured decode tok/s, GPU VRAM used (nvidia-smi), live API URL (http://127.0.0.1:8080/v1), and the exact one-line restart command.
 
 Step 6 — Verify with aktor-verify (final step):
-- With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.5 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
+- With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
 - Exit 0: report success and show the receipt.png path. Exit 2 or 3: do NOT report success; show the receipt and the failing check. Exit 1: show the error.
 ```
 
@@ -210,12 +210,12 @@ curl -s http://127.0.0.1:8080/v1/chat/completions \
 With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded:
 
 ```bash
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.5 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json \
   --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
 ```
 
-`--engine-version` passes the Basalt commit you built (`./basalt` is your Basalt checkout; adjust the path). The Basalt server reports only its version number (`basalt 0.6.2`) rather than the commit, so without this flag the card shows `ENGINE DIFFERS FROM RECIPE` even on a correct setup; with it, the card compares commit with commit and still flags a wrong checkout.
+`--engine-version` passes the Basalt commit you built (`./basalt` is your Basalt checkout; adjust the path). The Basalt server reports only its version number (`basalt 0.6.2`) rather than the commit, so without this flag aktor-verify cannot compare it with the recipe's commit and says so on the card (`server reports basalt 0.6.2`) without a warning; with the flag it compares commit with commit and flags a wrong checkout.
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM, 8 sanity checks and the weights check. Add `--weights` with the path to the pack the server loaded (here `./models/Qwen4-35B-A3B-NVFP4.basalt`) to hash it: the card says `verified` when it matches either official pack (bundled-DFlash2 `85d2c8607e` or legacy `4c3f4dbf3b`), `declared` without `--weights`, and `mismatch` for any other file. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
 

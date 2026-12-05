@@ -51,7 +51,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - c=4 and c=8 were re-run as A/B/B/A2 + B/A/A/B2 behind an in-job RAM guard requiring MemAvailable ≥12 GiB, which every launch passed at 17.3–20.4 GiB.
 >   - The contaminated c=8 B/A/A/B set is excluded. Including it gives c=8 cold H0 −2.82% and warm −0.31% (`bench233-c8-all-analysis.json`).
 
-Queue item: Internal run (P1 Optbot internal run), card `queue/basalt-sm120/001-optbot189-rc1-slot0-cma-fixes-sm120.json` (`RTX 5060 Ti box`, `lease_epoch=13`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
+Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 5060 Ti box`, `lease_epoch=13`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
 
 ## Binaries and setup
 

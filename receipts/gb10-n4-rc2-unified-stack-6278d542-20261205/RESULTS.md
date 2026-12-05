@@ -25,7 +25,7 @@
 | Field | Value |
 |---|---|
 | Card / lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48` SMs, `273 GB/s`, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=12` |
-| Queue card | `queue/basalt-sm121/012-release-qwen4-rc2-unified-stack-sm120-sm121-cross.json` |
+| Queue card | internal run card |
 | Candidate | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
 | Baseline | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, `sm_121a` SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` |
 | Stacked fixes (21 files, `+671 / -58` lines) | 1. `4cec02b5` wide M=16/32/64 Q8_0 MMA LM head (`native_q80_mma_wide_kernel`)<br>2. `11875920` (rebased `62efa29d`) Strike #1 decode fusion (FFN HC-read fusion `ar_q8`+`sh_read`, parallel shared expert, `combine4_pdl_kernel` + 39 PDL2 overlaps, `PleStageWorker` async PLE staging, fused DF2 `commit_and_draft_begin` graph)<br>3. `2dcbcaf6` + `26320e2b` (rebased `54714cdb`) slot-0 deferred-commit & solo `ple_prev` reset fix + `qwen4_slot_reset_test`<br>4. `6278d542` (rebased `1f760013`) Linux `FileExpertSource` `MADV_RANDOM` / `advise_cpu` fix |
