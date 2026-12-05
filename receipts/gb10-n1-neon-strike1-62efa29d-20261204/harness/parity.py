@@ -1,4 +1,4 @@
-"""Internal run exact greedy token-ID parity on DGX Spark #1 GB10: Neon Strike #1 62efa29d vs RC1 4e74c440 (two binaries, identical flags).
+"""Internal run exact greedy token-ID parity on DGX Spark #1 GB10: Strike #1 62efa29d vs RC1 4e74c440 (two binaries, identical flags).
 
 Engine-direct stdin protocol (--serve --max-running 8), card flags, fixed full residency (--expert-cache 10240 = 40x256,
 the zero-doorbell graph that runs resident_plan_kernel). One engine process per (binary, arm); inside it the together runs

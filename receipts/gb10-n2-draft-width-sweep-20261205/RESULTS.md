@@ -10,7 +10,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
   Every engine ran under `memguard.sh` 2.5 GiB / 4 s / 1.0 GiB with no kills. Lowest MemAvailable was 69.6 GiB.
 - Bench: `bench/speed_receipt.py` at qwen4@30a188b with `--profile iterate` (8K calibrated, cal-cache, 2 reps, 200 tok, T=0).
   There is one call per workload (prose, code, conv) and per concurrency (1, 4). Prefill was skipped (Owner Directive).
-  Arm order: A1(s8) D(s0) B4 B3 B2 C(MTP) A2(s8), with one fresh cold server per arm. Every job ran via `tools/gpu_run.py`.
+  Arm order: A1(s8) D(s0) B4 B3 B2 C(MTP) A2(s8), with one fresh cold server per arm. Every job ran via `the internal benchmark runner`.
 - dl = generated / verify passes (passes = generated - accepted). Verify step ms = median over requests of decode ms / passes.
   Both come from the engine's per-request log lines in each call's byte slice (prompt >= 7000 tok).
 

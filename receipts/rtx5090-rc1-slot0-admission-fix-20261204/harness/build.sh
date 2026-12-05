@@ -4,13 +4,13 @@
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 export CUDA_VISIBLE_DEVICES=""
-W=$HOME/qwen4-work/run
+W=<work>/qwen4-work/run
 CUDA=/usr/local/cuda-13.3
 export PATH=$CUDA/bin:$PATH
 cd "$W"
 for t in cand base; do
   if [[ ! -d src-$t/.git ]]; then
-    git clone -q "$HOME/qwen4-work/basalt-qwen4" "src-$t"
+    git clone -q "<work>/qwen4-work/basalt-qwen4" "src-$t"
     git -C "src-$t" fetch -q "$W/tools/run.bundle" "run-$t:run-$t"
     git -C "src-$t" checkout -q "run-$t"
   fi
@@ -45,9 +45,9 @@ B=$(find build-cand -maxdepth 3 -type f -name qwen4_slot_reset_test -executable 
 mkdir -p bins
 cp "$(find build-cand -maxdepth 3 -type f -name basalt -executable | head -1)" bins/basalt-cand-d77c9e3c
 cp "$(find build-base -maxdepth 3 -type f -name basalt -executable | head -1)" bins/basalt-localbase-4e74c440
-cp "$HOME/qwen4-work/hc115-dense118/bins/basalt-base-4e74c440" bins/basalt-base-4e74c440
+cp "<work>/qwen4-work/hc115-dense118/bins/basalt-base-4e74c440" bins/basalt-base-4e74c440
 (cd bins && sha256sum basalt-* | tee SHA256SUMS)
 echo "=== Tier-0 check-ptxas"
-python3 tools/compile_stage.py check-ptxas --log ptxas-d77c9e3c-sm_120.log > tier0-cand.json; cat tier0-cand.json
-python3 tools/compile_stage.py check-ptxas --log ptxas-4e74c440-sm_120.log > tier0-base.json || true
+the internal build stager check-ptxas --log ptxas-d77c9e3c-sm_120.log > tier0-cand.json; cat tier0-cand.json
+the internal build stager check-ptxas --log ptxas-4e74c440-sm_120.log > tier0-base.json || true
 echo BUILD_DONE

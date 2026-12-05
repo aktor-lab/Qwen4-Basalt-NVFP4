@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # usage: guard.sh <guard-log> <cmd...>   run cmd in its own process group under memguard 2.5 GiB soft / 4 s / 1.0 GiB hard
-MG=$HOME/qwen4-work/run/memguard.sh
+MG=<work>/qwen4-work/run/memguard.sh
 log=$1; shift
 setsid "$@" &
 pid=$!

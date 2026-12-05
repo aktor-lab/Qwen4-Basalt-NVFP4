@@ -4,7 +4,7 @@
 # Tier-1 (parity only) then Tier-2 (--parity-first + warmed 8K c=1/c=8) through fast_gate.py.
 set -u
 tag=$1; bin=$2; commit=$3; exp=$4; ple=${5:-direct}; kv=${6:-int8}
-H=~/qwen4-work/wave67-screen; cd $H
+H=<work>/qwen4-work/wave67-screen; cd $H
 width=$(sed -n 's/.*df2_max_t=\([0-9]*\).*/\1/p' <<<"$exp"); extra=$(sed 's/df2_max_t=[0-9]*,\?//' <<<"$exp")
 p0="python3 $H/parity_cmd.py --tag $tag --binary $bin --spec 0 --width 0 --ple $ple --kv $kv"
 p8="python3 $H/parity_cmd.py --tag $tag --binary $bin --spec 8 --width $width --ple $ple --kv $kv --extra-exp '$extra'"

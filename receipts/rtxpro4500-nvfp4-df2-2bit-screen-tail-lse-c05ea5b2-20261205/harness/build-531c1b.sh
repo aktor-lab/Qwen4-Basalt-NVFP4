@@ -10,7 +10,7 @@ export BASALT_MODELS=qwen4exp
 
 QB="./qwen4-basalt/qwen4-basalt"
 OUT="$QB/df2-screen-tail-lse"
-CAS="$HOME/.cache/qwen4-cas"
+CAS="<cas>"
 TMPBASE="/tmp/build"
 REPO="$TMPBASE/repo"
 mkdir -p "$OUT" "$CAS" "$TMPBASE"

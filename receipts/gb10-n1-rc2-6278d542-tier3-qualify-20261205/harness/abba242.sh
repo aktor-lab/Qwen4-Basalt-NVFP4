@@ -3,7 +3,7 @@
 #   DFlash2 (--spec 8 --dflash2): c=1,4,8 (--max-running 8) ; Plain (--spec 0): c=1,4,8,16,32 (--max-running 32)
 # A = RC1 4e74c440 (CAS 8b3b98d0), B = Unified RC2 6278d542 (CAS 717907b3). Each arm: fresh server under guard.py -> memguard.sh 2.5/4s/1.0.
 set -u
-I="$HOME/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"; GUARD="$HOME/qwen4-work/sm121-39/guard.py"
+I="<work>/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"; GUARD="<work>/qwen4-work/sm121-39/guard.py"
 mkdir -p "$I/abba" "$I/sysstate"
 for mode in df2 plain; do
   if [[ $mode == df2 ]]; then CONCS=1,4,8; MAXRUN=8; else CONCS=1,4,8,16,32; MAXRUN=32; fi

@@ -1,4 +1,4 @@
-# Internal run — Neon-High Strike #1 (62efa29d) cross-arch on GB10 DGX Spark #1 (sm_121a)
+# Internal run — Strike #1 (62efa29d) cross-arch on GB10 DGX Spark #1 (sm_121a)
 
 **Verdict: PASS / KEEP-compatible on sm_121 (exact, no regression) — not a ≥+5% breakthrough on GB10.**
 

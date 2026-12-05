@@ -4,7 +4,7 @@
 # A = RC2 6278d542 (CAS 717907b3), B = d3ddafb4 (RC2 + auto dflash2-nvfp4 default). Resume-safe (skips finished legs).
 # Stock clocks/power: never changed, only recorded. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -u
-I="$HOME/qwen4-work/run"; H="$I/h"; OUT="$I/out"; MODE=${MODE:?MODE=parity|abba}
+I="<work>/qwen4-work/run"; H="$I/h"; OUT="$I/out"; MODE=${MODE:?MODE=parity|abba}
 mkdir -p "$OUT/sysstate"
 idle() {
   local b; b=$(pgrep -a -f 'nvcc|cc1plus|cmake --build|ptxas|cicc' | grep -v pgrep || true)

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-R=$HOME/qwen4-work/runs/rebase-1263-tier3
-DF=$HOME/qwen4-work/models/RadixArk--Qwen4-35B-A3B-Dflash2
+R=<work>/qwen4-work/runs/rebase-1263-tier3
+DF=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 A="--spec 8 --ple-io ram"
 B="--spec 8 --dflash2 $DF --ple-io mapped --exp q80p_2048=1"
 C="--spec 8 --dflash2 $DF --ple-io mapped --exp q80p_2048=1,df2_max_t=40"

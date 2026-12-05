@@ -3,8 +3,8 @@
 # vs A = default DF2 in cold A->B->B->A (short DecodeBench c=2,4,8 + 8K iterate c=2,4,8), side arms c4_cap=12/20,
 # then exact greedy parity (8K fixtures, c=1,2,4,8, 256 tok): Plain spec0, DF2 default, DF2+B; fail fast on engine error.
 set -u
-R=<lab>/db228; H=$R/h; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
-BIN=$HOME/qwen4-cas/8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c/basalt
+R=<lab>/db228; H=$R/h; PY=$HOME/.venvs/sgbench/bin/python; G=<work>/qwen4-work/sm121-39/guard.py
+BIN=<cas>/8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c/basalt
 run() { echo "$(date -Is) start $1 $4"; bash $H/arm.sh "$@"; echo "$(date -Is) done $1 rc=$?"; sleep 15; }
 A=df2_busy_slots=8; B=df2_busy_slots=8,df2_c4_cap=16
 run ABBA_A1 df2 db248,i8k $A

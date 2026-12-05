@@ -2,7 +2,7 @@
 # Internal run release-gate extras on DGX Spark #6: long-context retrieval + concurrent soak, control A = public cea5baa9 then B = stack 829a9755.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -uo pipefail
-I=$HOME/qwen4-work/run; OUT=$I/out/longsoak
+I=<work>/qwen4-work/run; OUT=$I/out/longsoak
 export PATH=$HOME/venv-fitq/bin:$PATH
 mkdir -p $OUT
 for s in A B; do

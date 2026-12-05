@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): Neon-High Strike #1 `c=1` Decode Kernel Fusion, Async PLE & Fused DF2 Graph (`62efa29d` vs RC1 `4e74c440`, internal run)
+# GB10 (`DGX Spark #2`, `sm_121a`): Strike #1 `c=1` Decode Kernel Fusion, Async PLE & Fused DF2 Graph (`62efa29d` vs RC1 `4e74c440`, internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -16,7 +16,7 @@
   - **Pillar 3 (INACTIVE on GB10):** `mid_max_t_` was already `kMidChainMaxT` (`8`) for `sms = 48 < 160` in RC1 `4e74c440`.
   - **Pillar 4 (ACTIVE, `c=1` DFlash2):** Fuses solo `commit_seq` + `draft_begin` into one CUDA graph (`Qwen4Dflash2Hook::commit_and_draft_begin`, `commit_draft_graphs_[commit_rows][n]`) and elides redundant `df2_tap_done_` wait when `draft_end` already synchronized `df2_stream_`.
 
-## 1. Neon Audit Gate: Diff, `sm_121a` `ptxas`/`cuobjdump`, and CTest
+## 1. Independent Diff Audit Gate: Diff, `sm_121a` `ptxas`/`cuobjdump`, and CTest
 
 Direct inspection of `4e74c440..62efa29d` (`15` files, `+435 / -48` lines; sole modified `.cu` file `src/models/qwen4exp/kernels/native_moe.cu` `+64 / -5`):
 - `sh_mul_rn` inline PTX `mul.rn.f32` prevents FMA contraction of the shared-expert gate product into the routed sum, preserving bit-exact IEEE-754 parity.
@@ -84,7 +84,7 @@ Fresh `serve.server` process per arm under `memguard.sh` (`0` kills across all 8
 
 *Note 1 (`df2_B1_62ef` `structured` rep 0):* In non-deterministic HTTP serving mode (without `--deterministic-parity`), 1 of 8 candidate `c=1` requests (`df2_B1_62ef` `structured` rep 0) hit a floating-point greedy tie-break yielding `112/360` accepted drafts (`88` windows) instead of `133/316` (`67` windows), lowering that single request's HTTP tok/s even though its per-window latency was faster (`24.636 ms/win` vs `25.836 ms/win` baseline). On all 7 draft-matched `c=1` DF2 requests across `B1` and `B2` (`code` reps 0–1, `structured` rep 1, and `B2` `structured` rep 0), `62efa29d` beat both `A1` and `A2` (`-0.213` to `-0.565 ms/win`, pooled `B2` `107.57` vs `105.82 tok/s` HTTP = `+1.65%`, `103.28` vs `101.94 tok/s` engine = `+1.32%`).
 
-- `tools/fast_gate.py --tier 2 --quality-mode exact --parity-first`: **PASS** (`gate_pass.json`: `spec_0` `2,816/2,816` exact, `spec_8` `2,816/2,816` exact, `8k_c1_tok_s` PASS, `8k_c8_tok_s` PASS).
+- `the internal quality gate --tier 2 --quality-mode exact --parity-first`: **PASS** (`gate_pass.json`: `spec_0` `2,816/2,816` exact, `spec_8` `2,816/2,816` exact, `8k_c1_tok_s` PASS, `8k_c8_tok_s` PASS).
 
 ## 4. Cross-Architecture Scaling Physics (`sm_121a` GB10 vs `sm_120` PRO 4500 & RTX 5090)
 
@@ -100,6 +100,6 @@ Absolute launch/fusion/graph savings on GB10 (`-0.222 ms/tok` Plain, `-0.32` to 
 
 - `tier0_62efa29d_sm121.json`, `native_moe_cuobjdump.txt`, `ctest.log`: `sm_121a` `ptxas`/`cuobjdump` audit and CPU CTest receipts.
 - `parity/{parity_summary.json,spec0_parity.json,spec8_parity.json}`: Exact greedy parity receipts (`5,632/5,632` tokens).
-- `fast_gate_tier1.json`, `gate_pass.json`: `tools/fast_gate.py --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
+- `fast_gate_tier1.json`, `gate_pass.json`: `the internal quality gate --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
 - `abba_summary.json`, `abba_arm_telemetry.json`, `perf_for_gate.json`, `cal_cache.json`, `abba/<arm>/*`: Full 8-arm cold ABBA (4 DF2 + 4 Plain) receipts, trimmed `engine.arm.log`, memory/vmstat/memguard logs.
 - `harness/`: Exact build, parity, arm runner, and ABBA orchestration scripts.

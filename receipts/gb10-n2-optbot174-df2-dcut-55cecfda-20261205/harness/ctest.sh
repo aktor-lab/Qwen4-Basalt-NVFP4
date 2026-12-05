@@ -6,9 +6,9 @@ export CUDACXX=/usr/local/cuda/bin/nvcc
 export CUDA_VISIBLE_DEVICES=""
 export BASALT_MODELS=qwen4exp
 
-SRC="$HOME/qwen4-work/wt-55cecfda"
-BLD="$HOME/qwen4-work/build-55cecfda-sm121"
-OUT="$HOME/qwen4-work/run"
+SRC="<work>/qwen4-work/wt-55cecfda"
+BLD="<work>/qwen4-work/build-55cecfda-sm121"
+OUT="<work>/qwen4-work/run"
 
 taskset -c 12-19 cmake -S "$SRC" -B "$BLD" -DBUILD_TESTING=ON > "$OUT/ctest_cfg.log" 2>&1
 taskset -c 12-19 cmake --build "$BLD" --target program_header_tests batch_window_test -j 8 > "$OUT/ctest_build.log" 2>&1

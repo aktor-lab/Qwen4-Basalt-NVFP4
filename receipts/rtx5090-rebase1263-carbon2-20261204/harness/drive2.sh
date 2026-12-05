@@ -1,7 +1,7 @@
 #!/bin/bash
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 # Internal run phase 2: warmed 8K throughput, one server session per arm, bracketed by the same-session champion 40b560297b.
-. ~/qwen4-work/screen/lib_i8.sh; echo $$ > driver.pgid
+. <work>/qwen4-work/screen/lib_i8.sh; echo $$ > driver.pgid
 X="df2_solo_policy=0"
 perf P-ctrl1-t8 $P $PSRC "df2_max_t=8,$X"
 perf c2wd-A-t8 $C $CSRC "df2_max_t=8,$X"

@@ -4,7 +4,7 @@
 
 > Scope note: **Decode and concurrency only** — prefill is excluded from optimization and benchmarking per Owner Directive (TTFT appears only as a side effect of calibrated 8K prompts). GB10 concurrency is judged on per-stream decode (`median_stream_tok_s`), verify-window latency (`ms/win`), and E2E aggregate (`median_agg_tok_s`) — never bimodal `median_agg_decode_tok_s`.
 
-## Verdict: `KEEP` — Breakthrough New GB10 (`sm_121a`) Champion Ready for Release Bot
+## Verdict: `KEEP` — Breakthrough New GB10 (`sm_121a`) Champion Ready for release
 
 - **Super-additive stacking across `c=1..32` on GB10 (`sm_121a`, 48 SMs, 273 GB/s LPDDR5x), clearing the `>= +5%` breakthrough bar by nearly 3× at `c=32` (`+13.78%`) and `c=16` (`+9.65%`), beating both single-lever champions (`4cec02b5` alone and `62efa29d` alone) while cutting `ms/win` on 8/8 cells (`+0.29%` to `+4.20%` window rate):**
   - **Plain `c=32`:** per-stream **`10.36 -> 11.79 tok/s` (`+13.78%`**, zero overlap: `A1/A2 10.39/10.33` vs `B1/B2 11.77/11.81`; E2E agg **`77.49 -> 79.20 tok/s`, `+2.21%`**, `sep=True`; window rate **`+4.20%`** `249.41 -> 239.36 ms/win`). Beats `4cec02b5` alone (`+13.37%`, internal run).

@@ -4,7 +4,7 @@
 set -euo pipefail
 QB=./qwen4-basalt/qwen4-basalt
 W=$QB/run
-CAS=$HOME/.cache/qwen4-cas
+CAS=<cas>
 CAND_BIN=$CAS/33f5f8bf50d6412b3fa4cb7667e1db90fc3dabd5c628f6f82b21a1754704332d/basalt
 XPARENT_BIN=$CAS/0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7/basalt
 PARENT_BIN=$CAS/$(cat $W/digest_parent.txt)/basalt

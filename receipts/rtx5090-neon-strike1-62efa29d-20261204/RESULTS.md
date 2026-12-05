@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion, Async PLE Staging, `k_mid T<=8` & Fused DF2 Commit+Draft Graph (`62efa29d` vs RC1 `4e74c440`) — internal run
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): Strike #1 Single-Stream (`c=1`) Decode Fusion, Async PLE Staging, `k_mid T<=8` & Fused DF2 Commit+Draft Graph (`62efa29d` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

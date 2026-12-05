@@ -70,7 +70,7 @@ Smoke test (README Step 5 prompt, `max_tokens` 512): 417 tokens, 95.2 tok/s serv
 
 ## Build note
 
-The internal run CAS entry `ac20f9e8…` is no longer present in DGX Spark #2's `~/qwen4-cas` (nor on DGX Spark #1), and Niklas's `DGX Spark #6` was unreachable, so `829a9755` was rebuilt on DGX Spark #2 with `tools/basalt_build.sh` (CPU only, under memguard). The binary has the same size as `ac20f9e8` (183,700,624 B) and identical Tier-0 totals (8,233 kernels; spill stores 37,020, loads 83,112, stack 20,448 B; max SMEM 48,128 B: `build/ptxas_gate_summary.json`), but a different sha256 because the build embeds source paths (`../wt-829a9755/src/...`). As in internal run, the absolute Tier-0 gate fails on pre-existing sampler/mmq/wgemm spills, so `basalt_build.sh` did not stage the binary into CAS; it was used from the build tree.
+The internal run CAS entry `ac20f9e8…` is no longer present in DGX Spark #2's `<cas>` (nor on DGX Spark #1), and Niklas's `DGX Spark #6` was unreachable, so `829a9755` was rebuilt on DGX Spark #2 with `tools/basalt_build.sh` (CPU only, under memguard). The binary has the same size as `ac20f9e8` (183,700,624 B) and identical Tier-0 totals (8,233 kernels; spill stores 37,020, loads 83,112, stack 20,448 B; max SMEM 48,128 B: `build/ptxas_gate_summary.json`), but a different sha256 because the build embeds source paths (`../wt-829a9755/src/...`). As in internal run, the absolute Tier-0 gate fails on pre-existing sampler/mmq/wgemm spills, so `basalt_build.sh` did not stage the binary into CAS; it was used from the build tree.
 
 ## Files
 

@@ -23,7 +23,7 @@
 
 ---
 
-## 1. Neon Audit Gate (`54714cdb..20031013`, 5 commits, 23 files, `+429 / -90`)
+## 1. Independent Diff Audit Gate (`54714cdb..20031013`, 5 commits, 23 files, `+429 / -90`)
 
 - **CUDA kernel delta:** `0` `.cu`/`.cuh` files modified (verified in both `54714cdb..20031013` and `4e74c440..20031013`).
 - **CLI flag delta:** `0` CLI flag removals or breaking changes; all existing serving and `--exp` flags intact (`7a554f26 --kv k8v5` intentionally excluded).

@@ -19,7 +19,7 @@ build_one() { # name commit parent
     -DCMAKE_C_COMPILER=/usr/bin/gcc-15 -DCMAKE_CXX_COMPILER=/usr/bin/g++-15 -DCMAKE_CUDA_COMPILER=$R/overlay/bin/nvcc-gcc15 \
     -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-15 -DCMAKE_CUDA_FLAGS=-Xptxas=-v > $W/configure-$n.log 2>&1
   set +e
-  $T <lab>/tools/basalt_build.sh --src $src --build $b --arch sm_120 --parent-commit $p --cas-root ~/.cache/qwen4-cas --jobs 6 --force > $W/build-$n.out 2>&1
+  $T <lab>/tools/basalt_build.sh --src $src --build $b --arch sm_120 --parent-commit $p --cas-root <cas> --jobs 6 --force > $W/build-$n.out 2>&1
   echo "BUILD_RC_$n=$?"
   set -e
   tail -4 $W/build-$n.out
@@ -27,12 +27,12 @@ build_one() { # name commit parent
   local pt; pt=$(ls -1 $b/ptxas-*-sm_120.log | head -1)
   set +e; python3 <lab>/tools/compile_stage.py check-ptxas --log $pt > $W/ptxas_gate-$n.json 2>&1; echo "PTXAS_RC_$n=$?"; set -e
   local s=$(sha256sum $bin | cut -d' ' -f1)
-  if [[ ! -x ~/.cache/qwen4-cas/$s/basalt ]]; then
-    python3 <lab>/tools/compile_stage.py stage --artifact $bin --cas-root ~/.cache/qwen4-cas --commit ${c:0:8} --parent-commit $p \
+  if [[ ! -x <cas>/$s/basalt ]]; then
+    python3 <lab>/tools/compile_stage.py stage --artifact $bin --cas-root <cas> --commit ${c:0:8} --parent-commit $p \
       --sm-arch sm_120 --ptxas-log $pt --build-dir $b > $W/cas-stage-$n.json 2>&1 || true
-    mkdir -p ~/.cache/qwen4-cas/$s; cp -fL $bin ~/.cache/qwen4-cas/$s/basalt; chmod +x ~/.cache/qwen4-cas/$s/basalt
+    mkdir -p <cas>/$s; cp -fL $bin <cas>/$s/basalt; chmod +x <cas>/$s/basalt
   fi
-  echo "$HOME/.cache/qwen4-cas/$s/basalt" > $W/bin-$n.txt
+  echo "<cas>/$s/basalt" > $W/bin-$n.txt
   echo "CAS_$n=$s"
   local t=$TESTS; [[ $n == cand ]] && t="$TESTS qwen4exp_drafter_default_test"
   $T cmake --build $b -j 6 --target $t > $W/tests-$n.out 2>&1; echo "TESTS_BUILD_RC_$n=$?"

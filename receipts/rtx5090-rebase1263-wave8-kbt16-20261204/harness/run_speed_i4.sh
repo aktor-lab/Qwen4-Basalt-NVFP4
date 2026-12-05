@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-cd ~/qwen4-work/lane3-dflash2
+cd <work>/qwen4-work/lane3-dflash2
 exec 8>../wave3/gpu.lock
 flock -x 8
 

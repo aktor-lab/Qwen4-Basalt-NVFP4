@@ -5,7 +5,7 @@
 # (cached cells are reused, nothing is re-timed). Reference IDs: af7153c7 spec-0 oracle. Thresholds: same-session 40b560297b mean.
 set -u
 g=$1; pt=$2; w=$3; extra=$4; ple=$5; arm=$6; c1=$7; c8=$8
-H=~/qwen4-work/screen; cd $H; C=bins/i8/c2wd; K=60b5cf6c73c79376f404d514e1f64e85408dc11c
+H=<work>/qwen4-work/screen; cd $H; C=bins/i8/c2wd; K=60b5cf6c73c79376f404d514e1f64e85408dc11c
 p0="python3 $H/parity_i8.py --tag c2wd-A --binary $C --spec 0 --width 0"
 p8="python3 $H/parity_i8.py --tag $pt --binary $C --spec 8 --width $w --ple $ple --extra-exp \"$extra\""
 python3 $H/fast_gate.py --candidate $K --track basalt --arch sm_120 --tier 1 --parity-first --timeout 120 \

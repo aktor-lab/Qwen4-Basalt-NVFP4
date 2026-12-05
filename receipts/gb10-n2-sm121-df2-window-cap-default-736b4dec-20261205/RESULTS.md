@@ -20,7 +20,7 @@
 
 ## Build, Toolchain & Tier-0 `ptxas` Verification
 
-Both parent `6278d542` and candidate `736b4dec` were built with the **identical toolchain** on `DGX Spark #2` (`sm_121a`, `-DBASALT_MODELS=qwen4exp`, `-DCMAKE_CUDA_ARCHITECTURES=121a-real`, `-Xptxas=-v`) via `tools/basalt_build.sh` + `tools/compile_stage.py`:
+Both parent `6278d542` and candidate `736b4dec` were built with the **identical toolchain** on `DGX Spark #2` (`sm_121a`, `-DBASALT_MODELS=qwen4exp`, `-DCMAKE_CUDA_ARCHITECTURES=121a-real`, `-Xptxas=-v`) via `tools/basalt_build.sh` + `the internal build stager`:
 
 | Arm | Commit | CAS SHA-256 | Toolchain | `ptxas` Kernels | Max SMEM | Spill St / Ld / Stack | Violations |
 |---|---|---|---|---:|---:|---|---:|

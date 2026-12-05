@@ -59,7 +59,7 @@ Cross-check with internal run (RTX PRO 4500, sm_120a): plain 8K c=32 aggregate d
 
 ## Reproduction
 
-`harness/` holds the build script (`build153.sh`), the Tier-0 diff (`ptxas-diff.py`), the parity gate (`gate.sh`, `parity153.py`), the ABBA driver (`abba.sh`, `arm.sh`, `run_arm.py`) and the memguard wrapper (`guarded.sh`). `analyze.py abba` regenerates the tables. Every launch went through `qwen4/tools/gpu_run.py run --gpu DGX Spark #4`.
+`harness/` holds the build script (`build153.sh`), the Tier-0 diff (`ptxas-diff.py`), the parity gate (`gate.sh`, `parity153.py`), the ABBA driver (`abba.sh`, `arm.sh`, `run_arm.py`) and the memguard wrapper (`guarded.sh`). `analyze.py abba` regenerates the tables. Every launch went through `the internal benchmark runner run --gpu DGX Spark #4`.
 
 Notes for the next GB10 cross-arch run:
 - `basalt_build.sh` does not pass `BASALT_MODELS`. Pre-configure with `-DBASALT_MODELS=qwen4exp`.

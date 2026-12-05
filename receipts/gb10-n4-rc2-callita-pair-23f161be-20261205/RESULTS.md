@@ -37,9 +37,9 @@
 | Identical CLI `--exp` Flags (both arms) | `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (`23f161be` defaults `q80p_center_seed=1` and `batch_vhead_screen` coupled to `q80p_center_seed`, with clean `--exp q80p_center_seed=0,batch_vhead_screen=0` opt-out) |
 | Model & Drafter | `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`, `--expert-cache 10240`, `qwen4exp-40x256.prof` |
 
-## 2. Neon Audit Gate, Tier-0 `sm_121a` Resource Audit & Safe CTests
+## 2. Independent Diff Audit Gate, Tier-0 `sm_121a` Resource Audit & Safe CTests
 
-- **Neon Audit Gate (`6278d542..23f161be`, 2 files, `+101 / -10`):**
+- **Independent Diff Audit Gate (`6278d542..23f161be`, 2 files, `+101 / -10`):**
   - Zero overlap with all RC2 commits (`4cec02b5` wide M>=16 `native_mmvq.cu`, `11875920`/`62efa29d` decode fusions + PDL2 + async PLE + fused DF2 commit+draft, `2dcbcaf6`/`26320e2b` slot-0 deferred-commit reset fix, `6278d542` `FileExpertSource` `MADV_RANDOM`).
   - `src/models/qwen4exp/kernels/q80_vhead.cu` (`q80p_center_seed`, default ON): adds `unsigned long long best[8]` to `VScratch` (dynamically sized via `q80p_vhead_scratch_bytes()` and zeroed in `lifecycle.cpp` / `head_split.cpp`), tracks per-column max finite center score using bit-mask `f32_finite_bits()` + order-preserving `f32_to_ordered()`, evaluates one exact `row_dot_one<B>` in the final block when `keep == 1 && !bad[c]`, and raises `vs->thr[c] = fmaxf(vs->thr[c], cl - eps)` after lane-0 `__shfl_sync` broadcast and unconditional clear. Composes cleanly with `11875920`'s `hc_fused_read` PDL2 overlap (`q80p_screen_kernel` runs `pdl_wait()` before reading `x` and does not call `pdl_launch_next()`).
   - `src/models/qwen4exp/decode/verify/batch_execution.cpp` (`batch_vhead_screen`, default follows `q80p_center_seed`): mirrors solo `Verifier::head_keep()` in `Verifier::run_slot_segs()` when `R <= kVerifySegMaxT` (8) and `le_ >= g.n_layers`, falling back to `0` on `logit_bias`, non-identity penalties, or `top_k > 64`. Coupling its default to `q80p_center_seed` prevents enabling `batch_vhead_screen` alone without center-seeding.

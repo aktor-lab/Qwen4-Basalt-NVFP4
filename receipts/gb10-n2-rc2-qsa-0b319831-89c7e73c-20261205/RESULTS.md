@@ -19,7 +19,7 @@ Card: internal run card (`tier_class=exact`, `kl_bracket=exact`). It was auto-pr
 
 ## Arms & Toolchain
 
-| Arm | Commit | CAS SHA-256 (DGX Spark #2 `~/qwen4-cas`) | Toolchain |
+| Arm | Commit | CAS SHA-256 (DGX Spark #2 `<cas>`) | Toolchain |
 |---|---|---|---|
 | A (A1, A2) | `6278d54247f6` (Unified RC2) | `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` (existing, internal run) | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` |
 | B (B1, B2) | `89c7e73cfc27` | `50a969032a8aa1bc0997e04fd7684df7c731b6425ee9ae4ed95ec9cdccf09d1a` (new) | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` |

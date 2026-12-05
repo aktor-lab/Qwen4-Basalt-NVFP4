@@ -5,12 +5,12 @@
 # prose/code/conv x c=1/4 separately; phase 3 aggregate. All engines under memguard.sh 2.5 GiB / 4 s / 1.0 GiB.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
-W=$HOME/qwen4-work/run
-BIN=$HOME/qwen4-cas/f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368/basalt
-PY=$HOME/qwen4-work/run/venv/bin/python
+W=<work>/qwen4-work/run
+BIN=<cas>/f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368/basalt
+PY=<work>/qwen4-work/run/venv/bin/python
 PHASE=${1:-all}
 test -x "$BIN"; echo "BIN=$BIN"; sha256sum "$BIN" | tee $W/engine.sha256
-git -C $HOME/qwen4-work/wt-6278d542 rev-parse HEAD | tee $W/serve_head.txt
+git -C <work>/qwen4-work/wt-6278d542 rev-parse HEAD | tee $W/serve_head.txt
 FG=<lab>/tools/fast_gate.py
 cd $W
 nvidia-smi -q -d CLOCK,POWER > $W/stock-clocks-start.txt 2>&1 || true

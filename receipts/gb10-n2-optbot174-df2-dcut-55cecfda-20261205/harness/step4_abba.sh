@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT="$HOME/qwen4-work/run"
-BASE_BIN="$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
+OUT="<work>/qwen4-work/run"
+BASE_BIN="<cas>/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
 CAND_DIGEST="$(python3 -c 'import json; print(json.load(open("'"$OUT/tier0_55cecfda_sm121.json"'"))["binary_sha256"])')"
-CAND_BIN="$HOME/qwen4-cas/$CAND_DIGEST/basalt"
+CAND_BIN="<cas>/$CAND_DIGEST/basalt"
 
 echo "BASE_BIN=$BASE_BIN"
 echo "CAND_BIN=$CAND_BIN"
@@ -12,11 +12,11 @@ test -x "$BASE_BIN"
 test -x "$CAND_BIN"
 
 CAL_CACHE="$OUT/cal_cache.json"
-if [[ -f "$HOME/qwen4-work/run/cal_cache.json" ]]; then
-  cp -f "$HOME/qwen4-work/run/cal_cache.json" "$CAL_CACHE"
+if [[ -f "<work>/qwen4-work/run/cal_cache.json" ]]; then
+  cp -f "<work>/qwen4-work/run/cal_cache.json" "$CAL_CACHE"
   echo "Seeded $CAL_CACHE from verified GB10 internal run cal_cache.json"
-elif [[ -f "$HOME/qwen4-work/run/cal_cache.json" ]]; then
-  cp -f "$HOME/qwen4-work/run/cal_cache.json" "$CAL_CACHE"
+elif [[ -f "<work>/qwen4-work/run/cal_cache.json" ]]; then
+  cp -f "<work>/qwen4-work/run/cal_cache.json" "$CAL_CACHE"
   echo "Seeded $CAL_CACHE from verified GB10 internal run cal_cache.json"
 else
   rm -f "$CAL_CACHE"

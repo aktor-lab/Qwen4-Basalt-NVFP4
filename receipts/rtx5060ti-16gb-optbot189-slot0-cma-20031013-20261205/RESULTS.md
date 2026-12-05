@@ -51,7 +51,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - c=4 and c=8 were re-run as A/B/B/A2 + B/A/A/B2 behind an in-job RAM guard requiring MemAvailable ≥12 GiB, which every launch passed at 17.3–20.4 GiB.
 >   - The contaminated c=8 B/A/A/B set is excluded. Including it gives c=8 cold H0 −2.82% and warm −0.31% (`bench233-c8-all-analysis.json`).
 
-Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 5060 Ti box`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
+Queue item: Internal run (P1 internal run #189), card internal run card (`RTX 5060 Ti box`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
 
 ## Binaries and setup
 
@@ -61,7 +61,7 @@ Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 
 | Baseline | `54714cdb4437eb21bda3a18f9800921ac6688f35` | `4d9d937e4cb6c3a9adb2ae13a01dea3f5eb2bb1dea0dade54d752829efabe8eb` |
 
 - **No builds and no kernel edits.**
-  - Both binaries are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:~/.cache/qwen4-cas/`, built in internal run (Tier-0: 3,893/3,893 cuobjdump-identical kernels).
+  - Both binaries are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:<cas>/`, built in internal run (Tier-0: 3,893/3,893 cuobjdump-identical kernels).
   - They were streamed to RTX 5060 Ti box via the `RTX PRO 4500 box` jump host, and their SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`).
   - Both need only `GLIBC_2.38`, so they ran on the stock container libc with **no glibc overlay**. The A/B is matched.
 - **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only.
@@ -81,7 +81,7 @@ Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 
 - **Host-RAM telemetry (new in `run-fb7cab.sh`):**
   - Sampled every 0.6 s: `/proc/meminfo` (MemAvailable, MemFree, AnonHugePages, Mlocked, Unevictable, SwapFree) and the engine's `/proc/<pid>/status` (VmRSS, VmHWM, VmLck, VmPin, RssAnon, RssFile).
   - Captured before and after each launch: `/proc/vmstat` `thp_*`, `compact_*`, `allocstall*`, `pgmajfault`, `pswp*` and `oom_kill`.
-- **Orchestration:** every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate`:
+- **Orchestration:** every launch went through `the internal benchmark runner run --gpu RTX 5060 Ti box --profile iterate`:
 
   | Job | Duration |
   |---|---:|

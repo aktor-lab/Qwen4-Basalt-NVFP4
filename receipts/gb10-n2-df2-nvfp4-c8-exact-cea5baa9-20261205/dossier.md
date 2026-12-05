@@ -1,14 +1,14 @@
-# Neon Kernel Dossier: `k_mid` (basalt · `sm_121a` · `NVIDIA GB10 DGX Spark 121 GiB`)
+# Kernel Dossier: `k_mid` (basalt · `sm_121a` · `NVIDIA GB10 DGX Spark 121 GiB`)
 
 ## 1. Execution Contract (1-Hypothesis Turn + Strict Split)
 - **Repo / Target:** `halfbeak` · `<worktree>/src/models/qwen4exp/kernels/mid_chain.cu` (lines 94-514)
-- **Recommended Dispatch:** `--agent antigravity --model gemini-4-neon --effort high` — Novel sm_120/sm_121 authoring or deep ncu stall diagnosis requires Neon High.
-- **Strict Neon Scope:** Diagnose stalls / edit target kernel (`.cu`/`.cuh`/`.zig`) OR author a parameterized template / 2-3 orthogonal variants. Leave CMake/CLI/`--exp` plumbing, CAS staging, queue cards, and parameter sweeps to scripts or `claude-opus-5-5 --effort medium`.
+- **Recommended Dispatch:** an AI coding agent (high effort) — Novel sm_120/sm_121 authoring or deep ncu stall diagnosis requires a high-effort AI code review.
+- **Strict Review Scope:** Diagnose stalls / edit target kernel (`.cu`/`.cuh`/`.zig`) OR author a parameterized template / 2-3 orthogonal variants. Leave CMake/CLI/`--exp` plumbing, CAS staging, queue cards, and parameter sweeps to scripts or an AI coding agent (medium effort).
 - **Single-Hypothesis Rule:** Test ONE structural hypothesis (or one parameterized template for `kernel_autotune.py`) per session using the 1-command eval wrapper below. Do not load build trees, logs, or traces.
 - **Scoped Goal:** Align ssm_out FP32 reduction order between mid_chain (solo) and dense_tc (batch) across all SM counts (48-188 SMs) and fix ple_win_conv_dev in-place history write + stale slots_running_ so solo and batch are bit-identical with zero c=1/c=8 regression
 
 ## 2. SOL Roofline Pre-Gate & 2-Attempt Stop
-- **Gate Status:** `PASS_UNMEASURED` (`passed=True`) — Pre-gate passed: sufficient roofline headroom or step share for one bounded Neon hypothesis.
+- **Gate Status:** `PASS_UNMEASURED` (`passed=True`) — Pre-gate passed: sufficient roofline headroom or step share for one bounded review hypothesis.
 - **Roofline / Step Share:** max_SOL=`None`% | headroom=`None`% | step_share=`None`% | failed_structural=`0/2`
 - **Warning:** No ncu SOL% or step_share_pct supplied; attach profile metrics when available to validate headroom.
 

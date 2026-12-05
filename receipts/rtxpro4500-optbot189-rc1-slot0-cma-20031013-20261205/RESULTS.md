@@ -14,7 +14,7 @@
 
 ## 1. Diff Audit, Tier-0 Static Gate & CTest
 
-- **Neon diff audit (`54714cdb..20031013`):** 23 files changed (+429 / -90), **zero `.cu`/`.cuh`/decode-kernel changes**, **zero CLI flag changes**. All 5 host-side fixes verified:
+- **Independent diff audit (`54714cdb..20031013`):** 23 files changed (+429 / -90), **zero `.cu`/`.cuh`/decode-kernel changes**, **zero CLI flag changes**. All 5 host-side fixes verified:
   1. `4599ddd0`: Withhold `MADV_HUGEPAGE` when Linux THP `defrag` is stalling (`always`, `madvise`, `defer+madvise`).
   2. `29c98db7`: Size page-locked RAM via `HostMemory::pinnable` (excluding `max(CmaFree, CmaTotal)`) and `pinned_cache_keep()`.
   3. `75cc3c0c`: Back pinned RAM tiers that reach CMA pageblocks with `MADV_NOHUGEPAGE` base pages (`pin_reaches_cma()`).

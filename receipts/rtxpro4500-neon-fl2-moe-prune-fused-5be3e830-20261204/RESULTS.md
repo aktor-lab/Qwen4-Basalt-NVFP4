@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon Hardened FL-2 — Fused Adaptive MoE Route Pruning (`5be3e830` vs RC1 `4e74c440`) — internal run
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Hardened FL-2 — Fused Adaptive MoE Route Pruning (`5be3e830` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Gate Results
 
-### 1. Tier-0 Static Resources & Neon CUDA Diff Audit (`tier0.json`)
+### 1. Tier-0 Static Resources & Independent CUDA Diff Audit (`tier0.json`)
 - **Changed CUDA units (`4e74c440..5be3e830`):** `hc_fused.cu.o` (19 kernels, `0/0/0`), `hc_fused_a3b.cu.o` (16 kernels, `0/0/0`, `218` max regs, `512 B` static SMEM), `native_moe.cu.o` (11 kernels, `0/0/0`), `dec_moe.cu.o`, `mid_chain*.cu.o`, `native_router.cu.o`, `verify_kernels.cu.o`.
 - **Differential `ptxas` (`sm_120a`, GCC 15.2.0 / CUDA 13.1.115):** **PASS** — `47` modified/added kernels checked, `strict_violations: []`, `new_or_increased_stack_spill_records: []`, `modified_kernels_max_regs: 254`, `modified_kernels_max_static_smem_bytes: 24,580 B` (`<= 101,376 B`).
 - **Code audit:** `prune_moe_row()` is fused into `hc_top10()` (`hc_fused.cu`, `KT == 8` via `hc_fused_a3b.cu`); `moe_prune_ratio=0` takes the untouched `<false>` path everywhere. One startup bug found during HTTP testing: `flags.cpp:362` checks `!o.serve` without exempting `--gpu-plan`, breaking `serve.server` startup for any `moe_prune_ratio > 0`.
@@ -38,7 +38,7 @@ Evaluated on RTX PRO 4500 32 GB (`--kv int8 --ple-io direct --prompt-cache 0 --a
 | **Total** | | `fast_gate.py --tier 1 --quality-mode exact --parity-first` | **`6,656 / 6,656`** | **Identical** | **100% BIT-EXACT** |
 
 ### 3. Arm B: Direct Full-Vocab Paired KL & PPL Gate (`kl_gate_summary.json`, `kl/score_*.json`)
-Collected with `tools/quality_suite/basalt_score.py --top 0 --vocab 248320 --max-context 9216 --ppl-t 16` and scored via `tools/quality_suite/score.py --boot 2000 --role assistant --base-sha256 72cc3331...` + `tools/fast_gate.py --tier 1 --quality-mode lossy --allow-b2-ext`.
+Collected with `tools/quality_suite/basalt_score.py --top 0 --vocab 248320 --max-context 9216 --ppl-t 16` and scored via `tools/quality_suite/score.py --boot 2000 --role assistant --base-sha256 72cc3331...` + `the internal quality gate --tier 1 --quality-mode lossy --allow-b2-ext`.
 Deterministic Qwen4 panel (`panel_sha256`: `6c1c5284dbecd1053afa698c180428cfe67180e23cbad2e9bf0a47384b0aece6`, `16` conversations across 5 slices: `conv` [3], `code` [3], `prose` [3], `structured` [3], `long_8k` [4 × 8,192 tok]; `2,048` scored assistant rows; `vocab = 248,320`).
 
 | Arm | `--exp` Pruning Config | Mean KL (nats) | Upper95 KL (nats) | p95 / p99 / Max KL | PPL Ratio | Upper95 PPL Ratio | Top-1 Agree | Worst Slice (Mean KL) | Bracket |

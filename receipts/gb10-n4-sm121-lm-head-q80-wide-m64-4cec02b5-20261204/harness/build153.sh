@@ -24,8 +24,8 @@ BB=$(find build/base -maxdepth 3 -type f -name basalt -executable | head -1); CB
 mkdir -p bin/base bin/src; cp $BB bin/base/basalt; cp $CB bin/src/basalt
 sha256sum bin/base/basalt bin/src/basalt | tee shas
 B=$(ls build/base/ptxas-*.log); C=$(ls build/src/ptxas-*.log)
-python3 tools/compile_stage.py check-ptxas --log $C > tier0_abs_src.json; echo "abs check-ptxas src rc=$?"
-python3 tools/compile_stage.py check-ptxas --log $B > tier0_abs_base.json; echo "abs check-ptxas base rc=$?"
+the internal build stager check-ptxas --log $C > tier0_abs_src.json; echo "abs check-ptxas src rc=$?"
+the internal build stager check-ptxas --log $B > tier0_abs_base.json; echo "abs check-ptxas base rc=$?"
 python3 tools/ptxas-diff.py $B $C > tier0.json; echo "relative ptxas-diff rc=$?"
 cat tier0.json | head -40
 echo BUILD_DONE

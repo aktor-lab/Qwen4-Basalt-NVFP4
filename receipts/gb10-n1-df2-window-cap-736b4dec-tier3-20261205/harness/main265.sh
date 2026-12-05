@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Internal run driver (DGX Spark #1 GB10): parity-first (fail fast) -> cold DFlash2 ABBA qualify + short c=4. Resume-safe.
 set -u
-I="$HOME/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
+I="<work>/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
 cd "$I" || exit 2
 mkdir -p "$I/sysstate"
 nvidia-smi -q -d CLOCK,POWER > "$I/sysstate/stock-clocks-start.txt" 2>&1

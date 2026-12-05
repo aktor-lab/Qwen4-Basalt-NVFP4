@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT="$HOME/qwen4-work/run"
-BASE_BIN="$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
+OUT="<work>/qwen4-work/run"
+BASE_BIN="<cas>/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
 CAND_DIGEST="$(python3 -c 'import json; print(json.load(open("'"$OUT/tier0_55cecfda_sm121.json"'"))["binary_sha256"])')"
-CAND_BIN="$HOME/qwen4-cas/$CAND_DIGEST/basalt"
+CAND_BIN="<cas>/$CAND_DIGEST/basalt"
 CAL_CACHE="$OUT/cal_cache.json"
 
 echo "=== Step 4b-1: Exact parity spot-check for df2_busy_slots=8,df2_dcut=1 at c=4, c=8, c=16 ==="

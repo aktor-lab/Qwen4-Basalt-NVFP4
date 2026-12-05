@@ -4,8 +4,8 @@
 set -u
 O=<lab>/rc1-tier23b/c4bi; mkdir -p $O; cd $O
 W=<lab>/build/run-rc1; PY=$HOME/.venvs/sgbench/bin/python; T=$W/base/tools/batch_identity.py
-M=$HOME/qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt; DF=$HOME/qwen4-work/models/RadixArk--Qwen4-35B-A3B-Dflash2
-PROF=$HOME/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof
+M=<models>/Qwen4-35B-A3B-NVFP4.basalt; DF=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
+PROF=<work>/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof
 COMMON="--max-context 8192 --kv int8 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --ple-io mapped --exp a3b_down_stream_min=65,df2_busy_slots=8,df2_busy_window=1,q80p_2048=1 --expert-profile $PROF --expert-cache 10240"
 for arm in spec0 dflash2 mtp; do
   case $arm in spec0) D="--spec 0";; dflash2) D="--spec 8 --dflash2 $DF";; mtp) D="--spec 8 --drafter mtp";; esac

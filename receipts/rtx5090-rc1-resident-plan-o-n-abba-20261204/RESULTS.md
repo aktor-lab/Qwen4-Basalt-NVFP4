@@ -39,7 +39,7 @@ Accepted DFlash2 drafts were 560/885 (A1), 566/904 (B) and 566/902 (A2). These t
 
 ## Method
 
-- Host RTX 5090 box, RTX 5090 32 GB, sm_120. The sweep was launched with `tools/gpu_run.py run --profile iterate`.
+- Host RTX 5090 box, RTX 5090 32 GB, sm_120. The sweep was launched with `the internal benchmark runner run --profile iterate`.
 - Binaries are the pre-staged CAS builds that internal run cached on RTX 5090 box. Their SHA-256 digests matched before the run (`binaries.sha256`). Both run natively; both were built with GCC 13.3 and CUDA 13.0.88 for sm_120a.
 - Each arm started a fresh Basalt process. Each context and mode ran in the order A1, B, A2. Server flags were `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts`. Plain arms used `--spec 0`, and the DFlash2 arms used `--spec 8` with `df2_max_t=40`. Engine context caps were 8,704 and 2,560 tokens (`server-command-A1-plain-8192.txt`).
 - The bench used the internal run copy of `bench/speed_receipt.py` (`harness/`): `--profile iterate`, temperature 0, a 200-token cap, calibrated prompts within 1% of target, and nonce seed `resplan-abba-v1`, shared across arms. The 2K panel used the variant with clipped padding (`harness/speed_receipt_2k.py`).

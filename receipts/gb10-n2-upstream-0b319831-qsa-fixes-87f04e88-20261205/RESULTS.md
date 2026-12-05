@@ -2,7 +2,7 @@
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: `KEEP` (PASS across Neon diff audit, Tier-0 `sm_121a` `ptxas`/`cuobjdump`, CPU CTest 4/4, Python `serve/tests/test_parallel.py` 78/78, GPU QSA rotary-offset bitwise tests 5/5, Tier-1/2 `fast_gate` `5,632/5,632` exact greedy token-ID parity, and cold 8K `c=1,8` ABBA with zero regressions: `c=1` decode `107.52 -> 107.33 tok/s` `-0.172%`, `c=8` E2E `70.32 -> 70.41 tok/s` `+0.128%`, `c=8` stream `30.15 -> 30.20 tok/s` `+0.166%`, identical `719.18 MiB` drafter VRAM, `0` memguard kills, `0` compaction stalls).**
+**Verdict: `KEEP` (PASS across independent diff audit, Tier-0 `sm_121a` `ptxas`/`cuobjdump`, CPU CTest 4/4, Python `serve/tests/test_parallel.py` 78/78, GPU QSA rotary-offset bitwise tests 5/5, Tier-1/2 `fast_gate` `5,632/5,632` exact greedy token-ID parity, and cold 8K `c=1,8` ABBA with zero regressions: `c=1` decode `107.52 -> 107.33 tok/s` `-0.172%`, `c=8` E2E `70.32 -> 70.41 tok/s` `+0.128%`, `c=8` stream `30.15 -> 30.20 tok/s` `+0.166%`, identical `719.18 MiB` drafter VRAM, `0` memguard kills, `0` compaction stalls).**
 
 ## Summary
 
@@ -15,7 +15,7 @@
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`.
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard); **0 memguard kills** and **0 `compact_stall` events** across all 21 guarded GPU runs (5 GPU kernel tests + 12 parity sessions + 4 ABBA arms).
 
-## 1. Neon Diff Audit (`20031013..87f04e88`, 8 commits, 25 files, `+224 / -78`)
+## 1. Independent Diff Audit (`20031013..87f04e88`, 8 commits, 25 files, `+224 / -78`)
 
 Cherry-picked 8 fixes from `jesdga95/basalt` `22d2323f..0b319831` (skipping community JSONs `144cdbe7`/`bd262913` and pinned prefill GEMM `ed511041`/`789d6fac` which alters tail-chunk FP32 bits vs RC1 oracle):
 1. `124754c5` — `qwen4exp: disable lazy GDN commit under --profile (#1339)` (`commit.cpp`, `record_inputs.cpp`, host-only).

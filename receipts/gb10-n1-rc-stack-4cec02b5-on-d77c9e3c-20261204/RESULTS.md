@@ -10,14 +10,14 @@
 - **DFlash2 c=16/32:** neutral (+0.16% / +0.07%). Above `df2_busy_slots=8` the drafter stands down, so engine logs show 0 drafts at c ≥ 16 and those cells run the wide head at M=16/32 without drafting. They still read neutral, the same as internal run. DFlash2 acceptance over each whole arm is flat: A1/B1/B2/A2 = 47.84 / 47.67 / 47.51 / 47.36%.
 - **Exact greedy parity:** 15,180 / 15,180 token IDs in every comparison (A1/B1, A1/A2, B1/B2, A2/B2), for both DFlash2 (`--spec 8`) and Plain (`--spec 0`), at c = 1, 4, 8, 16, 32. Each comparison uses 61 slots of 8,192-token prompts with 256 new tokens per slot. 0 mismatched slots.
 - **Tier-0:** the only added ptxas record is `native_q80_mma_wide_kernel` (208 regs, 16,896 B static smem, 0 stack, 0 spill). There are 0 new or increased spill/stack records vs the matched `d77c9e3c4a` build, and max static smem stays at 48,128 B (≤ 99 KiB). CPU CTest (`-L cpu`) passed 101/101 on both binaries.
-- **Release-readiness:** ready for the Release Bot breakthrough/promotion handoff (≥ +5% high-C win holds on the stacked RC, exact parity, no regressions).
+- **Release-readiness:** ready for the release breakthrough/promotion handoff (≥ +5% high-C win holds on the stacked RC, exact parity, no regressions).
 
 | | |
 |---|---|
 | Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A), internal run, internal run |
 | Candidate (B) | `private lab engine` `release/qwen4-gb10-rc-4cec02b5-on-d77c9e3c` = `817913cbee4736e5e64ea0e86ae0a529c504a163`: a clean `git cherry-pick -x 4cec02b51f78600f31088c925dfa4a4ed8fbbda9` onto `d77c9e3c4ada6f3f6efa464d5132da921ee582e6`, with a byte-identical patch (`src/kernels/cuda/native_mmvq.cu` +105, no conflicts, no edits). basalt sha256 `8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c` |
 | Baseline (A) | `d77c9e3c4ada6f3f6efa464d5132da921ee582e6` (RC1 slot-0 deferred-commit drain parity fix). basalt sha256 `1115aa36a2d9d5d32cd918d257c336acee79988ace78fa05cc00782c47a5e07d` |
-| Build | Both built on DGX Spark #1 Grace cores 12-19 with `tools/basalt_build.sh`, CUDA 13.0, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `~/qwen4-ccache`. Binaries staged into `~/qwen4-cas/<sha256>/basalt` (`tier0/cas_paths`). |
+| Build | Both built on DGX Spark #1 Grace cores 12-19 with `tools/basalt_build.sh`, CUDA 13.0, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `~/qwen4-ccache`. Binaries staged into `<cas>/<sha256>/basalt` (`tier0/cas_paths`). |
 | Driver | 595.99.02 |
 | Guard | `guard.py` → `memguard.sh` at 2.5 GiB soft / 4 s / 1.0 GiB hard on every parity engine and ABBA server. No kills. Lowest MemAvailable was 63.3 GiB. |
 | Prefill | Not benchmarked (Owner Directive: decode + concurrency only). TTFT is recorded only as a side effect of the 8K requests. |
@@ -62,4 +62,4 @@ DFlash2 c=8 reads −0.82% with separated brackets, but the whole spread is 0.37
 - `analyze.py`: regenerates the table.
 - `speed_receipt.py`: private control repo copy with `--profile`.
 
-Every launch went through `qwen4/tools/gpu_run.py run/wait --gpu DGX Spark #1 --max-wait 600` (jobs `rc187-build`, `rc187-main`). `tier0/` holds the ptxas logs for both binaries, `tier0.json` (candidate vs matched base) and `tier0_base_vs_rc1.json` (d77c9e3c vs RC1 4e74c440).
+Every launch went through `the internal benchmark runner run/wait --gpu DGX Spark #1 --max-wait 600` (jobs `rc187-build`, `rc187-main`). `tier0/` holds the ptxas logs for both binaries, `tier0.json` (candidate vs matched base) and `tier0_base_vs_rc1.json` (d77c9e3c vs RC1 4e74c440).

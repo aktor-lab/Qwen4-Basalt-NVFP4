@@ -2,7 +2,7 @@
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: `DISCARD` on sm_120a (no default flip, no Neon card).** The flag is exact here, but it gives no c=4 win on this card.
+**Verdict: `DISCARD` on sm_120a (no default flip, no review card).** The flag is exact here, but it gives no c=4 win on this card.
 
 - **Parity: exact.** B (`df2_c4_cap=16`) matches A (RC2 default) on **6,144 / 6,144** greedy token IDs: 3,072 / 3,072 in spec_0 and 3,072 / 3,072 in spec_8 DFlash2, at c=1/2/4/8, with every slot identical.
   - DFlash2 equals `--spec 0` bit-for-bit in both arms.

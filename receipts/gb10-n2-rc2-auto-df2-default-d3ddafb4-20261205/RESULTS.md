@@ -18,7 +18,7 @@ The problem is that **the NVFP4 DFlash 2 engine is not token-exact against `--sp
 
 | arm | commit | `basalt` sha256 | built |
 |---|---|---|---|
-| A | RC2 `6278d542` | `717907b3b6c5…0f54` | DGX Spark #4 (internal run staging). Copied to DGX Spark #6 `~/qwen4-cas`. |
+| A | RC2 `6278d542` | `717907b3b6c5…0f54` | DGX Spark #4 (internal run staging). Copied to DGX Spark #6 `<cas>`. |
 | B | `d3ddafb4` | `85880b1a48c4…9689` | DGX Spark #6, `tools/basalt_build.sh` configure+build, then `compile_stage.py stage` by hand (see Tier-0) |
 
 Toolchain: both arms use nvcc 13.0.88 (`/usr/local/cuda`), GNU 13.3.0, cmake 3.28.3, Makefiles, no ccache, `-DBASALT_MODELS=qwen4exp` and `CMAKE_CUDA_ARCHITECTURES=121a-real`. A's CAS manifest predates toolchain recording, so `gpu_run` reported the toolchain check as `unknown`. B's manifest records 13.0.88 / GNU 13.3.0 / sm_121.

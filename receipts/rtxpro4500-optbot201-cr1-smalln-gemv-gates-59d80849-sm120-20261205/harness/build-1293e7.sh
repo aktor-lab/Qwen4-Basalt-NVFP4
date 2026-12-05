@@ -17,7 +17,7 @@ export CC=/usr/bin/gcc-15 CXX=/usr/bin/g++-15 CUDACXX=$R/overlay/bin/nvcc-gcc15 
 T="taskset -c 6-11,18-23"
 $T cmake -S $SRC -B $B -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=qwen4exp -DBASALT_CUDA_CC=120 -DBASALT_NVTX=ON -DBASALT_NVTX_INCLUDE_DIR=$R/overlay/include -DBUILD_TESTING=ON -DBASALT_BUILD_BENCH=OFF -DCUDAToolkit_ROOT=$R/overlay -DCMAKE_C_COMPILER=/usr/bin/gcc-15 -DCMAKE_CXX_COMPILER=/usr/bin/g++-15 -DCMAKE_CUDA_COMPILER=$R/overlay/bin/nvcc-gcc15 -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-15 > $W/configure.log 2>&1
 set +e
-$T <lab>/tools/basalt_build.sh --src $SRC --build $B --arch sm_120 --parent-commit e9cbba9f6632c4bcf2d9cfea40014f59b9d77333 --cas-root ~/.cache/qwen4-cas --jobs 6 > $W/build.out 2>&1
+$T <lab>/tools/basalt_build.sh --src $SRC --build $B --arch sm_120 --parent-commit e9cbba9f6632c4bcf2d9cfea40014f59b9d77333 --cas-root <cas> --jobs 6 > $W/build.out 2>&1
 echo "BUILD_RC=$?"
 set -e
 tail -5 $W/build.out
@@ -28,10 +28,10 @@ BIN=$(ls -1 $SRC/bin/basalt $B/basalt 2>/dev/null | head -1)
 echo "BIN=$BIN"
 PT=$B/ptxas-59d80849-sm_120.log
 set +e; python3 <lab>/tools/compile_stage.py check-ptxas --log $PT > $W/ptxas_gate.json 2>&1; echo "PTXAS_RC=$?"; set -e
-if ! ls ~/.cache/qwen4-cas/*/manifest.json | xargs grep -l '"commit": "59d80849"' >/dev/null 2>&1; then
-  python3 <lab>/tools/compile_stage.py stage --artifact $BIN --cas-root ~/.cache/qwen4-cas --commit 59d80849 --parent-commit e9cbba9f6632c4bcf2d9cfea40014f59b9d77333 --sm-arch sm_120 --ptxas-log $PT > $W/cas-stage.json
+if ! ls <cas>/*/manifest.json | xargs grep -l '"commit": "59d80849"' >/dev/null 2>&1; then
+  python3 <lab>/tools/compile_stage.py stage --artifact $BIN --cas-root <cas> --commit 59d80849 --parent-commit e9cbba9f6632c4bcf2d9cfea40014f59b9d77333 --sm-arch sm_120 --ptxas-log $PT > $W/cas-stage.json
   D=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print((d.get("staged") or d)["binary_sha256"])' $W/cas-stage.json)
-  cp -f $BIN ~/.cache/qwen4-cas/$D/basalt; chmod +x ~/.cache/qwen4-cas/$D/basalt; echo "CAS_STAGED=$D"
+  cp -f $BIN <cas>/$D/basalt; chmod +x <cas>/$D/basalt; echo "CAS_STAGED=$D"
 fi
 grep -E '"passed"|kernels_checked|total_spill|max_smem_bytes"|max_registers' $W/ptxas_gate.json | head
 grep -E "dense_tc_one_splitk|gates_wide|dense_tc_one_kernel" -A2 $PT | grep -E "Compiling|registers|spill" | head -30

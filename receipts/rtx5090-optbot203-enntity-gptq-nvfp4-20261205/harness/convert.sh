@@ -1,7 +1,7 @@
 set -euo pipefail
 # Internal run (internal run): Enntity GPTQ NVFP4 -> .basalt with converter @8ebdcf00 (Python only, CPU).
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-W=$HOME/qwen4-work/enntity-8ebdcf00
+W=<work>/qwen4-work/enntity-8ebdcf00
 SRC=$W/src; PY=$HOME/runs/basalt5090/py/bin/python
 ENN=$HOME/models/Enntity--Qwen4-35B-A3B-NVFP4
 DF2=$HOME/models/RadixArk--Qwen4-35B-A3B-Dflash2

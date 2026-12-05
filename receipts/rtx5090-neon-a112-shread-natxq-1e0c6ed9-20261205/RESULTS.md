@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` (Ubuntu 24.04 / GCC 13.3 / CUDA 13.0.88).
 - **Loader & Toolchain Disclosure (`binaries.sha256`):** Both pre-built CAS binaries matched their pinned SHA-256 digests verbatim (zero local builds). Because candidate `78711898...` requires `GLIBC_2.43` while the RTX 5090 host runs Debian glibc `2.41`, **both** baseline and candidate were invoked through the identical isolated `glibc-2.43` loader wrapper (`ld-linux-x86-64.so.2 --library-path <compat> <bin>`, both reporting `v0.6.2`). Note that the supplied CAS pair retains a GCC 13.3 / CUDA 13.0.88 (baseline) vs GCC 15.2.0 / CUDA 13.1.115 (candidate) toolchain difference, matching the pair screened in PRO 4500 internal run; however, the measured `-0.108 ms/tok` (`plain c=1`) and `-0.124 ms/win` (`df2 c=1`) directly match the physics of eliminating 160 kernel launches/window and align closely with Strike #1's same-toolchain Pillar 1 gain (`-0.111 ms/tok` on `plain c=1`, internal run).
 
-## 1. Direct Neon CUDA Diff & Tier-0 Static Audit (`4e74c440..1e0c6ed9`)
+## 1. Direct Independent CUDA Diff & Tier-0 Static Audit (`4e74c440..1e0c6ed9`)
 
 - **Diff (`4 files, +31/-19`):** `native_moe.hpp` (`+4/-2`), `record_layer.cpp` (`+10/-2`), `record_moe.cpp` (`+2/-2`), `native_moe.cu` (`+15/-13`).
 - **Mechanism:** Decouples `hc_fused_read` `sh_read` + `nat_xq` production from `dm == true` in 100%-resident (`!dm && v_.ar_on()`) mode across all decode widths `n <= kVerifyMaxT` (`1..64`), eliminating 160 redundant launches/window (`40×` routed `Q8_1` quant, `40×` shared `Q8_1` quant, `40×` shared gate GEMV, `40×` `sigmoid_scale_rows`), overlapping shared gate/up on `sh_stream` + `sh_hi2_`, and applying `sh_gate[tk]` in `combine()` via inline PTX `mul.rn.f32` (`sh_mul`) to prevent FMA contraction and preserve bit-exact IEEE-754 rounding.

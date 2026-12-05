@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, internal run / Optbot internal run)
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, internal run / internal run #201)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -9,7 +9,7 @@ Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K
 | Lever | `--exp` | Parity | nsys: fires? | Default-path verdict |
 |---|---|---|---|---|
 | **B1** Split-K + NW=16 | `dense_tc_one_splitk=1` | exact | yes, every Q6_K one-tile launch is replaced | **REJECT.** Prose/conv c=1 −1.46 % separated (spec0). Tier-2 spec0 FAIL. |
-| **B2** wide gates grid | `gates_wide_grid=1` | exact | yes, 100 % of `gates_kernel<8>` at spec0 and 97 % at spec8 | **KEEP, CONDITIONAL.** No prose/conv regression. Small spec0 c=4/c=8 gains. Tier-2 PASS ×2. Not promoted (needs Neon diff audit). |
+| **B2** wide gates grid | `gates_wide_grid=1` | exact | yes, 100 % of `gates_kernel<8>` at spec0 and 97 % at spec8 | **KEEP, CONDITIONAL.** No prose/conv regression. Small spec0 c=4/c=8 gains. Tier-2 PASS ×2. Not promoted (needs independent diff audit). |
 | **B12** both | `dense_tc_one_splitk=1,gates_wide_grid=1` | exact | yes, both | **REJECT.** It inherits B1's c=1 loss. Tier-2 spec0 FAIL. |
 
 - **Split-K fires on the 5090 and is slower.** nsys shows the Q6_K one-tile path takes about 18 % more total GPU time with `dense_tc_one_splitk=1`: 74.8 → 88.5 ms (spec0 session) and 58.1 → 69.0 ms (spec8 session). The time goes into the split-K kernel plus its reduce pass. At c=1 that costs a separated −1.2 to −1.5 % per stream on plain decode (A-spread 0.03–0.35 %). Under DFlash2 the cost is −0.5 to −0.9 %.
@@ -121,7 +121,7 @@ Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K
   - No prose or conv cell regresses beyond −1 %.
   - The only cell beyond −1 % is structured c=4 spec8 stream at −5.17 % ▼, and that cell's A-spread is 8.46 % (stagger-bimodal); its E2E is −0.15 %.
   - This matches the PRO 4500's c=8 gain (+0.6 to +1.8 %). The PRO 4500's c=4 spec0 loss (−2.05 %) is not reproduced here (+0.72 to +2.01 %).
-  - **KEEP-CONDITIONAL:** exact, low-risk, small gain at batched plain decode. Promotion needs the Neon diff audit, so it is **not promoted** here.
+  - **KEEP-CONDITIONAL:** exact, low-risk, small gain at batched plain decode. Promotion needs the independent diff audit, so it is **not promoted** here.
 - **B12:** the sum of both. B1's c=1 loss dominates.
   - Prose: c=1 spec0 −1.33 % ▼, c=8 spec8 −1.67 % ▼.
   - Conv: c=1 spec0 −1.37 % ▼, c=4 spec0 −8.61 % ▼. That cell is a stagger artifact; its E2E is −0.37 %.
@@ -153,7 +153,7 @@ Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K
   - Parity adds `--deterministic-parity --eos-ids 2147483647`.
   - DF2: `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`.
   - `serve/` and `tools/` come from the candidate tree (`git archive 59d80849`).
-- **Runner:** `tools/gpu_run.py run --gpu RTX 5090 box --profile iterate`, three jobs:
+- **Runner:** `the internal benchmark runner run --gpu RTX 5090 box --profile iterate`, three jobs:
   - `cr1-160sm`: Tier 1 passed, then the ABBA's first server failed. My first `serve/` export missed `tools/model_file.py`. It was fixed and no measurement was affected.
   - `cr1-160sm-r2`: parity rows reused, full ABBA. The analysis then stopped on the empty-engine-log residency parse; that was fixed and a server-log fallback added.
   - `cr1-160sm-r3-nsys`: analysis, Tier 2, nsys. After that, the nsys regexes were fixed to match nsys's `(int)` template demangling, and the summary was regenerated from the same CSVs (no extra GPU work).
@@ -161,8 +161,8 @@ Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K
 ## Caveats
 
 - This screen uses internal run's production exp (`df2_busy_slots=8`) for comparability with the PRO 4500, not the 5090 RC2 recipe exp (`df2_solo_policy=0`, no busy-slots). B2's spec8 c=8 is therefore measured with DF2 windows off at 8 slots.
-- The `.nsys-rep` files (~13 MB each) are kept on RTX 5090 box at `~/qwen4-work/cr1-160sm-59d80849/nsys/*/report.nsys-rep`. Only `kern_sum.csv` and the summary are in this receipt.
-- No projection or promotion claim is made. Any promotion of B2 needs a separate Neon diff audit first.
+- The `.nsys-rep` files (~13 MB each) are kept on RTX 5090 box at `<work>/qwen4-work/cr1-160sm-59d80849/nsys/*/report.nsys-rep`. Only `kern_sum.csv` and the summary are in this receipt.
+- No projection or promotion claim is made. Any promotion of B2 needs a separate independent diff audit first.
 
 ## Files
 

@@ -5,7 +5,7 @@
 # reported separately, 8K ctx, 400 tok, 3 reps, no prefill sweep. Servers under memguard.sh 2.5/4s/1.0.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators. CallitaCrushes (MIT) credited for the q80p_center_seed + batch_vhead_screen pair.
 set -uo pipefail
-I=$HOME/qwen4-work/run; H=$I/h; OUT=$I/out/qualify
+I=<work>/qwen4-work/run; H=$I/h; OUT=$I/out/qualify
 export PATH=$HOME/venv-fitq/bin:$PATH
 A=$(cat $I/binA.txt); B=$(cat $I/binB.txt)
 mkdir -p $OUT

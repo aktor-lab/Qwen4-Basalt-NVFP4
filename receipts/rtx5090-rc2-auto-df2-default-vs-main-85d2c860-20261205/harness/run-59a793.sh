@@ -6,8 +6,8 @@
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 # Stock power limit and clocks: this script never changes them; it only records them.
 set -euo pipefail
-W=$HOME/qwen4-work/auto-df2
-W234=$HOME/qwen4-work/community1
+W=<work>/qwen4-work/auto-df2
+W234=<work>/qwen4-work/community1
 cd "$W"
 OUT=$W/out; mkdir -p "$OUT"
 DOCKER=(docker run --rm --device nvidia.com/gpu=all --network host

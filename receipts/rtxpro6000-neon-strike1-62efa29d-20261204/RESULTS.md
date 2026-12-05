@@ -1,13 +1,13 @@
-# RTX PRO 6000 Blackwell 96 GB (`sm_120a`, 188 SMs, 600 W): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion, Async PLE Staging, `k_mid T<=8` & Fused DF2 Commit+Draft Graph (`62efa29d` vs RC1 `4e74c440`) — internal run
+# RTX PRO 6000 Blackwell 96 GB (`sm_120a`, 188 SMs, 600 W): Strike #1 Single-Stream (`c=1`) Decode Fusion, Async PLE Staging, `k_mid T<=8` & Fused DF2 Commit+Draft Graph (`62efa29d` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
 
 - **Verdict (PRO 6000 96 GB):** **PASS / KEEP (Flagship Tier-3 Cold ABBA — 100% bit-exact parity `16,512 / 16,512`, strictly positive across EVERY SINGLE CELL `c=1..64` with 95% CIs strictly > 0% vs both mean and best baseline, zero regressions, `0` expert spills `10,240/10,240` resident).**
-- **Cross-Fleet Breakthrough & Release Bot Promotion Status:**
+- **Cross-Fleet Breakthrough & Release Promotion Status:**
   - On PRO 6000 alone, aggregate cell means peak at **`+4.14%`** (`plain c=1`, `330.95 -> 344.65 tok/s`), **`+3.21%`** (`df2 c=1`, `602.26 -> 621.60 tok/s`; clean `B2 = 627.06` / `+4.12%`, `M1/M2 = 626.74` / `+4.06%`), and **`+3.19%`** (`plain c=8`, `1,221.61 -> 1,260.63 tok/s`; median `+3.47%`; clean `B2 = 1,273.25` / `+4.23%`), scaling cleanly through `c=16` (`+2.29%`), `c=32` (`+2.04%`), and `c=64` (`+1.72%`, `2,136.68 -> 2,173.39 tok/s`).
-  - Across the complete `sm_120` fleet (all 3 target GPUs now verified: **RTX PRO 4500 KEEP**, **RTX 5090 KEEP**, **RTX PRO 6000 KEEP**, plus **`sm_121` DGX Spark GB10 KEEP**), `62efa29d` **ALREADY CROSSES `>= +5%` BREAKTHROUGH** on **RTX 5090 (`plain c=8` `+5.54%` vs mean / `+5.42%` vs maxA, `1,100.26 -> 1,161.22 tok/s`)** and **RTX PRO 4500 (`df2 c=1 structured` `+5.63%` vs maxA, `262.90 -> 277.70 tok/s`)**, with zero regressions on flagship PRO 6000 (`+1.72%` to `+4.14%` across `c=1..64`). **READY FOR RELEASE BOT PROMOTION** (and directly stackable with promoted single-lever wide Q8_0 LM head `4cec02b5`).
+  - Across the complete `sm_120` fleet (all 3 target GPUs now verified: **RTX PRO 4500 KEEP**, **RTX 5090 KEEP**, **RTX PRO 6000 KEEP**, plus **`sm_121` DGX Spark GB10 KEEP**), `62efa29d` **ALREADY CROSSES `>= +5%` BREAKTHROUGH** on **RTX 5090 (`plain c=8` `+5.54%` vs mean / `+5.42%` vs maxA, `1,100.26 -> 1,161.22 tok/s`)** and **RTX PRO 4500 (`df2 c=1 structured` `+5.63%` vs maxA, `262.90 -> 277.70 tok/s`)**, with zero regressions on flagship PRO 6000 (`+1.72%` to `+4.14%` across `c=1..64`). **READY FOR PROMOTION** (and directly stackable with promoted single-lever wide Q8_0 LM head `4cec02b5`).
 - **Candidate:** `private lab engine` branch `neon/sm120-c1-decode-fusion`, commit `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) binary SHA-256 `41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c` (`tier0.json`: 10/10 `native_moe.cu` kernels 0 stack, 0 spills, `<= 64 B` static SMEM; binary max static SMEM `44,800 B <= 101,376 B`; CPU CTests `106/106 PASS`).
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Live Pillar Verification (`engine.log` graph capture counts):**
@@ -77,7 +77,7 @@ All arms launched a fresh cold Basalt process (`10,240/10,240` GPU-resident expe
 | **RTX PRO 6000** (`sm_120`, 188 SM, 600 W) | `16,512/16,512` | **`+4.14%`** | **`+3.21%`** (`B2 +4.12%`) | **`+3.19%`** (`B2 +4.23%`) | **`+1.72%..+2.29%`** | **KEEP** (All cells +) |
 | **DGX Spark GB10** (`sm_121`, 48 SM, 273 GB/s) | `5,632/5,632` | `+1.54%` | `+1.66%` win | `+2.20%` stream | — | **KEEP** (Cross-arch) |
 
-All four cards pass 100% bit-exact greedy parity (`44,800 / 44,800` combined token IDs, 0 diffs) with zero regressions across every tested concurrency `c=1..64`. Internal run card is ready to mark **COMPLETE** and promote via Release Bot.
+All four cards pass 100% bit-exact greedy parity (`44,800 / 44,800` combined token IDs, 0 diffs) with zero regressions across every tested concurrency `c=1..64`. Internal run card is ready to mark **COMPLETE** and promote via the release process.
 
 ## 4. Reproduction
 

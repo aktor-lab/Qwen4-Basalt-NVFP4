@@ -2,7 +2,7 @@
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 # Part 2: #1263 rebase 40b560297b perf arms B/C/D on RTX 5090, each preceded by its own token-ID parity cells
 # (compared with the same-toolchain af7153c7 baseline by cmp_base.py), closed by a champion control.
-H=~/qwen4-work/screen; cd $H; echo $$ > driver.pgid
+H=<work>/qwen4-work/screen; cd $H; echo $$ > driver.pgid
 R=bins/i4/rebase1263
 arm() {  # arm <tag> <exp-without-max_t> <width>
   local tag=$1 extra=$2 w=$3

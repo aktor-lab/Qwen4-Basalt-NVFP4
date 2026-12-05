@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion & Graph-Gap Elimination (`62efa29d` vs RC1 `4e74c440`) — internal run
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Strike #1 Single-Stream (`c=1`) Decode Fusion & Graph-Gap Elimination (`62efa29d` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -15,7 +15,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Gate Results
 
-### 1. Tier-0 Static Resources & Direct Neon CUDA Diff Audit
+### 1. Tier-0 Static Resources & Direct Independent CUDA Diff Audit
 - **Sole modified CUDA file:** `src/models/qwen4exp/kernels/native_moe.cu` (`+64/-5` lines).
 - **Numerical safety (`sh_mul_rn`):** Inline PTX `mul.rn.f32` prevents FMA contraction of the shared-expert gate product into the routed-expert sum, preserving bit-exact IEEE-754 parity with standalone `sigmoid_scale_rows`.
 - **`combine4_pdl_kernel<KM, PDL>`:** Guarded by `(n_embd % 4 == 0) && (k <= 10)` and 16-byte pointer alignment; matches `combine()` accumulation order (`v[0]*w[0] + v[1]*w[1] + ... + h`) and triggers `pdl_launch_dependents()` for downstream `hc_fused_read` PDL2 overlap.

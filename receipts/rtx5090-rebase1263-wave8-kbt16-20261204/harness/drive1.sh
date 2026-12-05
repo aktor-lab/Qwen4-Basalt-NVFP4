@@ -2,7 +2,7 @@
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 # Internal run phase 1 (Arm B): token-ID parity cells for every candidate configuration, then multi-request reset cells.
 # Parity first: no timing runs until this prints PARITY_ALL_PASS.
-. ~/qwen4-work/screen/lib_i26.sh; echo $$ > driver.pgid
+. <work>/qwen4-work/screen/lib_i26.sh; echo $$ > driver.pgid
 par w8hc $C 0 0 ""
 par w8hc $C 8 8 "$X"
 par w8hc-t40 $C 8 40 "$X"

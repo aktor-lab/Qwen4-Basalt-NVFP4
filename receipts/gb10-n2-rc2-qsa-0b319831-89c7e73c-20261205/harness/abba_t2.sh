@@ -3,7 +3,7 @@
 # prose/code/conv/structured x c=1/4/8, then fast_gate --tier 2 --quality-mode exact --parity-first.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai).
 set -uo pipefail
-I=$HOME/qwen4-work/run; H=$I/h; OUT=$I/out; CAS=$HOME/qwen4-cas
+I=<work>/qwen4-work/run; H=$I/h; OUT=$I/out; CAS=<cas>
 export PATH=$HOME/venv-fitq/bin:$PATH  # serve deps (jinja2), same venv as internal run
 A=$CAS/45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f/basalt
 B=$(cat $I/cand_bin.txt)

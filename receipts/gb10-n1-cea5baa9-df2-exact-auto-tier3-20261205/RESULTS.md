@@ -7,7 +7,7 @@
 
 > Scope: **decode and concurrency only.** Prefill is not benchmarked (owner directive). Concurrency is judged on per-stream decode (`median_stream_tok_s`), E2E aggregate (`median_agg_tok_s`) and verify-window latency (`ms/win`), never on the bimodal `median_agg_decode_tok_s`. **Per-workload gating (owner directive):** `prose`, `code`, `conv` and `structured` are reported and gated separately. A workload REGRESSES if it is `< -1%` **and** separated worse (both B runs below both A runs). It is FLAGGED if it is `< -1%` without separation.
 
-## Verdict: `PASS` / `KEEP`. Ready for Release Bot promotion, with one disclosed `structured` DF2 `c=1` caveat.
+## Verdict: `PASS` / `KEEP`. Ready for release promotion, with one disclosed `structured` DF2 `c=1` caveat.
 
 - **Exactness (candidate contract): 6,528 / 6,528 gated token IDs bit-exact, plus 3 × 1,024 A/A.**
   - **`bgen8`** (cold `c=8` BGEN, `--drafter dflash2-nvfp4` vs `--spec 0`, same pack): **1,024 / 1,024 exact.**
@@ -26,7 +26,7 @@
   | **structured** | **REGRESSION at 8K c1** (`107.97 -> 102.53`, **`-5.04%`** sep; E2E `-3.49%`); c4 `+3.73%`, c8 `+1.14%` | **PASS** (`+0.52..+0.70%`) | dl `2.67 -> 2.50` (`-6.3%`) while ms/win is **`+1.9%` better** (sep) |
 
   The Plain arms (no drafting, so no acceptance effects) are **faster in every cell and every workload**: 8K stream c1 `+0.76%`, c4 `+2.20%`, c8 `+1.22%`, short c4 `+1.31%`, all separated, with ms/win better everywhere. The candidate kernels have no latency regression. Both DF2 dips (structured c1 and code short c4) come from different greedy continuations accepting fewer draft tokens, the same mechanism internal run reported on DGX Spark #6 (structured c1 dl `-5.45%`, ms/win `-2.84%`). This is not a kernel slowdown.
-- **Release Bot implication:** promote `cea5baa9` (it fixes the RC2 batch-variance bug and keeps every prose/conv cell green). **Do not reuse the RC2 DF2 `structured` `c=1` figure.** Republish it from this receipt (`102.5 tok/s` per-stream at 8K).
+- **Release implication:** promote `cea5baa9` (it fixes the RC2 batch-variance bug and keeps every prose/conv cell green). **Do not reuse the RC2 DF2 `structured` `c=1` figure.** Republish it from this receipt (`102.5 tok/s` per-stream at 8K).
 - **Hygiene:** `120 / 120` timed cells valid (`156/156` 8K and `36/36` short rows per run). Stock clocks (median busy SM `2184` MHz DF2 / `2190` MHz Plain). **`0` memguard triggers** across `31` parity sessions + `8` ABBA servers (2.5 GiB / 4 s / 1.0 GiB hard). Min MemAvailable `>= 67.8 GiB`, `pswpout` delta `<= 19` pages. **No builds on DGX Spark #1, no kernel edits, nothing on `CPU host`.**
 
 ## 1. Metadata
@@ -34,7 +34,7 @@
 | Field | Value |
 |---|---|
 | Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified, `sm_121a`), internal run, internal run |
-| Queue card | internal run card (Neon audit internal run APPROVED) |
+| Queue card | internal run card (independent diff audit internal run APPROVED) |
 | Candidate (B) | `private lab engine @ cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`neon/gb10-df2-nvfp4-c8-exact-6278d542`: `d72817f5` fix + `801d80df`/`cea5baa9` auto-DF2 default), `sm_121a` CAS SHA-256 `c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4` |
 | Baseline (A) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, `sm_121a` CAS SHA-256 `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` |
 | Binaries | Matched-toolchain pair from internal run on DGX Spark #6 (`nvcc 13.0.88`, `GCC 13.3.0`, receipt `private recipe repo @ 0e6f1fc`). Copied to DGX Spark #1 and SHA-256 re-verified. `ldd`: 0 missing libraries (glibc 2.39 on both hosts). `--version` `v0.6.2`, `--help` rc 0. **No rebuild.** Diff: `git_log_diff_stat.txt` (14 files). |
@@ -120,7 +120,7 @@ At 8K c1 the prose ms/win is `2.4%` higher (worse), but each verify window accep
 | `plain_b2` | `cea5baa9` | 15/15 | 156/156 | 36/36 | 46,423 | 70,794 | 5 | 2190 MHz |
 | `plain_a2` | `6278d542` | 15/15 | 156/156 | 36/36 | 46,423 | 70,979 | 1 | 2190 MHz |
 
-## 4. Release Bot implication
+## 4. Release implication
 
 - `cea5baa9` is safe to promote as the GB10 default:
   - Its greedy output is invariant across `--spec 0`, DF2, DF2-NVFP4 and auto-DF2, across batch size, and across repeats (`bgen8` included).

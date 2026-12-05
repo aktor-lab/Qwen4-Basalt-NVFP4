@@ -1,4 +1,4 @@
-# Internal run — CallitaCrushes MIT per-flag stack (f8139c09) on RTX PRO 4500 32 GB: Tier-1 exact parity FAIL → STOP (Neon audit)
+# Internal run — CallitaCrushes MIT per-flag stack (f8139c09) on RTX PRO 4500 32 GB: Tier-1 exact parity FAIL → STOP (independent diff audit)
 
 **Equal collaborators:** Lasse (`Maxrio9` / @lasse_ai) & Niklas Lenz (`Nipale-ai` / @niklaslenz_ai).
 **Upstream credit:** CallitaCrushes/blackwell-builder-lab (MIT License, commit `132aba88`).
@@ -45,7 +45,7 @@ Mismatching DF2 rows (from `parity_diagnostics.json`):
 
 With this base_exp, the untouched `72cc3331` itself fails cross-width identity: 70/250 base rows pass and 180 fail. BGEN rows at c≥4 diverge from the c=1 GEN oracle: `conv` at token 29 (slot 0) or 0 (slots ≥4), `prose` at 54, `code` at 9. Only `struct` matches. The baseline is round-to-round deterministic in `--spec 0`. `fast_gate.py --tier 1 --quality-mode exact --parity-first` therefore reports FAIL (`gate_pass.json`, spec_0 first diff at concatenated index 669). The verdict above relies on the matched candidate-vs-baseline comparisons.
 
-## Audit asks (Neon)
+## Audit asks (review)
 
 1. Run a baseline+CAP control (`72cc3331` with `--exp <base_exp>,df2_c4_cap=8,df2_busy_slots=8`, DF2 c=8). This shows whether the slot-0 token-`2` corruption is the existing CAP/busy_slots path or new code (`batch_vhead_screen` R≤8 `batch_keep`, `q80p_center_seed`, `fp4_head_evict`, `df2_reorder_sel`/`df2_graph_upload`). Then bisect each flag at DF2 c=8 with two rounds.
 2. Explain the baseline's c=1 GEN vs c≥4 BGEN divergence under `df2_solo_policy=0,q80p_2048=1` with `--deterministic-parity` (internal run's base_exp without these two flags was cross-width identical).

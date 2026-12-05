@@ -96,7 +96,7 @@ Greedy integer token IDs, 3 prompts (conv/struct/prose) × 512 tokens:
 - `parity_df2maxt40/parity_report.json`: Tier-1 token-ID parity
 - `abba.sh`, `scale.sh`, `d.sh`, `arm.sh`, `arm2.sh`, `run_arm*.py`, `run_parity.py`, `speed_receipt.py`, `analyze.py`, `show.sh`: exact harness
 - `abba.log`, `scale.log`, `d.log`: run timelines (ABBA 13:07–14:10, parity 14:10–14:11, S32K 14:11–14:20, S128K 14:21–14:30, D1 14:30–14:39 CET)
-- `raw-logs.tar.gz`: server/bench logs, telemetry, parity stderr and token IDs. Cumulative `engine.log` files are kept on `gb10-n1:~/qwen4-work/runs/rebase-1263-tier3/`.
+- `raw-logs.tar.gz`: server/bench logs, telemetry, parity stderr and token IDs. Cumulative `engine.log` files are kept on `gb10-n1:<work>/qwen4-work/runs/rebase-1263-tier3/`.
 
 ## Caveats
 

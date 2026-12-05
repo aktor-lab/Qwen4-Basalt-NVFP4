@@ -4,7 +4,7 @@
 
 > Scope: **decode and concurrency only.** Prefill is not benchmarked (owner directive); TTFT exists only as a side effect of the calibrated 8K prompts. GB10 concurrency is judged on per-stream decode (`median_stream_tok_s`), verify-window latency (`ms/win`) and E2E aggregate (`median_agg_tok_s`), never on the bimodal `median_agg_decode_tok_s`.
 
-## Verdict: `PASS` / `KEEP`: Tier-3 qualify passed on GB10, ready for Release Bot `qwen4-nvfp4-gb10` promotion
+## Verdict: `PASS` / `KEEP`: Tier-3 qualify passed on GB10, ready for release `qwen4-nvfp4-gb10` promotion
 
 - **Exact greedy parity, parity-first:** **10,496 / 10,496** token IDs bit-exact vs RC1 (`8,320 / 8,320` Plain at `c=1,4,8,16,32` + zero-slot repeat; `2,176 / 2,176` DFlash2 at `c=1,4,8`). A/A reproducibility at `c=8` is exact on both binaries in both modes. On RC2, DFlash2 output equals Plain output on all 2,176 compared tokens.
 - **Plain: all 5 cells faster, with no overlap between the A runs and the B runs** (min(B) > max(A) for per-stream decode, E2E and ms/win):

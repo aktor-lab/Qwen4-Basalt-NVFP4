@@ -77,7 +77,7 @@ Fix or bisect the DFlash2 solo drafter state after `zero_slot` on `--ple-io dire
 
 ## Method and files
 
-- Host RTX 5090 box (RTX 5090 32 GB, sm_120, driver 610.43.02). Every GPU job was launched with `tools/gpu_run.py run --profile iterate`.
+- Host RTX 5090 box (RTX 5090 32 GB, sm_120, driver 610.43.02). Every GPU job was launched with `the internal benchmark runner run --profile iterate`.
 - `harness/`: `build.sh`, `ptxdiff.py`, `parity.py` (`job_parity.sh`), `sweep.py` + `agg.py` (CAS A/B/A, `job_sweep.sh`), `sweep_st.py` + `agg_st.py` (same-toolchain ABBA, `job_sweep_st.sh`), and `speed_receipt.py`.
 - `speed/` and `speed_st/`: per-arm `receipt.json`, `residency.json`, `command.txt`, `bench-command.txt` and `engine.log.gz`. `speed_summary.json` and `speed_st_summary.json` hold the aggregates.
 - Prefill was not measured, per the owner's policy.

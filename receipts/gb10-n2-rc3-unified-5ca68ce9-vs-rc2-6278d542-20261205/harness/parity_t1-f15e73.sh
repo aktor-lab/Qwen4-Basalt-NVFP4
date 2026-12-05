@@ -2,8 +2,8 @@
 # Internal run (card gb10-rc3-unified-sm121) Tier-1 exact parity on DGX Spark #2 sm_121a.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
-OUT="$HOME/qwen4-work/run"
-CAS="$HOME/qwen4-cas"
+OUT="<work>/qwen4-work/run"
+CAS="<cas>"
 PARENT_BIN="$CAS/f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368/basalt"
 CAND_BIN="$CAS/4cb5553f5e448d67bdc214e92fed6e5d2d6bc9096959cd7051645010126bc955/basalt"
 test -x "$PARENT_BIN"; test -x "$CAND_BIN"

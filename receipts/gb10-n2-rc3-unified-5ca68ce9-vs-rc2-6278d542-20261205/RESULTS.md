@@ -18,7 +18,7 @@
 | B (B1) | `5ca68ce9e168` (RC3 unified) | `4cb5553f5e448d67bdc214e92fed6e5d2d6bc9096959cd7051645010126bc955` | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` | `df2_nvfp4_head_screen=1` |
 
 - Both pre-built CAS binaries were used as-is (no rebuild, zero kernel edits). `cas_toolchain.check_ab_toolchains`: `status: "match"`, `diffs: []`.
-- **CAS repair note:** the B CAS directory on DGX Spark #2 held only `manifest.json` (the `basalt` blob was never copied in). The binary at `~/qwen4-work/wt-rc3-5ca68ce9/bin/basalt` hashes to exactly `4cb5553f…bc955` and was copied into the CAS entry after `sha256sum -c` verification (`out/cas_sha256.txt`).
+- **CAS repair note:** the B CAS directory on DGX Spark #2 held only `manifest.json` (the `basalt` blob was never copied in). The binary at `<work>/qwen4-work/wt-rc3-5ca68ce9/bin/basalt` hashes to exactly `4cb5553f…bc955` and was copied into the CAS entry after `sha256sum -c` verification (`out/cas_sha256.txt`).
 - Each arm ran its own tree's Python serve layer (`wt-6278d542` for A, `wt-rc3-5ca68ce9` for B) since RC3 touches `serve/*.py`; expert profile and bench `.ids` fixtures are byte-identical across trees (md5 verified).
 - Screen activation verified in the shared engine log: B1 loaded "DFlash 2 2-bit head screen + scratch ready (total 594.88 MiB)"; A1/A2 loaded "DFlash 2 head + scratch ready (total 719.18 MiB)" (-124.30 MiB drafter VRAM, matching internal run).
 
@@ -96,7 +96,7 @@ The `iterate` profile's workloads are `code` + `structured`; `code` is the only 
 
 ## Verdict Logic
 
-KEEP requires exact parity AND (c=1 >= +2% OR c=4/c=8 >= +2%) with no other concurrency < -2%. Parity is exact, but c=1 is +0.96% stream / -0.14% E2E, c=4 is -0.64% E2E / -2.22% stream (separated below), and c=8 is +0.05% / -0.11%. Under internal run per-workload gating, `code` c=1 is +3.41% but `code` c=4 is -3.97% stream / -1.40% E2E (both separated below), violating the regression guards. **→ REJECT** for promotion of RC3 as-is. A Neon audit precedes any future promotion claim.
+KEEP requires exact parity AND (c=1 >= +2% OR c=4/c=8 >= +2%) with no other concurrency < -2%. Parity is exact, but c=1 is +0.96% stream / -0.14% E2E, c=4 is -0.64% E2E / -2.22% stream (separated below), and c=8 is +0.05% / -0.11%. Under internal run per-workload gating, `code` c=1 is +3.41% but `code` c=4 is -3.97% stream / -1.40% E2E (both separated below), violating the regression guards. **→ REJECT** for promotion of RC3 as-is. An independent diff audit precedes any future promotion claim.
 
 ## Files
 

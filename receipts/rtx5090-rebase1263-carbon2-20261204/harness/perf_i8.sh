@@ -4,7 +4,7 @@
 # usage: perf_i8.sh <arm> <binary> <spec> <exp> <ple> <kv>   -> JSON {8k_c1_tok_s, 8k_c8_tok_s, 8k_c4_tok_s}
 set -eu
 arm=$1; bin=$2; spec=$3; exp=$4; ple=$5; kv=$6
-cd ~/qwen4-work/lane3-dflash2
+cd <work>/qwen4-work/lane3-dflash2
 export PCACHE=prompt-cache-r1263 SANITY=1
 if [[ ! -s speed/$arm/receipt.json ]]; then
   rm -rf "speed/$arm"

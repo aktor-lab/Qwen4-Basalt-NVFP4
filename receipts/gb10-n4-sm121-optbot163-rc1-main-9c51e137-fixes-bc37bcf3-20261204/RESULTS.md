@@ -21,7 +21,7 @@
 
 ---
 
-## 1. Neon Audit Gate (`4e74c440..bc37bcf3`, 4 commits, 23 files)
+## 1. Independent Diff Audit Gate (`4e74c440..bc37bcf3`, 4 commits, 23 files)
 
 1. **`bc37bcf3` (`#849` — GDN solo/batch output-projection parity):**
    - Exposes `DenseTcLayout dense_tc_layout(...)` in `dense_tc.cu`, `mid_chain_out_exact(type_o, wo)` in `mid_chain.cu`, and `int out` (`4 B`) in `__grid_constant__ struct MP`.
@@ -60,7 +60,7 @@ Built on Grace cores 12–19 (`taskset -c 12-19`, `basalt_build.sh --arch sm_121
 
 ## 3. Parity Gate (`greedy_identity.py --slots` + `fast_gate.py --quality-mode exact --parity-first`)
 
-All runs executed under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard, `0` kills) via `tools/gpu_run.py`.
+All runs executed under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard, `0` kills) via `the internal benchmark runner`.
 
 ### 3a. `greedy_identity.py --slots` (300 tokens/prompt, 900 solo tokens, 24 batch runs = 7,200 batch tokens; wrapper swapped `--batch` -> `--max-running` for RC1 `qwen4exp`)
 

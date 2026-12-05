@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Internal run: matched sm_121a pair on DGX Spark #1 Grace cores 12-19: base d77c9e3c4a vs stacked RC 817913cb (4cec02b5 cherry-picked onto d77c9e3c).
-# Baseline-relative Tier-0 ptxas diff (0 new spills, <=99 KiB static smem), CPU CTest (-L cpu), stage both into ~/qwen4-cas.
+# Baseline-relative Tier-0 ptxas diff (0 new spills, <=99 KiB static smem), CPU CTest (-L cpu), stage both into <cas>.
 set -u
 W=<lab>/build/rc187
 BASE=d77c9e3c4ada6f3f6efa464d5132da921ee582e6
@@ -17,7 +17,7 @@ bld() { side=$1 parent=$2
   rm -rf build-$side && mkdir build-$side
   printf "BASALT_MODELS:STRING=qwen4exp\nBASALT_NVTX:BOOL=ON\nBASALT_BUILD_BENCH:BOOL=OFF\nBUILD_TESTING:BOOL=ON\nCMAKE_CUDA_ARCHITECTURES:STRING=121a-real\n" > build-$side/CMakeCache.txt
   taskset -c 12-19 bash <lab>/tools/basalt_build.sh --src $W/$side --build $W/build-$side --arch sm_121 \
-    --parent-commit $parent --cas-root $HOME/qwen4-cas --target basalt --jobs 8 --force > build_$side.out 2>&1
+    --parent-commit $parent --cas-root <cas> --target basalt --jobs 8 --force > build_$side.out 2>&1
   echo "BUILD_${side}_RC=$?" | tee -a build_status
   ls -la $W/$side/bin/basalt || { echo "NO_BINARY_$side"; exit 2; }
   grep -E "^(CMAKE_CUDA_ARCHITECTURES|BASALT_MODELS)" build-$side/CMakeCache.txt
@@ -34,10 +34,10 @@ for side in base src; do
   tail -4 ctest_$side.out
 done
 for side in base src; do
-  h=$(sha256sum $side/bin/basalt | cut -d" " -f1); mkdir -p $HOME/qwen4-cas/$h
-  [ -f $HOME/qwen4-cas/$h/basalt ] || cp $side/bin/basalt $HOME/qwen4-cas/$h/basalt
-  printf '{"commit":"%s","sm_arch":"sm_121a","host":"DGX Spark #1","item":187,"sha256":"%s"}\n' $(git -C $side rev-parse HEAD) $h > $HOME/qwen4-cas/$h/run.json
-  echo "CAS_$side=$HOME/qwen4-cas/$h/basalt"; sha256sum $HOME/qwen4-cas/$h/basalt
+  h=$(sha256sum $side/bin/basalt | cut -d" " -f1); mkdir -p <cas>/$h
+  [ -f <cas>/$h/basalt ] || cp $side/bin/basalt <cas>/$h/basalt
+  printf '{"commit":"%s","sm_arch":"sm_121a","host":"DGX Spark #1","item":187,"sha256":"%s"}\n' $(git -C $side rev-parse HEAD) $h > <cas>/$h/run.json
+  echo "CAS_$side=<cas>/$h/basalt"; sha256sum <cas>/$h/basalt
 done | tee cas_paths
 cat build_status
 echo BUILD_SCRIPT_DONE

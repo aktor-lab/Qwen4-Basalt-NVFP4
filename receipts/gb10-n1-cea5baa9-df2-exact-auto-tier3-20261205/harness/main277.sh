@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Internal run driver (DGX Spark #1 GB10): parity-first (candidate contract fails fast; RC2 cross-binary recorded) -> cold DF2+Plain ABBA qualify. Resume-safe.
 set -u
-I="$HOME/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
+I="<work>/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
 cd "$I" || exit 2
 mkdir -p "$I/sysstate" "$I/parity"
 nvidia-smi -q -d CLOCK,POWER > "$I/sysstate/stock-clocks-start.txt" 2>&1

@@ -10,7 +10,7 @@
 - **CAS Binary (`sm_120a`):** `2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc` (187,829,416 B; Ubuntu 24.04 / GCC 13.3.0 / CUDA 13.0.2, matching RC1 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`).
 - **Hardware:** NVIDIA RTX PRO 4500 Blackwell (32 GB, `sm_120a`), 100% resident Qwen4-35B-A3B NVFP4 (`--expert-cache 10240 --resident-experts`), DFlash2 (`--spec 8 --dflash2`), `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --max-running 32 --max-context 8704`, `--exp a3b_down_stream_min=65,df2_max_t=40,df2_dcut=1` vs `df2_dcut=0` and RC1 `4e74c440`. Prefill skipped per owner policy.
 
-## 1. Neon Audit Gate & Tier-0 Static Verification
+## 1. Independent Diff Audit Gate & Tier-0 Static Verification
 
 - **Diff scope (`4e74c440..55cecfda`):** 5 host-only C++ files (+212 / -4 lines: `src/program/serve/batch_plan.hpp`, `src/program/serve/batch_round.cpp`, `src/program/serve/session_engine.cpp`, `src/program/serve/state.hpp`, `tests/program/batch_plan_test.cpp`). **0 `.cu` / `.cuh` files touched.**
 - **Distribution-lossless design:** `select_uniform_verify_width()` selects uniform $K^* = \arg\max_K U(\text{bs}, K) / T_{\text{step}}(\text{bs}, \text{bs}\cdot K)$ strictly from calibrated pre-verify draft survival probabilities (`bpolicy->chance_rate`), never from sampled draft tokens or target logits. Default off (`df2_dcut=0` takes the exact original `4e74c440` path).

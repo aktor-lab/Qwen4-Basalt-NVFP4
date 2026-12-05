@@ -9,10 +9,10 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 ## Summary
 
-- **Verdict (PRO 6000 96 GB):** **PASS / KEEP — SUPER-ADDITIVE CHAMPION STACK READY FOR RELEASE BOT PUBLIC PROMOTION.**
+- **Verdict (PRO 6000 96 GB):** **PASS / KEEP — SUPER-ADDITIVE CHAMPION STACK READY FOR PUBLIC PROMOTION.**
   - Stacks all four verified KEEP lines cleanly (0 merge conflicts) atop RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` on private branch `private lab engine@release/qwen4-rc2-unified` (`6278d54247f615a6103b7b917b87d6d173cfa13d`):
     1. `4cec02b5` — Wide `M=16/32/64` Q8_0 MMA LM head (`native_q80_mma_wide_kernel`)
-    2. `11875920` (cherry-pick of `62efa29d`) — Neon-High Strike #1 (`c=1..64` FFN HC-read fusion, parallel shared expert, vectorized `combine4_pdl_kernel` + 39 PDL2 overlaps, async PLE staging, persistent `k_mid<8>`, fused DF2 commit+draft graph)
+    2. `11875920` (cherry-pick of `62efa29d`) — Strike #1 (`c=1..64` FFN HC-read fusion, parallel shared expert, vectorized `combine4_pdl_kernel` + 39 PDL2 overlaps, async PLE staging, persistent `k_mid<8>`, fused DF2 commit+draft graph)
     3. `2dcbcaf6` + `26320e2b` (cherry-pick of `d77c9e3c` + `54714cdb`) — internal run / #192 slot-0 deferred-commit admission & solo `ple_prev` leak fix + CPU CTest
     4. `6278d542` (cherry-pick of `1f760013`) — internal run 16 GB cold Linux `mmap` `MADV_RANDOM` / `advise_cpu` readahead-storm fix
   - **Super-additive speedups across EVERY SINGLE CELL `c=1..64` (11/11 cells positive, 10/11 cells >= `+3.9%`, 8/11 cells >= `+5.1%`, breaking `+10%` and `2,392 tok/s` at `c=64`):**

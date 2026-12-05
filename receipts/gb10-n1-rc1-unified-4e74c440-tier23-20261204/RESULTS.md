@@ -97,7 +97,7 @@ The "decode agg" at c=4 is noisy rep to rep (110–154 tok/s within one arm) bec
 - Swap-out delta was **0 on 6 of 8 arms**. MTP B1 (279 pages ≈ 1.1 MiB) and MTP A2 (62 pages ≈ 0.25 MiB) saw tiny background swap-outs while MemAvailable stayed ≥ 69 GiB. That is kswapd trimming idle pages of other host processes, not engine memory pressure, and it hit one base arm and one RC arm.
 - DGX Spark #1 carried about 4.7 GiB of pre-existing swap from earlier sessions (SwapFree 11.3 of 16.0 GiB).
 
-## 3. Before → after summary for Home Chat / Release Bot
+## 3. Before → after summary for the release notes
 
 `1a4c7f07 → 4e74c440` on GB10 DGX Spark #1, 8K calibrated, E2E aggregate tok/s:
 

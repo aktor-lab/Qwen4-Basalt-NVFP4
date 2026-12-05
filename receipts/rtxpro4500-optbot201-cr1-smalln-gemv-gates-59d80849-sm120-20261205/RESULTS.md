@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>` — exact per-lever screen (`59d80849`, internal run / Optbot internal run)
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>` — exact per-lever screen (`59d80849`, internal run / internal run #201)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -106,7 +106,7 @@ A drift: c1 0.08 %, c4 0.91 %, c8 0.31 %.
 ## Caveats
 
 - This runner did not profile whether `dense_tc_one_kernel<14,16>` actually launched on this model's Q6_K tensors (no nsys). The near-zero spec_0 deltas are consistent with either "fires, no gain" or "rarely hit".
-- No projection or promotion claim is made here. Any promotion or projection quote derived from this receipt needs a separate Neon diff audit first.
+- No projection or promotion claim is made here. Any promotion or projection quote derived from this receipt needs a separate independent diff audit first.
 
 ## Files
 

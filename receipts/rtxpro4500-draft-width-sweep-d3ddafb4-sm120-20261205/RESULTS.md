@@ -48,7 +48,7 @@ conv c1 275.29/289.68.
   across arms without a pattern. Two reps of 200 tokens can't resolve c=8; DF2 drafts little at c=8 anyway
   (`df2_busy_slots=8`). Don't decide c=8 from this receipt.
 - **Next step:** a qualify cold ABBA of `--spec 4` vs `--spec 8` (and s3) at c=1 with more reps and 400 tokens, before
-  any default flip. For the Neon adaptive draft-window controller: the sweet spot on this card is a 3-4 token window
+  any default flip. For the review adaptive draft-window controller: the sweet spot on this card is a 3-4 token window
   (dl ~2.1-2.3 at 7.3-7.9 ms/step).
 
 Note: each arm's `arm_stats.json` `drafter_line` field is wrong. It came from the first match in a basalt engine log that

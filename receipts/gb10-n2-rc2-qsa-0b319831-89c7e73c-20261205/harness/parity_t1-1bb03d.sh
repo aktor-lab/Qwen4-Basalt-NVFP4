@@ -3,8 +3,8 @@
 # modes spec0 / spec8 (bundled BF16 DF2) / default (no flag: no drafting on raw --serve) / dflash2-nvfp4, 19 rows each (7 solo + bgen4 + bgen8 = 4864 tok).
 # Each engine under memguard.sh 2.5/4s/1.0 (inside parity281.py). Lasse (Maxrio9) & Niklas Lenz (Nipale-ai).
 set -uo pipefail
-I=$HOME/qwen4-work/run; H=$I/h; OUT=$I/out/parity; CAS=$HOME/qwen4-cas
-export PATH=$HOME/qwen4-work/run/venv/bin:$PATH
+I=<work>/qwen4-work/run; H=$I/h; OUT=$I/out/parity; CAS=<cas>
+export PATH=<work>/qwen4-work/run/venv/bin:$PATH
 A=$CAS/45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f/basalt
 B=$(cat $I/cand_bin.txt)
 mkdir -p $OUT

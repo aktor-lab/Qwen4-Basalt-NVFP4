@@ -21,7 +21,7 @@
   2. a root cause for the `prose@0` multi-slot divergence;
   3. a plan that removes the c=4/c=8 cost on sm_120a, for example making it opt-in behind `--deterministic-parity`.
 
-  Kernel and root-cause work is routed to Gemini 4 Neon. This receipt makes zero kernel edits.
+  Kernel and root-cause work is routed to an AI code review. This receipt makes zero kernel edits.
 
 ## Setup
 

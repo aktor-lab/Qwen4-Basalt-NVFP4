@@ -81,13 +81,13 @@ Cold bracketed ABBA (`A1_screen0 → B1_screen1 → B2_screen1 → A2_screen0`) 
 | `A2_screen0` | NVFP4 head (`4c32380d`) | 719.18 | 46.495 | 69.701 | 98.43 / 48.39 | 98.64 / 49.28 | 71.67 / 31.84 | 69.51 / 28.91 | 471 / 1,276 (`36.91%`) | 24.948 | 4/4 |
 | `C1_02399f7b_screen1` | 2-bit screen (`02399f7b`, no `tail_lse`) | 594.47 | 46.348 | 69.897 | 99.24 / 48.60 | 100.24 / 49.61 | 71.31 / 31.48 | 69.40 / 28.81 | 474 / 1,401 (`33.83%`) | 24.923 | 4/4 |
 
-- `tools/fast_gate.py --tier 2 --quality-mode exact --parity-first`: **PASS** (`gate_pass.json`: `8k_c1_tok_s` `+3.022%`, `8k_c8_tok_s` `-0.163%`, `spec_0` & `spec_8` `2,816/2,816` exact).
+- `the internal quality gate --tier 2 --quality-mode exact --parity-first`: **PASS** (`gate_pass.json`: `8k_c1_tok_s` `+3.022%`, `8k_c8_tok_s` `-0.163%`, `spec_0` & `spec_8` `2,816/2,816` exact).
 - **0 memguard kills**, 20/20 cells valid across all 5 cold arms (`prompt_tokens` `8,199` / `8,210`).
 
 ## Artifacts
 
 - `tier0_4c32380d_sm121.json`, `dflash2_q4_cuobjdump.txt`, `ctest.log`: `sm_121a` `ptxas`/`cuobjdump` audit and `df2_head_screen_cpu_test` CTest receipt.
 - `parity/{parity_summary.json,spec0_parity.json,spec8_parity.json}`: Exact greedy parity receipts (`5,632/5,632` tokens).
-- `fast_gate_tier1.json`, `gate_pass.json`: `tools/fast_gate.py --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
+- `fast_gate_tier1.json`, `gate_pass.json`: `the internal quality gate --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
 - `abba_summary.json`, `perf_for_gate.json`, `cal_cache.json`, `abba/<arm>/*`: Full 5-arm cold ABBA + `02399f7b` comparison receipts and memory/vmstat telemetry.
 - `harness/`: Exact build, parity, arm runner, and ABBA orchestration scripts.

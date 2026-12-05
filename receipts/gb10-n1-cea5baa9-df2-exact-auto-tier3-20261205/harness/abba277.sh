@@ -5,7 +5,7 @@
 #   sweep 2: DecodeBench-matched short (ctx 128, prose/code/conv, 400 tok, 3 reps) c=4
 # A = RC2 6278d542 (CAS 45dcccab), B = cea5baa9 (CAS c891d264). Each arm: fresh server under guard.py -> memguard.sh 2.5/4s/1.0.
 set -u
-I="$HOME/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"; GUARD="$HOME/qwen4-work/sm121-39/guard.py"
+I="<work>/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"; GUARD="<work>/qwen4-work/sm121-39/guard.py"
 mkdir -p "$I/abba" "$I/sysstate"
 for mode in df2 plain; do
 for leg in a1 b1 b2 a2; do

@@ -11,7 +11,7 @@
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (production NVFP4 DFlash2 path in `dflash2_nvfp4.cpp` / `dflash2_q4.cu`).
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard, **0 kills**). All builds completed on `DGX Spark #2` before timed runs; zero concurrent builds during timing brackets.
 
-## 1. Neon Audit Gate: Diff, `sm_121a` `ptxas`/`cuobjdump`, and CTest
+## 1. Independent Diff Audit Gate: Diff, `sm_121a` `ptxas`/`cuobjdump`, and CTest
 
 Direct inspection of `4e74c440..02399f7b` (`6` files, `+647 / -75` lines: `dflash2_nvfp4.hpp/cpp`, `dflash2_q4.hpp/cu`, `CMakeLists.txt`, `df2_head_screen_cpu_test.cpp`):
 - Cleanly gated behind `--exp df2_nvfp4_head_screen=1` (default `0`).
@@ -78,7 +78,7 @@ Cold bracketed ABBA (`A1_screen0 → B1_screen1 → B2_screen1 → A2_screen0`),
 | `B2_screen1` | 2-bit screen | 594.47 | 46.294 | 69.636 | 99.70 / 48.89 | 100.41 / 49.95 | 72.17 / 32.00 | 70.55 / 29.57 | 473 / 1,401 (`33.76%`) | 2.447 | 4/4 |
 | `A2_screen0` | NVFP4 head | 719.18 | 46.469 | 69.474 | 99.18 / 48.83 | 99.42 / 49.74 | 72.41 / 32.05 | 70.36 / 29.28 | 471 / 1,264 (`37.26%`) | 2.432 | 4/4 |
 
-- `tools/fast_gate.py --tier 2 --quality-mode exact --parity-first`: **PASS** (`gate_pass.json`: `8k_c1_tok_s` `+0.816%`, `8k_c8_tok_s` `+0.148%`, `spec_0` & `spec_8` `2,816/2,816` exact).
+- `the internal quality gate --tier 2 --quality-mode exact --parity-first`: **PASS** (`gate_pass.json`: `8k_c1_tok_s` `+0.816%`, `8k_c8_tok_s` `+0.148%`, `spec_0` & `spec_8` `2,816/2,816` exact).
 - **0 memguard kills**, 16/16 cells valid (`prompt_tokens` within `0.085%–0.22%` of 8,192).
 
 ## 4. Mechanistic Root Cause Analysis (Why `c=1` Window Time Stayed Flat at `24.72 ms`)
@@ -94,6 +94,6 @@ Cutting `c=1` draft-head DRAM traffic from `~288 MB` to `~160.5 MB` saves `~0.45
 
 - `tier0_02399f7b_sm121.json`, `dflash2_q4_cuobjdump.txt`, `ctest.log`: `sm_121a` `ptxas`/`cuobjdump` audit and `df2_head_screen_cpu_test` CTest receipt.
 - `parity/{parity_summary.json,spec0_parity.json,spec8_parity.json}`: Exact greedy parity receipts (`5,632/5,632` tokens).
-- `fast_gate_tier1.json`, `gate_pass.json`: `tools/fast_gate.py --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
+- `fast_gate_tier1.json`, `gate_pass.json`: `the internal quality gate --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
 - `abba_summary.json`, `abba_arm_telemetry.json`, `perf_for_gate.json`, `cal_cache.json`, `abba/<arm>/*`: Full 4-arm cold ABBA receipts, trimmed per-arm `engine.arm.log`, memory/vmstat/memguard logs.
 - `harness/`: Exact build, parity, arm runner, and ABBA orchestration scripts.

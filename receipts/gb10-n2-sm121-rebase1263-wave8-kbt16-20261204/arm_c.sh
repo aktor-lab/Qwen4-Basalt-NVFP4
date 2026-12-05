@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Arm C: calibrated 8K c=1/4/8, reps 3. Order ABBA on df2_max_t=8, then BAAB on df2_max_t=40.
-cd ~/qwen4-work/run
-W=~/qwen4-work; B=$W/wt-base-40b56029; C=$W/wt-cand-6bd4e414
+cd <work>/qwen4-work/run
+W=<work>/qwen4-work; B=$W/wt-base-40b56029; C=$W/wt-cand-6bd4e414
 run() { # name tree label t
   ./venv/bin/python run_bench_arm.py --out-dir arm_c/$1 --tree $2 --engine-label $3 -- --ple-io mapped --exp q80p_2048=1 --exp df2_max_t=$4 > arm_c/$1.out 2>&1
   echo "$1 rc=$? $(date +%T)" >> arm_c/progress.txt

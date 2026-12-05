@@ -3,7 +3,7 @@
 # Internal run: one warmed server session per arm, timed with qwen4 bench/speed_receipt.py (27d722d) --calibrate-prompts.
 # Server flags are the internal runs RTX 5090 box baseline (run_speed_i4.sh); only the timing harness differs.
 set -eu
-cd ~/qwen4-work/lane3-dflash2
+cd <work>/qwen4-work/lane3-dflash2
 exec 8>../wave3/gpu.lock
 flock -x 8
 arm=$1; binary=$2; spec=$3; exp_str=$4; ple=$5; kv=$6
@@ -32,7 +32,7 @@ for i in $(seq 1 120); do
 done
 curl -sf http://127.0.0.1:24982/v1/models >/dev/null
 curl -s http://127.0.0.1:24982/v1/chat/completions -H "Content-Type: application/json" -d "{\"model\":\"RadixArk--Qwen4-35B-A3B-NVFP4\",\"temperature\":0,\"max_tokens\":48,\"messages\":[{\"role\":\"user\",\"content\":\"What is the capital of France? Answer in one short sentence.\"}]}" > "$out/sanity.json" || true
-python3 ~/qwen4-work/screen/speed_receipt.py --base-url http://127.0.0.1:24982/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
+python3 <work>/qwen4-work/screen/speed_receipt.py --base-url http://127.0.0.1:24982/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
   --engine "$binary" --quant nvfp4 --card rtx5090 --drafter "spec${spec}-${exp_str}-${ple}-${kv}" \
   --contexts 8192 --concurrency "${CONC:-1,4,8}" --workloads code,prose,structured --reps 3 --max-tokens 400 \
   --calibrate-prompts --out "$out/receipt.json" > "$out/harness.log" 2>&1

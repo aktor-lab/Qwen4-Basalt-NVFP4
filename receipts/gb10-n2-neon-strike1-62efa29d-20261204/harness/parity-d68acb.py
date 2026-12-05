@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for Neon-High Strike #1 (62efa29d vs RC1 4e74c440).
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for Strike #1 (62efa29d vs RC1 4e74c440).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 Runs every GPU process under memguard.sh (2.5 GiB soft / 4s hold / 1.0 GiB hard):

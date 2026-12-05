@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run (Tier-3 flagship)
+# RTX PRO 6000 Blackwell 96 GB (`sm_120`): A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run (Tier-3 flagship)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

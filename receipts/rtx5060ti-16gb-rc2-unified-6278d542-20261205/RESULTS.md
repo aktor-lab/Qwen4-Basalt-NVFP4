@@ -58,7 +58,7 @@ Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
   - The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent.
   - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay.
   - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free.
-  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate` (jobs `gate`, 172 s, and `bench`, 1,663 s).
+  - Every launch went through `the internal benchmark runner run --gpu RTX 5060 Ti box --profile iterate` (jobs `gate`, 172 s, and `bench`, 1,663 s).
 - **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` (sha256 `ac2ea854…`) and the pinned internal run DFlash2 drafter (`/dflash2`).
 - **S128 recipe (both arms):**
   ```

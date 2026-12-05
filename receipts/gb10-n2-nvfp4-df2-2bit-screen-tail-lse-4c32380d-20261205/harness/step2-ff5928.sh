@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT="$HOME/qwen4-work/run"
-RC1_BIN="$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
-PREV_BIN="$HOME/qwen4-cas/e1278a7463f50c4faa14def199f077f3378c842ffe8e3a011731931d08599a13/basalt"
+OUT="<work>/qwen4-work/run"
+RC1_BIN="<cas>/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
+PREV_BIN="<cas>/e1278a7463f50c4faa14def199f077f3378c842ffe8e3a011731931d08599a13/basalt"
 CAND_DIGEST="$(python3 -c 'import json; print(json.load(open("'"$OUT/tier0_4c32380d_sm121.json"'"))["binary_sha256"])')"
-CAND_BIN="$HOME/qwen4-cas/$CAND_DIGEST/basalt"
+CAND_BIN="<cas>/$CAND_DIGEST/basalt"
 
 echo "RC1_BIN=$RC1_BIN"
 echo "PREV_BIN=$PREV_BIN"

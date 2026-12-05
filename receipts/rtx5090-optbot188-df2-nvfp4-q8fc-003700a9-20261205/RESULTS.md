@@ -13,7 +13,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
     - **`c=8` Summed Stream Decode:** `1,251.84 -> 1,251.08 tok/s` (**`-0.06%`** vs `mean(A)` / **`-0.19%`** vs `max(A1, A2)`, flat within `0.26%` A-spread; `code` `-0.30%`, `structured` `+0.14%`; HTTP E2E `+0.04%`; engine `ms/win` **`-0.40%`**, `40.458 -> 40.295 ms/win`, engine `tps` `+0.37%`, `acc` `70.64% -> 70.80%`, `dl` `2.845 -> 2.841`).
 - **Branch & Commit:** `private lab engine` branch `opt/qwen4-rc1-df2-nvfp4-q8fc-swiglu`, commit `003700a9808bc6c4ab68de58b9018a15d87d3fd3` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `a5fa38dee49598a4565c3a5e3029cd6c36deb98be4b4659af80e0ef6dcda45fa` (Ubuntu 24.04 / GCC 13.3.0 / CUDA 13.0.88, `sm_120a`, native `GLIBC_2.38` execution). Both arm A (`df2_nvfp4_q8_fc=0`) and arm B (`df2_nvfp4_q8_fc=1`) ran on the **exact same binary** (`003700a9`), eliminating any compiler or layout confound.
 
-## 1. Direct Neon C++ Diff & Tier-0 Static Audit (`4e74c440..003700a9`)
+## 1. Direct Independent C++ Diff & Tier-0 Static Audit (`4e74c440..003700a9`)
 
 - **Diff (`5 files, +163/-22`, `0` `.cu`/`.cuh` files modified):**
   - `include/basalt/models/qwen4exp/decode/dflash2_nvfp4_q8.hpp` (new, 43 lines): alignment checks (`rows % 64 == 0`, `K % 128 == 0` matching `wgemm::Format::Q8` `RS=64, CH=128`), exact Q8_0 byte-size math (`34 B / 32 elems`), and `dflash2_nvfp4_small_fmt(bool)`.

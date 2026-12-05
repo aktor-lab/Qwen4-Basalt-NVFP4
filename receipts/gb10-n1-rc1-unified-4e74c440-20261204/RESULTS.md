@@ -32,7 +32,7 @@ Queue item: Internal run, card internal run card, `DGX Spark #1`, 2026-12-04.
 
 On sm_121a, rows decoded together in one batched group are not bit-equal to solo decode. The RTX 5090 (sm_120, internal run) and PRO 6000 (internal run) lanes do show c=4 == c=1. The RC's new batched-parity gate therefore cannot pass on GB10 until the sm_121 batched decode path is made batch-invariant, or the gate's oracle is redefined as c=4 spec0, which passes here.
 
-**Breakthrough:** none. No Tier-2/3 speed numbers were taken, so this is not a `>=+5%` result and not a new GB10 champion. Home Chat and Release Bot should not announce anything for GB10.
+**Breakthrough:** none. No Tier-2/3 speed numbers were taken, so this is not a `>=+5%` result and not a new GB10 champion. The release notes should not announce anything for GB10.
 
 ## Tier-0 (native AArch64 build on DGX Spark #1, cores 12–19, CPU-only)
 
@@ -55,14 +55,14 @@ Parent-relative `ptxas-diff.py` (`tier0/tier0.json`): **PASS**.
 | int8 QSA opt-in | `mov #0xa610 // 42512` → `cudaFuncSetAttribute` in `qsa_prompt_attn.cu.o`, for both `q4_flash` and `q4_moe` `launch_warp` (`tier0/qsa-prompt-0xa610-excerpt.log`) |
 | Architecture | Both binaries are AArch64 ELF (`tier0/file.txt`) |
 
-CAS staging on `gb10-n1:~/qwen4-cas/` (`tier0/cas.sha256`):
+CAS staging on `gb10-n1:<cas>/` (`tier0/cas.sha256`):
 
 | Artifact | SHA-256 | Path |
 |---|---|---|
-| RC `basalt` (4e74c440) | `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d` | `gb10-n1:~/qwen4-cas/481a9b54…/basalt` |
-| `tier0.json` | `ac088c7206b1173a6c64a8280033aed021c17b1dc1517a1a6ec0a84475d8afad` | `gb10-n1:~/qwen4-cas/481a9b54…/tier0.json` |
-| RC `dec_moe_parity` | `90cc759d42be3ad99f48dbee1d90ef85646582f05e65f8af3cb81d019271924d` | `gb10-n1:~/qwen4-cas/90cc759d…/dec_moe_parity` |
-| Base `basalt` (1a4c7f07) | `7db2b468216bb9279a8de46dd8135465fd10a4e78fb70b73dc11355e6c27b951` | `gb10-n1:~/qwen4-cas/7db2b468…/basalt` |
+| RC `basalt` (4e74c440) | `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d` | `gb10-n1:<cas>/481a9b54…/basalt` |
+| `tier0.json` | `ac088c7206b1173a6c64a8280033aed021c17b1dc1517a1a6ec0a84475d8afad` | `gb10-n1:<cas>/481a9b54…/tier0.json` |
+| RC `dec_moe_parity` | `90cc759d42be3ad99f48dbee1d90ef85646582f05e65f8af3cb81d019271924d` | `gb10-n1:<cas>/90cc759d…/dec_moe_parity` |
+| Base `basalt` (1a4c7f07) | `7db2b468216bb9279a8de46dd8135465fd10a4e78fb70b73dc11355e6c27b951` | `gb10-n1:<cas>/7db2b468…/basalt` |
 
 ## Tier-1 (DGX Spark #1 GB10, every GPU run under `memguard.sh` 2.5 GiB / 4 s / 1.0 GiB via `guard.py`)
 

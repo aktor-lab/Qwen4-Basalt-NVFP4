@@ -15,7 +15,7 @@ as the low-memory fallback, because it frees about 19.5 GiB of MemAvailable.
   --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`. DFlash2 = `--spec 8 --dflash2`, Plain = `--spec 0`.
 - Cold palindromic ABBA, A1 B1 C1 C2 B2 A2, per mode. Each leg is a fresh server. `bench/speed_receipt.py --profile iterate` at calibrated 8K
   (cal-cache hit for all 4 workloads), c=1,4,8, reps=2, 200 tok, temperature 0, prefill skipped. Every leg ran under memguard 2.5 GiB / 4 s / 1.0 GiB,
-  with no competing CPU builds and no foreign GPU apps (checked before each leg). Run through `tools/gpu_run.py`.
+  with no competing CPU builds and no foreign GPU apps (checked before each leg). Run through `the internal benchmark runner`.
 
 ## Exact greedy parity (fast_gate Tier-1 `--quality-mode exact --parity-first`): PASS
 - spec0: mapped 1,920/1,920 and ram 1,920/1,920 vs direct (c=1 x3 prompts, c=4 BGEN, c=8 BGEN; 128 tok/stream)

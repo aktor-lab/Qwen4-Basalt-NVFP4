@@ -2,7 +2,7 @@
 """Long-context retrieval check + concurrent soak for any OpenAI-compatible Qwen4 server (stdlib only).
 
 Release-gate extra (fleet/VELOCITY_PROTOCOL.md "Periodic Long-Context Soak", inference-optimisation methodology
-"Long context"): run before Release Bot promotion of a stacked RC, on the candidate and on its public control.
+"Long context"): run before release promotion of a stacked RC, on the candidate and on its public control.
 Run it on a GPU host against a server you launched (it never starts engines and never runs on CPU host).
 
   retrieval  Solo requests. For each context length L and each of --docs documents: a unique seeded filler document

@@ -3,9 +3,9 @@
 # Internal run phase 4: cross-check with the internal runs fixed-prompt harness (bench_exact.py via run_speed_i4.sh: exact 8192
 # prompt tokens, same texts every run, so draft acceptance does not change between runs). Same server flags.
 # Run because the speed_receipt.py c=8 decode metric at df2_max_t=40 put the candidate ~2% under the control mean.
-. ~/qwen4-work/screen/lib_i26.sh; echo $$ > driver.pgid
+. <work>/qwen4-work/screen/lib_i26.sh; echo $$ > driver.pgid
 bx() {  # bx <tag> <binary> <src> <exp>
-  ( cd ~/qwen4-work/lane3-dflash2; export PCACHE=prompt-cache-r1263 SANITY=1 SRC=$3
+  ( cd <work>/qwen4-work/lane3-dflash2; export PCACHE=prompt-cache-r1263 SANITY=1 SRC=$3
     [[ -s speed/i26x-$1/receipt.json ]] || { rm -rf speed/i26x-$1; ./run_speed_i4.sh i26x-$1 $2 8 "$4" direct int8 16384 8 8192 1,4,8 code,prose,structured 3 400 >/dev/null 2>speed-i26x-$1.err; }
     python3 - speed/i26x-$1/receipt.json $1 <<"PY"
 import json,sys,statistics as s

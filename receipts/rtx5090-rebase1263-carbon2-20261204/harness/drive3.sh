@@ -2,7 +2,7 @@
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 # Internal run phase 3: --ple-io ram WHILE arm, ple-io controls with the new flags off, WHILE-only / gather-only split,
 # the DDTree one-line-fix diagnostic binary (not the gated artifact), repeats, closing champion controls.
-. ~/qwen4-work/screen/lib_i8.sh
+. <work>/qwen4-work/screen/lib_i8.sh
 until grep -q PHASE2DONE drv2.log; do sleep 5; done
 echo $$ > driver.pgid
 X="df2_solo_policy=0"; W="df2_while_rounds=8,ple_gpu_gather=1"; T="df2_tree_nodes=12,df2_tree_min_p=0.04"

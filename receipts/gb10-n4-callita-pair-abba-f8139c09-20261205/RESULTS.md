@@ -31,7 +31,7 @@
 | Flags Explicitly Kept OFF | `fp4_head_evict=0` (rejected on RTX 5090 internal run), `df2_reorder_sel=0`, `df2_graph_upload=0` |
 | Model & Drafter | `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`, `--expert-cache 10240`, `qwen4exp-40x256.prof` |
 
-## 2. Neon Audit Gate & Tier-0 `sm_121a` Resource Audit (`tier0_diff.json`)
+## 2. Independent Diff Audit Gate & Tier-0 `sm_121a` Resource Audit (`tier0_diff.json`)
 
 - **CUDA/C++ Diff Audit (`4e74c440..f8139c09`, 4 files, `+139 / -22`):**
   - `q80p_center_seed=1` (`src/models/qwen4exp/kernels/q80_vhead.cu`): adds `unsigned long long best[8]` to `VScratch` (dynamically sized via `q80p_vhead_scratch_bytes()`), tracks per-warp/per-block max finite center score `cs` via IEEE-754 order-preserving `f32_to_ordered(cs)` packed with `row_id` into `atomicMax(&vs->best[tid], key)`, evaluates one exact `row_dot_one<B>` on the winning center row in the last block, and raises `vs->thr[c] = fmaxf(vs->thr[c], cl - eps)` (`eps = max(1e-4, |cl|*1e-5)`). Mathematically lossless for `keep == 1` (true greedy argmax always has exact logit `>= cl > vs->thr[c]`).

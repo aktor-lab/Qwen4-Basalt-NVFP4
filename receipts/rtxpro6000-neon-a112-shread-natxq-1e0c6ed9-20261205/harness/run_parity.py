@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run: Neon A112 reclaim resident sh_read + nat_xq exact greedy parity on RTX PRO 6000 (sm_120).
+"""Internal run: A112 reclaim resident sh_read + nat_xq exact greedy parity on RTX PRO 6000 (sm_120).
 Candidate: 1e0c6ed9100f2d01fe9c7ff95981c249fabb184e (CAS 78711898...)
 Baseline  RC1: 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc (CAS 72cc3331...)
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).

@@ -4,7 +4,7 @@
 **Date:** 2026-12-04  
 **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, driver `580.178.04`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
 **Queue Card:** internal run card  
-**Verdict:** **KEEP — Tier-3 PASS (CROSSES >= +5% BREAKTHROUGH BAR; READY FOR RELEASE BOT PUBLIC PROMOTION)**
+**Verdict:** **KEEP — Tier-3 PASS (CROSSES >= +5% BREAKTHROUGH BAR; READY FOR PUBLIC PROMOTION)**
 
 ## Headline Summary
 
@@ -77,4 +77,4 @@ Measured strictly over full-overlap decode windows using direct BGEN simultaneou
 
 ## 3. Conclusion
 
-`4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`native_q80_mma_wide_kernel`) passes Tier-3 flagship qualification on RTX PRO 6000 Blackwell (96 GB, official #1263 pack) with **100% exact greedy parity (10,880/10,880)**, **zero regression on protected `c=1..8`**, **zero VRAM increase**, and **+5.72% to +7.56% decode speedup across `c=32..64`** (breaking **2,267 tok/s** plain and **2,299 tok/s** DFlash2 at 8K `c=64`). Cleared for Release Bot public promotion.
+`4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`native_q80_mma_wide_kernel`) passes Tier-3 flagship qualification on RTX PRO 6000 Blackwell (96 GB, official #1263 pack) with **100% exact greedy parity (10,880/10,880)**, **zero regression on protected `c=1..8`**, **zero VRAM increase**, and **+5.72% to +7.56% decode speedup across `c=32..64`** (breaking **2,267 tok/s** plain and **2,299 tok/s** DFlash2 at 8K `c=64`). Cleared for public promotion.

@@ -46,7 +46,7 @@ The A legs are tight (A1/A2 differ by 0.3%), and so are the B legs (0.8%). Per t
 | Y4 | main / bundled / default (DF2) | 777.4 | 464.6 | 1,032.0 | 419.9 | 68.5 / 96.0 / 65.4 | 1.91 / 6.52 / 1.55 | 2.31 / 7.26 / 2.01 | 7.034 |
 | **Y ABBA Δ** | RC2-df2nvfp4 (901.5) vs main (789.2) | **+14.2%** | +19.6% | **+15.2%** | +5.4% | | | | **−12.0%** |
 
-- **Where RC2's win comes from:** on structured output both engines keep about 7.3 tokens per window, but an RC2 window costs **6.15 ms** against main's **7.0 ms**. That 12% per-window gain comes from the RC2 stack (graphed NVFP4 DFlash2 + wide Q8_0 head + Neon-High). On conv and prose, RC2's graphed DF2 drafts deeper (dl about 4.5 vs 2.0). It accepts a lower share (about 40% vs 70%) but still yields more tokens per window (2.8–3.2 vs 2.3–2.4).
+- **Where RC2's win comes from:** on structured output both engines keep about 7.3 tokens per window, but an RC2 window costs **6.15 ms** against main's **7.0 ms**. That 12% per-window gain comes from the RC2 stack (graphed NVFP4 DFlash2 + wide Q8_0 head + the reviewed kernel work). On conv and prose, RC2's graphed DF2 drafts deeper (dl about 4.5 vs 2.0). It accepts a lower share (about 40% vs 70%) but still yields more tokens per window (2.8–3.2 vs 2.3–2.4).
 - **External vs bundled drafter on RC2:** pinned + ext DF2 averaged 889.6 tok/s (X1/X4) and bundled + `dflash2-nvfp4` averaged 901.5 (Y2/Y3), a gap of −1.3%. Struct is 1,188.0 vs 1,197.5. The same drafter weights give the same acceptance on struct (91.6–92.4%).
 - The X/Y harness keeps the engine warm across the three fixtures within a leg, so its absolute values are not interchangeable with the community rows. Compare legs only within one harness.
 
@@ -89,4 +89,4 @@ The divergence on `main` itself is informational: upstream says its DF2 path mat
 - `out/parity/<leg>/{rows.json,cmd.json,engine.log}`, `out/parity/parity_summary.json`, `out/parity/parity_pairs.json`.
 - `out/host_env.txt`, `out/binaries.sha256`, `out/packs.sha256`, `out/ext_df2.sha256check`.
 - `harness/run-2a16d9.sh`, `harness/parity-5d9b16.py`, `harness/summarize-39cc1e.py`.
-- GPU jobs (`tools/gpu_run.py`): `community1-abba-r2` (COMPLETED, 613 s) and `community1-y-legs-r2` (COMPLETED, 145 s). The first attempts, `community1-abba` (missing expert profile) and `community1-y-legs` (SIGPIPE in the host-record step), measured nothing and were discarded.
+- GPU jobs (`the internal benchmark runner`): `community1-abba-r2` (COMPLETED, 613 s) and `community1-y-legs-r2` (COMPLETED, 145 s). The first attempts, `community1-abba` (missing expert profile) and `community1-y-legs` (SIGPIPE in the host-record step), measured nothing and were discarded.

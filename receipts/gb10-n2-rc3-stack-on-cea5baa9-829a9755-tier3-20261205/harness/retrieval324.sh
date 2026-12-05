@@ -3,7 +3,7 @@
 # 136,512 tokens at "128K" > the 132,096 window -> HTTP 400). Order reversed B -> A to check the first pass's A-vs-B prefill gap.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -uo pipefail
-I=$HOME/qwen4-work/run; OUT=$I/out/longsoak/retrieval_rerun
+I=<work>/qwen4-work/run; OUT=$I/out/longsoak/retrieval_rerun
 export PATH=$HOME/venv-fitq/bin:$PATH
 mkdir -p $OUT
 for s in B A; do

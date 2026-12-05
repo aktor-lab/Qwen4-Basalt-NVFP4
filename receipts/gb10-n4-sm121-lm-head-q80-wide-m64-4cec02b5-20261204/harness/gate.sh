@@ -2,7 +2,7 @@
 # Internal run Tier-1 exact parity gate (spec=0 and DFlash2) via fast_gate.py --parity-first.
 I=$HOME/run; cd $I
 P="bash $I/h/guarded.sh"
-python3 tools/fast_gate.py --candidate 4cec02b51f78600f31088c925dfa4a4ed8fbbda9 --track basalt --arch sm_121 --tier 1 \
+the internal quality gate --candidate 4cec02b51f78600f31088c925dfa4a4ed8fbbda9 --track basalt --arch sm_121 --tier 1 \
   --parity-first --quality-mode exact --timeout 5400 \
   --parity-cmd-spec0 "$P parity-spec0 $I/venv/bin/python $I/h/parity153.py spec0" \
   --parity-cmd-spec8 "$P parity-df2 $I/venv/bin/python $I/h/parity153.py df2" \

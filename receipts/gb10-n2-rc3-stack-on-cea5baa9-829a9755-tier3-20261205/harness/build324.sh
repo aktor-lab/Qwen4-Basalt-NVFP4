@@ -4,7 +4,7 @@
 # CAS staging, Tier-0 per-kernel ptxas delta (0 new spills), standalone CPU test of df2_round_rows (no GPU tests).
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -uo pipefail
-I=$HOME/qwen4-work/run; Q=$I/q/tools; CAS=$HOME/qwen4-cas; OUT=$I/out
+I=<work>/qwen4-work/run; Q=$I/q/tools; CAS=<cas>; OUT=$I/out
 mkdir -p $OUT
 git -C $I/src log --format='%H %an %s' -3 > $OUT/git_log.txt
 git -C $I/src diff --stat cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72 HEAD > $OUT/diff_stat_vs_cea5baa9.txt

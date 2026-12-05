@@ -2,7 +2,7 @@
 # arm.sh <name> <A|B>   (A = RC1 4e74c440, B = candidate 849ba39e). DFlash2 card, 8K calibrated, c=1,8,16,32,64, decode-only. No prefill sweeps.
 set -u
 R=<lab>/ob113
-DF=$HOME/qwen4-work/models/RadixArk--Qwen4-35B-A3B-Dflash2
+DF=<models>/RadixArk--Qwen4-35B-A3B-Dflash2
 name=$1; side=$2
 if [ "$side" = A ]; then wt=<lab>/build/run-rc1/src; lab=basalt-4e74c440; else wt=<lab>/build/run-rp/src; lab=basalt-849ba39e; fi
 EXP="a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40"
@@ -11,7 +11,7 @@ mkdir -p $R/$name && cd $R/$name || exit 2
 sha256sum $wt/bin/basalt > engine.sha256
 grep -E '^(Swap|MemAvail)' /proc/meminfo > meminfo_before; grep -E '^pswp' /proc/vmstat > vmstat_before
 date -Is > started_at
-$HOME/.venvs/sgbench/bin/python $HOME/qwen4-work/sm121-39/guard.py $name \
+$HOME/.venvs/sgbench/bin/python <work>/qwen4-work/sm121-39/guard.py $name \
   $HOME/.venvs/sgbench/bin/python $R/run_arm.py --out-dir $R/$name --engine-bin $wt/bin/basalt --serve-dir $wt \
   --engine-label $lab --drafter-label dflash2 --contexts 8192 --concurrency 1,8,16,32,64 --max-context 8848 \
   --max-running 64 --reps 1 -- $FLAGS

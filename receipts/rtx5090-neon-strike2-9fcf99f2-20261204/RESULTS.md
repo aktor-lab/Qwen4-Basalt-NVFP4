@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon-High Strike #2 High-Concurrency (`c=8..64`) Fusion Stack, Sync/Graph Collapse, DFlash2 `c>=8` Crossover & 32 GB Elastic-KV Expert-Residency Floor (`9fcf99f2` vs RC1 `4e74c440`) — internal run
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): Strike #2 High-Concurrency (`c=8..64`) Fusion Stack, Sync/Graph Collapse, DFlash2 `c>=8` Crossover & 32 GB Elastic-KV Expert-Residency Floor (`9fcf99f2` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

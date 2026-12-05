@@ -330,7 +330,7 @@ The PRO 6000 (internal run) and the 5090 agree on the top-three kernels, so card
 
 `private recipe repo` → `receipts/rtx5090-rc1-high-conc-profile-20261204/`:
 - `speed/sweep_summary.json` plus `speed/<leg>/` (receipts, server and engine logs, `board.csv`, cells)
-- `nsys/perwin_summary.json` plus `nsys/<cell>/c*_summary.json` and `*_summary_kernels.csv` (all kernels), plus `nsys_rep.sha256` (raw `.nsys-rep`, 115 MB, kept at `rtx5090:~/qwen4-work/profile/nsys/`)
+- `nsys/perwin_summary.json` plus `nsys/<cell>/c*_summary.json` and `*_summary_kernels.csv` (all kernels), plus `nsys_rep.sha256` (raw `.nsys-rep`, 115 MB, kept at `rtx5090:<work>/qwen4-work/profile/nsys/`)
 - `ncu/` (permission probe), `sass/` (resource usage), `harness/` (`leg.sh`, `prof.sh`, `load.py`, `nsys_analyze.py`, `perwin.py`, `sweep_agg.py`, `ncu_probe.sh`)
 - `binary.sha256`
 

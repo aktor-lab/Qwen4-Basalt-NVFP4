@@ -7,7 +7,7 @@ Upstream credit: **CallitaCrushes/blackwell-builder-lab (MIT License, 2026)** fo
 
 ## Why
 
-Release Bot rejected 5f2dc4b1 (internal run) because it sits on RC2 6278d542 and lacks what public `qwen4-nvfp4-gb10` now carries:
+Release rejected 5f2dc4b1 (internal run) because it sits on RC2 6278d542 and lacks what public `qwen4-nvfp4-gb10` now carries:
 d72817f5 (dense_tc + mid_chain reduction order aligned across SM counts; c=8 exactness fix), 801d80df (bundled DF2 default on one-card
 servers) and cea5baa9 (test include). RC2-based numbers do not carry over, so the stack was rebased and re-qualified against public cea5baa9.
 
@@ -99,7 +99,7 @@ or below ("below") both A legs.
 DF2 gains hold on the new base: c=1 +3.4..+6.3% stream (+2.6..+4.3% E2E), c=8 +3.3..+4.6% stream (+2.0..+2.8% E2E), all separated.
 c=4 runs from +0.5% (conv) to +9.0% (prose) stream.
 Plain stream is flat (±0.4%). Plain E2E aggregate shows a small, consistent separated −0.2..−0.9% at every c, well inside the 2% gate.
-The cause is not identified (both cherry-picked changes target the DF2 verify path); flagged for the Neon diff audit, not a blocker.
+The cause is not identified (both cherry-picked changes target the DF2 verify path); flagged for the independent diff audit, not a blocker.
 Internal run saw Plain within ±0.41% for the same delta on RC2.
 
 ## Release-gate extras (`harness/longctx_soak.py`, new; one server per arm)

@@ -43,7 +43,7 @@ if has parity; then
   for g in B-df2-exp B-default-exp; do
     python3 $FG --candidate cea5baa9-$g --track basalt --arch sm_120 --tier 1 --quality-mode exact --parity-first \
       --parity-cmd-spec0 "cat $W/parity/gate_ref_spec0.json" --parity-cmd-spec8 "cat $W/parity/gate_$g.json" \
-      --parent-binary $(dirname $PBIN) --candidate-binary $(dirname $CBIN) --cas-root $HOME/.cache/qwen4-cas \
+      --parent-binary $(dirname $PBIN) --candidate-binary $(dirname $CBIN) --cas-root <cas> \
       --out $W/fast_gate_tier1_$g.json > $W/fast_gate_tier1_$g.log 2>&1
     echo "TIER1 $g rc=$?"; tail -2 $W/fast_gate_tier1_$g.log
   done
@@ -65,7 +65,7 @@ if has abba; then
   python3 $FG --candidate cea5baa9 --track basalt --arch sm_120 --tier 2 --quality-mode exact --parity-first \
     --parity-cmd-spec0 "cat $W/parity/gate_ref_spec0.json" --parity-cmd-spec8 "cat $W/parity/gate_B-df2-exp.json" \
     --perf-cmd "cat $W/perf_for_gate.json" --champion-c1 $c1 --champion-c8 $c8 --max-regression-pct 1.0 --timeout 120 \
-    --parent-binary $(dirname $PBIN) --candidate-binary $(dirname $CBIN) --cas-root $HOME/.cache/qwen4-cas \
+    --parent-binary $(dirname $PBIN) --candidate-binary $(dirname $CBIN) --cas-root <cas> \
     --out $W/fast_gate_tier2.json > $W/fast_gate_tier2.log 2>&1
   echo "TIER2 rc=$?"; tail -3 $W/fast_gate_tier2.log
 fi

@@ -29,10 +29,10 @@ but on sm_121a (CUDA 13.0.88) ptxas now spills the `<false>` (non-q80p) path, wh
 Per the internal run lane rules (no kernel edits on this item), the run stopped after Tier-0: no fast_gate, parity or ABBA ran, and no GPU time was spent.
 RC2 6278d542 was not built because the gate failed before that step.
 
-## Follow-up (needs a kernel change, i.e. a new optbot item)
+## Follow-up (needs a kernel change, i.e. a new internal run)
 
 Make `q4df2_screen_top16_kernel` spill-free on **both** sm_120a and sm_121a. One option is to select double- vs single-buffered Q80Row64
 per `PLANES` template / `__CUDA_ARCH__`. Re-gate Tier-0 on both arches before any GB10 ABBA. The internal run GB10 result
-(+3.02% c=1, flat c=8, -124 MiB drafter on 4c32380d) has **not** been re-validated on RC2. Any merge or promotion claim also needs a later Neon diff audit.
+(+3.02% c=1, flat c=8, -124 MiB drafter on 4c32380d) has **not** been re-validated on RC2. Any merge or promotion claim also needs a later independent diff audit.
 
 Files: `tier0_c05ea5b2_sm121.json`, `ptxas_q4df2_screen_sm121a.txt`, `harness/build_both.sh`.

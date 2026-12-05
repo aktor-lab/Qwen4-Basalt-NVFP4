@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Gate Results
 
-### 1. Tier-0 Static Resources & Direct Neon CUDA Diff Audit
+### 1. Tier-0 Static Resources & Direct Independent CUDA Diff Audit
 - **Changed files (`4e74c440..1e0c6ed9`):** `native_moe.hpp` (`+4/-2`), `record_layer.cpp` (`+10/-2`), `record_moe.cpp` (`+2/-2`), `native_moe.cu` (`+15/-13`).
 - **Sole modified CUDA unit:** `src/models/qwen4exp/kernels/native_moe.cu`.
   - Moves `__device__ __forceinline__ float sh_mul(float a, float b)` (`asm("mul.rn.f32 %0, %1, %2;")`) so `combine()` applies `sh_gate[tk]` as an unfused IEEE product, preventing FMA contraction into `sum`.

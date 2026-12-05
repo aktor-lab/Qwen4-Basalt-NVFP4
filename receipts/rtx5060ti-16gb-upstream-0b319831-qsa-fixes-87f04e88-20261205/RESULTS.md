@@ -30,7 +30,7 @@ Queue item: Internal run. The card is internal run card (`tier_class: exact`, `R
 | Champion (R) | `6278d54247f615a6103b7b917b87d6d173cfa13d` (Unified RC2, 16 GB champion, internal run) | `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f` |
 
 - **No builds and no kernel edits.**
-  - A and B are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:~/.cache/qwen4-cas/`. They were streamed to RTX 5060 Ti box through the jump host and their SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`). Their manifests are in `tier1_parity/cas-manifest-*.json`.
+  - A and B are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:<cas>/`. They were streamed to RTX 5060 Ti box through the jump host and their SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`). Their manifests are in `tier1_parity/cas-manifest-*.json`.
   - R is the same `a47d58bb` binary used in internal run.
 - **Toolchain check:** the CAS manifests predate the internal run `toolchain` block, so `fast_gate` and `gpu_run` report the check as `status: unknown` (not refused). The match is established by internal run, which built `44a9f3cb` with the candidate's exact toolchain.
   - The champion `a47d58bb` was built in a different (RTX PRO 6000 box) toolchain. The candidate-vs-champion comparison is therefore the champion as shipped, not a kernel-level A/B.
@@ -48,7 +48,7 @@ Queue item: Internal run. The card is internal run card (`tier_class: exact`, `R
   ```
   - Gate 1 adds `--deterministic-parity`.
   - The bench uses `--spec 8 --dflash2 /dflash2` with `host_moe_plan=0` (device tail).
-- **Orchestration:** every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate`:
+- **Orchestration:** every launch went through `the internal benchmark runner run --gpu RTX 5060 Ti box --profile iterate`:
 
   | Job | Duration |
   |---|---:|

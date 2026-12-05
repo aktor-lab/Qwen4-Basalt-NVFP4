@@ -34,7 +34,7 @@ Combined exact token stream per mode = `c=1` 5-prompt sequence with zero-slot re
 - `spec_0` (`d77c9e3c4a` vs clean `4e74c440` reference): **3,456 / 3,456 BIT-EXACT** (zero-slot repeat PASS).
 - `spec_8` DFlash2 (`d77c9e3c4a` vs clean `4e74c440` reference): **3,456 / 3,456 BIT-EXACT** (zero-slot repeat PASS).
 - Cross-mode `d77c9e3c4a` `spec_8` vs `d77c9e3c4a` `spec_0`: **3,456 / 3,456 BIT-EXACT**.
-- `tools/fast_gate.py --quality-mode exact --parity-first`: **Tier 1 PASS**, **Tier 2 PASS** (`gate_pass.json`).
+- `the internal quality gate --quality-mode exact --parity-first`: **Tier 1 PASS**, **Tier 2 PASS** (`gate_pass.json`).
 
 *(Note: A pre-existing GB10 `row 0` vs `row 7` / admission-order batched non-invariance between `c8_forward` slot 0 and `c8_reversed` slot 7 at token 9 is identical across clean cold `4e74c440` and `d77c9e3c4a` and unrelated to the slot-0 deferred-commit bug.)*
 
@@ -70,6 +70,6 @@ Cold bracketed ABBA (`A1 = 4e74c440`, `B1 = d77c9e3c`, `B2 = d77c9e3c`, `A2 = 4e
 - `tier0_d77c9e3c_sm121.json`: Tier-0 ptxas resource comparison vs `4e74c440`.
 - `ctest.log`: CTest output (`5/5` passed including `qwen4_slot_reset_test`).
 - `parity/parity_summary.json`, `parity/spec0_parity.json`, `parity/spec8_parity.json`: Exact greedy token-ID parity & live slot-0 bug/fix receipts.
-- `fast_gate_tier1.json`, `gate_pass.json`: `tools/fast_gate.py --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
+- `fast_gate_tier1.json`, `gate_pass.json`: `the internal quality gate --quality-mode exact --parity-first` Tier-1 & Tier-2 PASS receipts.
 - `abba_summary.json`, `abba/<arm>/{receipt.json,mem_stats.json,engine.sha256,launch.json,memguard.log,before/after.meminfo,before/after.vmstat}`: Cold ABBA `speed_receipt.py --profile iterate` receipts.
 - `harness/`: Exact scripts used for parity and ABBA runs.

@@ -84,7 +84,7 @@ At `c=8`, `df2_busy_slots=8` turns drafting off by design, so drafts are `0/0`. 
 
 The A arms reproduce internal run's RC2 B arms (same binary family, nonce and calibrated prompts): 8K DFlash2 `c=4` per-stream `48.05` vs `47.59`, and `c=8` `30.34` vs `30.33`.
 
-## 4. Release Bot implication
+## 4. Release implication
 
 - `736b4dec` is a safe default for `qwen4-nvfp4-gb10`: bit-exact, host-only, no regressions, and small separated gains at `c=4` (short E2E `+1.91%`, 8K ms/win `+1.34%`).
 - **Do not claim the `>= +5%` breakthrough for the GB10 release contract** (`--max-running 8`, `df2_busy_slots=8`). Tier-3 measured `+1.91%` short `c=4` E2E and `+0.57%` 8K `c=4` E2E. The `+5.46%` figure is a DGX Spark #2 Tier-2 result under `--max-running 32` and the default `df2_busy_slots`.

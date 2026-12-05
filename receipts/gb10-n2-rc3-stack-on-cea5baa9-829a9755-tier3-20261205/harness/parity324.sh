@@ -2,10 +2,10 @@
 # Internal run exact parity on DGX Spark #6 (GB10 sm_121a): B = RC3 GB10 stack 829a9755 (rebased on public cea5baa9) vs A = public cea5baa9.
 # Modes spec0 (Plain) / spec8 (bundled DF2) / df2rel (--spec 8 --dflash2 RadixArk BF16) / df2nvfp4 / default (auto-DF2 path, 801d80df);
 # 19 rows each (7 solo c=1 + bgen4 c=4 + bgen8 c=8 exactness probe = 4864 tok). Engines under memguard.sh 2.5/4s/1.0.
-# Then tools/fast_gate.py --quality-mode exact --parity-first. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
+# Then the internal quality gate --quality-mode exact --parity-first. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -uo pipefail
-I=$HOME/qwen4-work/run; H=$I/h; OUT=$I/out/parity; CAS=$HOME/qwen4-cas
-export PATH=$HOME/qwen4-work/run/venv/bin:$PATH
+I=<work>/qwen4-work/run; H=$I/h; OUT=$I/out/parity; CAS=<cas>
+export PATH=<work>/qwen4-work/run/venv/bin:$PATH
 A=$(cat $I/binA.txt); B=$(cat $I/binB.txt)
 mkdir -p $OUT
 nvidia-smi --query-gpu=name,clocks.sm,clocks.max.sm,power.draw,temperature.gpu --format=csv > $OUT/gpu_preflight.csv 2>&1

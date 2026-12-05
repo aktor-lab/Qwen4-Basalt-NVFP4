@@ -3,12 +3,12 @@
 # Zero builds, zero code changes: single 4e74c440 CAS binary. Every engine wrapped in memguard.sh 2.5/4s/1.0.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -uo pipefail
-W=$HOME/qwen4-work/run
-BIN=$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt
-PY=$HOME/qwen4-work/run/venv/bin/python
+W=<work>/qwen4-work/run
+BIN=<cas>/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt
+PY=<work>/qwen4-work/run/venv/bin/python
 cd "$W"
 echo "481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d  $BIN" | sha256sum -c - || exit 3
-[ -f cal_cache.json ] || cp "$HOME/qwen4-work/run/cal_cache.json" cal_cache.json
+[ -f cal_cache.json ] || cp "<work>/qwen4-work/run/cal_cache.json" cal_cache.json
 
 echo "=== PHASE 1: exact greedy parity (A/B1/B2/B3, c=4/8/16, spec0+spec8)"
 python3 parity-0cd706.py --bin "$BIN" --out-dir "$W/parity" 2>&1 | tee parity.log

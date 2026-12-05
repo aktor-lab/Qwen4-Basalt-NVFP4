@@ -1,6 +1,6 @@
 """Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai). Internal run perf summary (speed_receipt.py receipts)."""
 import json, glob, os, statistics as s
-os.chdir(os.path.expanduser("~/qwen4-work/lane3-dflash2"))
+os.chdir(os.path.expanduser("<work>/qwen4-work/lane3-dflash2"))
 rows = {}
 for d in sorted(glob.glob("speed/i26-*/receipt.json"), key=os.path.getmtime):
     r = json.load(open(d)); a = d.split("/")[1][4:]; o = {}
@@ -16,4 +16,4 @@ for d in sorted(glob.glob("speed/i26-*/receipt.json"), key=os.path.getmtime):
     o["prompt_tokens"] = sorted({x["median_prompt_tokens"] for x in r["cells"]}); o["all_valid"] = all(x["valid"] for x in r["cells"])
     o["peak_vram_mib"] = r["peak_vram_mib"]; o["timestamp"] = r["timestamp"]; o["drafter"] = r["drafter"]; o["engine"] = r["engine"]; rows[a] = o
     print(f"{a:22s} " + " ".join(f"c{c} dec {o[f'c{c}_decode']:7.2f} e2e {o[f'c{c}_e2e']:7.2f}" for c in (1, 4, 8) if f"c{c}_decode" in o) + f" vram {o['peak_vram_mib']} valid {o['all_valid']}")
-json.dump(rows, open(os.path.expanduser("~/qwen4-work/screen/perf_summary.json"), "w"), indent=1)
+json.dump(rows, open(os.path.expanduser("<work>/qwen4-work/screen/perf_summary.json"), "w"), indent=1)

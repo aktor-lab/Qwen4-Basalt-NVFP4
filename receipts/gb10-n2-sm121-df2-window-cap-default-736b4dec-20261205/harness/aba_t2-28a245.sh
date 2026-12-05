@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-OUT="$HOME/qwen4-work/run"
-CAS="$HOME/qwen4-cas"
+OUT="<work>/qwen4-work/run"
+CAS="<cas>"
 PARENT_DIGEST="f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368"
 CAND_DIGEST="1e374e56b41fe22447b1186e895cd9f11b8b1c803ddd35579385e32cacb91bf8"
 PARENT_BIN="$CAS/$PARENT_DIGEST/basalt"

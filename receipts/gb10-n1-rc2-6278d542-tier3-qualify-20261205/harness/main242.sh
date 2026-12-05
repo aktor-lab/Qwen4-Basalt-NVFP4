@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Internal run driver: parity-first (fail fast) -> cold ABBA qualify. Resume-safe.
 set -u
-I="$HOME/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
+I="<work>/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
 cd "$I" || exit 2
 [[ -f $I/cal-cache.json ]] || cp "<lab>/db228/cal-cache.json" "$I/cal-cache.json"
 nvidia-smi -q -d CLOCK,POWER > "$I/sysstate/stock-clocks-start.txt" 2>&1

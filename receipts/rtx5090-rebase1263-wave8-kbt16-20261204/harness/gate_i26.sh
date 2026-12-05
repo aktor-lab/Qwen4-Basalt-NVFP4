@@ -6,7 +6,7 @@
 # (bench_exact.py) runs of the arm; thresholds = same-session 40b560297b mean from the same harness.
 set -u
 g=$1; pt=$2; w=$3; extra=$4; a1=$5; a2=$6; c1=$7; c8=$8
-H=~/qwen4-work/screen; cd $H; C=bins/i26/w8hc; K=6bd4e4148035c62dc48501e44976f39dec952ab3
+H=<work>/qwen4-work/screen; cd $H; C=bins/i26/w8hc; K=6bd4e4148035c62dc48501e44976f39dec952ab3
 p0="python3 $H/parity_i26.py --tag w8hc --binary $C --spec 0 --width 0"
 p8="python3 $H/parity_i26.py --tag $pt --binary $C --spec 8 --width $w --extra-exp \"$extra\""
 python3 $H/fast_gate.py --candidate $K --track basalt --arch sm_120 --tier 1 --parity-first --timeout 120 \

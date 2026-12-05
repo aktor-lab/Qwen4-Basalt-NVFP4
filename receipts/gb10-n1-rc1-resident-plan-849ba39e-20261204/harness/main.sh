@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Internal run: parity-first (spec0 then DFlash2: A1 base, B cand, A2 base; A/A + A/B exact), then cold A->B->A decode perf.
 set -u
-R=<lab>/ob113; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
+R=<lab>/ob113; PY=$HOME/.venvs/sgbench/bin/python; G=<work>/qwen4-work/sm121-39/guard.py
 A=<lab>/build/run-rc1/src/bin/basalt; B=<lab>/build/run-rp/src/bin/basalt
 cd $R; mkdir -p parity
 echo "$(date -Is) sha A=$(sha256sum $A | cut -c1-16) B=$(sha256sum $B | cut -c1-16)"

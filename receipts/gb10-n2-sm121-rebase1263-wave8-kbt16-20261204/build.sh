@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Internal run build: sm_121 (BASALT_CUDA_CC=121), -j12, ccache, ptxas -v
 set -euo pipefail
-W=$HOME/qwen4-work
+W=<work>/qwen4-work
 export PATH=/usr/local/cuda/bin:$PATH
 export CCACHE_DIR=$W/ccache CCACHE_NOHASHDIR=1 CCACHE_MAXSIZE=30G
 for tag in base-40b56029 cand-6bd4e414; do

@@ -18,7 +18,7 @@ structured at c=1 (within ±0.8 %).
 
 Both commits were built on RTX PRO 4500 box CCD1 (`taskset 6-11,18-23`, `-j 6`) through `tools/basalt_build.sh` with an
 identical toolchain: overlay CUDA 13.4.92 `nvcc-gcc15`, g++ 15.3.0, `BASALT_CUDA_CC=120`, `BUILD_TESTING=ON`
-(`harness/build-88251c.sh`). The binaries were staged into the CAS at `~/.cache/qwen4-cas`:
+(`harness/build-88251c.sh`). The binaries were staged into the CAS at `<cas>`:
 
 | arm | commit | CAS sha256 |
 |---|---|---|

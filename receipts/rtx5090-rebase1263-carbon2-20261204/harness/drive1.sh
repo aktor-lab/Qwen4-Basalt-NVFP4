@@ -1,7 +1,7 @@
 #!/bin/bash
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 # Internal run phase 1: kernel parity tests, then token-ID parity cells for every arm (parity first, no timing yet).
-. ~/qwen4-work/screen/lib_i8.sh; echo $$ > driver.pgid
+. <work>/qwen4-work/screen/lib_i8.sh; echo $$ > driver.pgid
 chmod +x c2wd.native_grouped_parity c2wd.q80_vhead_parity
 timeout 300 ./c2wd.native_grouped_parity > gates/native_grouped_parity.log 2>&1; echo "KTEST native_grouped_parity rc=$?"
 timeout 300 ./c2wd.q80_vhead_parity 20000 3 > gates/q80_vhead_parity.log 2>&1; echo "KTEST q80_vhead_parity rc=$?"

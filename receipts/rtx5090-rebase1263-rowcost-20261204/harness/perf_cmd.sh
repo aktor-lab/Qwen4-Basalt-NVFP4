@@ -4,7 +4,7 @@
 # usage: perf_cmd.sh <arm> <binary> <spec> <exp> <ple> <kv>   -> JSON {8k_c1_tok_s, 8k_c8_tok_s, 8k_c4_tok_s}
 set -eu
 arm=$1; bin=$2; spec=$3; exp=$4; ple=$5; kv=$6
-cd ~/qwen4-work/lane3-dflash2
+cd <work>/qwen4-work/lane3-dflash2
 if [[ ! -s speed/$arm/receipt.json ]]; then
   rm -rf "speed/$arm"
   ./run_speed_exp.sh "$arm" "$bin" "$spec" "$exp" "$ple" "$kv" 16384 8 8192 "${CONC:-1,4,8}" code,prose,structured "${REPS:-3}" 400 >/dev/null 2>"speed-$arm.err" || { tail -5 "speed-$arm.err" >&2; tail -20 "speed/$arm/server.log" >&2; exit 1; }

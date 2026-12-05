@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Internal run GPU job (DGX Spark #2, lease 25): determinism repeat of spec0 + df2_s8 c=1/c=4 parity sessions.
 set -uo pipefail
-W=$HOME/qwen4-work/run
+W=<work>/qwen4-work/run
 cd $W; rm -rf $W/parity_repeat
-$HOME/qwen4-work/run/venv/bin/python $W/parity-965720.py --bin $HOME/qwen4-cas/f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368/basalt --out-dir $W/parity_repeat --modes spec0,df2_s8 > $W/parity_repeat.log 2>&1
+<work>/qwen4-work/run/venv/bin/python $W/parity-965720.py --bin <cas>/f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368/basalt --out-dir $W/parity_repeat --modes spec0,df2_s8 > $W/parity_repeat.log 2>&1
 grep -E "vs spec0|OVERALL|FAILED" $W/parity_repeat.log
-$HOME/qwen4-work/run/venv/bin/python - <<'PY'
+<work>/qwen4-work/run/venv/bin/python - <<'PY'
 import json
 from pathlib import Path
 W = Path.home() / "qwen4-work/run"
