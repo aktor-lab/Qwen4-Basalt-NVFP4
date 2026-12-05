@@ -420,6 +420,47 @@
         "measured_commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
         "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha."
       }
+    },
+    "ple_io_ram": {
+      "status": "keep",
+      "lever": "--ple-io ram (zero-compile runtime flag, no sudo/prlimit)",
+      "credit": "CallitaCrushes/blackwell-builder-lab (MIT License, commit 132aba88)",
+      "launcher": "tools/start.sh --ple-io auto (default): ram on 16gb/32gb-5090/32gb-pro4500/96gb when MemTotal >= 60 GiB, else direct; spark always mapped",
+      "host_ram_min_gb": 64,
+      "memtotal_threshold_gib": 60,
+      "ple_table_gib": 20.27,
+      "startup_extra_s": "3.2 (system-a) .. 9.0 (thinkstation)",
+      "mlock_note": "mlock soft-fails at ulimit -l 8192 (warning only); pages stay resident in THP anonymous RAM",
+      "rtxpro6000_96gb": {
+        "item": 250,
+        "engine_commit_sha": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+        "receipt_path": "receipts/rtxpro6000-item250-callita-ple-io-ram-4e74c440-20261205/RESULTS.md",
+        "parity_tokens": "15104/15104",
+        "dflash2_decode_delta_pct": {
+          "c1": 3.33,
+          "c4": 4.92,
+          "c8": 3.05,
+          "c16": 3.51,
+          "c32": 2.6,
+          "c64": 1.85
+        },
+        "plain_decode_delta_pct": {
+          "c1": 1.71,
+          "c4": 3.28,
+          "c8": 3.08,
+          "c16": 3.89,
+          "c32": 3.01,
+          "c64": 1.92
+        },
+        "notes": "8K int8 cold ABBA vs --ple-io direct, stock 600 W/clocks; all 12 cells positive with 95% CI > 0."
+      },
+      "rtx5090_32gb": {
+        "item": 211,
+        "engine_commit_sha": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+        "receipt_path": "receipts/rtx5090-item211-callita-ple-io-ram-20261205/RESULTS.md",
+        "parity_tokens": "11264/11264",
+        "notes": "Smaller gain on a 94 GiB host with a warm page cache: +0.50% plain c=1, +0.48..+1.07% DF2 c=4..32 stream decode, E2E flat; DF2 c=1 inconclusive."
+      }
     }
   }
 }

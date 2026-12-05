@@ -1,0 +1,68 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T05:27:18.750192+00:00",
+  "candidate": "d3ddafb4",
+  "track": "basalt",
+  "arch": "sm_121",
+  "tier": 1,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "FAIL",
+  "failed_stage": "stage2_parity",
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": false,
+  "elapsed_s": 0.0117,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": false,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": false,
+        "mode_type": "token_ids",
+        "first_diff_token_idx": 3965,
+        "first_diff_offset": 3965,
+        "ref_token_id": 303,
+        "cand_token_id": 321,
+        "ref_len": 4864,
+        "cand_len": 4864
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 4864
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54",
+    "candidate_ref": "85880b1a48c4b554b4de103cf66ee5df55c17f40df5e0021a82bb4a2b3a19689",
+    "allow_mismatch": false,
+    "parent_toolchain": null,
+    "candidate_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/c++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_121",
+      "manifest_path": "/home/lasse/.cache/orca-tmp/claude/claude-1000/-home-lasse-orca-workspaces-qwen4-spark-2-item253-rc2-sm121/402abe61-c476-4716-9e5b-d198d30c54f7/scratchpad/cas/85880b1a48c4b554b4de103cf66ee5df55c17f40df5e0021a82bb4a2b3a19689/manifest.json"
+    },
+    "diffs": [],
+    "ok": true,
+    "status": "unknown",
+    "message": "No CAS toolchain metadata for parent arm; toolchain check not enforced"
+  }
+}

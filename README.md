@@ -236,6 +236,7 @@ This work builds directly on the open-source ecosystem and would not exist witho
   - `b26f3a34` — DFlash2 base integration
   - `57b47a91` / `053c9b92` — MTP draft vocabulary support
   - Upstream tiktoken tokenizer, vision, and chat protocol support
+- **[`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab)** (MIT License, Copyright (c) 2026 CallitaCrushes, commit `132aba88`) — discovered the zero-compile `--ple-io ram` launch lever (`recipe/launch_blackwell_5090_qwen4_nvfp4.sh`), now the `tools/start.sh --ple-io auto` default on `>= 64 GB` RAM `sm_120` hosts (verified bit-exact in Items [#250](receipts/rtxpro6000-item250-callita-ple-io-ram-4e74c440-20261205/RESULTS.md) and [#211](receipts/rtx5090-item211-callita-ple-io-ram-20261205/RESULTS.md); run without `sudo`/`prlimit`)
 - **[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)** — base model architecture and weights
 - **Jesus Gulfo ([`jesdga`](https://huggingface.co/jesdga) / [`jesdga95/basalt`](https://github.com/jesdga95/basalt))** — official prebuilt single-file pack **[`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)** (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0): bundled-DFlash2 revision `85d2c8607e` (SHA-256 `40f7b2c0…a153dee9`, default) and legacy `#1263` revision `4c3f4dbf3b` (SHA-256 `1352133c…e41d625`, zero-redownload upgrade path & GB10)
 - **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — NVFP4 ModelOpt checkpoint (fallback source for `convert.py`)
@@ -252,6 +253,13 @@ This work builds directly on the open-source ecosystem and would not exist witho
 
 > [!NOTE]
 > The `sm_120` recipes below show `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2` as measured. With `d3ddafb4` and the bundled-DF2 pack `85d2c8607e`, drop that flag (keep `--spec 8` and the `--exp` string): `dflash2-nvfp4` is auto-selected and bit-exact with the external drafter. Keep it for the legacy `4c3f4dbf3b` pack and on DGX Spark GB10 (`817913cb`). On a bundled pack, MTP needs an explicit `--drafter mtp` (as `tools/start.sh --mode mtp` and the 16 GB default do).
+
+> [!TIP]
+> **Zero-compile `--ple-io ram` recipe win for `>= 64 GB` host RAM (no rebuild, no sudo):** on a discrete Blackwell host with at least 64 GB of system RAM, replace `--ple-io direct` with **`--ple-io ram`** in the `sm_120` recipes below. Basalt stages the **~20.3 GiB** PLE table in transparent-huge-page host RAM at startup (**~3–9 s** extra load; `mlock` soft-fails with a harmless warning at the default `ulimit -l 8192`, pages stay resident). Output is bit-exact.
+> - **RTX PRO 6000 96 GB** (thinkstation, stock 600 W / clocks, 8K int8 cold ABBA vs `--ple-io direct`, every 95% CI > 0, [Item #250 receipt](receipts/rtxpro6000-item250-callita-ple-io-ram-4e74c440-20261205/RESULTS.md), **`15,104/15,104`** exact): DFlash2 `c=1/4/8/16/32/64` **`+3.33%` / `+4.92%` / `+3.05%` / `+3.51%` / `+2.60%` / `+1.85%`**; Plain **`+1.71%` / `+3.28%` / `+3.08%` / `+3.89%` / `+3.01%` / `+1.92%`** decode (**`+1.85%..+4.92%`** across all 12 cells).
+> - **RTX 5090 32 GB** (system-a, stock 450 W, [Item #211 receipt](receipts/rtx5090-item211-callita-ple-io-ram-20261205/RESULTS.md), **`11,264/11,264`** exact): smaller gains (`+0.5%` plain `c=1`, `+0.5..+1.1%` DF2 `c=4..32` stream decode, E2E flat) on a host whose page cache already held most of the table.
+> - **`tools/start.sh --ple-io auto`** (default) does this for you: on the `16gb`, `32gb-5090`, `32gb-pro4500` and `96gb` tiers it picks `ram` when `/proc/meminfo` `MemTotal >= 60 GiB` (a 64 GB+ host) and `direct` otherwise; `--tier spark` (DGX Spark GB10 unified memory) always keeps **`--ple-io mapped`**. Force either mode with `--ple-io ram|direct|mapped`. Keep `--ple-io direct` on `< 64 GB` hosts.
+> - Lever credit: **[`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab)** (MIT License, commit `132aba88`); we run it **without** the upstream `sudo -n prlimit --memlock=unlimited` line.
 
 ### 1. RTX 5090 32 GB (`sm_120`)
 
@@ -373,6 +381,6 @@ Every recipe promoted into this repository satisfies:
 - [`scripts/`](scripts/) — [`install.sh`](scripts/install.sh) pinned builder with per-tier SHA verification, local-weight discovery and the zero-redownload pack upgrade path (bundled `85d2c8607e` vs legacy `4c3f4dbf3b`)
 - [`configs/`](configs/) — Per-card TOML/shell launch presets (latest: [`rtx5090-32gb-rc2-auto-df2-d3ddafb4.toml`](configs/rtx5090-32gb-rc2-auto-df2-d3ddafb4.toml), [`rtxpro6000-96gb-rc1-unified-6278d542.toml`](configs/rtxpro6000-96gb-rc1-unified-6278d542.toml), [`rtx5060ti-16gb-wave8-champion-6278d542.toml`](configs/rtx5060ti-16gb-wave8-champion-6278d542.toml)) and expert profile (`configs/profiles/qwen4exp-40x256.prof`)
 - [`receipts/`](receipts/) — Verified speed receipts, greedy parity IDs, and NVML telemetry per card
-- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`)
+- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`), `--ple-io auto|ram|direct|mapped` (default `auto`: `ram` on `>= 64 GB` RAM `sm_120` hosts)
 - [`patches/`](patches/) — Pointers to upstream [`jesdga95/basalt`](https://github.com/jesdga95/basalt) and [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) commits
 - [`gate_pass.json`](gate_pass.json) — Machine-readable verification gate manifest for `promote_release.py`

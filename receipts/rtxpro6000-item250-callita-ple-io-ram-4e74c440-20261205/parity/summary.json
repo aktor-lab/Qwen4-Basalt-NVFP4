@@ -1,0 +1,2214 @@
+{
+  "bin_sha256": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+  "ctx": 8192,
+  "gen": 128,
+  "arms": {
+    "A_direct": {
+      "ple_io": "direct",
+      "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
+    },
+    "B_ram": {
+      "ple_io": "ram",
+      "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
+    },
+    "C_ram_cap8_busy8": {
+      "ple_io": "ram",
+      "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8"
+    }
+  },
+  "cells": {
+    "plain_c1": {
+      "mode": "plain",
+      "c": 1,
+      "rounds": 1,
+      "A_direct": {
+        "seconds": 8.58,
+        "load_s": 5.76,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4481164,
+          "RssAnon": 3547540,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 17.69,
+        "load_s": 14.6,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25236680,
+          "RssAnon": 24302852,
+          "AnonHugePages": 21383168
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 9.0 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 12.12,
+        "load_s": 9.26,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25236028,
+          "RssAnon": 24302852,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.8 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 384,
+        "total": 384,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 384,
+        "total": 384,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": true
+    },
+    "plain_c4": {
+      "mode": "plain",
+      "c": 4,
+      "rounds": 2,
+      "A_direct": {
+        "seconds": 10.63,
+        "load_s": 5.58,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4493268,
+          "RssAnon": 3559600,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 14.5,
+        "load_s": 9.67,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25248308,
+          "RssAnon": 24314864,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 4.2 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 14.11,
+        "load_s": 9.28,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25248592,
+          "RssAnon": 24314848,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.8 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 1024,
+        "total": 1024,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 1024,
+        "total": 1024,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": true
+    },
+    "plain_c8": {
+      "mode": "plain",
+      "c": 8,
+      "rounds": 2,
+      "A_direct": {
+        "seconds": 13.92,
+        "load_s": 5.61,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4533604,
+          "RssAnon": 3593748,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 18.0,
+        "load_s": 9.72,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25289056,
+          "RssAnon": 24349012,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 4.0 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 17.55,
+        "load_s": 9.33,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25288328,
+          "RssAnon": 24348964,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.9 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 2048,
+        "total": 2048,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 2048,
+        "total": 2048,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": true
+    },
+    "plain_c16": {
+      "mode": "plain",
+      "c": 16,
+      "rounds": 2,
+      "A_direct": {
+        "seconds": 20.82,
+        "load_s": 5.59,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4533844,
+          "RssAnon": 3594084,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 24.32,
+        "load_s": 9.28,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25288912,
+          "RssAnon": 24349328,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.7 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 24.28,
+        "load_s": 9.19,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25289052,
+          "RssAnon": 24349332,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.7 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 4096,
+        "total": 4096,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 4096,
+        "total": 4096,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": true
+    },
+    "df2_c1": {
+      "mode": "df2",
+      "c": 1,
+      "rounds": 1,
+      "A_direct": {
+        "seconds": 8.42,
+        "load_s": 5.85,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4543464,
+          "RssAnon": 3599712,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 250,
+        "drafts_proposed": 924,
+        "per_request_drafts": [
+          [
+            78,
+            343
+          ],
+          [
+            77,
+            350
+          ],
+          [
+            95,
+            231
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 12.09,
+        "load_s": 9.57,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25298288,
+          "RssAnon": 24355000,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.7 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 250,
+        "drafts_proposed": 924,
+        "per_request_drafts": [
+          [
+            78,
+            343
+          ],
+          [
+            77,
+            350
+          ],
+          [
+            95,
+            231
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 12.15,
+        "load_s": 9.64,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25298524,
+          "RssAnon": 24355016,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.8 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 250,
+        "drafts_proposed": 924,
+        "per_request_drafts": [
+          [
+            78,
+            343
+          ],
+          [
+            77,
+            350
+          ],
+          [
+            95,
+            231
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 384,
+        "total": 384,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 384,
+        "total": 384,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": true
+    },
+    "df2_c4": {
+      "mode": "df2",
+      "c": 4,
+      "rounds": 2,
+      "A_direct": {
+        "seconds": 10.85,
+        "load_s": 5.96,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4546172,
+          "RssAnon": 3600088,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 613,
+        "drafts_proposed": 990,
+        "per_request_drafts": [
+          [
+            87,
+            115
+          ],
+          [
+            80,
+            123
+          ],
+          [
+            77,
+            125
+          ],
+          [
+            68,
+            131
+          ],
+          [
+            87,
+            115
+          ],
+          [
+            75,
+            124
+          ],
+          [
+            71,
+            124
+          ],
+          [
+            68,
+            133
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 14.39,
+        "load_s": 9.61,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25301208,
+          "RssAnon": 24355300,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.8 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 613,
+        "drafts_proposed": 990,
+        "per_request_drafts": [
+          [
+            87,
+            115
+          ],
+          [
+            80,
+            123
+          ],
+          [
+            77,
+            125
+          ],
+          [
+            68,
+            131
+          ],
+          [
+            87,
+            115
+          ],
+          [
+            75,
+            124
+          ],
+          [
+            71,
+            124
+          ],
+          [
+            68,
+            133
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 14.52,
+        "load_s": 9.79,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25301128,
+          "RssAnon": 24355308,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.9 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 432,
+        "drafts_proposed": 591,
+        "per_request_drafts": [
+          [
+            58,
+            70
+          ],
+          [
+            56,
+            71
+          ],
+          [
+            56,
+            71
+          ],
+          [
+            48,
+            78
+          ],
+          [
+            56,
+            71
+          ],
+          [
+            55,
+            72
+          ],
+          [
+            55,
+            76
+          ],
+          [
+            48,
+            82
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 1024,
+        "total": 1024,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 1024,
+        "total": 1024,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": false
+    },
+    "df2_c8": {
+      "mode": "df2",
+      "c": 8,
+      "rounds": 2,
+      "A_direct": {
+        "seconds": 14.64,
+        "load_s": 5.94,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4546516,
+          "RssAnon": 3600412,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 1247,
+        "drafts_proposed": 2021,
+        "per_request_drafts": [
+          [
+            87,
+            114
+          ],
+          [
+            86,
+            117
+          ],
+          [
+            78,
+            124
+          ],
+          [
+            78,
+            124
+          ],
+          [
+            78,
+            125
+          ],
+          [
+            73,
+            134
+          ],
+          [
+            74,
+            135
+          ],
+          [
+            72,
+            124
+          ],
+          [
+            93,
+            114
+          ],
+          [
+            87,
+            116
+          ],
+          [
+            86,
+            120
+          ],
+          [
+            71,
+            132
+          ],
+          [
+            74,
+            131
+          ],
+          [
+            72,
+            128
+          ],
+          [
+            70,
+            138
+          ],
+          [
+            68,
+            145
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 18.1,
+        "load_s": 9.41,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25301504,
+          "RssAnon": 24355660,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.7 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 1247,
+        "drafts_proposed": 2021,
+        "per_request_drafts": [
+          [
+            87,
+            114
+          ],
+          [
+            86,
+            117
+          ],
+          [
+            78,
+            124
+          ],
+          [
+            78,
+            124
+          ],
+          [
+            78,
+            125
+          ],
+          [
+            73,
+            134
+          ],
+          [
+            74,
+            135
+          ],
+          [
+            72,
+            124
+          ],
+          [
+            93,
+            114
+          ],
+          [
+            87,
+            116
+          ],
+          [
+            86,
+            120
+          ],
+          [
+            71,
+            132
+          ],
+          [
+            74,
+            131
+          ],
+          [
+            72,
+            128
+          ],
+          [
+            70,
+            138
+          ],
+          [
+            68,
+            145
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 17.92,
+        "load_s": 9.55,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25301512,
+          "RssAnon": 24355668,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.8 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 2048,
+        "total": 2048,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 2048,
+        "total": 2048,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": false
+    },
+    "df2_c16": {
+      "mode": "df2",
+      "c": 16,
+      "rounds": 2,
+      "A_direct": {
+        "seconds": 21.83,
+        "load_s": 6.09,
+        "ple_io": "direct",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 4547100,
+          "RssAnon": 3601124,
+          "AnonHugePages": 2301952
+        },
+        "ple_log_lines": [
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.0 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 2086,
+        "drafts_proposed": 3309,
+        "per_request_drafts": [
+          [
+            77,
+            100
+          ],
+          [
+            72,
+            110
+          ],
+          [
+            71,
+            112
+          ],
+          [
+            71,
+            112
+          ],
+          [
+            68,
+            128
+          ],
+          [
+            66,
+            129
+          ],
+          [
+            64,
+            129
+          ],
+          [
+            63,
+            128
+          ],
+          [
+            64,
+            88
+          ],
+          [
+            66,
+            85
+          ],
+          [
+            64,
+            80
+          ],
+          [
+            66,
+            80
+          ],
+          [
+            64,
+            79
+          ],
+          [
+            57,
+            100
+          ],
+          [
+            59,
+            95
+          ],
+          [
+            56,
+            101
+          ],
+          [
+            78,
+            100
+          ],
+          [
+            74,
+            106
+          ],
+          [
+            74,
+            106
+          ],
+          [
+            72,
+            114
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            70,
+            120
+          ],
+          [
+            61,
+            130
+          ],
+          [
+            62,
+            87
+          ],
+          [
+            61,
+            91
+          ],
+          [
+            59,
+            90
+          ],
+          [
+            58,
+            91
+          ],
+          [
+            60,
+            97
+          ],
+          [
+            57,
+            98
+          ],
+          [
+            56,
+            98
+          ],
+          [
+            54,
+            97
+          ]
+        ]
+      },
+      "B_ram": {
+        "seconds": 25.34,
+        "load_s": 9.67,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25302320,
+          "RssAnon": 24356396,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.8 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 2086,
+        "drafts_proposed": 3309,
+        "per_request_drafts": [
+          [
+            77,
+            100
+          ],
+          [
+            72,
+            110
+          ],
+          [
+            71,
+            112
+          ],
+          [
+            71,
+            112
+          ],
+          [
+            68,
+            128
+          ],
+          [
+            66,
+            129
+          ],
+          [
+            64,
+            129
+          ],
+          [
+            63,
+            128
+          ],
+          [
+            64,
+            88
+          ],
+          [
+            66,
+            85
+          ],
+          [
+            64,
+            80
+          ],
+          [
+            66,
+            80
+          ],
+          [
+            64,
+            79
+          ],
+          [
+            57,
+            100
+          ],
+          [
+            59,
+            95
+          ],
+          [
+            56,
+            101
+          ],
+          [
+            78,
+            100
+          ],
+          [
+            74,
+            106
+          ],
+          [
+            74,
+            106
+          ],
+          [
+            72,
+            114
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            71,
+            114
+          ],
+          [
+            70,
+            120
+          ],
+          [
+            61,
+            130
+          ],
+          [
+            62,
+            87
+          ],
+          [
+            61,
+            91
+          ],
+          [
+            59,
+            90
+          ],
+          [
+            58,
+            91
+          ],
+          [
+            60,
+            97
+          ],
+          [
+            57,
+            98
+          ],
+          [
+            56,
+            98
+          ],
+          [
+            54,
+            97
+          ]
+        ]
+      },
+      "C_ram_cap8_busy8": {
+        "seconds": 24.92,
+        "load_s": 9.68,
+        "ple_io": "ram",
+        "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8",
+        "resident_experts": "10240/10240 (0 spill)",
+        "proc_status_at_ready_kib": {
+          "VmLck": 0,
+          "VmRSS": 25302524,
+          "RssAnon": 24356388,
+          "AnonHugePages": 23552000
+        },
+        "ple_log_lines": [
+          "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+          "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+          "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 4.0 s",
+          "basalt generate: PLE on, table 160003584 rows of /scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+          "basalt: FileExpertSource: allocating 2.20 GiB page-locked cache complement",
+          "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.35 GB read in the start's pass (unbuffered)",
+          "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.20 GiB, pinned 2.20 GiB in 4 s; page-locked and mapped"
+        ],
+        "drafts_accepted": 0,
+        "drafts_proposed": 0,
+        "per_request_drafts": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "B_vs_A": {
+        "equal": 4096,
+        "total": 4096,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "B_drafts_exact": true,
+      "C_vs_A": {
+        "equal": 4096,
+        "total": 4096,
+        "all_match": true,
+        "diff_rows": [],
+        "first_diff": {}
+      },
+      "C_drafts_exact_info": false
+    }
+  },
+  "B_vs_A": {
+    "equal": 15104,
+    "total": 15104
+  },
+  "C_vs_A": {
+    "equal": 15104,
+    "total": 15104
+  },
+  "all_pass": true
+}

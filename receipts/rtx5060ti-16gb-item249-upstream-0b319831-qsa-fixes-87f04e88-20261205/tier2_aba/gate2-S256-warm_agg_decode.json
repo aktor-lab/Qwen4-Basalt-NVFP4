@@ -1,0 +1,65 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T06:16:37.146544+00:00",
+  "candidate": "87f04e88fb8f2d97805534b532bc513b105317c0",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 2,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": true,
+  "elapsed_s": 0.0732,
+  "stage1_perf": {
+    "passed": true,
+    "max_regression_pct": 2.0,
+    "cells": {
+      "8k_c1_tok_s": {
+        "champion": 61.946,
+        "candidate": 65.292,
+        "min_allowed": 60.7071,
+        "delta_pct": 5.401,
+        "passed": true
+      },
+      "8k_c8_tok_s": {
+        "champion": 27.121,
+        "candidate": 26.582,
+        "min_allowed": 26.5786,
+        "delta_pct": -1.987,
+        "passed": true
+      }
+    }
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 3840
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 6656
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "cas/base",
+    "candidate_ref": "cas/cand",
+    "allow_mismatch": false,
+    "parent_toolchain": null,
+    "candidate_toolchain": null,
+    "diffs": [],
+    "ok": true,
+    "status": "unknown",
+    "message": "No CAS toolchain metadata for parent, candidate arm; toolchain check not enforced"
+  }
+}

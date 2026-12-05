@@ -1,0 +1,596 @@
+{
+ "legs": {
+  "A-spec0": {
+   "ready_s": 17.6,
+   "wall_s": 85.05,
+   "drafter_lines": [
+    "basalt: warning: --exp q80p_2048=1 ignored: the BF16 DFlash 2 drafter reads the head's Q8_0 rows"
+   ]
+  },
+  "A-df2nvfp4": {
+   "ready_s": 16.98,
+   "wall_s": 66.13,
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)"
+   ]
+  },
+  "A-default": {
+   "ready_s": 17.47,
+   "wall_s": 84.77,
+   "drafter_lines": [
+    "basalt: warning: --exp q80p_2048=1 ignored: the BF16 DFlash 2 drafter reads the head's Q8_0 rows"
+   ]
+  }
+ },
+ "pairs": {
+  "A-df2nvfp4 vs A-spec0": {
+   "all_equal": false,
+   "equal_rows": 18,
+   "rows": 19,
+   "tokens": 4864,
+   "equal_tokens": 4736,
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 125,
+     "diff_window": {
+      "A-df2nvfp4": [
+       310,
+       2426,
+       795,
+       16155,
+       321,
+       49835,
+       303
+      ],
+      "A-spec0": [
+       310,
+       2426,
+       795,
+       16155,
+       303,
+       264,
+       8097
+      ]
+     }
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "A-default vs A-spec0": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "tokens": 4864,
+   "equal_tokens": 4864,
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-spec0 vs A-spec0": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "tokens": 4864,
+   "equal_tokens": 4864,
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-df2nvfp4 vs A-df2nvfp4": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "tokens": 4864,
+   "equal_tokens": 4864,
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-default vs A-default": {
+   "all_equal": false,
+   "equal_rows": 18,
+   "rows": 19,
+   "tokens": 4864,
+   "equal_tokens": 4736,
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 125,
+     "diff_window": {
+      "B-default": [
+       310,
+       2426,
+       795,
+       16155,
+       321,
+       49835,
+       303
+      ],
+      "A-default": [
+       310,
+       2426,
+       795,
+       16155,
+       303,
+       264,
+       8097
+      ]
+     }
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  }
+ },
+ "digests": {
+  "B-default": "4ac1bc3306b1644c",
+  "B-df2nvfp4": "4ac1bc3306b1644c",
+  "B-spec0": "0a19d5ef876486a5",
+  "A-spec0": "0a19d5ef876486a5",
+  "A-df2nvfp4": "4ac1bc3306b1644c",
+  "A-default": "0a19d5ef876486a5"
+ }
+}

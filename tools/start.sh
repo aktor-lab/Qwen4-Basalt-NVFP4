@@ -11,6 +11,12 @@
 #     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
 #     next to the pack / in the HF cache when --dflash2 is not given.
 #   - spark (817913cb, no auto-default): always --dflash2 <dir>.
+#
+# PLE I/O (--ple-io auto, default): discrete sm_120 tiers use --ple-io ram when MemTotal >= 60 GiB
+# (a 64 GB+ host; stages the ~20.3 GiB PLE table in THP host RAM, 3-9 s startup, no sudo needed;
+# PRO 6000 Item #250 +1.85..+4.92% decode, 15,104/15,104 exact; RTX 5090 Item #211 11,264/11,264
+# exact), else --ple-io direct. spark (GB10 unified memory) always keeps --ple-io mapped.
+# Lever credit: CallitaCrushes/blackwell-builder-lab (MIT License).
 set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -37,7 +43,9 @@ PROFILE="${QWEN4_EXPERT_PROFILE:-$REPO_ROOT/configs/profiles/qwen4exp-40x256.pro
 CONTEXT=""
 MAX_RUNNING=""
 MODE=""
-PLE_IO=""
+PLE_IO="${QWEN4_PLE_IO:-auto}"
+# 60 GiB MemTotal threshold = a 64 GB host after firmware/kernel reservations.
+PLE_RAM_MIN_KIB=$((60 * 1024 * 1024))
 KV_FMT=""
 HOST="127.0.0.1"
 PORT="8080"
@@ -69,7 +77,10 @@ Options:
   --mode <mode>          Override speculative mode: dflash2 | mtp | plain
   --context <tokens>     Override --max-context (e.g. 8704, 33280, 65536, 131072, 524288)
   --max-running <n>      Override --max-running
-  --ple-io <mode>        Override --ple-io (ram | direct | mapped)
+  --ple-io <mode>        auto | ram | direct | mapped (or env QWEN4_PLE_IO; default auto). auto on
+                         discrete sm_120 tiers: ram if host MemTotal >= 60 GiB (64 GB+ RAM; ~20.3 GiB
+                         PLE table in THP RAM, +1.85..+4.92% decode on PRO 6000, no sudo), else
+                         direct; spark (GB10 unified memory) always mapped
   --kv <fmt>             Override --kv (fp16 | int8)
   --gpu <index>          GPU index (default: 0; sets CUDA_DEVICE_ORDER=PCI_BUS_ID)
   --host <addr>          Bind host when using HTTP serve wrapper (default: 127.0.0.1)
@@ -189,6 +200,40 @@ case "$PACK_KIND" in
         exit 2
         ;;
 esac
+
+host_mem_total_kib() {
+    if [[ -n "${QWEN4_HOST_MEM_KIB:-}" ]]; then
+        echo "$QWEN4_HOST_MEM_KIB"   # test override (e.g. dry-run of the low-RAM path)
+        return 0
+    fi
+    awk '/^MemTotal:/ {print $2; exit}' /proc/meminfo 2>/dev/null || echo 0
+}
+
+case "$PLE_IO" in
+    auto|ram|direct|mapped) ;;
+    *)
+        echo "Error: unknown --ple-io '$PLE_IO'. Expected: auto, ram, direct, or mapped." >&2
+        exit 2
+        ;;
+esac
+
+if [[ "$PLE_IO" == "auto" ]]; then
+    case "$TIER" in
+        spark)
+            # DGX Spark GB10: unified memory, keep mapped PLE.
+            PLE_IO="mapped"
+            ;;
+        16gb|32gb-5090|32gb-pro4500|96gb)
+            MEM_KIB="$(host_mem_total_kib)"
+            if [[ "$MEM_KIB" =~ ^[0-9]+$ ]] && (( MEM_KIB >= PLE_RAM_MIN_KIB )); then
+                PLE_IO="ram"
+                echo "[start] >= 64 GB host RAM detected: using --ple-io ram (+2-5% decode, ~20.3 GiB host RAM); pass --ple-io direct for low-RAM mode" >&2
+            else
+                PLE_IO="direct"
+            fi
+            ;;
+    esac
+fi
 
 # sm_120 tiers run Unified RC2 d3ddafb4 (auto-default dflash2-nvfp4 on bundled-DF2 packs);
 # spark (sm_121) stays on 817913cb, which always needs an external --dflash2 directory.
