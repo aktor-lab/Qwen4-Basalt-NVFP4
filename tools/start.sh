@@ -4,13 +4,13 @@
 # Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, RadixArk/Qwen4-35B-A3B-Dflash2,
 #                  Jesus Gulfo (jesdga) for the jesdga/Qwen4-35B-A3B-Basalt packs
 #
-# Pack handling (Unified RC2 d3ddafb4 on sm_120; GB10 stays on 817913cb):
+# Pack handling (Unified RC2 d3ddafb4 on sm_120; GB10 stays on 6278d542):
 #   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): sm_120 tiers omit --dflash2; d3ddafb4
 #     auto-selects the pack's dflash2-nvfp4 section (bit-exact with the external drafter).
 #   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
 #     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
 #     next to the pack / in the HF cache when --dflash2 is not given.
-#   - spark (817913cb, no auto-default): always --dflash2 <dir>.
+#   - spark (6278d542, no auto-default): always --dflash2 <dir>.
 #
 # PLE I/O (--ple-io auto, default): discrete sm_120 tiers use --ple-io ram when MemTotal >= 60 GiB
 # (a 64 GB+ host; stages the ~20.3 GiB PLE table in THP host RAM, 3-9 s startup, no sudo needed;
@@ -57,7 +57,7 @@ usage() {
     cat <<'EOF'
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
-Tiers (sm_120 tiers: Unified RC2 d3ddafb4; spark: 817913cb):
+Tiers (sm_120 tiers: Unified RC2 d3ddafb4; spark: 6278d542):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (6278d542: 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; d3ddafb4 community-1: 877.4 tok/s default flags / 901.5 decode-only vs main 791.3 / 789.2)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
@@ -236,7 +236,7 @@ if [[ "$PLE_IO" == "auto" ]]; then
 fi
 
 # sm_120 tiers run Unified RC2 d3ddafb4 (auto-default dflash2-nvfp4 on bundled-DF2 packs);
-# spark (sm_121) stays on 817913cb, which always needs an external --dflash2 directory.
+# spark (sm_121) stays on 6278d542, which always needs an external --dflash2 directory.
 AUTO_DF2_TIER=1
 if [[ "$TIER" == "spark" ]]; then
     AUTO_DF2_TIER=0
@@ -454,7 +454,7 @@ case "$MODE" in
                 ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0,q80p_2048=1")
                 ;;
             spark)
-                # GB10 #1263 rebase champion (817913cb):
+                # GB10 #1263 rebase champion (6278d542):
                 #   Balanced default (c=1..8): --exp q80p_2048=1 (97.51 c=1, 90.95 c=4, 102.86 c=8)
                 #   Solo c=1 peak (100.77 tok/s): --exp q80p_2048=1,a3b_down_stream_min=1000000
                 if (( MAX_RUNNING == 1 )); then

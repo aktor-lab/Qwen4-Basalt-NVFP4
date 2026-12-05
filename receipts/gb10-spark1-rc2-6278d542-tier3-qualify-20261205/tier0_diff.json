@@ -1,0 +1,116 @@
+{
+  "method": "cuobjdump --dump-resource-usage (sm_121a ELF cubins, anonymous-namespace hash normalized) + ptxas -v",
+  "baseline_commit": "4e74c440",
+  "candidate_commit": "6278d542",
+  "sm_arch": "sm_121a",
+  "baseline": {
+    "functions": 3893,
+    "max_registers": 255,
+    "max_static_smem_bytes": 49152,
+    "total_stack_bytes": 17552,
+    "total_local_bytes": 0
+  },
+  "candidate": {
+    "functions": 3898,
+    "max_registers": 255,
+    "max_static_smem_bytes": 49152,
+    "total_stack_bytes": 17552,
+    "total_local_bytes": 0
+  },
+  "identical_functions": 3892,
+  "added_functions": [
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__ANON_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb0EEEvPKfS4_S4_PfliS4_",
+      "reg": 70,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__ANON_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb1EEEvPKfS4_S4_PfliS4_",
+      "reg": 70,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__ANON_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb0EEEvPKfS4_S4_PfliS4_",
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__ANON_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb1EEEvPKfS4_S4_PfliS4_",
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__ANON_13_native_moe_cu_6ec5c7907combineEPKfS3_S3_PfliS3_",
+      "reg": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels47_GLOBAL__N__ANON_14_native_mmvq_cu_6000dc0026native_q80_mma_wide_kernelEPKNS1_8Q80BlockEPKNS1_8Q81BlockEPfii",
+      "reg": 208,
+      "stack": 0,
+      "shared": 17920,
+      "local": 0
+    }
+  ],
+  "removed_functions": [
+    "_ZN6basalt7kernels46_GLOBAL__N__ANON_13_native_moe_cu_6ec5c7907combineEPKfS3_S3_Pfli"
+  ],
+  "changed_functions": [],
+  "spill_or_stack_regressions": [],
+  "smem_violations": [],
+  "max_static_smem_limit_bytes": 101376,
+  "ptxas_v_lines_count": 8104,
+  "ptxas_v_excerpt": [
+    "ptxas info    : Compiling entry function '_ZN6basalt4core41_GLOBAL__N__2f1553af_9_device_cu_b7c8c0fb13poison_kernelEPfm' for 'sm_121a'",
+    "ptxas info    : Used 8 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt4core47_GLOBAL__N__0586c7ed_14_region_copy_cu_4ead735f18region_copy_kernelILb0EEEvNS1_5BatchEPh' for 'sm_121a'",
+    "ptxas info    : Used 40 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt4core47_GLOBAL__N__0586c7ed_14_region_copy_cu_4ead735f18region_copy_kernelILb1EEEvNS1_5BatchEPh' for 'sm_121a'",
+    "ptxas info    : Used 40 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels44_GLOBAL__N__79a0678a_11_logprobs_cu_6fceceaf12merge_kernelEPKfiPKiiPfS3_' for 'sm_121a'",
+    "ptxas info    : Used 40 registers, used 1 barriers, 4176 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels44_GLOBAL__N__79a0678a_11_logprobs_cu_6fceceaf12chunk_kernelEPKfiiPf' for 'sm_121a'",
+    "ptxas info    : Used 36 registers, used 1 barriers, 8320 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels48_GLOBAL__N__38e2509d_15_quantize_act_cu_7fdd52d919dequant_q8_K_kernelEPKhPfx' for 'sm_121a'",
+    "ptxas info    : Used 38 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels48_GLOBAL__N__38e2509d_15_quantize_act_cu_7fdd52d920quantize_q8_K_kernelEPKfPhx' for 'sm_121a'",
+    "ptxas info    : Used 40 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels48_GLOBAL__N__38e2509d_15_quantize_act_cu_7fdd52d919dequant_q8_0_kernelEPKhPfx' for 'sm_121a'",
+    "ptxas info    : Used 40 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels48_GLOBAL__N__38e2509d_15_quantize_act_cu_7fdd52d932quantize_q8_0_scaled_warp_kernelEPKfPhPfx' for 'sm_121a'",
+    "ptxas info    : Used 18 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels48_GLOBAL__N__38e2509d_15_quantize_act_cu_7fdd52d920quantize_q8_0_kernelEPKfPhx' for 'sm_121a'",
+    "ptxas info    : Used 56 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels47_GLOBAL__N__cd1b54b4_14_expert_plan_cu_35c6febd19sort_scatter_kernelEPKiiiiS3_PiS4_S4_' for 'sm_121a'",
+    "ptxas info    : Used 44 registers, used 0 barriers, 2048 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels47_GLOBAL__N__cd1b54b4_14_expert_plan_cu_35c6febd16sort_scan_kernelEPiiiiS2_' for 'sm_121a'",
+    "ptxas info    : Used 29 registers, used 1 barriers, 2064 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels47_GLOBAL__N__cd1b54b4_14_expert_plan_cu_35c6febd17sort_count_kernelEPKiiiPi' for 'sm_121a'",
+    "ptxas info    : Used 18 registers, used 1 barriers, 2048 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels47_GLOBAL__N__cd1b54b4_14_expert_plan_cu_35c6febd15moe_plan_kernelEPKiiiPKyPyPiS7_S7_S7_iPjS6_S7_' for 'sm_121a'",
+    "ptxas info    : Used 40 registers, used 1 barriers, 80 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels2xt11down_kernelILi40ELi512ENS1_3CfgILi40ELi512ELi8ELi64ELi3EEENS0_3moe44_GLOBAL__N__c9458033_11_moe_tile_cu_14d36f158NoFinishEEEvNS1_4PlanENS0_18NativeExpertLayoutEPKtPfT2_b' for 'sm_121a'",
+    "ptxas info    : Used 80 registers, used 1 barriers, 640 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels2xt14gate_up_kernelILi40ELi2048ENS1_3CfgILi40ELi2048ELi16ELi64ELi6EEEEEvNS1_4PlanENS0_18NativeExpertLayoutEPKtPt' for 'sm_121a'",
+    "ptxas info    : Used 109 registers, used 1 barriers, 640 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels2xt14gate_up_kernelILi40ELi2048ENS1_3CfgILi40ELi2048ELi8ELi64ELi3EEEEEvNS1_4PlanENS0_18NativeExpertLayoutEPKtPt' for 'sm_121a'",
+    "ptxas info    : Used 82 registers, used 1 barriers, 640 bytes smem",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels3moe44_GLOBAL__N__c9458033_11_moe_tile_cu_14d36f1511rows_kernelEPKfiPj' for 'sm_121a'",
+    "ptxas info    : Used 12 registers, used 0 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels45_GLOBAL__N__8dad6dcc_12_bf16_gemv_cu_a6083ad422bf16_gemv_split_kernelEPKtS3_Pfxxi' for 'sm_121a'",
+    "ptxas info    : Used 33 registers, used 1 barriers",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels45_GLOBAL__N__8dad6dcc_12_bf16_gemv_cu_a6083ad421bf16_gemv_warp_kernelEPKtS3_Pfxx' for 'sm_121a'",
+    "ptxas info    : Used 39 registers, used 0 barriers"
+  ],
+  "passed": true
+}

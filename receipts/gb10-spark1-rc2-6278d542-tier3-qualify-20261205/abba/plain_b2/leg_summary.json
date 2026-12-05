@@ -1,0 +1,178 @@
+{
+  "leg": "plain_b2",
+  "side": "cand",
+  "commit": "6278d542",
+  "binary_sha256": "717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54",
+  "mode": "plain",
+  "concurrency": "1,4,8,16,32",
+  "max_running": 32,
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8",
+  "rc": 0,
+  "ready_s": 0.507,
+  "peak_rss_mib": 50530.53,
+  "min_memavail_mib": 66678.8,
+  "vmstat_delta": {
+    "pswpin": 3354,
+    "pswpout": 0,
+    "compact_stall": 0,
+    "thp_fault_alloc": 1142
+  },
+  "telemetry": {
+    "drafter_fc_conv_fmt": null,
+    "drafter_weights_mib": null,
+    "pdl_counts": [
+      0,
+      129,
+      168,
+      190,
+      209,
+      210,
+      229,
+      270,
+      280,
+      320,
+      330,
+      360,
+      410
+    ],
+    "pdl_lines": [
+      "12-04 04:18:00 basalt verify: captured the 1-token window (upload no error, sync no error), 360 programmatic dependent launches",
+      "12-04 04:18:00 basalt verify: captured the 2-token window (upload no error, sync no error), 410 programmatic dependent launches",
+      "12-04 04:18:00 basalt verify: captured the 3-token window (upload no error, sync no error), 410 programmatic dependent launches",
+      "12-04 04:18:00 basalt verify: captured the 4-token window (upload no error, sync no error), 410 programmatic dependent launches",
+      "12-04 04:18:01 basalt verify: captured the 1-token window (upload no error, sync no error), 360 programmatic dependent launches",
+      "12-04 04:18:01 basalt verify: captured the 2-token window (upload no error, sync no error), 410 programmatic dependent launches",
+      "12-04 04:18:01 basalt verify: captured the 3-token window (upload no error, sync no error), 410 programmatic dependent launches",
+      "12-04 04:18:01 basalt verify: captured the 4-token window (upload no error, sync no error), 410 programmatic dependent launches",
+      "12-04 04:18:06 basalt verify: captured the 1-token window (upload no error, sync no error), 360 programmatic dependent launches",
+      "12-04 04:18:06 basalt verify: captured the 2-token window (upload no error, sync no error), 410 programmatic dependent launches"
+    ],
+    "cuda0_free_mib": 90070.0,
+    "expert_cache_slots": [],
+    "borrowed_slots": [],
+    "timed_rows_parsed": 549,
+    "timed_rows_expected": 549,
+    "by_cell": {
+      "code_c1": {
+        "count": 3,
+        "mean_engine_tps": 69.9,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 69.9,
+        "mean_ms_per_win": 14.3062
+      },
+      "code_c4": {
+        "count": 12,
+        "mean_engine_tps": 31.75,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 31.75,
+        "mean_ms_per_win": 32.4721
+      },
+      "code_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.646,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 20.6458,
+        "mean_ms_per_win": 51.1265
+      },
+      "code_c16": {
+        "count": 48,
+        "mean_engine_tps": 12.206,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 12.2063,
+        "mean_ms_per_win": 88.3807
+      },
+      "code_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.772,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 6.7719,
+        "mean_ms_per_win": 162.0251
+      },
+      "prose_c1": {
+        "count": 3,
+        "mean_engine_tps": 70.1,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 70.1,
+        "mean_ms_per_win": 14.2653
+      },
+      "prose_c4": {
+        "count": 12,
+        "mean_engine_tps": 32.358,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 32.3583,
+        "mean_ms_per_win": 31.9148
+      },
+      "prose_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.667,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 20.6667,
+        "mean_ms_per_win": 51.0905
+      },
+      "prose_c16": {
+        "count": 48,
+        "mean_engine_tps": 12.306,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 12.3063,
+        "mean_ms_per_win": 87.7758
+      },
+      "prose_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.802,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 6.8021,
+        "mean_ms_per_win": 161.2538
+      },
+      "structured_c1": {
+        "count": 3,
+        "mean_engine_tps": 69.933,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 69.9333,
+        "mean_ms_per_win": 14.2994
+      },
+      "structured_c4": {
+        "count": 12,
+        "mean_engine_tps": 31.708,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 31.7083,
+        "mean_ms_per_win": 32.5117
+      },
+      "structured_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.008,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 20.0083,
+        "mean_ms_per_win": 52.575
+      },
+      "structured_c16": {
+        "count": 48,
+        "mean_engine_tps": 11.887,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 11.8875,
+        "mean_ms_per_win": 90.3935
+      },
+      "structured_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.63,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 6.6302,
+        "mean_ms_per_win": 164.8276
+      }
+    }
+  }
+}

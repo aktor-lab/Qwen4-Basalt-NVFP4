@@ -1,0 +1,51 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T05:19:43.558327+00:00",
+  "candidate": "f8139c0964d6ce33706b8f04aff020a3db16ae9d-perflag",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 1,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": true,
+  "elapsed_s": 764.3946,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 59904
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 59904
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+    "candidate_ref": "abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f",
+    "allow_mismatch": false,
+    "parent_toolchain": null,
+    "candidate_toolchain": null,
+    "diffs": [],
+    "ok": true,
+    "status": "unknown",
+    "message": "No CAS toolchain metadata for parent, candidate arm; toolchain check not enforced"
+  }
+}
