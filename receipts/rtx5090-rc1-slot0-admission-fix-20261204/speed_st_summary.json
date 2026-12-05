@@ -1,0 +1,213 @@
+{
+  "metric": "median over workloads of median_sum_stream_decode_tok_s",
+  "cells": [
+    {
+      "mode": "df2",
+      "ctx": 8192,
+      "c": 1,
+      "L1": 642.23,
+      "C1": 572.88,
+      "C2": 567.1,
+      "L2": 637.0,
+      "C_mean_vs_L_mean_pct": -10.89,
+      "L1_L2_spread_pct": 0.82,
+      "C1_C2_spread_pct": 1.01
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 1,
+      "L1": 332.23,
+      "C1": 332.05,
+      "C2": 331.98,
+      "L2": 331.84,
+      "C_mean_vs_L_mean_pct": -0.01,
+      "L1_L2_spread_pct": 0.12,
+      "C1_C2_spread_pct": 0.02
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 8,
+      "L1": 1102.27,
+      "C1": 1078.7,
+      "C2": 1106.03,
+      "L2": 1079.86,
+      "C_mean_vs_L_mean_pct": 0.12,
+      "L1_L2_spread_pct": 2.05,
+      "C1_C2_spread_pct": 2.5
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 16,
+      "L1": 1456.55,
+      "C1": 1432.04,
+      "C2": 1473.34,
+      "L2": 1448.3,
+      "C_mean_vs_L_mean_pct": 0.02,
+      "L1_L2_spread_pct": 0.57,
+      "C1_C2_spread_pct": 2.84
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 32,
+      "L1": 1713.62,
+      "C1": 1679.84,
+      "C2": 1734.63,
+      "L2": 1694.61,
+      "C_mean_vs_L_mean_pct": 0.18,
+      "L1_L2_spread_pct": 1.12,
+      "C1_C2_spread_pct": 3.21
+    }
+  ],
+  "per_workload": [
+    {
+      "mode": "df2",
+      "c": 1,
+      "workload": "code",
+      "L1": 626.67,
+      "C1": 525.41,
+      "C2": 508.88,
+      "L2": 627.76,
+      "C_mean_vs_L_mean_pct": -17.55
+    },
+    {
+      "mode": "df2",
+      "c": 1,
+      "workload": "structured",
+      "L1": 657.79,
+      "C1": 620.35,
+      "C2": 625.31,
+      "L2": 646.24,
+      "C_mean_vs_L_mean_pct": -4.48
+    },
+    {
+      "mode": "plain",
+      "c": 1,
+      "workload": "code",
+      "L1": 332.32,
+      "C1": 332.07,
+      "C2": 331.79,
+      "L2": 331.52,
+      "C_mean_vs_L_mean_pct": 0.0
+    },
+    {
+      "mode": "plain",
+      "c": 1,
+      "workload": "structured",
+      "L1": 332.14,
+      "C1": 332.03,
+      "C2": 332.17,
+      "L2": 332.16,
+      "C_mean_vs_L_mean_pct": -0.02
+    },
+    {
+      "mode": "plain",
+      "c": 8,
+      "workload": "code",
+      "L1": 1126.14,
+      "C1": 1078.48,
+      "C2": 1030.96,
+      "L2": 1027.67,
+      "C_mean_vs_L_mean_pct": -2.06
+    },
+    {
+      "mode": "plain",
+      "c": 8,
+      "workload": "structured",
+      "L1": 1078.4,
+      "C1": 1078.91,
+      "C2": 1181.09,
+      "L2": 1132.04,
+      "C_mean_vs_L_mean_pct": 2.24
+    },
+    {
+      "mode": "plain",
+      "c": 16,
+      "workload": "code",
+      "L1": 1471.17,
+      "C1": 1420.4,
+      "C2": 1427.67,
+      "L2": 1416.87,
+      "C_mean_vs_L_mean_pct": -1.38
+    },
+    {
+      "mode": "plain",
+      "c": 16,
+      "workload": "structured",
+      "L1": 1441.93,
+      "C1": 1443.68,
+      "C2": 1519.01,
+      "L2": 1479.72,
+      "C_mean_vs_L_mean_pct": 1.4
+    },
+    {
+      "mode": "plain",
+      "c": 32,
+      "workload": "code",
+      "L1": 1695.63,
+      "C1": 1655.09,
+      "C2": 1718.3,
+      "L2": 1637.89,
+      "C_mean_vs_L_mean_pct": 1.2
+    },
+    {
+      "mode": "plain",
+      "c": 32,
+      "workload": "structured",
+      "L1": 1731.6,
+      "C1": 1704.59,
+      "C2": 1750.96,
+      "L2": 1751.33,
+      "C_mean_vs_L_mean_pct": -0.79
+    }
+  ],
+  "residency": {
+    "df2-8192": {
+      "L1": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      },
+      "C1": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      },
+      "C2": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      },
+      "L2": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      }
+    },
+    "plain-8192": {
+      "L1": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      },
+      "C1": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      },
+      "C2": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      },
+      "L2": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-12-04T22:18:51.084565+00:00",
+  "host": "forge",
+  "engine": "basalt-4e74c440",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtx5090",
+  "drafter": "none",
+  "profile": "qualify",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1
+    ],
+    "workloads": [
+      "code",
+      "prose",
+      "structured"
+    ],
+    "reps": 3,
+    "max_tokens": 400,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 20178,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8231,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.476,
+      "median_stream_tok_s": 333.77,
+      "median_agg_tok_s": 242.41,
+      "median_agg_decode_tok_s": 333.77,
+      "median_ttft_s": 0.454,
+      "median_prefill_tok_s": 18137.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 8221,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.354,
+      "median_stream_tok_s": 334.05,
+      "median_agg_tok_s": 242.65,
+      "median_agg_decode_tok_s": 334.05,
+      "median_ttft_s": 0.454,
+      "median_prefill_tok_s": 18124.2,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8242,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.61,
+      "median_stream_tok_s": 334.8,
+      "median_agg_tok_s": 242.88,
+      "median_agg_decode_tok_s": 334.8,
+      "median_ttft_s": 0.455,
+      "median_prefill_tok_s": 18133.1,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/home/lasse/qwen4-work/item175-neon-strike1/speed/cal_cache.json",
+    "hits": 3,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  }
+}

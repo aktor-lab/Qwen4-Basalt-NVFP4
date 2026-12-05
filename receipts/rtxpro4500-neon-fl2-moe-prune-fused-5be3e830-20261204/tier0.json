@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "build_host": "thinkstation",
+  "arch": "sm_120a",
+  "toolchain": "GCC 15.2.0, CUDA 13.1.115",
+  "commit": "5be3e83035b76ba72229d5ec628580130f317997",
+  "parent_commit": "30faace524af52871f988be4d37acaede72e24ce",
+  "base_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "baseline_artifact_sha256": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+  "changed_cuda_units": [
+    "dec_moe.cu.o",
+    "hc_fused.cu.o",
+    "hc_fused_a3b.cu.o",
+    "mid_chain.cu.o",
+    "mid_chain_a3b.cu.o",
+    "native_moe.cu.o",
+    "native_router.cu.o",
+    "verify_kernels.cu.o"
+  ],
+  "unit_summary": {
+    "dec_moe.cu.o": {
+      "kernels": 169,
+      "stack_bytes": 1808,
+      "spill_stores_bytes": 612,
+      "spill_loads_bytes": 744,
+      "max_regs": 255,
+      "max_static_smem_bytes": 48128
+    },
+    "hc_fused.cu.o": {
+      "kernels": 19,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "max_regs": 254,
+      "max_static_smem_bytes": 512
+    },
+    "hc_fused_a3b.cu.o": {
+      "kernels": 16,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "max_regs": 218,
+      "max_static_smem_bytes": 512
+    },
+    "mid_chain.cu.o": {
+      "kernels": 32,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "max_regs": 128,
+      "max_static_smem_bytes": 0
+    },
+    "mid_chain_a3b.cu.o": {
+      "kernels": 32,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "max_regs": 128,
+      "max_static_smem_bytes": 0
+    },
+    "native_moe.cu.o": {
+      "kernels": 11,
+      "stack_bytes": 0,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "max_regs": 96,
+      "max_static_smem_bytes": 64
+    },
+    "native_router.cu.o": {
+      "kernels": 10,
+      "stack_bytes": 112,
+      "spill_stores_bytes": 0,
+      "spill_loads_bytes": 0,
+      "max_regs": 96,
+      "max_static_smem_bytes": 0
+    },
+    "verify_kernels.cu.o": {
+      "kernels": 46,
+      "stack_bytes": 272,
+      "spill_stores_bytes": 16,
+      "spill_loads_bytes": 16,
+      "max_regs": 168,
+      "max_static_smem_bytes": 24580
+    }
+  },
+  "strict_violations": [],
+  "max_static_smem_limit_bytes": 101376,
+  "artifact_sha256": "1bda446be2ed0efd0e8a8930cfaf742e3a45ce89ef4acc5dd1022b881f9b7135",
+  "staged_at": "2026-12-04T21:38:43.672815+00:00",
+  "modified_kernels_checked": 47,
+  "modified_kernels_max_regs": 254,
+  "modified_kernels_max_static_smem_bytes": 24580,
+  "new_or_increased_stack_spill_records": []
+}

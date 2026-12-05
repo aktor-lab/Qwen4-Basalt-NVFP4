@@ -1,0 +1,81 @@
+{
+  "mode": "spec0",
+  "slots": "4,8",
+  "tokens_per_stream": 128,
+  "oracle_total_tokens": 3072,
+  "oracle_equal_tokens": 1981,
+  "cand_in_binary_vs_oracle": {
+    "matched_streams": 15,
+    "total_streams": 24,
+    "matched_tokens": 1981,
+    "total_tokens": 3072,
+    "diffs": {
+      "c4:alone:3(conv)": 2,
+      "c4:together:0(conv)": 14,
+      "c4:together:2(prose)": 0,
+      "c8:alone:3(conv)": 2,
+      "c8:alone:5(prose)": 9,
+      "c8:alone:6(conv)": 0,
+      "c8:together:0(conv)": 2,
+      "c8:together:2(prose)": 0,
+      "c8:together:5(prose)": 0
+    }
+  },
+  "base_in_binary_vs_base_ref": {
+    "matched_streams": 12,
+    "total_streams": 24,
+    "matched_tokens": 1620,
+    "total_tokens": 3072,
+    "diffs": {
+      "c4:alone:3(conv)": 2,
+      "c4:together:0(conv)": 2,
+      "c4:together:2(prose)": 0,
+      "c4:together:3(conv)": 14,
+      "c8:alone:3(conv)": 2,
+      "c8:alone:5(prose)": 9,
+      "c8:alone:6(conv)": 0,
+      "c8:together:0(conv)": 2,
+      "c8:together:2(prose)": 0,
+      "c8:together:3(conv)": 14,
+      "c8:together:5(prose)": 0,
+      "c8:together:6(conv)": 14
+    }
+  },
+  "cand_df2_ref_vs_spec0_ref_diffs": {},
+  "cross_binary_together_diffs": {
+    "c4:together:0": 2,
+    "c8:together:0": 27
+  },
+  "cross_binary_alone_diffs": {
+    "c4:alone:0": 14,
+    "c4:alone:2": 9,
+    "c4:alone:3": 9,
+    "c8:alone:0": 14,
+    "c8:alone:2": 9,
+    "c8:alone:3": 9,
+    "c8:alone:5": 9,
+    "c8:alone:6": 13
+  },
+  "cross_binary_ref_diffs": {
+    "ref:conv": 14,
+    "ref:prose": 9
+  },
+  "cand_ref_vs_base_c4_together_diffs": {
+    "conv": 2,
+    "prose": 0
+  },
+  "tok_s": {
+    "4": {
+      "base": 116.91163168294426,
+      "cand": 116.65530734947409
+    },
+    "8": {
+      "base": 154.5752821543876,
+      "cand": 154.3716852535241
+    }
+  },
+  "in_binary_stdout_last": {
+    "base": "BATCH DIFFERS",
+    "cand": "BATCH DIFFERS"
+  }
+}

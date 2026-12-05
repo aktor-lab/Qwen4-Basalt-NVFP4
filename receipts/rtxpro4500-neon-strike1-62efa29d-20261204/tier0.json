@@ -1,0 +1,118 @@
+{
+  "schema": "qwen4-tier0/1",
+  "created_at": "2026-12-04T21:39:38+00:00",
+  "commit": "62efa29d",
+  "full_commit": "62efa29daa75f19cee7ca64c5e4896ee6bc0cf24",
+  "parent_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "sm_arch": "sm_120",
+  "artifact_name": "basalt",
+  "binary_sha256": "41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c",
+  "binary_bytes": 187888760,
+  "tier0_passed": true,
+  "modified_cuda_files": [
+    "src/models/qwen4exp/kernels/native_moe.cu"
+  ],
+  "scoped_kernels_checked": 10,
+  "scoped_violations": 0,
+  "total_ptxas_entries_logged": 4051,
+  "max_static_smem_bytes": 44800,
+  "max_dynamic_smem_limit_bytes": 101376,
+  "cpu_ctests_passed": "106/106 (105 cpu + 1 avx512, 0 failed, CUDA_VISIBLE_DEVICES='')",
+  "builder": "omarchy-itxed CCD1 (nvidia/cuda:13.0.2-devel-ubuntu24.04, CUDA 13.0.88, GCC 13.3, glibc 2.39)",
+  "collaborators": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "modified_kernels": [
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 72,
+      "smem_bytes": 64,
+      "barriers": 1
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 72,
+      "smem_bytes": 64,
+      "barriers": 1
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb1ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 96,
+      "smem_bytes": 64,
+      "barriers": 1
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb1ELb1EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 96,
+      "smem_bytes": 64,
+      "barriers": 1
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79017dm_combine_kernelEPKfS3_S3_PKNS0_6DmPlanES3_S3_PfliPVKjS9_jS3_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 40,
+      "smem_bytes": 64,
+      "barriers": 1
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb0EEEvPKfS4_S4_PfliS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 70,
+      "smem_bytes": 0,
+      "barriers": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb1EEEvPKfS4_S4_PfliS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 70,
+      "smem_bytes": 0,
+      "barriers": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb0EEEvPKfS4_S4_PfliS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "smem_bytes": 0,
+      "barriers": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb1EEEvPKfS4_S4_PfliS4_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "smem_bytes": 0,
+      "barriers": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__a2b595df_13_native_moe_cu_6ec5c7907combineEPKfS3_S3_PfliS3_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 40,
+      "smem_bytes": 0,
+      "barriers": 0
+    }
+  ]
+}

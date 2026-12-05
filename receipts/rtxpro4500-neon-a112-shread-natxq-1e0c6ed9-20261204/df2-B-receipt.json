@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-04T22:12:17.109471+00:00",
+  "host": "omarchy-itxed",
+  "engine": "basalt-neon-a112-shread-1e0c6ed9",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtxpro4500",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1,
+      8
+    ],
+    "workloads": [
+      "code",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 20990,
+  "theoretical_plain_ceiling_tok_s": 354.76,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8202,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.122,
+      "median_stream_tok_s": 271.4,
+      "median_agg_tok_s": 118.41,
+      "median_agg_decode_tok_s": 271.4,
+      "median_ttft_s": 0.968,
+      "median_prefill_tok_s": 8692.9,
+      "valid": true,
+      "ceiling_pct": 76.5,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8202,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.122,
+      "median_stream_tok_s": 89.75,
+      "median_agg_tok_s": 183.93,
+      "median_agg_decode_tok_s": 202.04,
+      "median_ttft_s": 6.478,
+      "median_prefill_tok_s": 1266.2,
+      "valid": true,
+      "ceiling_pct": 25.3,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8213,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.256,
+      "median_stream_tok_s": 302.0,
+      "median_agg_tok_s": 135.43,
+      "median_agg_decode_tok_s": 302.0,
+      "median_ttft_s": 0.817,
+      "median_prefill_tok_s": 10048.3,
+      "valid": true,
+      "ceiling_pct": 85.1,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8213,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.256,
+      "median_stream_tok_s": 81.46,
+      "median_agg_tok_s": 179.5,
+      "median_agg_decode_tok_s": 423.37,
+      "median_ttft_s": 6.466,
+      "median_prefill_tok_s": 1270.2,
+      "valid": true,
+      "ceiling_pct": 23.0,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "./qwen4-basalt/qwen4-basalt/item173-neon-a112-shread-natxq/cal_cache.json",
+    "hits": 2,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  }
+}

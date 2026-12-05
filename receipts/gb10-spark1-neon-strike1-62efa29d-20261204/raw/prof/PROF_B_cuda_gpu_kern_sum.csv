@@ -1,0 +1,74 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+13.0,251579968,78,3225384.2,3188400.0,3117536,3691520,121053.1,"basalt::prefill::prefill_a3b::<unnamed>::gr_write_norm_rs_kernel(float *, const float *, const float *, long, const float *, float, float *, unsigned short *, unsigned short *)"
+12.1,234403360,110,2130939.6,1859504.0,436064,5403136,1512008.1,void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_f16_128x256_32x3_tn_align8>(T1::Params)
+8.9,171916736,80,2148959.2,2212992.0,1804352,2787840,246179.6,"basalt::prefill::prefill_a3b::<unnamed>::gr_up_mix_kernel(const unsigned short *, const unsigned short *, const float *, const float *, const float *, float *, unsigned short *, unsigned short *, unsigned short *, long)"
+8.3,160889856,90,1787665.1,1878128.0,48992,2617760,519713.6,"void basalt::prefill::fp4::<unnamed>::batch_gemm_kernel<(bool)0, (bool)0>(basalt::prefill::fp4::<unnamed>::BatchGemmArgs)"
+8.3,159595552,90,1773283.9,1876912.0,25280,2748512,508929.2,"void basalt::prefill::fp4::<unnamed>::batch_gemm_kernel<(bool)1, (bool)1>(basalt::prefill::fp4::<unnamed>::BatchGemmArgs)"
+6.4,123492256,10,12349225.6,12320784.0,11867968,13775104,552411.6,"void basalt::kernels::q4_moe::<unnamed>::prompt_attn_warp_kernel<(bool)0>(const float *, basalt::kernels::QsaAttnPools, const int *, const int *, int, int, float, float *, int)"
+6.2,120785152,40,3019628.8,2959584.0,2918496,3448416,134407.8,"void basalt::prefill::prefill_a3b::<unnamed>::moe_combine_kernel<(int)8>(const float *, const int *, const float *, const float *, const float *, float *, long)"
+3.9,75100480,30,2503349.3,2477472.0,2461440,2700000,60782.7,"void basalt::kernels::<unnamed>::gdn_conv_tiled_kernel<float, (int)32>(const float *, const T1 *, const float *, T1 *, long)"
+3.8,73088160,40,1827204.0,1736704.0,1672128,2460608,172706.7,nvjet_sm121_hss_mma_128x208x64_2_32x104x64_tmaAB_bz_TNNN
+3.4,65885568,30,2196185.6,2097056.0,2042624,2807264,192558.0,"void basalt::kernels::<unnamed>::gdn_chunk_kernel<float, (int)32>(float *, const T1 *, const basalt::kernels::<unnamed>::QkChunk *, const basalt::kernels::<unnamed>::Control *, float *, int)"
+3.4,65464768,80,818309.6,800112.0,769696,1036320,52614.4,nvjet_sm121_tss_mma_128x128x64_3_64x32x64_tmaAB_bz_TNNN
+2.6,50585311,80,632316.4,620448.0,584832,797664,36079.3,void cutlass::Kernel2<cutlass_80_wmma_tensorop_s161616gemm_bf16_32x32_128x1_tn_align2>(T1::Params)
+2.5,48173216,30,1605773.9,1579472.0,1565600,1847392,66217.9,"void basalt::kernels::<unnamed>::gdn_out_norm_kernel<(int)32>(const float *, const float *, float, const float *, unsigned short *, float *, basalt::kernels::GdnGate)"
+1.7,32360288,30,1078676.3,1063584.0,1025312,1192480,38207.7,"void basalt::kernels::<unnamed>::gdn_prepare_kernel<float, (int)32>(const T1 *, const float *, const float *, float, int, basalt::kernels::<unnamed>::QkChunk *, basalt::kernels::<unnamed>::Control *)"
+1.5,28340735,250,113362.9,24816.0,18336,464608,117123.5,"void basalt::kernels::<unnamed>::dequant_kernel<(int)14, basalt::kernels::<unnamed>::H16, (bool)1>(const unsigned char *, long, long, long, long, T2 *)"
+1.4,26348224,100,263482.2,255280.0,230400,446688,35710.9,nvjet_sm121_hss_mma_128x176x64_2_32x88x64_tmaAB_bz_TNNN
+1.3,25952768,40,648819.2,641520.0,609888,739552,22849.7,"void basalt::prefill::fp4::<unnamed>::quantize_kernel<(int)4, (bool)1, (bool)0>(const float *, const int *, const int *, const int *, int, unsigned char *, float *, int, long, long)"
+1.0,18923232,320,59135.1,71040.0,4000,266336,34524.6,"void basalt::kernels::<unnamed>::block_topk_reg_kernel<(int)33>(const float *, const int *, long, long, int *)"
+0.9,17194272,320,53732.1,56608.0,12160,143424,24613.5,"basalt::kernels::<unnamed>::block_scores_tc_kernel(const float *, const float *, const int *, long, long, long, float *)"
+0.8,14722272,30,490742.4,180352.0,133504,1373312,467282.7,"basalt::prefill::prefill_a3b::<unnamed>::rms_rows_kernel(float *, const float *, long, long, float)"
+0.7,13495360,10,1349536.0,1351392.0,1326400,1357600,8757.0,"basalt::prefill::prefill_a3b::<unnamed>::gate_attn_kernel(const float *, const float *, unsigned short *, long)"
+0.7,13484416,90,149826.8,163296.0,2528,272704,48669.0,"void basalt::prefill::fp4::<unnamed>::quantize_bf16_kernel<(int)512>(const unsigned short *, const int *, const int *, int, unsigned char *, float *)"
+0.6,11768384,60,196139.7,176928.0,170816,412640,38569.5,nvjet_sm121_tss_mma_128x176x64_2_32x88x64_tmaAB_bz_TNNN
+0.6,10808958,60,180149.3,188112.0,152352,231360,22896.0,nvjet_sm121_tss_mma_64x104x64_4_16x104x64_tmaAB_bz_TNNN
+0.6,10714272,10,1071427.2,1066256.0,1045056,1140608,25935.5,"basalt::prefill::prefill_a3b::<unnamed>::split_q_kernel(const float *, float *, long)"
+0.5,10568800,33,320266.7,303040.0,292576,443680,37710.5,"void basalt::kernels::wgemm::detail::wgemm_kernel<(int)2, (int)64, (int)1, (int)128, (int)4, (int)4, (int)1, (int)2>(basalt::kernels::wgemm::detail::Args)"
+0.4,8220544,165,49821.5,48288.0,32160,114304,10866.2,"void basalt::kernels::wgemm::detail::wgemm_kernel<(int)1, (int)64, (int)1, (int)256, (int)4, (int)8, (int)1, (int)1>(basalt::kernels::wgemm::detail::Args)"
+0.4,8126688,40,203167.2,200128.0,191392,266688,11866.6,"std::enable_if<!T7, void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, float, float, float, (bool)0, (bool)1, (bool)1, (bool)0, (int)6, (bool)0, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<const __nv_bfloat16>, cublasGemvTensorStridedBatched<const float>, cublasGemvTensorStridedBatched<float>, float>>(T13)"
+0.4,7736800,40,193420.0,192416.0,157984,226016,8756.0,"basalt::prefill::prefill_a3b::<unnamed>::swiglu_pair_kernel(const float *, const float *, unsigned short *, long)"
+0.4,6861920,3,2287306.7,2344224.0,2166720,2350976,104485.7,"basalt::kernels::ple_2048::<unnamed>::rms_rep_kernel(const float *, const float *, float *)"
+0.3,5592000,2,2796000.0,2796000.0,2610880,2981120,261799.2,"basalt::prefill::prefill_a3b::<unnamed>::gr_write_kernel(float *, const float *, const float *, long, long)"
+0.3,5503328,1,5503328.0,5503328.0,5503328,5503328,0.0,"void basalt::kernels::nvfp4p::<unnamed>::to_planes_kernel<basalt::kernels::nvfp4p::<unnamed>::Q80p4Values>(T1, long, long, const float *, unsigned char *)"
+0.3,5229664,1,5229664.0,5229664.0,5229664,5229664,0.0,"void basalt::kernels::nvfp4p::<unnamed>::amax_kernel<basalt::kernels::nvfp4p::<unnamed>::Q80p4Values>(T1, long, long, unsigned int *)"
+0.3,4854496,165,29421.2,27648.0,3648,73440,6548.2,"basalt::models::qwen4exp::<unnamed>::kv_commit_batch_kernel(const float *, const float *, const float *, float, basalt::models::qwen4exp::<unnamed>::Q4Df2RopeFreq, const int *, const int *, basalt::models::qwen4exp::Q4Df2CommitSegs, long)"
+0.3,4844896,1,4844896.0,4844896.0,4844896,4844896,0.0,void basalt::kernels::<unnamed>::q80p_pack_kernel<(int)64>(unsigned char *)
+0.2,4651136,1,4651136.0,4651136.0,4651136,4651136,0.0,"basalt::kernels::ple_2048::<unnamed>::conv_residual_batch_kernel(const float *, const float *, const unsigned short *, float *, const float *, int)"
+0.2,4576672,2,2288336.0,2288336.0,940480,3636192,1906156.2,void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_128x256_32x3_tn_align8>(T1::Params)
+0.2,3584608,30,119486.9,38608.0,20192,309312,126463.5,"void basalt::prefill::prefill_a3b::<unnamed>::rope_kernel<(bool)0>(float *, long, long, long, long, float, float, float, float, float, float, const int *, basalt::kernels::RopeTab)"
+0.2,3578367,160,22364.8,25392.0,12224,51456,7158.7,"basalt::kernels::<unnamed>::hc8_dequant_bf16_kernel(const signed char *, const unsigned short *, int, int, long, long, unsigned short *)"
+0.2,3317568,2,1658784.0,1658784.0,1653536,1664032,7421.8,"basalt::prefill::prefill_a3b::<unnamed>::gr_norm_rs_kernel(const float *, const float *, float, float *, unsigned short *, unsigned short *)"
+0.1,2807136,35,80203.9,53600.0,5952,163424,71119.2,"void basalt::kernels::nvfp4p::<unnamed>::amax_kernel<basalt::kernels::nvfp4p::<unnamed>::Bf16Values>(T1, long, long, unsigned int *)"
+0.1,2568672,80,32108.4,29792.0,28864,80640,7336.4,"basalt::prefill::prefill_a3b::<unnamed>::gr_silu_kernel(const float *, unsigned short *, unsigned short *, long)"
+0.1,2076480,1,2076480.0,2076480.0,2076480,2076480,0.0,"basalt::kernels::ple_2048::<unnamed>::gate_kernel(const float *, const float *, float *, float)"
+0.1,1923008,10,192300.8,188880.0,165344,222368,15865.0,"basalt::prefill::prefill_a3b::<unnamed>::kv_append_kernel(const float *, const float *, long, const int *, long, unsigned short *, unsigned short *, signed char *, signed char *, unsigned short *, unsigned short *, basalt::kernels::KvHostPools, basalt::kernels::KvHostPools)"
+0.1,1529952,1,1529952.0,1529952.0,1529952,1529952,0.0,"basalt::kernels::ple_2048::<unnamed>::broadcast_batch_kernel(const float *, const float *, float *, int)"
+0.1,1409632,1,1409632.0,1409632.0,1409632,1409632,0.0,"basalt::prefill::prefill_a3b::<unnamed>::gr_broadcast_kernel(const float *, float *, long)"
+0.1,1305088,35,37288.2,19008.0,4672,73312,29548.3,"void basalt::kernels::nvfp4p::<unnamed>::to_planes_kernel<basalt::kernels::nvfp4p::<unnamed>::Bf16Values>(T1, long, long, const float *, unsigned char *)"
+0.1,1064512,40,26612.8,24688.0,20992,64288,7012.1,"basalt::prefill::fused::<unnamed>::place_kernel(const int *, long, int, int, basalt::prefill::fused::<unnamed>::Tables, int *, int *)"
+0.1,1029888,33,31208.7,28736.0,19936,84384,11964.0,"void basalt::kernels::wgemm::<unnamed>::norm_pack_kernel<float>(const T1 *, const float *, float, long, unsigned short *, float *)"
+0.1,982048,40,24551.2,24048.0,23360,35520,1987.4,"void basalt::prefill::prefill_a3b::<unnamed>::route_kernel<(int)8, (int)8, (bool)1>(const float *, int *, float *, long)"
+0.0,779520,320,2436.0,1824.0,1536,20352,2485.7,"basalt::kernels::<unnamed>::block_scores_tail_kernel(const float *, const float *, const int *, long, float *)"
+0.0,729888,48,15206.0,14528.0,6432,23616,4865.0,basalt::kernels::q4_a3b::<unnamed>::gr_up_multi_kernel(basalt::kernels::q4_a3b::<unnamed>::GrMulti)
+0.0,659040,32,20595.0,20304.0,10720,36544,6093.2,"void basalt::kernels::q4_a3b::<unnamed>::gr_down_multi_kernel<(int)2048, (int)8>(basalt::kernels::q4_a3b::<unnamed>::GrMulti)"
+0.0,431936,1,431936.0,431936.0,431936,431936,0.0,"basalt::prefill::prefill_a3b::<unnamed>::to_bf16_kernel(const float *, unsigned short *, unsigned short *, long)"
+0.0,361856,16,22616.0,22208.0,14016,30272,4950.2,"void basalt::kernels::q4_a3b::<unnamed>::gr_down_staged_deep_kernel<(int)8, (int)3>(basalt::kernels::q4_a3b::<unnamed>::GrMulti)"
+0.0,339392,1,339392.0,339392.0,339392,339392,0.0,"basalt::kernels::<unnamed>::embed_rows_kernel(int, const unsigned char *, const unsigned char *, long, unsigned long, const int *, long, float *)"
+0.0,289888,5,57977.6,60320.0,41568,66944,9604.0,"basalt::models::qwen4exp::<unnamed>::copy_tap_bf16_kernel(const unsigned short *, int, unsigned short *)"
+0.0,254976,10,25497.6,26192.0,18720,27232,2439.5,"void basalt::kernels::q4_flash::<unnamed>::append_blocks<(bool)0>(const float *, long, long, int, const float *, float, const float *, const float *, float *, int *, long, long, float, float, float, float, float, float, const int *, basalt::kernels::RopeTab)"
+0.0,221632,30,7387.7,6896.0,6720,17184,1951.6,"void basalt::kernels::<unnamed>::gdn_gates_kernel<(int)32>(const float *, const float *, const float *, float *, float *, long)"
+0.0,200864,40,5021.6,4160.0,3872,21408,3352.1,"basalt::prefill::fused::<unnamed>::count_kernel(const int *, long, int, int *)"
+0.0,97408,40,2435.2,1728.0,1696,21248,3147.0,"basalt::prefill::fp4::<unnamed>::plan_blocks_kernel(const int *, int, int *, int *)"
+0.0,92448,40,2311.2,2240.0,1984,3520,270.5,"basalt::prefill::fused::<unnamed>::scan_kernel(basalt::prefill::fused::<unnamed>::Tables, int)"
+0.0,86432,16,5402.0,5488.0,4544,6272,670.4,basalt::kernels::q4_a3b::<unnamed>::gr_norm_multi_kernel(basalt::kernels::q4_a3b::<unnamed>::GrMulti)
+0.0,84000,32,2625.0,2656.0,2368,3744,255.9,basalt::kernels::q4_a3b::<unnamed>::gr_norm_split_kernel(basalt::kernels::q4_a3b::<unnamed>::GrMulti)
+0.0,77856,30,2595.2,2144.0,1792,9120,1648.8,"void basalt::kernels::<unnamed>::gdn_conv_hist_kernel<float, (int)32>(float *, const T1 *, long)"
+0.0,42720,10,4272.0,2640.0,2624,12736,3301.1,"void basalt::kernels::q4_flash::<unnamed>::append_first<(bool)0>(const float *, const float *, float, float *, float *, float, float, float, float, float, float, const int *, basalt::kernels::RopeTab)"
+0.0,39264,2,19632.0,19632.0,12576,26688,9978.7,basalt::kernels::q4_a3b::<unnamed>::gr_up_kernel(basalt::kernels::FusedGrArgs)
+0.0,37856,36,1051.6,1024.0,992,1696,120.0,"basalt::kernels::nvfp4p::<unnamed>::gs_kernel(const unsigned int *, float *)"
+0.0,32160,2,16080.0,16080.0,7616,24544,11969.9,basalt::kernels::q4_a3b::<unnamed>::gr_down_kernel(basalt::kernels::FusedGrArgs)
+0.0,19776,10,1977.6,2048.0,1280,2240,262.9,"basalt::kernels::q4_flash::<unnamed>::append_tail(const float *, long, long, float *)"
+0.0,6080,1,6080.0,6080.0,6080,6080,0.0,"void basalt::kernels::<unnamed>::dequant_flat_kernel<float>(int, const void *, T1 *, const float *)"
+0.0,3936,1,3936.0,3936.0,3936,3936,0.0,"basalt::kernels::ple_2048::<unnamed>::history_batch_kernel(float *, const float *, int)"
+0.0,1888,1,1888.0,1888.0,1888,1888,0.0,"basalt::prefill::mmq::<unnamed>::iota_kernel(int *, long)"

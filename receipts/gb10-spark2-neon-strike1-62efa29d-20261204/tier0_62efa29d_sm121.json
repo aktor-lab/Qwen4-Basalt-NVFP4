@@ -1,0 +1,118 @@
+{
+  "commit": "62efa29d",
+  "parent_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "sm_arch": "sm_121",
+  "binary_sha256": "b40b0befdbc603089df282b52f199f860ffea775507e4183e3a57deab6386f4e",
+  "baseline_4e74c440": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "candidate_62efa29d": {
+    "ptxas_records": 8199,
+    "max_registers": 255,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "delta_vs_4e74c440": {
+    "max_smem_bytes": 0,
+    "new_stack_bytes": 0,
+    "new_spill_stores_bytes": 0,
+    "new_spill_loads_bytes": 0
+  },
+  "native_moe_kernels_cuobjdump": {
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_": {
+      "reg": 72,
+      "stack": 0,
+      "shared": 1088,
+      "local": 0,
+      "raw": "REG:72 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:1008 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_": {
+      "reg": 72,
+      "stack": 0,
+      "shared": 1088,
+      "local": 0,
+      "raw": "REG:72 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:1008 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb1ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_": {
+      "reg": 96,
+      "stack": 0,
+      "shared": 1088,
+      "local": 0,
+      "raw": "REG:96 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:1008 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb1ELb1EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_": {
+      "reg": 96,
+      "stack": 0,
+      "shared": 1088,
+      "local": 0,
+      "raw": "REG:96 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:1008 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79017dm_combine_kernelEPKfS3_S3_PKNS0_6DmPlanES3_S3_PfliPVKjS9_jS3_": {
+      "reg": 40,
+      "stack": 0,
+      "shared": 1088,
+      "local": 0,
+      "raw": "REG:40 STACK:0 SHARED:1088 LOCAL:0 CONSTANT[0]:1000 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb0EEEvPKfS4_S4_PfliS4_": {
+      "reg": 70,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:70 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb1EEEvPKfS4_S4_PfliS4_": {
+      "reg": 70,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:70 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb0EEEvPKfS4_S4_PfliS4_": {
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:64 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb1EEEvPKfS4_S4_PfliS4_": {
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:64 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c7907combineEPKfS3_S3_PfliS3_": {
+      "reg": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:40 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    }
+  },
+  "combine_kernels_ptxas": [
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels3moe43_GLOBAL__N__5e47cb63_10_moe_ffn_cu_019c682a14combine_kernelI6__halfEEvPtPKT_PKfSA_iSA_ii' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels3moe43_GLOBAL__N__5e47cb63_10_moe_ffn_cu_019c682a14combine_kernelI6__halfEEvPtPKT_PKfSA_iSA_ii\nptxas info    : Used 38 registers, used 0 barriers\nptxas info    : Compile time = 7.653 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels3moe43_GLOBAL__N__5e47cb63_10_moe_ffn_cu_019c682a14combine_kernelIfEEvPtPKT_PKfS9_iS9_ii' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels3moe43_GLOBAL__N__5e47cb63_10_moe_ffn_cu_019c682a14combine_kernelIfEEvPtPKT_PKfS9_iS9_ii\nptxas info    : Used 38 registers, used 0 barriers\nptxas info    : Compile time = 6.989 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels49_GLOBAL__N__f959ef5d_16_shared_expert_cu_88c1b60218moe_combine_kernelEPKfS3_S3_Pfiii' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels49_GLOBAL__N__f959ef5d_16_shared_expert_cu_88c1b60218moe_combine_kernelEPKfS3_S3_Pfiii\nptxas info    : Used 40 registers, used 0 barriers\nptxas info    : Compile time = 4.027 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_\nptxas info    : Used 72 registers, used 1 barriers, 64 bytes smem\nptxas info    : Compile time = 14.816 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_\nptxas info    : Used 72 registers, used 1 barriers, 64 bytes smem\nptxas info    : Compile time = 14.252 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb1ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb1ELb1ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_\nptxas info    : Used 96 registers, used 1 barriers, 64 bytes smem\nptxas info    : Compile time = 39.957 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb1ELb1EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79018dm_combine4_kernelILi10ELb0ELb1ELb1EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_\nptxas info    : Used 96 registers, used 1 barriers, 64 bytes smem\nptxas info    : Compile time = 41.666 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79017dm_combine_kernelEPKfS3_S3_PKNS0_6DmPlanES3_S3_PfliPVKjS9_jS3_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79017dm_combine_kernelEPKfS3_S3_PKNS0_6DmPlanES3_S3_PfliPVKjS9_jS3_\nptxas info    : Used 40 registers, used 1 barriers, 64 bytes smem\nptxas info    : Compile time = 12.186 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb0EEEvPKfS4_S4_PfliS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb0EEEvPKfS4_S4_PfliS4_\nptxas info    : Used 70 registers, used 0 barriers\nptxas info    : Compile time = 6.431 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb1EEEvPKfS4_S4_PfliS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi10ELb1EEEvPKfS4_S4_PfliS4_\nptxas info    : Used 70 registers, used 0 barriers\nptxas info    : Compile time = 6.349 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb0EEEvPKfS4_S4_PfliS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb0EEEvPKfS4_S4_PfliS4_\nptxas info    : Used 64 registers, used 0 barriers\nptxas info    : Compile time = 5.807 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb1EEEvPKfS4_S4_PfliS4_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c79019combine4_pdl_kernelILi8ELb1EEEvPKfS4_S4_PfliS4_\nptxas info    : Used 64 registers, used 0 barriers\nptxas info    : Compile time = 5.812 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c7907combineEPKfS3_S3_PfliS3_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels46_GLOBAL__N__645732e1_13_native_moe_cu_6ec5c7907combineEPKfS3_S3_PfliS3_\nptxas info    : Used 40 registers, used 0 barriers\nptxas info    : Compile time = 4.251 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt7kernels21dm_mix_combine_kernelEPVKjjPKfPfi' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt7kernels21dm_mix_combine_kernelEPVKjjPKfPfi\nptxas info    : Used 16 registers, used 1 barriers\nptxas info    : Compile time = 1.735 ms"
+  ],
+  "max_static_smem_limit_bytes": 101376,
+  "passed": true
+}

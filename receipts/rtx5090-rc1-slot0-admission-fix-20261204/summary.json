@@ -1,0 +1,22 @@
+{
+ "schema": "item164-summary/1",
+ "item": 164,
+ "queue_card": "basalt-sm120/000-optbot136-rc1-slot0-admission-fix",
+ "host": "system-a (RTX 5090 32 GB, sm_120)",
+ "lease_epoch": 36,
+ "candidate": "d77c9e3c4ada6f3f6efa464d5132da921ee582e6",
+ "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+ "verdict": "HOLD",
+ "promoted": false,
+ "ctest_cpu": "108/108 PASS incl. qwen4_slot_reset_test",
+ "tier0_ptxas_vs_4e74c440_same_toolchain": "PASS: 4047/4047 baseline kernel entries unchanged; 0 new/increased spills; 0 B SMEM/stack delta",
+ "item129_fixture0": {
+  "spec0": {"cand_c8_slot0_vs_c1": "128/128", "cand_c8rev_slot7_vs_c1": "128/128", "base_c8_slot0_vs_c1": "3/128 (first diff token 0: 760 vs 32)"},
+  "dflash2": {"cand_c8_slot0_vs_c1": "128/128", "cand_c8rev_slot7_vs_c1": "128/128", "base_c8_slot0_vs_c1": "3/128 (first diff token 0: 760 vs 32)"},
+  "pass": true
+ },
+ "decode_same_toolchain_abba_pct": {"plain_c1": -0.01, "plain_c8": 0.12, "plain_c16": 0.02, "plain_c32": 0.18, "df2_c1": -10.89},
+ "decode_cas_aba_pct_vs_faster_A": {"plain_c1": -0.39, "plain_c8": -0.21, "plain_c16": 2.61, "plain_c32": 2.54, "df2_c1": -4.86},
+ "df2_accept_rate": {"L1": 0.6219, "L2": 0.6185, "C1": 0.584, "C2": 0.5478},
+ "collaborators": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+}

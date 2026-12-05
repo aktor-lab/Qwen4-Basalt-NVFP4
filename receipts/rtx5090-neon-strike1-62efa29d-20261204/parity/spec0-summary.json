@@ -1,0 +1,168 @@
+{
+  "mode": "spec0",
+  "solo": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 1280,
+        "total_tokens": 1280,
+        "rows": 10,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "batch": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 128,
+        "total_tokens": 128,
+        "rows": 1,
+        "mismatches": 0
+      },
+      "8": {
+        "matched_tokens": 1024,
+        "total_tokens": 1024,
+        "rows": 8,
+        "mismatches": 0
+      },
+      "16": {
+        "matched_tokens": 2048,
+        "total_tokens": 2048,
+        "rows": 16,
+        "mismatches": 0
+      },
+      "32": {
+        "matched_tokens": 4096,
+        "total_tokens": 4096,
+        "rows": 32,
+        "mismatches": 0
+      },
+      "64": {
+        "matched_tokens": 8192,
+        "total_tokens": 8192,
+        "rows": 64,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "overlap": {
+    "base": [
+      {
+        "round": "w1",
+        "width": 1,
+        "admitted_before_first_done": 1,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 0.939
+      },
+      {
+        "round": "w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.545
+      },
+      {
+        "round": "w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.651
+      },
+      {
+        "round": "w32",
+        "width": 32,
+        "admitted_before_first_done": 32,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 16.945
+      },
+      {
+        "round": "w64",
+        "width": 64,
+        "admitted_before_first_done": 64,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 33.359
+      }
+    ],
+    "cand": [
+      {
+        "round": "w1",
+        "width": 1,
+        "admitted_before_first_done": 1,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 0.926
+      },
+      {
+        "round": "w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.543
+      },
+      {
+        "round": "w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.737
+      },
+      {
+        "round": "w32",
+        "width": 32,
+        "admitted_before_first_done": 32,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 17.038
+      },
+      {
+        "round": "w64",
+        "width": 64,
+        "admitted_before_first_done": 64,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 33.436
+      }
+    ]
+  },
+  "residency": {
+    "base-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "feature_lines": []
+    },
+    "cand-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "feature_lines": []
+    },
+    "base-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "feature_lines": []
+    },
+    "cand-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "feature_lines": []
+    }
+  },
+  "passed": true
+}

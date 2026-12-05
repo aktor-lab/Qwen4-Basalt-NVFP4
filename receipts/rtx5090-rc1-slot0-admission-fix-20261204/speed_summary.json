@@ -1,0 +1,198 @@
+{
+  "metric": "median over workloads of median_sum_stream_decode_tok_s",
+  "cells": [
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 1,
+      "A1": 333.52,
+      "B": 332.24,
+      "A2": 333.33,
+      "B_vs_faster_A_pct": -0.39,
+      "B_vs_mean_A_pct": -0.36,
+      "A1_A2_spread_pct": 0.06
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 8,
+      "A1": 1045.7,
+      "B": 1043.53,
+      "A2": 1045.32,
+      "B_vs_faster_A_pct": -0.21,
+      "B_vs_mean_A_pct": -0.19,
+      "A1_A2_spread_pct": 0.04
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 16,
+      "A1": 1416.05,
+      "B": 1452.95,
+      "A2": 1377.59,
+      "B_vs_faster_A_pct": 2.61,
+      "B_vs_mean_A_pct": 4.02,
+      "A1_A2_spread_pct": 2.75
+    },
+    {
+      "mode": "plain",
+      "ctx": 8192,
+      "c": 32,
+      "A1": 1668.89,
+      "B": 1711.22,
+      "A2": 1667.66,
+      "B_vs_faster_A_pct": 2.54,
+      "B_vs_mean_A_pct": 2.57,
+      "A1_A2_spread_pct": 0.07
+    },
+    {
+      "mode": "df2",
+      "ctx": 8192,
+      "c": 1,
+      "A1": 635.59,
+      "B": 606.6,
+      "A2": 637.62,
+      "B_vs_faster_A_pct": -4.86,
+      "B_vs_mean_A_pct": -4.71,
+      "A1_A2_spread_pct": 0.32
+    }
+  ],
+  "per_workload": [
+    {
+      "mode": "plain",
+      "c": 1,
+      "workload": "code",
+      "A1": 333.31,
+      "B": 331.76,
+      "A2": 332.86,
+      "B_vs_mean_A_pct": -0.4,
+      "A1_A2_spread_pct": 0.14
+    },
+    {
+      "mode": "plain",
+      "c": 1,
+      "workload": "structured",
+      "A1": 333.74,
+      "B": 332.72,
+      "A2": 333.79,
+      "B_vs_mean_A_pct": -0.31,
+      "A1_A2_spread_pct": 0.01
+    },
+    {
+      "mode": "plain",
+      "c": 8,
+      "workload": "code",
+      "A1": 1051.33,
+      "B": 1024.5,
+      "A2": 1051.69,
+      "B_vs_mean_A_pct": -2.57,
+      "A1_A2_spread_pct": 0.03
+    },
+    {
+      "mode": "plain",
+      "c": 8,
+      "workload": "structured",
+      "A1": 1040.08,
+      "B": 1062.55,
+      "A2": 1038.94,
+      "B_vs_mean_A_pct": 2.22,
+      "A1_A2_spread_pct": 0.11
+    },
+    {
+      "mode": "plain",
+      "c": 16,
+      "workload": "code",
+      "A1": 1388.15,
+      "B": 1422.75,
+      "A2": 1349.96,
+      "B_vs_mean_A_pct": 3.92,
+      "A1_A2_spread_pct": 2.79
+    },
+    {
+      "mode": "plain",
+      "c": 16,
+      "workload": "structured",
+      "A1": 1443.95,
+      "B": 1483.14,
+      "A2": 1405.22,
+      "B_vs_mean_A_pct": 4.11,
+      "A1_A2_spread_pct": 2.72
+    },
+    {
+      "mode": "plain",
+      "c": 32,
+      "workload": "code",
+      "A1": 1600.44,
+      "B": 1638.68,
+      "A2": 1622.36,
+      "B_vs_mean_A_pct": 1.69,
+      "A1_A2_spread_pct": 1.36
+    },
+    {
+      "mode": "plain",
+      "c": 32,
+      "workload": "structured",
+      "A1": 1737.34,
+      "B": 1783.76,
+      "A2": 1712.96,
+      "B_vs_mean_A_pct": 3.4,
+      "A1_A2_spread_pct": 1.41
+    },
+    {
+      "mode": "df2",
+      "c": 1,
+      "workload": "code",
+      "A1": 590.35,
+      "B": 546.92,
+      "A2": 590.19,
+      "B_vs_mean_A_pct": -7.34,
+      "A1_A2_spread_pct": 0.03
+    },
+    {
+      "mode": "df2",
+      "c": 1,
+      "workload": "structured",
+      "A1": 680.82,
+      "B": 666.28,
+      "A2": 685.05,
+      "B_vs_mean_A_pct": -2.44,
+      "A1_A2_spread_pct": 0.62
+    }
+  ],
+  "residency": {
+    "plain-8192": {
+      "A1": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      },
+      "B": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      },
+      "A2": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": 0.0
+      }
+    },
+    "df2-8192": {
+      "A1": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      },
+      "B": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      },
+      "A2": {
+        "min_expert_cache_slots": 10240,
+        "max_expert_cache_slots": 10240,
+        "max_cpu_experts_per_layer": null
+      }
+    }
+  }
+}

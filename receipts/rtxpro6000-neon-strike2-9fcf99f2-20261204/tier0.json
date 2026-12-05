@@ -1,0 +1,288 @@
+{
+  "schema": "qwen4-tier0/1",
+  "created_at": "2026-12-04T21:27:01+00:00",
+  "commit": "9fcf99f2",
+  "full_commit": "9fcf99f297383bf884e5a7d90bccd8a699cfeae8",
+  "parent_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "sm_arch": "sm_120",
+  "artifact_name": "basalt",
+  "binary_sha256": "077d82a37156ccd911f968c0b8fa6e5352ee30a4244604f923d66273a278b5f3",
+  "binary_bytes": 188947376,
+  "tier0_passed": true,
+  "scoped_kernels_checked": 54,
+  "scoped_violations": 0,
+  "max_static_smem_bytes": 16896,
+  "max_dynamic_smem_limit_bytes": 101376,
+  "cpu_ctests_passed": "103/103 (102 cpu-labeled incl. model_layering + high_c_policy_test)",
+  "builder": "omarchy-itxed CCD1 (nvidia/cuda:13.0.2-devel-ubuntu24.04, CUDA 13.0.88, GCC 13.3, glibc 2.39)",
+  "collaborators": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "modified_kernels": [
+    {
+      "kernel": "_ZN6basalt7kernels47_GLOBAL__N__2f8b7893_14_native_bf16_cu_35127bf925bf16_f32_mmvf_wide_kernelILi2048EEEvPKflPKtPfli",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 48,
+      "smem_bytes": 5120
+    },
+    {
+      "kernel": "_ZN6basalt7kernels47_GLOBAL__N__2f8b7893_14_native_bf16_cu_35127bf925bf16_f32_mmvf_wide_kernelILi512EEEvPKflPKtPfli",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 38,
+      "smem_bytes": 2048
+    },
+    {
+      "kernel": "_ZN6basalt7kernels47_GLOBAL__N__5f141c64_14_native_mmvq_cu_6000dc0028native_mmvq_q6_k_wide_kernelILi8ELi2EEEvPKNS1_8Q6KBlockEPKNS1_8Q81BlockEPfii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "smem_bytes": 9600
+    },
+    {
+      "kernel": "_ZN6basalt7kernels47_GLOBAL__N__5f141c64_14_native_mmvq_cu_6000dc0028native_mmvq_q6_k_wide_kernelILi2ELi2EEEvPKNS1_8Q6KBlockEPKNS1_8Q81BlockEPfii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "smem_bytes": 7040
+    },
+    {
+      "kernel": "_ZN6basalt7kernels47_GLOBAL__N__5f141c64_14_native_mmvq_cu_6000dc0026native_q80_mma_wide_kernelEPKNS1_8Q80BlockEPKNS1_8Q81BlockEPfii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 208,
+      "smem_bytes": 16896
+    },
+    {
+      "kernel": "_ZN6basalt7kernels46_GLOBAL__N__552c2811_13_gdn_window_cu_d7c0359726rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2224
+    },
+    {
+      "kernel": "_ZN6basalt7kernels43_GLOBAL__N__9f355e04_10_dec_moe_cu_2433bd8f26rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2224
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi23ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi23ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 74,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi8ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 48,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi8ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 58,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi42ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 48,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi42ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 58,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi11ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi11ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 80,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi21ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 72,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi14ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 74,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi14ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 69,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi13ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 91,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi13ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 76,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi12ELb1EEEvPKhS4_Pfiiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 72,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi12ELi24ELb1EEEvPKhS4_Pfiii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 76,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb1ELb1ELb1EEEvNS1_7PairMatES3_PKhii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 114,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb1ELb0ELb1EEEvNS1_7PairMatES3_PKhii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 112,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb0ELb1ELb1EEEvNS1_7PairMatES3_PKhii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 112,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels44_GLOBAL__N__cdb8d76b_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb0ELb0ELb1EEEvNS1_7PairMatES3_PKhii",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 110,
+      "smem_bytes": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__815ac9ba_12_mid_chain_cu_54fff15626rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2304
+    },
+    {
+      "kernel": "_ZN6basalt7kernels49_GLOBAL__N__0a39e48d_16_mid_chain_a3b_cu_5e25bef026rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2304
+    },
+    {
+      "kernel": "_ZN6basalt7kernels48_GLOBAL__N__28c11c74_15_hc_fused_a3b_cu_8920540f20hc_fused_wide_kernelENS1_8HcLaunchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 210,
+      "smem_bytes": 512
+    },
+    {
+      "kernel": "_ZN6basalt7kernels54_GLOBAL__N__1a40d0e8_21_dec_moe_peer_q0_m0_cu_abc43d3526rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2224
+    },
+    {
+      "kernel": "_ZN6basalt7kernels54_GLOBAL__N__bc37db5c_21_dec_moe_peer_q1_m0_cu_6098ee9026rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2224
+    },
+    {
+      "kernel": "_ZN6basalt7kernels54_GLOBAL__N__a2fcb78d_21_dec_moe_peer_q0_m1_cu_aa06570226rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2224
+    },
+    {
+      "kernel": "_ZN6basalt7kernels54_GLOBAL__N__048bbc39_21_dec_moe_peer_q1_m1_cu_615a84a726rec_single_seg_wide_kernelENS0_10DecRecArgsEPKNS0_6SegRowEmPKfi",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 138,
+      "smem_bytes": 2224
+    }
+  ]
+}

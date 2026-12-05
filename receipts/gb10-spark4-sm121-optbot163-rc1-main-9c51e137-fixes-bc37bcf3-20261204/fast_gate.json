@@ -1,0 +1,50 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-04T23:15:29.998892+00:00",
+  "candidate": "bc37bcf38ce8a475da4291585d6e05addabc9920",
+  "track": "basalt",
+  "arch": "sm_121",
+  "tier": 1,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "FAIL",
+  "failed_stage": "stage2_parity",
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": false,
+  "elapsed_s": 365.1289,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": false,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": false,
+        "mode_type": "token_ids",
+        "first_diff_token_idx": 386,
+        "first_diff_offset": 386,
+        "ref_token_id": 12,
+        "cand_token_id": 9009,
+        "ref_len": 3072,
+        "cand_len": 3072
+      },
+      "spec_8": {
+        "passed": false,
+        "mode_type": "token_ids",
+        "first_diff_token_idx": 137,
+        "first_diff_offset": 137,
+        "ref_token_id": 23526,
+        "cand_token_id": 10774,
+        "ref_len": 3456,
+        "cand_len": 3342
+      }
+    }
+  }
+}

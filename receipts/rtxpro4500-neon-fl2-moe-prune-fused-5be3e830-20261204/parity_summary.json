@@ -1,0 +1,88 @@
+{
+  "arm": "A_off_exact",
+  "candidate_commit": "5be3e83035b76ba72229d5ec628580130f317997",
+  "baseline_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "extra_exp": "moe_prune_ratio=0",
+  "all_exact": true,
+  "total_tokens": 6656,
+  "spec0_tokens": 3328,
+  "spec8_tokens": 3328,
+  "comparisons": {
+    "plain_c1": {
+      "total_tokens": 1280,
+      "diffs": 0,
+      "first_diff": null,
+      "ref_draft": "0/0",
+      "cand_draft": "0/0",
+      "draft_match": true,
+      "passed": true
+    },
+    "plain_c8": {
+      "total_tokens": 2048,
+      "diffs": 0,
+      "first_diff": null,
+      "ref_draft": "0/0",
+      "cand_draft": "0/0",
+      "draft_match": true,
+      "passed": true
+    },
+    "df2_c1": {
+      "total_tokens": 1280,
+      "diffs": 0,
+      "first_diff": null,
+      "ref_draft": "904/2772",
+      "cand_draft": "904/2772",
+      "draft_match": true,
+      "passed": true
+    },
+    "df2_c8": {
+      "total_tokens": 2048,
+      "diffs": 0,
+      "first_diff": null,
+      "ref_draft": "0/0",
+      "cand_draft": "0/0",
+      "draft_match": true,
+      "passed": true
+    }
+  },
+  "fast_gate": {
+    "schema": "qwen4-fast-gate/1",
+    "timestamp_utc": "2026-12-04T22:41:46.952578+00:00",
+    "candidate": "5be3e830-moe-prune-off",
+    "track": "basalt",
+    "arch": "sm_120",
+    "tier": 1,
+    "quality_mode": "exact",
+    "parity_first": true,
+    "dry_run": false,
+    "status": "PASS",
+    "failed_stage": null,
+    "unlocks_abba_sweep": false,
+    "unlocks_tier2": true,
+    "elapsed_s": 0.0077,
+    "stage1_perf": {
+      "passed": true,
+      "skipped": true,
+      "reason": "tier1_parity_smoke_only"
+    },
+    "stage2_parity": {
+      "passed": true,
+      "required_modes": [
+        "spec_0",
+        "spec_8"
+      ],
+      "checks": {
+        "spec_0": {
+          "passed": true,
+          "mode_type": "token_ids",
+          "matched_tokens": 3328
+        },
+        "spec_8": {
+          "passed": true,
+          "mode_type": "token_ids",
+          "matched_tokens": 3328
+        }
+      }
+    }
+  }
+}

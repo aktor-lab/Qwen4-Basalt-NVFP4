@@ -1,0 +1,234 @@
+2026-12-04T23:19:34+01:00 sha A=481a9b54e5c0b06d B=af003978a01a1fc3
+PAR_dflash2_A1 c=1 wall=4.0s lengths=[256]
+PAR_dflash2_A1 c=4 wall=13.3s lengths=[147, 256]
+PAR_dflash2_A1 c=8 wall=25.5s lengths=[147, 256]
+2026-12-04T23:20:35+01:00 PAR_dflash2_A1 rc=0
+PAR_dflash2_B1 c=1 wall=4.0s lengths=[256]
+PAR_dflash2_B1 c=4 wall=13.3s lengths=[147, 256]
+PAR_dflash2_B1 c=8 wall=25.2s lengths=[147, 256]
+2026-12-04T23:21:34+01:00 PAR_dflash2_B1 rc=0
+PAR_dflash2_A2 c=1 wall=4.0s lengths=[256]
+PAR_dflash2_A2 c=4 wall=13.4s lengths=[147, 256]
+PAR_dflash2_A2 c=8 wall=25.5s lengths=[147, 256]
+2026-12-04T23:22:35+01:00 PAR_dflash2_A2 rc=0
+PAR_dflash2_B2 c=1 wall=3.9s lengths=[256]
+PAR_dflash2_B2 c=4 wall=13.3s lengths=[147, 256]
+PAR_dflash2_B2 c=8 wall=25.3s lengths=[147, 256]
+2026-12-04T23:23:34+01:00 PAR_dflash2_B2 rc=0
+PAR_spec0_A1 c=1 wall=5.9s lengths=[256]
+PAR_spec0_A1 c=4 wall=14.7s lengths=[147, 256]
+PAR_spec0_A1 c=8 wall=25.8s lengths=[147, 256]
+2026-12-04T23:24:37+01:00 PAR_spec0_A1 rc=0
+PAR_spec0_B1 c=1 wall=5.8s lengths=[256]
+PAR_spec0_B1 c=4 wall=14.5s lengths=[147, 256]
+PAR_spec0_B1 c=8 wall=25.6s lengths=[147, 256]
+2026-12-04T23:25:40+01:00 PAR_spec0_B1 rc=0
+PAR_spec0_A2 c=1 wall=5.9s lengths=[256]
+PAR_spec0_A2 c=4 wall=14.7s lengths=[147, 256]
+PAR_spec0_A2 c=8 wall=25.8s lengths=[147, 256]
+2026-12-04T23:26:43+01:00 PAR_spec0_A2 rc=0
+PAR_spec0_B2 c=1 wall=5.8s lengths=[256]
+PAR_spec0_B2 c=4 wall=14.5s lengths=[147, 256]
+PAR_spec0_B2 c=8 wall=25.7s lengths=[147, 256]
+2026-12-04T23:27:47+01:00 PAR_spec0_B2 rc=0
+2026-12-04T23:27:47+01:00 PARITY dflash2 AA_exact=1 BB_exact=1 AB_exact=1 A2B2_exact=1
+AA_dflash2 {"ref": "PAR_dflash2_A1", "cand": "PAR_dflash2_A2", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+BB_dflash2 {"ref": "PAR_dflash2_B1", "cand": "PAR_dflash2_B2", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+AB_dflash2 {"ref": "PAR_dflash2_A1", "cand": "PAR_dflash2_B1", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+A2B2_dflash2 {"ref": "PAR_dflash2_A2", "cand": "PAR_dflash2_B2", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+2026-12-04T23:27:47+01:00 PARITY spec0 AA_exact=1 BB_exact=1 AB_exact=1 A2B2_exact=1
+AA_spec0 {"ref": "PAR_spec0_A1", "cand": "PAR_spec0_A2", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+BB_spec0 {"ref": "PAR_spec0_B1", "cand": "PAR_spec0_B2", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+AB_spec0 {"ref": "PAR_spec0_A1", "cand": "PAR_spec0_B1", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+A2B2_spec0 {"ref": "PAR_spec0_A2", "cand": "PAR_spec0_B2", "by_c": {"1": {"slots": 1, "tokens_compared": 256, "mismatched_slots": 0, "first_diff": {}}, "4": {"slots": 4, "tokens_compared": 915, "mismatched_slots": 0, "first_diff": {}}, "8": {"slots": 8, "tokens_compared": 1939, "mismatched_slots": 0, "first_diff": {}}}, "exact": true}
+      4 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      4 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+2026-12-04T23:28:09+01:00 prof A rc=0
+2026-12-04T23:28:32+01:00 prof B rc=0
+2026-12-04T23:28:32+01:00 start DF_A1
+2026-12-04T23:34:23+01:00 done DF_A1 rc=0
+2026-12-04T23:34:43+01:00 start DF_B1
+2026-12-04T23:40:31+01:00 done DF_B1 rc=0
+2026-12-04T23:40:51+01:00 start DF_A2
+2026-12-04T23:46:42+01:00 done DF_A2 rc=0
+2026-12-04T23:47:02+01:00 start PL_A1
+2026-12-04T23:53:13+01:00 done PL_A1 rc=0
+2026-12-04T23:53:33+01:00 start PL_B1
+2026-12-04T23:59:41+01:00 done PL_B1 rc=0
+2026-12-05T00:00:01+01:00 start PL_A2
+2026-12-05T00:06:13+01:00 done PL_A2 rc=0
+      3 12-04 07:24:19 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 07:24:31 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 07:43:54 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 07:43:57 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 07:45:50 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 07:45:53 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 07:48:52 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 07:48:55 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 07:53:23 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 07:53:25 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 07:56:48 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 07:56:51 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:00:09 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:00:11 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:07:31 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:07:34 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:29:57 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:29:59 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:43:29 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:43:32 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:43:58 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:44:01 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:44:28 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:44:30 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:44:57 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:45:00 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:45:28 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:45:30 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:46:08 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:46:11 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:46:40 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:46:43 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:48:55 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:48:57 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:51:17 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:51:20 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:53:13 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:53:15 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 08:55:06 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 08:55:08 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 09:03:50 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 09:03:53 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 09:16:22 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 09:16:26 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 09:25:23 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 09:25:25 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 09:52:18 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 09:52:21 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 09:52:48 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 09:52:51 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 09:53:46 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 09:53:48 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:20:30 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:20:33 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:21:06 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:21:08 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:32:09 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:32:13 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:32:46 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:32:48 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:46:32 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:46:34 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:47:08 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:47:11 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:47:44 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:47:47 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:48:20 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:48:22 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:48:56 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:48:59 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:52:02 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:52:04 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 10:56:47 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 10:56:49 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:03:10 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:03:12 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:03:36 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:03:38 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:12:40 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:12:44 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:13:19 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:13:21 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:20:08 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:20:11 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:23:31 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:23:34 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:48:13 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:48:15 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:51:29 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:51:32 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 11:58:42 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 11:58:45 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:02:00 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:02:02 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:10:41 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:10:44 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:14:11 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:14:14 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:19:18 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:19:21 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:25:18 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:25:20 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:43:36 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:43:39 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:47:13 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:47:16 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:51:14 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:51:17 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 12:55:01 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 12:55:03 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 13:16:49 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 13:16:52 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 13:25:42 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 13:25:45 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 13:43:42 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 13:43:44 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 13:52:33 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 13:52:35 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 14:01:26 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 14:01:28 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 14:12:04 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 14:12:07 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 14:21:13 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 14:21:16 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 14:30:48 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 14:30:50 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 15:22:15 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 15:22:18 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 15:29:19 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 15:29:22 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 15:36:23 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 15:36:26 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 15:43:30 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 15:43:32 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 15:50:37 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 15:50:39 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 15:57:42 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 15:57:44 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 16:04:48 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 16:04:51 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 16:11:54 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1, shift=+1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 16:11:56 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 18:29:50 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 18:29:52 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 18:38:30 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 18:38:33 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 18:47:10 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 18:47:13 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 18:55:51 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 18:55:53 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 20:37:13 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 20:37:15 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 20:57:05 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 20:57:08 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 21:17:06 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 21:17:09 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 21:57:55 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 21:57:57 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 22:06:34 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 22:06:37 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 22:15:12 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 22:15:15 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      3 12-04 22:41:13 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 22:41:15 basalt generate: drafter: DFlash 2 NVFP4 head + scratch ready (total 719.18 MiB)
+      3 12-04 22:49:54 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 22:49:57 basalt generate: drafter: DFlash 2 2-bit head screen + scratch ready (total 594.47 MiB)
+      3 12-04 22:58:34 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 22:58:37 basalt generate: drafter: DFlash 2 NVFP4 head + scratch ready (total 719.18 MiB)
+      3 12-04 23:28:44 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      3 12-04 23:28:46 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      2 12-04 23:34:55 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      2 12-04 23:34:57 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+      1 12-04 23:41:02 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded
+      1 12-04 23:41:04 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)
+2026-12-05T00:06:33+01:00 ALLDONE
