@@ -1,0 +1,96 @@
+{
+  "mode": "df2_s3",
+  "flags": [
+    "--spec",
+    "3",
+    "--dflash2",
+    "/home/lasse/qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+  ],
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8",
+  "cells": {
+    "prose_c1": {
+      "requests": 2,
+      "dl": 2.1053,
+      "median_dl": 2.1053,
+      "accept_rate": 0.5615,
+      "verify_step_ms": 21.058,
+      "ms_per_token": 10.003,
+      "median_stream_tok_s": 100.53,
+      "median_agg_decode_tok_s": 100.53,
+      "median_agg_tok_s": 48.63,
+      "median_prompt_tokens": 8246,
+      "valid": true
+    },
+    "prose_c4": {
+      "requests": 8,
+      "dl": 2.0539,
+      "median_dl": 2.0305,
+      "accept_rate": 0.5304,
+      "verify_step_ms": 72.607,
+      "ms_per_token": 35.735,
+      "median_stream_tok_s": 46.39,
+      "median_agg_decode_tok_s": 76.08,
+      "median_agg_tok_s": 63.86,
+      "median_prompt_tokens": 8246,
+      "valid": true
+    },
+    "code_c1": {
+      "requests": 2,
+      "dl": 1.99,
+      "median_dl": 1.9905,
+      "accept_rate": 0.5077,
+      "verify_step_ms": 21.274,
+      "ms_per_token": 10.69,
+      "median_stream_tok_s": 93.97,
+      "median_agg_decode_tok_s": 93.97,
+      "median_agg_tok_s": 48.15,
+      "median_prompt_tokens": 8202,
+      "valid": true
+    },
+    "code_c4": {
+      "requests": 8,
+      "dl": 1.9512,
+      "median_dl": 1.9516,
+      "accept_rate": 0.4753,
+      "verify_step_ms": 71.064,
+      "ms_per_token": 37.547,
+      "median_stream_tok_s": 44.71,
+      "median_agg_decode_tok_s": 74.95,
+      "median_agg_tok_s": 63.2,
+      "median_prompt_tokens": 8202,
+      "valid": true
+    },
+    "conv_c1": {
+      "requests": 2,
+      "dl": 2.0725,
+      "median_dl": 2.0726,
+      "accept_rate": 0.5462,
+      "verify_step_ms": 20.834,
+      "ms_per_token": 10.053,
+      "median_stream_tok_s": 100.06,
+      "median_agg_decode_tok_s": 100.06,
+      "median_agg_tok_s": 49.46,
+      "median_prompt_tokens": 8291,
+      "valid": true
+    },
+    "conv_c4": {
+      "requests": 8,
+      "dl": 2.0699,
+      "median_dl": 2.041,
+      "accept_rate": 0.5349,
+      "verify_step_ms": 72.806,
+      "ms_per_token": 35.782,
+      "median_stream_tok_s": 49.03,
+      "median_agg_decode_tok_s": 132.78,
+      "median_agg_tok_s": 64.84,
+      "median_prompt_tokens": 8291,
+      "valid": true
+    }
+  },
+  "ready_s": 0.01,
+  "drafter_lines_tail": [
+    "drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+    "drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "drafter: DFlash 2 head + scratch ready (total 719.18 MiB)"
+  ]
+}

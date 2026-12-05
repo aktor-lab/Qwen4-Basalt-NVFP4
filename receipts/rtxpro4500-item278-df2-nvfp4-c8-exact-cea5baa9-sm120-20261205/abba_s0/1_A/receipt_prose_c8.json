@@ -1,0 +1,88 @@
+{
+  "timestamp": "2026-12-05T08:40:01.029153+00:00",
+  "host": "omarchy-itxed",
+  "engine": "basalt-6278d542-s0",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtxpro4500",
+  "drafter": "none",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      8
+    ],
+    "workloads": [
+      "prose"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 19992,
+  "theoretical_plain_ceiling_tok_s": 354.76,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 8,
+      "median_prompt_tokens": 8197,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.061,
+      "median_stream_tok_s": 86.99,
+      "median_agg_tok_s": 183.6,
+      "median_agg_decode_tok_s": 213.2,
+      "median_ttft_s": 6.419,
+      "median_prefill_tok_s": 1276.9,
+      "valid": true,
+      "ceiling_pct": 24.5,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/home/lasse/q4b-item278/work/cal_cache.json",
+    "hits": 1,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "prose": {
+        "stream_tok_s": {
+          "c8": 86.99
+        },
+        "agg_decode_tok_s": {
+          "c8": 213.2
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": null,
+      "code": null,
+      "conv": null
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [],
+      "missing": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "complete": false,
+      "mean_tok_s": null
+    },
+    "informational_medians": {}
+  }
+}

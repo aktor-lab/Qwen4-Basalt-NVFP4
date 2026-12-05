@@ -1,0 +1,91 @@
+{
+  "mode": "df2_s8",
+  "flags": [
+    "--spec",
+    "8",
+    "--dflash2",
+    "./qwen4-basalt/qwen4-basalt/dflash2"
+  ],
+  "cells": {
+    "prose_c1": {
+      "requests": 2,
+      "dl": 2.5478,
+      "median_dl": 2.5487,
+      "accept_rate": 0.3815,
+      "verify_step_ms": 9.411,
+      "ms_per_token": 3.69,
+      "median_stream_tok_s": 274.51,
+      "median_agg_decode_tok_s": 274.51,
+      "median_agg_tok_s": 128.94,
+      "median_prompt_tokens": 8246,
+      "valid": true
+    },
+    "prose_c8": {
+      "requests": 16,
+      "dl": 1.0082,
+      "median_dl": 1.0051,
+      "accept_rate": 0.2989,
+      "verify_step_ms": 25.575,
+      "ms_per_token": 25.455,
+      "median_stream_tok_s": 88.75,
+      "median_agg_decode_tok_s": 212.06,
+      "median_agg_tok_s": 182.31,
+      "median_prompt_tokens": 8246,
+      "valid": true
+    },
+    "code_c1": {
+      "requests": 2,
+      "dl": 2.3669,
+      "median_dl": 2.3676,
+      "accept_rate": 0.3732,
+      "verify_step_ms": 8.606,
+      "ms_per_token": 3.638,
+      "median_stream_tok_s": 278.63,
+      "median_agg_decode_tok_s": 278.63,
+      "median_agg_tok_s": 129.07,
+      "median_prompt_tokens": 8202,
+      "valid": true
+    },
+    "code_c8": {
+      "requests": 16,
+      "dl": 1.0034,
+      "median_dl": 1.0,
+      "accept_rate": 0.25,
+      "verify_step_ms": 25.449,
+      "ms_per_token": 25.39,
+      "median_stream_tok_s": 89.42,
+      "median_agg_decode_tok_s": 271.18,
+      "median_agg_tok_s": 182.93,
+      "median_prompt_tokens": 8202,
+      "valid": true
+    },
+    "conv_c1": {
+      "requests": 2,
+      "dl": 2.439,
+      "median_dl": 2.4481,
+      "accept_rate": 0.3758,
+      "verify_step_ms": 8.997,
+      "ms_per_token": 3.688,
+      "median_stream_tok_s": 275.29,
+      "median_agg_decode_tok_s": 275.29,
+      "median_agg_tok_s": 128.38,
+      "median_prompt_tokens": 8291,
+      "valid": true
+    },
+    "conv_c8": {
+      "requests": 16,
+      "dl": 1.0019,
+      "median_dl": 1.0,
+      "accept_rate": 0.25,
+      "verify_step_ms": 25.622,
+      "ms_per_token": 25.562,
+      "median_stream_tok_s": 88.95,
+      "median_agg_decode_tok_s": 210.65,
+      "median_agg_tok_s": 181.23,
+      "median_prompt_tokens": 8291,
+      "valid": true
+    }
+  },
+  "all_resident": true,
+  "drafter_line": "DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded"
+}

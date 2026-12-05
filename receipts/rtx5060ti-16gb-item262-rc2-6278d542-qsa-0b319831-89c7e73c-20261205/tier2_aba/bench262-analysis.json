@@ -1,0 +1,595 @@
+{
+  "item": 262,
+  "baseline_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+  "baseline_cas_sha256": "58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93",
+  "candidate_commit": "89c7e73cfc2722d800c53ccd7794b64933ae0e9d",
+  "candidate_branch": "neon/rc2-6278d542-qsa-0b319831",
+  "candidate_cas_sha256": "7f2b1242a7edd38013708ac4a5d7a4991315cd2cd2ffdace43f93755c4b8ab8b",
+  "any_separated_reg_gt_2pct": false,
+  "all_ids_exact": true,
+  "total_stalls": 0,
+  "cells": {
+    "S128-c1": {
+      "slots": 128,
+      "c": 1,
+      "n_per_arm": 2,
+      "orders": [
+        "abba"
+      ],
+      "ids_equal": true,
+      "metrics": {
+        "warm_agg_decode": {
+          "a_vals": [
+            50.627,
+            78.397
+          ],
+          "b_vals": [
+            70.137,
+            77.991
+          ],
+          "a_mean": 64.512,
+          "b_mean": 74.064,
+          "a_median": 64.512,
+          "b_median": 74.064,
+          "delta_mean_pct": 14.806,
+          "delta_median_pct": 14.806,
+          "separated_reg_gt_2pct": false
+        },
+        "h0_agg_decode": {
+          "a_vals": [
+            40.697,
+            65.739
+          ],
+          "b_vals": [
+            61.56,
+            65.738
+          ],
+          "a_mean": 53.218,
+          "b_mean": 63.649,
+          "a_median": 53.218,
+          "b_median": 63.649,
+          "delta_mean_pct": 19.6,
+          "delta_median_pct": 19.6,
+          "separated_reg_gt_2pct": false
+        },
+        "warm_e2e": {
+          "a_vals": [
+            21.845,
+            26.931
+          ],
+          "b_vals": [
+            25.677,
+            26.913
+          ],
+          "a_mean": 24.388,
+          "b_mean": 26.295,
+          "a_median": 24.388,
+          "b_median": 26.295,
+          "delta_mean_pct": 7.819,
+          "delta_median_pct": 7.819,
+          "separated_reg_gt_2pct": false
+        }
+      },
+      "nvme_gib": {
+        "base": [
+          12.21,
+          4.26
+        ],
+        "cand": [
+          5.24,
+          4.34
+        ]
+      },
+      "stalls": {
+        "base": [
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0
+        ]
+      },
+      "minfree_mib": {
+        "base": 11497,
+        "cand": 11495
+      },
+      "acc_pct": {
+        "base": 76.63,
+        "cand": 74.6
+      }
+    },
+    "S128-c4": {
+      "slots": 128,
+      "c": 4,
+      "n_per_arm": 2,
+      "orders": [
+        "abba"
+      ],
+      "ids_equal": true,
+      "metrics": {
+        "warm_agg_decode": {
+          "a_vals": [
+            34.63,
+            34.35
+          ],
+          "b_vals": [
+            35.006,
+            34.73
+          ],
+          "a_mean": 34.49,
+          "b_mean": 34.868,
+          "a_median": 34.49,
+          "b_median": 34.868,
+          "delta_mean_pct": 1.095,
+          "delta_median_pct": 1.095,
+          "separated_reg_gt_2pct": false
+        },
+        "h0_agg_decode": {
+          "a_vals": [
+            33.985,
+            34.729
+          ],
+          "b_vals": [
+            34.928,
+            34.88
+          ],
+          "a_mean": 34.357,
+          "b_mean": 34.904,
+          "a_median": 34.357,
+          "b_median": 34.904,
+          "delta_mean_pct": 1.592,
+          "delta_median_pct": 1.592,
+          "separated_reg_gt_2pct": false
+        },
+        "warm_e2e": {
+          "a_vals": [
+            28.747,
+            28.554
+          ],
+          "b_vals": [
+            29.045,
+            28.812
+          ],
+          "a_mean": 28.651,
+          "b_mean": 28.929,
+          "a_median": 28.651,
+          "b_median": 28.929,
+          "delta_mean_pct": 0.97,
+          "delta_median_pct": 0.97,
+          "separated_reg_gt_2pct": false
+        }
+      },
+      "nvme_gib": {
+        "base": [
+          8.4,
+          9.01
+        ],
+        "cand": [
+          7.36,
+          7.92
+        ]
+      },
+      "stalls": {
+        "base": [
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0
+        ]
+      },
+      "minfree_mib": {
+        "base": 11023,
+        "cand": 11035
+      },
+      "acc_pct": {
+        "base": 56.01,
+        "cand": 56.01
+      }
+    },
+    "S128-c8": {
+      "slots": 128,
+      "c": 8,
+      "n_per_arm": 2,
+      "orders": [
+        "abba"
+      ],
+      "ids_equal": true,
+      "metrics": {
+        "warm_agg_decode": {
+          "a_vals": [
+            34.436,
+            34.432
+          ],
+          "b_vals": [
+            34.533,
+            34.476
+          ],
+          "a_mean": 34.434,
+          "b_mean": 34.505,
+          "a_median": 34.434,
+          "b_median": 34.505,
+          "delta_mean_pct": 0.205,
+          "delta_median_pct": 0.205,
+          "separated_reg_gt_2pct": false
+        },
+        "h0_agg_decode": {
+          "a_vals": [
+            32.919,
+            32.966
+          ],
+          "b_vals": [
+            33.016,
+            32.833
+          ],
+          "a_mean": 32.942,
+          "b_mean": 32.924,
+          "a_median": 32.942,
+          "b_median": 32.924,
+          "delta_mean_pct": -0.055,
+          "delta_median_pct": -0.055,
+          "separated_reg_gt_2pct": false
+        },
+        "warm_e2e": {
+          "a_vals": [
+            31.395,
+            31.401
+          ],
+          "b_vals": [
+            31.494,
+            31.443
+          ],
+          "a_mean": 31.398,
+          "b_mean": 31.469,
+          "a_median": 31.398,
+          "b_median": 31.469,
+          "delta_mean_pct": 0.224,
+          "delta_median_pct": 0.224,
+          "separated_reg_gt_2pct": false
+        }
+      },
+      "nvme_gib": {
+        "base": [
+          9.48,
+          8.97
+        ],
+        "cand": [
+          8.97,
+          9.21
+        ]
+      },
+      "stalls": {
+        "base": [
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0
+        ]
+      },
+      "minfree_mib": {
+        "base": 10387,
+        "cand": 10453
+      },
+      "acc_pct": {
+        "base": 68.05,
+        "cand": 68.05
+      }
+    },
+    "S256-c1": {
+      "slots": 256,
+      "c": 1,
+      "n_per_arm": 4,
+      "orders": [
+        "abba",
+        "baab"
+      ],
+      "ids_equal": true,
+      "metrics": {
+        "warm_agg_decode": {
+          "a_vals": [
+            77.682,
+            83.867,
+            82.67,
+            85.856
+          ],
+          "b_vals": [
+            81.949,
+            65.169,
+            73.623,
+            85.232
+          ],
+          "a_mean": 82.519,
+          "b_mean": 76.493,
+          "a_median": 83.269,
+          "b_median": 77.786,
+          "delta_mean_pct": -7.302,
+          "delta_median_pct": -6.585,
+          "separated_reg_gt_2pct": false
+        },
+        "h0_agg_decode": {
+          "a_vals": [
+            73.383,
+            74.271,
+            76.897,
+            77.592
+          ],
+          "b_vals": [
+            75.779,
+            75.58,
+            72.566,
+            78.086
+          ],
+          "a_mean": 75.536,
+          "b_mean": 75.503,
+          "a_median": 75.584,
+          "b_median": 75.68,
+          "delta_mean_pct": -0.043,
+          "delta_median_pct": 0.127,
+          "separated_reg_gt_2pct": false
+        },
+        "warm_e2e": {
+          "a_vals": [
+            27.095,
+            27.711,
+            27.836,
+            28.219
+          ],
+          "b_vals": [
+            27.842,
+            25.005,
+            26.506,
+            28.114
+          ],
+          "a_mean": 27.715,
+          "b_mean": 26.867,
+          "a_median": 27.773,
+          "b_median": 27.174,
+          "delta_mean_pct": -3.06,
+          "delta_median_pct": -2.156,
+          "separated_reg_gt_2pct": false
+        }
+      },
+      "nvme_gib": {
+        "base": [
+          4.3,
+          5.51,
+          4.19,
+          4.16
+        ],
+        "cand": [
+          4.15,
+          5.28,
+          6.16,
+          4.15
+        ]
+      },
+      "stalls": {
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "minfree_mib": {
+        "base": 11279,
+        "cand": 11279
+      },
+      "acc_pct": {
+        "base": 83.82,
+        "cand": 83.19
+      }
+    },
+    "S256-c4": {
+      "slots": 256,
+      "c": 4,
+      "n_per_arm": 4,
+      "orders": [
+        "abba",
+        "baab"
+      ],
+      "ids_equal": true,
+      "metrics": {
+        "warm_agg_decode": {
+          "a_vals": [
+            35.423,
+            35.956,
+            31.488,
+            33.713
+          ],
+          "b_vals": [
+            34.085,
+            34.57,
+            35.649,
+            35.922
+          ],
+          "a_mean": 34.145,
+          "b_mean": 35.057,
+          "a_median": 34.568,
+          "b_median": 35.11,
+          "delta_mean_pct": 2.671,
+          "delta_median_pct": 1.568,
+          "separated_reg_gt_2pct": false
+        },
+        "h0_agg_decode": {
+          "a_vals": [
+            34.988,
+            35.294,
+            35.585,
+            33.58
+          ],
+          "b_vals": [
+            35.457,
+            33.331,
+            35.072,
+            35.29
+          ],
+          "a_mean": 34.862,
+          "b_mean": 34.788,
+          "a_median": 35.141,
+          "b_median": 35.181,
+          "delta_mean_pct": -0.213,
+          "delta_median_pct": 0.114,
+          "separated_reg_gt_2pct": false
+        },
+        "warm_e2e": {
+          "a_vals": [
+            29.387,
+            29.731,
+            26.199,
+            28.101
+          ],
+          "b_vals": [
+            28.251,
+            28.747,
+            29.551,
+            29.691
+          ],
+          "a_mean": 28.355,
+          "b_mean": 29.06,
+          "a_median": 28.744,
+          "b_median": 29.149,
+          "delta_mean_pct": 2.488,
+          "delta_median_pct": 1.409,
+          "separated_reg_gt_2pct": false
+        }
+      },
+      "nvme_gib": {
+        "base": [
+          8.42,
+          8.01,
+          18.97,
+          14.67
+        ],
+        "cand": [
+          11.55,
+          10.72,
+          7.95,
+          8.28
+        ]
+      },
+      "stalls": {
+        "base": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "minfree_mib": {
+        "base": 10807,
+        "cand": 10807
+      },
+      "acc_pct": {
+        "base": 57.46,
+        "cand": 57.51
+      }
+    },
+    "S256-c8": {
+      "slots": 256,
+      "c": 8,
+      "n_per_arm": 2,
+      "orders": [
+        "abba"
+      ],
+      "ids_equal": true,
+      "metrics": {
+        "warm_agg_decode": {
+          "a_vals": [
+            34.858,
+            33.18
+          ],
+          "b_vals": [
+            34.549,
+            35.028
+          ],
+          "a_mean": 34.019,
+          "b_mean": 34.788,
+          "a_median": 34.019,
+          "b_median": 34.788,
+          "delta_mean_pct": 2.262,
+          "delta_median_pct": 2.262,
+          "separated_reg_gt_2pct": false
+        },
+        "h0_agg_decode": {
+          "a_vals": [
+            34.836,
+            35.03
+          ],
+          "b_vals": [
+            35.137,
+            35.068
+          ],
+          "a_mean": 34.933,
+          "b_mean": 35.103,
+          "a_median": 34.933,
+          "b_median": 35.103,
+          "delta_mean_pct": 0.486,
+          "delta_median_pct": 0.486,
+          "separated_reg_gt_2pct": false
+        },
+        "warm_e2e": {
+          "a_vals": [
+            31.794,
+            30.259
+          ],
+          "b_vals": [
+            31.532,
+            31.94
+          ],
+          "a_mean": 31.027,
+          "b_mean": 31.736,
+          "a_median": 31.027,
+          "b_median": 31.736,
+          "delta_mean_pct": 2.285,
+          "delta_median_pct": 2.285,
+          "separated_reg_gt_2pct": false
+        }
+      },
+      "nvme_gib": {
+        "base": [
+          9.32,
+          15.71
+        ],
+        "cand": [
+          10.77,
+          9.13
+        ]
+      },
+      "stalls": {
+        "base": [
+          0,
+          0
+        ],
+        "cand": [
+          0,
+          0
+        ]
+      },
+      "minfree_mib": {
+        "base": 10201,
+        "cand": 10159
+      },
+      "acc_pct": {
+        "base": 67.95,
+        "cand": 67.95
+      }
+    }
+  }
+}

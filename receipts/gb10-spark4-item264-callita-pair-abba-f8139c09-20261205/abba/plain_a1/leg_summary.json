@@ -1,0 +1,78 @@
+{
+  "leg": "plain_a1",
+  "side": "base",
+  "commit": "f8139c09",
+  "binary_sha256": "da892c503a3b8bce41ac151e1ef56b7f929d0b5c318c5a46a383554dfdbddc2c",
+  "mode": "plain",
+  "concurrency": "1,4,8",
+  "max_running": 8,
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_busy_window=1,df2_c4_cap=8,df2_busy_slots=8",
+  "rc": 0,
+  "ready_s": 0.519,
+  "peak_rss_mib": 33168.62,
+  "min_memavail_mib": 68305.7,
+  "vmstat_delta": {
+    "pswpin": 0,
+    "pswpout": 0,
+    "compact_stall": 0,
+    "thp_fault_alloc": 1142
+  },
+  "telemetry": {
+    "q80p_ignored": true,
+    "bwait_count": 0,
+    "cuda0_free_mib": 55001.0,
+    "expert_cache_slots": [],
+    "timed_rows_parsed": 52,
+    "timed_rows_expected": 52,
+    "by_cell": {
+      "code_c1": {
+        "count": 2,
+        "mean_engine_tps": 68.6,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 68.6,
+        "mean_ms_per_win": 14.5772
+      },
+      "code_c4": {
+        "count": 8,
+        "mean_engine_tps": 26.575,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 26.575,
+        "mean_ms_per_win": 40.7426
+      },
+      "code_c8": {
+        "count": 16,
+        "mean_engine_tps": 16.381,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 16.3813,
+        "mean_ms_per_win": 69.544
+      },
+      "structured_c1": {
+        "count": 2,
+        "mean_engine_tps": 68.8,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 68.8,
+        "mean_ms_per_win": 14.5351
+      },
+      "structured_c4": {
+        "count": 8,
+        "mean_engine_tps": 26.9,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 26.9,
+        "mean_ms_per_win": 40.5361
+      },
+      "structured_c8": {
+        "count": 16,
+        "mean_engine_tps": 16.481,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 16.4812,
+        "mean_ms_per_win": 69.004
+      }
+    }
+  }
+}

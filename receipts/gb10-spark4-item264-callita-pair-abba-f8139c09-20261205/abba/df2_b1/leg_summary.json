@@ -1,0 +1,78 @@
+{
+  "leg": "df2_b1",
+  "side": "pair",
+  "commit": "f8139c09",
+  "binary_sha256": "da892c503a3b8bce41ac151e1ef56b7f929d0b5c318c5a46a383554dfdbddc2c",
+  "mode": "df2",
+  "concurrency": "1,4,8",
+  "max_running": 8,
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_busy_window=1,df2_c4_cap=8,df2_busy_slots=8,q80p_center_seed=1,batch_vhead_screen=1",
+  "rc": 0,
+  "ready_s": 0.515,
+  "peak_rss_mib": 35469.24,
+  "min_memavail_mib": 67202.79,
+  "vmstat_delta": {
+    "pswpin": 0,
+    "pswpout": 0,
+    "compact_stall": 0,
+    "thp_fault_alloc": 1142
+  },
+  "telemetry": {
+    "q80p_ignored": true,
+    "bwait_count": 0,
+    "cuda0_free_mib": 55021.0,
+    "expert_cache_slots": [],
+    "timed_rows_parsed": 52,
+    "timed_rows_expected": 52,
+    "by_cell": {
+      "code_c1": {
+        "count": 2,
+        "mean_engine_tps": 114.8,
+        "mean_acc_pct": 41.5,
+        "mean_dl": 2.8,
+        "mean_step_rate_hz": 40.9872,
+        "mean_ms_per_win": 24.3984
+      },
+      "code_c4": {
+        "count": 8,
+        "mean_engine_tps": 34.188,
+        "mean_acc_pct": 73.125,
+        "mean_dl": 1.775,
+        "mean_step_rate_hz": 19.2035,
+        "mean_ms_per_win": 59.1957
+      },
+      "code_c8": {
+        "count": 16,
+        "mean_engine_tps": 17.562,
+        "mean_acc_pct": 75,
+        "mean_dl": 1.0,
+        "mean_step_rate_hz": 17.5625,
+        "mean_ms_per_win": 66.0795
+      },
+      "structured_c1": {
+        "count": 2,
+        "mean_engine_tps": 137.55,
+        "mean_acc_pct": 48.5,
+        "mean_dl": 3.6,
+        "mean_step_rate_hz": 38.2197,
+        "mean_ms_per_win": 26.1675
+      },
+      "structured_c4": {
+        "count": 8,
+        "mean_engine_tps": 34.288,
+        "mean_acc_pct": 81.625,
+        "mean_dl": 1.8375,
+        "mean_step_rate_hz": 18.8008,
+        "mean_ms_per_win": 61.4421
+      },
+      "structured_c8": {
+        "count": 16,
+        "mean_engine_tps": 17.2,
+        "mean_acc_pct": 43.75,
+        "mean_dl": 1.0,
+        "mean_step_rate_hz": 17.2,
+        "mean_ms_per_win": 67.0318
+      }
+    }
+  }
+}

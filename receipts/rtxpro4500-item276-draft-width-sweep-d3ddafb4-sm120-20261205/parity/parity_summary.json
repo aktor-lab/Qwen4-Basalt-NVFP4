@@ -1,0 +1,279 @@
+{
+  "schema": "item276-draft-width-parity/1",
+  "reference": "spec0",
+  "overall_pass": true,
+  "tokens_per_mode": 2304,
+  "modes": {
+    "spec0": [
+      "--spec",
+      "0"
+    ],
+    "df2_s8": [
+      "--spec",
+      "8",
+      "--dflash2",
+      "./qwen4-basalt/qwen4-basalt/dflash2"
+    ],
+    "df2_s4": [
+      "--spec",
+      "4",
+      "--dflash2",
+      "./qwen4-basalt/qwen4-basalt/dflash2"
+    ],
+    "df2_s3": [
+      "--spec",
+      "3",
+      "--dflash2",
+      "./qwen4-basalt/qwen4-basalt/dflash2"
+    ],
+    "df2_s2": [
+      "--spec",
+      "2",
+      "--dflash2",
+      "./qwen4-basalt/qwen4-basalt/dflash2"
+    ],
+    "mtp_s8": [
+      "--spec",
+      "8",
+      "--drafter",
+      "mtp"
+    ]
+  },
+  "checks": {
+    "df2_s8": {
+      "exact": true,
+      "tokens": 2304,
+      "matched_tokens": 2304,
+      "per_c": {
+        "c1": {
+          "exact": true,
+          "tokens": 1280,
+          "matched": 1280,
+          "diff": null
+        },
+        "c8": {
+          "exact": true,
+          "tokens": 1024,
+          "matched": 1024,
+          "diff": null,
+          "slots_diverged": []
+        }
+      },
+      "repeat_ok": true,
+      "first_diff": null
+    },
+    "df2_s4": {
+      "exact": true,
+      "tokens": 2304,
+      "matched_tokens": 2304,
+      "per_c": {
+        "c1": {
+          "exact": true,
+          "tokens": 1280,
+          "matched": 1280,
+          "diff": null
+        },
+        "c8": {
+          "exact": true,
+          "tokens": 1024,
+          "matched": 1024,
+          "diff": null,
+          "slots_diverged": []
+        }
+      },
+      "repeat_ok": true,
+      "first_diff": null
+    },
+    "df2_s3": {
+      "exact": true,
+      "tokens": 2304,
+      "matched_tokens": 2304,
+      "per_c": {
+        "c1": {
+          "exact": true,
+          "tokens": 1280,
+          "matched": 1280,
+          "diff": null
+        },
+        "c8": {
+          "exact": true,
+          "tokens": 1024,
+          "matched": 1024,
+          "diff": null,
+          "slots_diverged": []
+        }
+      },
+      "repeat_ok": true,
+      "first_diff": null
+    },
+    "df2_s2": {
+      "exact": true,
+      "tokens": 2304,
+      "matched_tokens": 2304,
+      "per_c": {
+        "c1": {
+          "exact": true,
+          "tokens": 1280,
+          "matched": 1280,
+          "diff": null
+        },
+        "c8": {
+          "exact": true,
+          "tokens": 1024,
+          "matched": 1024,
+          "diff": null,
+          "slots_diverged": []
+        }
+      },
+      "repeat_ok": true,
+      "first_diff": null
+    },
+    "mtp_s8": {
+      "exact": true,
+      "tokens": 2304,
+      "matched_tokens": 2304,
+      "per_c": {
+        "c1": {
+          "exact": true,
+          "tokens": 1280,
+          "matched": 1280,
+          "diff": null
+        },
+        "c8": {
+          "exact": true,
+          "tokens": 1024,
+          "matched": 1024,
+          "diff": null,
+          "slots_diverged": []
+        }
+      },
+      "repeat_ok": true,
+      "first_diff": null
+    }
+  },
+  "repeat_ok": {
+    "spec0": true,
+    "df2_s8": true,
+    "df2_s4": true,
+    "df2_s3": true,
+    "df2_s2": true,
+    "mtp_s8": true
+  },
+  "errors": {},
+  "engine_meta": {
+    "spec0": {
+      "c1": {
+        "drafter_head_mode": null,
+        "drafter_total_mib": null,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "c8": {
+        "drafter_head_mode": null,
+        "drafter_total_mib": null,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "repeat_ok": true
+    },
+    "df2_s8": {
+      "c1": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 929,
+        "serve_drafts_offered": 2541,
+        "serve_accept_rate": 0.3656
+      },
+      "c8": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "repeat_ok": true
+    },
+    "df2_s4": {
+      "c1": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 829,
+        "serve_drafts_offered": 1353,
+        "serve_accept_rate": 0.6127
+      },
+      "c8": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "repeat_ok": true
+    },
+    "df2_s3": {
+      "c1": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 749,
+        "serve_drafts_offered": 1054,
+        "serve_accept_rate": 0.7106
+      },
+      "c8": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "repeat_ok": true
+    },
+    "df2_s2": {
+      "c1": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 576,
+        "serve_drafts_offered": 704,
+        "serve_accept_rate": 0.8182
+      },
+      "c8": {
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 720.18,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "repeat_ok": true
+    },
+    "mtp_s8": {
+      "c1": {
+        "drafter_head_mode": null,
+        "drafter_total_mib": null,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 767,
+        "serve_drafts_offered": 3556,
+        "serve_accept_rate": 0.2157
+      },
+      "c8": {
+        "drafter_head_mode": null,
+        "drafter_total_mib": null,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "repeat_ok": true
+    }
+  }
+}

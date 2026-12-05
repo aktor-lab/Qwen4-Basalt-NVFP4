@@ -1,0 +1,1869 @@
+{
+ "authors": [
+  "Lasse (Maxrio9)",
+  "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+ ],
+ "item": 279,
+ "candidate": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+ "candidate_cas": "4e5d07d2",
+ "baseline": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+ "baseline_cas": "58785f8d",
+ "pack": "jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e (sha256 40f7b2c0...dee9)",
+ "slots": [
+  "128",
+  "256"
+ ],
+ "legs": {
+  "S128-B-default": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S128-B-default",
+   "arm": "cand",
+   "slots": "128",
+   "variant": "default",
+   "ready_s": 3.44,
+   "wall_s": 365.47,
+   "crash": [],
+   "drafter_lines": [
+    "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "drafts_accepted": 1760,
+   "drafts_offered": 4260,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "10124"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 9921
+  },
+  "S128-B-df2nvfp4": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S128-B-df2nvfp4",
+   "arm": "cand",
+   "slots": "128",
+   "variant": "df2nvfp4",
+   "ready_s": 3.93,
+   "wall_s": 354.82,
+   "crash": [],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "drafts_accepted": 1760,
+   "drafts_offered": 4259,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "10124"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 9921
+  },
+  "S128-B-spec0": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S128-B-spec0",
+   "arm": "cand",
+   "slots": "128",
+   "variant": "spec0",
+   "ready_s": 2.76,
+   "wall_s": 319.89,
+   "crash": [],
+   "drafter_lines": [],
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "11256"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 11199
+  },
+  "S128-A-spec0": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S128-A-spec0",
+   "arm": "base",
+   "slots": "128",
+   "variant": "spec0",
+   "ready_s": 3.02,
+   "wall_s": 314.02,
+   "crash": [],
+   "drafter_lines": [],
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "11256"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 11199
+  },
+  "S128-A-df2nvfp4": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S128-A-df2nvfp4",
+   "arm": "base",
+   "slots": "128",
+   "variant": "df2nvfp4",
+   "ready_s": 3.72,
+   "wall_s": 369.25,
+   "crash": [],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "drafts_accepted": 1760,
+   "drafts_offered": 4259,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "10124"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 9921
+  },
+  "S128-A-default": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S128-A-default",
+   "arm": "base",
+   "slots": "128",
+   "variant": "default",
+   "ready_s": 2.75,
+   "wall_s": 314.99,
+   "crash": [],
+   "drafter_lines": [],
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "11256"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 11199
+  },
+  "S256-B-default": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S256-B-default",
+   "arm": "cand",
+   "slots": "256",
+   "variant": "default",
+   "ready_s": 3.83,
+   "wall_s": 352.9,
+   "crash": [],
+   "drafter_lines": [
+    "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "drafts_accepted": 1781,
+   "drafts_offered": 4185,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "9908"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 9707
+  },
+  "S256-B-df2nvfp4": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S256-B-df2nvfp4",
+   "arm": "cand",
+   "slots": "256",
+   "variant": "df2nvfp4",
+   "ready_s": 4.03,
+   "wall_s": 354.53,
+   "crash": [],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "drafts_accepted": 1781,
+   "drafts_offered": 4185,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "9908"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 9707
+  },
+  "S256-B-spec0": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S256-B-spec0",
+   "arm": "cand",
+   "slots": "256",
+   "variant": "spec0",
+   "ready_s": 2.98,
+   "wall_s": 305.2,
+   "crash": [],
+   "drafter_lines": [],
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "11040"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 10983
+  },
+  "S256-A-spec0": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S256-A-spec0",
+   "arm": "base",
+   "slots": "256",
+   "variant": "spec0",
+   "ready_s": 2.9,
+   "wall_s": 106.75,
+   "crash": [],
+   "drafter_lines": [],
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "11040"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 10985
+  },
+  "S256-A-df2nvfp4": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S256-A-df2nvfp4",
+   "arm": "base",
+   "slots": "256",
+   "variant": "df2nvfp4",
+   "ready_s": 3.96,
+   "wall_s": 77.86,
+   "crash": [],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "drafts_accepted": 1784,
+   "drafts_offered": 4189,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "9908"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 9707
+  },
+  "S256-A-default": {
+   "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+   ],
+   "tag": "S256-A-default",
+   "arm": "base",
+   "slots": "256",
+   "variant": "default",
+   "ready_s": 2.94,
+   "wall_s": 73.62,
+   "crash": [],
+   "drafter_lines": [],
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "fallbacks": [
+    "basalt verify: warning: fallback: glue off for the layer's experts (types 40 / 40)"
+   ],
+   "vram_free_loaded": [
+    "11040"
+   ],
+   "rc": 0,
+   "ok": true,
+   "min_free_mib": 10985
+  }
+ },
+ "pairs": {
+  "S128 B-default vs B-df2nvfp4": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2693,
+   "equal_tokens": 2693,
+   "matched_tokens": 2693,
+   "bgen8_equal_tokens": 901,
+   "bgen8_tokens": 901,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 5,
+     "matched": 5,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S128 B-default vs B-spec0": {
+   "all_equal": false,
+   "equal_rows": 15,
+   "rows": 17,
+   "tokens": 2693,
+   "equal_tokens": 2437,
+   "matched_tokens": 2559,
+   "bgen8_equal_tokens": 773,
+   "bgen8_tokens": 901,
+   "diverged": [
+    "bgen4:2:prose",
+    "bgen8:0:conv"
+   ],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": false,
+     "len": 128,
+     "matched": 120,
+     "first_diff": 120,
+     "diff_window": {
+      "x": [
+       11,
+       279,
+       31708,
+       10426,
+       279,
+       3255,
+       314,
+       23785,
+       1012,
+       323
+      ],
+      "y": [
+       11,
+       279,
+       31708,
+       10426,
+       264,
+       21957,
+       4145,
+       3255,
+       21010,
+       460
+      ]
+     }
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "matched": 2,
+     "first_diff": 0,
+     "diff_window": {
+      "x": [
+       5612,
+       20459,
+       513,
+       279,
+       53566,
+       314
+      ],
+      "y": [
+       1206,
+       3418,
+       6278,
+       5638,
+       20459,
+       11
+      ]
+     }
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 5,
+     "matched": 5,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S128 B-spec0 vs A-spec0": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2693,
+   "equal_tokens": 2693,
+   "matched_tokens": 2693,
+   "bgen8_equal_tokens": 901,
+   "bgen8_tokens": 901,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 5,
+     "matched": 5,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S128 B-default vs A-df2nvfp4": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2693,
+   "equal_tokens": 2693,
+   "matched_tokens": 2693,
+   "bgen8_equal_tokens": 901,
+   "bgen8_tokens": 901,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 5,
+     "matched": 5,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S128 A-df2nvfp4 vs A-spec0": {
+   "all_equal": false,
+   "equal_rows": 15,
+   "rows": 17,
+   "tokens": 2693,
+   "equal_tokens": 2437,
+   "matched_tokens": 2559,
+   "bgen8_equal_tokens": 773,
+   "bgen8_tokens": 901,
+   "diverged": [
+    "bgen4:2:prose",
+    "bgen8:0:conv"
+   ],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": false,
+     "len": 128,
+     "matched": 120,
+     "first_diff": 120,
+     "diff_window": {
+      "x": [
+       11,
+       279,
+       31708,
+       10426,
+       279,
+       3255,
+       314,
+       23785,
+       1012,
+       323
+      ],
+      "y": [
+       11,
+       279,
+       31708,
+       10426,
+       264,
+       21957,
+       4145,
+       3255,
+       21010,
+       460
+      ]
+     }
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "matched": 2,
+     "first_diff": 0,
+     "diff_window": {
+      "x": [
+       5612,
+       20459,
+       513,
+       279,
+       53566,
+       314
+      ],
+      "y": [
+       1206,
+       3418,
+       6278,
+       5638,
+       20459,
+       11
+      ]
+     }
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 5,
+     "matched": 5,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S128 A-default vs A-spec0": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2693,
+   "equal_tokens": 2693,
+   "matched_tokens": 2693,
+   "bgen8_equal_tokens": 901,
+   "bgen8_tokens": 901,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 5,
+     "matched": 5,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S256 B-default vs B-df2nvfp4": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2703,
+   "equal_tokens": 2703,
+   "matched_tokens": 2703,
+   "bgen8_equal_tokens": 911,
+   "bgen8_tokens": 911,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 15,
+     "matched": 15,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S256 B-default vs B-spec0": {
+   "all_equal": false,
+   "equal_rows": 16,
+   "rows": 17,
+   "tokens": 2703,
+   "equal_tokens": 2575,
+   "matched_tokens": 2575,
+   "bgen8_equal_tokens": 783,
+   "bgen8_tokens": 911,
+   "diverged": [
+    "bgen8:0:conv"
+   ],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "matched": 0,
+     "first_diff": 0,
+     "diff_window": {
+      "x": [
+       760,
+       15346,
+       6463,
+       1881,
+       264,
+       2972
+      ],
+      "y": [
+       1206,
+       3418,
+       6278,
+       5638,
+       20459,
+       11
+      ]
+     }
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 15,
+     "matched": 15,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S256 B-spec0 vs A-spec0": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2703,
+   "equal_tokens": 2703,
+   "matched_tokens": 2703,
+   "bgen8_equal_tokens": 911,
+   "bgen8_tokens": 911,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 15,
+     "matched": 15,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S256 B-default vs A-df2nvfp4": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2703,
+   "equal_tokens": 2703,
+   "matched_tokens": 2703,
+   "bgen8_equal_tokens": 911,
+   "bgen8_tokens": 911,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 15,
+     "matched": 15,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S256 A-df2nvfp4 vs A-spec0": {
+   "all_equal": false,
+   "equal_rows": 16,
+   "rows": 17,
+   "tokens": 2703,
+   "equal_tokens": 2575,
+   "matched_tokens": 2575,
+   "bgen8_equal_tokens": 783,
+   "bgen8_tokens": 911,
+   "diverged": [
+    "bgen8:0:conv"
+   ],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "matched": 0,
+     "first_diff": 0,
+     "diff_window": {
+      "x": [
+       760,
+       15346,
+       6463,
+       1881,
+       264,
+       2972
+      ],
+      "y": [
+       1206,
+       3418,
+       6278,
+       5638,
+       20459,
+       11
+      ]
+     }
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 15,
+     "matched": 15,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "S256 A-default vs A-spec0": {
+   "all_equal": true,
+   "equal_rows": 17,
+   "rows": 17,
+   "tokens": 2703,
+   "equal_tokens": 2703,
+   "matched_tokens": 2703,
+   "bgen8_equal_tokens": 911,
+   "bgen8_tokens": 911,
+   "diverged": [],
+   "detail": {
+    "solo0:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo1:struct": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo2:prose": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo3:code": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "solo4:conv": {
+     "equal": true,
+     "len": 256,
+     "matched": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:4:chat": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:5:thinking": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    },
+    "bgen8:6:p2k": {
+     "equal": true,
+     "len": 15,
+     "matched": 15,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "matched": 128,
+     "first_diff": null
+    }
+   }
+  }
+ },
+ "required_pass": false,
+ "digests": {
+  "S128-B-default": "2f83cb7ca2d1fbce",
+  "S128-B-df2nvfp4": "2f83cb7ca2d1fbce",
+  "S128-B-spec0": "24fa99fd4fd0eae4",
+  "S128-A-spec0": "24fa99fd4fd0eae4",
+  "S128-A-df2nvfp4": "2f83cb7ca2d1fbce",
+  "S128-A-default": "24fa99fd4fd0eae4",
+  "S256-B-default": "cf615724b115fa08",
+  "S256-B-df2nvfp4": "cf615724b115fa08",
+  "S256-B-spec0": "a458643e0da3972b",
+  "S256-A-spec0": "a458643e0da3972b",
+  "S256-A-df2nvfp4": "cf615724b115fa08",
+  "S256-A-default": "a458643e0da3972b"
+ }
+}

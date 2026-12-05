@@ -1,0 +1,1179 @@
+{
+ "schema": "item278-parity/1",
+ "reference": "B-spec0-exp",
+ "required": [
+  "B-default-exp",
+  "B-df2-exp",
+  "B-df2s8-exp",
+  "B-spec0-noexp",
+  "B-default-noexp",
+  "B-df2-noexp"
+ ],
+ "required_pass": true,
+ "rows_expected": 19,
+ "tokens_expected": 4864,
+ "exp": "a3b_down_stream_min=65,df2_max_t=8",
+ "legs": {
+  "B-spec0-exp": [
+   "--spec",
+   "0",
+   "--exp",
+   "a3b_down_stream_min=65,df2_max_t=8"
+  ],
+  "B-default-exp": [
+   "--exp",
+   "a3b_down_stream_min=65,df2_max_t=8"
+  ],
+  "B-df2-exp": [
+   "--dflash2",
+   "./qwen4-basalt/qwen4-basalt/dflash2",
+   "--exp",
+   "a3b_down_stream_min=65,df2_max_t=8"
+  ],
+  "B-df2s8-exp": [
+   "--spec",
+   "8",
+   "--dflash2",
+   "./qwen4-basalt/qwen4-basalt/dflash2",
+   "--exp",
+   "a3b_down_stream_min=65,df2_max_t=8"
+  ],
+  "B-spec0-noexp": [
+   "--spec",
+   "0"
+  ],
+  "B-default-noexp": [],
+  "B-df2-noexp": [
+   "--dflash2",
+   "./qwen4-basalt/qwen4-basalt/dflash2"
+  ],
+  "A-spec0-exp": [
+   "--spec",
+   "0",
+   "--exp",
+   "a3b_down_stream_min=65,df2_max_t=8"
+  ],
+  "A-df2-exp": [
+   "--dflash2",
+   "./qwen4-basalt/qwen4-basalt/dflash2",
+   "--exp",
+   "a3b_down_stream_min=65,df2_max_t=8"
+  ]
+ },
+ "meta": {
+  "B-spec0-exp": {
+   "_ready_s": 7.94,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 31.5,
+   "_drafter_lines": [],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 193 ms (197.1 tok/s), 512 generated in 2408 ms (212.6 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 471 ms (208.2 tok/s), 512 generated in 2403 ms (213.1 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 87 ms (218.3 tok/s), 512 generated in 2407 ms (212.7 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+   ]
+  },
+  "B-default-exp": {
+   "_ready_s": 7.23,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 36.15,
+   "_drafter_lines": [],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 66 ms (576.7 tok/s), 512 generated in 3672 ms (139.4 tok/s), drafts accepted 269 of 1701, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 427 ms (229.5 tok/s), 512 generated in 2285 ms (224.0 tok/s), drafts accepted 365 of 1036, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 25 ms (754.6 tok/s), 512 generated in 3784 ms (135.3 tok/s), drafts accepted 260 of 1764, 0 checkpoints"
+   ]
+  },
+  "B-df2-exp": {
+   "_ready_s": 7.58,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 25.81,
+   "_drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 720.18 MiB)"
+   ],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 66 ms (574.0 tok/s), 512 generated in 1925 ms (266.0 tok/s), drafts accepted 322 of 1330, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 415 ms (236.3 tok/s), 512 generated in 676 ms (757.6 tok/s), drafts accepted 450 of 462, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 24 ms (781.8 tok/s), 512 generated in 2235 ms (229.1 tok/s), drafts accepted 285 of 1589, 0 checkpoints"
+   ]
+  },
+  "B-df2s8-exp": {
+   "_ready_s": 7.08,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 25.24,
+   "_drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 720.18 MiB)"
+   ],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 66 ms (579.1 tok/s), 512 generated in 1926 ms (265.8 tok/s), drafts accepted 322 of 1330, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 425 ms (230.7 tok/s), 512 generated in 675 ms (758.4 tok/s), drafts accepted 450 of 462, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 24 ms (776.6 tok/s), 512 generated in 2226 ms (230.0 tok/s), drafts accepted 285 of 1589, 0 checkpoints"
+   ]
+  },
+  "B-spec0-noexp": {
+   "_ready_s": 6.92,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 30.63,
+   "_drafter_lines": [],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 192 ms (198.0 tok/s), 512 generated in 2427 ms (211.0 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 416 ms (235.5 tok/s), 512 generated in 2421 ms (211.5 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 86 ms (221.8 tok/s), 512 generated in 2420 ms (211.6 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+   ]
+  },
+  "B-default-noexp": {
+   "_ready_s": 6.8,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 35.73,
+   "_drafter_lines": [],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 73 ms (518.0 tok/s), 512 generated in 3691 ms (138.7 tok/s), drafts accepted 269 of 1701, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 423 ms (231.8 tok/s), 512 generated in 2295 ms (223.0 tok/s), drafts accepted 365 of 1036, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 25 ms (769.0 tok/s), 512 generated in 3827 ms (133.8 tok/s), drafts accepted 260 of 1764, 0 checkpoints"
+   ]
+  },
+  "B-df2-noexp": {
+   "_ready_s": 6.69,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 25.24,
+   "_drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 720.18 MiB)"
+   ],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 68 ms (559.3 tok/s), 512 generated in 1946 ms (263.1 tok/s), drafts accepted 322 of 1330, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 431 ms (227.5 tok/s), 512 generated in 680 ms (752.6 tok/s), drafts accepted 450 of 462, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 25 ms (771.9 tok/s), 512 generated in 2236 ms (228.9 tok/s), drafts accepted 285 of 1589, 0 checkpoints"
+   ]
+  },
+  "A-spec0-exp": {
+   "_ready_s": 6.65,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 30.65,
+   "_drafter_lines": [],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 194 ms (196.1 tok/s), 512 generated in 2437 ms (210.1 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 434 ms (226.0 tok/s), 512 generated in 2428 ms (210.8 tok/s), drafts accepted 0 of 0, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 86 ms (221.2 tok/s), 512 generated in 2433 ms (210.4 tok/s), drafts accepted 0 of 0, 0 checkpoints"
+   ]
+  },
+  "A-df2-exp": {
+   "_ready_s": 7.29,
+   "_bgen4_overlap": 4,
+   "_bgen8_overlap": 8,
+   "_wall_s": 25.53,
+   "_drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 720.18 MiB)"
+   ],
+   "_accept": [
+    "basalt serve: prompt 38 tokens = 0 reused + 38 read in 66 ms (578.5 tok/s), 512 generated in 1931 ms (265.1 tok/s), drafts accepted 325 of 1316, 0 checkpoints",
+    "basalt serve: prompt 98 tokens = 0 reused + 98 read in 429 ms (228.7 tok/s), 512 generated in 679 ms (753.7 tok/s), drafts accepted 451 of 462, 0 checkpoints",
+    "basalt serve: prompt 19 tokens = 0 reused + 19 read in 24 ms (778.1 tok/s), 512 generated in 2244 ms (228.1 tok/s), drafts accepted 287 of 1596, 0 checkpoints"
+   ]
+  }
+ },
+ "errors": {},
+ "sha256": {
+  "B-spec0-exp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "B-default-exp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "B-df2-exp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "B-df2s8-exp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "B-spec0-noexp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "B-default-noexp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "B-df2-noexp": "734e7599d6f149c527ab2424d5c44d8a8a4cf169dbdd93f4497fb0a115b68818",
+  "A-spec0-exp": "f335476fd7c67bc265ceb2b6c2c6a5a39f9ec844422ad5a57abeb9e65580bde0",
+  "A-df2-exp": "0d7f3e95fa9060d36e5240f03161fe8caf876faf8fc2b1d3ab24678ed7052b7d"
+ },
+ "pairs": {
+  "B-default-exp vs B-spec0-exp": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "equal_tokens": 4864,
+   "tokens": 4864,
+   "diverged_rows": [],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-df2-exp vs B-spec0-exp": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "equal_tokens": 4864,
+   "tokens": 4864,
+   "diverged_rows": [],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-df2s8-exp vs B-spec0-exp": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "equal_tokens": 4864,
+   "tokens": 4864,
+   "diverged_rows": [],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-spec0-noexp vs B-spec0-exp": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "equal_tokens": 4864,
+   "tokens": 4864,
+   "diverged_rows": [],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-default-noexp vs B-spec0-exp": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "equal_tokens": 4864,
+   "tokens": 4864,
+   "diverged_rows": [],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "B-df2-noexp vs B-spec0-exp": {
+   "all_equal": true,
+   "equal_rows": 19,
+   "rows": 19,
+   "equal_tokens": 4864,
+   "tokens": 4864,
+   "diverged_rows": [],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "A-spec0-exp vs B-spec0-exp": {
+   "all_equal": false,
+   "equal_rows": 4,
+   "rows": 19,
+   "equal_tokens": 1024,
+   "tokens": 4864,
+   "diverged_rows": [
+    "solo:conv",
+    "solo:prose",
+    "solo:code",
+    "solo:8192-code",
+    "solo:8192-prose",
+    "solo:8192-structured",
+    "bgen4:0:conv",
+    "bgen4:2:prose",
+    "bgen4:3:code",
+    "bgen8:0:conv",
+    "bgen8:2:prose",
+    "bgen8:3:code",
+    "bgen8:4:8192-code",
+    "bgen8:5:8192-prose",
+    "bgen8:7:conv"
+   ],
+   "detail": {
+    "solo:conv": {
+     "equal": false,
+     "len": 512,
+     "first_diff": 0
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": false,
+     "len": 512,
+     "first_diff": 0
+    },
+    "solo:code": {
+     "equal": false,
+     "len": 512,
+     "first_diff": 9
+    },
+    "solo:8192-code": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 13
+    },
+    "solo:8192-prose": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 39
+    },
+    "solo:8192-structured": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 105
+    },
+    "bgen4:0:conv": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 0
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 0
+    },
+    "bgen4:3:code": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 37
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 14
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 0
+    },
+    "bgen8:3:code": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 37
+    },
+    "bgen8:4:8192-code": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 13
+    },
+    "bgen8:5:8192-prose": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 45
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 14
+    }
+   }
+  },
+  "A-df2-exp vs A-spec0-exp": {
+   "all_equal": false,
+   "equal_rows": 17,
+   "rows": 19,
+   "equal_tokens": 4480,
+   "tokens": 4864,
+   "diverged_rows": [
+    "bgen4:2:prose",
+    "bgen8:0:conv"
+   ],
+   "detail": {
+    "solo:conv": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:code": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:8192-code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-prose": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "solo:8192-structured": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:0:conv": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 254
+    },
+    "bgen4:3:code": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 0
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:3:code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:4:8192-code": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:5:8192-prose": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    }
+   }
+  },
+  "A-df2-exp vs B-df2-exp": {
+   "all_equal": false,
+   "equal_rows": 4,
+   "rows": 19,
+   "equal_tokens": 1024,
+   "tokens": 4864,
+   "diverged_rows": [
+    "solo:conv",
+    "solo:prose",
+    "solo:code",
+    "solo:8192-code",
+    "solo:8192-prose",
+    "solo:8192-structured",
+    "bgen4:0:conv",
+    "bgen4:2:prose",
+    "bgen4:3:code",
+    "bgen8:0:conv",
+    "bgen8:2:prose",
+    "bgen8:3:code",
+    "bgen8:4:8192-code",
+    "bgen8:5:8192-prose",
+    "bgen8:7:conv"
+   ],
+   "detail": {
+    "solo:conv": {
+     "equal": false,
+     "len": 512,
+     "first_diff": 0
+    },
+    "solo:struct": {
+     "equal": true,
+     "len": 512,
+     "first_diff": null
+    },
+    "solo:prose": {
+     "equal": false,
+     "len": 512,
+     "first_diff": 0
+    },
+    "solo:code": {
+     "equal": false,
+     "len": 512,
+     "first_diff": 9
+    },
+    "solo:8192-code": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 13
+    },
+    "solo:8192-prose": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 39
+    },
+    "solo:8192-structured": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 105
+    },
+    "bgen4:0:conv": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 0
+    },
+    "bgen4:1:struct": {
+     "equal": true,
+     "len": 256,
+     "first_diff": null
+    },
+    "bgen4:2:prose": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 0
+    },
+    "bgen4:3:code": {
+     "equal": false,
+     "len": 256,
+     "first_diff": 37
+    },
+    "bgen8:0:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 0
+    },
+    "bgen8:1:struct": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:2:prose": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 0
+    },
+    "bgen8:3:code": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 37
+    },
+    "bgen8:4:8192-code": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 13
+    },
+    "bgen8:5:8192-prose": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 45
+    },
+    "bgen8:6:8192-structured": {
+     "equal": true,
+     "len": 128,
+     "first_diff": null
+    },
+    "bgen8:7:conv": {
+     "equal": false,
+     "len": 128,
+     "first_diff": 14
+    }
+   }
+  }
+ }
+}

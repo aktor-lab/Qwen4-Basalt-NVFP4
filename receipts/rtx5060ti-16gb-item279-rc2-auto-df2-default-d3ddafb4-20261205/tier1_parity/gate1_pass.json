@@ -1,0 +1,80 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T09:17:59.568178+00:00",
+  "candidate": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 1,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "FAIL",
+  "failed_stage": "stage2_parity",
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": false,
+  "elapsed_s": 0.0059,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": false,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": false,
+        "mode_type": "token_ids",
+        "first_diff_token_idx": 1656,
+        "first_diff_offset": 1656,
+        "ref_token_id": 264,
+        "cand_token_id": 279,
+        "ref_len": 5396,
+        "cand_len": 5396
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 5396
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "cas/base/manifest.json",
+    "candidate_ref": "cas/cand/manifest.json",
+    "allow_mismatch": false,
+    "parent_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "./qwen4-basalt/qwen4-basalt/overlay/bin/nvcc-gcc15",
+      "cuda_release": "13.4",
+      "cuda_version": "13.4.92",
+      "cxx": "/usr/bin/g++-15",
+      "cxx_id": "GNU",
+      "cxx_version": "15.3.0",
+      "cxx_major": "15",
+      "sm_arch": "sm_120",
+      "manifest_path": "cas/base/manifest.json"
+    },
+    "candidate_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "./qwen4-basalt/qwen4-basalt/overlay/bin/nvcc-gcc15",
+      "cuda_release": "13.4",
+      "cuda_version": "13.4.92",
+      "cxx": "/usr/bin/g++-15",
+      "cxx_id": "GNU",
+      "cxx_version": "15.3.0",
+      "cxx_major": "15",
+      "sm_arch": "sm_120",
+      "provenance_note": "Item #279: backfilled read-only from omarchy-itxed ./qwen4-basalt/qwen4-basalt/item256/build-sm120/CMakeCache.txt + CMakeFiles/*/CMake{CUDA,CXX}Compiler.cmake (the build dir that produced this CAS per item256/cas_bin.txt); original CAS manifest has no toolchain block",
+      "manifest_path": "cas/cand/manifest.json"
+    },
+    "diffs": [],
+    "ok": true,
+    "status": "match"
+  }
+}

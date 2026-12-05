@@ -1,0 +1,177 @@
+{
+ "parent": {
+  "passed": false,
+  "kernels_checked": 8201,
+  "max_registers": 255,
+  "max_smem_bytes": 48128,
+  "total_spill_stores": 37036,
+  "total_spill_loads": 83128,
+  "total_stack_bytes": 20472
+ },
+ "candidate": {
+  "passed": false,
+  "kernels_checked": 8201,
+  "max_registers": 255,
+  "max_smem_bytes": 48128,
+  "total_spill_stores": 37036,
+  "total_spill_loads": 83128,
+  "total_stack_bytes": 20472
+ },
+ "unique_kernels_parent": 4052,
+ "unique_kernels_candidate": 4052,
+ "kernels_only_in_candidate": [
+  "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuppendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+  "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuppendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+  "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuppendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+  "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuppendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_"
+ ],
+ "kernels_only_in_parent": [
+  "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuppendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+  "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuppendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+  "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuppendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+  "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuppendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE"
+ ],
+ "new_spilling_kernels": [],
+ "kernels_with_more_spill_or_stack": [],
+ "resource_changed_kernels": [
+  {
+   "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuommit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 39,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 35,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuommit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 40,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 35,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuommit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 39,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 38,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__native_qsa_indexer_cuommit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 35,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 39,
+    "smem_bytes": 1152,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuommit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 39,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 35,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuommit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 40,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 35,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuommit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 39,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 38,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  },
+  {
+   "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__native_qsa_indexer_cuommit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+   "parent": {
+    "registers": 35,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   },
+   "candidate": {
+    "registers": 39,
+    "smem_bytes": 640,
+    "stack_bytes": 0,
+    "spill_stores": 0,
+    "spill_loads": 0
+   }
+  }
+ ],
+ "max_smem_ok": true,
+ "tier0_delta_pass": true,
+ "method": "compile_stage.py check-ptxas on both full sm_121a build logs (nvcc 13.0.88); per-kernel max over entries; anon-namespace hashes normalized"
+}

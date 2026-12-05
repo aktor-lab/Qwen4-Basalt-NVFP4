@@ -1,0 +1,90 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T09:11:26.216853+00:00",
+  "candidate": "736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1-sm120-cap16-highc",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 2,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": true,
+  "elapsed_s": 0.0672,
+  "stage1_perf": {
+    "passed": true,
+    "max_regression_pct": 1.0,
+    "cells": {
+      "8k_c1_tok_s": {
+        "champion": 331.77,
+        "candidate": 338.205,
+        "min_allowed": 328.4523,
+        "delta_pct": 1.94,
+        "passed": true
+      },
+      "8k_c8_tok_s": {
+        "champion": 347.23,
+        "candidate": 350.665,
+        "min_allowed": 343.7577,
+        "delta_pct": 0.989,
+        "passed": true
+      }
+    }
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 12672
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 12672
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "/home/lasse/.cache/qwen4-cas/fbc8f92d0cf46e0af668d907bd7b0c99eba7a0d5e081ae82ac818ecc109032a7",
+    "candidate_ref": "/home/lasse/.cache/qwen4-cas/5f16aa02d7f8a9334c37998a970e7ad9fee2fe9b3af6fe3e504efb6d44e6b2c2",
+    "allow_mismatch": false,
+    "parent_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "docker nvidia/cuda:13.0.2-devel-ubuntu24.04",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/g++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_120",
+      "glibc": "2.39 (requires <=2.38)",
+      "manifest_path": "/home/lasse/.cache/qwen4-cas/fbc8f92d0cf46e0af668d907bd7b0c99eba7a0d5e081ae82ac818ecc109032a7/manifest.json"
+    },
+    "candidate_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "docker nvidia/cuda:13.0.2-devel-ubuntu24.04",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/g++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_120",
+      "glibc": "2.39 (requires <=2.38)",
+      "manifest_path": "/home/lasse/.cache/qwen4-cas/5f16aa02d7f8a9334c37998a970e7ad9fee2fe9b3af6fe3e504efb6d44e6b2c2/manifest.json"
+    },
+    "diffs": [],
+    "ok": true,
+    "status": "match"
+  }
+}

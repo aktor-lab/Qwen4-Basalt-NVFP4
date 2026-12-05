@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-12-05T07:47:33.136034+00:00",
+  "host": "omarchy-itxed",
+  "engine": "basalt-d3ddafb4-df2_s8",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtxpro4500",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1
+    ],
+    "workloads": [
+      "conv"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 21180,
+  "theoretical_plain_ceiling_tok_s": 354.76,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "conv",
+      "concurrency": 1,
+      "median_prompt_tokens": 8291,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 1.208,
+      "median_stream_tok_s": 289.68,
+      "median_agg_tok_s": 131.71,
+      "median_agg_decode_tok_s": 289.68,
+      "median_ttft_s": 0.829,
+      "median_prefill_tok_s": 10002.9,
+      "valid": true,
+      "ceiling_pct": 81.7,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/home/lasse/item276/cal_cache.json",
+    "hits": 1,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "conv": {
+        "stream_tok_s": {
+          "c1": 289.68
+        },
+        "agg_decode_tok_s": {
+          "c1": 289.68
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": null,
+      "code": null,
+      "conv": 289.68
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [
+        "conv"
+      ],
+      "missing": [
+        "prose",
+        "code"
+      ],
+      "complete": false,
+      "mean_tok_s": 289.68
+    },
+    "informational_medians": {}
+  }
+}

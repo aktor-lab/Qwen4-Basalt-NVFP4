@@ -1,0 +1,299 @@
+{
+  "mode": "df2",
+  "oracle": "base fbc8f92d (6278d542) + BASE_EXP --df2 (same mode)",
+  "ctrl_exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+  "deltas": {
+    "cap16": "df2_c4_cap=16"
+  },
+  "comparisons": {
+    "cap16_solo_vs_base_df2": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 384,
+          "total_tokens": 384,
+          "rows": 3,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "cap16_batch_vs_base_df2": {
+      "by_width": {
+        "16": {
+          "matched_tokens": 4096,
+          "total_tokens": 4096,
+          "rows": 32,
+          "mismatches": 0
+        },
+        "32": {
+          "matched_tokens": 8192,
+          "total_tokens": 8192,
+          "rows": 64,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    }
+  },
+  "overlap": {
+    "base": [
+      {
+        "round": "r0w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 9.02
+      },
+      {
+        "round": "r1w32",
+        "width": 32,
+        "admitted_before_first_done": 32,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 17.373
+      },
+      {
+        "round": "r2w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.899
+      },
+      {
+        "round": "r3w32",
+        "width": 32,
+        "admitted_before_first_done": 32,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 17.358
+      }
+    ],
+    "cap16": [
+      {
+        "round": "r0w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.896
+      },
+      {
+        "round": "r1w32",
+        "width": 32,
+        "admitted_before_first_done": 32,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 17.152
+      },
+      {
+        "round": "r2w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.777
+      },
+      {
+        "round": "r3w32",
+        "width": 32,
+        "admitted_before_first_done": 32,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 17.13
+      }
+    ]
+  },
+  "engine_info": {
+    "base-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21150.0
+    },
+    "base-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 27350.0
+    },
+    "cap16-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21150.0
+    },
+    "cap16-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 27270.0
+    }
+  },
+  "passed": true,
+  "drafts": {
+    "solo_base": {
+      "accepted": 276,
+      "offered": 812,
+      "accept_pct": 33.99,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "542.9",
+        "248.4",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w16_base": {
+      "accepted": 3442,
+      "offered": 2024,
+      "accept_pct": 170.059,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "8126.3",
+        "71",
+        "110",
+        "56",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w32_base": {
+      "accepted": 2658,
+      "offered": 6372,
+      "accept_pct": 41.714,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "15863.7",
+        "54",
+        "72",
+        "73",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "solo_cap16": {
+      "accepted": 276,
+      "offered": 812,
+      "accept_pct": 33.99,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "543.6",
+        "248.4",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w16_cap16": {
+      "accepted": 0,
+      "offered": 4094,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "8314.4",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w32_cap16": {
+      "accepted": 0,
+      "offered": 8190,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "16653.6",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "info_base_solo_df2_vs_base_solo_spec0": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 384,
+        "total_tokens": 384,
+        "rows": 3,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  }
+}

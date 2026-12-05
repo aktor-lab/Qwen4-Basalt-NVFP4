@@ -1,0 +1,11 @@
+736b4dec4 qwen4exp: default sm_121 DF2 batch-window cap to dm_rows/kVerifyDmMaxRows for 4<=slots<df2_busy_slots
+6278d5424 core: avoid Linux mmap readahead storms in FileExpertSource
+26320e2b9 tests(qwen4exp): verify solo_leave after already-drained zero_slot preserves empty PLE window
+
+ CMakeLists.txt                                |  3 +
+ src/models/qwen4exp/serve/qfn_engine.hpp      |  2 +-
+ src/models/qwen4exp/serve/qfn_round_rows.hpp  | 36 +++++++++++
+ src/models/qwen4exp/serve/qfn_serve.cpp       |  2 +-
+ src/models/qwen4exp/serve/qfn_session.cpp     | 17 +++--
+ tests/models/qwen4exp/df2_round_rows_test.cpp | 89 +++++++++++++++++++++++++++
+ 6 files changed, 143 insertions(+), 6 deletions(-)

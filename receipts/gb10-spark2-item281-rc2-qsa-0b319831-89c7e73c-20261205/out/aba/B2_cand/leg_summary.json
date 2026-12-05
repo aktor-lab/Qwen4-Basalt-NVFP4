@@ -1,0 +1,109 @@
+{
+  "leg": "B2_cand",
+  "serve_src": "/home/lasse/qwen4-work/item281/src",
+  "side": "B",
+  "commit": "89c7e73c",
+  "drafter_flag": "dflash2-nvfp4",
+  "binary_sha256": "50a969032a8aa1bc0997e04fd7684df7c731b6425ee9ae4ed95ec9cdccf09d1a",
+  "rc": 0,
+  "ready_s": 0.01,
+  "min_memavail_mib": 69527.5,
+  "telemetry": {
+    "drafter_lines": [
+      "12-05 07:58:37 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 07:58:43 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+      "12-05 08:01:43 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 08:01:49 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+      "12-05 08:04:47 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 08:04:52 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)"
+    ],
+    "timed_rows_parsed": 104,
+    "timed_rows_expected": 104,
+    "by_cell": {
+      "prose_c1": {
+        "count": 2,
+        "mean_engine_tps": 106.1,
+        "mean_acc_pct": 41.5,
+        "mean_dl": 2.5,
+        "mean_ttft_s": 2.05
+      },
+      "prose_c4": {
+        "count": 8,
+        "mean_engine_tps": 33.525,
+        "mean_acc_pct": 53.625,
+        "mean_dl": 2.413,
+        "mean_ttft_s": 6.663
+      },
+      "prose_c8": {
+        "count": 16,
+        "mean_engine_tps": 17.462,
+        "mean_acc_pct": 29.5,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 14.837
+      },
+      "code_c1": {
+        "count": 2,
+        "mean_engine_tps": 90.2,
+        "mean_acc_pct": 30.5,
+        "mean_dl": 2.1,
+        "mean_ttft_s": 2.0
+      },
+      "code_c4": {
+        "count": 8,
+        "mean_engine_tps": 32.15,
+        "mean_acc_pct": 49.875,
+        "mean_dl": 2.25,
+        "mean_ttft_s": 6.175
+      },
+      "code_c8": {
+        "count": 16,
+        "mean_engine_tps": 17.762,
+        "mean_acc_pct": 26,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 14.594
+      },
+      "conv_c1": {
+        "count": 2,
+        "mean_engine_tps": 111.5,
+        "mean_acc_pct": 40,
+        "mean_dl": 2.65,
+        "mean_ttft_s": 2.0
+      },
+      "conv_c4": {
+        "count": 8,
+        "mean_engine_tps": 33.175,
+        "mean_acc_pct": 52.875,
+        "mean_dl": 2.4,
+        "mean_ttft_s": 6.913
+      },
+      "conv_c8": {
+        "count": 16,
+        "mean_engine_tps": 17.375,
+        "mean_acc_pct": 41.5,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 14.2
+      },
+      "structured_c1": {
+        "count": 2,
+        "mean_engine_tps": 118.9,
+        "mean_acc_pct": 43.5,
+        "mean_dl": 2.9,
+        "mean_ttft_s": 2.0
+      },
+      "structured_c4": {
+        "count": 8,
+        "mean_engine_tps": 33.475,
+        "mean_acc_pct": 57.625,
+        "mean_dl": 2.575,
+        "mean_ttft_s": 7.65
+      },
+      "structured_c8": {
+        "count": 16,
+        "mean_engine_tps": 17.5,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 14.688
+      }
+    }
+  }
+}
