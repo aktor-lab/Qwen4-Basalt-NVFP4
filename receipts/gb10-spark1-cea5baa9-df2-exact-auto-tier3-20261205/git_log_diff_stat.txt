@@ -1,0 +1,18 @@
+cea5baa9 tests: drafter_default_test includes <initializer_list>
+801d80df qwen4exp: a one-card server runs a pack's bundled DFlash 2 section on the NVFP4 engine by default
+d72817f5 qwen4exp: align dense_tc and mid_chain reduction order across SM counts
+ CMakeLists.txt                                     |  5 ++
+ .../models/qwen4exp/kernels/native_ple_postops.hpp |  3 ++
+ include/basalt/models/qwen4exp/options.hpp         |  2 +-
+ src/models/qwen4exp/cli/drafter_default.hpp        | 31 ++++++++++++
+ src/models/qwen4exp/decode/verify/record_layer.cpp |  2 +-
+ src/models/qwen4exp/kernels/dense_tc.cu            | 13 +++--
+ .../qwen4exp/kernels/native_ple_postops_body.inc   | 22 +++++----
+ src/models/qwen4exp/load/qfn_run.cpp               | 24 +++++++++-
+ src/program/cli/help.cpp                           |  3 +-
+ src/program/serve/session_engine.cpp               |  5 ++
+ tests/models/qwen4exp/cli/drafter_default_test.cpp | 55 ++++++++++++++++++++++
+ tests/models/qwen4exp/kernels/dense_tc_parity.cpp  |  2 +
+ tests/models/qwen4exp/kernels/mid_chain_parity.cpp | 15 ++----
+ tests/models/qwen4exp/kernels/ple_win_parity.cpp   | 16 +++++++
+ 14 files changed, 171 insertions(+), 27 deletions(-)

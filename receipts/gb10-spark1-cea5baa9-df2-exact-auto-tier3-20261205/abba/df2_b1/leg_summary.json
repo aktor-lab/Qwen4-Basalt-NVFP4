@@ -1,0 +1,192 @@
+{
+  "leg": "df2_b1",
+  "side": "cand",
+  "commit": "cea5baa9",
+  "binary_sha256": "c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4",
+  "mode": "df2",
+  "concurrency": "1,4,8",
+  "max_running": 8,
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8",
+  "rc": 0,
+  "ready_s": 0.511,
+  "peak_rss_mib": 47894.82,
+  "min_memavail_mib": 69424.05,
+  "vmstat_delta": {
+    "pswpin": 447,
+    "pswpout": 1,
+    "compact_stall": 0,
+    "thp_fault_alloc": 1143
+  },
+  "telemetry": {
+    "drafter_fc_conv_fmt": null,
+    "drafter_weights_mib": null,
+    "pdl_counts": [
+      168
+    ],
+    "pdl_lines": [
+      "12-05 09:44:12 basalt verify: captured the 1-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 2-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 3-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 4-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 5-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 6-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 7-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 8-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:13 basalt verify: captured the 1-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:13 basalt verify: captured the 2-token window (upload no error, sync no error), 168 programmatic dependent launches"
+    ],
+    "cuda0_free_mib": 72382.0,
+    "expert_cache_slots": [],
+    "borrowed_slots": [],
+    "timed_rows_parsed": 156,
+    "timed_rows_expected": 156,
+    "by_cell": {
+      "prose_c1": {
+        "count": 3,
+        "mean_engine_tps": 106.7,
+        "mean_acc_pct": 39.667,
+        "mean_dl": 2.6333,
+        "mean_step_rate_hz": 40.5264,
+        "mean_ms_per_win": 24.676
+      },
+      "prose_c4": {
+        "count": 12,
+        "mean_engine_tps": 37.408,
+        "mean_acc_pct": 50,
+        "mean_dl": 2.275,
+        "mean_step_rate_hz": 16.367,
+        "mean_ms_per_win": 63.4144
+      },
+      "prose_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.808,
+        "mean_acc_pct": 55.458,
+        "mean_dl": 1.0,
+        "mean_step_rate_hz": 21.8083,
+        "mean_ms_per_win": 48.6638
+      },
+      "code_c1": {
+        "count": 3,
+        "mean_engine_tps": 102.5,
+        "mean_acc_pct": 37.333,
+        "mean_dl": 2.4333,
+        "mean_step_rate_hz": 42.1428,
+        "mean_ms_per_win": 23.7305
+      },
+      "code_c4": {
+        "count": 12,
+        "mean_engine_tps": 37.8,
+        "mean_acc_pct": 50.583,
+        "mean_dl": 2.2833,
+        "mean_step_rate_hz": 16.6488,
+        "mean_ms_per_win": 62.9187
+      },
+      "code_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.637,
+        "mean_acc_pct": 34.25,
+        "mean_dl": 1.0,
+        "mean_step_rate_hz": 21.6375,
+        "mean_ms_per_win": 48.9886
+      },
+      "conv_c1": {
+        "count": 3,
+        "mean_engine_tps": 109.233,
+        "mean_acc_pct": 40.667,
+        "mean_dl": 2.6,
+        "mean_step_rate_hz": 42.0636,
+        "mean_ms_per_win": 23.7826
+      },
+      "conv_c4": {
+        "count": 12,
+        "mean_engine_tps": 38.608,
+        "mean_acc_pct": 52.25,
+        "mean_dl": 2.3333,
+        "mean_step_rate_hz": 16.5233,
+        "mean_ms_per_win": 63.2064
+      },
+      "conv_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.354,
+        "mean_acc_pct": 41.75,
+        "mean_dl": 1.0,
+        "mean_step_rate_hz": 21.3542,
+        "mean_ms_per_win": 49.5925
+      },
+      "structured_c1": {
+        "count": 3,
+        "mean_engine_tps": 104.133,
+        "mean_acc_pct": 38.667,
+        "mean_dl": 2.5,
+        "mean_step_rate_hz": 41.6417,
+        "mean_ms_per_win": 24.022
+      },
+      "structured_c4": {
+        "count": 12,
+        "mean_engine_tps": 38.208,
+        "mean_acc_pct": 54,
+        "mean_dl": 2.4333,
+        "mean_step_rate_hz": 15.7593,
+        "mean_ms_per_win": 66.3363
+      },
+      "structured_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.767,
+        "mean_acc_pct": 48.062,
+        "mean_dl": 1.0,
+        "mean_step_rate_hz": 20.7667,
+        "mean_ms_per_win": 50.806
+      }
+    }
+  },
+  "telemetry_short": {
+    "drafter_fc_conv_fmt": null,
+    "drafter_weights_mib": null,
+    "pdl_counts": [
+      168
+    ],
+    "pdl_lines": [
+      "12-05 09:44:12 basalt verify: captured the 1-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 2-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 3-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 4-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 5-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 6-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 7-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:12 basalt verify: captured the 8-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:13 basalt verify: captured the 1-token window (upload no error, sync no error), 168 programmatic dependent launches",
+      "12-05 09:44:13 basalt verify: captured the 2-token window (upload no error, sync no error), 168 programmatic dependent launches"
+    ],
+    "cuda0_free_mib": 72382.0,
+    "expert_cache_slots": [],
+    "borrowed_slots": [],
+    "timed_rows_parsed": 36,
+    "timed_rows_expected": 36,
+    "by_cell": {
+      "prose_c4": {
+        "count": 12,
+        "mean_engine_tps": 52.433,
+        "mean_acc_pct": 53.583,
+        "mean_dl": 2.375,
+        "mean_step_rate_hz": 22.1146,
+        "mean_ms_per_win": 45.2814
+      },
+      "code_c4": {
+        "count": 12,
+        "mean_engine_tps": 47.967,
+        "mean_acc_pct": 48.333,
+        "mean_dl": 2.15,
+        "mean_step_rate_hz": 22.3233,
+        "mean_ms_per_win": 44.838
+      },
+      "conv_c4": {
+        "count": 12,
+        "mean_engine_tps": 51.8,
+        "mean_acc_pct": 53.417,
+        "mean_dl": 2.3917,
+        "mean_step_rate_hz": 21.6915,
+        "mean_ms_per_win": 46.1837
+      }
+    }
+  }
+}

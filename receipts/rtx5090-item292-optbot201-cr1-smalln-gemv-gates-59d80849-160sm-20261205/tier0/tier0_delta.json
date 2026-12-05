@@ -1,0 +1,16 @@
+{
+  "schema": "item292-tier0-delta/1",
+  "parent": {"commit": "e9cbba9f6632c4bcf2d9cfea40014f59b9d77333", "cas": "fe1b6830038ecd9cc06067820ab13f9ae1abc4370ad919b4a55a6d862bcc3db6"},
+  "candidate": {"commit": "59d808499a9445b494770f6e61606cb74bc1219e", "cas": "a86a1481da64155f1be987bb71d20a36832fcf9c18210f9103ccf449f2173f09"},
+  "toolchain": "nvidia/cuda:13.0.2-devel-ubuntu24.04 (CUDA 13.0.88, GCC 13.3.0, glibc 2.39; binaries need GLIBC_2.38 max)",
+  "absolute_gate": {"parent": {"passed": false, "violations": 762, "spill_stores": 37008, "stack_bytes": 20456},
+                    "candidate": {"passed": false, "violations": 762, "spill_stores": 37008, "stack_bytes": 20456}},
+  "delta": {"new_violations": 0, "removed_violations": 0,
+            "ptxas_entries_parent": 4021, "ptxas_entries_candidate": 4025, "identical_regs_smem_stack_spills": 4021, "changed": 0,
+            "new_kernels": {"gates_wide_kernel<8>": {"regs": 80, "stack": 0, "spill": "0/0"},
+                            "dense_tc_one_kernel<14,16>": {"regs": 73, "stack": 0, "spill": "0/0"},
+                            "dense_tc_one_splitk_kernel": {"regs": 82, "stack": 0, "spill": "0/0"},
+                            "dense_tc_one_splitk_reduce_kernel": {"regs": 28, "stack": 0, "spill": "0/0"}}},
+  "delta_tier0": "PASS",
+  "ctest": "qwen4exp_cr1_smalln_gates_test PASS (1/1)"
+}

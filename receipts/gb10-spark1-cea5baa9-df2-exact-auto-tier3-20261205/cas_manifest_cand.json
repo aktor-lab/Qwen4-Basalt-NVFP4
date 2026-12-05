@@ -1,0 +1,2672 @@
+{
+  "schema": "qwen4-cas-artifact/1",
+  "created_at": "2026-12-05T07:18:37+00:00",
+  "commit": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+  "parent_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+  "sm_arch": "sm_121",
+  "artifact_name": "basalt",
+  "artifact_bytes": 182624192,
+  "binary_sha256": "c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4",
+  "cpu_tests_passed": true,
+  "ptxas_gate": {
+    "passed": false,
+    "kernels_checked": 320,
+    "zero_kernels": false,
+    "max_registers": 128,
+    "max_smem_bytes": 20612,
+    "max_smem_limit_bytes": 101376,
+    "total_spill_stores": 260,
+    "total_spill_loads": 292,
+    "total_stack_bytes": 352,
+    "violations": [
+      "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE: register spill (8 B stores, 12 B loads)",
+      "_ZN9mkmid_a3b5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE: register spill (8 B stores, 12 B loads)",
+      "_ZN9mkmid_a3b5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE: register spill (8 B stores, 12 B loads)",
+      "_ZN9mkmid_a3b5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE: register spill (8 B stores, 12 B loads)",
+      "_ZN9mkmid_a3b5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE: register spill (8 B stores, 8 B loads)",
+      "_ZN9mkmid_a3b5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE: register spill (4 B stores, 4 B loads)",
+      "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE: non-zero stack frame (8 B)",
+      "_ZN5mkmid5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE: register spill (16 B stores, 20 B loads)",
+      "_ZN5mkmid5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE: register spill (16 B stores, 20 B loads)",
+      "_ZN5mkmid5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE: register spill (16 B stores, 20 B loads)",
+      "_ZN5mkmid5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE: register spill (16 B stores, 20 B loads)",
+      "_ZN5mkmid5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE: non-zero stack frame (16 B)",
+      "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE: register spill (12 B stores, 12 B loads)",
+      "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE: non-zero stack frame (16 B)"
+    ],
+    "kernels": [
+      {
+        "kernel": "_ZN6basalt7kernels38_GLOBAL__N__6e4435f6_6_ple_cu_2632b29622history_advance_kernelEPfPKfi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels38_GLOBAL__N__6e4435f6_6_ple_cu_2632b29622history_advance_kernelEPfPKfi",
+        "registers": 24,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels38_GLOBAL__N__6e4435f6_6_ple_cu_2632b29614gather_q8_rowsEPKhmiPKjPf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels38_GLOBAL__N__6e4435f6_6_ple_cu_2632b29614gather_q8_rowsEPKhmiPKjPf",
+        "registers": 18,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b223ple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowEb",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b223ple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowEb",
+        "registers": 40,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_conv_kernelEPfPKfS5_PKtS3_S3_ib",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_conv_kernelEPfPKfS5_PKtS3_S3_ib",
+        "registers": 40,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_rows_kernelENS2_10PleWinRowsE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_rows_kernelENS2_10PleWinRowsE",
+        "registers": 38,
+        "smem_bytes": 16516,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220history_batch_kernelEPfPKfi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220history_batch_kernelEPfPKfi",
+        "registers": 38,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b226conv_residual_batch_kernelEPKfS4_PKtPfS4_i",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b226conv_residual_batch_kernelEPKfS4_PKtPfS4_i",
+        "registers": 24,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b222broadcast_batch_kernelEPKfS4_Pfi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b222broadcast_batch_kernelEPKfS4_Pfi",
+        "registers": 12,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b214rms_rep_kernelEPKfS4_Pf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b214rms_rep_kernelEPKfS4_Pf",
+        "registers": 18,
+        "smem_bytes": 128,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220conv_residual_kernelEPKfS4_PKtS4_S4_PfS7_",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220conv_residual_kernelEPKfS4_PKtS4_S4_PfS7_",
+        "registers": 17,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b216broadcast_kernelEPKfS4_Pf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b216broadcast_kernelEPKfS4_Pf",
+        "registers": 14,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b211gate_kernelEPKfS4_Pff",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_204854_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b211gate_kernelEPKfS4_Pff",
+        "registers": 17,
+        "smem_bytes": 128,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b223ple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowEb",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b223ple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowEb",
+        "registers": 40,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_conv_kernelEPfPKfS5_PKtS3_S3_ib",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_conv_kernelEPfPKfS5_PKtS3_S3_ib",
+        "registers": 40,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_rows_kernelENS2_10PleWinRowsE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b219ple_win_rows_kernelENS2_10PleWinRowsE",
+        "registers": 38,
+        "smem_bytes": 20612,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220history_batch_kernelEPfPKfi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220history_batch_kernelEPfPKfi",
+        "registers": 38,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b226conv_residual_batch_kernelEPKfS4_PKtPfS4_i",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b226conv_residual_batch_kernelEPKfS4_PKtPfS4_i",
+        "registers": 26,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b222broadcast_batch_kernelEPKfS4_Pfi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b222broadcast_batch_kernelEPKfS4_Pfi",
+        "registers": 12,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b214rms_rep_kernelEPKfS4_Pf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b214rms_rep_kernelEPKfS4_Pf",
+        "registers": 18,
+        "smem_bytes": 128,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220conv_residual_kernelEPKfS4_PKtS4_S4_PfS7_",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b220conv_residual_kernelEPKfS4_PKtS4_S4_PfS7_",
+        "registers": 17,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b216broadcast_kernelEPKfS4_Pf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b216broadcast_kernelEPKfS4_Pf",
+        "registers": 14,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b211gate_kernelEPKfS4_Pff",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8ple_256054_GLOBAL__N__0f0ce924_21_native_ple_postops_cu_72f7f7b211gate_kernelEPKfS4_Pff",
+        "registers": 28,
+        "smem_bytes": 128,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi42EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi42EEEvPKhS4_Pfiiii",
+        "registers": 48,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi11EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi11EEEvPKhS4_Pfiiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi23EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi23EEEvPKhS4_Pfiiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi14EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi14EEEvPKhS4_Pfiiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi13EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi13EEEvPKhS4_Pfiiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi12EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi12EEEvPKhS4_Pfiiii",
+        "registers": 76,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi8EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be317qproj_half_kernelILi8EEEvPKhS4_Pfiiii",
+        "registers": 48,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be318dense_tc_l2_kernelEPKhm",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels43_GLOBAL__N__bb2ae923_10_qsa_mid_cu_c1074be318dense_tc_l2_kernelEPKhm",
+        "registers": 22,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi23ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi23ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 56,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi23ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi23ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi23EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi23EEEvPKhS4_Pfiiii",
+        "registers": 59,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi23ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi23ELi24EEEvPKhS4_Pfiii",
+        "registers": 71,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi8ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi8ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 65,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi8ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi8ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 48,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi8EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi8EEEvPKhS4_Pfiiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi8ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi8ELi24EEEvPKhS4_Pfiii",
+        "registers": 61,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi42ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi42ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 48,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi42ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi42ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 63,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi42EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi42EEEvPKhS4_Pfiiii",
+        "registers": 48,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi42ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi42ELi24EEEvPKhS4_Pfiii",
+        "registers": 66,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi11ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi11ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 63,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi11ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi11ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 72,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi11EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi11EEEvPKhS4_Pfiiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi11ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi11ELi24EEEvPKhS4_Pfiii",
+        "registers": 78,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi21ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi21ELi24EEEvPKhS4_Pfiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi14ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi14ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi14ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi14ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 63,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi14EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi14EEEvPKhS4_Pfiiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi14ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi14ELi24EEEvPKhS4_Pfiii",
+        "registers": 73,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi13ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi13ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi13ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi13ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 64,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi13EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi13EEEvPKhS4_Pfiiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi13ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi13ELi24EEEvPKhS4_Pfiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi12ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi12ELi3ELi1ELi1EEEvPKhS4_Pfiii",
+        "registers": 58,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi12ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d115dense_tc_kernelILi12ELi3ELi1ELi2EEEvPKhS4_Pfiii",
+        "registers": 68,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi12EEEvPKhS4_Pfiiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_tile_kernelILi12EEEvPKhS4_Pfiiii",
+        "registers": 74,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi12ELi24EEEvPKhS4_Pfiii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d119dense_tc_one_kernelILi12ELi24EEEvPKhS4_Pfiii",
+        "registers": 80,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb1ELb1EEEvNS1_7PairMatES3_PKhii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb1ELb1EEEvNS1_7PairMatES3_PKhii",
+        "registers": 122,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb0ELb1EEEvNS1_7PairMatES3_PKhii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb0ELb1EEEvNS1_7PairMatES3_PKhii",
+        "registers": 122,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb0ELb1EEEvNS1_7PairMatES3_PKhii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb0ELb1EEEvNS1_7PairMatES3_PKhii",
+        "registers": 110,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb1ELb0EEEvNS1_7PairMatES3_PKhii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb1ELb0EEEvNS1_7PairMatES3_PKhii",
+        "registers": 117,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb0ELb0EEEvNS1_7PairMatES3_PKhii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb1ELb0ELb0EEEvNS1_7PairMatES3_PKhii",
+        "registers": 117,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb0ELb0EEEvNS1_7PairMatES3_PKhii",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d120dense_tc_pair_kernelILb0ELb0ELb0EEEvNS1_7PairMatES3_PKhii",
+        "registers": 117,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d118dense_tc_l2_kernelEPKhm",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels44_GLOBAL__N__584806ba_11_dense_tc_cu_d9c241d118dense_tc_l2_kernelEPKhm",
+        "registers": 22,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 8,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 8,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 8,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 8,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 8,
+        "spill_loads": 8
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 8,
+        "spill_stores": 4,
+        "spill_loads": 4
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN9mkmid_a3b5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels49_GLOBAL__N__99b66117_16_mid_chain_a3b_cu_5e25bef015rec_norm_kernelENS0_10DecRecArgsEi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels49_GLOBAL__N__99b66117_16_mid_chain_a3b_cu_5e25bef015rec_norm_kernelENS0_10DecRecArgsEi",
+        "registers": 32,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels49_GLOBAL__N__99b66117_16_mid_chain_a3b_cu_5e25bef018dense_tc_l2_kernelEPKhm",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels49_GLOBAL__N__99b66117_16_mid_chain_a3b_cu_5e25bef018dense_tc_l2_kernelEPKhm",
+        "registers": 22,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 16,
+        "spill_loads": 20
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi8ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 127,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 16,
+        "spill_loads": 20
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi4ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 16,
+        "spill_loads": 20
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi3ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 16,
+        "spill_loads": 20
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 16,
+        "spill_stores": 12,
+        "spill_loads": 12
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi2ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi0ELi0ELi0ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi8ELi8ELi8ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi23ELi21ELi12ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi14ELi14ELi14ELb0EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi0ELi0ELi0ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 128,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN5mkmid5k_midILi1ELi14ELi14ELi14ELb1EEEvNS_2MPE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels45_GLOBAL__N__701bdb29_12_mid_chain_cu_54fff15615rec_norm_kernelENS0_10DecRecArgsEi",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels45_GLOBAL__N__701bdb29_12_mid_chain_cu_54fff15615rec_norm_kernelENS0_10DecRecArgsEi",
+        "registers": 32,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels45_GLOBAL__N__701bdb29_12_mid_chain_cu_54fff15618dense_tc_l2_kernelEPKhm",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels45_GLOBAL__N__701bdb29_12_mid_chain_cu_54fff15618dense_tc_l2_kernelEPKhm",
+        "registers": 22,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      }
+    ]
+  },
+  "tier0_passed": false,
+  "ccache_contract": {
+    "CMAKE_CUDA_COMPILER_LAUNCHER": "ccache",
+    "CMAKE_CXX_COMPILER_LAUNCHER": "ccache",
+    "CCACHE_CPP2": "true",
+    "CCACHE_SLOPPINESS": "file_macro,time_macros",
+    "CCACHE_BASEDIR": "/home/lasse/qwen4-work/item257/src/bin",
+    "BASALT_CUDA_ARCH_A": "121a-real",
+    "CUDAFLAGS": "-Xptxas=-v --threads 4 -gencode arch=compute_121a,code=sm_121a"
+  },
+  "toolchain": {
+    "schema": "qwen4-cas-toolchain/1",
+    "source": "cmake-cache",
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "cuda_release": "13.0",
+    "cuda_version": "13.0.88",
+    "cxx": "/usr/bin/c++",
+    "cxx_id": "GNU",
+    "cxx_version": "13.3.0",
+    "cxx_major": "13",
+    "sm_arch": "sm_121"
+  }
+}

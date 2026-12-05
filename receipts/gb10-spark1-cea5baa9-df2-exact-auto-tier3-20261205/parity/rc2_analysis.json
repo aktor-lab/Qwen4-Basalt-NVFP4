@@ -1,0 +1,196 @@
+{
+  "note": "Batch invariance: each BGEN row at c=4/c=8 vs the c=1 solo stream of the same prompt on the same binary/pack (first differing token index, null = identical).",
+  "batch_vs_solo": {
+    "cand_cea5baa9/spec0rel/c4": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "cand_cea5baa9/spec0rel/c8": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "cand_cea5baa9/spec0/c4": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "cand_cea5baa9/spec0/c8": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "rc2_6278d542/spec0rel/c4": [
+      29,
+      null,
+      54,
+      0
+    ],
+    "rc2_6278d542/spec0rel/c8": [
+      29,
+      null,
+      54,
+      0,
+      null,
+      54,
+      0,
+      null
+    ],
+    "rc2_6278d542/spec0/c4": [
+      25,
+      null,
+      0,
+      25
+    ],
+    "rc2_6278d542/spec0/c8": [
+      25,
+      null,
+      0,
+      25,
+      null,
+      0,
+      25,
+      null
+    ]
+  },
+  "cand_vs_rc2_matched_tokens": "4500/8704",
+  "cand_vs_rc2_cells": {
+    "spec0rel_cand_vs_rc2": {
+      "c1": {
+        "exact": false,
+        "matched": "258/640",
+        "first_diff": {
+          "s0": 0,
+          "s2": 0,
+          "s3": 0
+        }
+      },
+      "c4": {
+        "exact": false,
+        "matched": "145/512",
+        "first_diff": {
+          "s0": 0,
+          "s2": 0,
+          "s3": 14
+        }
+      },
+      "c8": {
+        "exact": false,
+        "matched": "418/1024",
+        "first_diff": {
+          "s0": 0,
+          "s2": 0,
+          "s3": 14,
+          "s5": 0,
+          "s6": 14
+        }
+      }
+    },
+    "df2rel_cand_vs_rc2": {
+      "c1": {
+        "exact": false,
+        "matched": "258/640",
+        "first_diff": {
+          "s0": 0,
+          "s2": 0,
+          "s3": 0
+        }
+      },
+      "c4": {
+        "exact": false,
+        "matched": "145/512",
+        "first_diff": {
+          "s0": 0,
+          "s2": 0,
+          "s3": 14
+        }
+      },
+      "c8": {
+        "exact": false,
+        "matched": "418/1024",
+        "first_diff": {
+          "s0": 0,
+          "s2": 0,
+          "s3": 14,
+          "s5": 0,
+          "s6": 14
+        }
+      }
+    },
+    "spec0_cand_vs_rc2": {
+      "c1": {
+        "exact": false,
+        "matched": "311/640",
+        "first_diff": {
+          "s0": 25,
+          "s2": 1,
+          "s3": 25
+        }
+      },
+      "c4": {
+        "exact": false,
+        "matched": "369/512",
+        "first_diff": {
+          "s0": 70,
+          "s2": 0,
+          "s3": 70
+        }
+      },
+      "c8": {
+        "exact": false,
+        "matched": "749/1024",
+        "first_diff": {
+          "s0": 70,
+          "s2": 0,
+          "s3": 70,
+          "s5": 0,
+          "s6": 70
+        }
+      }
+    },
+    "nvfp4_cand_vs_rc2": {
+      "c1": {
+        "exact": false,
+        "matched": "311/640",
+        "first_diff": {
+          "s0": 25,
+          "s2": 1,
+          "s3": 25
+        }
+      },
+      "c4": {
+        "exact": false,
+        "matched": "369/512",
+        "first_diff": {
+          "s0": 70,
+          "s2": 0,
+          "s3": 70
+        }
+      },
+      "c8": {
+        "exact": false,
+        "matched": "749/1024",
+        "first_diff": {
+          "s0": 70,
+          "s2": 0,
+          "s3": 70,
+          "s5": 0,
+          "s6": 70
+        }
+      }
+    }
+  }
+}

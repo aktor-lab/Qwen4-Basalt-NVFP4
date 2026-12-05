@@ -1,0 +1,165 @@
+{
+  "timestamp": "2026-12-05T09:20:51.195236+00:00",
+  "host": "spark-c5ed",
+  "engine": "basalt-6278d542-plain",
+  "model": "qwen4",
+  "quant": "nvfp4",
+  "card": "spark1",
+  "drafter": "none",
+  "profile": "custom",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1
+    ],
+    "workloads": [
+      "prose",
+      "code",
+      "conv",
+      "structured"
+    ],
+    "reps": 1,
+    "max_tokens": 16,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 0,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 1,
+      "median_prompt_tokens": 8244,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.635,
+      "median_stream_tok_s": 70.14,
+      "median_agg_tok_s": 6.62,
+      "median_agg_decode_tok_s": 70.14,
+      "median_ttft_s": 2.2,
+      "median_prefill_tok_s": 3746.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8254,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.757,
+      "median_stream_tok_s": 70.67,
+      "median_agg_tok_s": 7.17,
+      "median_agg_decode_tok_s": 70.67,
+      "median_ttft_s": 2.018,
+      "median_prefill_tok_s": 4089.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "conv",
+      "concurrency": 1,
+      "median_prompt_tokens": 8289,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 1.184,
+      "median_stream_tok_s": 70.15,
+      "median_agg_tok_s": 7.11,
+      "median_agg_decode_tok_s": 70.15,
+      "median_ttft_s": 2.038,
+      "median_prefill_tok_s": 4068.0,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8211,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.232,
+      "median_stream_tok_s": 68.58,
+      "median_agg_tok_s": 7.2,
+      "median_agg_decode_tok_s": 68.58,
+      "median_ttft_s": 2.003,
+      "median_prefill_tok_s": 4099.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/home/lasse/qwen4-work/item277/cal-cache.json",
+    "hits": 4,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "code": {
+        "stream_tok_s": {
+          "c1": 70.67
+        },
+        "agg_decode_tok_s": {
+          "c1": 70.67
+        }
+      },
+      "conv": {
+        "stream_tok_s": {
+          "c1": 70.15
+        },
+        "agg_decode_tok_s": {
+          "c1": 70.15
+        }
+      },
+      "prose": {
+        "stream_tok_s": {
+          "c1": 70.14
+        },
+        "agg_decode_tok_s": {
+          "c1": 70.14
+        }
+      },
+      "structured": {
+        "stream_tok_s": {
+          "c1": 68.58
+        },
+        "agg_decode_tok_s": {
+          "c1": 68.58
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": 70.14,
+      "code": 70.67,
+      "conv": 70.15
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "missing": [],
+      "complete": true,
+      "mean_tok_s": 70.32
+    },
+    "informational_medians": {
+      "structured": 68.58
+    }
+  }
+}

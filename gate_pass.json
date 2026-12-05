@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-05T09:23:55Z",
+  "updated_at": "2026-12-05T10:19:11Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -101,7 +101,7 @@
     },
     "dgx_spark_gb10_121gib": {
       "public_branch": "qwen4-nvfp4-gb10",
-      "public_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+      "public_commit": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
       "mode": "dflash2_mapped_ple_full_graph_q80p_2048",
       "c1_8k_solo_tok_s": 100.77,
       "c1_8k_balanced_tok_s": 93.45,
@@ -109,7 +109,7 @@
       "c8_8k_agg_tok_s": 107.5,
       "c1_32k_tok_s": 95.14,
       "c1_128k_tok_s": 90.75,
-      "parity": "10,496/10,496 bit-exact greedy token IDs vs RC1 across c=1..32 Plain & c=1..8 DFlash2 (Tier-3 --profile qualify)",
+      "parity": "6,528/6,528 bit-exact (bgen8 1,024/1,024, auto-DF2 == dflash2-nvfp4 == --spec 0 at c=1/4/8, batch-invariant vs solo; Tier-3 --profile qualify)",
       "receipt": "receipts/gb10-spark1-rc-stack-4cec02b5-on-d77c9e3c-20261204/RESULTS.md",
       "c1_8k_vs_1263_mtp_pct": 16.25,
       "c1_128k_ttft_s": 35.74,
