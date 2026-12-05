@@ -2,7 +2,7 @@
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai) are equal collaborators.
 
-- The run used `RTX 5060 Ti box` (GeForce RTX 5060 Ti 16 GB) at lease epoch 7. The benchmark container received GPU 0 through CDI and set `CUDA_VISIBLE_DEVICES=0`. GPU telemetry used `nvidia-smi -i 0`.
+- The run used `RTX 5060 Ti box` (GeForce RTX 5060 Ti 16 GB). The benchmark container received GPU 0 through CDI and set `CUDA_VISIBLE_DEVICES=0`. GPU telemetry used `nvidia-smi -i 0`.
 - The parent was `private lab engine @ 7e145fe3aa5707d58eb8101a3e5d321945d6995c`, SHA-256 `2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59`.
 - The candidate was `private lab engine @ 2c8481f6bdd5900d4ae16a300d39fc69fb17478b`, SHA-256 `2c9032a65751e6e4426cdd59bcffdf6bbc6c4dd54d1a11e9d574e331b20c458e`.
 - The Debian 13 builder on `RTX PRO 4500 box` CPUs `8–15` reused 115 CUDA objects and rebuilt two C++ objects with ccache in 8.109 s. `.nv_fatbin` SHA-256 is `7b740dc1e9c2b4c7ef88dc19439d0390285dfbfe0530f9d1299b96eb18a94348` for each binary. The parent’s existing spill counts and 48,128 B maximum shared memory carry over byte-for-byte. The two host tests passed. `ldd` resolved all libraries on the inference host with `LD_LIBRARY_PATH=<work>/runs/basalt5090/lib`.

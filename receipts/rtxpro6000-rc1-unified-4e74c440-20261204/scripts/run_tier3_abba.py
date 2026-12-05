@@ -13,10 +13,10 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_BASE = "/scratch/cas/0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be/basalt"
 BIN_RC1  = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
-REPO_DIR = "/scratch/work/optbot84/src"
+REPO_DIR = "/scratch/work/run/src"
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/run/src/data/profiles/qwen4exp-40x256.prof"
 VENV_PY = "/scratch/ocr-6000-venv/bin/python"
 SPEED_RECEIPT = "/scratch/work/rc1-pro6000/speed_receipt_rc1.py"
 

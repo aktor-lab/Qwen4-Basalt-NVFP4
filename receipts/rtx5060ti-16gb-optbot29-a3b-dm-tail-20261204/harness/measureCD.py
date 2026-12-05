@@ -1,4 +1,4 @@
-"""Internal run optbot29 Arms C/D cold ABBA runner (RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
+"""Internal run internal run Arms C/D cold ABBA runner (RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
 import hashlib
 import json
 import pathlib

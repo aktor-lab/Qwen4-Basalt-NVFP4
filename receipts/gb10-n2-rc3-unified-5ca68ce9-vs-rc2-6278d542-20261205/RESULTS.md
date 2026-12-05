@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): RC3 Unified Stack `5ca68ce9` vs Unified RC2 `6278d542` — 8K Decode c=1..64 (internal run, card `gb10-rc3-unified-sm121`)
+# GB10 (`DGX Spark #2`, `sm_121a`): RC3 Unified Stack `5ca68ce9` vs Unified RC2 `6278d542` — 8K Decode c=1..64 (internal run, internal run card)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -24,7 +24,7 @@
 
 ## Environment & Launch Contract
 
-- **Host / GPU:** `DGX Spark #2` (`NVIDIA GB10`, 121 GiB unified, `sm_121a`), lease epoch `24`.
+- **Host / GPU:** `DGX Spark #2` (`NVIDIA GB10`, 121 GiB unified, `sm_121a`).
 - **Model / Drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (`--spec 8`).
 - **Server flags (RC2 GB10 champion set, internal run / #217; identical across arms except B's extra exp key):**
   `serve.server --max-running 32 --max-context 8848 --expert-cache 10240 --expert-profile data/profiles/qwen4exp-40x256.prof --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --kv int8 --ple-io mapped --suffix-draft 0 --spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2 --exp a3b_down_stream_min=65,q80p_2048=1[,df2_nvfp4_head_screen=1]`
@@ -34,7 +34,7 @@
 
 ## Step 1: Exact Greedy Parity (`out/parity/`, `out/fast_gate_tier1.json`)
 
-`gpu_run.py run --job-id parity-t1b --lease-epoch 24`. c=1 solo (`conv`/`struct`/`prose`, 256 tok each) + real overlapping `BGEN … more=1` rounds at c=2,4,8 (128 tok/slot; slot 0 = 8K prompt), `temperature=0 seed=42`, `--max-running 8`:
+`gpu_run.py run --job-id parity-t1b`. c=1 solo (`conv`/`struct`/`prose`, 256 tok each) + real overlapping `BGEN … more=1` rounds at c=2,4,8 (128 tok/slot; slot 0 = 8K prompt), `temperature=0 seed=42`, `--max-running 8`:
 
 | Comparison | Tokens | Result |
 |---|---:|---|
@@ -47,7 +47,7 @@ Draft accounting over the parity spec8 suites is identical in all three engines 
 
 ## Step 2: Cold Matched `A1 -> B1 -> A2`, Calibrated 8K Iterate (`out/aba_summary.json`, `out/fast_gate_tier2.json`)
 
-`gpu_run.py run --job-id aba-t2 --lease-epoch 24 --profile iterate` (4,023 s; arms 1,339 / 1,329 / 1,330 s). Each arm = fresh cold server, `speed_receipt.py --profile iterate --calibrate-prompts` (8,192-tok `code`/`structured` prompts, 200 tok, 2 reps, T=0), c=1,4,8,16,32,64, shared calibration cache.
+`gpu_run.py run --job-id aba-t2 --profile iterate` (4,023 s; arms 1,339 / 1,329 / 1,330 s). Each arm = fresh cold server, `speed_receipt.py --profile iterate --calibrate-prompts` (8,192-tok `code`/`structured` prompts, 200 tok, 2 reps, T=0), c=1,4,8,16,32,64, shared calibration cache.
 
 ### E2E aggregate tok/s (median over workloads)
 

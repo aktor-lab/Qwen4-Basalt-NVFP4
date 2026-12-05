@@ -198,7 +198,7 @@ PY
 CHAMP_C1="$(python3 -c 'import json; print(json.load(open("'"$OUT/perf_busy8_for_gate.json"'"))["baseline_8k_c1_tok_s"])')"
 CHAMP_C8="$(python3 -c 'import json; print(json.load(open("'"$OUT/perf_busy8_for_gate.json"'"))["baseline_8k_c8_tok_s"])')"
 
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 55cecfda-df2-dcut-busy8-sm121 \
   --track basalt \
   --arch sm_121 \

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# optbot143: parity-first (DFlash2 then spec0: A1 base, B1 cand, A2 base; A/A + A/B exact, c=1,4,8), nsys draft-head
+# Internal run: parity-first (DFlash2 then spec0: A1 base, B1 cand, A2 base; A/A + A/B exact, c=1,4,8), nsys draft-head
 # profile (c=1, DFlash2), then cold A->B->A decode perf at c=1,4,8. Every engine/server under guard.py (memguard 2.5/4s/1.0).
 set -u
-R=$HOME/qwen4/ob143; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
+R=<lab>/ob143; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
 A=$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt
 B=$HOME/qwen4-cas/48b4e5c1ed6ebb2b60c59e2c101f6cb247f89dc202d1b0ed1d6a75dd3ed1991e/basalt
 cd $R; mkdir -p parity prof

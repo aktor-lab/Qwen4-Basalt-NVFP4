@@ -23,7 +23,7 @@ if [[ $PHASE == all || $PHASE == parity ]]; then
   tail -5 $W/parity.log
   echo "=== Phase 2: fast_gate --tier 1 ==="
   set +e
-  python3 $HOME/qwen4/tools/fast_gate.py --candidate 87f04e88-upstream-0b319831-qsa-fixes-sm120 --track basalt --arch sm_120 \
+  python3 <lab>/tools/fast_gate.py --candidate 87f04e88-upstream-0b319831-qsa-fixes-sm120 --track basalt --arch sm_120 \
     --tier 1 --quality-mode exact --parity-first \
     --parity-cmd-spec0 "cat $W/parity/spec0_parity.json" --parity-cmd-spec8 "cat $W/parity/spec8_parity.json" \
     --out $W/fast_gate_tier1.json > $W/fast_gate_tier1.log 2>&1
@@ -43,7 +43,7 @@ if [[ $PHASE == all || $PHASE == abba ]]; then
   python3 $W/run_arm-aa6ca9.py --out-dir $W/abba/A2_parent_20031013 --engine-bin "$PARENT_BIN" --serve-dir $SRC_PARENT --engine-label basalt-20031013-parent-tc134 --cal-cache $CAL
   echo "=== Phase 4: aggregate + fast_gate --tier 2 ==="
   python3 $W/aggregate-d6be55.py $W
-  python3 $HOME/qwen4/tools/fast_gate.py --candidate 87f04e88-upstream-0b319831-qsa-fixes-sm120 --track basalt --arch sm_120 \
+  python3 <lab>/tools/fast_gate.py --candidate 87f04e88-upstream-0b319831-qsa-fixes-sm120 --track basalt --arch sm_120 \
     --tier 2 --quality-mode exact --parity-first \
     --champion-c1 "$(python3 -c "import json;print(json.load(open('$W/perf_for_gate.json'))['base_8k_c1_tok_s'])")" \
     --champion-c8 "$(python3 -c "import json;print(json.load(open('$W/perf_for_gate.json'))['base_8k_c8_tok_s'])")" \

@@ -24,7 +24,7 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48` SMs, `273 GB/s`, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=12` |
+| Card / lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48` SMs, `273 GB/s`, `sm_121a`), internal run, internal run |
 | Queue card | internal run card |
 | Candidate | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
 | Baseline | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, `sm_121a` SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` |

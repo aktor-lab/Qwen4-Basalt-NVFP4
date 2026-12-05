@@ -79,7 +79,7 @@ All 8 legs across both `d72817f5` and stacked `cea5baa9` (with and without `--ex
 
 ---
 
-## 5. Step 4 Cold ABBA Performance Gate (`6278d542` vs `d72817f5`, `gpu_run.py --profile iterate --lease-epoch 10`)
+## 5. Step 4 Cold ABBA Performance Gate (`6278d542` vs `d72817f5`, `gpu_run.py --profile iterate`)
 
 Cold ABBA (`A1 -> B1 -> B2 -> A2`, fresh `basalt` process per arm, 8K calibrated prompts, `code` + `structured`, `c=1, 4, 8`, 200 tokens, 2 reps, `--drafter dflash2-nvfp4`, `--kv int8 --ple-io mapped --prompt-cache 0 --expert-cache 10240 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8`, `toolchain_check: match`):
 

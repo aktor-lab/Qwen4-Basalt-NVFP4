@@ -26,7 +26,7 @@ BASE_C1="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base
 BASE_C8="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base_8k_c8_tok_s"])' "$OUT/perf_for_gate.json")"
 echo "=== fast_gate.py --tier 2 --quality-mode exact --parity-first ==="
 set +e
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 5ca68ce9e1684cd159c28747287f95adb00d4ac7 --track basalt --arch sm_121 \
   --tier 2 --quality-mode exact --parity-first \
   --champion-c1 "$BASE_C1" --champion-c8 "$BASE_C8" --max-regression-pct 2.0 \

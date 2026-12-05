@@ -32,7 +32,7 @@ Both parent `6278d542` and candidate `736b4dec` were built with the **identical 
 
 ## Environment & Launch Contract
 
-- **Host / GPU:** `DGX Spark #2` (`NVIDIA GB10`, 121 GiB unified memory, `sm_121a`, driver `595.99.02`, lease epoch `23`).
+- **Host / GPU:** `DGX Spark #2` (`NVIDIA GB10`, 121 GiB unified memory, `sm_121a`, driver `595.99.02`).
 - **Model / Drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (`--spec 8`).
 - **Server Flags (identical across A1, B1, A2 — zero `df2_c4_cap` override):**
   `serve.server --max-running 32 --max-context 8848 --expert-cache 10240 --expert-profile data/profiles/qwen4exp-40x256.prof --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --kv int8 --ple-io mapped --suffix-draft 0 --spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2 --exp a3b_down_stream_min=65,q80p_2048=1`
@@ -41,7 +41,7 @@ Both parent `6278d542` and candidate `736b4dec` were built with the **identical 
 
 ## Step 1: Exact Greedy Parity (`out/parity/parity_summary.json`, `out/fast_gate_tier1.json`)
 
-Driven via `gpu_run.py run --job-id parity-t1 --lease-epoch 23` (262.9 s) using real overlapping `BGEN ... more=1` rounds at `c=2,4,8` (128 tok/slot) plus `c=1` solo (`conv`/`struct`/`prose`, 256 tok each) at `temperature=0, seed=42`:
+Driven via `gpu_run.py run --job-id parity-t1` (262.9 s) using real overlapping `BGEN ... more=1` rounds at `c=2,4,8` (128 tok/slot) plus `c=1` solo (`conv`/`struct`/`prose`, 256 tok each) at `temperature=0, seed=42`:
 
 | Comparison | Scope | Tokens | Result |
 |---|---|---:|---|
@@ -54,7 +54,7 @@ Driven via `gpu_run.py run --job-id parity-t1 --lease-epoch 23` (262.9 s) using 
 
 ## Step 2: Cold Matched `A -> B -> A` Benchmark (`out/aba_summary.json`, `out/fast_gate_tier2.json`)
 
-Driven via `gpu_run.py run --job-id aba-t2 --lease-epoch 23 --profile iterate` (1,026.0 s). Each arm launched a fresh cold server running DecodeBench-matched short prompts (`code,prose`, `c=1,2,4,8`, 400 tok, 2 reps) and calibrated 8K prompts (`--profile iterate`, `code,structured`, `c=1,2,4,8`, 200 tok, 2 reps):
+Driven via `gpu_run.py run --job-id aba-t2 --profile iterate` (1,026.0 s). Each arm launched a fresh cold server running DecodeBench-matched short prompts (`code,prose`, `c=1,2,4,8`, 400 tok, 2 reps) and calibrated 8K prompts (`--profile iterate`, `code,structured`, `c=1,2,4,8`, 200 tok, 2 reps):
 
 ### DecodeBench-Matched Short Prompts (~80 tok prompt, 400 tok, `code`/`prose`, 2 reps)
 

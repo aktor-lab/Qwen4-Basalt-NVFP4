@@ -89,4 +89,4 @@ The divergence on `main` itself is informational: upstream says its DF2 path mat
 - `out/parity/<leg>/{rows.json,cmd.json,engine.log}`, `out/parity/parity_summary.json`, `out/parity/parity_pairs.json`.
 - `out/host_env.txt`, `out/binaries.sha256`, `out/packs.sha256`, `out/ext_df2.sha256check`.
 - `harness/run-2a16d9.sh`, `harness/parity-5d9b16.py`, `harness/summarize-39cc1e.py`.
-- GPU jobs (`tools/gpu_run.py`, lease epoch 44): `community1-abba-r2` (COMPLETED, 613 s) and `community1-y-legs-r2` (COMPLETED, 145 s). The first attempts, `community1-abba` (missing expert profile) and `community1-y-legs` (SIGPIPE in the host-record step), measured nothing and were discarded.
+- GPU jobs (`tools/gpu_run.py`): `community1-abba-r2` (COMPLETED, 613 s) and `community1-y-legs-r2` (COMPLETED, 145 s). The first attempts, `community1-abba` (missing expert profile) and `community1-y-legs` (SIGPIPE in the host-record step), measured nothing and were discarded.

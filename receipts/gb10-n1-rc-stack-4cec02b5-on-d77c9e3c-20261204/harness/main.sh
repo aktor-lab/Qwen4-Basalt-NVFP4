@@ -4,8 +4,8 @@
 #    order A1,B1 (A/B check, fail fast) -> A2 (A/A) -> B2 (B/B, A2/B2). Fail fast on any mismatch.
 # 2) Cold A->B->B->A per mode: --profile qualify (c=1,4,8) + high-C c=16,32 on the same fresh server. Prefill not benchmarked.
 set -u
-R=$HOME/qwen4/rc187; H=$R/h; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
-. $HOME/qwen4/build/rc187/cas_env
+R=<lab>/rc187; H=$R/h; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
+. <lab>/build/rc187/cas_env
 cd $R; mkdir -p parity
 echo "$(date -Is) sha A=$(sha256sum $BIN_A | cut -c1-16) B=$(sha256sum $BIN_B | cut -c1-16)"
 par() { (cd parity && $PY $G $1 $PY $H/parity.py $1 $2 $3 --out $R/parity); local r=$?; echo "$(date -Is) $1 rc=$r"; [ $r -eq 0 ] || { echo "PARITY_ENGINE_FAIL $1"; echo ALLDONE_REJECT; exit 4; }; }

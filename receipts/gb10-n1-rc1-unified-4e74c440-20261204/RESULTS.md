@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (Maxrio9 / @lasse_ai)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
 
-Queue item: Internal run, card internal run card, `DGX Spark #1`, worker `gb10-n1-gb10-rc1-unified-4e74c440`, lease_epoch 9, 2026-12-04.
+Queue item: Internal run, card internal run card, `DGX Spark #1`, 2026-12-04.
 
 ## Verdict
 
@@ -36,7 +36,7 @@ On sm_121a, rows decoded together in one batched group are not bit-equal to solo
 
 ## Tier-0 (native AArch64 build on DGX Spark #1, cores 12–19, CPU-only)
 
-Both binaries were built natively on DGX Spark #1 from `rtxpro6000:/scratch/work/optbot84/source.bundle`, using the card's `setup_command`, `baseline_build_command` and `build_command` verbatim.
+Both binaries were built natively on DGX Spark #1 from `rtxpro6000:/scratch/work/run/source.bundle`, using the card's `setup_command`, `baseline_build_command` and `build_command` verbatim.
 
 There were two environment-only deviations, both recorded in `harness/run_builds.sh`:
 - DGX Spark #1 has no system `ninja`, so a private pip `ninja` was put on PATH.

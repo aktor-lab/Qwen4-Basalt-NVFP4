@@ -30,7 +30,7 @@ BASALT_MODELS:STRING=qwen4exp
 EOF
 
 set +e
-taskset -c 12-19 "$HOME/qwen4/tools/basalt_build.sh" \
+taskset -c 12-19 "<lab>/tools/basalt_build.sh" \
   --src "$SRC" \
   --build "$BLD" \
   --arch sm_121 \

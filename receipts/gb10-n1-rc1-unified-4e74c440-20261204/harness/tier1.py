@@ -13,7 +13,7 @@ MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
 DF2 = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = "<work>/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof"
 FIX = pathlib.Path("<lab>/rc1-tier1/fixtures")
-B = pathlib.Path("<lab>/build/optbot84-rc1")
+B = pathlib.Path("<lab>/build/run-rc1")
 BINS = {"base_1a4c7f07": str(B / "base/bin/basalt"), "rc_4e74c440": str(B / "src/bin/basalt")}
 EXP = "a3b_down_stream_min=65,df2_busy_slots=8,df2_busy_window=1,q80p_2048=1"
 # --answer-room is a serve.server (Python) flag; the engine-direct stdin protocol has no answer reservation, so it is omitted here.

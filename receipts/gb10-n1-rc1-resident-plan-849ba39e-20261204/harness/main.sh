@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# optbot113: parity-first (spec0 then DFlash2: A1 base, B cand, A2 base; A/A + A/B exact), then cold A->B->A decode perf.
+# Internal run: parity-first (spec0 then DFlash2: A1 base, B cand, A2 base; A/A + A/B exact), then cold A->B->A decode perf.
 set -u
-R=$HOME/qwen4/ob113; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
-A=$HOME/qwen4/build/optbot84-rc1/src/bin/basalt; B=$HOME/qwen4/build/optbot113-rp/src/bin/basalt
+R=<lab>/ob113; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
+A=<lab>/build/run-rc1/src/bin/basalt; B=<lab>/build/run-rp/src/bin/basalt
 cd $R; mkdir -p parity
 echo "$(date -Is) sha A=$(sha256sum $A | cut -c1-16) B=$(sha256sum $B | cut -c1-16)"
 par() { (cd parity && $PY $G $1 $PY $R/parity.py $1 $2 $3 --out $R/parity); echo "$(date -Is) $1 rc=$?"; }

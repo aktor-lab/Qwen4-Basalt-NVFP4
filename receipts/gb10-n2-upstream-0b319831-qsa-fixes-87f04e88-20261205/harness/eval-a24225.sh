@@ -12,7 +12,7 @@ CAND_BIN="$CAS/$CAND_DIGEST/basalt"
 SRC_PARENT="$HOME/qwen4-work/wt-20031013"
 SRC_CAND="$HOME/qwen4-work/wt-87f04e88"
 BLD_CAND="$HOME/qwen4-work/build-87f04e88-sm121"
-MEMGUARD="$HOME/qwen4/fleet/memguard.sh"
+MEMGUARD="<lab>/fleet/memguard.sh"
 
 echo "PARENT_BIN=$PARENT_BIN"
 echo "CAND_BIN=$CAND_BIN"
@@ -63,7 +63,7 @@ python3 "$OUT/parity-a853f9.py" \
   --out-dir "$OUT/parity"
 
 echo "=== Phase 2: fast_gate.py --tier 1 --quality-mode exact --parity-first --arch sm_121 ==="
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 87f04e88-upstream-0b319831-qsa-fixes \
   --track basalt \
   --arch sm_121 \
@@ -174,7 +174,7 @@ PY
 BASE_C1="$(python3 -c 'import json; print(json.load(open("'"$OUT/perf_for_gate.json"'"))["base_8k_c1_tok_s"])')"
 BASE_C8="$(python3 -c 'import json; print(json.load(open("'"$OUT/perf_for_gate.json"'"))["base_8k_c8_tok_s"])')"
 
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 87f04e88-upstream-0b319831-qsa-fixes \
   --track basalt \
   --arch sm_121 \

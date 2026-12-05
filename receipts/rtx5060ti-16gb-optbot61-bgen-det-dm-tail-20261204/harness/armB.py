@@ -1,4 +1,4 @@
-"""Internal run optbot61 Arm B: dec_moe_parity --a3b on RTX 5060 Ti box (GPU 0 only). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
+"""Internal run internal run Arm B: dec_moe_parity --a3b on RTX 5060 Ti box (GPU 0 only). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
 import json, re, subprocess, sys
 tag = sys.argv[1]
 TEST = "/cas/7cd52b4e31cba22a84d623362bb294b87dcf3923e31ac58cd7966c60213e6dc8/dec_moe_parity"

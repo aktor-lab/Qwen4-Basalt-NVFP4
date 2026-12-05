@@ -1,4 +1,4 @@
-"""Internal run optbot53 greedy identity runner (Basalt NVFP4 A3B, RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
+"""Internal run internal run greedy identity runner (Basalt NVFP4 A3B, RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 argv: tag engine slots spec drafter(none|mtp|df2) mode(solo|batch) det(0|1) exp_flags
 """
 import json

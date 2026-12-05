@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# optbot159: parity-first on one binary (02399f7b): DFlash2 screen=0 (A1), screen=1 (B1), screen=0 (A2) + spec0;
+# Internal run: parity-first on one binary (02399f7b): DFlash2 screen=0 (A1), screen=1 (B1), screen=0 (A2) + spec0;
 # A/A + A/B exact at c=1,4,8; nsys c=1 for screen=0/1 (kernel dispatch); then cold A->B->A decode perf at c=1,4,8.
 # Every engine/server under guard.py (memguard 2.5 GiB soft / 4 s / 1.0 GiB hard).
 set -u
-R=$HOME/qwen4/ob159; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
+R=<lab>/ob159; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
 B=$HOME/qwen4-cas/dd5b2c91ca90fcafc70e72210e30b35aecafb6a9f825123f45f533dc91325ae8/basalt
 cd $R; mkdir -p parity prof
 echo "$(date -Is) sha B=$(sha256sum $B | cut -c1-16)"

@@ -16,7 +16,7 @@ PRC=$?
 set -e
 echo "parity rc=$PRC"
 echo "=== fast_gate.py --tier 1 --quality-mode exact --parity-first ==="
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 5ca68ce9e1684cd159c28747287f95adb00d4ac7 --track basalt --arch sm_121 \
   --tier 1 --quality-mode exact --parity-first \
   --parity-cmd-spec0 "cat $OUT/parity/spec0_parity.json" \

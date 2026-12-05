@@ -1,4 +1,4 @@
-# Internal run (Optbot #189) — GB10 `sm_121a` Evaluation: RC1 Slot-0 + CMA/THP Pinned-RAM + Verify-Window M-RoPE + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
+# Internal run (internal run) — GB10 `sm_121a` Evaluation: RC1 Slot-0 + CMA/THP Pinned-RAM + Verify-Window M-RoPE + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
 
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-05

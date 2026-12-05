@@ -3,7 +3,7 @@
 # 1) baseline: DF2 default (df2_busy_slots=8) and Plain, DecodeBench short prompts c=1,2,4,8 + standard 8K qualify cells c=1,2,4,8.
 # 2) DF2 batch-depth screen at c=2,4,8 (short prompts), bracketed by default-config arms at both ends.
 set -u
-R=$HOME/qwen4/db228; H=$R/h
+R=<lab>/db228; H=$R/h
 run() { echo "$(date -Is) start $1 $4"; bash $H/arm.sh "$@"; echo "$(date -Is) done $1 rc=$?"; sleep 15; }
 run BASE_DF  df2   db,q8k df2_busy_slots=8
 run BASE_PL  plain db,q8k df2_busy_slots=8

@@ -1,4 +1,4 @@
-"""optbot159 exact greedy token-ID parity on DGX Spark #1 GB10: 02399f7b --exp df2_nvfp4_head_screen=1 vs =0 (NVFP4 DFlash2 2-bit draft head screen).
+"""Internal run exact greedy token-ID parity on DGX Spark #1 GB10: 02399f7b --exp df2_nvfp4_head_screen=1 vs =0 (NVFP4 DFlash2 2-bit draft head screen).
 
 Engine-direct stdin protocol (--serve --max-running 8), card flags, fixed full residency (--expert-cache 10240 = 40x256,
 the zero-doorbell graph that runs resident_plan_kernel). One engine process per (binary, arm); inside it the together runs

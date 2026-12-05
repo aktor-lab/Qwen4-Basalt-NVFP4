@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Internal run (card sm120-df2-c4-cap16-sm-gated-default-5090) on RTX 5090 box, lease_epoch 51.
+# Internal run (card sm120-df2-c4-cap16-sm-gated-default-5090) on RTX 5090 box.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Zero builds; internal run CAS binaries.
 set -euo pipefail
 W=<work>/qwen4-work/cap16-highc-736b4dec

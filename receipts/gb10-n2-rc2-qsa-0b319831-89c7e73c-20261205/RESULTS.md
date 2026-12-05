@@ -2,7 +2,7 @@
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Card: internal run card (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the `basalt-sm120` Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
+Card: internal run card (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the internal run Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
 
 ## Summary
 
@@ -31,7 +31,7 @@ Card: internal run card (`tier_class=exact`, `kl_bracket=exact`). It was auto-pr
 
 ## Environment
 
-- **Host / GPU:** `DGX Spark #2` (NVIDIA GB10, 121 GiB unified, `sm_121a`, 48 SMs), lease epoch `11`. The median SM clock under load was 2,177 MHz in all 4 arms, with power at 42–44 W and a peak temperature of 75–77 °C.
+- **Host / GPU:** `DGX Spark #2` (NVIDIA GB10, 121 GiB unified, `sm_121a`, 48 SMs). The median SM clock under load was 2,177 MHz in all 4 arms, with power at 42–44 W and a peak temperature of 75–77 °C.
 - **Pack:** `Qwen4-35B-A3B-NVFP4.basalt` with bundled DF2 (`85d2c8607e`).
 - **Engine flags (both arms):** `--kv int8 --ple-io mapped --prompt-cache 0 --max-running 8 --max-context 8848 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8`.
   - Parity runs add `--deterministic-parity`.
@@ -57,7 +57,7 @@ Notes:
 
 ## Step 2: Cold A1 → B1 → B2 → A2 8K iterate ABBA (`out/aba/`, `out/aba_summary.json`, `out/fast_gate_tier2.json`)
 
-The run used `gpu_run.py run --profile iterate --lease-epoch 11` (job `abba-t2b`). Each arm used a fresh cold server with `--drafter dflash2-nvfp4`. Each arm ran `bench/speed_receipt.py --profile iterate --workloads prose,code,conv,structured --concurrency 1,4,8 --calibrate-prompts` with 200 tokens per request, 2 reps, T=0, and a shared nonce seed and calibration cache. Actual prompts were 8,183–8,261 tokens. Each arm took about 5.5 min.
+The run used `gpu_run.py run --profile iterate` (job `abba-t2b`). Each arm used a fresh cold server with `--drafter dflash2-nvfp4`. Each arm ran `bench/speed_receipt.py --profile iterate --workloads prose,code,conv,structured --concurrency 1,4,8 --calibrate-prompts` with 200 tokens per request, 2 reps, T=0, and a shared nonce seed and calibration cache. Actual prompts were 8,183–8,261 tokens. Each arm took about 5.5 min.
 
 Each table cell shows the A mean → B mean and the Δ. A = mean(A1, A2) and B = mean(B1, B2). The Sep column marks B outside the A1/A2 bracket, or "no".
 

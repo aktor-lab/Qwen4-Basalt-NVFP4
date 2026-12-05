@@ -251,7 +251,7 @@ def main():
         if results["candidate_binary"] != args.candidate:
             raise RuntimeError("ABBA candidate changed during a resumed run")
     else:
-        results = dict(started_at=datetime.now(timezone.utc).isoformat(), lease_epoch=13,
+        results = dict(started_at=datetime.now(timezone.utc).isoformat(),
                        candidate_binary=args.candidate, prompt_tokens=CTX, output_tokens=GEN,
                        answer_room=0, six_samples_per_arm=True, cells={})
     for mode, counts in MATRIX.items():

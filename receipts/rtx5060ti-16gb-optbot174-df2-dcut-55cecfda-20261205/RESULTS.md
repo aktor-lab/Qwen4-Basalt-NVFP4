@@ -26,7 +26,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Memory and safety:** minimum free VRAM was **10,373 MiB** for `dcut1` at c=8, vs 10,375 MiB for RC1 and `dcut0`. Root `/` kept at least **16.48 GB** free (16,480,649,216 B minimum). There was no OOM, crash, ERR or BWAIT, and the device tail ran in every launch. GPU 1 (Vault) was never touched or probed.
 > - **≥+5% breakthrough on this card: NO.**
 
-Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoch=11`).
+Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
 
 ## Binaries and setup
 
@@ -41,7 +41,7 @@ Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoc
   - The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent.
   - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay.
   - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`.
-  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 11 --profile iterate` (jobs `gate`, `bench` and `bench-baraab`).
+  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate` (jobs `gate`, `bench` and `bench-baraab`).
 - **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` and the pinned internal run DFlash2 drafter (`/dflash2`).
 - **S128 recipe (all arms):**
   ```

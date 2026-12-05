@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Internal run GPU job on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a), lease epoch 26: cea5baa9 vs RC2 6278d542.
+# Internal run GPU job on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a): cea5baa9 vs RC2 6278d542.
 # Phases: unit (ctest mid_chain/dense_tc/ple_win parity + drafter_default), diag (--diag-batch-check --max-running 8),
 # parity (19-row exact greedy set incl. bgen8) + fast_gate tier 1, abba (cold A1->B1->B2->A2 iterate) + fast_gate tier 2.
 # Zero source/kernel edits. Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -11,7 +11,7 @@ PBIN=$(cat $W/bin-parent.txt); CBIN=$(cat $W/bin-cand.txt)
 PHASES=${1:-unit,diag,parity}
 export LD_LIBRARY_PATH=$QB/overlay/lib64 CUDA_VISIBLE_DEVICES=0 XDG_CACHE_HOME=$H/xdg CUDA_CACHE_PATH=$QB/cache/cuda
 sha256sum "$PBIN" "$CBIN"
-FG=$HOME/qwen4/tools/fast_gate.py
+FG=<lab>/tools/fast_gate.py
 PACK=$QB/Qwen4-35B-A3B-NVFP4.basalt
 DIAG=(--model $PACK --max-running 8 --max-context 8848 --kv int8 --ple-io direct --expert-cache 10240
       --expert-profile $QB/qwen4exp-40x256.prof --resident-experts --ram-reserve-mib 4096 --vram-reserve-mib 1024

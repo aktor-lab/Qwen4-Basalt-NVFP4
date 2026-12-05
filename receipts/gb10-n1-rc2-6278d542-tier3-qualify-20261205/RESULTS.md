@@ -18,8 +18,8 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, `sm_121a`), lane `basalt-sm121`, internal run, `lease_epoch=18` |
-| Queue card | internal run card (`gb10-rc2-6278d542-tier3-qualify`) |
+| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, `sm_121a`), internal run, internal run |
+| Queue card | internal run card |
 | Candidate (B) | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
 | Baseline (A) | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, `sm_121a` CAS SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` |
 | Binaries | Matched pair built on `DGX Spark #4` (internal run: CUDA 13.0.88, GCC 13.3.0, `121a-real`, `-DBASALT_MODELS=qwen4exp`). Copied to `DGX Spark #1` with SHA-256 re-verified; both hosts run Ubuntu glibc 2.39, `ldd` finds every library, and `--help` / `--version` (`v0.6.2`) run cleanly. **No rebuild and no kernel edits.** The Tier-0 `ptxas` / `cuobjdump` diff for these exact binaries is in `tier0_diff.json` (PASS, `changed_functions: []` on unchanged kernels). |

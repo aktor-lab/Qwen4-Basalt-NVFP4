@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # arm.sh <name> <df2|plain> <sweeps> [extra-exp]: one fresh server on CAS 8925618a (RC 817913cb), under guard.py -> memguard.sh 2.5 GiB / 4 s / 1.0 GiB hard.
 set -u
-R=$HOME/qwen4/db228; W=$HOME/qwen4/build/rc187
+R=<lab>/db228; W=<lab>/build/rc187
 DF=$HOME/qwen4-work/models/RadixArk--Qwen4-35B-A3B-Dflash2
 BIN=$HOME/qwen4-cas/8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c/basalt
 name=$1; mode=$2; sweeps=$3; xexp=${4:-df2_busy_slots=8}

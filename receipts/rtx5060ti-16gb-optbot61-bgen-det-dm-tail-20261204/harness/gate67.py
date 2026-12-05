@@ -1,4 +1,4 @@
-"""Internal run optbot61 Arms A and C: Tier-1 deterministic batch parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 7e145fe3.
+"""Internal run internal run Arms A and C: Tier-1 deterministic batch parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 7e145fe3.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: gate67.py PHASE SLOTS   PHASE in batchAA | batchspec
   batchAA  : Arm A - c=4 real BGEN --spec 0 --deterministic-parity (det=1), 2 cold launches H + 2 cold launches D
@@ -6,7 +6,7 @@ usage: gate67.py PHASE SLOTS   PHASE in batchAA | batchspec
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("<work>/runs/basalt-16gb-optbot61")
+ROOT = pathlib.Path("<work>/runs/basalt-16gb-run")
 LOGS = ROOT / "logs"
 ENGINE = "/cas/2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59/basalt"
 PHASE, SLOTS = sys.argv[1], sys.argv[2]

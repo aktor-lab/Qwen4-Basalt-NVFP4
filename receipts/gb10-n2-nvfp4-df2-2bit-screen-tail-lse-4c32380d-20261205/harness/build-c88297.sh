@@ -32,7 +32,7 @@ EOF
 
 # basalt CMake outputs executable to $SRC/bin/basalt; basalt_build.sh searches $BLD after linking.
 set +e
-"$HOME/qwen4/tools/basalt_build.sh" \
+"<lab>/tools/basalt_build.sh" \
   --src "$SRC" \
   --build "$BLD" \
   --arch sm_121 \

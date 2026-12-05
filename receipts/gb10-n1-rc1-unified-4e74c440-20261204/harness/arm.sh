@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # arm.sh <name> <A|B> <contexts> <concurrency> <max_context> <max_running> <reps>   (A = base 1a4c7f07, B = RC 4e74c440)
 set -u
-R=$HOME/qwen4/rc1-tier23; W=$HOME/qwen4/build/optbot84-rc1
+R=<lab>/rc1-tier23; W=<lab>/build/run-rc1
 DF=$HOME/qwen4-work/models/RadixArk--Qwen4-35B-A3B-Dflash2
 name=$1; side=$2; ctxs=$3; conc=$4; maxctx=$5; maxrun=$6; reps=$7
 if [ "$side" = A ]; then wt=$W/base; lab=basalt-1a4c7f07; else wt=$W/src; lab=basalt-4e74c440; fi

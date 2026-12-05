@@ -1,5 +1,5 @@
 #!/bin/bash
-# Internal run build on RTX PRO 4500 box CCD1: private lab engine bc37bcf3 (Optbot #163) + parent RC1 4e74c440, sm_120a,
+# Internal run build on RTX PRO 4500 box CCD1: private lab engine bc37bcf3 (internal run) + parent RC1 4e74c440, sm_120a,
 # identical toolchain (overlay CUDA 13.4.92 nvcc + g++-15), BUILD_TESTING=ON, zero source/kernel edits.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail

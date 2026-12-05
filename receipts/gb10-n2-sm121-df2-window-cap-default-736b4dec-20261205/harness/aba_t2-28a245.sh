@@ -32,7 +32,7 @@ BASE_C1="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base
 BASE_C8="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base_8k_c8_tok_s"])' "$OUT/perf_for_gate.json")"
 
 echo "=== internal run Step 4: fast_gate.py --tier 2 --quality-mode exact --parity-first ==="
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1 \
   --track basalt \
   --arch sm_121 \

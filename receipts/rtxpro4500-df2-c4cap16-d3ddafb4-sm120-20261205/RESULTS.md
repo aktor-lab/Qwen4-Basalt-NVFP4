@@ -26,7 +26,7 @@ The flag does what it should here:
 
 | | |
 |---|---|
-| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, `basalt-sm120`, internal run, lease epoch 23 |
+| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, internal run, internal run |
 | Commit | `private lab engine` RC2 auto-DF2 default `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` (parent `6278d542`), zero source/kernel edits |
 | Binary | CAS `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` — **one binary for both arms** |
 | Common `--exp` | `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (the sm_120 harness of internal runs) |

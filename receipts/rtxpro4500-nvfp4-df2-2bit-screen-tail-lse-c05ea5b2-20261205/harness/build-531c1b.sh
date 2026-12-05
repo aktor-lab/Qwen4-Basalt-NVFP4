@@ -52,7 +52,7 @@ EOF
 
   # Run official <lab>/tools/basalt_build.sh (basalt links to $src_dir/bin/basalt)
   set +e
-  "$HOME/qwen4/tools/basalt_build.sh" \
+  "<lab>/tools/basalt_build.sh" \
     --src "$src_dir" \
     --build "$bld_dir" \
     --arch sm_120 \
@@ -76,7 +76,7 @@ EOF
   CCACHE_DISABLE=1 cmake --build "$bld_dir" --target model_qwen4exp_kernels -j 2 \
     > "$OUT/ptxas-dflash2_q4-${label}.log" 2>&1
   set +e
-  python3 "$HOME/qwen4/tools/compile_stage.py" check-ptxas \
+  python3 "<lab>/tools/compile_stage.py" check-ptxas \
     --log "$OUT/ptxas-dflash2_q4-${label}.log" \
     > "$OUT/tier0-dflash2_q4-${label}.json"
   local gate_rc=$?
@@ -92,7 +92,7 @@ EOF
   local digest
   digest="$(sha256sum "$bin_path" | awk '{print $1}')"
   echo "SHA256(${label})=${digest}"
-  python3 "$HOME/qwen4/tools/compile_stage.py" stage \
+  python3 "<lab>/tools/compile_stage.py" stage \
     --artifact "$bin_path" \
     --cas-root "$CAS" \
     --commit "$commit_short" \

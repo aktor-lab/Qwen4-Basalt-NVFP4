@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Interpretation:** the wide LM head saves about one 540 MB weight pass per verify window with ≥9 rows. On this card that is about 1.2 ms out of a 300–600 ms window, which is dominated by CPU-tier expert misses (~98%). A gain of 0.2–0.4% is expected and is below the noise floor. The breakthrough measured on the RTX PRO 4500, RTX PRO 6000 and GB10 needs M>8 on a bandwidth-bound card. That does not apply to the 16 GB S128 recipe at c≤8.
 > - **Follow-up:** re-check cold c=8 H0 once the candidate is rebased onto the `1f760013` MADV fix, where the stalls disappear. If the −7.6% survives without stalls, treat it as a regression on this card.
 
-Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoch=10`).
+Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
 
 ## Binaries and setup
 
@@ -35,7 +35,7 @@ Queue item: Internal run, card internal run card (`RTX 5060 Ti box`, `lease_epoc
   - **Workaround:** the pre-built glibc 2.44 `ld-linux-x86-64.so.2`, `libc.so.6` and `libm.so.6` from RTX PRO 4500 box are bind-mounted read-only into the container (`tier1_parity/glibc244.sha256`). **Both arms ran on this same glibc**, so the A/B is matched.
   - The candidate matching the internal run oracle (recorded under glibc 2.41) also shows that the libc swap does not change token IDs.
   - **Follow-up for the build host:** CAS relinks should target the RC1 glibc ≤2.39 baseline.
-- **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only. The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent. The container used `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay. All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 10 --profile iterate`.
+- **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only. The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent. The container used `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay. All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate`.
 - **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` (sha256 `ac2ea854…`), unchanged. The external DFlash2 drafter is the pinned internal run directory.
 - **S128 recipe (all arms):**
   ```

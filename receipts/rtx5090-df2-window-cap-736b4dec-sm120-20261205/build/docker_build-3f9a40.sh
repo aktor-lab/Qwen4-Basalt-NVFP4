@@ -15,7 +15,7 @@ test "$(git -C $R/src-parent rev-parse HEAD)" = $P
 test "$(git -C $R/src rev-parse HEAD)" = $C
 mkdir -p $W/docker-ccache
 set +e; docker run --rm --name build --hostname docker-ubuntu2404 --cpuset-cpus=6-11,18-23 \
-  -v $R:$R -v $HOME/qwen4:$HOME/qwen4:ro -v $HOME/.cache/qwen4-cas:$HOME/.cache/qwen4-cas \
+  -v $R:$R -v <lab>:<lab>:ro -v $HOME/.cache/qwen4-cas:$HOME/.cache/qwen4-cas \
   -e HOME=$HOME -e CCACHE_DIR=$W/docker-ccache -e CCACHE_MAXSIZE=4G \
   nvidia/cuda:13.0.2-devel-ubuntu24.04 bash -c '
 set -euo pipefail
@@ -27,7 +27,7 @@ for arm in parent cand; do
   B=$W/dbuild-$arm
   cmake -S $S -B $B -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=qwen4exp -DBASALT_CUDA_CC=120 -DBUILD_TESTING=ON -DBASALT_BUILD_BENCH=OFF -DCMAKE_CUDA_FLAGS=-Xptxas=-v > $W/dconfigure-$arm.log 2>&1
   set +e
-  $HOME/qwen4/tools/basalt_build.sh --src $S --build $B --arch sm_120 --parent-commit $P --cas-root $HOME/.cache/qwen4-cas --jobs 12 --force > $W/dbuild-$arm.out 2>&1
+  <lab>/tools/basalt_build.sh --src $S --build $B --arch sm_120 --parent-commit $P --cas-root $HOME/.cache/qwen4-cas --jobs 12 --force > $W/dbuild-$arm.out 2>&1
   echo "BUILD_RC_$arm=$?"
   (cmake --build $B -j12 --target qwen4_df2_round_rows_test qwen4_slot_reset_test >/dev/null 2>&1; cd $B && ctest -R "qwen4_df2_round_rows_test|qwen4_slot_reset_test" > $W/dctest-$arm.log 2>&1); echo "CTEST_RC_$arm=$?"
   set -e

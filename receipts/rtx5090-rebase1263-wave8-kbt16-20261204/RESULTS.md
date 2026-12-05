@@ -2,7 +2,7 @@
 
 Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: PASS (PROMOTE).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Queue item internal run card, fleet lease RTX 5090 box epoch 4, 2026-12-04.
+**Verdict: PASS (PROMOTE).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Queue item internal run card, 2026-12-04.
 
 | Gate | Result |
 | --- | --- |

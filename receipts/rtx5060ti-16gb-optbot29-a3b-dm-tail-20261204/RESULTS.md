@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): optbot29 A3B CPU-tier parity and device-planned MoE tail (`e5a59abf`)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): Internal run A3B CPU-tier parity and device-planned MoE tail (`e5a59abf`)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 >
 > This is the same batched partial-residency nondeterminism that rejected `19f107de` (internal run, 354/512 at 128 slots). The device-planned tail did not cause it: DFlash2 gives the same 512 of 512 IDs under the host and the device planner.
 
-Queue card: internal run card (internal run, `lease_epoch=3`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
+Queue card: internal run card (internal run). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
 
 ## Binaries and settings
 
@@ -100,7 +100,7 @@ Arm B failed, so the cold ABBA speed arms were not run, as the fail-closed rule 
 ## Guardrails
 
 - **15 container launches on GPU 0 only:** 1 for Arm A and 14 for Arm B. The GPU 1 (Vault) compute-app list was identical before and after every launch, and no container saw `/dev/nvidia1`.
-- **Root disk on `RTX 5060 Ti box`:** 16,465,854,464 bytes free at every sample, above the 16,000,000,000 floor. Runs and logs live in `<work>/runs/basalt-16gb-optbot29/` on `tank/home`. Binaries were mounted read-only from the CAS cache, not copied.
+- **Root disk on `RTX 5060 Ti box`:** 16,465,854,464 bytes free at every sample, above the 16,000,000,000 floor. Runs and logs live in `<work>/runs/basalt-16gb-run/` on `tank/home`. Binaries were mounted read-only from the CAS cache, not copied.
 - **GPU 0 at close-out:** idle at 2 MiB with no containers running. Minimum free VRAM during the runs was 11,059 MiB.
 
 ## Files

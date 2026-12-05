@@ -4,7 +4,7 @@
 # fail fast on any A/B or A/A mismatch. nsys c=1 DF2 launch count A vs B. Then cold A->B->A decode + E2E at c=1,8 for DF2 and Plain.
 # Every engine/server under guard.py (memguard 2.5 GiB soft / 4 s / 1.0 GiB hard).
 set -u
-R=$HOME/qwen4/ns62; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
+R=<lab>/ns62; PY=$HOME/.venvs/sgbench/bin/python; G=$HOME/qwen4-work/sm121-39/guard.py
 A=$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt
 B=$HOME/qwen4-cas/af003978a01a1fc3d5daf22a1c66f97132ee5e47908a75bf6f15f4841096cfb0/basalt
 cd $R; mkdir -p parity prof

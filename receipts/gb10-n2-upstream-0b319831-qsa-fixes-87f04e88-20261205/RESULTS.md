@@ -8,7 +8,7 @@
 
 - **Branch / commit:** `private lab engine` branch `opt/qwen4-upstream-0b319831-qsa-fixes` @ `87f04e88fb8f2d97805534b532bc513b105317c0`
 - **Parent / baseline:** `private lab engine` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
-- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), `basalt-sm121`, queue card `upstream-0b319831-qsa-fixes-sm121`, lease epoch 19.
+- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), internal run card.
 - **Built binaries (CAS `sm_121a`):**
   - Parent `20031013`: `cdc2d3358bc0ef138f86f478f86dca1d090a71f4ad43d78d732915fc9aae9b65`
   - Candidate `87f04e88`: `562175930d41af9a909c2794eb7d9f859bd9c3afffee10aaccdf4fc70c838348`

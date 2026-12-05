@@ -17,7 +17,7 @@ SRC_CAND="$HOME/qwen4-work/wt-87f04e88"
 BLD_CAND="$HOME/qwen4-work/build-87f04e88-sm121"
 CAS="$HOME/qwen4-cas"
 OUT="$HOME/qwen4-work/run"
-MEMGUARD="$HOME/qwen4/fleet/memguard.sh"
+MEMGUARD="<lab>/fleet/memguard.sh"
 
 mkdir -p "$OUT" "$CAS"
 
@@ -49,7 +49,7 @@ build_one() {
     -DCMAKE_CUDA_ARCHITECTURES=121a-real > "$OUT/cmake_${tag}.log" 2>&1
 
   set +e
-  CUDA_VISIBLE_DEVICES="" "$HOME/qwen4/tools/basalt_build.sh" \
+  CUDA_VISIBLE_DEVICES="" "<lab>/tools/basalt_build.sh" \
     --src "$src" \
     --build "$bld" \
     --arch sm_121 \
@@ -86,7 +86,7 @@ build_one() {
   cuobjdump --dump-resource-usage "$obj_path" > "$OUT/native_qsa_indexer_${tag}_cuobjdump.txt" 2>&1
 
   echo "=== compile_stage.py check-ptxas on touched TU (${tag}) ==="
-  python3 "$HOME/qwen4/tools/compile_stage.py" check-ptxas --log "$OUT/ptxas_touched_${tag}.log" > "$OUT/check_ptxas_touched_${tag}.json"
+  python3 "<lab>/tools/compile_stage.py" check-ptxas --log "$OUT/ptxas_touched_${tag}.log" > "$OUT/check_ptxas_touched_${tag}.json"
   cat "$OUT/check_ptxas_touched_${tag}.json"
 
   # Stage binary into CAS

@@ -16,7 +16,7 @@ BIN_RC1  = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80
 
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/run/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = pathlib.Path("/scratch/work/lane1-pro6000/fixtures")
 
 EXP_FIXED = "a3b_down_stream_min=65,df2_max_t=8"

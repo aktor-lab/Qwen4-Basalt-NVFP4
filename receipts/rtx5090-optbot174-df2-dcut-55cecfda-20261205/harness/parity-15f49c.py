@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Internal run (Optbot #174) exact greedy parity on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run (internal run) exact greedy parity on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Candidate 55cecfda43f8a0f0d974c9a42e3cac5db20a7827 (D-cut adaptive verify width, --exp df2_dcut=1),
 pre-built CAS sha256 2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc (zero builds).
 Oracle: RC1 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc CAS 72cc3331...0c4a, --spec 0.

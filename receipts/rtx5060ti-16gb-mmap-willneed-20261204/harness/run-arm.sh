@@ -22,7 +22,7 @@ docker run --name "$name" --rm --pull=never --read-only --network=none --device 
   -e TMPDIR=/work/tmp -e HOME=/work -e XDG_CACHE_HOME=/work/cache -e CUDA_CACHE_PATH=/work/cache/cuda \
   -e LD_LIBRARY_PATH=/data/lib -v "$HOME/runs/basalt5090:/data:ro" \
   -v "$HOME/runs/basalt-16gb-dflash2/dflash2:/dflash2:ro" \
-  -v "$HOME/runs/optbot61-cas-stage:/baseline:ro" -v "$PWD:/work" -w /work \
+  -v "$HOME/runs/run-cas-stage:/baseline:ro" -v "$PWD:/work" -w /work \
   python:3.12-slim sh -ec 'ulimit -c 0; test -c /dev/nvidia0 && test ! -e /dev/nvidia1; script=$1; shift; exec timeout -k 5 600 python3 -B -u "$script" "$@"' sh "$script" "$tag" "$@" \
   > "logs/$tag.json" 2> "logs/$tag.error" &
 job=$!

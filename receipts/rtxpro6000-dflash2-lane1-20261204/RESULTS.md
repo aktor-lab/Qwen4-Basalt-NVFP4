@@ -12,7 +12,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 ## Verified Progression on `private lab engine`
 
-All brackets below ran cleanly at stock clocks before RTX PRO 6000 box yielded GPU 0 to `lease_epoch=4`.
+All brackets below ran cleanly at stock clocks before RTX PRO 6000 box yielded GPU 0.
 
 | Branch / Commit (`private lab engine`) | Config | `c=1` mean (code / prose / struct) | `c=4` agg mean | `c=8` agg mean | Peak VRAM (MiB) | Parity vs `9e738488` + self0 | Status |
 |---|---|---:|---:|---:|---:|---|---|
@@ -40,7 +40,7 @@ Matched bracket comparisons:
 - `lane1/dflash2-wave7-pkmoe` (`87e52f1a`): `390.82 tok/s` `c=1` (`-3.24%` vs `bracket-w7pk-A1/A2` `403.89`), `c=4` `421.53`, `c=8` `455.93`, `21674 MiB`.
 - `lane1/dflash2-wave8-hc8fast` (`275ec64a` / `c47d3cc9`): Coalesced 3-kernel scalar `hc8_gr` microbench (`hc8_parity --bench --a3b` `T=1/4/8`). `v2` (`275ec64a`) regressed to `37.1 / 38.2 / 48.7 us` vs baseline `26.3 / 32.9 / 47.2 us` due to `64/128 B` local stack frames; `v3` (`c47d3cc9`, verified `0` stack / `0` spills) improved to `23.9 / 28.4 / 42.8 us` (`1.10–1.16x`) and `427.9 tok/s` native on `profile-one.py --kind gate` (`6.61 ms/win` verify), still bounded by 3-kernel scalar `I2F`. Superseded by true persistent TMA + `mma.f16` `hc_fused_kernel`.
 
-## Profile Bottleneck & Wave-8 Handoff (`lease_epoch=4`)
+## Profile Bottleneck & Wave-8 Handoff
 
 In [`profile-carbon2-code/profile_summary.txt`](profile-carbon2-code/profile_summary.txt) (`basalt-carbon2` `aa57fa50`, `8192` prompt, `800` generated in `1917 ms` = `417.4 tok/s`, `551/815` drafts accepted), solo GPU verify takes **`6.49 ms/window`** across `128` windows:
 - **GDN layers:** `hc-read0` `0.78 ms` + `hc-read1+router` `0.96 ms`
@@ -50,4 +50,4 @@ In [`profile-carbon2-code/profile_summary.txt`](profile-carbon2-code/profile_sum
 To eliminate this bottleneck cleanly, branch **`lane1/dflash2-wave8-hcfused-a3b`** (`200a872b`) is pushed to private `private lab engine`:
 - Instantiates the true persistent TMA + Tensor-Core `mma.f16` `hc_fused_kernel` (`hc_fused_impl.cuh` + `hc_fused.cu`) for `kA3b` (`N=2048, LR=256, NE=256, KT=8, NRT=81`) using `hc_q8_1_store_native` on `xq_sh`, removing the `LR == 256` fallbacks so `mixed_tap`, `dec_hc`, `read_q8`, and `router_hc` run natively on `kA3b`.
 - Parameterizes `tests/models/qwen4exp/kernels/hc_fused_parity.cpp` (`--a3b`) preserving strict invariance and stress checks.
-- **Unbuilt & untested due to yield:** RTX PRO 6000 box yielded cleanly before compiling or touching GPU 0 for Fleetbot `lease_epoch=4`. Next steps once RTX PRO 6000 box is free: build `200a872b`, run `hc_fused_parity --a3b` + `profile-one.py --kind gate` + `11/11` greedy parity + clean 8K HTTP bracket, then stack `--ple-io vram` (`PleIo::Vram` + `572935cb`/`5e9b180d`/`b7d1ee79`) toward `>= 500.0 tok/s` `c=1`.
+- **Unbuilt & untested due to yield:** RTX PRO 6000 box yielded cleanly before compiling or touching GPU 0 for Fleetbot. Next steps once RTX PRO 6000 box is free: build `200a872b`, run `hc_fused_parity --a3b` + `profile-one.py --kind gate` + `11/11` greedy parity + clean 8K HTTP bracket, then stack `--ple-io vram` (`PleIo::Vram` + `572935cb`/`5e9b180d`/`b7d1ee79`) toward `>= 500.0 tok/s` `c=1`.

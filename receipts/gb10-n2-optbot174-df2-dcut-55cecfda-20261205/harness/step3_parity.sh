@@ -18,7 +18,7 @@ python3 "$OUT/parity-a9028f.py" \
   --out-dir "$OUT/parity"
 
 echo "=== Phase 2: fast_gate.py --tier 1 --quality-mode exact --parity-first ==="
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 55cecfda-df2-dcut-sm121 \
   --track basalt \
   --arch sm_121 \

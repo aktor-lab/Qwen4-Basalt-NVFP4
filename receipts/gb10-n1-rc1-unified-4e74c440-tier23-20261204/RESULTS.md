@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 128 GB unified), `basalt-sm121`, internal run, lease epoch 10 |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 128 GB unified), internal run, internal run |
 | Candidate | `4e74c440` (basalt sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d`, pre-staged CAS, not rebuilt) |
 | Baseline | `1a4c7f07` (basalt sha256 `7db2b468216bb9279a8de46dd8135465fd10a4e78fb70b73dc11355e6c27b951`, pre-staged CAS) |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt`, DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2`, MTP = built-in head |

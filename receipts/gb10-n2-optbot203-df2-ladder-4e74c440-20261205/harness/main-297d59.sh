@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Internal run (Optbot #203 T1) DGX Spark #2 sm_121a: parity -> fast_gate tier1 exact per arm -> ABBA ladder.
+# Internal run (internal run T1) DGX Spark #2 sm_121a: parity -> fast_gate tier1 exact per arm -> ABBA ladder.
 # Zero builds, zero code changes: single 4e74c440 CAS binary. Every engine wrapped in memguard.sh 2.5/4s/1.0.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -uo pipefail
@@ -17,7 +17,7 @@ PRC=${PIPESTATUS[0]}
 echo "=== PHASE 2: fast_gate tier1 --quality-mode exact per arm"
 GATE_OK=1
 for arm in B1 B2 B3; do
-  python3 "$HOME/qwen4/tools/fast_gate.py" --candidate "4e74c440-$arm" --track basalt --arch sm_121 --tier 1 \
+  python3 "<lab>/tools/fast_gate.py" --candidate "4e74c440-$arm" --track basalt --arch sm_121 --tier 1 \
     --parity-first --quality-mode exact \
     --parity-cmd-spec0 "cat $W/parity/${arm}_spec0_parity.json" \
     --parity-cmd-spec8 "cat $W/parity/${arm}_spec8_parity.json" \

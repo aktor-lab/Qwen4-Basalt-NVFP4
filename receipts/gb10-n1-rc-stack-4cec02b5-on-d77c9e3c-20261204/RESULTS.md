@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A), `basalt-sm121`, internal run, lease epoch 16 |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A), internal run, internal run |
 | Candidate (B) | `private lab engine` `release/qwen4-gb10-rc-4cec02b5-on-d77c9e3c` = `817913cbee4736e5e64ea0e86ae0a529c504a163`: a clean `git cherry-pick -x 4cec02b51f78600f31088c925dfa4a4ed8fbbda9` onto `d77c9e3c4ada6f3f6efa464d5132da921ee582e6`, with a byte-identical patch (`src/kernels/cuda/native_mmvq.cu` +105, no conflicts, no edits). basalt sha256 `8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c` |
 | Baseline (A) | `d77c9e3c4ada6f3f6efa464d5132da921ee582e6` (RC1 slot-0 deferred-commit drain parity fix). basalt sha256 `1115aa36a2d9d5d32cd918d257c336acee79988ace78fa05cc00782c47a5e07d` |
 | Build | Both built on DGX Spark #1 Grace cores 12-19 with `tools/basalt_build.sh`, CUDA 13.0, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `~/qwen4-ccache`. Binaries staged into `~/qwen4-cas/<sha256>/basalt` (`tier0/cas_paths`). |
@@ -62,4 +62,4 @@ DFlash2 c=8 reads −0.82% with separated brackets, but the whole spread is 0.37
 - `analyze.py`: regenerates the table.
 - `speed_receipt.py`: private control repo copy with `--profile`.
 
-Every launch went through `qwen4/tools/gpu_run.py run/wait --gpu DGX Spark #1 --lease-epoch 16 --max-wait 600` (jobs `rc187-build`, `rc187-main`). `tier0/` holds the ptxas logs for both binaries, `tier0.json` (candidate vs matched base) and `tier0_base_vs_rc1.json` (d77c9e3c vs RC1 4e74c440).
+Every launch went through `qwen4/tools/gpu_run.py run/wait --gpu DGX Spark #1 --max-wait 600` (jobs `rc187-build`, `rc187-main`). `tier0/` holds the ptxas logs for both binaries, `tier0.json` (candidate vs matched base) and `tier0_base_vs_rc1.json` (d77c9e3c vs RC1 4e74c440).

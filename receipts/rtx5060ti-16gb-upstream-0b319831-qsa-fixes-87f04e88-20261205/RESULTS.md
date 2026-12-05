@@ -19,7 +19,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - **For 16 GB:** carry the `0b319831` QSA and session-cache fixes onto RC2 `6278d542` rather than shipping `87f04e88` itself.
 > - **Production IDs match across all three arms** at every slot count and every c. Candidate vs parent diverges in 0 / 4 and 0 / 32 streams, and candidate vs champion also in 0 / 4 and 0 / 32.
 
-Queue item: Internal run. The card is internal run card (`tier_class: exact`, `RTX 5060 Ti box`, `lease_epoch=14`).
+Queue item: Internal run. The card is internal run card (`tier_class: exact`, `RTX 5060 Ti box`).
 
 ## Binaries and setup
 
@@ -48,7 +48,7 @@ Queue item: Internal run. The card is internal run card (`tier_class: exact`, `R
   ```
   - Gate 1 adds `--deterministic-parity`.
   - The bench uses `--spec 8 --dflash2 /dflash2` with `host_moe_plan=0` (device tail).
-- **Orchestration:** every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 14 --profile iterate`:
+- **Orchestration:** every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate`:
 
   | Job | Duration |
   |---|---:|

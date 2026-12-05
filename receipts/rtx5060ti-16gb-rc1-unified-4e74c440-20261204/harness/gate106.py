@@ -1,4 +1,4 @@
-"""Internal run optbot61 Arms A and C: Tier-1 deterministic batch parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 7e145fe3.
+"""Internal run internal run Arms A and C: Tier-1 deterministic batch parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 7e145fe3.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: gate67.py PHASE SLOTS   PHASE in batchAA | batchspec
   batchAA  : Arm A - c=4 real BGEN --spec 0 --deterministic-parity (det=1), 2 cold launches H + 2 cold launches D

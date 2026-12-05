@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-RC1 = Path("/scratch/work/optbot84")
+RC1 = Path("/scratch/work/run")
 OLD_LOG, NEW_LOG = RC1 / "basalt-ptxas.log", ROOT / "wrapper.log"
 LIMIT = 101376
 FIELDS = ("stack", "spill_stores", "spill_loads")

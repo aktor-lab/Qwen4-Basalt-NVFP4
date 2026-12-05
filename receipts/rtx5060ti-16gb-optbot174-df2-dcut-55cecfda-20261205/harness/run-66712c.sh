@@ -1,5 +1,5 @@
 #!/bin/bash
-# Internal run optbot174 D-cut adaptive verify (55cecfda) vs RC1 4e74c440, 16 GB S128 gate.
+# Internal run internal run D-cut adaptive verify (55cecfda) vs RC1 4e74c440, 16 GB S128 gate.
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
 cd <work>/qwen4-bench/run

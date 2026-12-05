@@ -2,7 +2,7 @@
 
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
-- Host DGX Spark #2, lease epoch 25. No code changes and no build: one binary for every arm, the Unified RC2 `6278d542` sm_121
+- Host DGX Spark #2. No code changes and no build: one binary for every arm, the Unified RC2 `6278d542` sm_121
   CAS `f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368`. Serve tree `wt-6278d542` (HEAD `6278d54247f6`).
 - Server config is the GB10 release contract: `--max-running 8 --max-context 8848 --kv int8 --ple-io mapped --prompt-cache 0
   --answer-room 0 --vram-elastic --expert-cache 10240 --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8`.

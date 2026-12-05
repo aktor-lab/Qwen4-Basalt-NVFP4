@@ -1,0 +1,117 @@
+{
+  "leg": "df2_B1",
+  "serve_src": "<work>/qwen4-work/run/src",
+  "side": "B",
+  "commit": "829a9755",
+  "mode": "df2",
+  "launch_extra": [
+    "--max-running",
+    "8",
+    "--spec",
+    "8",
+    "--dflash2",
+    "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
+  ],
+  "binary_sha256": "ac20f9e8f9ef01f04e155995a8260cded2b9274fbd4071bd8da1257f53cd226c",
+  "rc": 0,
+  "ready_s": 0.01,
+  "min_memavail_mib": 69651.0,
+  "telemetry": {
+    "drafter_lines": [
+      "12-05 07:58:37 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 07:58:43 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+      "12-05 08:01:43 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 08:01:49 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+      "12-05 08:04:47 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 08:04:52 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)"
+    ],
+    "timed_rows_parsed": 156,
+    "timed_rows_expected": 156,
+    "by_cell": {
+      "prose_c1": {
+        "count": 3,
+        "mean_engine_tps": 113.567,
+        "mean_acc_pct": 40.667,
+        "mean_dl": 2.533,
+        "mean_ttft_s": 2.067
+      },
+      "prose_c4": {
+        "count": 12,
+        "mean_engine_tps": 38.717,
+        "mean_acc_pct": 52.083,
+        "mean_dl": 2.317,
+        "mean_ttft_s": 6.942
+      },
+      "prose_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.983,
+        "mean_acc_pct": 59.625,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 14.321
+      },
+      "code_c1": {
+        "count": 3,
+        "mean_engine_tps": 113.633,
+        "mean_acc_pct": 38,
+        "mean_dl": 2.533,
+        "mean_ttft_s": 2.0
+      },
+      "code_c4": {
+        "count": 12,
+        "mean_engine_tps": 37.733,
+        "mean_acc_pct": 49.083,
+        "mean_dl": 2.2,
+        "mean_ttft_s": 6.633
+      },
+      "code_c8": {
+        "count": 24,
+        "mean_engine_tps": 22.3,
+        "mean_acc_pct": 54.708,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 14.104
+      },
+      "conv_c1": {
+        "count": 3,
+        "mean_engine_tps": 115.867,
+        "mean_acc_pct": 39.333,
+        "mean_dl": 2.633,
+        "mean_ttft_s": 2.0
+      },
+      "conv_c4": {
+        "count": 12,
+        "mean_engine_tps": 38.908,
+        "mean_acc_pct": 52.333,
+        "mean_dl": 2.325,
+        "mean_ttft_s": 6.633
+      },
+      "conv_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.913,
+        "mean_acc_pct": 51,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 13.833
+      },
+      "structured_c1": {
+        "count": 3,
+        "mean_engine_tps": 112.967,
+        "mean_acc_pct": 38,
+        "mean_dl": 2.6,
+        "mean_ttft_s": 2.0
+      },
+      "structured_c4": {
+        "count": 12,
+        "mean_engine_tps": 39.35,
+        "mean_acc_pct": 54,
+        "mean_dl": 2.408,
+        "mean_ttft_s": 6.633
+      },
+      "structured_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.538,
+        "mean_acc_pct": 61.5,
+        "mean_dl": 1.0,
+        "mean_ttft_s": 14.188
+      }
+    }
+  }
+}

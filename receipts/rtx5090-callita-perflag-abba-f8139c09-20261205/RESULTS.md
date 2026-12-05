@@ -64,7 +64,7 @@ Server-side c=1 ms/window (only meaningful on c=1-only panels): arm1 DF2 5.068 â
 - `median_agg_decode_tok_s` is unstable at c â‰¥ 4 in this receipt format (A-spreads of 30-60%) and is not used for verdicts; per-stream decode and E2E agg are.
 - DF2 c=1 draft acceptance varies between legs of the same binary (arm1: A1 55.5% vs A2 59.0%), which is why arm1's A-spread is 5.87%. Greedy output is still bit-exact (parity above).
 - arm2b DF2 c=1 is -1.59% here, while PRO 4500 measured +5.74% for the same pair at c=1; the c=4/8 gains reproduce on all three cards.
-- Paused mid-run for an owner demo; only the incomplete `arm5-plain-c1to32/A2` leg was re-run (fresh server, same binaries and harness, lease epoch 49). All other legs are from the original run.
+- Paused mid-run for an owner demo; only the incomplete `arm5-plain-c1to32/A2` leg was re-run (fresh server, same binaries and harness). All other legs are from the original run.
 
 ## Files
 

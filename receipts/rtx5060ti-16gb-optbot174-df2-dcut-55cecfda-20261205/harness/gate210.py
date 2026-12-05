@@ -1,5 +1,5 @@
 """Internal run Tier-1 exact parity gate on RTX 5060 Ti box (S128, --deterministic-parity, c=1 solo GEN + c=4 BGEN).
-Candidate 55cecfda (optbot174 D-cut adaptive verify) with --exp df2_dcut=1 vs df2_dcut=0 vs the RC1 4e74c440 oracle.
+Candidate 55cecfda (internal run D-cut adaptive verify) with --exp df2_dcut=1 vs df2_dcut=0 vs the RC1 4e74c440 oracle.
 c=4 oracle = internal run RC1 all-ids.jsonl (same binary, sha256 72cc3331..., as this item's baseline).
 c=1 oracle = RC1 4e74c440 spec 0 solo, re-run here (/cas/base/basalt).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).

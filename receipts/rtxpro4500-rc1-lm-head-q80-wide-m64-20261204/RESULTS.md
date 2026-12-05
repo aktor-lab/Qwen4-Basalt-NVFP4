@@ -58,7 +58,7 @@ Uses the faster-control rule (`max(A1, A2)` vs `mean(B1, B2)`) with 6 matched sa
 
 ## Reproduction
 
-- **Hardware:** `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`), driver `620.73.04`, CUDA `13.0.88`, GCC `13.3.0`, lease epoch 10.
+- **Hardware:** `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`), driver `620.73.04`, CUDA `13.0.88`, GCC `13.3.0`.
 - **Baseline:** `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`).
 - **Candidate:** `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` on `private lab engine` (binary SHA-256 `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e`).
 - **Local pack digest:** `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` (`Qwen4-35B-A3B-NVFP4.basalt`, local RTX PRO 4500 box pack; reused without copying the 45 GB pack from RTX PRO 6000 box).

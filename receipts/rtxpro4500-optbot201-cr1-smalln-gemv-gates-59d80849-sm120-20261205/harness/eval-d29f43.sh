@@ -9,7 +9,7 @@ BIN=$(cat $W/cand_bin.txt)
 PHASE=${1:-all}
 test -x "$BIN"; echo "BIN=$BIN"
 declare -A EXP=([A]="dense_tc_one_splitk=0,gates_wide_grid=0" [B1]="dense_tc_one_splitk=1,gates_wide_grid=0" [B2]="dense_tc_one_splitk=0,gates_wide_grid=1" [B12]="dense_tc_one_splitk=1,gates_wide_grid=1")
-FG=$HOME/qwen4/tools/fast_gate.py
+FG=<lab>/tools/fast_gate.py
 if [[ $PHASE == all || $PHASE == parity ]]; then
   echo "=== Phase 1: exact greedy token-ID parity, 4 arms x (spec0, spec8) x c=1/4/8 ==="
   set +e; python3 $W/parity-b6f86b.py --bin "$BIN" --out-dir $W/parity > $W/parity.log 2>&1; prc=$?; set -e

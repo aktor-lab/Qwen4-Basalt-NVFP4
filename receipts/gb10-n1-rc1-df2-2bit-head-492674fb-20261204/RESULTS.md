@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #1, sm_121a): DFlash2 2-bit draft head row screen `492674fb` vs RC1 `4e74c440` (optbot143, internal run)
+# GB10 (DGX Spark #1, sm_121a): DFlash2 2-bit draft head row screen `492674fb` vs RC1 `4e74c440` (internal run, internal run)
 
 **Equal collaborators:** Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), `basalt-sm121`, queue card `optbot143-rc1-df2-2bit-head-screen-sm121`, lease epoch 13 |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), internal run card |
 | Candidate | `private lab engine` `opt/qwen4-rc1-df2-2bit-head-screen` @ `492674fb` (cherry-pick of jesdga95/basalt@49fc44f3). basalt sha256 `48b4e5c1ed6ebb2b60c59e2c101f6cb247f89dc202d1b0ed1d6a75dd3ed1991e`, built on DGX Spark #1 (Grace cores 12-19, `~/qwen4-ccache`, `CUDACXX=/usr/local/cuda/bin/nvcc`, `BASALT_MODELS=qwen4exp`, `121a-real`) and staged in CAS `~/qwen4-cas/48b4e5c1…/` with its tier0 receipt and ptxas log |
 | Baseline | RC1 `4e74c440`, basalt sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d` (pre-staged CAS) |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt` (Q8_0 head, n_embd 2048); DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2` (NVFP4 engine) |

@@ -77,7 +77,7 @@ All arms launched a fresh cold Basalt process (`10,240/10,240` GPU-resident expe
 | **RTX PRO 6000** (`sm_120`, 188 SM, 600 W) | `16,512/16,512` | **`+4.14%`** | **`+3.21%`** (`B2 +4.12%`) | **`+3.19%`** (`B2 +4.23%`) | **`+1.72%..+2.29%`** | **KEEP** (All cells +) |
 | **DGX Spark GB10** (`sm_121`, 48 SM, 273 GB/s) | `5,632/5,632` | `+1.54%` | `+1.66%` win | `+2.20%` stream | — | **KEEP** (Cross-arch) |
 
-All four cards pass 100% bit-exact greedy parity (`44,800 / 44,800` combined token IDs, 0 diffs) with zero regressions across every tested concurrency `c=1..64`. Queue card `000-neon-sm120-c1-decode-fusion.json` is ready to mark **COMPLETE** and promote via Release Bot.
+All four cards pass 100% bit-exact greedy parity (`44,800 / 44,800` combined token IDs, 0 diffs) with zero regressions across every tested concurrency `c=1..64`. Internal run card is ready to mark **COMPLETE** and promote via Release Bot.
 
 ## 4. Reproduction
 

@@ -96,7 +96,7 @@ Every leg launched a fresh Basalt server process with identical pre-populated `-
 
 - **`>= +5%` Breakthrough?** **No** on the pooled `max(A1, A2)` bar (`plain c=8` `+4.54%` vs `mean(A)` / `+3.64%` vs `max(A1, A2)`; `plain c=1` `+3.66%` / `+3.62%`; `df2 c=1` `+3.54%` / `+2.42%`; `df2 c=8` `+2.72%` / `+2.12%`). Only the single `plain c=8 code` cell touches `+5.10%` vs `mean(A)` (`+4.96%` vs `max(A1, A2)`).
 - **New RTX 5090 Card Champion?** **No.** Standalone `1e0c6ed9` cleanly isolates the reclaimed A112 `sh_read + nat_xq` pillar (`-160` launches/window, `-0.108 ms/tok` plain `c=1`, `-0.124 ms/win` DF2 `c=1`, strictly positive across `c=1..32`), confirming it accounts for nearly all of `plain c=1` speedup (`-0.108` vs Strike #1's `-0.111 ms/tok`). However, the current RTX 5090 champions remain **Strike #1 (`62efa29d`, internal run)** for `c=1..8` (`plain c=1` `+3.91%`, `plain c=8` `+5.54%` via Pillar 1 + `k_mid<8>` + async PLE + fused DF2 commit+draft) and **Strike #2 (`9fcf99f2`, internal run)** for `c=16..64` (`c=32` DF2 `+8.10%`, `c=64` DF2 E2E `+18.39%` / pure decode `+110.3%`).
-- **Queue Routing:** Queue card `001-neon-a112-reclaim-resident-shread-natxq.json` remains `status=queued` for flagship RTX PRO 6000 (`RTX PRO 6000 box`, 188 SMs, 600 W) Tier-3 verification.
+- **Queue Routing:** Internal run card remains `status=queued` for flagship RTX PRO 6000 (`RTX PRO 6000 box`, 188 SMs, 600 W) Tier-3 verification.
 
 ## 5. Reproduction
 

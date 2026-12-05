@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity of B = bc37bcf3 (Optbot #163, #849
+"""Internal run (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity of B = bc37bcf3 (internal run, #849
 GDN solo/batch out-proj fix + #1333/#1328/test updates) vs A = RC1 4e74c440, identical toolchain, identical flags,
 spec_0 and spec_8 DFlash2, c=1/2/4/8 (internal run session drivers, --deterministic-parity card harness).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -79,7 +79,7 @@ def main() -> int:
         overall = overall and ok
     s8s0 = {arm: {"exact": flat(arm, "spec8") == flat(arm, "spec0"), "diff": P.first_diff(flat(arm, "spec8"), flat(arm, "spec0")),
                   "per_c": {c: ids[arm]["spec8"][c] == ids[arm]["spec0"][c] for c in CS}} for arm in arms}
-    summary = {"schema": "optbot163-parity/1", "reference_arm": ref, "candidate_arm": cand, "overall_pass": overall,
+    summary = {"schema": "run-parity/1", "reference_arm": ref, "candidate_arm": cand, "overall_pass": overall,
                "tokens_per_arm_mode": N_EXPECT, "checks": checks, "spec8_vs_spec0": s8s0,
                "repeat_ok": {arm: {m: meta[arm][m]["repeat_ok"] for m in modes} for arm in arms}, "engine_meta": meta}
     (out_root / "parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

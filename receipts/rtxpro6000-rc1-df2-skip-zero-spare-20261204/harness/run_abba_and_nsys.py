@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (optbot114): Cold OFF/ON/ON/OFF ABBA (c=1,8,16,32,64 at 8K) + separate c=64 nsys trace.
+"""Internal run (internal run): Cold OFF/ON/ON/OFF ABBA (c=1,8,16,32,64 at 8K) + separate c=64 nsys trace.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from collections import defaultdict
@@ -16,7 +16,7 @@ import subprocess
 import threading
 import time
 
-ROOT = Path("/scratch/work/optbot114-df2-skip-zero-spare")
+ROOT = Path("/scratch/work/run-df2-skip-zero-spare")
 ABBA_OUT = ROOT / "abba"
 NSYS_OUT = ROOT / "nsys"
 NSYS = "/opt/nvidia/nsight-systems/2025.5.2/bin/nsys"
@@ -25,7 +25,7 @@ CAND = "/scratch/cas/a3a236670e47c6bfd4991a27a29e6f045b01cd3cf9b98a21b4cc1fc75e9
 CAND_SHA = "a3a236670e47c6bfd4991a27a29e6f045b01cd3cf9b98a21b4cc1fc75e98dc85"
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/run/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = Path("/scratch/work/lane1-pro6000/fixtures")
 
 ENV = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES="0")

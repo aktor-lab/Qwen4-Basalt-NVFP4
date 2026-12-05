@@ -5,7 +5,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 Companion to the PRO 6000 profile (internal run, `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
 
 
-**Internal run** · worker `rtx5090-5090-rc1-high-conc-profile` · `lease_epoch=30` · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
+**Internal run** · · · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 **Host / GPU:** `RTX 5090 box` (`forge`): NVIDIA GeForce RTX 5090 (170 SMs, 32,607 MiB, 1,792 GB/s). The power limit was 450 W on every cell. Driver 610.43.02 / CUDA 13.3.
 **Binary:** RC1 `4e74c440`, verified on arrival as SHA-256 `72cc3331…0c4a` (the internal run staged copy, not rebuilt). **Model:** `<models>/Qwen4-35B-A3B-NVFP4.basalt` with profile `qwen4exp-40x256.prof`. **Drafter:** `<models>/RadixArk--Qwen4-35B-A3B-Dflash2` (external NVFP4 DFlash2).
 **Flags (all cells):** `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 64 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0`. DFlash2 cells add `--spec 8 --dflash2 <dir>`; plain cells use `--spec 0`. 8K cells use `--max-context 12288` (elastic KV backs only the cells in use) and 2K cells use `4096`.
@@ -282,14 +282,14 @@ The large SwiGLU "duration" at T≥20 (2.8–4.5 ms per window) is a PDL pre-lau
 | 15 | `bf16_f32_mmvf_multi_kernel` | HC/router | 0.7 | 1780 | 12.9 | 1x8x1 × 256x1x1 | 78 | 0 |
 
 
-## B.5 Optbot #97 gating metrics (requested addendum)
+## B.5 internal run gating metrics (requested addendum)
 
-1. **`resident_plan_kernel` (Ticket #1 / `000-optbot113`).**
+1. **`resident_plan_kernel` (Ticket #1 / `000-run`).**
    - DF2 8K: c=16 is 44.9 ms per 3.03 s (3,320 calls × 13.5 µs = **0.54 ms per window, 1.5% of the traced cycle**). c=32 is 43.3 ms (13.65 µs per call, 0.55 ms per window, **1.4%**).
    - c=64 at 2K: DF2 0.38 ms per window (1.0%, only 4.9% exclusive). Plain 43.0 ms per 3 s (13.3 µs, 0.53 ms per window, **1.4%**).
    - c=64 at 8K: **not launched**. The partial-residency doorbell path replaces it.
    - **Ceiling for Ticket #1 on 5090: ≤1.5% of the window.** It is valid as a cleanup, not as a throughput lever.
-2. **Exposed DF2 commit/draft (Ticket #2 / `000-optbot114`).**
+2. **Exposed DF2 commit/draft (Ticket #2 / `000-run`).**
    - DF2-only kernel time per window: c=16 5.2 ms (wgemm 2.61 + norm_pack 0.68 + gdn_commit 1.73 + FP4 0.21); c=32 8.1 ms; c=64 2K 0.6 ms.
    - **Exposed** (exclusive) DF2 time at c=32 is only **~0.7 ms per window (1.9%)**, mostly `gdn_commit_layers_seg`: wgemm is 1% exclusive and norm_pack 0%.
    - Verify rows / dl / drafts offered / kept per window:
@@ -297,14 +297,14 @@ The large SwiGLU "duration" at T≥20 (2.8–4.5 ms per window) is a PDL pre-lau
      - c=32: 62.8 / 1.78 / 31.7 / 55.3
      - c=64 at 2K: 64.0 / **1.00** / **0.006** / 64.0
      - c=64 at 8K: 63.9 / 1.04 / 3.4 / 63.1
-   - Zero spare rows at c=64 is confirmed, yet DF2 vs plain at 2K c=64 is only −0.6% E2E. **On 5090 the DF2 penalty at c=8..32 comes from verifying ~63 target rows, not from exposed drafter work.** Card `006` handles that and complements `optbot114`.
+   - Zero spare rows at c=64 is confirmed, yet DF2 vs plain at 2K c=64 is only −0.6% E2E. **On 5090 the DF2 penalty at c=8..32 comes from verifying ~63 target rows, not from exposed drafter work.** Internal run card handles that and complements internal run.
 3. **`native_{gu,down}_stream_kernel` DRAM/L2/TMA counters: not collectable** (`ERR_NVGPUCTRPERM`, see B.6). What nsys and SASS show:
    - GU stream takes 98–138 µs per launch at 63–64 rows: 170 CTAs × 256 threads, 244 registers, 46,080 B dynamic SMEM, 1 CTA per SM. Down stream takes 62–86 µs: 340 × 256, 115 registers, 23,040 B, 2 CTAs per SM.
    - Uniform top-8 routing at T=64 (~222 unique experts × 1.18 MB GU) would need more than the 1.79 TB/s peak in 138 µs. So real routing is correlated: fewer unique experts, and the kernel is likely near the DRAM roof at c≥16.
    - Both kernels are only 7–53% exclusive. **No group histogram is emitted** by the RC1 engine log, so Ticket #4 still needs the counters (PRO 6000 `ncu` also failed under sudo, see A.4).
 4. **Graph instantiation, eviction and sync under memory pressure (c=32/64).**
    - `cudaGraphInstantiate` per 3 s: DF2 c=8 **63** (15.4 ms; 62 `cudaGraphExecDestroy`), c=16 46 (28.7 ms), c=32 15 (2.6 ms), c=64 8K 0, 2K c=64 1. Plain: 0 at every c. This is **drafter graph-cache churn** (8-entry cache).
-   - Target batch graphs are captured once per exact row width ("captured the batch window for N rows"), and **no target-graph evictions occurred** in any leg. The `optbot100` cross-mode eviction defect was not triggered at these shapes.
+   - Target batch graphs are captured once per exact row width ("captured the batch window for N rows"), and **no target-graph evictions occurred** in any leg. The internal run cross-mode eviction defect was not triggered at these shapes.
    - Under the 8K c=64 memory pressure the verifier flipped **6 times** between the doorbell and zero-doorbell graphs per leg.
    - `cudaStreamSynchronize` per 3 s: 2,815 (DF2 c=32, max 31.7 ms), 1,914 (DF2 c=64 8K), 5,040 (DF2 2K c=64), 5,282 (plain 2K c=64).
    - GPU idle gaps ≥100 µs: 159 ms (5.3%) at DF2 c=32, 284 ms (9.5%) at DF2 2K c=64, 262 ms (8.7%) at plain 2K c=64.

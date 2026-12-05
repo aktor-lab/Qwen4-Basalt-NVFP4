@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`, 82 SMs): Optbot #163 RC1 main `9c51e137` cherry-picks `bc37bcf3` vs RC1 `4e74c440` (internal run)
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`, 82 SMs): Internal run RC1 main `9c51e137` cherry-picks `bc37bcf3` vs RC1 `4e74c440` (internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -27,14 +27,14 @@
 
 | | |
 |---|---|
-| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, `basalt-sm120`, internal run, lease epoch 24 |
+| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, internal run, internal run |
 | Candidate (B) | `private lab engine` `rebase/qwen4-rc1-main-9c51e137-fixes` @ `bc37bcf38ce8a475da4291585d6e05addabc9920`. The 4 cherry-picks are 862f7bb8 #1328, 28fe5118 tests, a7652f32 #1333 and bc37bcf3 #849. |
 | Parent (A) | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` |
 | Binaries | A CAS `12cf30bea8f5475a274620b7566246800ee7779d9973583aef331beae38a2b1a`, B CAS `442f14f59fb6a41223865f48a5b2dbe3060fec29d7f8da810a0a2446dec30b22` |
 | Toolchain | Both arms were rebuilt here with the same script (`harness/build-f4d78c.sh`): overlay CUDA 13.4.92 `nvcc` + `g++-15` 15.3.0, `BASALT_MODELS=qwen4exp`, `BUILD_TESTING=ON`, CCD1 `taskset 6-11,18-23`, `-j6`. The existing CAS parent `72cc3331` was not reused because its CAS manifest has no toolchain block (it was a RTX PRO 6000 box Docker build). |
 | Common `--exp` | `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (the sm_120 harness of internal runs) |
 | Server | `--kv int8 --ple-io direct --resident-experts --expert-cache 10240 --max-running 8 --prompt-cache 0 --answer-room 0 --suffix-draft 0 --deterministic-parity`, plus `--spec 8 --dflash2 <dir>` or `--spec 0`. A fresh server per leg, launched from that arm's own source tree. |
-| Guard | `gpu_run.py run` → `desktop-gpu`. Job 1 `optbot163-sm120` (CTest + `--slots`, 1,141 s). Job 2 `optbot163-sm120-r2` (parity + ABBA, 841 s). Peak VRAM 24.9 GiB. All 16 legs rc=0 and valid. |
+| Guard | `gpu_run.py run` → `desktop-gpu`. Job 1 `run-sm120` (CTest + `--slots`, 1,141 s). Job 2 `run-sm120-r2` (parity + ABBA, 841 s). Peak VRAM 24.9 GiB. All 16 legs rc=0 and valid. |
 | Prefill | Not benchmarked (owner priority) |
 
 The job-1 parity and ABBA phases did not run because `wait_gpu_idle` counted the desktop Brave and Orca `--type=gpu-process` clients as compute apps. Job 2 ignores only those Chromium/Electron GPU-process clients (`harness/gpu_idle.py`) and reran parity + ABBA from scratch.

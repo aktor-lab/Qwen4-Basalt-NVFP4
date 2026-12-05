@@ -32,11 +32,11 @@ Each leg is one fresh `basalt --serve` (stdin wire) running `--kv int8 --max-con
 | **new default** vs new `--drafter dflash2-nvfp4` | **11/11** | 3,840 | **bit-exact** |
 | **new default** vs new `--spec 0` | **11/11** | 3,840 | **bit-exact** |
 
-`fast_gate.py` result: `out/fast_gate-88001f.json`, status PASS, `spec_0` and `spec_8` each 3,840 matched tokens. GPU job `parity` (gpu_run, lease epoch 45) COMPLETED in 62 s.
+`fast_gate.py` result: `out/fast_gate-88001f.json`, status PASS, `spec_0` and `spec_8` each 3,840 matched tokens. GPU job `parity` (gpu_run) COMPLETED in 62 s.
 
 ## Step 2: official `community-1` preset, cold matched ABBA, bundled pack `85d2c860`
 
-The command for each leg is `basalt-bench --community --model PACK --submitter …`. The preset fixes the engine args to `--gpu 0 --max-context 66661 --kv int8`, with no drafter flags, and each binary drives its own sibling `basalt`. Every decode set and every prefill ran in a fresh engine process. Order: A1 → B1 → B2 → A2. GPU job `community1-abba` (`--profile qualify`, lease epoch 45) COMPLETED in 253 s.
+The command for each leg is `basalt-bench --community --model PACK --submitter …`. The preset fixes the engine args to `--gpu 0 --max-context 66661 --kv int8`, with no drafter flags, and each binary drives its own sibling `basalt`. Every decode set and every prefill ran in a fresh engine process. Order: A1 → B1 → B2 → A2. GPU job `community1-abba` (`--profile qualify`) COMPLETED in 253 s.
 
 | leg | engine | overall tok/s | conv | struct | prose | accept conv/struct/prose % | dl conv/struct/prose | pp16K | pp64K |
 |---|---|---:|---:|---:|---:|---|---|---:|---:|

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a):
+Internal run (card 003-run-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a):
 exact greedy token-ID parity of CR-1 59d80849 per-lever arms vs A_base on the same binary, spec_0 and spec_8 DFlash2.
 Zero builds on RTX 5090 box: pre-built CAS binaries (RTX PRO 4500 box CCD1, nvidia/cuda:13.0.2-devel-ubuntu24.04).
   A   = cand 59d80849 + EXP + dense_tc_one_splitk=0,gates_wide_grid=0   (reference)

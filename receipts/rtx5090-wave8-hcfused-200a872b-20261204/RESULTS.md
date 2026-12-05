@@ -11,7 +11,7 @@ Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 | Candidate | `lane1/dflash2-wave8-hcfused-a3b` at `200a872b5d77788e0c572282785b3673910e8c68` |
 | Direct parent | `aa57fa5036611b13edc4e8779e77af8eaabcc7a8` |
 
-The candidate instantiates the persistent TMA and `mma.f16` HC fused kernel for the Qwen4-35B-A3B shape. This trial was assigned to `RTX 5090 box` (RTX 5090 32 GB, `sm_120`) under lease epoch 28. GPU preflight read a 450 W power limit.
+The candidate instantiates the persistent TMA and `mma.f16` HC fused kernel for the Qwen4-35B-A3B shape. This trial was assigned to `RTX 5090 box` (RTX 5090 32 GB, `sm_120`). GPU preflight read a 450 W power limit.
 
 The RTX PRO 6000 box CPU build used CUDA 13.0.88, `sm_120a`, `BASALT_MODELS=qwen4exp`, a four-job build, and the shared `/scratch/ccache`. The two exact revisions were absent from the valid CAS entries at intake. The source bundle verified the direct-parent relation.
 

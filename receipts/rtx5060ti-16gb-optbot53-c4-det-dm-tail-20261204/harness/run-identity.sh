@@ -1,7 +1,7 @@
 #!/bin/bash
-# Internal run optbot53. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
+# Internal run internal run. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/runs/basalt-16gb-optbot53
+cd <work>/runs/basalt-16gb-run
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
 script=$1; tag=$2
@@ -11,7 +11,7 @@ start=$(avail)
 test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 nvidia-smi -i 1 --query-compute-apps=pid,used_memory --format=csv > "logs/$tag.vault.before"
-name="brain0-optbot53-$tag"
+name="brain0-run-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

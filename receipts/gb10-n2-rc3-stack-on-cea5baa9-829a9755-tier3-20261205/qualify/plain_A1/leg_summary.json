@@ -1,0 +1,171 @@
+{
+  "leg": "plain_A1",
+  "serve_src": "<work>/qwen4-work/run/srcA",
+  "side": "A",
+  "commit": "cea5baa9",
+  "mode": "plain",
+  "launch_extra": [
+    "--max-running",
+    "32",
+    "--spec",
+    "0"
+  ],
+  "binary_sha256": "20a08797a7840c78b87c418b8f7e64df181a06d2df8a9270b0e203fd7cb1dc47",
+  "rc": 0,
+  "ready_s": 0.02,
+  "min_memavail_mib": 66766.6,
+  "telemetry": {
+    "drafter_lines": [
+      "12-05 07:58:37 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 07:58:43 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+      "12-05 08:01:43 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 08:01:49 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+      "12-05 08:04:47 basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+      "12-05 08:04:52 basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)"
+    ],
+    "timed_rows_parsed": 732,
+    "timed_rows_expected": 732,
+    "by_cell": {
+      "prose_c1": {
+        "count": 3,
+        "mean_engine_tps": 71.133,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 1.967
+      },
+      "prose_c4": {
+        "count": 12,
+        "mean_engine_tps": 32.458,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 6.733
+      },
+      "prose_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.863,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 13.683
+      },
+      "prose_c16": {
+        "count": 48,
+        "mean_engine_tps": 12.262,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 28.621
+      },
+      "prose_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.85,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 57.617
+      },
+      "code_c1": {
+        "count": 3,
+        "mean_engine_tps": 71.333,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 1.9
+      },
+      "code_c4": {
+        "count": 12,
+        "mean_engine_tps": 33.733,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 7.225
+      },
+      "code_c8": {
+        "count": 24,
+        "mean_engine_tps": 21.337,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 14.938
+      },
+      "code_c16": {
+        "count": 48,
+        "mean_engine_tps": 12.467,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 28.663
+      },
+      "code_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.917,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 58.414
+      },
+      "conv_c1": {
+        "count": 3,
+        "mean_engine_tps": 71.333,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 1.933
+      },
+      "conv_c4": {
+        "count": 12,
+        "mean_engine_tps": 32.875,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 6.733
+      },
+      "conv_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.908,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 13.904
+      },
+      "conv_c16": {
+        "count": 48,
+        "mean_engine_tps": 12.308,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 30.623
+      },
+      "conv_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.9,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 58.653
+      },
+      "structured_c1": {
+        "count": 3,
+        "mean_engine_tps": 71.3,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 1.9
+      },
+      "structured_c4": {
+        "count": 12,
+        "mean_engine_tps": 32.65,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 6.267
+      },
+      "structured_c8": {
+        "count": 24,
+        "mean_engine_tps": 20.604,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 13.238
+      },
+      "structured_c16": {
+        "count": 48,
+        "mean_engine_tps": 12.248,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 29.956
+      },
+      "structured_c32": {
+        "count": 96,
+        "mean_engine_tps": 6.811,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_ttft_s": 59.644
+      }
+    }
+  }
+}

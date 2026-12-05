@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run (card 003-run-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Single-binary per-lever cold ABBA (CR-1 59d80849 CAS), fresh server per leg, order A->B1->B2->B12->B12->B2->B1->A per mode
 (internal run order), 8K int8, decode + concurrency only (c=1,4,8), workloads prose,code,conv,structured, --spec 8 DFlash2 and --spec 0.
 Adapted from the internal run driver. Zero builds on RTX 5090 box. No sudo, stock clocks, power limit read-only.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (optbot114): 8K exact greedy parity (c=1,4,8,16,32,64) and c=64->c=1 decongestion + BSTOP + slot reuse.
+"""Internal run (internal run): 8K exact greedy parity (c=1,4,8,16,32,64) and c=64->c=1 decongestion + BSTOP + slot reuse.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import hashlib
@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/optbot114-df2-skip-zero-spare")
+ROOT = Path("/scratch/work/run-df2-skip-zero-spare")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -19,7 +19,7 @@ CAND = "/scratch/cas/a3a236670e47c6bfd4991a27a29e6f045b01cd3cf9b98a21b4cc1fc75e9
 CAND_SHA = "a3a236670e47c6bfd4991a27a29e6f045b01cd3cf9b98a21b4cc1fc75e98dc85"
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/run/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = Path("/scratch/work/lane1-pro6000/fixtures")
 
 ENV = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES="0")

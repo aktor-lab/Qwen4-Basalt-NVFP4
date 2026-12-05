@@ -5,14 +5,14 @@
 #                  Jesus Gulfo (jesdga) for the jesdga/Qwen4-35B-A3B-Basalt packs
 #
 # Pack handling (Unified RC2 d3ddafb4 on 32gb-5090/32gb-pro4500/96gb; 16gb pinned to 6278d542,
-# which has no dflash2 auto-default; GB10 stays on cea5baa9):
+# which has no dflash2 auto-default; GB10 on 8554b537):
 #   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2;
 #     d3ddafb4 auto-selects the pack's dflash2-nvfp4 section (bit-exact with the external drafter).
 #     16gb (6278d542) has no auto-default: --mode dflash2 requires --dflash2 <dir> (or QWEN4_DFLASH2).
 #   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
 #     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
 #     next to the pack / in the HF cache when --dflash2 is not given.
-#   - spark (cea5baa9): the GB10 recipe runs the legacy pack + --dflash2 <dir>. cea5baa9 does carry
+#   - spark (8554b537): the GB10 recipe runs the legacy pack + --dflash2 <dir>. 8554b537 does carry
 #     the auto-default, but this launcher always passes the external drafter on spark.
 #
 # PLE I/O (--ple-io auto, default): discrete sm_120 tiers use --ple-io ram when MemTotal >= 60 GiB
@@ -60,7 +60,7 @@ usage() {
     cat <<'EOF'
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
-Tiers (32gb-5090/32gb-pro4500/96gb: Unified RC2 d3ddafb4; 16gb: 6278d542, no DFlash2 auto-default; spark: cea5baa9):
+Tiers (32gb-5090/32gb-pro4500/96gb: Unified RC2 d3ddafb4; 16gb: 6278d542, no DFlash2 auto-default; spark: 8554b537):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: 6278d542 has no auto-default; 85d2c8607e + 6278d542 + RadixArk drafter, stock clocks, 8K prompts, prose/code/conv/structured decode: c=1 104.8/105.9/103.8/123.6, c=4 154.4/152.7/152.5/165.7, c=8 195.1/183.4/190.3/203.1 tok/s)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; d3ddafb4 community-1: 877.4 tok/s default flags / 901.5 decode-only vs main 791.3 / 789.2)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
@@ -260,7 +260,7 @@ fi
 # auto-selects dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
 # 16gb is pinned to 6278d542, which has no auto-default: there a bundled pack with no drafter flag
 # would start the pack's BF16 block drafter instead, so --mode dflash2 needs --dflash2 <dir>.
-# spark (cea5baa9) keeps the GB10 recipe: legacy pack + external --dflash2 directory.
+# spark (8554b537) keeps the GB10 recipe: legacy pack + external --dflash2 directory.
 AUTO_DF2_TIER=1
 case "$TIER" in
     16gb|spark) AUTO_DF2_TIER=0 ;;
@@ -501,7 +501,7 @@ case "$MODE" in
                 ARGS+=(--exp "df2_max_t=8,df2_solo_policy=0,q80p_2048=1")
                 ;;
             spark)
-                # GB10 #1263 rebase champion (cea5baa9):
+                # GB10 #1263 rebase champion (flags unchanged from cea5baa9; pinned 8554b537):
                 #   Balanced default (c=1..8): --exp q80p_2048=1 (97.51 c=1, 90.95 c=4, 102.86 c=8)
                 #   Solo c=1 peak (100.77 tok/s): --exp q80p_2048=1,a3b_down_stream_min=1000000
                 if (( MAX_RUNNING == 1 )); then

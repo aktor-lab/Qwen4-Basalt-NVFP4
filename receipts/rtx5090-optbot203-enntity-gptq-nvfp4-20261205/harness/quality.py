@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (Optbot #203) paired quality gate: Enntity GPTQ NVFP4 .basalt packs vs the current RTX 5090 box Basalt pack.
+"""Internal run (internal run) paired quality gate: Enntity GPTQ NVFP4 .basalt packs vs the current RTX 5090 box Basalt pack.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 No BF16 reference exists on RTX 5090 box, so this is a *paired* gate (docs/precision/quality-suite.md "Paired A/B mode"):

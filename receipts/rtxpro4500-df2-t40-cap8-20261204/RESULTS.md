@@ -6,7 +6,7 @@
 
 ## Setup (zero-compile)
 
-- Host `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB, lease_epoch 7. Each job was wrapped in `desktop-gpu --timeout`. Everything ran under `<WORK_DIR>/qwen4-basalt/df2t40cap8`.
+- Host `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB. Each job was wrapped in `desktop-gpu --timeout`. Everything ran under `<WORK_DIR>/qwen4-basalt/df2t40cap8`.
 - Binary: `6fea45931921c69e71ea48935dcafc3044f28420` (Wave-8 + main 9de6226b champion, internal run-verified). SHA-256 `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05`. Both `6fea459319` and the card's `40b560297b` read `df2_c4_cap` / `df2_c8_cap` (`qfn_serve.cpp:47-48`, `QfnSession::round_rows`).
 - Runtime env: `env.sh` (`LD_LIBRARY_PATH=<WORK_DIR>/qwen4-basalt/overlay/lib64`, `CUDA_VISIBLE_DEVICES=0`).
 - Common flags: `--kv int8 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --spec 8 --drafter dflash2`. A (baseline) exp is `a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8,df2_solo_policy=0`. B (candidate) exp is `a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8,df2_solo_policy=0`.

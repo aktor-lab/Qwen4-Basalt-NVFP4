@@ -8,7 +8,7 @@ default DF2 path loses **-7.68 % on conv c=1** (A1->A2 drift 0.52 %). The cause 
 different, exact greedy continuation of that prompt. A kernel-only `--spec 0` ABBA is flat on prose, conv and
 structured at c=1 (within ±0.8 %).
 
-- Host RTX PRO 4500 box (RTX PRO 4500 Blackwell, 82 SMs, `sm_120a`, driver 620.73.04, kernel 7.3.6-5-rtxpro4500), lease epoch 26.
+- Host RTX PRO 4500 box (RTX PRO 4500 Blackwell, 82 SMs, `sm_120a`, driver 620.73.04, kernel 7.3.6-5-rtxpro4500).
 - Candidate: `private lab engine` `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9` (fix `d72817f5` + auto-DF2 default
   `801d80df`/`cea5baa9`). Parent: RC2 `6278d542`. Zero source/kernel edits.
 - Pack `Qwen4-35B-A3B-NVFP4.basalt` (sha256 `3e69f13e…`), external DFlash 2 drafter dir `qwen4-basalt/dflash2`.

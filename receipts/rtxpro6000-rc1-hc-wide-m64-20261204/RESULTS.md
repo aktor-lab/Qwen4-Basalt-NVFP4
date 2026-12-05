@@ -47,7 +47,7 @@ The dominant steady-state plain-decode graph used 648 → 81 HC nodes per replay
 
 ## Reproduction
 
-- Hardware was RTX PRO 6000 box RTX PRO 6000 Blackwell 96 GB, sm_120a, driver 580.178.04, stock 600 W. The experiment used lease epoch 13 with CUDA_DEVICE_ORDER=PCI_BUS_ID and CUDA_VISIBLE_DEVICES=0.
+- Hardware was RTX PRO 6000 box RTX PRO 6000 Blackwell 96 GB, sm_120a, driver 580.178.04, stock 600 W. The experiment used with CUDA_DEVICE_ORDER=PCI_BUS_ID and CUDA_VISIBLE_DEVICES=0.
 - Baseline 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc used CAS SHA-256 72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a. Candidate 44149cfdf3a7714c7334d9c3f154d2239ddce0d8 used CAS SHA-256 10fbb3c4e2f0eedd1e8b70cff2990323dee6c48af06312b9009117d8e34285af and was built on RTX PRO 6000 box with CUDA 13.0.88 and GCC 13.3.0.
 - The official #1263 pack SHA-256 was 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625. The DFlash2 tensor SHA-256 was 50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d.
 - Two plain c=64 attempts were voided for competing CPU builds. The complete bracket was rerun during the build hold.

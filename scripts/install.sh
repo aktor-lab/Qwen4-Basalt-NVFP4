@@ -37,7 +37,7 @@ Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
                           (6278d542) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
   Fresh GB10 install   -> legacy pack 4c3f4dbf3b + external RadixArk DFlash2 (the GB10 recipe on
-                          cea5baa9 is qualified on the legacy pack + external drafter).
+                          8554b537 is qualified on the legacy pack + external drafter).
   Existing pack        -> NEVER re-downloaded. Identified by exact size (instant; --verify-pack
                           adds a cached SHA-256). A legacy 4c3f4dbf3b pack is reused with the
                           external DFlash2 dir wired via --dflash2 (bit-exact, zero 46 GB re-download).
@@ -421,7 +421,7 @@ verify_sha256() {
 }
 
 # Fresh-install pack for this pin: bundled-DF2 85d2c8607e where bundled_dflash2_pack_ok (all
-# sm_120 pins), legacy 4c3f4dbf3b otherwise (GB10 cea5baa9 recipe: legacy pack + external drafter).
+# sm_120 pins), legacy 4c3f4dbf3b otherwise (GB10 8554b537 recipe: legacy pack + external drafter).
 select_fresh_pack() {
   if [[ "$PIN_BUNDLED_OK" == "1" || -z "$LEGACY_HF_REPO" ]]; then
     FRESH_KIND="bundled"

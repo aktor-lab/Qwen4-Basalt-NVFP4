@@ -1,4 +1,4 @@
-"""optbot113 exact greedy token-ID parity on DGX Spark #1 GB10: candidate 849ba39e (O(n) resident planner) vs RC1 4e74c440.
+"""Internal run exact greedy token-ID parity on DGX Spark #1 GB10: candidate 849ba39e (O(n) resident planner) vs RC1 4e74c440.
 
 Engine-direct stdin protocol (--serve --max-running 64), card flags, fixed full residency (--expert-cache 10240 = 40x256,
 the zero-doorbell graph that runs resident_plan_kernel). One engine process per (binary, arm); inside it the together runs

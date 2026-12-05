@@ -3,7 +3,7 @@
 set -u
 I="$HOME/qwen4-work/run"; PY="$HOME/.venvs/sgbench/bin/python"
 cd "$I" || exit 2
-[[ -f $I/cal-cache.json ]] || cp "$HOME/qwen4/db228/cal-cache.json" "$I/cal-cache.json"
+[[ -f $I/cal-cache.json ]] || cp "<lab>/db228/cal-cache.json" "$I/cal-cache.json"
 nvidia-smi -q -d CLOCK,POWER > "$I/sysstate/stock-clocks-start.txt" 2>&1
 echo "$(date -Is) parity spec0"; "$PY" "$I/h/parity242.py" spec0 || { echo "PARITY FAIL spec0"; exit 10; }
 echo "$(date -Is) parity spec8"; "$PY" "$I/h/parity242.py" spec8 || { echo "PARITY FAIL spec8"; exit 11; }

@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): optbot53 A3B c=4 determinism & device-planned MoE tail (`9876d94a`)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): Internal run A3B c=4 determinism & device-planned MoE tail (`9876d94a`)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 
 ## Candidate & Provenance
 
-- **Item:** #56 (internal run card), `lease_epoch=4`
+- **Item:** #56 (internal run card)
 - **Repository / Branch / Commit:** `private lab engine` `fix/qwen4-1263-16gb-batch-c4-determinism` `9876d94a979bcdd6813e82a9be7c7c91a5a21712` (parent `e5a59abf41122a5f2e0b39e573872def449dec1e`)
 - **Verified digests (`binaries.sha256`):**
   - `basalt`: `9faee67219811a376684c8c1377f00f1d93dd5bab74aed274601930fd3651eea`
@@ -55,7 +55,7 @@ Per the fail-closed rule ("Stop immediately on any parity failure"), `batch_s0_d
 ## Guardrails
 
 - **3 container launches on GPU 0 only:** 1 for Arm A and 2 for Arm B S128. GPU 1 (Vault) compute-app list was identical before and after every launch (`vault_changed_launches = 0`), and no container saw `/dev/nvidia1`.
-- **Root disk on `RTX 5060 Ti box`:** minimum free space across 131 samples was `16,465,846,272` bytes (above the `16,000,000,000` byte floor). All runs and logs stayed on `tank/home` (`<work>/runs/basalt-16gb-optbot53/`).
+- **Root disk on `RTX 5060 Ti box`:** minimum free space across 131 samples was `16,465,846,272` bytes (above the `16,000,000,000` byte floor). All runs and logs stayed on `tank/home` (`<work>/runs/basalt-16gb-run/`).
 - **GPU 0 at close-out:** idle at `2 MiB` VRAM used, `15,849 MiB` free, `7.52 W`, zero containers running.
 
 ## Files

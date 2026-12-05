@@ -118,9 +118,9 @@ Captured via NVIDIA Nsight Systems `2025.5.2.266` with `--trace=cuda,nvtx --cuda
 | **`df2_c64`** | 142 | 125.24 ms | **882.0 us** | 3,104 | 94 / 168.05 ms / 1,016.7 us |
 | **`plain_c64`** | 122 | 135.41 ms | **1,109.9 us** | 3,070 | 119 / 263.52 ms / 522.6 us |
 
-**Optbot #97 Static Audit Cross-Check:**
+**Internal run Static Audit Cross-Check:**
 - `resident_plan_kernel` (1-CTA planner) is only **1.2% of GPU time** (`11.8 us` at `c=64`), NOT the top bottleneck — good thing we profiled first!
-- `hc_fused_kernel<8, 0>` tiling (flagged by Optbot #97 as "2/4/8/16 read launches per layer") turned out to be the **#1 bottleneck on the entire GPU (25.3%)**.
+- `hc_fused_kernel<8, 0>` tiling (flagged by internal run as "2/4/8/16 read launches per layer") turned out to be the **#1 bottleneck on the entire GPU (25.3%)**.
 - `qsa` (`attn_chunk_v2` 2.9% + `block_scores_seg_kernel` 1.7%) is only **4.9% total** at 8K `c=64`.
 
 ---

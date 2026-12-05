@@ -93,7 +93,7 @@ At `c=8` plain (`T=8`, 100% all-resident `10,240/10,240` experts), **both Pillar
 
 - **Breakthrough bar (`>= +5%` clean win):** **CROSSED on `c=8` plain (`+5.54%` vs `mean(A)` / `+5.42%` vs `max(A1, A2)`, `1,100.26 -> 1,161.22 tok/s`, both workloads `>= +5.38%` vs `maxA`)**, complementing the PRO 4500 `+5.63%` `df2 c=1 structured` win.
 - **Single-stream `c=1`:** Clean, zero-regression wins on both `plain c=1` (`+3.91%`, `334.27 -> 347.34 tok/s`, `-0.111 ms/tok`) and `df2 c=1` (`+3.30%` window rate `-0.156 ms/win`, `+3.10%` engine decode `573.12 -> 590.89 tok/s`, `+2.67%` HTTP decode `588.13 -> 603.84 tok/s`), with `df2 c=1` partially damped by the `450 W` TDP clock droop (`-1.32%` active SM clock).
-- **Flagship projection to RTX PRO 6000 (188 SMs, 600 W):** With `600 W` TDP headroom (avoiding the `450 W` clock droop) and 188 SMs (`>= 160 SM` activating Pillar 3 `k_mid<8>`), PRO 6000 should realize the full `~+4.5% to +6%` on `df2 c=1` and `>= +5%` on `c=8` plain. Queue card `000-neon-sm120-c1-decode-fusion.json` remains `queued` for PRO 6000 Tier-3 ABBA.
+- **Flagship projection to RTX PRO 6000 (188 SMs, 600 W):** With `600 W` TDP headroom (avoiding the `450 W` clock droop) and 188 SMs (`>= 160 SM` activating Pillar 3 `k_mid<8>`), PRO 6000 should realize the full `~+4.5% to +6%` on `df2 c=1` and `>= +5%` on `c=8` plain. Internal run card remains `queued` for PRO 6000 Tier-3 ABBA.
 
 ## 4. Reproduction
 

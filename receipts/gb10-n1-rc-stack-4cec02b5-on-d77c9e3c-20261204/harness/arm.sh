@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # arm.sh <name> <A|B> <df2|plain>: A = d77c9e3c4a (RC1 slot-0 fix), B = stacked RC 817913cb (4cec02b5 on d77c9e3c). Under guard.py (memguard 2.5 GiB / 4 s / 1.0 GiB hard).
 set -u
-R=$HOME/qwen4/rc187; W=$HOME/qwen4/build/rc187
+R=<lab>/rc187; W=<lab>/build/rc187
 DF=$HOME/qwen4-work/models/RadixArk--Qwen4-35B-A3B-Dflash2
 name=$1; which=$2; mode=$3
 . $W/cas_env

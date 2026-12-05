@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (Optbot #203 T1, DGX Spark #2 sm_121a): exact greedy token-ID parity for the zero-code graduated
+"""Internal run (internal run T1, DGX Spark #2 sm_121a): exact greedy token-ID parity for the zero-code graduated
 DFlash2 ladder on ONE 4e74c440 CAS binary. Arms differ only in --exp:
   A  : df2_busy_slots=8,df2_busy_window=1 (GB10 default)
   B1 : df2_busy_slots=8,df2_busy_window=3

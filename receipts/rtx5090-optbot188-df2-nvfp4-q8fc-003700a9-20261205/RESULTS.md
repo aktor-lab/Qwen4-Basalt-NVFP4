@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Summary
 
-- **Verdict:** **CONDITIONAL (Opt-in VRAM / low-BW knob; REJECT for default / `basalt-sm120` 32–96 GB 1,792 GB/s cards; do NOT promote to RTX PRO 6000).**
+- **Verdict:** **CONDITIONAL (Opt-in VRAM / low-BW knob; REJECT for default / internal run 32–96 GB 1,792 GB/s cards; do NOT promote to RTX PRO 6000).**
   - **Correctness & Tier-0:** **100% PASS.** Host-only C++ change (`0` `.cu`/`.cuh` files touched; `4,001 / 4,001` identical CUDA kernels in `cuobjdump --dump-resource-usage` vs RC1 `4e74c440`, `0 B` SMEM delta, `0` new/increased spills, `0` register deltas; `qwen4exp_df2_nvfp4_q8_test` PASS). **100% bit-exact greedy target token-ID parity** (`4,608 / 4,608` matched tokens across `spec=0` `c=1/8` and `spec=8` `c=1/8`, plus `spec=0` oracle and cold A/A), with **100% identical deterministic draft acceptance** (`c=1` `876/2,912`, `c=8` `630/1,028` across `404` rounds).
   - **Drafter VRAM Delta:** Exact theoretical savings confirmed — DFlash2 drafter weights drop **`430.48 -> 402.36 MiB` (`-28.12 MiB`, `-6.53%`)**, reducing peak GPU VRAM by **`-33.0 MiB` mean** (`22,905 -> 22,872 MiB`, range `-26..-40 MiB`) across all matched ABBA legs.
   - **8K `int8` DFlash2 Matched Cold ABBA (`A1 -> B1 -> B2 -> A2`, identical `003700a9` binary, `c=1, 8`, prefill skipped):**
@@ -62,7 +62,7 @@ Every leg launched a fresh Basalt server process on the identical `003700a9` bin
   - Quantizing `fc` (`2048 × 10240`) and `10 × conv_a/conv_f` (`512 × 2048`) from BF16 to Q8_0 saves `28.125 MiB` of weight reads per full draft+commit cycle (`18.75 MiB` in `fc` + `9.375 MiB` across `conv_a`/`conv_f`).
   - At RTX 5090's `1,792 GB/s` memory bandwidth, reading `28.125 MiB` less saves at most **`0.0157 ms/win`** (`~0.31%` of a `5.05 ms` `c=1` verify window) — matching our measured `-0.020 ms/win` (`-0.38%` at `c=1`) and `-0.163 ms/win` (`-0.40%` at `c=8`).
   - Meanwhile, on `c=1` `structured` rep 2, Q8_0 quantization of `fc`/`conv` shifts draft acceptance by `-1 pp` / `-0.1` tokens (`dl 3.1 -> 3.0`, reproducible across `B1` and `B2` vs `A1` and `A2`), reducing pooled `c=1` `dl` by `-0.85%` (`2.925 -> 2.900`, `0.00%` A-spread). Because `-0.85% dl` outweighs `-0.38% ms/win`, net `c=1` HTTP decode regresses `-0.57%` while `c=8` stays flat (`-0.06%`).
-- **Recommendation:** Keep `--exp df2_nvfp4_q8_fc=0` (default) on 32–96 GB `1,792 GB/s` `sm_120` cards (RTX 5090, RTX PRO 6000); reject from `basalt-sm120` queue so flagship RTX PRO 6000 GPU time is not spent re-testing a non-win. Retain the default-off opt-in knob (`CONDITIONAL`) only for potential VRAM-tight `16 GB` (`448 GB/s`) or low-bandwidth `GB10` (`273 GB/s`) evaluations where `28.125 MiB` has 4–6.5× larger bandwidth leverage or buys resident expert/KV headroom.
+- **Recommendation:** Keep `--exp df2_nvfp4_q8_fc=0` (default) on 32–96 GB `1,792 GB/s` `sm_120` cards (RTX 5090, RTX PRO 6000); reject from internal run queue so flagship RTX PRO 6000 GPU time is not spent re-testing a non-win. Retain the default-off opt-in knob (`CONDITIONAL`) only for potential VRAM-tight `16 GB` (`448 GB/s`) or low-bandwidth `GB10` (`273 GB/s`) evaluations where `28.125 MiB` has 4–6.5× larger bandwidth leverage or buys resident expert/KV headroom.
 
 ## 5. Reproduction
 

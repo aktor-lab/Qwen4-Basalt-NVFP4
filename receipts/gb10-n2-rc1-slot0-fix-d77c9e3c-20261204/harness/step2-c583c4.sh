@@ -18,7 +18,7 @@ python3 "$OUT/parity-845407.py" \
   --out-dir "$OUT/parity"
 
 echo "=== Phase 2: fast_gate.py --tier 1 --quality-mode exact --parity-first ==="
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate d77c9e3c4a \
   --track basalt \
   --arch sm_121 \
@@ -100,7 +100,7 @@ PY
 BASE_C1="$(python3 -c 'import json; print(json.load(open("'"$OUT/perf_for_gate.json"'"))["base_8k_c1_tok_s"])')"
 BASE_C8="$(python3 -c 'import json; print(json.load(open("'"$OUT/perf_for_gate.json"'"))["base_8k_c8_tok_s"])')"
 
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate d77c9e3c4a \
   --track basalt \
   --arch sm_121 \

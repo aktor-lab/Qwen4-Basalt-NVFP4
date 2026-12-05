@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run Optbot #163 bc37bcf3 vs 4e74c440 two-binary arm runner (forked from internal runs) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
+"""Internal run internal run bc37bcf3 vs 4e74c440 two-binary arm runner (forked from internal runs) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 One fresh server per arm, launched from the arm's own source tree (so serve/ Python changes are exercised),
 sweeps: short = DecodeBench-matched (--contexts 128, no calibration, code+prose, c=1,2,4,8, 3 reps, 400 tok);
@@ -105,7 +105,7 @@ def main() -> int:
     ap.add_argument("--engine-label", required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=25258)
-    ap.add_argument("--nonce-seed", default="optbot163-sm120")
+    ap.add_argument("--nonce-seed", default="run-sm120")
     ap.add_argument("--arm-exp", default="")
     ap.add_argument("--spec", choices=["0", "8"], required=True)
     ap.add_argument("--sweeps", default="short,i8k")

@@ -1,4 +1,4 @@
-"""optbot143 exact greedy token-ID parity on DGX Spark #1 GB10: candidate 492674fb (DFlash2 2-bit draft head screen) vs RC1 4e74c440.
+"""Internal run exact greedy token-ID parity on DGX Spark #1 GB10: candidate 492674fb (DFlash2 2-bit draft head screen) vs RC1 4e74c440.
 
 Engine-direct stdin protocol (--serve --max-running 8), card flags, fixed full residency (--expert-cache 10240 = 40x256,
 the zero-doorbell graph that runs resident_plan_kernel). One engine process per (binary, arm); inside it the together runs

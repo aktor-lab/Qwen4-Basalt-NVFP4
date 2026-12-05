@@ -19,8 +19,8 @@ CONTEXT, NEW = int(os.environ.get('CTX', '2048')), int(os.environ.get('NEW', '25
 MODEL = '/data/models/Qwen4-35B-A3B-NVFP4.basalt'
 ENGINES = {
     'rc1': '/cas/base/basalt',    # 4e74c440 RC1 (sha256 72cc3331...)
-    'dcut0': '/cas/cand/basalt',  # 55cecfda optbot174 D-cut, --exp df2_dcut=0 (sha256 2d8560c6...)
-    'dcut1': '/cas/cand/basalt',  # 55cecfda optbot174 D-cut, --exp df2_dcut=1
+    'dcut0': '/cas/cand/basalt',  # 55cecfda internal run D-cut, --exp df2_dcut=0 (sha256 2d8560c6...)
+    'dcut1': '/cas/cand/basalt',  # 55cecfda internal run D-cut, --exp df2_dcut=1
 }
 EXP = f'a3b_down_stream_min=65,host_moe_plan={1 if PLAN == "H" else 0}'
 if MODE == 'df2':

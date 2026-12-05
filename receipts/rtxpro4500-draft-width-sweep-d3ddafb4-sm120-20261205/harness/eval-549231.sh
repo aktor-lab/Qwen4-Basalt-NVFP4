@@ -11,7 +11,7 @@ SRC=$QB/src
 BIN=<cas>/4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223/basalt
 PHASE=${1:-all}
 test -x "$BIN"; echo "BIN=$BIN"; sha256sum "$BIN"
-FG=$HOME/qwen4/tools/fast_gate.py
+FG=<lab>/tools/fast_gate.py
 cd $W
 if [[ $PHASE == all || $PHASE == parity ]]; then
   echo "=== Phase 1: exact greedy token-ID parity vs --spec 0 ==="

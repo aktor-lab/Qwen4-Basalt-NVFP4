@@ -1,10 +1,10 @@
-"""Internal run optbot29 Arms C (MTP) and D (DFlash2 t=16): cold ABBA host (A) vs device (B) MoE planner on RTX 5060 Ti box, 128 slots.
+"""Internal run internal run Arms C (MTP) and D (DFlash2 t=16): cold ABBA host (A) vs device (B) MoE planner on RTX 5060 Ti box, 128 slots.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: abbaCD.py CTX NEW [drafters] [concurrencies] [workloads]
 """
 import json, pathlib, statistics, subprocess, sys, csv
 
-ROOT = pathlib.Path('<work>/runs/basalt-16gb-optbot29')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-run')
 LOGS = ROOT / 'logs'
 ENGINE = '/cas/0f716fe2e9a0ed9a58531b50950d8a0a1f15f303dac62b9a9337ec4b2bb80a87/basalt'
 CTX, NEW = sys.argv[1], sys.argv[2]

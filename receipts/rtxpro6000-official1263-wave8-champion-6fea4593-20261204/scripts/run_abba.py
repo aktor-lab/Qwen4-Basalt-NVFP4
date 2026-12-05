@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 OUT = pathlib.Path("/scratch/work/wave8-champion-pro6000/abba")
 OUT.mkdir(parents=True, exist_ok=True)
 
-BIN_BASE = "/scratch/work/optbot52/reference-portable/basalt"
+BIN_BASE = "/scratch/work/run/reference-portable/basalt"
 BIN_CAND = "/scratch/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05/basalt"
 REPO_DIR = "/scratch/work/wave8-pro6000/src"
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"

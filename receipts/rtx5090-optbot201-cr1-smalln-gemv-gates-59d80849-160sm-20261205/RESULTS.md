@@ -2,7 +2,7 @@
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Queue card: `basalt-sm120/optbot201-cr1-smalln-gemv-gates-160sm-screen`, `tier_class: exact`, lease epoch 52.
+Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Queue card: internal run card, `tier_class: exact`.
 
 ## Verdicts
 
@@ -153,7 +153,7 @@ Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K
   - Parity adds `--deterministic-parity --eos-ids 2147483647`.
   - DF2: `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`.
   - `serve/` and `tools/` come from the candidate tree (`git archive 59d80849`).
-- **Runner:** `tools/gpu_run.py run --gpu RTX 5090 box --lease-epoch 52 --profile iterate`, three jobs:
+- **Runner:** `tools/gpu_run.py run --gpu RTX 5090 box --profile iterate`, three jobs:
   - `cr1-160sm`: Tier 1 passed, then the ABBA's first server failed. My first `serve/` export missed `tools/model_file.py`. It was fixed and no measurement was affected.
   - `cr1-160sm-r2`: parity rows reused, full ABBA. The analysis then stopped on the empty-engine-log residency parse; that was fixed and a server-log fallback added.
   - `cr1-160sm-r3-nsys`: analysis, Tier 2, nsys. After that, the nsys regexes were fixed to match nsys's `(int)` template demangling, and the summary was regenerated from the same CSVs (no extra GPU work).

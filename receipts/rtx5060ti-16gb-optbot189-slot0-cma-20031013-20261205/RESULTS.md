@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Optbot #189 RC1 slot-0 / M-RoPE / CMA-THP / fp4_fused fixes `20031013` vs `54714cdb` (internal run)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Internal run RC1 slot-0 / M-RoPE / CMA-THP / fp4_fused fixes `20031013` vs `54714cdb` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -51,7 +51,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - c=4 and c=8 were re-run as A/B/B/A2 + B/A/A/B2 behind an in-job RAM guard requiring MemAvailable ≥12 GiB, which every launch passed at 17.3–20.4 GiB.
 >   - The contaminated c=8 B/A/A/B set is excluded. Including it gives c=8 cold H0 −2.82% and warm −0.31% (`bench233-c8-all-analysis.json`).
 
-Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 5060 Ti box`, `lease_epoch=13`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
+Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 5060 Ti box`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
 
 ## Binaries and setup
 
@@ -81,7 +81,7 @@ Queue item: Internal run (P1 Optbot internal run), card internal run card (`RTX 
 - **Host-RAM telemetry (new in `run-fb7cab.sh`):**
   - Sampled every 0.6 s: `/proc/meminfo` (MemAvailable, MemFree, AnonHugePages, Mlocked, Unevictable, SwapFree) and the engine's `/proc/<pid>/status` (VmRSS, VmHWM, VmLck, VmPin, RssAnon, RssFile).
   - Captured before and after each launch: `/proc/vmstat` `thp_*`, `compact_*`, `allocstall*`, `pgmajfault`, `pswp*` and `oom_kill`.
-- **Orchestration:** every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 13 --profile iterate`:
+- **Orchestration:** every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --profile iterate`:
 
   | Job | Duration |
   |---|---:|

@@ -1,4 +1,4 @@
-# Internal run (`optbot114`): RC1 DFlash2 Zero-Spare Decode ABBA & Re-Entry Parity on RTX PRO 6000 Blackwell
+# Internal run (internal run): RC1 DFlash2 Zero-Spare Decode ABBA & Re-Entry Parity on RTX PRO 6000 Blackwell
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  

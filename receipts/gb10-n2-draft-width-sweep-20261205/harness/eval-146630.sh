@@ -11,7 +11,7 @@ PY=$HOME/qwen4-work/run/venv/bin/python
 PHASE=${1:-all}
 test -x "$BIN"; echo "BIN=$BIN"; sha256sum "$BIN" | tee $W/engine.sha256
 git -C $HOME/qwen4-work/wt-6278d542 rev-parse HEAD | tee $W/serve_head.txt
-FG=$HOME/qwen4/tools/fast_gate.py
+FG=<lab>/tools/fast_gate.py
 cd $W
 nvidia-smi -q -d CLOCK,POWER > $W/stock-clocks-start.txt 2>&1 || true
 if [[ $PHASE == all || $PHASE == parity ]]; then

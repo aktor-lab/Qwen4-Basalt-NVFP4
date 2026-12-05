@@ -1,0 +1,9 @@
+ CMakeLists.txt                                     |  3 +
+ .../qwen4exp/decode/verify/batch_execution.cpp     | 24 +++++-
+ src/models/qwen4exp/kernels/q80_vhead.cu           | 87 ++++++++++++++++++---
+ src/models/qwen4exp/serve/qfn_engine.hpp           |  2 +-
+ src/models/qwen4exp/serve/qfn_round_rows.hpp       | 36 +++++++++
+ src/models/qwen4exp/serve/qfn_serve.cpp            |  2 +-
+ src/models/qwen4exp/serve/qfn_session.cpp          | 17 ++++-
+ tests/models/qwen4exp/df2_round_rows_test.cpp      | 89 ++++++++++++++++++++++
+ 8 files changed, 244 insertions(+), 16 deletions(-)

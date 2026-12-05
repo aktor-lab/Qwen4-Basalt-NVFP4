@@ -29,8 +29,8 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), lane `basalt-sm121`, internal run, `lease_epoch=19` |
-| Queue card | internal run card (`sm121-df2-window-cap-dmrows-default-gb10-n1-tier3`) |
+| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), internal run, internal run |
+| Queue card | internal run card |
 | Candidate (B) | `private lab engine @ 736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1` (`neon/sm121-df2-window-cap-default-on-6278d542`), `sm_121a` CAS SHA-256 `1e374e56b41fe22447b1186e895cd9f11b8b1c803ddd35579385e32cacb91bf8` |
 | Baseline (A) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, `sm_121a` CAS SHA-256 `f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368` |
 | Binaries | Matched pair pre-built on `DGX Spark #2` (internal run: CUDA 13.0.88, GCC 13.3.0, `121a-real`, `-DBASALT_MODELS=qwen4exp`, toolchain check `match`). Copied DGX Spark #2 -> DGX Spark #1 and SHA-256 re-verified. On both, `--help` exits 0, `--version` prints `v0.6.2`, and `ldd` reports no missing libraries. **No rebuild and no kernel edits.** The diff is host-only (6 files: `qfn_round_rows.hpp`, `qfn_session.cpp`, `qfn_engine.hpp`, `qfn_serve.cpp`, `CMakeLists.txt` and a CPU test; see `git_log_diff_stat.txt`). |

@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #1, sm_121a): NVFP4 DFlash2 2-bit draft head screen `02399f7b`, `--exp df2_nvfp4_head_screen=1` vs `=0` (optbot159, internal run / Optbot #159)
+# GB10 (DGX Spark #1, sm_121a): NVFP4 DFlash2 2-bit draft head screen `02399f7b`, `--exp df2_nvfp4_head_screen=1` vs `=0` (internal run, internal run / internal run)
 
 **Equal collaborators:** Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
@@ -6,7 +6,7 @@
 
 - Tier-0 passes and the CPU CTest (`df2_head_screen_cpu_test`) passes.
 - Parity is exact. Greedy token IDs for screen=1 and screen=0 match at c = 1, 4 and 8, under both DFlash2 and spec-0. The screen=0 A/A check also reproduces.
-- **The 2-bit screen runs on the production `--dflash2 <RadixArk dir>` path.** This is the fix for optbot143, which never reached that path.
+- **The 2-bit screen runs on the production `--dflash2 <RadixArk dir>` path.** This is the fix for internal run, which never reached that path.
   - The engine log reports `DFlash 2 2-bit head screen + scratch ready (total 594.47 MiB)`, against `NVFP4 head … 719.18 MiB`. That is **−124.71 MiB**.
   - nsys shows `q4df2_head_screen_pack_kernel<true>` (q80p layout) running once at bind. The screen=0 run has no such kernel.
 - Cold A→B→A results are all within the A/A noise band:
@@ -16,7 +16,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), `basalt-sm121`, queue card `optbot159-nvfp4-df2-2bit-screen-sm121`, lease epoch 14 |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), internal run card |
 | Candidate | `private lab engine` `opt/qwen4-rc1-nvfp4-df2-2bit-screen` @ `02399f7b` on RC1 `4e74c440`. basalt sha256 `dd5b2c91ca90fcafc70e72210e30b35aecafb6a9f825123f45f533dc91325ae8`, built on DGX Spark #1 (Grace cores 12-19, `~/qwen4-ccache`, `CUDACXX=/usr/local/cuda/bin/nvcc`, `BASALT_MODELS=qwen4exp`, `121a-real`). Staged in CAS `~/qwen4-cas/dd5b2c91…/` with its tier0 receipt and ptxas log. |
 | A / B | The same binary in every run. A = `--exp …,df2_nvfp4_head_screen=0` (the default NVFP4 head). B = `…,df2_nvfp4_head_screen=1`. |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt` (Q8_0 head, n_embd 2048; `q80p_2048=1`). DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2` (NVFP4 engine, `dflash2_nvfp4.cpp`). |
@@ -62,7 +62,7 @@ The engine was driven directly over stdin (`--serve --max-running 8`) with the c
 | spec-0 vs DFlash2 s0 (diagnostic) | 256 / 915 / 1939 | c=1 exact; c=4: 2 slots (first diff 61, 133); c=8: 1 slot (65) |
 | spec-0 vs DFlash2 s1 (diagnostic) | 256 / 915 / 1939 | **the same** as s0: c=1 exact; c=4 slots 0/2 at 61/133; c=8 slot 0 at 65 |
 
-The spec-0 vs DFlash2 divergence at c ≥ 4 is the known RC1 batched-verify numerics pattern, with the same slots and positions as the optbot143 receipt. The screen does not change it: B's DFlash2 tokens match A's exactly.
+The spec-0 vs DFlash2 divergence at c ≥ 4 is the known RC1 batched-verify numerics pattern, with the same slots and positions as the internal run receipt. The screen does not change it: B's DFlash2 tokens match A's exactly.
 
 ## 3. Cold A→B→A decode + concurrency (card DFlash2 path)
 

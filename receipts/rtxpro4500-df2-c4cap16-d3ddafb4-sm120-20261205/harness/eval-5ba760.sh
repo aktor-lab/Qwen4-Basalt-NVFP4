@@ -10,7 +10,7 @@ SRC=$QB/src
 BIN=$(cat $W/cas_bin.txt)
 PHASE=${1:-all}
 test -x "$BIN"; echo "BIN=$BIN"; sha256sum "$BIN"
-FG=$HOME/qwen4/tools/fast_gate.py
+FG=<lab>/tools/fast_gate.py
 if [[ $PHASE == all || $PHASE == parity ]]; then
   echo "=== Phase 1: exact greedy token-ID parity B(df2_c4_cap=16) vs A(default), spec0+spec8, c=1/2/4/8 ==="
   set +e; python3 $W/parity-0131fd.py --bin "$BIN" --out-dir $W/parity > $W/parity.log 2>&1; prc=$?; set -e

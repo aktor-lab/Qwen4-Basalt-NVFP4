@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #4 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-B), `basalt-sm121`, internal run, lease epoch 7 |
+| Card / lane | DGX Spark #4 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-B), internal run, internal run |
 | Candidate | `private lab engine` `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (basalt sha256 `643af94a6aff67f3799a5ae81a4180f4b0e5f31508e9d874675a961c4188f752`) |
 | Baseline | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (basalt sha256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a`) |
 | Build | Both binaries built on DGX Spark #4 with the same toolchain: CUDA 13.0.88, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `121a-real`, `-Xptxas=-v`. Source diff: `src/kernels/cuda/native_mmvq.cu` only (+105 lines), no edits made here. |
@@ -59,7 +59,7 @@ Cross-check with internal run (RTX PRO 4500, sm_120a): plain 8K c=32 aggregate d
 
 ## Reproduction
 
-`harness/` holds the build script (`build153.sh`), the Tier-0 diff (`ptxas-diff.py`), the parity gate (`gate.sh`, `parity153.py`), the ABBA driver (`abba.sh`, `arm.sh`, `run_arm.py`) and the memguard wrapper (`guarded.sh`). `analyze.py abba` regenerates the tables. Every launch went through `qwen4/tools/gpu_run.py run --gpu DGX Spark #4 --lease-epoch 7`.
+`harness/` holds the build script (`build153.sh`), the Tier-0 diff (`ptxas-diff.py`), the parity gate (`gate.sh`, `parity153.py`), the ABBA driver (`abba.sh`, `arm.sh`, `run_arm.py`) and the memguard wrapper (`guarded.sh`). `analyze.py abba` regenerates the tables. Every launch went through `qwen4/tools/gpu_run.py run --gpu DGX Spark #4`.
 
 Notes for the next GB10 cross-arch run:
 - `basalt_build.sh` does not pass `BASALT_MODELS`. Pre-configure with `-DBASALT_MODELS=qwen4exp`.

@@ -28,7 +28,7 @@
 
 | Field | Value |
 |---|---|
-| Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=15` |
+| Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), internal run, internal run |
 | Queue Card | internal run card |
 | Candidate Branch & SHA | `private lab engine` `neon/rc2-6278d542-callita-pair` @ `23f161be6309adb93b10ecdedd867e9d7462713c` |
 | Parent Baseline (RC2) | `private lab engine` `release/qwen4-rc2-unified` @ `6278d54247f615a6103b7b917b87d6d173cfa13d` |
@@ -59,7 +59,7 @@
 
 ## 3. Exact Greedy Parity Gate (`fast_gate.py --tier 1 --quality-mode exact --parity-first`)
 
-All 22 parity sessions ran cold via `gpu_run.py` (`parity-t1b`, `lease_epoch=15`) under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard, `0` kills) with `--deterministic-parity --kv int8 --ple-io mapped --prompt-cache 0 --max-context 8848 --expert-cache 10240 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0`:
+All 22 parity sessions ran cold via `gpu_run.py` (`parity-t1b`) under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard, `0` kills) with `--deterministic-parity --kv int8 --ple-io mapped --prompt-cache 0 --max-context 8848 --expert-cache 10240 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0`:
 
 | Comparison (`128` greedy tok/stream) | Cell | Streams | `spec_0` Matched | `spec_8` (DF2) Matched | Result |
 |---|---|---:|---|---|---|
@@ -74,7 +74,7 @@ All 22 parity sessions ran cold via `gpu_run.py` (`parity-t1b`, `lease_epoch=15`
 
 ## 4. Cold 8K Calibrated Decode & Concurrency ABBA (`speed_receipt.py --profile iterate`, Per-Workload Gating, Prefill Excluded)
 
-- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` (`A = RC2 6278d542 CAS 717907b3`, `B = stacked 23f161be CAS 9496a3a1`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded 8K calibration cache for all 4 workloads (`cal-cache.json`, `probe_calls=0` on all 8 timed arms), `--workloads prose,code,conv,structured`, `2` reps, `200` output tokens, `--temperature 0.0`, `--nonce-seed rc2-callita-8k-v1`, run via `gpu_run.py` (`abba-df2b`, `abba-plain`, `lease_epoch=15`).
+- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` (`A = RC2 6278d542 CAS 717907b3`, `B = stacked 23f161be CAS 9496a3a1`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded 8K calibration cache for all 4 workloads (`cal-cache.json`, `probe_calls=0` on all 8 timed arms), `--workloads prose,code,conv,structured`, `2` reps, `200` output tokens, `--temperature 0.0`, `--nonce-seed rc2-callita-8k-v1`, run via `gpu_run.py` (`abba-df2b`, `abba-plain`).
 - **Identical Server Flags (both arms):** `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --max-context 8848 --max-running 8 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --vram-elastic --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`.
 
 ### 4a. DFlash2 (`--spec 8`) — Per-Workload Breakdown (`prose`, `code`, `conv`, `structured` Separate)

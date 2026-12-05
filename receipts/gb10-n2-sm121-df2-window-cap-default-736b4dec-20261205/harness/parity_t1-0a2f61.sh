@@ -17,7 +17,7 @@ python3 "$OUT/parity-62f686.py" \
   --out-dir "$OUT/parity"
 
 echo "=== internal run Step 3: fast_gate.py --tier 1 --quality-mode exact --parity-first ==="
-python3 "$HOME/qwen4/tools/fast_gate.py" \
+python3 "<lab>/tools/fast_gate.py" \
   --candidate 736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1 \
   --track basalt \
   --arch sm_121 \

@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`): D-cut Uniform Adaptive Verify Width for DFlash2 (`--exp df2_dcut=1`, `55cecfda`): Internal run (Optbot #174)
+# RTX 5090 32 GB (`sm_120a`): D-cut Uniform Adaptive Verify Width for DFlash2 (`--exp df2_dcut=1`, `55cecfda`): Internal run (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -6,7 +6,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 - **Verdict: CONDITIONAL on RTX 5090.** Exact parity passes. The PRO 4500 BREAKTHROUGH (internal run) does **not** fully carry over to the 5090. D-cut wins at `c=4` (+6.1% stream vs best A, +2.4% E2E) and at `c=32` (+2.4% stream, +2.0% E2E). It **regresses `c=8` (−3.1% stream, −3.6% server decode) and `c=16` (−2.5% stream, −2.3% server decode)**. `c=1` is neutral because D-cut is inactive below `min_bs=2`. The card stays queued for the `RTX PRO 6000 box` Tier-3 run.
 - **Candidate:** `private lab engine` `opt/qwen4-rc1-dcut-adaptive-verify` @ `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`). The pre-built CAS binary SHA-256 `2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc` (Ubuntu 24.04 / GCC 13.3.0 / CUDA 13.0.2, `sm_120a`) was staged from `RTX PRO 4500 box` and verified on the host. The oracle is RC1 CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. **There were zero builds and zero kernel edits.** Both speed arms ran on the identical binary.
-- **Policy:** no `sudo`, stock clocks, and the GPU power limit was left as found (450 W). Prefill was skipped (owner policy). All runs used `gpu_run.py` with lease epoch 42.
+- **Policy:** no `sudo`, stock clocks, and the GPU power limit was left as found (450 W). Prefill was skipped (owner policy). All runs used `gpu_run.py`.
 
 ## 1. Exact Greedy Token-ID Parity (`fast_gate.py --tier 1 --quality-mode exact --parity-first`)
 

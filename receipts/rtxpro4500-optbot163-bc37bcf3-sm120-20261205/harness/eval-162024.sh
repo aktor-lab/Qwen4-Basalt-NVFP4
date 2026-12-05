@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Internal run on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a): Optbot #163 bc37bcf3 vs RC1 4e74c440, toolchain-matched.
+# Internal run on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a): Internal run bc37bcf3 vs RC1 4e74c440, toolchain-matched.
 # Phase ctest: GPU CTest both builds. Phase slots: greedy_identity --slots (solo vs batch) both arms, spec0 + DF2.
 # Phase parity: exact B vs A spec0+spec8 c=1/2/4/8 + fast_gate tier 1. Phase abba: cold A1->B1->B2->A2 8K iterate
 # (DF2 spec8 + plain spec0, c=1/2/4/8, --deterministic-parity), aggregate + fast_gate tier 2. Zero kernel edits.
@@ -12,7 +12,7 @@ PBIN=$(cat $W/bin-parent.txt); CBIN=$(cat $W/bin-cand.txt)
 PHASES=${1:-ctest,slots,parity,abba}
 export LD_LIBRARY_PATH=$QB/overlay/lib64 CUDA_VISIBLE_DEVICES=0 XDG_CACHE_HOME=$QB/cache CUDA_CACHE_PATH=$QB/cache/cuda
 sha256sum "$PBIN" "$CBIN"
-FG=$HOME/qwen4/tools/fast_gate.py
+FG=<lab>/tools/fast_gate.py
 EXP="a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40"
 CARD=(--kv int8 --ple-io direct --expert-cache 10240 --expert-profile $QB/qwen4exp-40x256.prof --resident-experts
       --ram-reserve-mib 4096 --vram-reserve-mib 1024 --pool-workers 4 --prefill-cpu-share 0 --checkpoint-pool-mib 0
@@ -43,7 +43,7 @@ if has parity; then
   echo "=== exact greedy token-ID parity B(bc37bcf3) vs A(4e74c440), spec0+spec8, c=1/2/4/8 ==="
   python3 $W/parity-b91707.py --parent-bin "$PBIN" --cand-bin "$CBIN" --src $H/src-cand --out-dir $W/parity > $W/parity.log 2>&1
   echo "PARITY_RC=$?"; tail -5 $W/parity.log
-  python3 $FG --candidate bc37bcf3-optbot163 --track basalt --arch sm_120 --tier 1 --quality-mode exact --parity-first \
+  python3 $FG --candidate bc37bcf3-run --track basalt --arch sm_120 --tier 1 --quality-mode exact --parity-first \
     --parity-cmd-spec0 "cat $W/parity/B_bc37bcf3_spec0_parity.json" --parity-cmd-spec8 "cat $W/parity/B_bc37bcf3_spec8_parity.json" \
     --out $W/fast_gate_tier1.json > $W/fast_gate_tier1.log 2>&1
   echo "TIER1 rc=$?"
@@ -64,7 +64,7 @@ if has abba; then
   for spec in 8 0; do python3 $W/aggregate-521e92.py $W abba_s$spec; done
   c1=$(python3 -c 'import json;print(json.load(open("'$W'/perf_for_gate.json"))["base_8k_c1_tok_s"])')
   c8=$(python3 -c 'import json;print(json.load(open("'$W'/perf_for_gate.json"))["base_8k_c8_tok_s"])')
-  python3 $FG --candidate bc37bcf3-optbot163 --track basalt --arch sm_120 --tier 2 --quality-mode exact --parity-first \
+  python3 $FG --candidate bc37bcf3-run --track basalt --arch sm_120 --tier 2 --quality-mode exact --parity-first \
     --parity-cmd-spec0 "cat $W/parity/B_bc37bcf3_spec0_parity.json" --parity-cmd-spec8 "cat $W/parity/B_bc37bcf3_spec8_parity.json" \
     --perf-cmd "cat $W/perf_for_gate.json" --champion-c1 $c1 --champion-c8 $c8 --max-regression-pct 1.0 --timeout 120 \
     --out $W/fast_gate_tier2.json > $W/fast_gate_tier2.log 2>&1

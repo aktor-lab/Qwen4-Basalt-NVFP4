@@ -26,7 +26,7 @@
 | B2 | 0 | 1 |
 | B12 | 1 | 1 |
 
-- **Queue card:** `basalt-sm120/optbot201-cr1-smalln-gemv-gates-sm120`, lease epoch 22.
+- **Queue card:** internal run card.
 - **Zero kernel edits** by this runner. Zero builds or compute on `CPU host`.
 
 ## Tier 0 — build, unit test, static resources

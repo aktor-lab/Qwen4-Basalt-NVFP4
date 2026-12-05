@@ -2,7 +2,7 @@
 
 Equal collaborators: Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-- Host: DGX Spark #2 (NVIDIA GB10 DGX Spark, 121 GiB unified, sm_121a), lease_epoch=22
+- Host: DGX Spark #2 (NVIDIA GB10 DGX Spark, 121 GiB unified, sm_121a)
 - Candidate: `private lab engine @ c05ea5b2` (`opt/qwen4-rc2-df2-2bit-screen-tail-lse`): Internal run KEEP 4c32380d + 02399f7b rebased onto RC2 `6278d542` (84a9e50b), plus the single-buffered Q80Row64 sm_120a 0-spill fix in `q4df2_screen_top16_kernel`
 - Parent: RC2 `6278d542`
 - Toolchain: nvcc 13.0.88, GNU 13.3.0, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, built via `tools/basalt_build.sh` (no `--allow-zero-kernels`)

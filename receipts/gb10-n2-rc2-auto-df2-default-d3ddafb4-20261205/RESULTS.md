@@ -2,8 +2,8 @@
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-- Host: DGX Spark #6 (NVIDIA GB10 DGX Spark, 121 GiB unified memory, `sm_121a`), Site-B. Lease epoch 9, lane `basalt-sm121`.
-- Candidate B: `private lab engine @ d3ddafb4` (`opt/qwen4-rc2-auto-df2-default`). It is the RTX 5090 internal run KEEP, auto-promoted from `basalt-sm120`.
+- Host: DGX Spark #6 (NVIDIA GB10 DGX Spark, 121 GiB unified memory, `sm_121a`), Site-B. Internal run.
+- Candidate B: `private lab engine @ d3ddafb4` (`opt/qwen4-rc2-auto-df2-default`). It is the RTX 5090 internal run KEEP, auto-promoted from internal run.
 - Parent A: RC2 `6278d542`.
 - Pack: bundled-DF2 `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e`, sha256 `40f7b2c0…dee9`, 46,176,601,478 B. The sha256 was verified on DGX Spark #6, see `pack.sha256`.
 - Kernels: zero edits. The change is host-only: `cli/drafter_default.hpp`, `qfn_run.cpp` and the help text.

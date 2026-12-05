@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Internal run (Optbot #174) cold bracketed A1 -> B -> A2 on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run (internal run) cold bracketed A1 -> B -> A2 on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Identical pre-built binary 55cecfda43f8a0f0d974c9a42e3cac5db20a7827, CAS sha256
 2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc (zero builds, zero kernel edits).
   A  --exp a3b_down_stream_min=65,df2_max_t=40,df2_dcut=0

@@ -27,7 +27,7 @@ EOF
 # Note: basalt CMake outputs executable to $SRC/bin/basalt, so basalt_build.sh exits 1 after linking
 # when searching $BLD for 'basalt'. Allow that specific post-link find exit if $SRC/bin/basalt exists.
 set +e
-taskset -c 12-19 "$HOME/qwen4/tools/basalt_build.sh" \
+taskset -c 12-19 "<lab>/tools/basalt_build.sh" \
   --src "$SRC" \
   --build "$BLD" \
   --arch sm_121 \

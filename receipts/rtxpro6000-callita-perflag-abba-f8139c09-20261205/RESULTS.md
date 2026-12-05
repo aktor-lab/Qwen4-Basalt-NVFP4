@@ -93,5 +93,5 @@ Notes:
 
 - `parity/summary.json`: per-cell parity, draft counts, timings.
 - `abba/<arm>/summary-<mode>.json`: per-arm means, bootstrap CIs, A-spread, VRAM, power, clocks, drafts.
-- `harness/run_parity.py`, `harness/run_abba.py`, `harness/run_all_abba.sh`: exact harnesses (derived from internal runs), run via `tools/gpu_run.py run --profile iterate --lease-epoch 21`.
+- `harness/run_parity.py`, `harness/run_abba.py`, `harness/run_all_abba.sh`: exact harnesses (derived from internal runs), run via `tools/gpu_run.py run --profile iterate`.
 - `binaries.sha256`, `pack.sha256`, `tier0.json`.

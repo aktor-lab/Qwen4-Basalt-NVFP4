@@ -24,7 +24,7 @@ CAND = "/scratch/cas/73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f3239
 CAND_SHA = "73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e"
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/run/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = Path("/scratch/work/lane1-pro6000/fixtures")
 
 ENV = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES="0")

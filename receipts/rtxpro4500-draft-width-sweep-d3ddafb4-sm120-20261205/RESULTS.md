@@ -2,7 +2,7 @@
 
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
-- Host RTX PRO 4500 box, lease epoch 25. No code changes: one binary for every arm, private lab engine RC2 auto-DF2
+- Host RTX PRO 4500 box. No code changes: one binary for every arm, private lab engine RC2 auto-DF2
   `d3ddafb4`, CAS `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` (rebuilt on RTX PRO 4500 box; the card's
   RTX 5090 box CAS `9bb44325…` no longer exists on RTX 5090 box and Site A cannot reach it, same as internal run).
 - Server config is the internal run config: `--kv int8 --ple-io direct --resident-experts --expert-cache 10240 --prompt-cache 0
@@ -54,5 +54,5 @@ conv c1 275.29/289.68.
 Note: each arm's `arm_stats.json` `drafter_line` field is wrong. It came from the first match in a basalt engine log that
 every run appends to (`~/.cache/basalt/<hash>/engine.log`). The MTP arm's own slice shows `basalt mtp: draft layer
 loaded`. dl and verify ms are sliced by byte offset, so they are per call.
-Unrelated: idle leftover nvcc/ninja processes from an 11 h old `optbot136-slot-reset` container build were present during
+Unrelated: idle leftover nvcc/ninja processes from an 11 h old `run-slot-reset` container build were present during
 the run (0% CPU, load ~0.5).

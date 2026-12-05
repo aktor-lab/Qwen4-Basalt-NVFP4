@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (Optbot #203 T1) single-binary ABBA arm runner on DGX Spark #2 (sm_121a) under memguard.sh.
+"""Internal run (internal run T1) single-binary ABBA arm runner on DGX Spark #2 (sm_121a) under memguard.sh.
 One 4e74c440 CAS binary; arms differ only in --exp (df2_busy_window / df2_busy_slots / df2_c8_cap).
 c=4,8 at 8K calibrated + short-ctx 256p/256o (skip prefill).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).

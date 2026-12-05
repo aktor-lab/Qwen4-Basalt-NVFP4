@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090, 170 SMs), lease_epoch 52.
+# Internal run (card 003-run-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090, 170 SMs).
 # CR-1 59d80849 per-lever exact iterate screen: Tier-1 parity -> per-lever ABBA (spec8, spec0) -> Tier-2 -> nsys proof.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Zero builds; container-built CAS binaries.
 set -euo pipefail

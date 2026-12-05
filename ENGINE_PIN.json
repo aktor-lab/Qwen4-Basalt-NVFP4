@@ -62,7 +62,10 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+        "commit_sha": "8554b537fb1510ceefce948373e3e0274e33bddb",
+        "previous_commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+        "source_tree_sha": "2e427e48c291eb23c39774bb3e991959a6d867d6",
+        "engine_change_note": "8554b537 = cea5baa9 + q80p centre-seed head screen with batched value-head screen (CallitaCrushes/blackwell-builder-lab, MIT) + sm_121 DFlash2 batch-window cap for 4 <= busy slots < df2_busy_slots. One commit on cea5baa9; same source tree (2e427e48) as the measured lab build 829a9755. Greedy output identical to cea5baa9 (24,320/24,320 tokens, five decode modes, bundled pack 85d2c8607e).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -74,7 +77,7 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": false,
         "bundled_dflash2_pack_ok": false,
-        "pack_note": "Pinned to cea5baa9. The GB10 recipe runs the legacy 4c3f4dbf3b pack + external RadixArk DFlash2 via --dflash2 <dir>. cea5baa9 does contain the auto-default commit 801d80df, but it never fires on the legacy pack (no dflash2 section) and tools/start.sh always passes --dflash2 on spark, so auto_dflash2_default stays false here: it describes the launcher/installer recipe, not the engine's capability."
+        "pack_note": "Pinned to 8554b537. The GB10 recipe runs the legacy 4c3f4dbf3b pack + external RadixArk DFlash2 via --dflash2 <dir>. 8554b537 (like cea5baa9) does contain the auto-default commit 801d80df, but it never fires on the legacy pack (no dflash2 section) and tools/start.sh always passes --dflash2 on spark, so auto_dflash2_default stays false here: it describes the launcher/installer recipe, not the engine's capability."
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
@@ -341,8 +344,11 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+        "commit_sha": "8554b537fb1510ceefce948373e3e0274e33bddb",
         "clocks": "stock",
+        "readme_setup_aktor_verify": {"engine_commit": "8554b537fb1510ceefce948373e3e0274e33bddb", "measured_build": "829a9755 (tree-identical to 8554b537, source tree 2e427e48)", "binary_sha256": "4635b5a5e0dbac0d381c322b749b928b958874d9cfcc1952b6c2ecab8cbab43a", "binary_arch": "sm_121a", "tool": "aktor-verify 0.1.6", "pack": "4c3f4dbf3b (sha256 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625, 45,373,384,493 B)", "drafter": "external RadixArk/Qwen4-35B-A3B-Dflash2", "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a", "launcher": "tools/start.sh --tier spark", "decode_code_tok_s": 99.72, "decode_prose_tok_s": 119.8, "prefill_8k_tok_s": 3963.3, "ttft_8k_s": 2.067, "peak_memory_gib": 54.26, "sanity": "8/8", "weights": "verified", "exit_code": 0, "receipt_path": "receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md", "previous": {"engine_commit": "cea5baa9", "tool": "aktor-verify 0.1.5", "decode_code_tok_s": 93.66, "decode_prose_tok_s": 113.97, "prefill_8k_tok_s": 3953.3, "ttft_8k_s": 2.072, "receipt_path": "receipts/gb10-readme-setup-cea5baa9-20261205/RESULTS.md"}},
+        "tier3_vs_previous_pin": {"setup": "both arms bundled pack 85d2c8607e + expert profile ac2ea854 (81,940 B), --spec 8 --dflash2 RadixArk BF16, 8K, stock clocks; relative gains only, not the README setup", "control_commit": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72", "c1_8k_dflash2_stream_gain_pct": {"prose": 5.55, "code": 6.29, "conv": 4.0, "structured": 3.39}, "c8_8k_dflash2_stream_gain_pct": {"prose": 3.34, "code": 4.12, "conv": 4.11, "structured": 4.61}, "c4_8k_dflash2_stream_gain_pct": {"prose": 9.0, "code": 1.21, "conv": 0.51, "structured": 2.54}, "c4_note": "c=4 prose +9.0% stream is an outlier leg; its E2E gain is +1.73%. Do not cite it.", "plain_note": "--spec 0 stream decode flat (+-0.4%); E2E 0.2-0.9% lower because prefill is about 1% slower.", "greedy_parity": "24,320/24,320 exact vs cea5baa9", "receipt_path": "receipts/gb10-n2-rc3-stack-on-cea5baa9-829a9755-tier3-20261205/RESULTS.md"},
+        "legacy_fields_note": "The scalar speed fields below were measured before this pin (engines 40b560297b / cea5baa9 with other packs/profiles) and were not re-measured on 8554b537; quote readme_setup_aktor_verify for the pinned setup.",
         "c1_8k_dflash2_solo_tok_s": 106.64,
         "c1_8k_dflash2_tok_s": 106.64,
         "c1_8k_agg_tok_s": 69.14,

@@ -13,7 +13,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **8K Cold ABBA (`c=1,4,8`)**: Candidate `6fea4593` achieved `12/12` repeatable cells (`repB=True`), zero crashes, zero preemptions, and **127.65 tok/s** `c=1` DFlash2 `t=8` decode (**+35.4%** vs old 16 GB champion `6b8c080c` at 94.26 tok/s), **181.43 tok/s** `c=4` agg decode, and **218.82 tok/s** `c=8` agg decode (**+50.8%** vs old 16 GB champion at 145.15 tok/s).
 > - **Queue card**: internal run card is NOT marked completed or rejected here because 32/96 GB full-residency target cards (`RTX 5090 box`, `RTX PRO 6000 box`, `RTX PRO 4500 box`) still require full ABBA.
 
-Queue item: Internal run (`RTX 5060 Ti box`, `lease_epoch=5`, worker `brain0-p0-wave8-champion-6fea4593`).
+Queue item: Internal run (`RTX 5060 Ti box`).
 
 ## Binaries & Setup
 

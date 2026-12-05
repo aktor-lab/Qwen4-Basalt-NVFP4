@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #2, sm_121a): D-cut Uniform Adaptive Verify Width (`55cecfda`) vs RC1 `4e74c440` (internal run / Optbot #174)
+# GB10 (DGX Spark #2, sm_121a): D-cut Uniform Adaptive Verify Width (`55cecfda`) vs RC1 `4e74c440` (internal run / internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -18,7 +18,7 @@ Keeping GB10's built-in default `df2_busy_slots=8` alongside `df2_dcut=1` gives 
 
 | | |
 |---|---|
-| Card / lane | `DGX Spark #2` (NVIDIA GB10 DGX Spark, `sm_121a`, 121 GiB unified, 273 GB/s), `basalt-sm121`, internal run (queue card `001-optbot174-df2-dcut-adaptive-verify-sm121.json`), `lease_epoch=16` |
+| Card / lane | `DGX Spark #2` (NVIDIA GB10 DGX Spark, `sm_121a`, 121 GiB unified, 273 GB/s), internal run, internal run (internal run card) |
 | Candidate | `private lab engine` branch `opt/qwen4-rc1-dcut-adaptive-verify` @ `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (sm_121a CAS sha256 `0deb1fc4db68ebb9b5f4f738522058dda5dd6134b8b045e64464c7bd12f5e18e`) |
 | Baseline | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (sm_121a CAS sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d`) |
 | Diff audit | Host-only C++ across 5 files (`src/program/serve/{batch_plan.hpp,batch_round.cpp,session_engine.cpp,state.hpp}`, `tests/program/batch_plan_test.cpp`; +212/-4 lines). **0 `.cu` files touched.** Default off (`--exp df2_dcut=0`). |

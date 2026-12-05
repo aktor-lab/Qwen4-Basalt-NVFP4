@@ -33,7 +33,7 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified, `sm_121a`), lane `basalt-sm121`, internal run, `lease_epoch=20` |
+| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified, `sm_121a`), internal run, internal run |
 | Queue card | internal run card (Neon audit internal run APPROVED) |
 | Candidate (B) | `private lab engine @ cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`neon/gb10-df2-nvfp4-c8-exact-6278d542`: `d72817f5` fix + `801d80df`/`cea5baa9` auto-DF2 default), `sm_121a` CAS SHA-256 `c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4` |
 | Baseline (A) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, `sm_121a` CAS SHA-256 `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` |
