@@ -1,9 +1,9 @@
-# RTX 5060 Ti 16 GB (`brain:0`): optbot61 A3B 16 GB Deterministic BGEN & Device-Planned MoE Tail (`7e145fe3`)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): optbot61 A3B 16 GB Deterministic BGEN & Device-Planned MoE Tail (`7e145fe3`)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
 > [!TIP]
-> **Verdict: KEEP for 16 GB (`brain:0` RTX 5060 Ti, `sm_120`). All Tier-1 parity gates (Arms A, B, and C) PASS 100%, and Arm D (pinned S128 cold ABBA across MTP and DFlash2 at `c=1,4,8`) completes 72/72 launches cleanly with device-planned MoE tail active, +34–54 MiB VRAM headroom, and +1.07% to +3.16% warm-steady (`D2` vs `H3`) / +18.28% raw ABBA median throughput.**
+> **Verdict: KEEP for 16 GB (`RTX 5060 Ti box` RTX 5060 Ti, `sm_120`). All Tier-1 parity gates (Arms A, B, and C) PASS 100%, and Arm D (pinned S128 cold ABBA across MTP and DFlash2 at `c=1,4,8`) completes 72/72 launches cleanly with device-planned MoE tail active, +34–54 MiB VRAM headroom, and +1.07% to +3.16% warm-steady (`D2` vs `H3`) / +18.28% raw ABBA median throughput.**
 >
 > - **Arm A (`batchAA`, S128, `c=4`, `--spec 0 --deterministic-parity`) — PASS (1536/1536):** `512/512` host A/A, `512/512` device A/A, `512/512` device vs host; identical round-group tuples `[128, 0, 0, 0]`, overlapping `T=4` decode, and identical CPU-tier misses (`624,751 / 653,760` = 95.56%) across all 4 cold launches. Resolves the batched partial-residency nondeterminism that rejected Items #36 (`354/512`), #46 (`392/512`), and #56 (`362/512`).
 > - **Arm B (`dec_moe_parity --a3b`) — PASS (90/90):** Bitwise equal to the independent host plan in 90/90 checks across `T = 1, 3, 8, 9, 12, 16`, including all 18 staged checks.
@@ -20,7 +20,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
   - `qwen4exp-40x256.prof`: `ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b`
 - **Model & Drafters:** `Qwen4-35B-A3B-NVFP4.basalt`, `--drafter mtp`, and local NVFP4 DFlash2 (`df2_max_t=16,df2_solo_policy=0`).
 - **Common flags:** `--expert-profile data/profiles/qwen4exp-40x256.prof --expert-cache 128 --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --kv-resident 0 --ple-io direct --suffix-draft 0 --prompt-cache 0 --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --max-context 8192` + `--exp a3b_down_stream_min=65` with `host_moe_plan=1/0`.
-- **Target GPU:** `brain:0` — NVIDIA GeForce RTX 5060 Ti 16 GB (`sm_120`, 180 W power limit), strictly isolated from GPU 1 (Vault).
+- **Target GPU:** `RTX 5060 Ti box` — NVIDIA GeForce RTX 5060 Ti 16 GB (`sm_120`, 180 W power limit), strictly isolated from GPU 1 (Vault).
 
 ## Arm A: `batchAA` at 128 slots (`c=4`, `--spec 0 --deterministic-parity`) — PASS (1536/1536)
 
@@ -93,7 +93,7 @@ All 72 cold launches exited `0` with zero crashes, zero preemptions, and `dm=dev
 ## Guardrails
 
 - **85 container launches on GPU 0 only:** 4 for Arm A, 1 for Arm B, 8 for Arm C, and 72 for Arm D. GPU 1 (Vault) compute-app list was identical before and after every launch (`vault_diffs = 0`), and no container saw `/dev/nvidia1`.
-- **Root disk on `brain`:** minimum free space across 3,798 samples was `16,457,453,568` bytes (above the `16,000,000,000` byte floor). All runs and logs stayed on `tank/home` (`/home/lasse/runs/basalt-16gb-optbot61/`).
+- **Root disk on `RTX 5060 Ti box`:** minimum free space across 3,798 samples was `16,457,453,568` bytes (above the `16,000,000,000` byte floor). All runs and logs stayed on `tank/home` (`<work>/runs/basalt-16gb-optbot61/`).
 - **GPU 0 at close-out:** idle at `2 MiB` VRAM used, `15,849 MiB` free, `8.59 W`, zero containers running.
 
 ## Files

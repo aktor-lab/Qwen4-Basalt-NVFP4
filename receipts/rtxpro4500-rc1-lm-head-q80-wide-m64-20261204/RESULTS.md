@@ -8,7 +8,7 @@ Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@nikla
 - **2K KV-ceiling fallback:** **plain c=32 +6.44%** (839.56 -> 893.66 tok/s), **plain c=64 +6.11%** (953.01 -> 1,011.27 tok/s, breaking 1,000 tok/s on 32 GB PRO 4500), **DFlash2 c=32 +4.25%** (873.50 -> 910.65 tok/s, 95% CI +2.95% to +6.09%).
 - **Protected c=1..8:** Neutral across all four cells (`df2-c1` -1.45%, `df2-c4` -0.96%, `df2-c8` -1.28%, `plain-c8` -0.83%; every 95% CI crosses 0; `M<=8` executes the unmodified narrow kernel).
 - **Exact greedy parity:** **19,712/19,712 token IDs exact (0 diffs)** across plain and DFlash2 c=1, 4, 16, 32 plus active-draft DFlash2 c=16 and c=32, and bitwise-exact FP32 kernel parity across all 13 tested widths `M=9..64`.
-- **Promotion:** Promoted to `thinkstation` (RTX PRO 6000 Blackwell 96 GB) for Tier-3 8K c=32/64 qualification.
+- **Promotion:** Promoted to `RTX PRO 6000 box` (RTX PRO 6000 Blackwell 96 GB) for Tier-3 8K c=32/64 qualification.
 
 ## Cold 8K ABBA (prompt=8,192, output=192)
 
@@ -58,9 +58,9 @@ Uses the faster-control rule (`max(A1, A2)` vs `mean(B1, B2)`) with 6 matched sa
 
 ## Reproduction
 
-- **Hardware:** `omarchy-itxed`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`), driver `620.73.04`, CUDA `13.0.88`, GCC `13.3.0`, lease epoch 10.
+- **Hardware:** `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`), driver `620.73.04`, CUDA `13.0.88`, GCC `13.3.0`, lease epoch 10.
 - **Baseline:** `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`).
 - **Candidate:** `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` on `Maxrio9/basalt-lab` (binary SHA-256 `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e`).
-- **Local pack digest:** `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` (`Qwen4-35B-A3B-NVFP4.basalt`, local omarchy-itxed pack; reused without copying the 45 GB pack from thinkstation).
+- **Local pack digest:** `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` (`Qwen4-35B-A3B-NVFP4.basalt`, local RTX PRO 4500 box pack; reused without copying the 45 GB pack from RTX PRO 6000 box).
 - **DFlash2 drafter digest:** `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`.
 - **Flags:** `--kv int8 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --exp df2_max_t=8,a3b_down_stream_min=65`, plain `--spec 0`, DFlash2 `--spec 8 --dflash2 ...`.

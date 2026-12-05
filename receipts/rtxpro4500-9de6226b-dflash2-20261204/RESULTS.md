@@ -1,14 +1,14 @@
-# Item #57: P0 DFlash 2 Next-Layer Inputs & Batched Context Projection on RTX PRO 4500 (omarchy-itxed, sm_120)
+# Item #57: P0 DFlash 2 Next-Layer Inputs & Batched Context Projection on RTX PRO 4500 (RTX PRO 4500 box, sm_120)
 
 Collaborators (equal): Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: PASS (KEEP on PRO 4500; ready for `system-a` 5090 `df2_max_t=40` and `thinkstation` PRO 6000 `c=32,64` validation).**
+**Verdict: PASS (KEEP on PRO 4500; ready for `RTX 5090 box` 5090 `df2_max_t=40` and `RTX PRO 6000 box` PRO 6000 `c=32,64` validation).**
 
-- **Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-main-9de6226b-dflash2`, commit `65090c15cbb9e7a1bb040ea053377550512ad309`, sm_120 CAS binary SHA-256 `4c34a8ca15d56f32da23e9cf6fe52a35e740a5c21ef7dc7f70b3ab3941f4718a` (Tier-0 parent-relative ptxas gate PASSED on ThinkStation).
+- **Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-main-9de6226b-dflash2`, commit `65090c15cbb9e7a1bb040ea053377550512ad309`, sm_120 CAS binary SHA-256 `4c34a8ca15d56f32da23e9cf6fe52a35e740a5c21ef7dc7f70b3ab3941f4718a` (Tier-0 parent-relative ptxas gate PASSED on RTX PRO 6000 box).
 - **Baselines:**
   - Parent `40b560297b5a9730c86497d266a8801aacdb2d17` (SHA-256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`)
   - Champion `cafda9ea56127a664ef0a5ce0e107d704d27fbea` (SHA-256 `6d05daaaea2678cffb1ac85007129c6f8f1bea103e5b27f7b0c736b3b17a47ff`)
-- **Hardware & Fixed Recipe:** `omarchy-itxed` NVIDIA RTX PRO 4500 Blackwell (32 GB, sm_120), stock power limit fixed at **200.0 W**, `Qwen4-35B-A3B-NVFP4.basalt`, `qwen4exp-40x256.prof` (`--expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0`), `--kv int8 --prompt-cache 0 --answer-room 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8`, local DFlash2 drafter (`/work/qwen4-basalt/dflash2`).
+- **Hardware & Fixed Recipe:** `RTX PRO 4500 box` NVIDIA RTX PRO 4500 Blackwell (32 GB, sm_120), stock power limit fixed at **200.0 W**, `Qwen4-35B-A3B-NVFP4.basalt`, `qwen4exp-40x256.prof` (`--expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0`), `--kv int8 --prompt-cache 0 --answer-room 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8`, local DFlash2 drafter (`/work/qwen4-basalt/dflash2`).
 - **Discrete-GPU Note:** `--ple-io mapped` is rejected on discrete sm_120 (`basalt: error: --ple-io mapped requires a single GB10`); all parity and ABBA runs therefore held `--ple-io direct` fixed identically across candidate and baselines. All GPU jobs ran wrapped in `desktop-gpu --timeout`.
 
 ## Tier-1 Exact Greedy Token-ID Parity (`parity_summary.json`)
@@ -58,4 +58,4 @@ Each bracket ran 4 cold server launches in `B1 -> C1 -> C2 -> B2` order with `sp
 1. **Zero parity drift:** 18/18 exact greedy token-ID matches across `dflash2`, `mtp`, and `spec0` at `c=1,2,8` vs both `40b56029` and `cafda9ea`.
 2. **Clean win vs parent (`40b56029`):** Positive e2e throughput across every cell in both `dflash2` (+0.39% to +1.07%) and `mtp` (+0.82% to +2.70%), with engine decode-window latency reduced by 1.46% (`dflash2`) and 1.16% (`mtp`).
 3. **Beats `cafda9ea` under `dflash2`:** `+0.51%` / `+0.27%` / `+0.20%` e2e across `c=1,4,8` (`+1.82%` c=1 decode) with identical tokens/window (1.212). Under `mtp`, `cafda9ea` retains a small 0.5–2.7% edge because `65090c15` is parented on `40b56029` without sibling PR #1296 changes.
-4. **Next step:** Ready for higher-width (`df2_max_t=40` on `system-a` RTX 5090) and high-concurrency (`c=32,64` on `thinkstation` PRO 6000) validation where batched context projection yields larger gains.
+4. **Next step:** Ready for higher-width (`df2_max_t=40` on `RTX 5090 box` RTX 5090) and high-concurrency (`c=32,64` on `RTX PRO 6000 box` PRO 6000) validation where batched context projection yields larger gains.

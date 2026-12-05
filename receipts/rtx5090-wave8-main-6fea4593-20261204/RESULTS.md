@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`system-a`, `sm_120`) — Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea4593`)
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120`) — Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea4593`)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -19,9 +19,9 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **High-Concurrency Check (`c=32, 64`, `--max-running 64 --max-context 8704`)**:
 >   - `c=32`: **PASS** on both — `562.32 -> 563.16` E2E tok/s (**+0.15%**, stream `52.18 -> 52.37` tok/s, peak VRAM `31,056 MiB`).
 >   - `c=64`: **Baseline `6bd4e414` CRASHES (`0/3` valid)** with `SIGSEGV in verify batch: the CPU experts of layer (33)`. **Candidate `6fea4593` PASSES `3/3` valid** at **448.96 E2E / 451.66 agg decode tok/s** (`15.19` stream tok/s, peak VRAM `31,056 MiB`, zero errors).
-> - **Breakthrough / Handoff Assessment**: On RTX 5090 32 GB alone, `6fea4593` is a **0%-regression rebase + `c=64` crash fix** over Wave-8 `6bd4e414` (not a `>=+5%` 5090 speedup over `6bd4e414`, though it preserves Wave-8's full `+8.8%–+12.0%` gain over `40b56029` while unifying with `brain:0` 16 GB's `+35.4% c=1 / +50.8% c=8` breakthrough). Queue card `000-rebase-main-9de6226b-wave8-champion-sm120.json` remains open for `thinkstation` (PRO 6000) and `omarchy-itxed` (PRO 4500).
+> - **Breakthrough / Handoff Assessment**: On RTX 5090 32 GB alone, `6fea4593` is a **0%-regression rebase + `c=64` crash fix** over Wave-8 `6bd4e414` (not a `>=+5%` 5090 speedup over `6bd4e414`, though it preserves Wave-8's full `+8.8%–+12.0%` gain over `40b56029` while unifying with `RTX 5060 Ti box` 16 GB's `+35.4% c=1 / +50.8% c=8` breakthrough). Queue card `000-rebase-main-9de6226b-wave8-champion-sm120.json` remains open for `RTX PRO 6000 box` (PRO 6000) and `RTX PRO 4500 box` (PRO 4500).
 
-Queue item: Item #69 (`system-a`, worker `system-a-5090-6fea4593-abba`, card `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json`).
+Queue item: Item #69 (`RTX 5090 box`, worker `rtx5090-5090-6fea4593-abba`, card `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json`).
 
 ## Binaries & Fixed Setup
 
@@ -30,8 +30,8 @@ Queue item: Item #69 (`system-a`, worker `system-a-5090-6fea4593-abba`, card `qu
 | Candidate (`C`) | `Maxrio9/basalt-lab` `rebase/qwen4-main-9de6226b-wave8-champion` `6fea45931921c69e71ea48935dcafc3044f28420` | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 | Baseline (`B`) | `6bd4e4148035c62dc48501e44976f39dec952ab3` (`reference-portable/basalt`) | `41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463` |
 
-- **Hardware**: `system-a` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`), driver `610.43.02`, CUDA runtime `13.3`, power limit locked at **`450.0 W`** on every arm.
-- **Model / Drafter / Profile**: `/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt`, external NVFP4 DFlash2 drafter `/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2`, expert profile `/home/lasse/qwen4-work/qwen4exp-40x256.prof`.
+- **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`), driver `610.43.02`, CUDA runtime `13.3`, power limit locked at **`450.0 W`** on every arm.
+- **Model / Drafter / Profile**: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, external NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, expert profile `<work>/qwen4-work/qwen4exp-40x256.prof`.
 - **Fixed flags across all arms**: `--kv int8 --prompt-cache 0 --answer-room 0 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`.
 
 ## 1. Tier-1 Exact Greedy Parity (`--deterministic-parity`)
@@ -102,7 +102,7 @@ Calibrated 8K prompts (`speed_receipt.py --calibrate-prompts --concurrency 32,64
 ## Files
 
 - `parity/summary.json`, `parity/summary_ext.json`, `parity/summary_drafter_dflash2_ext.json`: Tier-1 parity results
-- `speed/item69_summary.json`: Aggregated metrics across all 14 speed legs
+- `speed/summary-bce817.json`: Aggregated metrics across all 14 speed legs
 - `speed/{sr,bx,sr-spec0}-{B1,C1,C2,B2}/`: Cold ABBA receipts, commands, sanity outputs, VRAM snapshots
 - `speed/hc-{B1,C1}/`: High-concurrency `c=32, 64` receipts and `hc-B1/crash_excerpt.log`
 - `binaries.sha256`, `harness/`: Exact binary checksums and runner scripts

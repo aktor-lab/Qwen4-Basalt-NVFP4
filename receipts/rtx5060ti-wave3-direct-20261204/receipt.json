@@ -3,7 +3,7 @@
     "Lasse (Maxrio9)",
     "Niklas Lenz (Nipale-ai)"
   ],
-  "gpu": "brain:0 NVIDIA GeForce RTX 5060 Ti 16 GB sm_120",
+  "gpu": "RTX 5060 Ti box NVIDIA GeForce RTX 5060 Ti 16 GB sm_120",
   "container": {
     "gpu_isolation": "CDI nvidia.com/gpu=0, CUDA_VISIBLE_DEVICES=0, CUDA_DEVICE_ORDER=PCI_BUS_ID, require /dev/nvidia0 character device and /dev/nvidia1 absent before invocation",
     "memory_gib": 15,
@@ -13,7 +13,7 @@
     "image": "python:3.12-slim"
   },
   "compile": {
-    "toolkit": "nvidia/cuda:13.0.2-devel-ubuntu24.04, CPU only; kernel built on NAS, candidate engines completed on ThinkStation using the transferred build cache. All tracked input files checked against the pinned revisions.",
+    "toolkit": "nvidia/cuda:13.0.2-devel-ubuntu24.04, CPU only; kernel built on CPU host, candidate engines completed on RTX PRO 6000 box using the transferred build cache. All tracked input files checked against the pinned revisions.",
     "cmake": {
       "BASALT_MODELS": "qwen4exp",
       "BUILD_TESTING": "ON",

@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`omarchy-itxed`, `sm_120`): Qwen4 RC1 Unified (`4e74c440`) vs `1a4c7f07`
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120`): Qwen4 RC1 Unified (`4e74c440`) vs `1a4c7f07`
 
 **Equal Co-Authors & Collaborators:**
 - **Lasse** ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`)
@@ -12,13 +12,13 @@
 > - **Tier-3 Cold ABBA 8K decode (`B1/C1/C2/B2`, `c=1,4,8`, DFlash2 `df2_max_t=8,a3b_down_stream_min=65`)**: median aggregate E2E is **+1.04% / +0.70% / −0.07%** (cold: `+1.06% / −0.11% / +0.03%`; warm-steady: `+0.86% / +0.49% / +0.21%`). Acceptance and kept tokens/window are identical (`39.89% / 2.656` at `c=1`; `68.70% / 1.703` at `c=4`), `ms/window` is −0.82% / −0.33% / −0.26%.
 > - **Tier-3 Cold ABBA calibrated `int8` prefill (`c=1`, `--max-tokens 1`)**: engine prompt processing is **+2.25% at 32K** (`10060.8 → 10286.8 tok/s`, TTFT `3.258 → 3.204 s`, −1.66%) and **−0.74% at 131K** (`9671.5 → 9600.3 tok/s`, TTFT `13.544 → 13.632 s`, +0.65%). **131,072 tokens fits cleanly** in 32 GB (peak board VRAM `26,290–26,729 MiB`, min free VRAM `5,894 MiB`, including ~3.6 GiB live desktop).
 
-**Queue Item:** Item #103 (`omarchy-itxed`, worker `omarchy-pro4500-rc1-unified-4e74c440`, `lease_epoch=9`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+**Queue Item:** Item #103 (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-rc1-unified-4e74c440`, `lease_epoch=9`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
 
 ---
 
 ## 1. Pinned Artifacts & Common Configuration
 
-| Artifact | Value / Path | SHA-256 (verified on `omarchy-itxed`) |
+| Artifact | Value / Path | SHA-256 (verified on `RTX PRO 4500 box`) |
 |---|---|---|
 | **Candidate RC1 (`C`)** | `Maxrio9/basalt-lab` `release/qwen4-rc1-unified` `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 | **Baseline (`B`)** | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (Item #88 KEEP) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
@@ -26,8 +26,8 @@
 | **External NVFP4 DFlash2 Drafter** | `./qwen4-basalt/qwen4-basalt/dflash2/model.safetensors` | `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d` |
 | **Expert Profile** | `./qwen4-basalt/qwen4-basalt/qwen4exp-40x256.prof` (`40 × 256 = 10240` slots) | `2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a` |
 
-- **Zero builds on `omarchy-itxed` or `nas`:** Both binaries were staged from `thinkstation:/scratch/cas/...` and SHA-256 verified on `omarchy-itxed`. All GPU jobs ran wrapped in `desktop-gpu --timeout 3600`.
-- **Hardware:** `omarchy-itxed`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120`, 32,623 MiB total, stock **200.00 W** power limit verified on every leg via `board.csv`; live desktop ~3.6 GiB baseline).
+- **Zero builds on `RTX PRO 4500 box` or `CPU host`:** Both binaries were staged from `rtxpro6000:/scratch/cas/...` and SHA-256 verified on `RTX PRO 4500 box`. All GPU jobs ran wrapped in `desktop-gpu --timeout 3600`.
+- **Hardware:** `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120`, 32,623 MiB total, stock **200.00 W** power limit verified on every leg via `board.csv`; live desktop ~3.6 GiB baseline).
 - **Common Pinned Flags:**
   ```text
   --kv int8 --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0
@@ -63,7 +63,7 @@ Sequence on one reused solo slot (10 × 128 = 1,280 tokens): `conv, struct, pros
 | `--spec 8 --dflash2 <NVFP4 dir>` | `1024 / 1024` | **`512 / 512`** (`1024/1024` R0+R1) | `[0,1,2,3]` | `1 groups x75` (nonzero, identical) | `6705 MiB` | `608 / 576` | **PASS** |
 
 - Baseline `1a4c7f07` refuses `--deterministic-parity` with `--max-running 4` (`ERR BGEN: no such free slot (--batch 0)`), which RC1 commit `4e74c440` fixes.
-- **Pre-existing `omarchy-itxed` batch-mode observation (verified identical on baseline `1a4c7f07` without `--deterministic-parity` and previously documented in Item #72):** on this 82-SM card, `c=4` BGEN diverges from `c=1` solo on `conv` (@tok 29), `prose` (@tok 54), and `code` (@tok 9), and Round-2 slot-0 `conv` emits token `2` first in `spec0`/`dflash2_ext`. Baseline `1a4c7f07` `c=4` reproduces the exact same `prose`, `code`, and Round-2 slot-0 `token 2` sequences (`7/8` slots bit-identical, `r0_0_conv` identical through tok 65), confirming zero RC1 regression.
+- **Pre-existing `RTX PRO 4500 box` batch-mode observation (verified identical on baseline `1a4c7f07` without `--deterministic-parity` and previously documented in Item #72):** on this 82-SM card, `c=4` BGEN diverges from `c=1` solo on `conv` (@tok 29), `prose` (@tok 54), and `code` (@tok 9), and Round-2 slot-0 `conv` emits token `2` first in `spec0`/`dflash2_ext`. Baseline `1a4c7f07` `c=4` reproduces the exact same `prose`, `code`, and Round-2 slot-0 `token 2` sequences (`7/8` slots bit-identical, `r0_0_conv` identical through tok 65), confirming zero RC1 regression.
 
 ---
 

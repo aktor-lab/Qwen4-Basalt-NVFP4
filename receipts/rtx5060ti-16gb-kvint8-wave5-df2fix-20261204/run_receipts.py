@@ -1,4 +1,4 @@
-"""Cold single-user-turn-v1 400-token receipt runner for brain:0 (RTX 5060 Ti 16 GB).
+"""Cold single-user-turn-v1 400-token receipt runner for RTX 5060 Ti box (RTX 5060 Ti 16 GB).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import argparse
@@ -9,7 +9,7 @@ import pathlib
 import statistics
 import subprocess
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-wave6')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-wave6')
 LOGS = ROOT / 'logs'
 BIN = '/work/bins/fix-16gb-df2'
 FIXTURES = ('code', 'technical-prose', 'structured')

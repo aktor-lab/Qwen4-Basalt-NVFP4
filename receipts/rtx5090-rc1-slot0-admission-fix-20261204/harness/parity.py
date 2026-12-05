@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #164 on system-a (RTX 5090 32 GB, sm_120): RC1 slot-0 deferred-commit drain fix d77c9e3c vs RC1 4e74c440.
+Item #164 on RTX 5090 box (RTX 5090 32 GB, sm_120): RC1 slot-0 deferred-commit drain fix d77c9e3c vs RC1 4e74c440.
 Reproduces the Item #129 fixture-0 slot-0 admission divergence and checks that the fix removes it.
 
 One engine process per (arm, mode, leg): --serve --deterministic-parity --max-running max(width) (64 spec 0, 8 DFlash2), 8192-token per-slot
@@ -13,12 +13,12 @@ Primary gate: candidate fixture 0 at c=8 slot 0 == c=1 == c=8 reversed slot 7, 1
 import fcntl, hashlib, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("/home/lasse/qwen4-work/item164")
-W = Path("/home/lasse/qwen4-work")
+ROOT = Path("<work>/qwen4-work/item164")
+W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
-MODEL = "/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = str(W / "qwen4exp-40x256.prof")
-DF2_DIR = "/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 BINS = {"base": str(ROOT / "bins/basalt-base-4e74c440"), "cand": str(ROOT / "bins/basalt-cand-d77c9e3c")}
 EXP_STR = "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0"
 N_TOK = 128

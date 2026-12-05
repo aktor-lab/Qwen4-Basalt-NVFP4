@@ -1,0 +1,442 @@
+{
+  "mode": "spec0",
+  "oracle": "A (cand 59d80849 + BASE_EXP + levers 0/0) --spec0 (same mode)",
+  "base_exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40",
+  "levers": {
+    "A": "dense_tc_one_splitk=0,gates_wide_grid=0",
+    "B1": "dense_tc_one_splitk=1,gates_wide_grid=0",
+    "B2": "dense_tc_one_splitk=0,gates_wide_grid=1",
+    "B12": "dense_tc_one_splitk=1,gates_wide_grid=1"
+  },
+  "bins": {
+    "parent": "<cas>/fe1b6830038ecd9cc06067820ab13f9ae1abc4370ad919b4a55a6d862bcc3db6/basalt",
+    "cand": "<cas>/a86a1481da64155f1be987bb71d20a36832fcf9c18210f9103ccf449f2173f09/basalt"
+  },
+  "comparisons": {
+    "B1_solo_vs_A_spec0": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B1_batch_vs_A_spec0": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B2_solo_vs_A_spec0": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B2_batch_vs_A_spec0": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B12_solo_vs_A_spec0": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B12_batch_vs_A_spec0": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "P_solo_vs_A_spec0": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "P_batch_vs_A_spec0": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    }
+  },
+  "overlap": {
+    "A": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.527
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.468
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.426
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.45
+      }
+    ],
+    "B1": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.578
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.499
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.444
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.482
+      }
+    ],
+    "B2": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.557
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.504
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.437
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.486
+      }
+    ],
+    "B12": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.565
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.519
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.448
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.503
+      }
+    ],
+    "P": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.578
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.518
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.447
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.5
+      }
+    ]
+  },
+  "engine_info": {
+    "A-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 20274.0
+    },
+    "A-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21494.0
+    },
+    "B1-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 20274.0
+    },
+    "B1-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21494.0
+    },
+    "B2-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 20274.0
+    },
+    "B2-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21494.0
+    },
+    "B12-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 20274.0
+    },
+    "B12-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21494.0
+    },
+    "P-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 20274.0
+    },
+    "P-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21494.0
+    }
+  },
+  "passed": true
+}

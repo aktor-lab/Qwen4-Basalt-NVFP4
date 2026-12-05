@@ -4,8 +4,8 @@ Item #98 sweep aggregation: client receipts + engine per-256-window telemetry (s
 import json, re, statistics as st, sys
 from datetime import datetime, timedelta
 from pathlib import Path
-H = Path("/home/lasse/qwen4-work/item98-profile/speed")
-TZ = timedelta(hours=1)  # system-a local CET
+H = Path("<work>/qwen4-work/item98-profile/speed")
+TZ = timedelta(hours=1)  # RTX 5090 box local CET
 W1 = re.compile(r"^(\d\d-\d\d \d\d:\d\d:\d\d) basalt batch: (\d+) windows, ([\d.]+) rows each: window ([\d.]+) ms \(commit ([\d.]+), draft ([\d.]+)\), between windows ([\d.]+) ms")
 W2 = re.compile(r"per window: ([\d.]+) slots, ([\d.]+) tokens kept, ([\d.]+) drafts offered, ([\d.]+) accepted")
 W3 = re.compile(r"per window: GPU-reach wait ([\d.]+) ms, host per layer ([\d.]+) ms .*?; per layer: ([\d.]+) CPU experts \(([\d.]+) entries\), ([\d.]+) VRAM hits, ([\d.]+) over PCIe")

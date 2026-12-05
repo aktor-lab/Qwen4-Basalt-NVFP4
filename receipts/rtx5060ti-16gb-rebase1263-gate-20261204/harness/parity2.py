@@ -1,4 +1,4 @@
-"""Parity gate phase 2: A/A controls, batch-crash triage, production-cache cross-checks (brain:0).
+"""Parity gate phase 2: A/A controls, batch-crash triage, production-cache cross-checks (RTX 5060 Ti box).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json

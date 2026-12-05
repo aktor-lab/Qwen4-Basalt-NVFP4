@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`thinkstation`): KV cache quality and speed, `--kv fp16` vs `int8` vs `k8v5` vs `k8v4` (Item #35, queue `007-kv-int8-vs-fp16-quality-eval`), 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`): KV cache quality and speed, `--kv fp16` vs `int8` vs `k8v5` vs `k8v4` (Item #35, queue `007-kv-int8-vs-fp16-quality-eval`), 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -33,7 +33,7 @@ Greedy prefix per prompt (`code`, `prose`, `structured`, `code_8k`, `prose_8k`, 
 
 Method (`scripts/kl_eval.py`):
 - Raw `basalt --serve` engine at spec 0, solo, `--max-context 9216`, EOS disabled.
-- Six fixed prompts from `thinkstation:/scratch/work/lane1-pro6000/fixtures`: `code.ids`, `prose.ids`, `struct.ids` (66, 19 and 98 tokens) and `8192-{code,prose,structured}.ids` (8192 tokens each).
+- Six fixed prompts from `rtxpro6000:/scratch/work/lane1-pro6000/fixtures`: `code.ids`, `prose.ids`, `struct.ids` (66, 19 and 98 tokens) and `8192-{code,prose,structured}.ids` (8192 tokens each).
 - fp16 greedy-decodes 512 tokens per prompt. Each prompt plus its fp16 continuation is the reference stream (`kl/ref_streams.json`).
 - Every mode teacher-forces the same streams with the engine's `score=<len(prompt)-1> score_top=0 ppl_t=16` request, which writes whole-vocabulary f32 log-probability rows. That gives 3072 scored rows per mode.
 - KL is the exact KL(fp16 ‖ mode) over the whole vocabulary. Top-1 agreement compares the argmax of the two rows.
@@ -90,13 +90,13 @@ The peak VRAM ranges mix runs with different slot counts (1 vs 8), and the elast
 
 ## Provenance
 
-- Hardware: `thinkstation`, NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, stock clocks.
+- Hardware: `RTX PRO 6000 box`, NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, stock clocks.
 - An unrelated CPU-only build (`basalt-1263-16gb-fix`, ninja `-j16`) was running on the host during part of this run. GPU 0 was dedicated to this run the whole time.
-- Binary: `40b560297b5a9730c86497d266a8801aacdb2d17`, the native `thinkstation` build at `/scratch/work/basalt-1263-rebase/build/bin/basalt` (repo HEAD verified), sha256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`. It is the same binary as the Item #13 Tier-3 KEEP. The sha256 `71268e7c…` named in the queue item is the hub deb13 build used on `system-a` (RTX 5090), and it is not present on `thinkstation`. No compile was needed for this run.
+- Binary: `40b560297b5a9730c86497d266a8801aacdb2d17`, the native `RTX PRO 6000 box` build at `/scratch/work/basalt-1263-rebase/build/bin/basalt` (repo HEAD verified), sha256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`. It is the same binary as the Item #13 Tier-3 KEEP. The sha256 `71268e7c…` named in the queue item is the hub deb13 build used on `RTX 5090 box` (RTX 5090), and it is not present on `RTX PRO 6000 box`. No compile was needed for this run.
 - Model: `/scratch/models/Qwen4-35B-A3B-NVFP4.basalt`. DFlash2 drafter: `/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2`. Expert profile: `qwen4exp-40x256.prof`.
 - Files:
   - `kl/kl_summary.json` (sha256 `ebef5954…`) and the per-mode `kl/<mode>/{cmd.json,greedy.json,*.kl.npy,*.top1.npy,engine.log,wire.log}`
   - `serve_summary.json` (sha256 `b1efa90b…`) and `serve/*.{cmd.json,receipt.json,server.log,harness.log,gpu.csv}`
   - `kv_eval_summary.json`, with the bracketed means and the needle prefill/decode figures
   - `scripts/` (`kl_eval.py`, `run_kv_eval.py`, `post.py`, `speed_receipt.py`)
-- The full-vocabulary fp16 reference rows (2.9 GB of `.lp.npy`) are kept only on `thinkstation:/scratch/work/item35-kv-quality/kl/fp16/`.
+- The full-vocabulary fp16 reference rows (2.9 GB of `.lp.npy`) are kept only on `rtxpro6000:/scratch/work/item35-kv-quality/kl/fp16/`.

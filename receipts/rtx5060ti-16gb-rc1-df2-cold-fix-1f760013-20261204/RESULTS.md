@@ -62,7 +62,7 @@ Direct same-session comparison vs `7e145fe3` (`cmpbase-c4`, `base/fix/fix/base`)
 
 ## 2. Diagnostic Evidence & 3-Mode Screen Summary
 
-Before committing `1f760013`, we screened three candidate designs on `brain:0` (S128 `c=4` DFlash2 `host_moe_plan=0`, 4 phases `chat, thinking, code, chat`):
+Before committing `1f760013`, we screened three candidate designs on `RTX 5060 Ti box` (S128 `c=4` DFlash2 `host_moe_plan=0`, 4 phases `chat, thinking, code, chat`):
 
 | Mode | 4-Phase Decode Tail Sum | Per-Phase Tails (s) | Stalls >= 500 ms (Max Gap) | ZFS `prefetch_data_misses` | NVMe Read Traffic |
 |---|---:|---|---:|---:|---:|
@@ -144,5 +144,5 @@ Pinned flags (identical to Item #106):
 - `gate_pass.json` — `fast_gate.py --tier 1 --quality-mode exact --parity-first` receipt (`PASS`, 6144/6144 external reference match).
 - `tier1_parity/` — `armB-dec_moe_parity-a3b.json`, `gate-batchAA-S128-summary.json`, `gate-batchspec-S128-summary.json`, `all-ids.jsonl`.
 - `tier23_abba/abba155-analysis.json` — Complete structured bracket, pooled two-order, ZFS/NVMe I/O, and safety analysis.
-- `harness/` — Reproducible scripts (`run-item155.sh`, `armB155.py`, `gate155.py`, `measure155.py`, `abba155.py`, `analyze155.py`).
+- `harness/` — Reproducible scripts (`run-b9436f.sh`, `armB155.py`, `gate155.py`, `measure155.py`, `abba155.py`, `analyze155.py`).
 - `run-logs.tar.gz` — Raw structured JSON, engine stderr, 0.6 s GPU CSVs, ZFS/NVMe I/O snapshots, and disk/isolation checks for all 33 launches.

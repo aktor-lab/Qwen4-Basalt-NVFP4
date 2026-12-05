@@ -35,9 +35,9 @@
   "notes": null,
   "desktop_session": true,
   "gpu_mem_used_mib_at_init": 3190.0,
-  "host": "omarchy-itxed",
+  "host": "RTX PRO 4500 box",
   "arch": "x86_64",
-  "kernel": "7.3.6-5-omarchy",
+  "kernel": "7.3.6-5-rtxpro4500",
   "gpu": {
     "name": "RTX PRO 4500 Blackwell",
     "compute_cap": "12.0",
@@ -54,7 +54,7 @@
   "launch": {
     "path": "run-cell.sh",
     "sha256": "9e02015b528e81f0eb12eb50b1ebbc9583d9526f5390d7a9c34bee568944294a",
-    "text": "#!/bin/bash\nset -eu\ncd /home/lasse/Work/runs/pro4500-dflash2-wave4-20261204\nsource <WORK_DIR>/qwen4-basalt/env.sh\nwhile true; do\n    rc=0\n    python3 /home/lasse/.local/share/lab-research-lease/experiment_guard.py --timeout 420 -- \"$PY\" cell.py \"$@\" || rc=$?\n    [[ $rc == 75 ]] || exit \"$rc\"\n    sleep 15\ndone\n"
+    "text": "#!/bin/bash\nset -eu\ncd <work>/Work/runs/pro4500-dflash2-wave4-20261204\nsource <WORK_DIR>/qwen4-basalt/env.sh\nwhile true; do\n    rc=0\n    python3 <work>/.local/share/lab-research-lease/experiment_guard.py --timeout 420 -- \"$PY\" cell.py \"$@\" || rc=$?\n    [[ $rc == 75 ]] || exit \"$rc\"\n    sleep 15\ndone\n"
   },
   "model_files": {
     "total_bytes": 45361087898,

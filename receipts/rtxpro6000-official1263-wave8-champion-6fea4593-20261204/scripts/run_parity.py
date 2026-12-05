@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #70 Step 2: Exact greedy token-ID parity on RTX PRO 6000 Blackwell (thinkstation).
+"""Item #70 Step 2: Exact greedy token-ID parity on RTX PRO 6000 Blackwell (RTX PRO 6000 box).
 Compares candidate 6fea459319 vs baseline 6bd4e41480 on official #1263 pack with:
   - --deterministic-parity --kv int8 --prompt-cache 0
   - --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0

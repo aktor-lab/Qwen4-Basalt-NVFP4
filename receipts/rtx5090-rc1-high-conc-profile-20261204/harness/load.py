@@ -3,7 +3,7 @@
 Item #98 steady-state load: N concurrent streaming requests at ~ctx prompt tokens with long max_tokens.
 Writes <ready> once every stream has produced its first token (all slots decoding), then keeps streaming until killed."""
 import json, sys, threading, time, urllib.request
-sys.path.insert(0, "/home/lasse/qwen4-work/item91-screen/harness")
+sys.path.insert(0, "<work>/qwen4-work/item91-screen/harness")
 from speed_receipt import make_padded_prompt
 url, n, ctx, cpt, ready, max_tok = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[5], int(sys.argv[6])
 WL = ["code", "prose", "structured"]

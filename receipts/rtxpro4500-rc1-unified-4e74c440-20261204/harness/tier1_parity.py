@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #103 Tier-1 full-residency exact greedy parity on omarchy-itxed (RTX PRO 4500 32 GB, sm_120).
+Item #103 Tier-1 full-residency exact greedy parity on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120).
 RC 4e74c440 (release/qwen4-rc1-unified) vs baseline 1a4c7f07.
 
 c=1: per mode, RC cold A/A (rc-a, rc-b) then baseline. One reused solo slot (zero_slot reuse), sequence
@@ -63,7 +63,7 @@ def run_session(tag, binary, mode_flags, conc):
     t0 = time.monotonic(); rows = []
     with open(LOCK, "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
-        # GPU admission is handled by desktop-gpu on omarchy-itxed (compositor/browser always present)
+        # GPU admission is handled by desktop-gpu on RTX PRO 4500 box (compositor/browser always present)
         err_f = (out / "engine.log").open("w"); wire_f = (out / "wire.log").open("w", buffering=1)
         mon = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,memory.used,memory.free,power.draw,power.limit",
                                 "--format=csv,noheader,nounits", "-lms", "200"], stdout=(out / "board.csv").open("w"))

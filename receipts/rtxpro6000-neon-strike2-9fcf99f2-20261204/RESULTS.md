@@ -2,8 +2,8 @@
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
-**Host / GPU:** `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
-**Queue Card:** `queue/basalt-sm120/000-neon-strike2-sm120-high-c-fusion-stack.json` *(left open for `system-a` RTX 5090 32 GB residency-floor evaluation)*  
+**Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
+**Queue Card:** `queue/basalt-sm120/000-neon-strike2-sm120-high-c-fusion-stack.json` *(left open for `RTX 5090 box` RTX 5090 32 GB residency-floor evaluation)*  
 **Verdict (PRO 6000 96 GB):** **REJECT (DOES NOT CROSS >= +5% BREAKTHROUGH BAR; REGRESSES `-1.88%` TO `-3.55%` VS PROMOTED SINGLE-LEVER CHAMPION `4cec02b5`)**
 
 ## Headline Summary
@@ -28,7 +28,7 @@ Candidate Strike #2 (`9fcf99f297383bf884e5a7d90bccd8a699cfeae8`, `Maxrio9/basalt
    - **`c=64` Plain:** `2,267.86` (`4cec02b5`) -> `2,187.36 tok/s` (`9fcf99f2`, **`-3.55%`**, `+1.038 ms/win`; peak power drops `596 -> 568 W`, `-28 W`).
 4. **Mechanistic Diagnosis & Next Action:**
    - The onset of regression at `c=16` (`-1.88%`, before `hc_fused_wide_kernel` activates) together with the `-25 W` to `-35 W` GPU power drop at `c=32..64` points directly to SM occupancy / L2-throughput starvation in the bundled wide-fusion kernels (`dense_tc_pair` WIDE+DB at `occ=1` / `dense_tc` wide — matching Item #158 `bded1f50`'s `-3.94%` regression on RTX 5090 — plus `rec_single_seg_wide_kernel` `ld/st.global.cs` L2 streaming and `hc_fused_wide_kernel` 210-reg M>=32).
-   - **Action:** Retain `4cec02b5` (`2,300 tok/s` DF2 `c=64`, `+7.56%`) as the PRO 6000 / `sm_120` champion. Do NOT promote bundled `9fcf99f2` to Release Bot. Cherry-pick/ablate Lever #1 (host/graph sync collapse) and Lever #6 (`df2_hooks.reset()` + 32 GB residency floor) individually on top of `4cec02b5`, and keep the shared `basalt-sm120` queue card open for `system-a` (RTX 5090 32 GB) where Lever #6's 32 GB residency floor can be evaluated on the 32 GB `c=64` cliff.
+   - **Action:** Retain `4cec02b5` (`2,300 tok/s` DF2 `c=64`, `+7.56%`) as the PRO 6000 / `sm_120` champion. Do NOT promote bundled `9fcf99f2` to Release Bot. Cherry-pick/ablate Lever #1 (host/graph sync collapse) and Lever #6 (`df2_hooks.reset()` + 32 GB residency floor) individually on top of `4cec02b5`, and keep the shared `basalt-sm120` queue card open for `RTX 5090 box` (RTX 5090 32 GB) where Lever #6's 32 GB residency floor can be evaluated on the 32 GB `c=64` cliff.
 
 ## Provenance
 
@@ -109,4 +109,4 @@ Measured strictly over full-overlap decode windows using direct `BGEN` simultane
 
 ## 4. Conclusion
 
-Although `9fcf99f2` clears exact greedy parity (`17,296/17,296`, 0 diffs) and `c=16 -> c=1` decongestion draft re-entry with zero VRAM regression, the bundled 6-lever stack is **REJECT** on RTX PRO 6000 Blackwell: it peaks at `+4.01%` vs RC1 (failing the `>= +5%` Release Bot breakthrough bar) and **regresses `-1.88%` to `-3.55%`** against already-promoted single-lever `4cec02b5` (`2,299.87 tok/s` DF2 `c=64`, `+7.56%`) while dropping peak GPU power by `25–35 W`. Keep `4cec02b5` as the `sm_120` PRO 6000 champion and ablate Lever #1 (sync collapse) and Lever #6 (`df2_hooks.reset()` + 32 GB residency floor) individually on top of `4cec02b5`; leave the shared `basalt-sm120` queue card open for `system-a` (RTX 5090 32 GB) evaluation of Lever #6's 32 GB residency floor.
+Although `9fcf99f2` clears exact greedy parity (`17,296/17,296`, 0 diffs) and `c=16 -> c=1` decongestion draft re-entry with zero VRAM regression, the bundled 6-lever stack is **REJECT** on RTX PRO 6000 Blackwell: it peaks at `+4.01%` vs RC1 (failing the `>= +5%` Release Bot breakthrough bar) and **regresses `-1.88%` to `-3.55%`** against already-promoted single-lever `4cec02b5` (`2,299.87 tok/s` DF2 `c=64`, `+7.56%`) while dropping peak GPU power by `25–35 W`. Keep `4cec02b5` as the `sm_120` PRO 6000 champion and ablate Lever #1 (sync collapse) and Lever #6 (`df2_hooks.reset()` + 32 GB residency floor) individually on top of `4cec02b5`; leave the shared `basalt-sm120` queue card open for `RTX 5090 box` (RTX 5090 32 GB) evaluation of Lever #6's 32 GB residency floor.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-cd /home/lasse/qwen4-work/item98-profile
+cd <work>/qwen4-work/item98-profile
 
 P=harness/prof.sh
 $P df2-8k   df2   16384 8192 5.3 1,8,16,32,64

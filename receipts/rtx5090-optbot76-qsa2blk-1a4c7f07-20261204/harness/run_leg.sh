@@ -3,8 +3,8 @@ set -euo pipefail
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 # Item #77 cold ABBA leg. kind=pf (long prefill 32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
 arm=$1; bin_path=$2; engine_tag=$3; kind=$4
-H=/home/lasse/qwen4-work/item77-screen
-SRC=/home/lasse/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/item77-screen
+SRC=<work>/qwen4-work/item4-screen/src-rebase1263
 EXP="a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
 if [[ "$kind" == "pf" ]]; then
   max_ctx=135168; max_running=1; contexts=32768,131072; conc=1; max_tokens=1; reps=3
@@ -13,23 +13,23 @@ else
 fi
 out="$H/speed/$arm"
 mkdir -p "$out" "$out/cache"
-exec 8>/home/lasse/qwen4-work/wave3/gpu.lock
+exec 8><work>/qwen4-work/wave3/gpu.lock
 flock -x 8
 test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
 until [[ $(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits) == 0 ]]; do sleep 1; done
 ! ss -ltn | grep -q ":24982 "
 flags=(
-  --model /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt
+  --model <models>/Qwen4-35B-A3B-NVFP4.basalt
   --max-context "$max_ctx"
-  --expert-profile /home/lasse/qwen4-work/qwen4exp-40x256.prof
+  --expert-profile <work>/qwen4-work/qwen4exp-40x256.prof
   --expert-cache 10240 --resident-experts --ple-io direct --kv int8
   --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0
   --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0
   --max-running "$max_running" --spec 8 --prompt-cache 0
-  --dflash2 /home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2
+  --dflash2 <models>/RadixArk--Qwen4-35B-A3B-Dflash2
   --exp "$EXP"
 )
-cmd=(env XDG_CACHE_HOME="$out/cache" PYTHONPATH="$SRC" /home/lasse/runs/basalt5090/py/bin/python -m serve.server
+cmd=(env XDG_CACHE_HOME="$out/cache" PYTHONPATH="$SRC" <work>/runs/basalt5090/py/bin/python -m serve.server
   --alias RadixArk--Qwen4-35B-A3B-NVFP4 --host 127.0.0.1 --port 24982 --gpu 0 --answer-room 0
   --engine-bin "$bin_path" "${flags[@]}")
 printf "%q " "${cmd[@]}" > "$out/command.txt"
@@ -56,7 +56,7 @@ curl -s http://127.0.0.1:24982/v1/chat/completions -H "Content-Type: application
   -d '{"model":"RadixArk--Qwen4-35B-A3B-NVFP4","temperature":0,"max_tokens":48,"messages":[{"role":"user","content":"What is the capital of France? Answer in one short sentence."}]}' \
   > "$out/sanity.json" || true
 rc=0
-python3 /home/lasse/qwen4-work/item59-screen/speed_receipt.py \
+python3 <work>/qwen4-work/item59-screen/speed_receipt.py \
   --base-url http://127.0.0.1:24982/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
   --engine "$engine_tag" --quant nvfp4 --card rtx5090 --drafter "spec8-dflash2-direct-int8" \
   --contexts "$contexts" --concurrency "$conc" --workloads code,prose,structured \

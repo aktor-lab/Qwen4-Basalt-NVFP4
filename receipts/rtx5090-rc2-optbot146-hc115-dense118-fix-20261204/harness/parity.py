@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #158 exact greedy parity on system-a (RTX 5090 32 GB, sm_120).
+Item #158 exact greedy parity on RTX 5090 box (RTX 5090 32 GB, sm_120).
 Candidate bded1f50 (Item #158 dense_tc one_ok SMEM + hc_fused wide lbar, T>=25 gate) vs baseline RC1 4e74c440.
 
 One engine process per (arm, mode): --serve --deterministic-parity --max-running 64, 8192-token per-slot fixtures.
@@ -12,12 +12,12 @@ Every row is also checked against the same fixture's first spec-0 IDs (cross-wid
 import fcntl, hashlib, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("/home/lasse/qwen4-work/item158-hc115-dense118")
-W = Path("/home/lasse/qwen4-work")
+ROOT = Path("<work>/qwen4-work/item158-hc115-dense118")
+W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
-MODEL = "/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = str(W / "qwen4exp-40x256.prof")
-DF2_DIR = "/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 BINS = {"base": str(ROOT / "run-bin/basalt-base-4e74c440"), "cand": str(ROOT / "run-bin/basalt-cand-bded1f50")}
 EXP_STR = "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0"
 N_TOK = 128

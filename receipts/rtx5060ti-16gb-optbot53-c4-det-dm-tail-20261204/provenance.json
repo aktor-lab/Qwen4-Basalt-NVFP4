@@ -1,5 +1,8 @@
 {
-  "authors": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
   "coauthor_trailer": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>",
   "item": 56,
   "queue_card": "queue/basalt-sm120/001-optbot53-16gb-c4-det-dm-tail.json",
@@ -11,7 +14,7 @@
   "arm_c_solo_and_spec_run": false,
   "arm_d_abba_run": false,
   "gpu": {
-    "host": "brain",
+    "host": "RTX 5060 Ti box",
     "device_index": 0,
     "name": "NVIDIA GeForce RTX 5060 Ti 16 GB",
     "architecture": "sm_120",
@@ -25,7 +28,7 @@
       "revision": "9876d94a979bcdd6813e82a9be7c7c91a5a21712",
       "parent": "e5a59abf41122a5f2e0b39e573872def449dec1e",
       "sha256": "9faee67219811a376684c8c1377f00f1d93dd5bab74aed274601930fd3651eea",
-      "build": "ThinkStation CPU-only Tier-0 (linked CUDA code and 115 CUDA objects bitwise identical to e5a59abf, 48,128 B max static SMEM, zero new/increased spills, nvfp4_cpu_rows_test passed)"
+      "build": "RTX PRO 6000 box CPU-only Tier-0 (linked CUDA code and 115 CUDA objects bitwise identical to e5a59abf, 48,128 B max static SMEM, zero new/increased spills, nvfp4_cpu_rows_test passed)"
     },
     "test": {
       "name": "dec_moe_parity",
@@ -36,7 +39,7 @@
       "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b"
     }
   },
-  "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (brain:/home/lasse/runs/basalt5090/models, same pack as Items #12/#36/#46)",
+  "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (rtx5060ti:<work>/runs/basalt5090/models, same pack as Items #12/#36/#46)",
   "settings": "--serve --gpu 0 --expert-profile data/profiles/qwen4exp-40x256.prof --expert-cache 128 --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --kv-resident 0 --ple-io direct --suffix-draft 0 --prompt-cache 0 --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --max-context 8192; --exp host_moe_plan=1,a3b_down_stream_min=65; batch c=4 --max-running 4 --spec 0 temperature=0 without --deterministic-parity",
   "guardrails": {
     "root_avail_min_bytes": 16465846272,
@@ -44,8 +47,8 @@
     "root_samples": 131,
     "vault_changed_launches": 0,
     "launches": 3,
-    "builds_on_nas_or_brain": 0,
+    "builds_on_cpuhost_or_rtx5060ti": 0,
     "gpu0_idle_closeout_mib": 2
   },
-  "run_dir": "brain:/home/lasse/runs/basalt-16gb-optbot53 (tank/home)"
+  "run_dir": "rtx5060ti:<work>/runs/basalt-16gb-optbot53 (tank/home)"
 }

@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-12-05T08:43:05.269288+00:00",
+  "host": "RTX PRO 4500 box",
+  "engine": "basalt-cea5baa9-s0",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtxpro4500",
+  "drafter": "none",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1
+    ],
+    "workloads": [
+      "conv"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 19992,
+  "theoretical_plain_ceiling_tok_s": 354.76,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "conv",
+      "concurrency": 1,
+      "median_prompt_tokens": 8242,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.61,
+      "median_stream_tok_s": 205.38,
+      "median_agg_tok_s": 111.4,
+      "median_agg_decode_tok_s": 205.38,
+      "median_ttft_s": 0.826,
+      "median_prefill_tok_s": 9984.1,
+      "valid": true,
+      "ceiling_pct": 57.9,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "<work>/q4b-item278/work/cal_cache.json",
+    "hits": 1,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "conv": {
+        "stream_tok_s": {
+          "c1": 205.38
+        },
+        "agg_decode_tok_s": {
+          "c1": 205.38
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": null,
+      "code": null,
+      "conv": 205.38
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [
+        "conv"
+      ],
+      "missing": [
+        "prose",
+        "code"
+      ],
+      "complete": false,
+      "mean_tok_s": 205.38
+    },
+    "informational_medians": {}
+  }
+}

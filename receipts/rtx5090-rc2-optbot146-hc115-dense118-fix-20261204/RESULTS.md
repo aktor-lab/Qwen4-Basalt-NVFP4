@@ -2,7 +2,7 @@
 
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Tier 2 REJECT (regressed).** Candidate `bded1f50` (optbot146) passed exact matched-launch greedy parity against RC1 `4e74c440`. Decode regressed at width 32 in both the 8K panel (-3.94%) and the fully resident 2K panel (-3.16%), with baseline A1/A2 spreads under 0.8%. No cell reached +3%, so this is not a +5% breakthrough. The candidate was not promoted to thinkstation.
+**Tier 2 REJECT (regressed).** Candidate `bded1f50` (optbot146) passed exact matched-launch greedy parity against RC1 `4e74c440`. Decode regressed at width 32 in both the 8K panel (-3.94%) and the fully resident 2K panel (-3.16%), with baseline A1/A2 spreads under 0.8%. No cell reached +3%, so this is not a +5% breakthrough. The candidate was not promoted to RTX PRO 6000 box.
 
 ## Exact greedy parity: PASS
 
@@ -48,8 +48,8 @@ The 8K plain arms gave up about 410 to 430 expert slots at the widest width and 
 
 ## Method
 
-- Host system-a, RTX 5090 32 GB, sm_120, lease epoch 35. Parity and the sweep were launched with `tools/gpu_run.py run --profile iterate --lease-epoch 35`.
-- Binaries came from thinkstation CAS: baseline `72cc3331…` (GCC 13.3, CUDA 13.0.88, Ubuntu 24.04 container) and candidate `d632192c…` (GCC 15.2, CUDA 13.1, host build). Both digests matched before the run (`binaries.sha256`). The candidate needs glibc 2.43, which system-a (Debian, glibc 2.41) does not provide. Both builds therefore ran under the same isolated glibc 2.43 loader that Item #135 used (`runtime.sha256`). As in Item #135, the binaries came from different compilers, and compiler-version effects are not separated out.
+- Host RTX 5090 box, RTX 5090 32 GB, sm_120, lease epoch 35. Parity and the sweep were launched with `tools/gpu_run.py run --profile iterate --lease-epoch 35`.
+- Binaries came from RTX PRO 6000 box CAS: baseline `72cc3331…` (GCC 13.3, CUDA 13.0.88, Ubuntu 24.04 container) and candidate `d632192c…` (GCC 15.2, CUDA 13.1, host build). Both digests matched before the run (`binaries.sha256`). The candidate needs glibc 2.43, which RTX 5090 box (Debian, glibc 2.41) does not provide. Both builds therefore ran under the same isolated glibc 2.43 loader that Item #135 used (`runtime.sha256`). As in Item #135, the binaries came from different compilers, and compiler-version effects are not separated out.
 - Parity used the Item #129/#135 8,192-token BGEN fixture panel (`fixtures.json`): 128 greedy IDs per stream, seed 42, `--kv int8 --ple-io direct --prompt-cache 0 --deterministic-parity`, 10,240 resident experts. The run order was baseline A/A, then candidate against baseline, then candidate A/A, then DFlash2 c=1 (`harness/parity.py`).
 - Every arm started a fresh Basalt process, in the order A1, B, A2 for each context and mode. Server flags were `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts`. Plain arms used `--spec 0`. DFlash2 arms used `--spec 8` with `df2_max_t=40`. The engine context caps were 8,704 and 2,560 tokens.
 - The bench was `bench/speed_receipt.py --profile iterate` (`harness/`): temperature 0, a 200-token cap, calibrated prompts within 1% of target and nonce seed `item158-hc115-dense118-v1`, shared across arms. The 2K panel used the clipped-padding variant.

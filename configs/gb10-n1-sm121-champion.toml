@@ -1,0 +1,33 @@
+title = "GB10 sm_121 #1263 rebase lossless DFlash2 + mapped PLE champion"
+authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+repo = "https://github.com/Maxrio9/basalt"
+branch = "qwen4-nvfp4-gb10"
+engine = "40b560297b5a9730c86497d266a8801aacdb2d17"
+binary_sha256 = "c49e264cf72664353b7ff67cfc2bfe872952ae316a96708971ae1e41554fe6ee"
+control_engine = "af7153c7a74427d1bcf4e1987166cdaafa551a76"
+control_binary_sha256 = "c15f63c5a4f89f2073c8f46f3f7ad3aafb53f44f0cc0445aac4f02fa40b1e128"
+model_sha256 = "3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+drafter = "RadixArk/Qwen4-35B-A3B-Dflash2"
+cuda_compiler = "/usr/local/cuda/bin/nvcc"
+cuda_version = "13.0.88"
+cmake = ["-DCMAKE_CUDA_ARCHITECTURES=121", "-DBASALT_MODELS=qwen4exp", "-DBUILD_TESTING=ON", "-DCMAKE_BUILD_TYPE=Release"]
+flags = [
+  "--ple-io", "mapped",
+  "--spec", "8",
+  "--expert-cache", "10240",
+  "--vram-elastic",
+  "--adapt-swaps", "0",
+  "--peer-adapt-swaps", "0",
+  "--prompt-cache", "0",
+  "--answer-room", "0",
+  "--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>",
+  "--exp", "q80p_2048=1"
+]
+solo_exp = "q80p_2048=1,a3b_down_stream_min=1000000"
+gb10_defaults = { df2_full_graph = 1, df2_busy_slots = 8, df2_busy_window = 1, skip_df2_commit_when_busy_plain = true }
+max_running_interactive = 1
+max_running_serving = 8
+contexts_qualified = [8192, 32768, 131072]
+temperature = 0
+receipt = "../receipts/gb10-n1-sm121-rebase-1263-20261204/RESULTS.md"

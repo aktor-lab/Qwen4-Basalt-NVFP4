@@ -1,20 +1,50 @@
 {
-  "authors": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
   "coauthor_trailer": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>",
   "status": "rejected_for_16gb_as_is",
   "greedy_parity_passed": false,
   "queue_card": "queue/basalt-sm120/015-rebase-1263-dflash2-champions-brain0-16gb.json",
   "gpu": {
-    "host": "brain", "device_index": 0, "name": "NVIDIA GeForce RTX 5060 Ti", "vram_mib": 16311, "architecture": "sm_120",
+    "host": "RTX 5060 Ti box",
+    "device_index": 0,
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_mib": 16311,
+    "architecture": "sm_120",
     "gpu1_isolation": "CUDA_VISIBLE_DEVICES=0 + CDI nvidia.com/gpu=0, test ! -e /dev/nvidia1 inside every container; GPU 1 Vault compute-app list identical before/after all 130 launches"
   },
   "binaries": {
-    "candidate": {"repository": "Maxrio9/basalt-lab", "branch": "rebase/qwen4-1263-dflash2-champions", "revision": "40b560297b5a9730c86497d266a8801aacdb2d17", "sha256": "71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85", "build": "deb13 sm_120, omarchy-itxed system-a-wave67-screen-20261204/out/rebase1263"},
-    "parity_baseline": {"revision": "af7153c7a74427d1bcf4e1987166cdaafa551a76", "sha256": "af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a", "build": "deb13 sm_120, same toolchain, out/base-af7153c7"},
-    "champion": {"branch": "fix/16gb-partial-residency-dflash2", "base_revision": "388803c7029530dace56d63151691be317c611c8", "fix_revision": "6b8c080ce18bec4c1b0c9e0bc128169798a28b38", "sha256": "8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1", "note": "brain:0 champion binary bins/fix-16gb-df2 from basalt-16gb-wave6 (stored as bins/champ-4849207c8c in this run; its git stamp is 388803c702, not 4849207c8c)"}
+    "candidate": {
+      "repository": "Maxrio9/basalt-lab",
+      "branch": "rebase/qwen4-1263-dflash2-champions",
+      "revision": "40b560297b5a9730c86497d266a8801aacdb2d17",
+      "sha256": "71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85",
+      "build": "deb13 sm_120, RTX PRO 4500 box rtx5090-wave67-screen-20261204/out/rebase1263"
+    },
+    "parity_baseline": {
+      "revision": "af7153c7a74427d1bcf4e1987166cdaafa551a76",
+      "sha256": "af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a",
+      "build": "deb13 sm_120, same toolchain, out/base-af7153c7"
+    },
+    "champion": {
+      "branch": "fix/16gb-partial-residency-dflash2",
+      "base_revision": "388803c7029530dace56d63151691be317c611c8",
+      "fix_revision": "6b8c080ce18bec4c1b0c9e0bc128169798a28b38",
+      "sha256": "8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1",
+      "note": "RTX 5060 Ti box champion binary bins/fix-16gb-df2 from basalt-16gb-wave6 (stored as bins/champ-4849207c8c in this run; its git stamp is 388803c702, not 4849207c8c)"
+    }
   },
   "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (pre-#1263 pack, 45358979090 bytes)",
   "settings": "--serve --gpu 0 --kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --expert-profile; rootless docker --read-only --network=none --memory=15g",
-  "guardrails": {"root_avail_min_bytes": 16465858560, "root_floor_bytes": 16000000000, "gpu0_min_free_mib": 1091, "vault_changed_launches": 0, "launches": 130, "builds_on_nas_or_brain": 0},
-  "run_dir": "brain:/home/lasse/runs/basalt-16gb-rebase1263 (tank/home)"
+  "guardrails": {
+    "root_avail_min_bytes": 16465858560,
+    "root_floor_bytes": 16000000000,
+    "gpu0_min_free_mib": 1091,
+    "vault_changed_launches": 0,
+    "launches": 130,
+    "builds_on_cpuhost_or_rtx5060ti": 0
+  },
+  "run_dir": "rtx5060ti:<work>/runs/basalt-16gb-rebase1263 (tank/home)"
 }

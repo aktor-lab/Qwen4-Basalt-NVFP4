@@ -1,0 +1,314 @@
+{
+ "arms": {
+  "base_1a4c7f07__c4__spec0__A1": {
+   "label": "base_1a4c7f07__c4__spec0__A1",
+   "cmd": [
+    "<lab>/build/optbot84-rc1/base/bin/basalt",
+    "--serve",
+    "--model",
+    "<models>/Qwen4-35B-A3B-NVFP4.basalt",
+    "--max-context",
+    "8192",
+    "--max-running",
+    "4",
+    "--kv",
+    "int8",
+    "--prompt-cache",
+    "0",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--ple-io",
+    "mapped",
+    "--exp",
+    "a3b_down_stream_min=65,df2_busy_slots=8,df2_busy_window=1,q80p_2048=1",
+    "--deterministic-parity",
+    "--expert-profile",
+    "<work>/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof",
+    "--expert-cache",
+    "10240",
+    "--spec",
+    "0"
+   ],
+   "load_s": 13.065155267715454,
+   "status": "failed",
+   "error": "ERR BGEN: no such free slot (--batch 0) or a bad max_new",
+   "wall_s": 0.009927749633789062,
+   "ids": {
+    "conv": [],
+    "struct": [],
+    "prose": [],
+    "code": []
+   },
+   "bdone": {},
+   "badm": {},
+   "spans": {
+    "0": null,
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "slots_overlap": false,
+   "round_groups": [],
+   "err_flags": [
+    "basalt: warning: --exp q80p_2048=1 ignored: the MTP draft head reads the head's Q8_0 rows",
+    "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+    "basalt: GB10 mapped PLE: 160003584 Q8_0 rows, 20.27 GiB shared by CPU and GPU",
+    "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt",
+    "basalt: FileExpertSource: allocating 2.13 GiB page-locked cache complement",
+    "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.28 GB read in the start's pass (unbuffered)",
+    "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.13 GiB, pinned 2.13 GiB in 2 s; page-locked and mapped",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "base_1a4c7f07__c4__spec8_dflash2_dir__A1": {
+   "label": "base_1a4c7f07__c4__spec8_dflash2_dir__A1",
+   "cmd": [
+    "<lab>/build/optbot84-rc1/base/bin/basalt",
+    "--serve",
+    "--model",
+    "<models>/Qwen4-35B-A3B-NVFP4.basalt",
+    "--max-context",
+    "8192",
+    "--max-running",
+    "4",
+    "--kv",
+    "int8",
+    "--prompt-cache",
+    "0",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--ple-io",
+    "mapped",
+    "--exp",
+    "a3b_down_stream_min=65,df2_busy_slots=8,df2_busy_window=1,q80p_2048=1",
+    "--deterministic-parity",
+    "--expert-profile",
+    "<work>/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof",
+    "--expert-cache",
+    "10240",
+    "--spec",
+    "8",
+    "--dflash2",
+    "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
+   ],
+   "load_s": 13.69914960861206,
+   "status": "failed",
+   "error": "ERR BGEN: no such free slot (--batch 0) or a bad max_new",
+   "wall_s": 0.0003018379211425781,
+   "ids": {
+    "conv": [],
+    "struct": [],
+    "prose": [],
+    "code": []
+   },
+   "bdone": {},
+   "badm": {},
+   "spans": {
+    "0": null,
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "slots_overlap": false,
+   "round_groups": [],
+   "err_flags": [
+    "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+    "basalt: GB10 mapped PLE: 160003584 Q8_0 rows, 20.27 GiB shared by CPU and GPU",
+    "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt",
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt: FileExpertSource: allocating 2.13 GiB page-locked cache complement",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 719.18 MiB)",
+    "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.28 GB read in the start's pass (unbuffered)",
+    "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.13 GiB, pinned 2.13 GiB in 2 s; page-locked and mapped",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  },
+  "base_1a4c7f07__c4__spec8_mtp__A1": {
+   "label": "base_1a4c7f07__c4__spec8_mtp__A1",
+   "cmd": [
+    "<lab>/build/optbot84-rc1/base/bin/basalt",
+    "--serve",
+    "--model",
+    "<models>/Qwen4-35B-A3B-NVFP4.basalt",
+    "--max-context",
+    "8192",
+    "--max-running",
+    "4",
+    "--kv",
+    "int8",
+    "--prompt-cache",
+    "0",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--ple-io",
+    "mapped",
+    "--exp",
+    "a3b_down_stream_min=65,df2_busy_slots=8,df2_busy_window=1,q80p_2048=1",
+    "--deterministic-parity",
+    "--expert-profile",
+    "<work>/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof",
+    "--expert-cache",
+    "10240",
+    "--spec",
+    "8",
+    "--drafter",
+    "mtp"
+   ],
+   "load_s": 12.875155448913574,
+   "status": "failed",
+   "error": "ERR BGEN: no such free slot (--batch 0) or a bad max_new",
+   "wall_s": 0.0003845691680908203,
+   "ids": {
+    "conv": [],
+    "struct": [],
+    "prose": [],
+    "code": []
+   },
+   "bdone": {},
+   "badm": {},
+   "spans": {
+    "0": null,
+    "1": null,
+    "2": null,
+    "3": null
+   },
+   "slots_overlap": false,
+   "round_groups": [],
+   "err_flags": [
+    "basalt: warning: --exp q80p_2048=1 ignored: the MTP draft head reads the head's Q8_0 rows",
+    "basalt: deterministic parity: solo, fixed MTP width, static decode residency, CPU misses",
+    "basalt: GB10 mapped PLE: 160003584 Q8_0 rows, 20.27 GiB shared by CPU and GPU",
+    "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt",
+    "basalt: FileExpertSource: allocating 2.13 GiB page-locked cache complement",
+    "basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 2.28 GB read in the start's pass (unbuffered)",
+    "basalt: FileExpertSource: mapped pinned cache complement ready: resident 2.13 GiB, pinned 2.13 GiB in 2 s; page-locked and mapped",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident"
+   ]
+  }
+ },
+ "summary": {
+  "rc_vs_base_c4_spec0": {
+   "pass": false,
+   "diffs": {
+    "conv": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "struct": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "prose": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "code": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    }
+   }
+  },
+  "base_spec0_vs_base_c4spec0": {
+   "pass": true,
+   "diffs": {}
+  },
+  "rc_spec0_vs_rc_c4spec0": {
+   "pass": true,
+   "diffs": {}
+  },
+  "rc_vs_base_c4_spec8_dflash2_dir": {
+   "pass": false,
+   "diffs": {
+    "conv": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "struct": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "prose": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "code": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    }
+   }
+  },
+  "base_spec8_dflash2_dir_vs_base_c4spec0": {
+   "pass": true,
+   "diffs": {}
+  },
+  "rc_spec8_dflash2_dir_vs_rc_c4spec0": {
+   "pass": false,
+   "diffs": {
+    "prose": {
+     "pos": 481,
+     "ref": 3520,
+     "cand": 18402
+    }
+   }
+  },
+  "rc_vs_base_c4_spec8_mtp": {
+   "pass": false,
+   "diffs": {
+    "conv": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "struct": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "prose": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    },
+    "code": {
+     "pos": 0,
+     "len_ref": 0,
+     "len_cand": 512
+    }
+   }
+  },
+  "base_spec8_mtp_vs_base_c4spec0": {
+   "pass": true,
+   "diffs": {}
+  },
+  "rc_spec8_mtp_vs_rc_c4spec0": {
+   "pass": false,
+   "diffs": {
+    "prose": {
+     "pos": 507,
+     "ref": 29350,
+     "cand": 36153
+    }
+   }
+  }
+ }
+}

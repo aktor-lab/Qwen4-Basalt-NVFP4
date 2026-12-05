@@ -55,7 +55,7 @@ def main():
     study.mkdir(exist_ok=True)
     (study / "panels.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
     write_json(study / "gpu_watch.summary.json", dict(peak_gpu_mem_mib=max(peak_vram),
-                                                     method="thinkstation nvidia-smi sampled every 250 ms per ABBA arm"))
+                                                     method="RTX PRO 6000 box nvidia-smi sampled every 250 ms per ABBA arm"))
     write_json(OUT / "verification.json", index)
     print(json.dumps({k: v for k, v in index.items() if k != "result_sha256"}, indent=2))
 

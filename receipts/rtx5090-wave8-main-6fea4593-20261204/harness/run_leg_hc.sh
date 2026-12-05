@@ -10,13 +10,13 @@ concurrency=${6:-1,4,8}
 reps=${7:-3}
 max_ctx=${8:-16384}
 
-H=/home/lasse/qwen4-work/item64-screen
-SRC=/home/lasse/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/item64-screen
+SRC=<work>/qwen4-work/item4-screen/src-rebase1263
 EXP="a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
 out="$H/speed/$arm"
 mkdir -p "$out" "$out/cache"
 
-exec 8>/home/lasse/qwen4-work/wave3/gpu.lock
+exec 8><work>/qwen4-work/wave3/gpu.lock
 flock -x 8
 
 test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
@@ -24,9 +24,9 @@ true
 ! ss -ltn | grep -q ":24982 "
 
 flags=(
-  --model /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt
+  --model <models>/Qwen4-35B-A3B-NVFP4.basalt
   --max-context "$max_ctx"
-  --expert-profile /home/lasse/qwen4-work/qwen4exp-40x256.prof
+  --expert-profile <work>/qwen4-work/qwen4exp-40x256.prof
   --expert-cache 10240
   --resident-experts
   --ple-io direct
@@ -41,10 +41,10 @@ flags=(
   --max-running "$max_running"
   --spec 8
   --prompt-cache 0
-  --dflash2 /home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2
+  --dflash2 <models>/RadixArk--Qwen4-35B-A3B-Dflash2
   --exp "$EXP"
 )
-cmd=(env XDG_CACHE_HOME="$out/cache" PYTHONPATH="$SRC" /home/lasse/runs/basalt5090/py/bin/python -m serve.server
+cmd=(env XDG_CACHE_HOME="$out/cache" PYTHONPATH="$SRC" <work>/runs/basalt5090/py/bin/python -m serve.server
   --alias RadixArk--Qwen4-35B-A3B-NVFP4 --host 127.0.0.1 --port 24982 --gpu 0 --answer-room 0
   --engine-bin "$bin_path" "${flags[@]}")
 printf "%q " "${cmd[@]}" > "$out/command.txt"
@@ -86,7 +86,7 @@ curl -s http://127.0.0.1:24982/v1/chat/completions -H "Content-Type: application
   > "$out/sanity.json" || true
 
 if [[ "$harness" == "sr" ]]; then
-  python3 /home/lasse/qwen4-work/item59-screen/speed_receipt.py \
+  python3 <work>/qwen4-work/item59-screen/speed_receipt.py \
     --base-url http://127.0.0.1:24982/v1 \
     --model RadixArk--Qwen4-35B-A3B-NVFP4 \
     --engine "$engine_tag" \
@@ -102,7 +102,7 @@ if [[ "$harness" == "sr" ]]; then
     --nonce-seed abba-v1 \
     --out "$out/receipt.json" > "$out/harness.log" 2>&1
 elif [[ "$harness" == "bx" ]]; then
-  ( cd /home/lasse/qwen4-work/lane3-dflash2
+  ( cd <work>/qwen4-work/lane3-dflash2
     python3 bench_exact.py \
       --base-url http://127.0.0.1:24982/v1 \
       --model RadixArk--Qwen4-35B-A3B-NVFP4 \

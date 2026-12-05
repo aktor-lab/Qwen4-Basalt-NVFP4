@@ -1,4 +1,4 @@
-# RTX PRO 4500 32 GB (`omarchy-itxed`, `sm_120`): optbot76 QSA int8 two-block prompt attention + split-slot fix (`1a4c7f07`) vs `6fea4593`
+# RTX PRO 4500 32 GB (`RTX PRO 4500 box`, `sm_120`): optbot76 QSA int8 two-block prompt attention + split-slot fix (`1a4c7f07`) vs `6fea4593`
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -9,17 +9,17 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA decode sanity (8K, `c=1,4,8`, DFlash2 `df2_max_t=8`)**: the raw means are +4.45% / +2.58% / +3.25% E2E. This comes from a slow first baseline leg (B1 c=1 decode 254 tok/s vs 292 tok/s on B2). Comparing B2 with the mean of C1 and C2 gives **-0.3% / +0.9% / +1.4%** E2E, which is **neutral**. Decode does not use the QSA prompt-attention path.
 > - **Split-slot regression**: **N/A** on a single-GPU RTX PRO 4500.
 
-Queue item: Item #88 (`omarchy-itxed`, worker `omarchy-pro4500-optbot76-qsa2blk`, `lease_epoch=8`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
+Queue item: Item #88 (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-optbot76-qsa2blk`, `lease_epoch=8`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
 
 ## Binaries and fixed setup
 
-| Role | Repo / branch / commit | Binary SHA-256 (verified on `omarchy-itxed`) |
+| Role | Repo / branch / commit | Binary SHA-256 (verified on `RTX PRO 4500 box`) |
 |---|---|---|
 | Candidate (`C`) | `Maxrio9/basalt-lab` `rebase/qwen4-main-9de6226b-wave8-qsa2blk` `1a4c7f073aabe5f684a9faf156c2b479f0999675` | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
 | Baseline (`B`) | `6fea45931921c69e71ea48935dcafc3044f28420` (Item #72 PRO 4500 parity PASS) | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 
-- **Binaries**: no build. Both were copied from CAS `thinkstation:/scratch/cas/<sha>/basalt` directly to `omarchy-itxed` over SSH, and their SHA-256 was checked there (`SHA256SUMS.txt`). `tier0.json` comes from the same CAS entry: QSA dynamic shared memory goes from 76,304 B to 42,512 B per block, with no new spills or stack.
-- **Hardware**: `omarchy-itxed`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120`). The power limit was **200.0 W** (stock) on every arm, read from `board.csv`. This is a live desktop: the compositor, browser and IDE hold about 3.6 GiB and some GPU time, the same as in Items #72 and #79. Each GPU job ran under `desktop-gpu --timeout`.
+- **Binaries**: no build. Both were copied from CAS `rtxpro6000:/scratch/cas/<sha>/basalt` directly to `RTX PRO 4500 box` over SSH, and their SHA-256 was checked there (`SHA256SUMS.txt`). `tier0.json` comes from the same CAS entry: QSA dynamic shared memory goes from 76,304 B to 42,512 B per block, with no new spills or stack.
+- **Hardware**: `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120`). The power limit was **200.0 W** (stock) on every arm, read from `board.csv`. This is a live desktop: the compositor, browser and IDE hold about 3.6 GiB and some GPU time, the same as in Items #72 and #79. Each GPU job ran under `desktop-gpu --timeout`.
 - **Model, drafter and profile**: `./qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt`, NVFP4 DFlash2 drafter `./qwen4-basalt/dflash2`, expert profile `qwen4exp-40x256.prof`.
 - **Fixed flags on all arms**: `--kv int8 --prompt-cache 0 --answer-room 0 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8,df2_solo_policy=0`.
 - **Expert placement**: every leg logs `expert cache 10240 slots, 16.88 GiB of VRAM` and `adaptive swaps off` (`speed/prompt_chunking.txt`).
@@ -83,17 +83,17 @@ These legs used `speed_receipt.py --calibrate-prompts --contexts 8192 --concurre
 
 ## 4. Split-slot regression
 
-**N/A on a single-GPU RTX PRO 4500.** `omarchy-itxed` has one GPU, so `--gpu-mode split` with two or more active slots cannot run here. `--deterministic-parity` does not cover that path. This arm stays open for an authorized multi-GPU non-Vault host.
+**N/A on a single-GPU RTX PRO 4500.** `RTX PRO 4500 box` has one GPU, so `--gpu-mode split` with two or more active slots cannot run here. `--deterministic-parity` does not cover that path. This arm stays open for an authorized multi-GPU non-Vault host.
 
 ## Breakthrough assessment
 
-There is **no `>=+5%` parity-clean breakthrough on the RTX PRO 4500**. The int8 QSA two-block prompt-attention change gives a consistent long-context prefill gain: engine pp is +3.1% at 32K and +3.3% at 131K, and TTFT is 2.9–4.0% lower. That is about twice the RTX 5090 gain (+1.75–1.78%, Item #77). The likely reason is that the power-limited 200 W PRO 4500 has fewer SMs, so the higher QSA occupancy from cutting dynamic shared memory by 44% per block makes up a larger share of prefill time. Decode is unchanged. Greedy output is bit-identical to `6fea4593` in every tested mode, including the 32K long int8 QSA path. The card stays queued for `thinkstation` (PRO 6000).
+There is **no `>=+5%` parity-clean breakthrough on the RTX PRO 4500**. The int8 QSA two-block prompt-attention change gives a consistent long-context prefill gain: engine pp is +3.1% at 32K and +3.3% at 131K, and TTFT is 2.9–4.0% lower. That is about twice the RTX 5090 gain (+1.75–1.78%, Item #77). The likely reason is that the power-limited 200 W PRO 4500 has fewer SMs, so the higher QSA occupancy from cutting dynamic shared memory by 44% per block makes up a larger share of prefill time. Decode is unchanged. Greedy output is bit-identical to `6fea4593` in every tested mode, including the 32K long int8 QSA path. The card stays queued for `RTX PRO 6000 box` (PRO 6000).
 
 ## Files
 
 - `parity/summary.json`, `parity/{ref-a,ref-b,cand}-{spec0,dflash2_ext}/{cmd.json,rows.json,engine.log,wire.log}`: Tier-1 parity results with token IDs.
 - `fixtures/32k.ids`: the calibrated 32768-token parity prompt.
-- `speed/item88_summary.json`: ABBA aggregates. `speed/summary_raw.json` holds the per-leg cells, engine pp, VRAM and power.
+- `speed/summary-b73802.json`: ABBA aggregates. `speed/summary_raw.json` holds the per-leg cells, engine pp, VRAM and power.
 - `speed/{pf,dec}-{B1,C1,C2,B2}/`: `command.txt`, `receipt.json`, `sanity.json`, `harness.log`, `server.log`, `wire.log` (native DONE/BDONE), `board.csv`, `engine_excerpt.log` and `vram_end.txt` for each leg.
 - `speed/prompt_chunking.txt`: the prompt-chunk, borrowed-slot, expert-cache and adaptive-swap lines for every leg.
 - `harness/`: `tier1_parity.py`, `run_leg.sh`, `run_all.sh`, `summarize.py`, `aggregate.py`, `launch_capture.py` and `speed_receipt.py`. `logs/` holds the parity and ABBA driver logs.

@@ -3,12 +3,12 @@
 import fcntl, json, subprocess, sys
 from pathlib import Path
 
-ROOT = Path("/home/lasse/qwen4-work/item64-screen")
-FIX = Path("/home/lasse/qwen4-work/lane3-dflash2/fixtures")
-LOCK = Path("/home/lasse/qwen4-work/wave3/gpu.lock")
-MODEL = "/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
-PROFILE = "/home/lasse/qwen4-work/qwen4exp-40x256.prof"
-DF2_DIR = "/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+ROOT = Path("<work>/qwen4-work/item64-screen")
+FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
+LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
+MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
+PROFILE = "<work>/qwen4-work/qwen4exp-40x256.prof"
+DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 REF_BIN = str(ROOT / "bins/basalt-ref-6bd4e414")
 CAND_BIN = str(ROOT / "bins/basalt-cand-6fea4593")
 EXP_STR = "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"

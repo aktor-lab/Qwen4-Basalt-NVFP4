@@ -1,0 +1,173 @@
+{
+  "schema": "item286-draft-width-parity/1",
+  "reference": "spec0",
+  "overall_pass": false,
+  "tokens_per_mode": 1792,
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8",
+  "modes": {
+    "spec0": [
+      "--spec",
+      "0"
+    ],
+    "df2_s8": [
+      "--spec",
+      "8",
+      "--dflash2",
+      "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
+    ],
+    "df2_s4": [
+      "--spec",
+      "4",
+      "--dflash2",
+      "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
+    ],
+    "df2_s3": [
+      "--spec",
+      "3",
+      "--dflash2",
+      "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
+    ],
+    "df2_s2": [
+      "--spec",
+      "2",
+      "--dflash2",
+      "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
+    ],
+    "mtp_s8": [
+      "--spec",
+      "8",
+      "--drafter",
+      "mtp"
+    ]
+  },
+  "checks": {
+    "df2_s8": {
+      "exact": false,
+      "tokens": 1792,
+      "matched_tokens": 1691,
+      "c1": {
+        "tokens": 1280,
+        "exact": true,
+        "diff": null
+      },
+      "c4": {
+        "tokens": 512,
+        "exact": false,
+        "overlap": true,
+        "slots_diverged": [
+          0
+        ]
+      },
+      "repeat_ok": true,
+      "engine_meta": {
+        "serve_total_generated": 1792,
+        "serve_drafts_accepted": 1243,
+        "serve_drafts_offered": 2289,
+        "serve_accept_rate": 0.543
+      }
+    },
+    "df2_s4": {
+      "exact": false,
+      "tokens": 1792,
+      "matched_tokens": 1691,
+      "c1": {
+        "tokens": 1280,
+        "exact": true,
+        "diff": null
+      },
+      "c4": {
+        "tokens": 512,
+        "exact": false,
+        "overlap": true,
+        "slots_diverged": [
+          0
+        ]
+      },
+      "repeat_ok": true,
+      "engine_meta": {
+        "serve_total_generated": 1792,
+        "serve_drafts_accepted": 1142,
+        "serve_drafts_offered": 1837,
+        "serve_accept_rate": 0.6217
+      }
+    },
+    "df2_s3": {
+      "exact": false,
+      "tokens": 1792,
+      "matched_tokens": 1691,
+      "c1": {
+        "tokens": 1280,
+        "exact": true,
+        "diff": null
+      },
+      "c4": {
+        "tokens": 512,
+        "exact": false,
+        "overlap": true,
+        "slots_diverged": [
+          0
+        ]
+      },
+      "repeat_ok": true,
+      "engine_meta": {
+        "serve_total_generated": 1792,
+        "serve_drafts_accepted": 1039,
+        "serve_drafts_offered": 1494,
+        "serve_accept_rate": 0.6954
+      }
+    },
+    "df2_s2": {
+      "exact": false,
+      "tokens": 1792,
+      "matched_tokens": 1691,
+      "c1": {
+        "tokens": 1280,
+        "exact": true,
+        "diff": null
+      },
+      "c4": {
+        "tokens": 512,
+        "exact": false,
+        "overlap": true,
+        "slots_diverged": [
+          0
+        ]
+      },
+      "repeat_ok": true,
+      "engine_meta": {
+        "serve_total_generated": 1792,
+        "serve_drafts_accepted": 797,
+        "serve_drafts_offered": 992,
+        "serve_accept_rate": 0.8034
+      }
+    },
+    "mtp_s8": {
+      "exact": false,
+      "tokens": 1792,
+      "matched_tokens": 1685,
+      "c1": {
+        "tokens": 1280,
+        "exact": true,
+        "diff": null
+      },
+      "c4": {
+        "tokens": 512,
+        "exact": false,
+        "overlap": true,
+        "slots_diverged": [
+          0
+        ]
+      },
+      "repeat_ok": true,
+      "engine_meta": {
+        "serve_total_generated": 1792,
+        "serve_drafts_accepted": 724,
+        "serve_drafts_offered": 913,
+        "serve_accept_rate": 0.793
+      }
+    }
+  },
+  "errors": {},
+  "spec0_repeat_ok": true,
+  "spec0_c4_overlap": true
+}

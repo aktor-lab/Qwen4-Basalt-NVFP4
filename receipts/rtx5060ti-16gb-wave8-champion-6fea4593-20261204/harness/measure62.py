@@ -1,4 +1,4 @@
-"""Item #62 cold 8K ABBA worker on brain:0 (RTX 5060 Ti 16 GB).
+"""Item #62 cold 8K ABBA worker on RTX 5060 Ti box (RTX 5060 Ti 16 GB).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 argv: tag ctx new drafter(spec0|dflash2_ext) slots fixture engine streams
 """

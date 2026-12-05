@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #164 (system-a, RTX 5090 sm_120): build candidate d77c9e3c and baseline 4e74c440 with the same toolchain,
+# Item #164 (RTX 5090 box, RTX 5090 sm_120): build candidate d77c9e3c and baseline 4e74c440 with the same toolchain,
 # CPU CTest on the candidate, ptxas logs for Tier-0 comparison.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail

@@ -1,9 +1,9 @@
-# RTX 5060 Ti 16 GB (`brain:0`): #1263 rebase with the 16 GB fix (`19f107de`), low-cache parity gate
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): #1263 rebase with the 16 GB fix (`19f107de`), low-cache parity gate
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
 > [!WARNING]
-> **Verdict: REJECT for 16 GB (batch parity). Speed A/B not run.** Porting `6b8c080c` fixes the solo path at partial residency. MTP and DFlash2 (`df2_max_t` 8, 16 and 40) now equal `--spec 0` on 384/384 IDs and repeat 384/384 from launch to launch at 128, 256 and 6300 expert slots. The three batched-verify crashes from Item #12 are gone. The batched path (`c=4`) is still not lossless, though. Batch MTP and DFlash2 differ from batch `--spec 0` at 128, 256 and 5600 slots, and at 128 and 256 slots batch `--spec 0` and batch MTP do not repeat between launches. The brain:0 champion passes all of these batch checks (512/512 on every one), so the candidate is a regression against it. Because the parity gate failed, the 8K speed A/B was not run.
+> **Verdict: REJECT for 16 GB (batch parity). Speed A/B not run.** Porting `6b8c080c` fixes the solo path at partial residency. MTP and DFlash2 (`df2_max_t` 8, 16 and 40) now equal `--spec 0` on 384/384 IDs and repeat 384/384 from launch to launch at 128, 256 and 6300 expert slots. The three batched-verify crashes from Item #12 are gone. The batched path (`c=4`) is still not lossless, though. Batch MTP and DFlash2 differ from batch `--spec 0` at 128, 256 and 5600 slots, and at 128 and 256 slots batch `--spec 0` and batch MTP do not repeat between launches. The RTX 5060 Ti box champion passes all of these batch checks (512/512 on every one), so the candidate is a regression against it. Because the parity gate failed, the 8K speed A/B was not run.
 
 Queue card: `queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json` (Item #36, `lease_epoch=2`). Follows Item #12, `receipts/rtx5060ti-16gb-rebase1263-gate-20261204/`.
 
@@ -15,9 +15,9 @@ Queue card: `queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json` (Item #36
 | Attribution: port only | `e79eee78115395dbb7b5f19942d50f267ca993df` | `fb57ed8a568fbdda73223645d69834a78d9e50b9984cf268fa0c2b8df043b909` |
 | Attribution: upstream + #1290 | `af7153c7` + the `19f107de` diff applied locally (uncommitted, `out/base-af7153c7-pr1290.diff` on the build host) | `04066aab2e8a995fa71196fb6afe0809aa7b88cb7aa901a041e2af22131ecaa1` |
 | Upstream baseline | `af7153c7a74427d1bcf4e1987166cdaafa551a76` (Item #12 binary) | `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a` |
-| brain:0 champion | `fix/16gb-partial-residency-dflash2` (`6b8c080c` on `388803c7`) | `8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1` |
+| RTX 5060 Ti box champion | `fix/16gb-partial-residency-dflash2` (`6b8c080c` on `388803c7`) | `8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1` |
 
-**Build.** The ThinkStation CAS entry `1d3204a3…` that the queue card points to contains only `manifest.json` and no binary. It was also built on Ubuntu 26.04 (glibc 2.43), while the run containers are Debian 13 (glibc 2.41). For those two reasons the candidate was rebuilt with Item #12's `qwen4-deb13-builder` container on `omarchy-itxed`, CPU-only and pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, `nice 15`). It was an incremental build in Item #12's `build-rebase1263` tree, with the same CUDA 13.3 and flags. The binary needs GLIBC_2.38 at most and runs in `python:3.12-slim`. The CAS manifest itself records `ptxas_gate.passed=false` and `tier0_passed=false`, which disagrees with the queue note. No build ran on `nas` or `brain`, and the ThinkStation GPU benchmark was not touched.
+**Build.** The RTX PRO 6000 box CAS entry `1d3204a3…` that the queue card points to contains only `manifest.json` and no binary. It was also built on Ubuntu 26.04 (glibc 2.43), while the run containers are Debian 13 (glibc 2.41). For those two reasons the candidate was rebuilt with Item #12's `qwen4-deb13-builder` container on `RTX PRO 4500 box`, CPU-only and pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, `nice 15`). It was an incremental build in Item #12's `build-rebase1263` tree, with the same CUDA 13.3 and flags. The binary needs GLIBC_2.38 at most and runs in `python:3.12-slim`. The CAS manifest itself records `ptxas_gate.passed=false` and `tier0_passed=false`, which disagrees with the queue note. No build ran on `CPU host` or `RTX 5060 Ti box`, and the RTX PRO 6000 box GPU benchmark was not touched.
 
 **Settings** are Item #12's, unchanged: `--kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --expert-profile`, with the pre-#1263 pack `Qwen4-35B-A3B-NVFP4.basalt`. Containers run rootless docker with `--device nvidia.com/gpu=0`, `CUDA_VISIBLE_DEVICES=0` and `--read-only --network=none --memory=15g`, and each asserts that `/dev/nvidia0` is present and `/dev/nvidia1` is absent. Identity runs are 128-token greedy: solo is 3 prompts (384 IDs), batch is 4 concurrent streams (512 IDs). Upstream `af7153c7` runs were reused from Item #12's logs (same binary, settings and card) where they had completed.
 
@@ -78,7 +78,7 @@ Section 2 fails the gate. The champion figures this would have been measured aga
 ## 5. Guardrails
 
 - 95 container launches on GPU 0 only. The GPU 1 (Vault) compute-app list was identical before and after every launch, and no container saw `/dev/nvidia1`.
-- Root disk on `brain`: at least 16,465,854,464 bytes free at every launch (floor 16,000,000,000). Binaries, logs and caches live in `/home/lasse/runs/basalt-16gb-r1263fix/` on `tank/home`. The temporary binaries were deleted at close-out.
+- Root disk on `RTX 5060 Ti box`: at least 16,465,854,464 bytes free at every launch (floor 16,000,000,000). Binaries, logs and caches live in `<work>/runs/basalt-16gb-r1263fix/` on `tank/home`. The temporary binaries were deleted at close-out.
 - GPU 0 was idle (2 MiB) with no containers running at close-out.
 
 ## Files

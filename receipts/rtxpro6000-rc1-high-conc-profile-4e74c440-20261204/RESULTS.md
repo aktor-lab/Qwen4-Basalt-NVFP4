@@ -8,13 +8,13 @@
 **Binary:** Basalt RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (`sm_120a`, CAS SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`)  
 **Model Pack:** Official #1263 `jesdga/Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt` (SHA-256 `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`)  
 **Drafter:** `RadixArk/Qwen4-35B-A3B-Dflash2` (NVFP4 DFlash2, SHA-256 `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`)  
-**Queue Card:** `queue/basalt-sm120/001-001-sm120-nvfp4-high-concurrency-profile-c1-c64.json` (Item #102 on `thinkstation`, Item #98 on `system-a`)
+**Queue Card:** `queue/basalt-sm120/001-001-sm120-nvfp4-high-concurrency-profile-c1-c64.json` (Item #102 on `RTX PRO 6000 box`, Item #98 on `RTX 5090 box`)
 
 ---
 
-## Section A — RTX PRO 6000 Blackwell (96 GB GDDR7, `sm_120`, `thinkstation`)
+## Section A — RTX PRO 6000 Blackwell (96 GB GDDR7, `sm_120`, `RTX PRO 6000 box`)
 
-**Host / GPU:** `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (188 SMs, 96 GB GDDR7, 1,792 GB/s, 600 W stock limit, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, skipping T400).  
+**Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (188 SMs, 96 GB GDDR7, 1,792 GB/s, 600 W stock limit, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, skipping T400).  
 **Configuration:** Full residency (`10240/10240` experts in VRAM, `0` CPU misses), `--max-running 64 --max-context 131072 --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --ram-reserve-mib 4096 --vram-reserve-mib 6200 --pool-workers 4 --prefill-cpu-share 0 --decode-timing --exp a3b_down_stream_min=65,df2_max_t=8`.  
 **Receipts:** `Maxrio9/qwen4-nvfp4-recipes` → `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`.
 
@@ -127,7 +127,7 @@ Captured via NVIDIA Nsight Systems `2025.5.2.266` with `--trace=cuda,nvtx --cuda
 
 ### A.4 Nsight Compute (`ncu`) Note
 
-NVIDIA Nsight Compute `2025.4.1` was installed on `thinkstation` and executed under `sudo` (bypassing `RmProfilingAdminOnly=1`) with `--graph-profiling node`. `ncu` attached cleanly and matched `hc_fused_kernel`, but the CUDA 13.1 / `sm_120` CUPTI PerfWorks counter library returned:
+NVIDIA Nsight Compute `2025.4.1` was installed on `RTX PRO 6000 box` and executed under `sudo` (bypassing `RmProfilingAdminOnly=1`) with `--graph-profiling node`. `ncu` attached cleanly and matched `hc_fused_kernel`, but the CUDA 13.1 / `sm_120` CUPTI PerfWorks counter library returned:
 ```text
 ==ERROR== Failed to prepare kernel for profiling
 ==ERROR== An error was reported by the counter measurement library:
@@ -152,6 +152,6 @@ This is a known CUPTI/PerfWorks limitation when attempting single-node replay on
 
 ---
 
-## Section B — RTX 5090 (32 GB GDDR7, `sm_120`, `system-a`)
+## Section B — RTX 5090 (32 GB GDDR7, `sm_120`, `RTX 5090 box`)
 
-*(Reserved for Item #98 on `system-a` — preserve Section A above when appending.)*
+*(Reserved for Item #98 on `RTX 5090 box` — preserve Section A above when appending.)*

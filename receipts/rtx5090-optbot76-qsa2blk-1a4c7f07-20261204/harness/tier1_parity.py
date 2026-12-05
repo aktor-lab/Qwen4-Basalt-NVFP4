@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #77 Tier-1 exact greedy parity on system-a (RTX 5090, sm_120).
+Item #77 Tier-1 exact greedy parity on RTX 5090 box (RTX 5090, sm_120).
 Candidate 1a4c7f07 (QSA int8 2-block prompt attention) vs baseline 6fea4593.
 Per mode: baseline A/A (ref-a, ref-b) then candidate. Sequence on one reused solo slot includes
 two calibrated 32768-token prompts that take the long int8 QSA prompt-attention path.
@@ -8,12 +8,12 @@ two calibrated 32768-token prompts that take the long int8 QSA prompt-attention 
 import fcntl, json, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("/home/lasse/qwen4-work/item77-screen")
-FIX = Path("/home/lasse/qwen4-work/lane3-dflash2/fixtures")
-LOCK = Path("/home/lasse/qwen4-work/wave3/gpu.lock")
-MODEL = "/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
-PROFILE = "/home/lasse/qwen4-work/qwen4exp-40x256.prof"
-DF2_DIR = "/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+ROOT = Path("<work>/qwen4-work/item77-screen")
+FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
+LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
+MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
+PROFILE = "<work>/qwen4-work/qwen4exp-40x256.prof"
+DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 REF_BIN = str(ROOT / "bins/basalt-base-6fea4593")
 CAND_BIN = str(ROOT / "bins/basalt-cand-1a4c7f07")
 EXP_STR = "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"

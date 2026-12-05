@@ -2,7 +2,7 @@
 
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Tier 2 REJECT.** Wide concurrency fell at 8K, and the resident 2K bracket did not recover a gain. The supplied binaries did not establish a +5% breakthrough. The candidate stayed off the thinkstation promotion queue.
+**Tier 2 REJECT.** Wide concurrency fell at 8K, and the resident 2K bracket did not recover a gain. The supplied binaries did not establish a +5% breakthrough. The candidate stayed off the RTX PRO 6000 box promotion queue.
 
 **Matched-build exact greedy parity PASS.**
 

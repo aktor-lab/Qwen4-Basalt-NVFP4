@@ -1,9 +1,9 @@
-# RTX 5060 Ti 16 GB (`brain:0`) — #1263 rebase champions (`40b560297b`) low-cache gate and 8K speed A/B
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`) — #1263 rebase champions (`40b560297b`) low-cache gate and 8K speed A/B
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
 > [!WARNING]
-> **Verdict: REJECT for 16 GB as built.** `40b560297b` does not carry the 16 GB partial-residency fix `6b8c080c` (`fix/16gb-partial-residency-dflash2`). On this card its speculative decode (MTP and DFlash2) is not lossless against `--spec 0`, is not repeatable from launch to launch, and it crashes (`SIGSEGV in verify batch: the CPU experts of layer`) at `c=4 df2_max_t=16` and `c=8 df2_max_t=40`. The same-toolchain upstream baseline `af7153c7` shows the same parity failures, so the defect comes with #1263's base, not with our rebase commits. The plain `--spec 0` path is clean (384/384 vs `af7153c7`, repeatable) and 8.7% faster than the brain:0 champion. Forward-port `6b8c080c` onto the rebase and re-run this gate before any 16 GB use.
+> **Verdict: REJECT for 16 GB as built.** `40b560297b` does not carry the 16 GB partial-residency fix `6b8c080c` (`fix/16gb-partial-residency-dflash2`). On this card its speculative decode (MTP and DFlash2) is not lossless against `--spec 0`, is not repeatable from launch to launch, and it crashes (`SIGSEGV in verify batch: the CPU experts of layer`) at `c=4 df2_max_t=16` and `c=8 df2_max_t=40`. The same-toolchain upstream baseline `af7153c7` shows the same parity failures, so the defect comes with #1263's base, not with our rebase commits. The plain `--spec 0` path is clean (384/384 vs `af7153c7`, repeatable) and 8.7% faster than the RTX 5060 Ti box champion. Forward-port `6b8c080c` onto the rebase and re-run this gate before any 16 GB use.
 
 Queue card: `queue/basalt-sm120/015-rebase-1263-dflash2-champions-brain0-16gb.json` (Item #12, `lease_epoch=1`).
 
@@ -13,9 +13,9 @@ Queue card: `queue/basalt-sm120/015-rebase-1263-dflash2-champions-brain0-16gb.js
 |---|---|---|
 | Candidate | `Maxrio9/basalt-lab` `rebase/qwen4-1263-dflash2-champions` `40b560297b5a9730c86497d266a8801aacdb2d17` | `71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85` |
 | Parity baseline | upstream #1263 head `af7153c7a74427d1bcf4e1987166cdaafa551a76`, same deb13 toolchain | `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a` |
-| brain:0 champion | `fix/16gb-partial-residency-dflash2` (`6b8c080c` on Wave-5 `388803c7`) | `8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1` |
+| RTX 5060 Ti box champion | `fix/16gb-partial-residency-dflash2` (`6b8c080c` on Wave-5 `388803c7`) | `8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1` |
 
-No build ran on `nas` or `brain`: the candidate and baseline are the deb13 sm_120 binaries built earlier on `omarchy-itxed` (`system-a-wave67-screen-20261204/out/`), copied to `brain:/home/lasse/runs/basalt-16gb-rebase1263/bins/` (ZFS `tank/home`) and checked by sha256. The champion is the existing `basalt-16gb-wave6/bins/fix-16gb-df2`. Note that this binary's git stamp is `388803c702`; the queue text calls it `4849207c8c`, which is the Wave-6-full revision and does not contain the fix.
+No build ran on `CPU host` or `RTX 5060 Ti box`: the candidate and baseline are the deb13 sm_120 binaries built earlier on `RTX PRO 4500 box` (`rtx5090-wave67-screen-20261204/out/`), copied to `rtx5060ti:<work>/runs/basalt-16gb-rebase1263/bins/` (ZFS `tank/home`) and checked by sha256. The champion is the existing `basalt-16gb-wave6/bins/fix-16gb-df2`. Note that this binary's git stamp is `388803c702`; the queue text calls it `4849207c8c`, which is the Wave-6-full revision and does not contain the fix.
 
 Common engine settings: `--kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --expert-profile`, pre-#1263 pack `Qwen4-35B-A3B-NVFP4.basalt`, harness from `basalt-16gb-wave6` (native `--serve` protocol, so `--answer-room` and `--calibrate-prompts`, which are Python-server options, do not apply). Containers: rootless docker, `--device nvidia.com/gpu=0`, `CUDA_VISIBLE_DEVICES=0`, `--read-only --network=none --memory=15g`, asserting `/dev/nvidia0` present and `/dev/nvidia1` absent.
 
@@ -72,7 +72,7 @@ There is no VRAM regression: at equal slot counts the candidate's minimum free V
 
 Candidate `--spec 0` vs champion `--spec 0`: 3/384 (e128), 7/384 (e256), 6/384 (e6300); `af7153c7` vs champion: 8/384 and 7/384. This is the known #1263 caveat (output on the pre-#1263 pack differs from the old oracle from token 0), seen here on the plain path as well.
 
-## 2. 8K speed A/B vs the brain:0 champion
+## 2. 8K speed A/B vs the RTX 5060 Ti box champion
 
 Cold `single-user-turn-v1`, 8192 input tokens, 400 new tokens, order champion / candidate / candidate / champion per fixture, wall decode tok/s (aggregate for `c>1`), mean of the launches shown.
 
@@ -96,7 +96,7 @@ Only the `--spec 0` row is a like-for-like speed result. Every speculative numbe
 
 ## 3. Guardrails
 
-- Root disk on `brain`: 16,465,858,560 bytes minimum free across all launches (floor 16,000,000,000); 16,465,866,752 at the end. All binaries, logs, tmp and caches are under `/home/lasse/runs/basalt-16gb-rebase1263/` on `tank/home`.
+- Root disk on `RTX 5060 Ti box`: 16,465,858,560 bytes minimum free across all launches (floor 16,000,000,000); 16,465,866,752 at the end. All binaries, logs, tmp and caches are under `<work>/runs/basalt-16gb-rebase1263/` on `tank/home`.
 - GPU 1 (Vault): compute-app list identical before and after all 130 launches; no container saw `/dev/nvidia1`. The inherited run scripts read that list with `nvidia-smi -i 1 --query-compute-apps`, which is a read-only query.
 - GPU 0 idle (2 MiB used) and no containers left running at close-out.
 

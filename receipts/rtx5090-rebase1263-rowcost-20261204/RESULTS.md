@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`system-a`) — `df2_row_cost` sweep and #1263 rebase `40b560297b` Tier-0/1/2 gate, 2026-12-04
+# RTX 5090 32 GB (`RTX 5090 box`) — `df2_row_cost` sweep and #1263 rebase `40b560297b` Tier-0/1/2 gate, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -7,7 +7,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 1. **`df2_row_cost` sweep on the champion `4849207c8c`: REJECT.** Every row-cost value is slower at c=1 than the champion's own setting `df2_solo_policy=0`; c=4 and c=8 do not move. Nothing promoted.
 2. **#1263 rebase `40b560297b` (`Maxrio9/basalt-lab`, `rebase/qwen4-1263-dflash2-champions`): Tier-2 PASS, promoted to Tier-3.** Against the same-session champion it measures **c=1 609.60 (+43.4%), c=4 474.61 (+18.2%), c=8 525.50 (+21.1%)** tok/s with greedy token IDs identical to the upstream #1263 baseline `af7153c7` (1024/1024 at spec 0 and at spec 8).
 
-**Caveat that Tier-3 must carry:** upstream #1263 itself (`af7153c7`) no longer reproduces the pinned `9e738488` oracle on the pack installed on `system-a` (324/1024 prefix IDs; `conv` and `prose` differ at token 0). The rebase inherits this exactly. So the rebase is bit-identical to #1263, not to the old champion; the speed comparison uses the same prompts but the generated text differs. The cause (engine arithmetic in #1263, or a pack written by the pre-#1263 converter) was not investigated here.
+**Caveat that Tier-3 must carry:** upstream #1263 itself (`af7153c7`) no longer reproduces the pinned `9e738488` oracle on the pack installed on `RTX 5090 box` (324/1024 prefix IDs; `conv` and `prose` differ at token 0). The rebase inherits this exactly. So the rebase is bit-identical to #1263, not to the old champion; the speed comparison uses the same prompts but the generated text differs. The cause (engine arithmetic in #1263, or a pack written by the pre-#1263 converter) was not investigated here.
 
 | | c=1 stream | c=4 agg | c=8 agg | Parity |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ### Tier-0 (hub, 0 s GPU)
 
-- Built on `omarchy-itxed`, pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, 12 GiB), in the `debian:13` container with gcc 14.2 and CUDA 13.3.73, ccache on. Each commit has its own build directory, so the ptxas logs are complete (114 objects compared).
+- Built on `RTX PRO 4500 box`, pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, 12 GiB), in the `debian:13` container with gcc 14.2 and CUDA 13.3.73, ccache on. Each commit has its own build directory, so the ptxas logs are complete (114 objects compared).
 - `compile_stage.py check-ptxas`: max shared memory **48,128 B** for both builds (queue ceiling 48,128 B, Blackwell limit 101,376 B). The strict 0-spill / 0-stack rule fails for both, as for every build so far: 818 violations in the rebase, 817 in `af7153c7`.
 - Differential vs `af7153c7` (`tier0/t0diff-rebase1263-vs-base-af7153c7.json`): 65 new kernels, 30 removed. **6 new kernels carry a stack frame or spill** — `q80p_rows_kernel<64,4>`, `<64,7>`, `q80p_screen_kernel<64,4>`, `<64,5>`, `<80,8>` (8 B stack, 8–16 spill instructions) and `native_gu_multi_kernel<40,false,128>` (8 B stack, no spill). **8 existing kernels are worse**: `native_down_multi_kernel<6|7>` in `dec_moe` and `iq_kernels` (spill 16→48 / 20→52 for `<6>`, stack 8→16 B for `<7>`). These are the same `native_down_multi` changes the champion `4849207c8c` already carries. `differential_passed` is therefore `false` by the tool's rule; the binary was run anyway because the affected kernels are inherited champion device code or belong to the opt-in q80p head.
 
@@ -99,9 +99,9 @@ Arm B is the default `a3b_down_stream_min=65`.
 |---|---|---|
 | `rebase1263` (hub deb13 build) | `40b560297b5a9730c86497d266a8801aacdb2d17` | `71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85` |
 | `base-af7153c7` (hub deb13 build) | `af7153c7a74427d1bcf4e1987166cdaafa551a76` | `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a` |
-| champion (installed on `system-a`) | `4849207c8c87c6ea02cdc9becf9b659561848569` | `f05ee80f1a484c2fb4dd09e8558cd34e1192af382046cc2d7406b31c595e13f9` |
+| champion (installed on `RTX 5090 box`) | `4849207c8c87c6ea02cdc9becf9b659561848569` | `f05ee80f1a484c2fb4dd09e8558cd34e1192af382046cc2d7406b31c595e13f9` |
 
-The queue entry lists artifact `a05e4328…` for the rebase; that is the ThinkStation build. The binary measured here is the hub container build above.
+The queue entry lists artifact `a05e4328…` for the rebase; that is the RTX PRO 6000 box build. The binary measured here is the hub container build above.
 
 - `perf_summary.json` — every throughput arm with per-workload cells. `gates/` — `fast_gate.py` Tier-1/Tier-2 JSON for Part 1, per-arm perf JSON and `r1263.parity_vs_base.json` for Part 2. `gates/r1263.tier1.json` is the expected FAIL of the rebase against the old oracle.
 - `speed/i4-*/` — receipts, server command lines, per-request rows, sanity answers. `trials/` — token IDs and engine command per parity cell. `raw-logs.tar.gz` — server, engine and wire logs.

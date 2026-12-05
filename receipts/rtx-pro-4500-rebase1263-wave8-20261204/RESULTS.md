@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-- **Host & GPU:** `omarchy-itxed`, NVIDIA **RTX PRO 4500 Blackwell** (`sm_120`, 32,623 MiB GDDR7, driver `620.73.04`, max clocks `3090 MHz` SM / `14001 MHz` mem), AMD Ryzen 9 5900X 12-Core (`31,984.8` MiB RAM), kernel `7.3.6-5-omarchy`.
+- **Host & GPU:** `RTX PRO 4500 box`, NVIDIA **RTX PRO 4500 Blackwell** (`sm_120`, 32,623 MiB GDDR7, driver `620.73.04`, max clocks `3090 MHz` SM / `14001 MHz` mem), AMD Ryzen 9 5900X 12-Core (`31,984.8` MiB RAM), kernel `7.3.6-5-rtxpro4500`.
 - **Serving Flags & Guardrails:** `--kv int8 --ple-io direct --expert-cache 10240 --max-running 4` (`--vram-reserve-mib 5600` on `32k-c4` due to ~3.1–3.3 GiB desktop Wayland compositor VRAM; hard board VRAM cap `27,648` MiB polled every `40 ms` via NVML; quiet CPU `pgrep` check before every timed bracket; factory automatic clocks with no manual OC or power cap).
 - **Evaluated Binaries (`sm_120`, SHA256-verified in [`binaries.sha256`](binaries.sha256)):**
   - `base-af7153c7` (`af7153c7a74427d1bcf4e1987166cdaafa551a76`): sha256 `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a`
@@ -15,7 +15,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 1. **Priority `000` (`40b56029` vs prior champion `3f500648`) — `KEEP`:**
    - `df2_max_t=8, df2_solo_policy=0, q80p_2048=1`: **`356.94 tok/s`** at `8k-c1` (`+29.09%`, `1.909` acc/rnd), **`517.58 tok/s`** aggregate (`108.45 tok/s` total) at `8k-c4` (`+22.26%`), and **`350.53 tok/s`** at `32k-c1` (`+18.88%`, `2.046` acc/rnd).
    - `df2_max_t=8, df2_solo_policy=0, q80p_2048=0`: **`477.92 tok/s`** aggregate (`35.54 tok/s` total) at `32k-c4` (`+19.14%`), decisively beating `df2_max_t=40` (`431.09 tok/s` at `32k-c4`, `475.16 tok/s` at `8k-c4`).
-2. **Priority `002` (`6bd4e414` Wave-8 kBT=16/64 + A3B `hc_fused` router + `zero_slot` vs `40b56029`) — `KEEP` (already promoted on RTX 5090 at `nas/master@9e5f8d8` / `Maxrio9/qwen4-nvfp4-recipes@888445a`):**
+2. **Priority `002` (`6bd4e414` Wave-8 kBT=16/64 + A3B `hc_fused` router + `zero_slot` vs `40b56029`) — `KEEP` (already promoted on RTX 5090 at `control/master@9e5f8d8` / `Maxrio9/qwen4-nvfp4-recipes@888445a`):**
    - **Unit gates:** `3/3` PASS (`fp4_dense_tma_test`, `hc_fused_parity`, `hc_fused_parity --a3b`, `0 stuck reads`).
    - **CUDA Graph PDLs:** Cut `209 -> 129` (`-80` router kernel launches per verification step).
    - **Correctness / multi-request race fix:** Reproduces and eliminates `40b56029`'s `--deterministic-parity` multi-request `zero_slot` async-commit race on Request #2 (`struct`) via `QfnEngine::zero_slot` settle (`qfn_slots.cpp:35-39`).
@@ -168,7 +168,7 @@ Full per-stage tables and verbatim logs are in [`STAGE_PROFILE.md`](STAGE_PROFIL
 
 ## 6. Factory Stock Clock & Power Telemetry (`#1263` & Wave-8 Cohort)
 
-NVML polled every `40 ms` across cold launch, model load, prompt prefill, and decode windows under stock automatic P0/P1 switching (no manual overclock, clock lock, or power limit override). Full per-trial metrics across all `omarchy-itxed` trials are in [`TELEMETRY.md`](TELEMETRY.md) and [`telemetry.json`](telemetry.json).
+NVML polled every `40 ms` across cold launch, model load, prompt prefill, and decode windows under stock automatic P0/P1 switching (no manual overclock, clock lock, or power limit override). Full per-trial metrics across all `RTX PRO 4500 box` trials are in [`TELEMETRY.md`](TELEMETRY.md) and [`telemetry.json`](telemetry.json).
 
 - **Cohort summary (`104` `#1263` / `Wave-8` / `stage` / `ref1263` trials):** P0=`1,231` samples, P1=`43,967` samples, non-P0/P1 init/idle samples=`{'8': 157, '3': 69, '5': 54}`, SM MHz range `232–2835 MHz`, memory P-state steps `[405, 810, 7001, 13365, 14001] MHz`, per-trial mean power `64.76–126.70 W`, peak power `204.73 W`.
 

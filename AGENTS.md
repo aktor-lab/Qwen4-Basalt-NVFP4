@@ -1,31 +1,49 @@
-# Qwen4 NVFP4 Recipes (Basalt) — Agent Instructions
+# Qwen4-Basalt-NVFP4 — Instructions for Coding Agents
 
-## Mandatory Equal Collaborator Attribution
+These steps are for an agent (or a person) who wants to set up, run and verify the
+Qwen4-35B-A3B NVFP4 recipes from this repository on their own NVIDIA Blackwell GPU.
+`README.md` has the full commands and per-card numbers; this file is the short checklist.
 
-**Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)** are equal co-authors and collaborators on all Qwen4 NVFP4 recipes, receipts, release notes, and Basalt engine work.
+Recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**, equal co-authors.
 
-### Rules for All Future Edits, Receipts, and Releases
+## 1. Check the machine first
 
-1. **Equal credit in all artifacts:** Credit both **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)** equally in `README.md`, recipe/model cards, benchmark receipts/tables (`RESULTS.md`), PR descriptions, release notes, and X milestone drafts.
-2. **Symmetric `Co-authored-by:` commit trailers:**
-   - Commits authored on Lasse's behalf must include:
-     `Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>`
-   - Commits authored on Niklas's behalf must include:
-     `Co-authored-by: Maxrio9 <70799635+Maxrio9@users.noreply.github.com>`
-3. **Clean-release separation:** Keep private quantization internals and calibration corpora out of this repository; only reproducible configs, checksums, pinned public engine references, and independently verified server receipts belong here.
+- Find the GPU with `nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv`.
+  Pick the tier from the hardware table in `README.md` (`16gb`, `32gb-5090`, `32gb-pro4500`, `96gb`, `spark`).
+- Make sure there is at least 48 GB of free disk for the prebuilt `.basalt` pack
+  (about 90 GB if you convert from safetensors). Stop and ask the user if there is not.
+- Reuse weights that are already on disk. `scripts/install.sh` looks in the usual Hugging Face
+  cache and model folders and never downloads an existing pack again.
 
-## Autonomous Unattended Operation
+## 2. Build the pinned engine
 
-- **Direct execution and push:** Agents must execute, commit (with the required `Co-authored-by:` trailer), and push directly to our four Qwen4 repos (`Maxrio9/basalt` `qwen4-nvfp4`, `Maxrio9/qwen4-nvfp4-recipes` `main`, `Maxrio9/TensorFold` `qwen4-fitq`, `Maxrio9/qwen4-fitq-recipes` `main`) and `nas:/home/lasse/qwen4-control.git` (`origin/master`) without pausing for Lasse's approval.
-- **Strict GPU lane split:**
-  - `thinkstation` + `spark1` → Track 1 (Basalt NVFP4)
-  - `spark2` → Track 2 (FITQ / Trellis / TensorFold)
-  - Niklas's 6 boxes → assigned per fleet schedule once onboarded
-  - Never cross-touch GPUs belonging to another lane.
-- **Hold only irreversible public actions:** Pause for explicit human approval only before genuinely irreversible public actions (e.g., publishing public X posts or flipping private recipe repos to public).
+- `ENGINE_PIN.json` is the source of truth for the engine branch and the exact 40-character commit per card.
+- Clone the engine branch named there, check out the pinned commit, and confirm
+  `git rev-parse HEAD` matches it. Stop if it does not.
+- Build with the CUDA architecture from `README.md` (`120` for `sm_120` cards, `121` for DGX Spark GB10)
+  and check that `bin/basalt --help` exits 0. `scripts/install.sh` does all of this for you.
 
-## Current Release Pins & Pack Rule (zero-redownload upgrade)
+## 3. Get the weights
 
-- **Engine:** every `sm_120` branch (`qwen4-nvfp4`, `qwen4-nvfp4-pro6000`, `qwen4-nvfp4-opt-candidates`) is pinned to Unified RC2 + auto-default DFlash2 `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c`; `qwen4-nvfp4-gb10` stays on `817913cbee4736e5e64ea0e86ae0a529c504a163` until the GB10 Tier-3 `--profile qualify` finishes. `ENGINE_PIN.json` is the source of truth.
-- **Fresh installs:** download only `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e` (SHA-256 `40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9`, `46,176,601,478` B; DFlash2 bundled, auto-selected on `sm_120`). GB10 uses the legacy pack + external `RadixArk/Qwen4-35B-A3B-Dflash2`.
-- **Existing installs:** never re-download an existing `Qwen4-35B-A3B-NVFP4.basalt`. A legacy `4c3f4dbf3b` pack (`45,373,384,493` B, SHA-256 `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`) is reused with `--dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>` (bit-exact). `scripts/install.sh` and `tools/start.sh` implement this rule; keep them in sync with `ENGINE_PIN.json` (`weights.prebuilt_pack`, `weights.legacy_pack`).
+- Prefer the prebuilt pack named in `ENGINE_PIN.json` (`weights.prebuilt_pack`), and check its size and SHA-256.
+- A legacy pack (`weights.legacy_pack`) still works: run it with the external DFlash2 drafter as `README.md` describes.
+
+## 4. Run
+
+- Preview the launch first: `tools/start.sh --tier <tier> --basalt-bin <basalt> --model <pack> --dry-run`.
+- Then run the same command without `--dry-run`. The server listens on `127.0.0.1:8080` by default.
+- Smoke test: `curl -s http://127.0.0.1:8080/v1/models`, then one short `/v1/chat/completions` request.
+
+## 5. Verify
+
+- Run `aktor-verify` against the running server. Pass the engine commit from `ENGINE_PIN.json`
+  as `--engine-version` and the GPU index with `--gpu`. Keep the receipt directory it writes.
+- Check the receipt with `aktor-verify --check <receipt-dir>`. It must exit 0 with every sanity check passing.
+- Compare your tok/s with the per-card tables in `README.md` and the receipts under `receipts/`.
+  Measure at stock clocks, pass `--answer-room 0` for HTTP benchmarks, and do not run with
+  profiling flags on timed runs.
+
+## 6. Report
+
+- Report the GPU, tier, engine commit, pack revision, the `aktor-verify` result and your numbers.
+- Do not publish numbers that did not pass verification.

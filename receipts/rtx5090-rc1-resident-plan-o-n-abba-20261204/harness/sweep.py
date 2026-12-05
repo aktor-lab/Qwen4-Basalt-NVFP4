@@ -1,4 +1,4 @@
-"""Cold A/B/A decode and concurrency on system-a for Item #151 (849ba39e vs 4e74c440)."""
+"""Cold A/B/A decode and concurrency on RTX 5090 box for Item #151 (849ba39e vs 4e74c440)."""
 import fcntl
 import json
 import os

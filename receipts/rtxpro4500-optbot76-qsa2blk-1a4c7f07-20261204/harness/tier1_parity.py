@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #88 Tier-1 exact greedy parity on omarchy-itxed (RTX PRO 4500 Blackwell 32 GB, sm_120).
+Item #88 Tier-1 exact greedy parity on RTX PRO 4500 box (RTX PRO 4500 Blackwell 32 GB, sm_120).
 Candidate 1a4c7f07 (QSA int8 2-block prompt attention) vs baseline 6fea4593.
 Per mode: baseline A/A (ref-a, ref-b) then candidate. Sequence on one reused solo slot includes
 two calibrated 32768-token prompts that take the long int8 QSA prompt-attention path.

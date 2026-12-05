@@ -1,4 +1,4 @@
-"""Cold A/B/A decode and concurrency on system-a for Item #158 (bded1f50 vs 4e74c440, both via glibc 2.43 loader)."""
+"""Cold A/B/A decode and concurrency on RTX 5090 box for Item #158 (bded1f50 vs 4e74c440, both via glibc 2.43 loader)."""
 import fcntl
 import json
 import os

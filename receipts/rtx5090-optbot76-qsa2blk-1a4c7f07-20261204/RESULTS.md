@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`system-a`, `sm_120`): optbot76 QSA int8 two-block prompt attention + split-slot fix (`1a4c7f07`) vs `6fea4593`
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): optbot76 QSA int8 two-block prompt attention + split-slot fix (`1a4c7f07`) vs `6fea4593`
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -9,18 +9,18 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA decode sanity (8K, `c=1,4,8`, DFlash2 `df2_max_t=40`)**: aggregate E2E is **+0.56% / +0.84% / +1.17%**. Acceptance (62.7% vs 62.7%) and `dl` (2.660 vs 2.664) are unchanged. Speed is neutral within noise.
 > - **Split-slot regression**: N/A on a single-GPU RTX 5090. No non-Vault layer-split configuration exists on this lane, and `--deterministic-parity` does not cover `--gpu-mode split`. That arm stays open for multi-GPU hosts.
 
-Queue item: Item #77 (`system-a`, worker `system-a-5090-optbot76-qsa2blk`, `lease_epoch=26`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
+Queue item: Item #77 (`RTX 5090 box`, worker `rtx5090-5090-optbot76-qsa2blk`, `lease_epoch=26`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
 
 ## Binaries and fixed setup
 
-| Role | Repo / branch / commit | Binary SHA-256 (verified on `system-a`) |
+| Role | Repo / branch / commit | Binary SHA-256 (verified on `RTX 5090 box`) |
 |---|---|---|
 | Candidate (`C`) | `Maxrio9/basalt-lab` `rebase/qwen4-main-9de6226b-wave8-qsa2blk` `1a4c7f073aabe5f684a9faf156c2b479f0999675` | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
-| Baseline (`B`) | `6fea45931921c69e71ea48935dcafc3044f28420` (Item #69 KEEP, cached on `system-a`) | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
+| Baseline (`B`) | `6fea45931921c69e71ea48935dcafc3044f28420` (Item #69 KEEP, cached on `RTX 5090 box`) | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 
-- **Binaries**: no rebuild. The candidate came from CAS `thinkstation:/scratch/cas/0c1c45f4…/basalt` over `thinkstation -> omarchy-itxed -> system-a`. Tier-0 from `tier0.json` shows QSA dynamic shared memory going from 76,304 B to 42,512 B, registers from 255 to 251, and no new spills or stack.
-- **Hardware**: `system-a` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm, read from `board.csv`.
-- **Model, drafter and profile**: `/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt`, NVFP4 DFlash2 drafter `/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2`, expert profile `/home/lasse/qwen4-work/qwen4exp-40x256.prof`.
+- **Binaries**: no rebuild. The candidate came from CAS `rtxpro6000:/scratch/cas/0c1c45f4…/basalt` over `RTX PRO 6000 box -> RTX PRO 4500 box -> RTX 5090 box`. Tier-0 from `tier0.json` shows QSA dynamic shared memory going from 76,304 B to 42,512 B, registers from 255 to 251, and no new spills or stack.
+- **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm, read from `board.csv`.
+- **Model, drafter and profile**: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, expert profile `<work>/qwen4-work/qwen4exp-40x256.prof`.
 - **Fixed flags on all arms**: `--kv int8 --prompt-cache 0 --answer-room 0 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`.
 - **Expert placement**: all 10,240 slots are resident and pre-filled from the profile, with 0 swaps on every arm.
 
@@ -82,17 +82,17 @@ These legs used `speed_receipt.py --calibrate-prompts --contexts 8192 --concurre
 
 ## 4. Split-slot regression
 
-**N/A on a single-GPU RTX 5090.** `system-a` has one GPU, so `--gpu-mode split` with two or more active slots cannot run here. Neither the candidate's split-slot fix nor the baseline reproduction is covered on this host. Run this arm on a multi-GPU lane (`thinkstation` or another authorized non-Vault split host).
+**N/A on a single-GPU RTX 5090.** `RTX 5090 box` has one GPU, so `--gpu-mode split` with two or more active slots cannot run here. Neither the candidate's split-slot fix nor the baseline reproduction is covered on this host. Run this arm on a multi-GPU lane (`RTX PRO 6000 box` or another authorized non-Vault split host).
 
 ## Breakthrough assessment
 
-There is **no `>=+5%` parity-clean breakthrough on RTX 5090**. The int8 QSA two-block prompt-attention change brings a small, consistent prefill gain at long context (+1.7–1.8% engine pp, -1.7% TTFT at both 32K and 131K). The 44% cut in dynamic shared memory per block (76,304 B to 42,512 B) probably raises QSA block occupancy on `sm_120`, but prompt attention is only part of prefill time on this MoE pack. Decode does not change. Greedy output is bit-identical to `6fea4593` in every tested mode, including the 32K long int8 QSA path. The queue card stays open for `thinkstation` (PRO 6000) and `omarchy-itxed` (PRO 4500).
+There is **no `>=+5%` parity-clean breakthrough on RTX 5090**. The int8 QSA two-block prompt-attention change brings a small, consistent prefill gain at long context (+1.7–1.8% engine pp, -1.7% TTFT at both 32K and 131K). The 44% cut in dynamic shared memory per block (76,304 B to 42,512 B) probably raises QSA block occupancy on `sm_120`, but prompt attention is only part of prefill time on this MoE pack. Decode does not change. Greedy output is bit-identical to `6fea4593` in every tested mode, including the 32K long int8 QSA path. The queue card stays open for `RTX PRO 6000 box` (PRO 6000) and `RTX PRO 4500 box` (PRO 4500).
 
 ## Files
 
 - `parity/summary.json`, `parity/run.log`, `parity/{ref-a,ref-b,cand}-{spec0,dflash2_ext}/{cmd.json,rows.json}`: Tier-1 parity results with token IDs.
 - `fixtures/32k.ids`: the calibrated 32768-token parity prompt.
-- `speed/item77_summary.json`: ABBA aggregates. `speed/summary_raw.json` holds the per-leg cells, engine pp, VRAM and power.
+- `speed/summary-731792.json`: ABBA aggregates. `speed/summary_raw.json` holds the per-leg cells, engine pp, VRAM and power.
 - `speed/{pf,dec}-{B1,C1,C2,B2}/`: `command.txt`, `receipt.json`, `sanity.json`, `harness.log`, `server_telemetry.log` and `vram_end.txt` for each leg.
 - `speed/prompt_chunking.txt`: the engine prompt-chunk and borrowed-slot lines for every leg.
 - `harness/`: `tier1_parity.py`, `make32k.py`, `run_leg.sh`, `run_all.sh`, `summarize.py` and `aggregate.py`.

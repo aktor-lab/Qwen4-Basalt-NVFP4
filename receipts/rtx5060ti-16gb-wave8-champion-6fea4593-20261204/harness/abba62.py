@@ -1,4 +1,4 @@
-"""Item #62 cold 8K ABBA (ref/cand/cand/ref) at c=1,4,8 on brain:0 (16 GB low-cache).
+"""Item #62 cold 8K ABBA (ref/cand/cand/ref) at c=1,4,8 on RTX 5060 Ti box (16 GB low-cache).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import csv
@@ -8,7 +8,7 @@ import statistics
 import subprocess
 import sys
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-wave8-champion-6fea4593')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-wave8-champion-6fea4593')
 LOGS = ROOT / 'logs'
 BINS = {
     'A': '/cas/41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463/basalt',  # ref 6bd4e414

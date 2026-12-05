@@ -2,7 +2,7 @@
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
-**Host / GPU:** `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, driver `580.178.04`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
+**Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, driver `580.178.04`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
 **Queue Card:** `queue/basalt-sm120/010-lm-head-q80-mma-wide-m64-sm120-pro6000-tier3.json`  
 **Verdict:** **KEEP — Tier-3 PASS (CROSSES >= +5% BREAKTHROUGH BAR; READY FOR RELEASE BOT PUBLIC PROMOTION)**
 
@@ -26,14 +26,14 @@ Candidate `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`Maxrio9/basalt-lab`, pare
 | Artifact | Value |
 |---|---|
 | Candidate commit | `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`Maxrio9/basalt-lab`) |
-| Candidate binary SHA-256 | `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e` (staged `sm_120` CAS artifact; glibc/CUDA ABI verified on `thinkstation`) |
+| Candidate binary SHA-256 | `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e` (staged `sm_120` CAS artifact; glibc/CUDA ABI verified on `RTX PRO 6000 box`) |
 | Baseline RC1 commit | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` |
 | Baseline binary SHA-256 | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 | Official #1263 pack | `/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt` (SHA-256 `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`, 10,240/10,240 resident experts, 0 spills) |
 | DFlash2 drafter | `RadixArk/Qwen4-35B-A3B-Dflash2` (`model.safetensors` SHA-256 `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`) |
 | Tier-0 static resources | 0 new or increased stack/spill records (`native_q80_mma_wide_kernel`: 208 regs/thread, 16,896 B SMEM, 0 stack, 0 spills; see `tier0-delta.json`) |
 | Common engine flags | `--serve --max-context 8448 --kv int8 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --suffix-draft 0 --exp a3b_down_stream_min=65,df2_max_t=8` |
-| Build isolation | Concurrent CPU builds on `thinkstation` paused via full-tree `SIGSTOP`/`SIGCONT` around every timed arm; any arm seeing a newly arrived build was discarded and cleanly retried with zero concurrent builds. |
+| Build isolation | Concurrent CPU builds on `RTX PRO 6000 box` paused via full-tree `SIGSTOP`/`SIGCONT` around every timed arm; any arm seeing a newly arrived build was discarded and cleanly retried with zero concurrent builds. |
 
 ## 1. Exact 8K Greedy Parity (`--deterministic-parity`, T=0)
 

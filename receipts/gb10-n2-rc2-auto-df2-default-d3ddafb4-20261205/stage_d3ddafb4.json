@@ -1,0 +1,46 @@
+{
+ "manifest_path": "<cas>/85880b1a48c4b554b4de103cf66ee5df55c17f40df5e0021a82bb4a2b3a19689/manifest.json",
+ "schema": "qwen4-cas-artifact/1",
+ "created_at": "2026-12-05T05:19:48+00:00",
+ "commit": "d3ddafb4",
+ "parent_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+ "sm_arch": "sm_121",
+ "artifact_name": "basalt",
+ "artifact_bytes": 182623528,
+ "binary_sha256": "85880b1a48c4b554b4de103cf66ee5df55c17f40df5e0021a82bb4a2b3a19689",
+ "cpu_tests_passed": true,
+ "ptxas_gate": {
+  "passed": false,
+  "kernels_checked": 8201,
+  "zero_kernels": false,
+  "max_registers": 255,
+  "max_smem_bytes": 48128,
+  "max_smem_limit_bytes": 101376,
+  "total_spill_stores": 37036,
+  "total_spill_loads": 83128,
+  "total_stack_bytes": 20472,
+  "violations": "762 entries (see ptxas_gate_d3ddafb4_sm121.json)"
+ },
+ "tier0_passed": false,
+ "ccache_contract": {
+  "CMAKE_CUDA_COMPILER_LAUNCHER": "ccache",
+  "CMAKE_CXX_COMPILER_LAUNCHER": "ccache",
+  "CCACHE_CPP2": "true",
+  "CCACHE_SLOPPINESS": "file_macro,time_macros",
+  "CCACHE_BASEDIR": "src/bin",
+  "BASALT_CUDA_ARCH_A": "121a-real",
+  "CUDAFLAGS": "-Xptxas=-v --threads 4 -gencode arch=compute_121a,code=sm_121a"
+ },
+ "toolchain": {
+  "schema": "qwen4-cas-toolchain/1",
+  "source": "cmake-cache",
+  "nvcc": "/usr/local/cuda/bin/nvcc",
+  "cuda_release": "13.0",
+  "cuda_version": "13.0.88",
+  "cxx": "/usr/bin/c++",
+  "cxx_id": "GNU",
+  "cxx_version": "13.3.0",
+  "cxx_major": "13",
+  "sm_arch": "sm_121"
+ }
+}

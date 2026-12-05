@@ -1,0 +1,74 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T08:27:28.912528+00:00",
+  "candidate": "cea5baa9-B-default-exp",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 1,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": true,
+  "elapsed_s": 0.0057,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 4864
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 4864
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "<cas>/5ff94f81129f430f66fc1c5dcabb586f1bf0ceb068ec767ceeec31ecc8c74221",
+    "candidate_ref": "<cas>/0435ce70233d27f1fddff14bd24bfc3fa686075db25fc853e01bafeea0652134",
+    "allow_mismatch": false,
+    "parent_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "./qwen4-basalt/qwen4-basalt/overlay/bin/nvcc-gcc15",
+      "cuda_release": "13.4",
+      "cuda_version": "13.4.92",
+      "cxx": "/usr/bin/g++-15",
+      "cxx_id": "GNU",
+      "cxx_version": "15.3.0",
+      "cxx_major": "15",
+      "sm_arch": "sm_120",
+      "manifest_path": "<cas>/5ff94f81129f430f66fc1c5dcabb586f1bf0ceb068ec767ceeec31ecc8c74221/manifest.json"
+    },
+    "candidate_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "./qwen4-basalt/qwen4-basalt/overlay/bin/nvcc-gcc15",
+      "cuda_release": "13.4",
+      "cuda_version": "13.4.92",
+      "cxx": "/usr/bin/g++-15",
+      "cxx_id": "GNU",
+      "cxx_version": "15.3.0",
+      "cxx_major": "15",
+      "sm_arch": "sm_120",
+      "manifest_path": "<cas>/0435ce70233d27f1fddff14bd24bfc3fa686075db25fc853e01bafeea0652134/manifest.json"
+    },
+    "diffs": [],
+    "ok": true,
+    "status": "match"
+  }
+}

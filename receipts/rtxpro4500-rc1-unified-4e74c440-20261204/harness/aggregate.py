@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #103 cold ABBA aggregation (base 1a4c7f07 = B1/B2, RC 4e74c440 = C1/C2) -> speed/item103_summary.json.
+Item #103 cold ABBA aggregation (base 1a4c7f07 = B1/B2, RC 4e74c440 = C1/C2) -> speed/summary-695234.json.
 cold = rep 0 of each cell, warm-steady = mean of reps 1..2; server telemetry gives acceptance, dl (kept tokens/window),
 ms/window and passes/s per concurrency block; board.csv gives peak VRAM / min free VRAM / power limit."""
 import json, re, statistics as st
@@ -96,7 +96,7 @@ if all(f"pf-{a}" in L for a in ARMS):
         S["prefill"][str(ctx)] = {k: agg4(per, k) for k in per["B1"] if k not in ("prompt_tokens",)}
         S["prefill"][str(ctx)]["prompt_tokens"] = {a: per[a]["prompt_tokens"] for a in ARMS}
 
-(H / "item103_summary.json").write_text(json.dumps(S, indent=1) + "\n")
+(H / "summary-695234.json").write_text(json.dumps(S, indent=1) + "\n")
 for c, v in S["decode"].items():
     for k in ("median_agg_tok_s", "cold_agg_tok_s", "warm_agg_tok_s", "median_stream_tok_s", "warm_stream_tok_s", "median_agg_decode_tok_s",
               "median_ttft_s", "acceptance_pct", "kept_tokens_per_window", "ms_per_window", "passes_s_per_stream"):

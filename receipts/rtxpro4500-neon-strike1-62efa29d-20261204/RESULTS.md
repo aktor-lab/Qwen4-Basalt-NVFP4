@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Summary
 
-- **Verdict:** **PASS / KEEP (Tier-1/2 Screen — crosses `>= +5%` breakthrough on `c=1` DFlash2 `structured`, strictly positive across all `c=1` and `c=8` cells, 100% bit-exact parity).** Kept queued/promoted for flagship Tier-3 cold ABBA on RTX PRO 6000 (`thinkstation`) and RTX 5090 (`system-a`), where Pillar 3 (`k_mid` `T=5..8`) also activates.
+- **Verdict:** **PASS / KEEP (Tier-1/2 Screen — crosses `>= +5%` breakthrough on `c=1` DFlash2 `structured`, strictly positive across all `c=1` and `c=8` cells, 100% bit-exact parity).** Kept queued/promoted for flagship Tier-3 cold ABBA on RTX PRO 6000 (`RTX PRO 6000 box`) and RTX 5090 (`RTX 5090 box`), where Pillar 3 (`k_mid` `T=5..8`) also activates.
 - **Candidate:** `Maxrio9/basalt-lab` branch `neon/sm120-c1-decode-fusion`, commit `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Active Pillars on RTX PRO 4500 (`82 SMs`, `745 GB/s`, 32 GB):**
@@ -77,10 +77,10 @@ Evaluated with `speed_receipt.py --profile iterate --calibrate-prompts --cal-cac
 - **Exact DFlash2 draft acceptance on `c=1` (`B` vs `A2`, both `cal_cache` hits):** identical on all 4 reps (`118/307`, `109/333`, `123/329`, `110/334`).
 - **Peak VRAM & Clocks (`board.csv`):** DF2 peak VRAM `22,598 / 22,610 / 22,598 MiB` (`+12 MiB` / `+0.05%`); Plain `21,604 / 21,594 / 21,604 MiB` (`-10 MiB`). Median SM clock identical across all 6 arms (`2,392 MHz`), peak power `201.6–204.5 W`, max temp `65–73°C`.
 
-### 4. Physics Projection to Flagship 1,800 GB/s GPUs (`thinkstation` PRO 6000 & `system-a` RTX 5090)
+### 4. Physics Projection to Flagship 1,800 GB/s GPUs (`RTX PRO 6000 box` PRO 6000 & `RTX 5090 box` RTX 5090)
 - On 745 GB/s RTX PRO 4500 (82 SMs, **Pillar 3 inactive**), `plain c=1` is heavily DRAM-bandwidth-bound (`5.04 ms/tok` vs `~3.0 ms/tok` on 1,800 GB/s cards), yet Pillars 1+2 already save **`-0.125 ms/tok` (`+2.53%`)** and Pillars 1+2+4 save **`-0.368 ms/win` (`+4.44%` pooled, `+5.63%` `structured`)** on `df2 c=1`.
 - On 1,800 GB/s PRO 6000 (`~4.5 ms/win` DF2 baseline) and RTX 5090 (`~4.2 ms/win` DF2 baseline), even the measured `-0.37 ms/win` from Pillars 1+2+4 alone projects to **`+8.9%` to `+9.6%`**, **before** Pillar 3 (`k_mid<8>` for `T=5..8`, `-60` graph nodes) activates on `170–188 SM`.
-- **Queue status:** `000-neon-sm120-c1-decode-fusion.json` remains `queued` / promoted for flagship Tier-3 cold ABBA on `thinkstation` and `system-a`.
+- **Queue status:** `000-neon-sm120-c1-decode-fusion.json` remains `queued` / promoted for flagship Tier-3 cold ABBA on `RTX PRO 6000 box` and `RTX 5090 box`.
 
 ## Reproduction
 

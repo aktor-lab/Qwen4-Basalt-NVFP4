@@ -1,9 +1,9 @@
 #!/bin/bash
 # Item #56 optbot53. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd /home/lasse/runs/basalt-16gb-optbot53
-base=/home/lasse/runs/basalt5090
-dflash2_dir=/home/lasse/runs/basalt-16gb-dflash2/dflash2
+cd <work>/runs/basalt-16gb-optbot53
+base=<work>/runs/basalt5090
+dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
 script=$1; tag=$2
 shift 2
 avail(){ df -B1 --output=avail / | tail -1; }
@@ -17,7 +17,7 @@ docker run --name "$name" --rm --pull=never --read-only --network=none --device 
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \
   -e TMPDIR=/work/tmp -e HOME=/work -e XDG_CACHE_HOME=/work/cache -e CUDA_CACHE_PATH=/work/cache/cuda \
   -e LD_LIBRARY_PATH=/data/lib \
-  -v "$base:/data:ro" -v "$dflash2_dir:/dflash2:ro" -v /home/lasse/.cache/qwen4-cas:/cas:ro -v "$PWD:/work" -w /work \
+  -v "$base:/data:ro" -v "$dflash2_dir:/dflash2:ro" -v <cas>:/cas:ro -v "$PWD:/work" -w /work \
   python:3.12-slim sh -ec 'ulimit -c 0; test -c /dev/nvidia0 && test ! -e /dev/nvidia1; s=$1; shift; exec timeout -k 5 1500 python3 -B -u /work/$s "$@"' sh "$script" "$tag" "$@" \
   > "logs/$tag.json" 2>"logs/$tag.error" &
 job=$!

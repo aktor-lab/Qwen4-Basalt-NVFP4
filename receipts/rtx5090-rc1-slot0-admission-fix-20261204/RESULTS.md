@@ -2,15 +2,15 @@
 
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: HOLD. Not promoted to thinkstation.** The fix removes the Item #129 slot-0 corruption on sm_120. Fixture 0 now gives 128/128 identical IDs at c=8 slot 0, at c=1 and at c=8 reversed slot 7, in both spec 0 and DFlash2. On RC1 the same check matched only 3/128 positions, so 125 of 128 differed. Plain decode does not regress at c=1/8/16/32. However, the same-toolchain cold ABBA shows **DFlash2 c=1 at 8K down 10.89%** (spreads 0.82% / 1.01%). Draft acceptance falls on every 8K request that follows a slot reset. The greedy output stays exact, so this is a speed regression in DFlash2 serving, not a quality change.
+**Verdict: HOLD. Not promoted to RTX PRO 6000 box.** The fix removes the Item #129 slot-0 corruption on sm_120. Fixture 0 now gives 128/128 identical IDs at c=8 slot 0, at c=1 and at c=8 reversed slot 7, in both spec 0 and DFlash2. On RC1 the same check matched only 3/128 positions, so 125 of 128 differed. Plain decode does not regress at c=1/8/16/32. However, the same-toolchain cold ABBA shows **DFlash2 c=1 at 8K down 10.89%** (spreads 0.82% / 1.01%). Draft acceptance falls on every 8K request that follows a slot reset. The greedy output stays exact, so this is a speed regression in DFlash2 serving, not a quality change.
 
-## Build, CTest and Tier-0 (system-a, sm_120a)
+## Build, CTest and Tier-0 (RTX 5090 box, sm_120a)
 
 - Source: `Maxrio9/basalt-lab` branch `fix/qwen4-rc1-slot0-admission-parity`, `d77c9e3c4ada6f3f6efa464d5132da921ee582e6` on parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`. Host-only diff: 7 files, 0 `.cu` files. Built unmodified.
-- Toolchain: CUDA 13.3 `nvcc`, GCC 14.2, Ninja, `-DCMAKE_CUDA_ARCHITECTURES=120a-real -DBASALT_MODELS=qwen4exp`, `CUDAFLAGS=-Xptxas=-v`. ccache is not installed on system-a, so the build ran without it. `4e74c440` was also built on system-a with the same toolchain (target `basalt`) for the ptxas comparison and the ABBA (`harness/build.sh`).
+- Toolchain: CUDA 13.3 `nvcc`, GCC 14.2, Ninja, `-DCMAKE_CUDA_ARCHITECTURES=120a-real -DBASALT_MODELS=qwen4exp`, `CUDAFLAGS=-Xptxas=-v`. ccache is not installed on RTX 5090 box, so the build ran without it. `4e74c440` was also built on RTX 5090 box with the same toolchain (target `basalt`) for the ptxas comparison and the ABBA (`harness/build.sh`).
 - CPU CTest on the candidate (`ctest -L cpu`): **108/108 passed (100%)**, including `qwen4_slot_reset_test`. The direct `qwen4_slot_reset_test` run returned rc=0 (`build/ctest.log`, `build/slot_reset_direct.log`).
 - Tier-0 ptxas against `4e74c440` (same toolchain, `harness/ptxdiff.py`, `build/ptxas_diff.json`): all **4,047 baseline kernel entries are present unchanged** in the candidate (registers, SMEM, stack, spill stores and spill loads). That means **0 new or increased spills**, 0 B SMEM delta and 0 B stack delta. The candidate has 61 extra entries, all from targets that only `BUILD_TESTING=ON` adds: parity tests, the `mid_chain_hold` test copy of `mid_chain.cu`, and the fp8/q8/mxfp8 prefill libraries. They account for +76 B spill stores and +112 B stack, none of it in the `basalt` binary. The absolute `compile_stage.py check-ptxas` 0-spill gate reports `passed: false` for **both** builds, because the RC1 kernels already spill (35,768 B stores in the baseline). This is pre-existing and identical on both builds.
-- Binaries (`binaries.sha256`): CAS baseline `72cc3331…` (thinkstation CAS, GCC 13.3 / CUDA 13.0), candidate `543fe51a…`, same-toolchain baseline `078321d7…`. All three run on system-a's native glibc 2.41, so no loader was needed.
+- Binaries (`binaries.sha256`): CAS baseline `72cc3331…` (RTX PRO 6000 box CAS, GCC 13.3 / CUDA 13.0), candidate `543fe51a…`, same-toolchain baseline `078321d7…`. All three run on RTX 5090 box's native glibc 2.41, so no loader was needed.
 
 ## Item #129 fixture 0 reproduction: PASS (primary gate)
 
@@ -34,7 +34,7 @@ There is one engine process per leg: `--serve --deterministic-parity --kv int8 -
 
 Each arm starts a fresh server: `serve.server --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --max-context 8704`, `--exp df2_max_t=40,df2_solo_policy=0,a3b_down_stream_min=65`. The bench is `bench/speed_receipt.py --profile iterate`: temperature 0, 200 tokens, code and structured workloads × 2 reps, prompts calibrated within 1% of 8,192. Each cell is the median over workloads of the summed per-stream decode tok/s. All 10,240 experts stayed resident on every arm (no CPU experts).
 
-### Same-toolchain cold ABBA (decisive): L = `4e74c440` built on system-a, C = `d77c9e3c`
+### Same-toolchain cold ABBA (decisive): L = `4e74c440` built on RTX 5090 box, C = `d77c9e3c`
 
 | Mode | c | L1 | C1 | C2 | L2 | C vs L | L spread | C spread |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -73,11 +73,11 @@ In each server the first request (55 tokens, on a fresh slot) accepts the same 1
 
 ## Next step
 
-Fix or bisect the DFlash2 solo drafter state after `zero_slot` on `--ple-io direct`. Try the PLE window refresh and the drain-order change separately. Rerun this panel and keep the same-toolchain ABBA as the perf gate, adding a probe-then-8K DFlash2 sequence to the parity harness. Promote to thinkstation only after DFlash2 c=1 is within noise.
+Fix or bisect the DFlash2 solo drafter state after `zero_slot` on `--ple-io direct`. Try the PLE window refresh and the drain-order change separately. Rerun this panel and keep the same-toolchain ABBA as the perf gate, adding a probe-then-8K DFlash2 sequence to the parity harness. Promote to RTX PRO 6000 box only after DFlash2 c=1 is within noise.
 
 ## Method and files
 
-- Host system-a (RTX 5090 32 GB, sm_120, driver 610.43.02), lease epoch 36. Every GPU job was launched with `tools/gpu_run.py run --profile iterate --lease-epoch 36`.
+- Host RTX 5090 box (RTX 5090 32 GB, sm_120, driver 610.43.02), lease epoch 36. Every GPU job was launched with `tools/gpu_run.py run --profile iterate --lease-epoch 36`.
 - `harness/`: `build.sh`, `ptxdiff.py`, `parity.py` (`job_parity.sh`), `sweep.py` + `agg.py` (CAS A/B/A, `job_sweep.sh`), `sweep_st.py` + `agg_st.py` (same-toolchain ABBA, `job_sweep_st.sh`), and `speed_receipt.py`.
 - `speed/` and `speed_st/`: per-arm `receipt.json`, `residency.json`, `command.txt`, `bench-command.txt` and `engine.log.gz`. `speed_summary.json` and `speed_st_summary.json` hold the aggregates.
 - Prefill was not measured, per the owner's policy.

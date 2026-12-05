@@ -1,4 +1,4 @@
-"""16 GB low-cache deterministic parity gate: rebase1263 (40b560297b) vs base-af7153c7 on brain:0.
+"""16 GB low-cache deterministic parity gate: rebase1263 (40b560297b) vs base-af7153c7 on RTX 5060 Ti box.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json
@@ -6,7 +6,7 @@ import pathlib
 import subprocess
 import sys
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-r1263fix')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-r1263fix')
 LOGS = ROOT / 'logs'
 BINS = {'base': '/work/bins/base-af7153c7', 'cand': '/work/bins/fix16gb-19f107de', 'champ': '/work/bins/champ-4849207c8c'}
 DF2 = 'df2_max_t=8,df2_solo_policy=0'

@@ -3,7 +3,7 @@
 Build a calibrated 32768-token chat-templated prompt from the frozen 8192 fixtures (exact token IDs)."""
 import sys
 from pathlib import Path
-FIX = Path("/home/lasse/qwen4-work/lane3-dflash2/fixtures")
+FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
 OUT = Path(sys.argv[1])
 TARGET = int(sys.argv[2]) if len(sys.argv) > 2 else 32768
 def toks(n): return [int(x) for x in (FIX / f"8192-{n}.ids").read_text().split()]

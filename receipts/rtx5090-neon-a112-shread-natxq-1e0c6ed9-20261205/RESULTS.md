@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Summary
 
-- **Verdict:** **PASS / KEEP (Clean, strictly positive exact-parity win across every measured cell `c=1..32` in both Plain and DFlash2 on RTX 5090 32 GB — 100% bit-exact greedy parity `8,704 / 8,704`, zero regressions, `-2` to `-28 MiB` lower peak VRAM; does NOT cross the `>= +5%` pooled breakthrough bar vs `max(A1, A2)` and is NOT a new RTX 5090 card champion vs Strike #1 `62efa29d` / Strike #2 `9fcf99f2`).** Kept queued (`status=queued`) for flagship RTX PRO 6000 (`thinkstation`) Tier-3 verification.
+- **Verdict:** **PASS / KEEP (Clean, strictly positive exact-parity win across every measured cell `c=1..32` in both Plain and DFlash2 on RTX 5090 32 GB — 100% bit-exact greedy parity `8,704 / 8,704`, zero regressions, `-2` to `-28 MiB` lower peak VRAM; does NOT cross the `>= +5%` pooled breakthrough bar vs `max(A1, A2)` and is NOT a new RTX 5090 card champion vs Strike #1 `62efa29d` / Strike #2 `9fcf99f2`).** Kept queued (`status=queued`) for flagship RTX PRO 6000 (`RTX PRO 6000 box`) Tier-3 verification.
   - **8K Plain (`--spec 0`, `c=1, 8`, cold `A1->B1->B2->A2`):**
     - **`c=1` Decode:** `333.65 -> 345.87 tok/s` (**`+3.66%`** vs `mean(A)` / **`+3.62%`** vs `max(A1, A2)`, `0.08%` A-spread — `45×` above noise; engine `3.0099 -> 2.9022 ms/tok`, **`-0.1077 ms/tok`**; HTTP E2E `+2.25%` / `+2.22%`).
     - **`c=8` Summed Stream Decode:** `1,152.10 -> 1,204.46 tok/s` (**`+4.54%`** vs `mean(A)` / **`+3.64%`** vs `max(A1, A2)`, HTTP E2E `+1.58%` / `+1.29%`; `code` reaches `+5.10%` vs `mean(A)` / `+4.96%` vs `max(A1, A2)`, `1,121.56 -> 1,178.80 tok/s`).
@@ -96,7 +96,7 @@ Every leg launched a fresh Basalt server process with identical pre-populated `-
 
 - **`>= +5%` Breakthrough?** **No** on the pooled `max(A1, A2)` bar (`plain c=8` `+4.54%` vs `mean(A)` / `+3.64%` vs `max(A1, A2)`; `plain c=1` `+3.66%` / `+3.62%`; `df2 c=1` `+3.54%` / `+2.42%`; `df2 c=8` `+2.72%` / `+2.12%`). Only the single `plain c=8 code` cell touches `+5.10%` vs `mean(A)` (`+4.96%` vs `max(A1, A2)`).
 - **New RTX 5090 Card Champion?** **No.** Standalone `1e0c6ed9` cleanly isolates the reclaimed A112 `sh_read + nat_xq` pillar (`-160` launches/window, `-0.108 ms/tok` plain `c=1`, `-0.124 ms/win` DF2 `c=1`, strictly positive across `c=1..32`), confirming it accounts for nearly all of `plain c=1` speedup (`-0.108` vs Strike #1's `-0.111 ms/tok`). However, the current RTX 5090 champions remain **Strike #1 (`62efa29d`, Item #175)** for `c=1..8` (`plain c=1` `+3.91%`, `plain c=8` `+5.54%` via Pillar 1 + `k_mid<8>` + async PLE + fused DF2 commit+draft) and **Strike #2 (`9fcf99f2`, Item #183)** for `c=16..64` (`c=32` DF2 `+8.10%`, `c=64` DF2 E2E `+18.39%` / pure decode `+110.3%`).
-- **Queue Routing:** Queue card `001-neon-a112-reclaim-resident-shread-natxq.json` remains `status=queued` for flagship RTX PRO 6000 (`thinkstation`, 188 SMs, 600 W) Tier-3 verification.
+- **Queue Routing:** Queue card `001-neon-a112-reclaim-resident-shread-natxq.json` remains `status=queued` for flagship RTX PRO 6000 (`RTX PRO 6000 box`, 188 SMs, 600 W) Tier-3 verification.
 
 ## 5. Reproduction
 

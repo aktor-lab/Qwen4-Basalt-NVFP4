@@ -1,5 +1,5 @@
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Cold A/B/A decode and concurrency on system-a for Item #164 (slot-0 drain fix d77c9e3c vs RC1 4e74c440, native glibc). Prefill not measured."""
+Cold A/B/A decode and concurrency on RTX 5090 box for Item #164 (slot-0 drain fix d77c9e3c vs RC1 4e74c440, native glibc). Prefill not measured."""
 import fcntl
 import json
 import os

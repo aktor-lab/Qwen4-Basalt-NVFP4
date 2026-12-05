@@ -70,4 +70,4 @@ All 64/64 offered requests completed cleanly in every arm (`0` HTTP errors). On 
 - **Hardware:** NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`), CUDA 13.0.88, GCC 13.3.0 / 16.2.1.
 - **Model:** `Qwen4-35B-A3B-NVFP4.basalt` (`qwen4exp-40x256.prof`), external NVFP4 DFlash2 drafter (`RadixArk--Qwen4-35B-A3B-Dflash2`).
 - **Engine flags:** `--max-context 12288 --max-running 64 --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp df2_max_t=8,a3b_down_stream_min=65` (plain: `--spec 0`; DFlash2: `--spec 8 --dflash2 <dir>`).
-- **Promotion:** Promoted on `basalt-sm120` for RTX 5090 32 GB (`system-a`) and 16 GB partial-residency regression check (`brain:0`).
+- **Promotion:** Promoted on `basalt-sm120` for RTX 5090 32 GB (`RTX 5090 box`) and 16 GB partial-residency regression check (`RTX 5060 Ti box`).

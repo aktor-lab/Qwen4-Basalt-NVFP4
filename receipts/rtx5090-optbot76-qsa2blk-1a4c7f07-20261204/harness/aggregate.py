@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #77 ABBA aggregation -> speed/item77_summary.json"""
+Item #77 ABBA aggregation -> speed/summary-731792.json"""
 import json, re, statistics as st
 from pathlib import Path
-H = Path("/home/lasse/qwen4-work/item77-screen/speed")
+H = Path("<work>/qwen4-work/item77-screen/speed")
 raw = json.loads((H / "summary_raw.json").read_text())
 DONE = re.compile(r"done\s+pp=(\d+)/0c\s+[\d.]+s\s+\d+t/s\s+tg=400\s+([\d.]+)t/s\s+acc=(\d+)%\s+dl=([\d.]+)")
 def mean(x): return round(st.mean(x), 3)
@@ -46,7 +46,7 @@ for side, arms in (("baseline", ("B1", "B2")), ("candidate", ("C1", "C2"))):
     dec = mean([S["decode"]["1"]["legs"][x]["median_stream_tok_s"] for x in arms])
     dl = mean([acc[x]["dl_tokens_per_window"] for x in arms])
     S.setdefault("c1_passes", {})[side] = {"decode_tok_s": dec, "dl": dl, "passes_s": round(dec / dl, 2), "window_ms": round(1000 * dl / dec, 3)}
-(H / "item77_summary.json").write_text(json.dumps(S, indent=1) + "\n")
+(H / "summary-731792.json").write_text(json.dumps(S, indent=1) + "\n")
 for ctx, v in S["prefill"].items(): print("PF", ctx, json.dumps(v["agg"]))
 for c, v in S["decode"].items(): print("DEC c=", c, json.dumps(v["agg"]))
 print(json.dumps(S["acceptance_all_requests"])); print(json.dumps(S["c1_passes"]))

@@ -1,8 +1,8 @@
-# Item #26: #1263 rebase + Wave-8 kBT=16/64, A3B hc_fused router, zero_slot drain on RTX 5090 (system-a, sm_120)
+# Item #26: #1263 rebase + Wave-8 kBT=16/64, A3B hc_fused router, zero_slot drain on RTX 5090 (RTX 5090 box, sm_120)
 
 Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: PASS (PROMOTE).** Candidate `Maxrio9/basalt-lab` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Queue item `basalt-sm120/002-rebase-1263-wave8-kbt16-hc-a3b`, fleet lease system-a epoch 4, 2026-12-04.
+**Verdict: PASS (PROMOTE).** Candidate `Maxrio9/basalt-lab` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Queue item `basalt-sm120/002-rebase-1263-wave8-kbt16-hc-a3b`, fleet lease RTX 5090 box epoch 4, 2026-12-04.
 
 | Gate | Result |
 | --- | --- |
@@ -14,12 +14,12 @@ Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklas
 
 ## Setup
 
-- Host system-a (`forge`), NVIDIA GeForce RTX 5090 32 GB, driver 610.43.02, Debian 13 (glibc 2.41).
-- Candidate binary: `6bd4e414` built CPU-only for sm_120 in the Debian 13 container (`basalt_build.sh`), sha256 `eba7ac4d5ee0...` (`cas-manifest-eba7ac4d.json`). It was rebuilt for the system-a glibc instead of using the queue's pre-staged `e240953e...` artifact; the commit is the same. Unit-test binaries from the same build: `fp4_dense_tma_test` `73dbc196...`, `hc_fused_parity` `06267f3b...`.
-- Control `40b560297b` sha256 `71268e7c...`; spec-0 oracle `af7153c7` sha256 `af251082...`. Both are the system-a builds staged for Item #4 (`item4-screen` bins) and were run in the same session as the candidate.
-- Tier-0: the queue's ptxas gate on the three modified TUs (`fp4_dense.cu`, `hc_fused.cu`, `hc_fused_a3b.cu`) is 0 B stack / 0 B spills. The CAS manifest's full-tree check lists `passed: false`; every violation in it is in TUs the commit does not touch (`dequant_bf16.cu`, `native_mmvq.cu`, ...), and none in the three modified TUs. Spark2 (Item 19) measured the full tree as identical to the parent.
+- Host RTX 5090 box (`forge`), NVIDIA GeForce RTX 5090 32 GB, driver 610.43.02, Debian 13 (glibc 2.41).
+- Candidate binary: `6bd4e414` built CPU-only for sm_120 in the Debian 13 container (`basalt_build.sh`), sha256 `eba7ac4d5ee0...` (`cas-manifest-eba7ac4d.json`). It was rebuilt for the RTX 5090 box glibc instead of using the queue's pre-staged `e240953e...` artifact; the commit is the same. Unit-test binaries from the same build: `fp4_dense_tma_test` `73dbc196...`, `hc_fused_parity` `06267f3b...`.
+- Control `40b560297b` sha256 `71268e7c...`; spec-0 oracle `af7153c7` sha256 `af251082...`. Both are the RTX 5090 box builds staged for Item #4 (`item4-screen` bins) and were run in the same session as the candidate.
+- Tier-0: the queue's ptxas gate on the three modified TUs (`fp4_dense.cu`, `hc_fused.cu`, `hc_fused_a3b.cu`) is 0 B stack / 0 B spills. The CAS manifest's full-tree check lists `passed: false`; every violation in it is in TUs the commit does not touch (`dequant_bf16.cu`, `native_mmvq.cu`, ...), and none in the three modified TUs. DGX Spark #2 (Item 19) measured the full tree as identical to the parent.
 - Model `Qwen4-35B-A3B-NVFP4.basalt`, drafter `RadixArk--Qwen4-35B-A3B-Dflash2`, profile `qwen4exp-40x256.prof`.
-- Runtime flags (system-a baseline from `rtx5090-rebase1263-carbon2-20261204`): `--ple-io direct --kv int8 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 8 --spec 8 --prompt-cache 0 --answer-room 0 --dflash2 <dir> --exp df2_max_t=<8|40>,df2_solo_policy=0[,q80p_2048=1]`, `--max-context 16384` for speed and 8448 for parity. Exact command lines are in `speed/*/command.txt` and `trials/*/cmd.json`.
+- Runtime flags (RTX 5090 box baseline from `rtx5090-rebase1263-carbon2-20261204`): `--ple-io direct --kv int8 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 8 --spec 8 --prompt-cache 0 --answer-room 0 --dflash2 <dir> --exp df2_max_t=<8|40>,df2_solo_policy=0[,q80p_2048=1]`, `--max-context 16384` for speed and 8448 for parity. Exact command lines are in `speed/*/command.txt` and `trials/*/cmd.json`.
 
 ## Arm A (`gates/*.log`)
 
@@ -86,7 +86,7 @@ c=8 at df2_max_t=40 over five interleaved pairs (two from phase 4, three more fr
 
 ## Verdict
 
-PROMOTE. Parity is exact in every cell (spec 0, spec 8 at t=8/t=40, q80p, batch, and the multi-request reset). c=1 improves by 6.6% to 12% on both harnesses and every configuration; c=4 and c=8 end-to-end throughput are unchanged within about 1%. Best system-a configuration on the candidate: df2_max_t=40 + q80p_2048=1 (c=1 658.6 fixed-prompt / 589.1 calibrated decode, c=8 543.8 agg).
+PROMOTE. Parity is exact in every cell (spec 0, spec 8 at t=8/t=40, q80p, batch, and the multi-request reset). c=1 improves by 6.6% to 12% on both harnesses and every configuration; c=4 and c=8 end-to-end throughput are unchanged within about 1%. Best RTX 5090 box configuration on the candidate: df2_max_t=40 + q80p_2048=1 (c=1 658.6 fixed-prompt / 589.1 calibrated decode, c=8 543.8 agg).
 
 ## Limits
 

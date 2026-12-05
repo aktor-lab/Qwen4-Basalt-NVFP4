@@ -1,13 +1,13 @@
-# RTX 5090 32 GB (`system-a`, `sm_120`): RC1 `4e74c440` high-concurrency (`c=1..64`) sweep + `nsys` kernel profile — Item #98
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): RC1 `4e74c440` high-concurrency (`c=1..64`) sweep + `nsys` kernel profile — Item #98
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-Companion to the PRO 6000 profile (Item #102, `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `qwen4-control:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
+Companion to the PRO 6000 profile (Item #102, `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
 
 
-**Item #98** · worker `system-a-5090-rc1-high-conc-profile` · `lease_epoch=30` · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
-**Host / GPU:** `system-a` (`forge`): NVIDIA GeForce RTX 5090 (170 SMs, 32,607 MiB, 1,792 GB/s). The power limit was 450 W on every cell. Driver 610.43.02 / CUDA 13.3.
-**Binary:** RC1 `4e74c440`, verified on arrival as SHA-256 `72cc3331…0c4a` (the Item #91 staged copy, not rebuilt). **Model:** `/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt` with profile `qwen4exp-40x256.prof`. **Drafter:** `/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2` (external NVFP4 DFlash2).
+**Item #98** · worker `rtx5090-5090-rc1-high-conc-profile` · `lease_epoch=30` · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
+**Host / GPU:** `RTX 5090 box` (`forge`): NVIDIA GeForce RTX 5090 (170 SMs, 32,607 MiB, 1,792 GB/s). The power limit was 450 W on every cell. Driver 610.43.02 / CUDA 13.3.
+**Binary:** RC1 `4e74c440`, verified on arrival as SHA-256 `72cc3331…0c4a` (the Item #91 staged copy, not rebuilt). **Model:** `<models>/Qwen4-35B-A3B-NVFP4.basalt` with profile `qwen4exp-40x256.prof`. **Drafter:** `<models>/RadixArk--Qwen4-35B-A3B-Dflash2` (external NVFP4 DFlash2).
 **Flags (all cells):** `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 64 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0`. DFlash2 cells add `--spec 8 --dflash2 <dir>`; plain cells use `--spec 0`. 8K cells use `--max-context 12288` (elastic KV backs only the cells in use) and 2K cells use `4096`.
 **Sweep method:** `speed_receipt.py --calibrate-prompts --contexts {8192|2048} --workloads code,prose,structured --reps 2 --max-tokens 1024 --temperature 0`. Prompts are 8,216–8,239 / 2,071–2,116 tokens. There is one server per (mode, context) leg, and concurrency steps 1→64 inside it.
 **`nsys` method:** Nsight Systems 2026.1.3 `launch --trace=cuda,nvtx,osrt --cuda-graph-trace=node`. Load comes from N streaming requests with long `max_tokens`. Each capture is a 3 s `nsys start/stop` window that opens 4 s after **every** stream has emitted a real content token, so it is steady decode with no prefill. Kernel buckets come from an explicit kernel→bucket map built from RC1 source (`harness/nsys_analyze.py`). "Exclusive" time is the part of a kernel's interval during which no other kernel runs. Windows are counted as `resident_plan` launches / 40, falling back to LM-head launches / 8 when the plan is not launched every layer.
@@ -17,7 +17,7 @@ Companion to the PRO 6000 profile (Item #102, `receipts/rtxpro6000-rc1-high-conc
 > 1. **DFlash2 crosses below plain between `c=4` and `c=8`.** On 8K aggregate E2E, DF2 vs plain is **+46.8% / +12.0% / −2.6% / −4.1% / −1.9% / −22.5%** at c=1/4/8/16/32/64. At 2K it is −6.3% / −2.9% / −0.6% at c=16/32/64. The drafter kernels are not the cost, since they run ≤1% exclusive on a side stream. The cost is the **target verifying ~63 rows at c≥16** (a 64-row allocation with `--max-running 64`) against 16/32 rows plain, and **verify-window cost is ~linear in rows**: about +0.45–0.5 ms per row.
 > 2. **32 GB VRAM cliff at 8K c=64.** c=32 at 8K is fully resident (peak 30.2 GB DF2 / 27.3 GB plain). At c=64 the elastic KV **evicts experts** (10,240 → 7,131 DF2 / 8,520 plain slots), and the verifier switches to the host-doorbell graph. `wait_flag_ge_kernel` becomes **62% of GPU kernel time** and aggregate decode falls to **597 / 771 tok/s**, below c=16. At 2K, c=64 stays fully resident and reaches **1,659 / 1,652 tok/s** (dl=1.00, zero spare draft rows).
 > 3. **The same top kernels as PRO 6000 Item #102 (8-row tiling).** These are `hc_fused_kernel` (#1 at every c, 81 → 648 launches per window, ~29% of the window at 64 rows), the Q8_0 LM head (ceil(rows/8) launches of ~0.5 ms, **100% exclusive**), `rec_split_seg_kernel` (166 µs at 64 rows, 96–98% exclusive) and `dense_tc_pair` (100% exclusive). MoE NVFP4 GEMM is 24–34% of kernel time but mostly overlapped (gate_up stream 20% exclusive). `resident_plan` is **≤1.5% of the window**.
-> 4. **`ncu` is blocked on `system-a`.** It returns `ERR_NVGPUCTRPERM` (`RmProfilingAdminOnly: 1`, no sudo). Grid, block, register and SMEM data come from nsys and `cuobjdump --dump-resource-usage`.
+> 4. **`ncu` is blocked on `RTX 5090 box`.** It returns `ERR_NVGPUCTRPERM` (`RmProfilingAdminOnly: 1`, no sudo). Grid, block, register and SMEM data come from nsys and `cuobjdump --dump-resource-usage`.
 
 
 ## B.1 Concurrency sweep (`c=1..64`, 8K and 2K, DFlash2 vs plain)
@@ -309,9 +309,9 @@ The large SwiGLU "duration" at T≥20 (2.8–4.5 ms per window) is a PDL pre-lau
    - `cudaStreamSynchronize` per 3 s: 2,815 (DF2 c=32, max 31.7 ms), 1,914 (DF2 c=64 8K), 5,040 (DF2 2K c=64), 5,282 (plain 2K c=64).
    - GPU idle gaps ≥100 µs: 159 ms (5.3%) at DF2 c=32, 284 ms (9.5%) at DF2 2K c=64, 262 ms (8.7%) at plain 2K c=64.
 
-## B.6 Nsight Compute (`ncu`) on `system-a`
+## B.6 Nsight Compute (`ncu`) on `RTX 5090 box`
 
-`ncu` 2026.2.1 attached to both the Python server and the RC1 engine process, then stopped with `==ERROR== ERR_NVGPUCTRPERM … performance counters`. The driver has `RmProfilingAdminOnly: 1` and `system-a` has no sudo. Logs are in `ncu/`. Hardware counters (DRAM bytes, L2 hit rate, tensor-pipe activity, stall reasons) therefore need either an admin-enabled box or a driver parameter change by the owner. Launch geometry, registers, SMEM and stack were collected from nsys (CUPTI) and `cuobjdump --dump-resource-usage` instead (`sass/`). For example, `hc_fused_kernel<7,0>` uses 212 registers + 100,352 B dynamic SMEM → 1 CTA per SM (8 warps) and one 170-CTA wave. `resident_plan_kernel` uses 57 registers and 25,604 B static SMEM. No spills are recorded in the key kernels.
+`ncu` 2026.2.1 attached to both the Python server and the RC1 engine process, then stopped with `==ERROR== ERR_NVGPUCTRPERM … performance counters`. The driver has `RmProfilingAdminOnly: 1` and `RTX 5090 box` has no sudo. Logs are in `ncu/`. Hardware counters (DRAM bytes, L2 hit rate, tensor-pipe activity, stall reasons) therefore need either an admin-enabled box or a driver parameter change by the owner. Launch geometry, registers, SMEM and stack were collected from nsys (CUPTI) and `cuobjdump --dump-resource-usage` instead (`sass/`). For example, `hc_fused_kernel<7,0>` uses 212 registers + 100,352 B dynamic SMEM → 1 CTA per SM (8 warps) and one 170-CTA wave. `resident_plan_kernel` uses 57 registers and 25,604 B static SMEM. No spills are recorded in the key kernels.
 
 ## B.7 Ranked bottleneck levers (RTX 5090) and queue actions
 
@@ -330,7 +330,7 @@ The PRO 6000 (Item #102) and the 5090 agree on the top-three kernels, so cards 0
 
 `Maxrio9/qwen4-nvfp4-recipes` → `receipts/rtx5090-rc1-high-conc-profile-20261204/`:
 - `speed/sweep_summary.json` plus `speed/<leg>/` (receipts, server and engine logs, `board.csv`, cells)
-- `nsys/perwin_summary.json` plus `nsys/<cell>/c*_summary.json` and `*_summary_kernels.csv` (all kernels), plus `nsys_rep.sha256` (raw `.nsys-rep`, 115 MB, kept at `system-a:~/qwen4-work/item98-profile/nsys/`)
+- `nsys/perwin_summary.json` plus `nsys/<cell>/c*_summary.json` and `*_summary_kernels.csv` (all kernels), plus `nsys_rep.sha256` (raw `.nsys-rep`, 115 MB, kept at `rtx5090:~/qwen4-work/item98-profile/nsys/`)
 - `ncu/` (permission probe), `sass/` (resource usage), `harness/` (`leg.sh`, `prof.sh`, `load.py`, `nsys_analyze.py`, `perwin.py`, `sweep_agg.py`, `ncu_probe.sh`)
 - `binary.sha256`
 

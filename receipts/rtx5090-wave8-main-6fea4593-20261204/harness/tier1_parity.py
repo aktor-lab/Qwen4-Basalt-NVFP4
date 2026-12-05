@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #64 Tier-1 exact greedy parity on system-a (RTX 5090, sm_120).
+Item #64 Tier-1 exact greedy parity on RTX 5090 box (RTX 5090, sm_120).
 Compares candidate 6fea45931921 against baseline 6bd4e4148035 across:
   - spec0 (--spec 0)
-  - dflash2_ext (--spec 8 --dflash2 /home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2)
+  - dflash2_ext (--spec 8 --dflash2 <models>/RadixArk--Qwen4-35B-A3B-Dflash2)
   - drafter_dflash2 (--spec 8 --drafter dflash2)
 Runs 6 consecutive position-zero solo GEN requests on reused solo slot:
   ["conv", "struct", "prose", "conv", "prose", "struct"]
@@ -12,12 +12,12 @@ to exercise zero_slot reuse and verify exact token-ID parity.
 import fcntl, json, os, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("/home/lasse/qwen4-work/item64-screen")
-FIX = Path("/home/lasse/qwen4-work/lane3-dflash2/fixtures")
-LOCK = Path("/home/lasse/qwen4-work/wave3/gpu.lock")
-MODEL = "/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
-PROFILE = "/home/lasse/qwen4-work/qwen4exp-40x256.prof"
-DF2_DIR = "/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+ROOT = Path("<work>/qwen4-work/item64-screen")
+FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
+LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
+MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
+PROFILE = "<work>/qwen4-work/qwen4exp-40x256.prof"
+DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 
 REF_BIN = str(ROOT / "bins/basalt-ref-6bd4e414")
 CAND_BIN = str(ROOT / "bins/basalt-cand-6fea4593")

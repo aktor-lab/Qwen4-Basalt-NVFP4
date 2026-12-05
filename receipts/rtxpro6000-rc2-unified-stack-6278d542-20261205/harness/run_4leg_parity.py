@@ -28,7 +28,7 @@ import threading
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/lasse/qwen4/bench")
+sys.path.insert(0, "<lab>/bench")
 import speed_receipt as sr  # noqa: E402
 
 MODEL_FILE = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"

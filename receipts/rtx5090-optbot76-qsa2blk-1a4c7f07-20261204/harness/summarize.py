@@ -3,7 +3,7 @@
 Item #77 summary of cold ABBA legs (receipt.json + server-log engine pp telemetry + board.csv)."""
 import json, re, statistics as st, sys
 from pathlib import Path
-H = Path("/home/lasse/qwen4-work/item77-screen/speed")
+H = Path("<work>/qwen4-work/item77-screen/speed")
 PP = re.compile(r"done\s+pp=(\d+)/0c\s+([\d.]+)s\s+(\d+)t/s")
 def leg(arm):
     d = H / arm

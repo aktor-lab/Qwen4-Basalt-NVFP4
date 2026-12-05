@@ -1,4 +1,4 @@
-# ThinkStation RTX PRO 6000 Wave-3 gate
+# RTX PRO 6000 box RTX PRO 6000 Wave-3 gate
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 
@@ -18,7 +18,7 @@ The gate times include candidate speed measurement and checking available IDs. M
 
 ## Native greedy parity
 
-All fixtures used the same pack and rank profile, with adaptive swaps disabled. Full residency used 10,240 slots, FP16 KV, RAM PLE and 131,072 context capacity. The 128-slot test used int8 KV, direct PLE and 8,192 capacity, following the prior ThinkStation low-cache failure recipe. These are matched settings within each A/B. The comparison order is conversation, structured, prose. Offsets are zero-based. Each request generated at most 128 IDs.
+All fixtures used the same pack and rank profile, with adaptive swaps disabled. Full residency used 10,240 slots, FP16 KV, RAM PLE and 131,072 context capacity. The 128-slot test used int8 KV, direct PLE and 8,192 capacity, following the prior RTX PRO 6000 box low-cache failure recipe. These are matched settings within each A/B. The comparison order is conversation, structured, prose. Offsets are zero-based. Each request generated at most 128 IDs.
 
 | Candidate | Full plain | Full MTP | 128-slot plain | 128-slot MTP |
 |---|---|---|---|---|
@@ -29,8 +29,8 @@ The identical control binary reproduced all 384 full plain IDs, all 384 low-cach
 
 ## Historical gate and DFlash2
 
-The older ThinkStation nominal-8K fixture produced 6,228 actual code prompt tokens. Against a same-session `83afc1ce` control, c1 / median c8 stream rates were 362.67 / 126.65 for control, 314.37 / 103.07 for Opt2 and 277.65 / 95.56 for Opt1. All three used RAM PLE and the same server frontend. One Opt2 native startup overlapped another worker's DFlash2 process and was discarded before scoring.
+The older RTX PRO 6000 box nominal-8K fixture produced 6,228 actual code prompt tokens. Against a same-session `83afc1ce` control, c1 / median c8 stream rates were 362.67 / 126.65 for control, 314.37 / 103.07 for Opt2 and 277.65 / 95.56 for Opt1. All three used RAM PLE and the same server frontend. One Opt2 native startup overlapped another worker's DFlash2 process and was discarded before scoring.
 
-The ThinkStation has a checksum-verified 790,326,352-byte DFlash2 checkpoint at `<MODEL_DIR>/RadixArk--Qwen4-35B-A3B-Dflash2` and an executable with Qwen4 DFlash2 kernels in `<WORK_DIR>/engines/basalt-qwen4`. Its working tree contains uncommitted changes over `83afc1ce`. No dedicated Qwen4 DFlash2 branch appeared among the fetched private lab heads. The local binary and parity file changed during this screen. The latest inspected snapshot matched Opt2 plain output text and completion counts on all three serial prompts and zero of four batched prompts. The local setup can run immediately for diagnostics. Batched parity remains open.
+The RTX PRO 6000 box has a checksum-verified 790,326,352-byte DFlash2 checkpoint at `<MODEL_DIR>/RadixArk--Qwen4-35B-A3B-Dflash2` and an executable with Qwen4 DFlash2 kernels in `<WORK_DIR>/engines/basalt-qwen4`. Its working tree contains uncommitted changes over `83afc1ce`. No dedicated Qwen4 DFlash2 branch appeared among the fetched private lab heads. The local binary and parity file changed during this screen. The latest inspected snapshot matched Opt2 plain output text and completion counts on all three serial prompts and zero of four batched prompts. The local setup can run immediately for diagnostics. Batched parity remains open.
 
-GPU 0 only, RTX PRO 6000 Blackwell Workstation Edition, CUDA 13.1.115, 600 W driver-default power limit, stock application clocks and zero graphics/memory offsets. The raw run directory is `<RUN_DIR>/wave3-20261204` on ThinkStation.
+GPU 0 only, RTX PRO 6000 Blackwell Workstation Edition, CUDA 13.1.115, 600 W driver-default power limit, stock application clocks and zero graphics/memory offsets. The raw run directory is `<RUN_DIR>/wave3-20261204` on RTX PRO 6000 box.

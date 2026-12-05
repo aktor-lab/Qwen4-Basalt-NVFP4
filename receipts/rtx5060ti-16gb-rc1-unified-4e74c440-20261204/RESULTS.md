@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`brain:0`, `sm_120`, S128 partial residency): Qwen4 RC1 unified (`4e74c440`) vs `7e145fe3`
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Qwen4 RC1 unified (`4e74c440`) vs `7e145fe3`
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -22,18 +22,18 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 >   - `dm=device` was confirmed in every device arm. Host arms log `device-planned MoE tail is off: host planning requested`.
 > - **Resources:** minimum free VRAM was **9,985 MiB** overall; RC device arms stayed at ≥10,035 MiB. There was no OOM, no preemption, and no BWAIT/ERR. Root `/` kept ≥16.489 GB free. GPU 1 (Vault) was never probed.
 
-Queue item: Item #106 (`brain:0`, worker `brain0-16gb-rc1-unified-4e74c440`, `lease_epoch=8`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+Queue item: Item #106 (`RTX 5060 Ti box`, worker `brain0-16gb-rc1-unified-4e74c440`, `lease_epoch=8`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
 
 ## Binaries and fixed setup
 
-| Role | Commit | Binary SHA-256 (verified on brain) |
+| Role | Commit | Binary SHA-256 (verified on RTX 5060 Ti box) |
 |---|---|---|
 | RC | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 | S128 baseline | `7e145fe3aa5707d58eb8101a3e5d321945d6995c` | `2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59` |
 | `dec_moe_parity` | RC test binary | `45ce062d72d5b4beeff8b885a75564fd5ddcadf3e9e907e65f306c38bf8abec3` |
 
-- No builds on brain or nas. All three binaries are the pre-built `sm_120` CAS artifacts from thinkstation `/scratch/cas/…`, streamed over the jump host and SHA-256 verified on arrival (`tier1_parity/binaries.sha256`). The 2e96af baseline was byte-identical to the Item #67 staged copy.
-- Hardware: NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only (`CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, CDI `nvidia.com/gpu=0`; the container asserts `/dev/nvidia1` is absent). The power limit was 180 W on every arm. Runs used a read-only `python:3.12-slim` container with `--memory=15g` and the Item #61 runtime overlay (`basalt5090/lib` CUDA 13 runtime as `/data/lib`). All staging and logs went under `/home/lasse/runs/item106-rc1-unified-4e74c440` on ZFS.
+- No builds on RTX 5060 Ti box or CPU host. All three binaries are the pre-built `sm_120` CAS artifacts from RTX PRO 6000 box `/scratch/cas/…`, streamed over the jump host and SHA-256 verified on arrival (`tier1_parity/binaries.sha256`). The 2e96af baseline was byte-identical to the Item #67 staged copy.
+- Hardware: NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only (`CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, CDI `nvidia.com/gpu=0`; the container asserts `/dev/nvidia1` is absent). The power limit was 180 W on every arm. Runs used a read-only `python:3.12-slim` container with `--memory=15g` and the Item #61 runtime overlay (`basalt5090/lib` CUDA 13 runtime as `/data/lib`). All staging and logs went under `<work>/runs/item106-rc1-unified-4e74c440` on ZFS.
 - Model `Qwen4-35B-A3B-NVFP4.basalt` and expert profile `qwen4exp-40x256.prof` are unchanged. The external DFlash2 drafter is the pinned Item #61 directory: `model.safetensors` `50dd263e…dc9d`, `config.json` `62812584…801f`.
 - Pinned flags (all arms): `--kv int8 --prompt-cache 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --exp a3b_down_stream_min=65 --max-running {1,4,8} --expert-cache 128 --expert-profile qwen4exp-40x256.prof --kv-resident 0 --ple-io direct --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --max-context 8192`. Tier 1 adds `--deterministic-parity`; Tier 2/3 uses production scheduling. `--answer-room 0` is a serve-layer reserve. Neither engine binary accepts it, and the raw wire protocol used here applies none.
 - Expert placement: 128 VRAM slots (0.21 GiB). Of the experts' 16.9 GiB, about 99% stay file-backed through `--mmap-experts`. CPU-tier expert misses dominate decode (~95–98% of lookups miss), so these runs exercise the RC's A3B CPU-miss and device-tail paths.
@@ -116,7 +116,7 @@ The cold request's submit-to-last-token time was 54.9–61.1 s for base (median 
 - RC1 is correct on this 16 GB partial-residency card. Every deterministic check passes and matches the settled `7e145fe3` token for token.
 - Warm-steady decode is within noise of `7e145fe3`. RC1 is neither a ≥5% breakthrough nor a new champion here.
 - With DFlash2 and the device-planned MoE tail, the first fully batched decode after process start is slower: +3.5 s at c=4 and +2.4 s at c=8. This is reproducible across ABBA orders and absent with `host_moe_plan=1` on the same binary. The likely mechanism is first-use work in the RC's ported A3B device-planned tail on the DFlash2 verify path, such as lazy per-width setup or capture. The capture lines and row-width sets are identical between arms, so a timestamped trace would be needed to confirm this. MTP with the device tail is faster from the first batch onward.
-- Recommendation for `brain:0` deployment with RC1: use MTP with `host_moe_plan=0`, or DFlash2 with `host_moe_plan=1`. Open a follow-up on the RC DFlash2 device-tail cold first batch before treating DFlash2 + device tail as qualified on 16 GB.
+- Recommendation for `RTX 5060 Ti box` deployment with RC1: use MTP with `host_moe_plan=0`, or DFlash2 with `host_moe_plan=1`. Open a follow-up on the RC DFlash2 device-tail cold first batch before treating DFlash2 + device tail as qualified on 16 GB.
 
 ## Files
 

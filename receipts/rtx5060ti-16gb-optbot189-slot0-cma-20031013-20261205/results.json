@@ -1,0 +1,127 @@
+{
+  "schema": "qwen4-receipt/1",
+  "item": 233,
+  "queue_item": 189,
+  "card": "queue/basalt-sm120/001-optbot189-rc1-slot0-cma-fixes-sm120.json",
+  "gpu": "RTX 5060 Ti box",
+  "hardware": "RTX 5060 Ti 16 GB (sm_120)",
+  "lease_epoch": 13,
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "candidate": {
+    "commit": "20031013d03097fde405d85559640d06bfeb8912",
+    "sha256": "0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7"
+  },
+  "baseline": {
+    "commit": "54714cdb4437eb21bda3a18f9800921ac6688f35",
+    "sha256": "4d9d937e4cb6c3a9adb2ae13a01dea3f5eb2bb1dea0dade54d752829efabe8eb"
+  },
+  "verdict": "REJECT",
+  "verdict_scope": "RTX 5060 Ti box 16 GB S128 only; PRO 4500 Item #206 KEEP stands; rtx5090/rtxpro6000 still queued",
+  "tier1_parity": {
+    "status": "PASS",
+    "candidate_matched": 5248,
+    "candidate_total": 5248,
+    "spec0": 1920,
+    "spec8": 3328,
+    "spec8_mtp": 1408,
+    "spec8_dflash2": 1920,
+    "all_runs_vs_spec0_oracle": "5632/5632"
+  },
+  "tier2": {
+    "status": "FAIL",
+    "failed_stage": "stage1_perf",
+    "metric": "cold H0 agg decode",
+    "c1_pct": 4.79,
+    "c8_pct": -5.73,
+    "max_regression_pct": 1.0
+  },
+  "decode_tok_s": {
+    "c1": {
+      "n": 4,
+      "cold_h0": [
+        56.575,
+        59.282,
+        4.78
+      ],
+      "warm": [
+        61.283,
+        67.02,
+        9.36
+      ]
+    },
+    "c4": {
+      "n": 8,
+      "cold_h0": [
+        24.47,
+        25.202,
+        2.99
+      ],
+      "warm": [
+        24.5,
+        24.528,
+        0.12
+      ]
+    },
+    "c8": {
+      "n": 6,
+      "cold_h0": [
+        24.993,
+        23.561,
+        -5.73
+      ],
+      "warm": [
+        25.508,
+        26.16,
+        2.56
+      ]
+    },
+    "format": "[base_mean, cand_mean, delta_pct]"
+  },
+  "host_ram": {
+    "cma": "absent on RTX 5060 Ti box kernel",
+    "thp": "enabled=always defrag=madvise",
+    "engine_vmlck_vmpin_mib": 0,
+    "min_memavailable_gib_clean": {
+      "base": 13.08,
+      "cand": 12.97
+    },
+    "thp_fault_alloc_c4c8": [
+      4417,
+      3074
+    ],
+    "thp_fault_fallback_c4c8": [
+      36889,
+      27760
+    ],
+    "compact_stall_c4c8": [
+      162,
+      172
+    ],
+    "allocstall_c4c8": [
+      17615,
+      12403
+    ],
+    "stalls_ge_500ms": {
+      "c4": [
+        38,
+        32
+      ],
+      "c8": [
+        46,
+        49
+      ]
+    },
+    "oom_kills": 0,
+    "external_pressure_event": "bench1 baab-c8: other-tenant git 15.5 GB RSS, swap exhausted, MemAvailable 3.6 GiB; excluded, c4/c8 re-run RAM-guarded"
+  },
+  "min_free_vram_mib": {
+    "c1": 11501,
+    "c4": 11023,
+    "c8": 10375
+  },
+  "min_root_free_b": 16463826944,
+  "cherry_pick_rc2_16gb": "22d2323f M-RoPE yes (correctness, token-neutral); host-RAM commits no benefit on 16 GB RTX 5060 Ti box — re-measure on RC2 base if carried for larger cards"
+}

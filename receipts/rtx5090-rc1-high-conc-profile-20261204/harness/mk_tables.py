@@ -1,5 +1,5 @@
 import json, csv, math
-P='/home/lasse/Work/projects/qwen4/qwen4-nvfp4-recipes/receipts/rtx5090-rc1-high-conc-profile-20261204/'
+P='<src>/qwen4-nvfp4-recipes/receipts/rtx5090-rc1-high-conc-profile-20261204/'
 s=json.load(open(P+'speed/sweep_summary.json'))
 f=lambda v,d=1: '—' if v is None else (f"{v:,.{d}f}")
 print("| ctx | mode | c | Agg E2E tok/s | Agg decode tok/s (client) | Steady agg decode (engine) | Per-user decode | TTFT s | Eff. rows/window | ms/window | Cycle ms (win+between) | Passes/s | dl | Acc % | Peak VRAM MiB | Expert slots (min) | CPU experts/layer |")

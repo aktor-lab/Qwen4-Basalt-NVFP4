@@ -1,5 +1,5 @@
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Same-toolchain cold ABBA for Item #164: 4e74c440 and d77c9e3c both built on system-a (CUDA 13.3 / GCC 14.2). Prefill not measured."""
+Same-toolchain cold ABBA for Item #164: 4e74c440 and d77c9e3c both built on RTX 5090 box (CUDA 13.3 / GCC 14.2). Prefill not measured."""
 import fcntl
 import json
 import os

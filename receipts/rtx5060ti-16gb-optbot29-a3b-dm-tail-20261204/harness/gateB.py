@@ -1,11 +1,11 @@
-"""Item #46 optbot29 Arm B: Tier-1 greedy parity on brain:0 (16 GB, 128 expert slots, CPU-tier misses).
+"""Item #46 optbot29 Arm B: Tier-1 greedy parity on RTX 5060 Ti box (16 GB, 128 expert slots, CPU-tier misses).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Oracle: same-candidate host-planned --spec 0 (host_moe_plan=1). Solo runs with --deterministic-parity; batch c=4 runs the
 real batched path (--deterministic-parity forces o.batch=0, so it cannot gate batching).
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-optbot29')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-optbot29')
 LOGS = ROOT / 'logs'
 ENGINE = '/cas/0f716fe2e9a0ed9a58531b50950d8a0a1f15f303dac62b9a9337ec4b2bb80a87/basalt'
 SLOTS = '128'

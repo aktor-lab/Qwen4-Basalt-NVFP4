@@ -10,8 +10,8 @@ a=p.parse_args()
 r=Path('<WORK_DIR>/qwen4-basalt')
 out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
 
-cmd=[a.binary,'--serve','--model','/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt','--spec',str(a.spec),'--max-context',str(a.ctx),'--kv',os.getenv('KV','fp16'),'--ple-io',os.getenv('PLE','ram'),'--expert-cache',str(a.slots),'--expert-profile','/home/lasse/qwen4-work/qwen4exp-40x256.prof','--resident-experts' if a.slots==10240 else '--mmap-experts','--adapt-swaps','0','--peer-adapt-swaps','0','--prompt-cache','0','--ram-reserve-mib','4096','--vram-reserve-mib','1024','--pool-workers','4','--prefill-cpu-share','0']
-if a.width: cmd+=['--dflash2','/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2','--exp',f"df2_max_t={a.width}"+(","+os.environ["EXTRA_EXP"] if os.getenv("EXTRA_EXP") else "")]
+cmd=[a.binary,'--serve','--model','<models>/Qwen4-35B-A3B-NVFP4.basalt','--spec',str(a.spec),'--max-context',str(a.ctx),'--kv',os.getenv('KV','fp16'),'--ple-io',os.getenv('PLE','ram'),'--expert-cache',str(a.slots),'--expert-profile','<work>/qwen4-work/qwen4exp-40x256.prof','--resident-experts' if a.slots==10240 else '--mmap-experts','--adapt-swaps','0','--peer-adapt-swaps','0','--prompt-cache','0','--ram-reserve-mib','4096','--vram-reserve-mib','1024','--pool-workers','4','--prefill-cpu-share','0']
+if a.width: cmd+=['--dflash2','<models>/RadixArk--Qwen4-35B-A3B-Dflash2','--exp',f"df2_max_t={a.width}"+(","+os.environ["EXTRA_EXP"] if os.getenv("EXTRA_EXP") else "")]
 cmd+=['--max-running',os.getenv('MR','8'),'--checkpoint-pool-mib','0','--eos-ids','2147483647']
 if os.getenv('LANE2_DETERMINISTIC')=='1': cmd+=['--deterministic-parity']
 (out/'cmd.json').write_text(json.dumps(cmd))

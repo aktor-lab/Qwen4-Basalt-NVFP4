@@ -1,0 +1,23 @@
+title = "GB10 Wave-3 screening configuration"
+authors = ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai)"]
+credit = "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>"
+reference = "9e73848824f1dee1f1fdd4bbc0feed39036e488d"
+opt2 = "300a8920f161e6a4275023e2d2776c3e18e4ec98"
+opt1 = "a8b99131edb55e8705918013765d068f8ee12d8b"
+cmake = ["-DCMAKE_BUILD_TYPE=Release", "-DBASALT_MODELS=qwen4exp", "-DBUILD_TESTING=ON", "-DCMAKE_CUDA_ARCHITECTURES=121", "-DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc"]
+model_sha256 = "3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11"
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+guard_soft_gib = 2.5
+guard_hold_s = 4
+guard_hard_gib = 1.0
+gate_seconds = 30
+max_regression_pct = 2
+full_expert_slots = 10240
+common_flags = ["--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prompt-cache", "0", "--decode-timing"]
+perf_and_plain_id_flags = ["--max-running", "8", "--spec", "0", "--max-context", "73728", "--ple-io", "ram"]
+mtp_id_flags = ["--max-running", "1", "--spec", "8", "--max-context", "8192", "--ple-io", "direct", "--mmap-experts", "--prefill", "256"]
+input_tokens = 8192
+max_output_tokens = 32
+short_id_count = 16
+receipt = "../receipts/gb10-n1-wave3-screen-20261204/receipt.json"

@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`brain:0`) — `--kv int8`, Wave-5/Wave-6 Screening, and Partial-Residency DFlash2 Fix
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`) — `--kv int8`, Wave-5/Wave-6 Screening, and Partial-Residency DFlash2 Fix
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
@@ -16,7 +16,7 @@ In `src/models/qwen4exp/decode/expert_dispatch.cpp`, `expert_pool_dispatch_multi
 
 ## Cold 400-Token `single-user-turn-v1` Receipts (`fix/16gb-partial-residency-dflash2`, `6b8c080c`)
 
-All runs on `brain:0` (`NVIDIA GeForce RTX 5060 Ti 16 GB`, stock 180 W clocks, 15 GiB container, `--ple-io direct --mmap-experts --kv int8`, GPU 1 Vault untouched). Every `(cell, fixture)` ran 2 cold launches (`r1`, `r2`), with automatic `extended-*` runs whenever a fixture stopped naturally before `400` output tokens. Every single pair passed `100%` cold A/A output token identity (`diff=None`).
+All runs on `RTX 5060 Ti box` (`NVIDIA GeForce RTX 5060 Ti 16 GB`, stock 180 W clocks, 15 GiB container, `--ple-io direct --mmap-experts --kv int8`, GPU 1 Vault untouched). Every `(cell, fixture)` ran 2 cold launches (`r1`, `r2`), with automatic `extended-*` runs whenever a fixture stopped naturally before `400` output tokens. Every single pair passed `100%` cold A/A output token identity (`diff=None`).
 
 | Context | Concurrency | Mode | `df2_max_t` | Expert slots | Workload | Out lens | Cold runs | Wall Decode tok/s (mean) | Engine tok/s (mean) | TTFT (s) | Accepted % | Peak VRAM (MiB) | Min Free (MiB) | Cold A/A |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

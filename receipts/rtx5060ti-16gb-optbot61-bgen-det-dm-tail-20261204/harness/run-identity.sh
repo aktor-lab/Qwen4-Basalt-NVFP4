@@ -1,10 +1,10 @@
 #!/bin/bash
 # Item #67 optbot61. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd /home/lasse/runs/basalt-16gb-optbot61
-base=/home/lasse/runs/basalt5090
-dflash2_dir=/home/lasse/runs/basalt-16gb-dflash2/dflash2
-cas_dir=/home/lasse/runs/optbot61-cas-stage
+cd <work>/runs/basalt-16gb-optbot61
+base=<work>/runs/basalt5090
+dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
+cas_dir=<work>/runs/optbot61-cas-stage
 script=$1; tag=$2
 shift 2
 avail(){ df -B1 --output=avail / | tail -1; }

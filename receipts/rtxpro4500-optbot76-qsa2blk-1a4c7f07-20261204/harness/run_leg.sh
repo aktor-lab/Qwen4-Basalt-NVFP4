@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #88 cold ABBA leg on omarchy-itxed (RTX PRO 4500). kind=pf (32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
+# Item #88 cold ABBA leg on RTX PRO 4500 box (RTX PRO 4500). kind=pf (32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
 set -euo pipefail
 source ./qwen4-basalt/env.sh
 W=./qwen4-basalt/item88-qsa2blk

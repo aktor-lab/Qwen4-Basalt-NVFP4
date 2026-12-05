@@ -1,4 +1,4 @@
-"""Item #36 16 GB partial-residency gate on brain:0: 19f107de (40b560297b + 6b8c080c port + #1290) vs af7153c7.
+"""Item #36 16 GB partial-residency gate on RTX 5060 Ti box: 19f107de (40b560297b + 6b8c080c port + #1290) vs af7153c7.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Base/champ arms reuse Item #12 logs (same binaries, same settings, same card) via the tag cache in parity_gate.run_identity.
 """

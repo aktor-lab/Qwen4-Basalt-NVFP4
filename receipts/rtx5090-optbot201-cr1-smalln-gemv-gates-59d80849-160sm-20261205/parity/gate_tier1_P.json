@@ -1,0 +1,74 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T09:49:31.621464+00:00",
+  "candidate": "59d80849-cr1-P",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 1,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": false,
+  "unlocks_tier2": true,
+  "elapsed_s": 0.0688,
+  "stage1_perf": {
+    "passed": true,
+    "skipped": true,
+    "reason": "tier1_parity_smoke_only"
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 3712
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 3712
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "<cas>/fe1b6830038ecd9cc06067820ab13f9ae1abc4370ad919b4a55a6d862bcc3db6",
+    "candidate_ref": "<cas>/a86a1481da64155f1be987bb71d20a36832fcf9c18210f9103ccf449f2173f09",
+    "allow_mismatch": false,
+    "parent_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/c++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_120",
+      "manifest_path": "<cas>/fe1b6830038ecd9cc06067820ab13f9ae1abc4370ad919b4a55a6d862bcc3db6/manifest.json"
+    },
+    "candidate_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/c++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_120",
+      "manifest_path": "<cas>/a86a1481da64155f1be987bb71d20a36832fcf9c18210f9103ccf449f2173f09/manifest.json"
+    },
+    "diffs": [],
+    "ok": true,
+    "status": "match"
+  }
+}

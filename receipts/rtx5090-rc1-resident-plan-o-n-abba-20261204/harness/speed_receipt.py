@@ -56,23 +56,23 @@ _GB10_PERF: dict[str, dict[str, float]] = {
 
 # Grounded in Qwen4 server receipts (aggregate decode tok/s at c=1/4/8, prefill tok/s, cold start s).
 GPU_PERF_PROFILES: dict[str, dict[str, dict[str, float]]] = {
-    "thinkstation": {
+    "RTX PRO 6000 box": {
         "basalt": {"c1_tps": 490, "c4_tps": 950, "c8_tps": 1200, "prefill_tps": 22000, "cold_start_s": 25},
         "tensorfold-fitq": {"c1_tps": 210, "c4_tps": 305, "c8_tps": 350, "prefill_tps": 11700, "cold_start_s": 30},
     },
-    "system-a": {
+    "RTX 5090 box": {
         "basalt": {"c1_tps": 590, "c4_tps": 550, "c8_tps": 580, "prefill_tps": 20000, "cold_start_s": 25},
         "tensorfold-fitq": {"c1_tps": 240, "c4_tps": 320, "c8_tps": 360, "prefill_tps": 12000, "cold_start_s": 30},
     },
-    "omarchy-itxed": {
+    "RTX PRO 4500 box": {
         "basalt": {"c1_tps": 355, "c4_tps": 520, "c8_tps": 520, "prefill_tps": 12000, "cold_start_s": 25},
         "tensorfold-fitq": {"c1_tps": 150, "c4_tps": 220, "c8_tps": 250, "prefill_tps": 8000, "cold_start_s": 30},
     },
-    "brain:0": {
+    "RTX 5060 Ti box": {
         "basalt": {"c1_tps": 125, "c4_tps": 180, "c8_tps": 215, "prefill_tps": 6000, "cold_start_s": 35},
         "tensorfold-fitq": {"c1_tps": 70, "c4_tps": 100, "c8_tps": 120, "prefill_tps": 3500, "cold_start_s": 40},
     },
-    **{name: {k: dict(v) for k, v in _GB10_PERF.items()} for name in ("spark1", "spark2", "spark-1", "spark-2", "spark3", "spark4")},
+    **{name: {k: dict(v) for k, v in _GB10_PERF.items()} for name in ("DGX Spark #1", "DGX Spark #2", "DGX Spark #5", "DGX Spark #6", "DGX Spark #3", "DGX Spark #4")},
 }
 
 
@@ -428,7 +428,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--model", required=True)
     ap.add_argument("--engine", required=True, help="e.g. basalt-pr1242 | tensorfold-fitq | vllm")
     ap.add_argument("--quant", required=True, help="e.g. nvfp4 | fitq-4.0bpw | bf16")
-    ap.add_argument("--card", required=True, help="e.g. rtx5090 | rtxpro6000 | rtx5060ti | spark1")
+    ap.add_argument("--card", required=True, help="e.g. rtx5090 | rtxpro6000 | rtx5060ti | DGX Spark #1")
     ap.add_argument("--drafter", default="none", help="none | mtp | dspark | dfly2 | dflash2")
     ap.add_argument("--profile", choices=sorted(BENCHMARK_PROFILES), default=None,
                     help="Sweep preset (screen|iterate|qualify); explicit flags still win. Omit for legacy defaults.")

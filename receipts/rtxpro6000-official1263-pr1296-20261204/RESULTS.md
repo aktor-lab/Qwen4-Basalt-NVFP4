@@ -1,10 +1,10 @@
-# RTX PRO 6000 Blackwell 96 GB (`thinkstation`) — Official `#1263` Pack Validation & PR `#1296` (`cafda9ea`) ABBA, 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — Official `#1263` Pack Validation & PR `#1296` (`cafda9ea`) ABBA, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Provenance
 
-- **Host / GPU:** `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped).
+- **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped).
 - **Official Pack:** `jesdga/Qwen4-35B-A3B-Basalt` (`Qwen4-35B-A3B-NVFP4.basalt`, commit `4c3f4dbf3b`, 45,373,384,493 bytes, Apache-2.0)
   - **SHA-256 (verified):** `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`
 - **Candidate Binary (CAS):** `cafda9ea56127a664ef0a5ce0e107d704d27fbea` (`40b560297b` + PR `#1296` `hc_block_input` tap)
@@ -33,7 +33,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## 2. Full-Vocab Teacher-Forced KLD Sanity
 
-Evaluated with `cafda9ea` (`--spec 0`, vocab `248,320`) across 6 prompts (`code`, `prose`, `structured`, `code_8k`, `prose_8k`, `structured_8k` × 256 tokens = 1,536 scored tokens). Note: no local BF16 `.kld` reference exists on `thinkstation`/`nas`; upstream `jesdga/Qwen4-35B-A3B-Basalt` reports BF16 KLD `0.0230 ± 0.0028`, top-1 `95.19%`, PPL ratio `1.0015` for this exact SHA-256 pack.
+Evaluated with `cafda9ea` (`--spec 0`, vocab `248,320`) across 6 prompts (`code`, `prose`, `structured`, `code_8k`, `prose_8k`, `structured_8k` × 256 tokens = 1,536 scored tokens). Note: no local BF16 `.kld` reference exists on `RTX PRO 6000 box`/`CPU host`; upstream `jesdga/Qwen4-35B-A3B-Basalt` reports BF16 KLD `0.0230 ± 0.0028`, top-1 `95.19%`, PPL ratio `1.0015` for this exact SHA-256 pack.
 
 | Mode (vs `official_fp16` reference) | All Finite | KL Mean ± SE (nats) | KL p95 | Top-1 Agree | PPL Ratio |
 |---|---|---|---|---|---|

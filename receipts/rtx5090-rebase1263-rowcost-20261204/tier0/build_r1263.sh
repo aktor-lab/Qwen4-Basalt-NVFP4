@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-cd ~/Work/runs/system-a-wave67-screen-20261204
+cd ~/Work/runs/rtx5090-wave67-screen-20261204
 for pair in rebase1263:40b560297b5a9730c86497d266a8801aacdb2d17 base-af7153c7:af7153c7a74427d1bcf4e1987166cdaafa551a76; do
   name=${pair%%:*}; sha=${pair##*:}
   echo "START $name $(date -Is)" >> out/driver-r1263.log

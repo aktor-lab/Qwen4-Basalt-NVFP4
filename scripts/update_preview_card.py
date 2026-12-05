@@ -42,7 +42,7 @@ PANGO_ALIGN_LEFT = 0
 _PRIVATE_PATTERNS = (
     re.compile(r"\b100\.(?:\d{1,3})\.(?:\d{1,3})\.(?:\d{1,3})\b"),
     re.compile(r"\b192\.168\.(?:\d{1,3})\.(?:\d{1,3})\b"),
-    re.compile(r"(?:/home/|/mnt/|/srv/|/Users/)"),
+    re.compile(r"(?:<work><data>/|<data>/|/Users/)"),
     re.compile(r"\bMaxrio9\b"),
 )
 

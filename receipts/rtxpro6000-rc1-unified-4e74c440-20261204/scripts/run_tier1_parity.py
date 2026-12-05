@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #94 Tier-1 Full-Residency Exact Greedy Parity on RTX PRO 6000 Blackwell (thinkstation).
+"""Item #94 Tier-1 Full-Residency Exact Greedy Parity on RTX PRO 6000 Blackwell (RTX PRO 6000 box).
 Candidate RC1: 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc (SHA256 72cc3331...)
 Baseline:      1a4c7f073aabe5f684a9faf156c2b479f0999675 (SHA256 0c1c45f4...)
 Model:         Official #1263 pack Qwen4-35B-A3B-NVFP4.basalt (SHA256 1352133c...)

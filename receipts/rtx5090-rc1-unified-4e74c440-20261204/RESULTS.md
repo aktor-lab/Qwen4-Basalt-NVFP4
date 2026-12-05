@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`system-a`, `sm_120`): Qwen4 RC1 unified (`4e74c440`) vs `1a4c7f07`
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): Qwen4 RC1 unified (`4e74c440`) vs `1a4c7f07`
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -11,14 +11,14 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA 8K decode (`base/RC/RC/base`, `c=1,4,8`, DFlash2 `df2_max_t=40,df2_solo_policy=0`)**: aggregate E2E is **−0.54% / −0.25% / −0.18%**. Acceptance and kept tokens per window are identical, and ms/window is within +0.1–0.4%. All of this is within run-to-run noise.
 > - **Cold ABBA long prefill (`c=1`, `--max-tokens 1`)**: engine prompt processing is **+0.05% at 32K** (18348 → 18358 tok/s) and **0.00% at 131K** (17771 → 17770 tok/s). TTFT is identical. **131072 fits** in 32 GB with a 22,820 MiB peak (9,787 MiB free).
 
-Queue item: Item #91 (`system-a`, worker `system-a-5090-rc1-unified-4e74c440`, `lease_epoch=29`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+Queue item: Item #91 (`RTX 5090 box`, worker `rtx5090-5090-rc1-unified-4e74c440`, `lease_epoch=29`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
 
 ## Binaries and fixed setup
 
-| Role | Repo / branch / commit | Binary SHA-256 (verified on `system-a`) |
+| Role | Repo / branch / commit | Binary SHA-256 (verified on `RTX 5090 box`) |
 |---|---|---|
 | RC (`C`) | `Maxrio9/basalt-lab` `release/qwen4-rc1-unified` `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
-| Baseline (`B`) | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (Item #77 KEEP; already cached on `system-a`) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
+| Baseline (`B`) | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (Item #77 KEEP; already cached on `RTX 5090 box`) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
 
 - **RC contents** (5 commits ahead of `1a4c7f07`, 0 behind):
   - `2d9a6600` ports the A3B expert width fixes and the device-planned tail.
@@ -26,10 +26,10 @@ Queue item: Item #91 (`system-a`, worker `system-a-5090-rc1-unified-4e74c440`, `
   - `3dab9449` adds a test comparing the A3B tail with an independent host plan.
   - `1fc11cdf` keeps pinned A3B misses on the CPU across batch widths.
   - `4e74c440` fixes round grouping for batched parity runs.
-- **No builds on `system-a`.** The RC came from CAS `thinkstation:/scratch/cas/72cc3331…/basalt` over `thinkstation → omarchy-itxed → system-a` and was SHA-256 verified on arrival. The baseline was the Item #77 copy, re-verified. Tier-0 (`tier0.json`, thinkstation) passed with byte-identical stack, spill and shared-memory records against the parent.
-- **Hardware**: `system-a` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm (`board.csv`).
+- **No builds on `RTX 5090 box`.** The RC came from CAS `rtxpro6000:/scratch/cas/72cc3331…/basalt` over `RTX PRO 6000 box → RTX PRO 4500 box → RTX 5090 box` and was SHA-256 verified on arrival. The baseline was the Item #77 copy, re-verified. Tier-0 (`tier0.json`, RTX PRO 6000 box) passed with byte-identical stack, spill and shared-memory records against the parent.
+- **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm (`board.csv`).
 - **Pinned across arms**:
-  - Model, drafter and profile: `/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt`, the external NVFP4 DFlash2 drafter `/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2`, and expert profile `qwen4exp-40x256.prof`.
+  - Model, drafter and profile: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, the external NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, and expert profile `qwen4exp-40x256.prof`.
   - The same serve layer (`src-rebase1263`) and `speed_receipt.py`, with the same fixtures, fixture order, nonce seed (`item91-abba-v1`), seed 42 and token counts.
 - **Common flags**: `--kv int8 --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --ple-io direct --expert-cache 10240 --resident-experts --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0`.
 - **Expert placement**: all 10,240 slots resident (16.9 GiB, 100% VRAM, 0 GiB RAM, 0 GiB SSD) with 0 swaps. The engine logs `the device-planned MoE tail is off: every expert is resident`, so the RC's new A3B tail and CPU-miss paths are not active at full residency on this card.
@@ -96,7 +96,7 @@ These legs used `speed_receipt.py --calibrate-prompts --contexts 8192 --concurre
 | 8 | ms/window / passes/s per stream | 25.87 / 38.7 | 26.00 / 38.5 | 25.99 / 38.5 | 25.91 / 38.6 | 25.89 / 38.6 | 26.00 / 38.5 | +0.4% / −0.4% |
 | all | Peak VRAM / min free VRAM / power limit | 23,218 / 9,389 MiB | 23,220 / 9,387 | 23,222 / 9,385 | 23,218 / 9,389 | 450 W | 450 W | 0 |
 
-\* The `c=4` TTFT delta comes from leg B2 alone: 1.693 s against 1.844–1.853 s on B1, C1 and C2. It is a staggered-admission timing artifact. B1 vs the mean of C is +0.3%. The client `median_agg_decode_tok_s` values (for example 520.6 / 723.4 / 518.4 / 596.5 at `c=4`) show the same spiky client-side artifact documented in Items #69 and #77. They are kept in `speed/item91_summary.json` but are not used for the verdict. Aggregate E2E and server telemetry are the reliable throughput metrics.
+\* The `c=4` TTFT delta comes from leg B2 alone: 1.693 s against 1.844–1.853 s on B1, C1 and C2. It is a staggered-admission timing artifact. B1 vs the mean of C is +0.3%. The client `median_agg_decode_tok_s` values (for example 520.6 / 723.4 / 518.4 / 596.5 at `c=4`) show the same spiky client-side artifact documented in Items #69 and #77. They are kept in `speed/summary-9b3db1.json` but are not used for the verdict. Aggregate E2E and server telemetry are the reliable throughput metrics.
 
 **Fallbacks**: none. The only server warnings on all 8 legs were `the device-planned MoE tail is off: every expert is resident` (expected at full residency) and one `max tokens reached while thinking` for the warmup/sanity prompt.
 
@@ -122,13 +122,13 @@ These legs used `speed_receipt.py --calibrate-prompts --contexts 32768,131072 --
 
 There is **no `>=+5%` parity-clean breakthrough on RTX 5090, and no new card champion.** RC1 unified is bit-identical to `1a4c7f07` in every full-residency mode tested at `c=1`, including two 32K int8 QSA prompts per sequence. Its batched deterministic parity path works at `c=4` on real overlapping BGEN slots, which `1a4c7f07` could not run. Speed is flat at 8K `c=1/4/8` and at 32K/131K prefill. The RC's functional changes (A3B expert width, device-planned tail, pinned CPU misses, batched-parity round grouping) target partial-residency and 16 GB cards. On a fully resident 32 GB RTX 5090 they leave decode and prefill unchanged, as expected. **RC1 is qualified for RTX 5090 (KEEP).** Release Bot and Home Chat should treat this as a clean qualification, not a speed headline.
 
-The queue card stays open for `thinkstation` (PRO 6000), `brain:0` (RTX 5060 Ti S128) and `omarchy-itxed` (PRO 4500).
+The queue card stays open for `RTX PRO 6000 box` (PRO 6000), `RTX 5060 Ti box` (RTX 5060 Ti S128) and `RTX PRO 4500 box` (PRO 4500).
 
 ## Files
 
 - `parity/summary.json`, `parity/run.log` (`run1.log` is the first pass, which stopped when the baseline refused `c=4` BGEN before that arm was made baseline-optional), and `parity/{rc-a,rc-b,base}-c{1,4}-{spec0,mtp,dflash2_ext}/{cmd.json,rows.json,wire.log,engine.log,board.csv}`. These hold the Tier-1 token IDs, wire protocol and engine logs.
 - `fixtures/32k.ids`: the calibrated 32768-token parity prompt.
-- `speed/item91_summary.json`: ABBA aggregates (cold and warm-steady, server telemetry, VRAM, power, fallbacks).
+- `speed/summary-9b3db1.json`: ABBA aggregates (cold and warm-steady, server telemetry, VRAM, power, fallbacks).
 - `speed/{dec,pf}-{B1,C1,C2,B2}/`: `command.txt`, `receipt.json` (with per-rep values), `server.log`, `board.csv`, `harness.log`, `sanity.json` and `vram_end.txt`.
 - `harness/`: `tier1_parity.py`, `run_leg.sh`, `run_all.sh`, `aggregate.py` and the patched `speed_receipt.py`.
 - `binaries.sha256` and `tier0.json`.

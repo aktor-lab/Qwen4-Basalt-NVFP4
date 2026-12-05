@@ -1,10 +1,10 @@
-# Qwen4-35B-A3B NVFP4 + DFlash2 on ThinkStation RTX PRO 6000 (Lane 1 Receipts & Wave-8 Handoff)
+# Qwen4-35B-A3B NVFP4 + DFlash2 on RTX PRO 6000 box RTX PRO 6000 (Lane 1 Receipts & Wave-8 Handoff)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Hardware, Model, and Protocol
 
-- **GPU / Host:** NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB GDDR7, `sm_120`, stock 600 W power cap & clocks), ThinkStation.
+- **GPU / Host:** NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB GDDR7, `sm_120`, stock 600 W power cap & clocks), RTX PRO 6000 box.
 - **Model & Drafter:** `Qwen4-35B-A3B-NVFP4` + `RadixArk--Qwen4-35B-A3B-Dflash2`.
 - **Pinned Server Config:** `--max-context 131072 --kv fp16 --ple-io ram --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 6200 --max-running 8 --prompt-cache 0 --answer-room 0`.
 - **8K HTTP Bracket:** Exact `8192` input tokens, `c=1,4,8`, workloads `code`, `prose`, `structured`, `reps=3`, `temperature=0.0` (`--answer-room 0` eliminates silent re-prefill present under default `--answer-room auto`). `c=1` reports median stream tok/s; `c=4` and `c=8` report median aggregate tok/s across workloads.
@@ -12,7 +12,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 ## Verified Progression on `Maxrio9/basalt-lab`
 
-All brackets below ran cleanly at stock clocks before ThinkStation yielded GPU 0 to `lease_epoch=4`.
+All brackets below ran cleanly at stock clocks before RTX PRO 6000 box yielded GPU 0 to `lease_epoch=4`.
 
 | Branch / Commit (`Maxrio9/basalt-lab`) | Config | `c=1` mean (code / prose / struct) | `c=4` agg mean | `c=8` agg mean | Peak VRAM (MiB) | Parity vs `9e738488` + self0 | Status |
 |---|---|---:|---:|---:|---:|---|---|
@@ -50,4 +50,4 @@ In [`profile-carbon2-code/profile_summary.txt`](profile-carbon2-code/profile_sum
 To eliminate this bottleneck cleanly, branch **`lane1/dflash2-wave8-hcfused-a3b`** ([`200a872b`](https://github.com/Maxrio9/basalt-lab/commit/200a872b5d77788e0c572282785b3673910e8c68)) is pushed to private `Maxrio9/basalt-lab`:
 - Instantiates the true persistent TMA + Tensor-Core `mma.f16` `hc_fused_kernel` (`hc_fused_impl.cuh` + `hc_fused.cu`) for `kA3b` (`N=2048, LR=256, NE=256, KT=8, NRT=81`) using `hc_q8_1_store_native` on `xq_sh`, removing the `LR == 256` fallbacks so `mixed_tap`, `dec_hc`, `read_q8`, and `router_hc` run natively on `kA3b`.
 - Parameterizes `tests/models/qwen4exp/kernels/hc_fused_parity.cpp` (`--a3b`) preserving strict invariance and stress checks.
-- **Unbuilt & untested due to yield:** ThinkStation yielded cleanly before compiling or touching GPU 0 for Fleetbot `lease_epoch=4`. Next steps once ThinkStation is free: build `200a872b`, run `hc_fused_parity --a3b` + `profile-one.py --kind gate` + `11/11` greedy parity + clean 8K HTTP bracket, then stack `--ple-io vram` (`PleIo::Vram` + `572935cb`/`5e9b180d`/`b7d1ee79`) toward `>= 500.0 tok/s` `c=1`.
+- **Unbuilt & untested due to yield:** RTX PRO 6000 box yielded cleanly before compiling or touching GPU 0 for Fleetbot `lease_epoch=4`. Next steps once RTX PRO 6000 box is free: build `200a872b`, run `hc_fused_parity --a3b` + `profile-one.py --kind gate` + `11/11` greedy parity + clean 8K HTTP bracket, then stack `--ple-io vram` (`PleIo::Vram` + `572935cb`/`5e9b180d`/`b7d1ee79`) toward `>= 500.0 tok/s` `c=1`.

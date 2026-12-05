@@ -1,0 +1,1085 @@
+basalt: system: Linux, CUDA driver 13.2 / runtime 13.0
+basalt: gpus: GB10 (nvidia-smi 0)
+basalt: gpu 0 is integrated: cudaMemGetInfo 86878 MiB free of 124608 MiB; host RAM 117812 MiB available of 124608 MiB; --vram-reserve-mib 700
+basalt: warning: --exp q80p_2048=1 ignored: the MTP draft head reads the head's Q8_0 rows
+basalt generate: experts NVFP4/NVFP4, layers 0-39: decode device-planned tail + grouped kernels, prefill MMQ, CPU tier dot
+basalt generate: PCIe probe: 54.0 GB/s host->device (best of 54.0 54.0 54.0 54.0) -> pcie_frac 0.55 (default 0.55)
+basalt load: planning
+basalt generate: <models>/Qwen4-35B-A3B-NVFP4.basalt experts (largest blob 1.77 MB), token embedding Q8_0 in mapped host memory (515 MiB, 0.2 s), its first 8192 rows in VRAM (17.0 MiB)
+basalt generate: profile <work>/qwen4-work/sm121-39/pinned/data/profiles/qwen4exp-40x256.prof: 10240 ranked pairs, built for 10240 slots
+basalt generate: 124 MiB of weights from <models>/Qwen4-35B-A3B-NVFP4.basalt laid out in 0.0 s (414 tensors skipped: served from the source tensors)
+basalt hc8: 162 hyper-connection matrices held only as 8-bit copies (347 MiB of copies) in 0.0 s
+basalt generate: 250 native projection matrices, 1099.22 MiB of weights, in 0.0 s
+basalt: GB10 mapped PLE: 160003584 Q8_0 rows, 20.27 GiB shared by CPU and GPU
+basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt
+basalt generate: --batch: slot 0 on CUDA0 is the solo session (0.07 GiB)
+basalt generate: --batch: slot 1 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 2 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 3 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 4 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 5 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 6 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 7 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 8 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 9 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 10 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 11 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 12 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 13 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 14 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 15 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 16 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 17 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 18 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 19 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 20 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 21 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 22 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 23 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 24 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 25 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 26 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 27 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 28 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 29 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 30 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 31 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 32 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 33 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 34 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 35 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 36 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 37 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 38 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 39 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 40 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 41 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 42 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 43 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 44 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 45 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 46 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 47 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 48 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 49 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 50 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 51 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 52 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 53 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 54 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 55 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 56 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 57 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 58 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 59 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 60 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 61 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 62 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: slot 63 on CUDA0 holds 8848 tokens (0.06 GiB)
+basalt generate: --batch: 64 slot sessions on CUDA0 (3.89 GiB in all); 91.82 GiB free
+basalt load: kv slot cuda0 135481344 8848 187910144
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt load: kv slot cuda0 66275328 8848 250824704
+basalt generate: --batch 64: 0.06 GiB of KV cache and state per slot (8848 tokens), 3.95 GiB in all; the slots beyond the solo one take 3.89 GiB of VRAM on CUDA0 that the expert cache would otherwise hold
+basalt generate: native head: Q8_0, 540344320 bytes, in 0.0 s
+basalt generate: GPU 0: NVIDIA GB10, compute capability 12.1
+basalt generate: experts via mmap (--mmap-experts)
+basalt hc8: 8-bit hyper-connection copies, 347 MiB of VRAM
+basalt generate: elastic KV: 4096 cells backed per session, the other 3.12 GiB of KV are the expert cache's last 1897 slots until a request needs them
+basalt generate: expert cache 10240 slots, 16.88 GiB of VRAM; policy is
+basalt generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality).
+                 PROFILE, ranked by routing frequency, no eviction.
+basalt generate: pre-filled 10240 of 10240 slots from the profile (18120 MB, read in the start's pass; slot 0 verified after it)
+basalt generate: R4 hit path ON - resident experts are computed on the GPU
+basalt generate: session is up (engine 0.6.2)
+basalt generate: token graph hit path: 10240 resident experts, decided on the device
+basalt generate: hybrid CPU detected (10 P-cores / 10 threads, 10 E-cores), pool workers: 14, affinity: auto
+basalt generate: 14 expert-pool workers + the host thread
+basalt: FileExpertSource: allocating 5.36 GiB page-locked cache complement
+basalt load: total 20846793216
+basalt load: weights 0 20846793216
+basalt load: share cuda0 0 20306448896
+basalt load: share ram 0 540344320
+basalt load: stages cuda0 ram
+basalt load: into cuda0
+basalt load: weights 213263872 20846793216
+basalt load: share cuda0 45491712 20306448896
+basalt load: weights 438327296 20846793216
+basalt load: share cuda0 52451328 20306448896
+basalt load: share ram 540344320 540344320
+basalt load: weights 647756672 20846793216
+basalt load: share cuda0 107412352 20306448896
+basalt load: weights 866636288 20846793216
+basalt load: share cuda0 326291968 20306448896
+basalt load: weights 1076515328 20846793216
+basalt load: share cuda0 536171008 20306448896
+basalt load: weights 1297576448 20846793216
+basalt load: share cuda0 757232128 20306448896
+basalt load: weights 1507455488 20846793216
+basalt load: share cuda0 967111168 20306448896
+basalt load: weights 1716474368 20846793216
+basalt load: share cuda0 1176130048 20306448896
+basalt load: weights 1940574720 20846793216
+basalt load: share cuda0 1400230400 20306448896
+basalt load: weights 2158678528 20846793216
+basalt load: share cuda0 1618334208 20306448896
+basalt load: weights 2370556480 20846793216
+basalt load: share cuda0 1830212160 20306448896
+basalt load: weights 2579356064 20846793216
+basalt load: share cuda0 2039011744 20306448896
+basalt load: weights 2788155648 20846793216
+basalt load: share cuda0 2247811328 20306448896
+basalt load: weights 2996955232 20846793216
+basalt load: share cuda0 2456610912 20306448896
+basalt load: weights 3205754816 20846793216
+basalt load: share cuda0 2665410496 20306448896
+basalt load: weights 3414554400 20846793216
+basalt load: share cuda0 2874210080 20306448896
+basalt load: weights 3623353984 20846793216
+basalt load: share cuda0 3083009664 20306448896
+basalt load: weights 3832153568 20846793216
+basalt load: share cuda0 3291809248 20306448896
+basalt load: weights 4040953152 20846793216
+basalt load: share cuda0 3500608832 20306448896
+basalt load: weights 4249752736 20846793216
+basalt load: share cuda0 3709408416 20306448896
+basalt load: weights 4458552320 20846793216
+basalt load: share cuda0 3918208000 20306448896
+basalt load: weights 4667351904 20846793216
+basalt load: share cuda0 4127007584 20306448896
+basalt load: weights 4876151488 20846793216
+basalt load: share cuda0 4335807168 20306448896
+basalt load: weights 5084951072 20846793216
+basalt load: share cuda0 4544606752 20306448896
+basalt load: weights 5293750656 20846793216
+basalt load: share cuda0 4753406336 20306448896
+basalt load: weights 5502550240 20846793216
+basalt load: share cuda0 4962205920 20306448896
+basalt load: weights 5711349824 20846793216
+basalt load: share cuda0 5171005504 20306448896
+basalt load: weights 5920149408 20846793216
+basalt load: share cuda0 5379805088 20306448896
+basalt load: weights 6128948992 20846793216
+basalt load: share cuda0 5588604672 20306448896
+basalt load: weights 6337748576 20846793216
+basalt load: share cuda0 5797404256 20306448896
+basalt load: weights 6546548160 20846793216
+basalt load: share cuda0 6006203840 20306448896
+basalt load: weights 6755347744 20846793216
+basalt load: share cuda0 6215003424 20306448896
+basalt load: weights 6964147328 20846793216
+basalt load: share cuda0 6423803008 20306448896
+basalt load: weights 7172946912 20846793216
+basalt load: share cuda0 6632602592 20306448896
+basalt load: weights 7381746496 20846793216
+basalt load: share cuda0 6841402176 20306448896
+basalt load: weights 7590546080 20846793216
+basalt load: share cuda0 7050201760 20306448896
+basalt load: weights 7799345664 20846793216
+basalt load: share cuda0 7259001344 20306448896
+basalt load: weights 8008145248 20846793216
+basalt load: share cuda0 7467800928 20306448896
+basalt load: weights 8216944832 20846793216
+basalt load: share cuda0 7676600512 20306448896
+basalt load: weights 8425744416 20846793216
+basalt load: share cuda0 7885400096 20306448896
+basalt load: weights 8634544000 20846793216
+basalt load: share cuda0 8094199680 20306448896
+basalt load: weights 8843343584 20846793216
+basalt load: share cuda0 8302999264 20306448896
+basalt load: weights 9052143168 20846793216
+basalt load: share cuda0 8511798848 20306448896
+basalt load: weights 9260942752 20846793216
+basalt load: share cuda0 8720598432 20306448896
+basalt load: weights 9469742336 20846793216
+basalt load: share cuda0 8929398016 20306448896
+basalt load: weights 9678541920 20846793216
+basalt load: share cuda0 9138197600 20306448896
+basalt load: weights 9887341504 20846793216
+basalt load: share cuda0 9346997184 20306448896
+basalt load: weights 10096141088 20846793216
+basalt load: share cuda0 9555796768 20306448896
+basalt load: weights 10304940672 20846793216
+basalt load: share cuda0 9764596352 20306448896
+basalt load: weights 10513740256 20846793216
+basalt load: share cuda0 9973395936 20306448896
+basalt load: weights 10722539840 20846793216
+basalt load: share cuda0 10182195520 20306448896
+basalt load: weights 10931339424 20846793216
+basalt load: share cuda0 10390995104 20306448896
+basalt load: weights 11140139008 20846793216
+basalt load: share cuda0 10599794688 20306448896
+basalt load: weights 11348938592 20846793216
+basalt load: share cuda0 10808594272 20306448896
+basalt load: weights 11557738176 20846793216
+basalt load: share cuda0 11017393856 20306448896
+basalt load: weights 11766537760 20846793216
+basalt load: share cuda0 11226193440 20306448896
+basalt load: weights 11975337344 20846793216
+basalt load: share cuda0 11434993024 20306448896
+basalt load: weights 12184136928 20846793216
+basalt load: share cuda0 11643792608 20306448896
+basalt load: weights 12392936512 20846793216
+basalt load: share cuda0 11852592192 20306448896
+basalt load: weights 12601736096 20846793216
+basalt load: share cuda0 12061391776 20306448896
+basalt load: weights 12810535680 20846793216
+basalt load: share cuda0 12270191360 20306448896
+basalt load: weights 13019335264 20846793216
+basalt load: share cuda0 12478990944 20306448896
+basalt load: weights 13228134848 20846793216
+basalt load: share cuda0 12687790528 20306448896
+basalt load: weights 13436934432 20846793216
+basalt load: share cuda0 12896590112 20306448896
+basalt load: weights 13645734016 20846793216
+basalt load: share cuda0 13105389696 20306448896
+basalt load: weights 13854533600 20846793216
+basalt load: share cuda0 13314189280 20306448896
+basalt load: weights 14063333184 20846793216
+basalt load: share cuda0 13522988864 20306448896
+basalt load: weights 14272132768 20846793216
+basalt load: share cuda0 13731788448 20306448896
+basalt load: weights 14480932352 20846793216
+basalt load: share cuda0 13940588032 20306448896
+basalt load: weights 14689731936 20846793216
+basalt load: share cuda0 14149387616 20306448896
+basalt load: weights 14898531520 20846793216
+basalt load: share cuda0 14358187200 20306448896
+basalt load: weights 15107331104 20846793216
+basalt load: share cuda0 14566986784 20306448896
+basalt load: weights 15316130688 20846793216
+basalt load: share cuda0 14775786368 20306448896
+basalt load: weights 15524930272 20846793216
+basalt load: share cuda0 14984585952 20306448896
+basalt load: weights 15733729856 20846793216
+basalt load: share cuda0 15193385536 20306448896
+basalt load: weights 15942529440 20846793216
+basalt load: share cuda0 15402185120 20306448896
+basalt load: weights 16151329024 20846793216
+basalt load: share cuda0 15610984704 20306448896
+basalt load: weights 16360128608 20846793216
+basalt load: share cuda0 15819784288 20306448896
+basalt load: weights 16568928192 20846793216
+basalt load: share cuda0 16028583872 20306448896
+basalt load: weights 16777727776 20846793216
+basalt load: share cuda0 16237383456 20306448896
+basalt load: weights 16986527360 20846793216
+basalt load: share cuda0 16446183040 20306448896
+basalt load: weights 17195326944 20846793216
+basalt load: share cuda0 16654982624 20306448896
+basalt load: weights 17404126528 20846793216
+basalt load: share cuda0 16863782208 20306448896
+basalt load: weights 17612926112 20846793216
+basalt load: share cuda0 17072581792 20306448896
+basalt load: weights 17821725696 20846793216
+basalt load: share cuda0 17281381376 20306448896
+basalt load: weights 18030525280 20846793216
+basalt load: share cuda0 17490180960 20306448896
+basalt load: weights 18239324864 20846793216
+basalt load: share cuda0 17698980544 20306448896
+basalt load: weights 18448124448 20846793216
+basalt load: share cuda0 17907780128 20306448896
+basalt load: weights 18656924032 20846793216
+basalt load: share cuda0 18116579712 20306448896
+basalt load: weights 18865723616 20846793216
+basalt load: share cuda0 18325379296 20306448896
+basalt load: weights 19074523200 20846793216
+basalt load: share cuda0 18534178880 20306448896
+basalt load: weights 19283322784 20846793216
+basalt load: share cuda0 18742978464 20306448896
+basalt load: weights 19492122368 20846793216
+basalt load: share cuda0 18951778048 20306448896
+basalt load: weights 19700921952 20846793216
+basalt load: share cuda0 19160577632 20306448896
+basalt load: weights 19909721536 20846793216
+basalt load: share cuda0 19369377216 20306448896
+basalt load: weights 20118521120 20846793216
+basalt load: share cuda0 19578176800 20306448896
+basalt load: weights 20327320704 20846793216
+basalt load: share cuda0 19786976384 20306448896
+basalt load: into ram
+basalt loader: the cards' share is read (18.57 GiB in 1.7 s); RAM next
+basalt load: weights 20483035648 20846793216
+basalt load: weights 20485132800 20846793216
+basalt load: weights 20694716928 20846793216
+basalt load: share cuda0 20306448896 20306448896
+basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.2 s, 5.75 GB read in the start's pass (unbuffered)
+basalt: FileExpertSource: mapped pinned cache complement ready: resident 5.36 GiB, pinned 5.36 GiB in 3 s; page-locked and mapped
+basalt: FileExpertSource: 3247 of the prompt path's 3247 lendable slots keep their experts in RAM too
+basalt generate: resident RAM mode: 5.36 GiB of experts in RAM (page-locked), 10240 in the GPU cache; adaptive swaps off
+basalt generate: prompt path lends at most 85% of the cache (32% of the expert bytes pinned)
+basalt serve: prompt chunk auto: 8960 tokens, a 256-slot ring
+basalt serve: the prompt path borrows 1350 CUDA0 cache slots (2.23 GiB)
+basalt hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card
+basalt verify: side branches at stream priority -5
+basalt verify: warning: the device-planned MoE tail is off: every expert is resident
+basalt verify: window up to 64 tokens, 348.3 MiB of device buffers (100% VRAM resident: zero-doorbell graph)
+basalt verify: batch windows of up to 64 sequences (layers [0, 40))
+basalt generate: experts live in VRAM 16.9 GiB (100%), peer GPU 0.0 GiB (0%), RAM 0.0 GiB (0%), file (SSD) 0.0 GiB (0%); 16.9 GiB in all
+basalt serve: RAM 68.15 GiB free
+basalt verify: captured the 1-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 2-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 3-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 4-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 5-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 6-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 7-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 8-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt serve: elastic KV: about 566272 cells fit in the 64 sessions (566272 at full context) before the expert cache reaches the 316 slots a prompt chunk needs
+basalt load: weights 20846793216 20846793216
+basalt serve: 69602 MiB of VRAM free with everything loaded
+basalt serve: elastic KV: 8396 cells backed (+44 MiB), the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt: prompt experts on the fused flat NVFP4 kernels (GPU-grouped)
+basalt verify: captured the 1-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 2-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 3-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 4-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 5-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 6-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 7-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt verify: captured the 8-token window (upload no error, sync no error), 129 programmatic dependent launches
+basalt batch: slot 0 takes 8192 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2099 ms (3902.1 tok/s), 256 generated in 3754 ms (68.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.7 ms
+basalt serve: elastic KV: 8396 cells backed (+110 MiB), the expert cache 10240 -> 10240 slots, in 1.8 ms
+basalt batch: slot 0 takes 8192 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 3.0 ms
+basalt batch: slot 1 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 2 rows (17.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 2 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 3 rows (4.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 3 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 4 rows (11.8 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 7.2 ms
+basalt batch: slot 4 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 5 rows (9.4 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 5 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 6 rows (8.8 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 6 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 7 rows (8.5 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.5 ms
+basalt batch: slot 7 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 8 rows (10.9 MiB)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1955 ms (4190.0 tok/s), 147 generated in 17693 ms (8.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt batch: 256 windows, 7.08 rows each: window 35.96 ms (commit 0.25, draft 0.00), between windows 47.23 ms, round upkeep 0.00 ms
+basalt batch: per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.00; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured
+basalt batch: per window: 7.08 slots, 7.08 tokens kept, 0.00 drafts offered, 0.00 accepted
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1934 ms (4236.1 tok/s), 256 generated in 23299 ms (11.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt batch: round groups: 1 groups x239, 2 groups x5, 3 groups x2, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.09 0.00 0.00 0.00] [1: 0.19 0.15 0.13 0.11]; tokens a ms by slot class with drafts and without: [0: 0.119 0.000] [1: 0.188 0.184]; with every ready slot and with one in turn: [0: 0.119 0.000] [1: 0.188 0.069]
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1943 ms (4217.0 tok/s), 256 generated in 19706 ms (13.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1951 ms (4198.1 tok/s), 256 generated in 17759 ms (14.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1941 ms (4220.3 tok/s), 256 generated in 15798 ms (16.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.6 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1949 ms (4202.2 tok/s), 256 generated in 13849 ms (18.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.6 ms
+basalt verify: captured the batch window for 1 rows (6.3 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4155.6 tok/s), 256 generated in 11900 ms (21.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4187.3 tok/s), 256 generated in 9953 ms (25.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.6 ms
+basalt serve: elastic KV: 8396 cells backed (+110 MiB), the expert cache 10240 -> 10240 slots, in 1.9 ms
+basalt batch: slot 0 takes 8192 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 1 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 2 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 3 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 4 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 5 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 6 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 3.5 ms
+basalt batch: slot 7 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 8 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 9 rows (10.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 9 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 10 rows (22.5 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 10 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 11 rows (10.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 11 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 12 rows (13.4 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 12 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 13 rows (13.1 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 13 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 14 rows (12.7 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 14 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 15 rows (10.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.6 ms
+basalt batch: slot 15 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 16 rows (9.4 MiB)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1954 ms (4191.4 tok/s), 147 generated in 36771 ms (4.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt batch: 256 windows, 13.54 rows each: window 55.75 ms (commit 0.48, draft 0.00), between windows 133.46 ms, round upkeep 0.00 ms
+basalt batch: per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.00; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured
+basalt batch: per window: 13.54 slots, 13.54 tokens kept, 0.00 drafts offered, 0.00 accepted
+basalt batch: round groups: 1 groups x234, 2 groups x6, 3 groups x2, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.11 0.06 0.00 0.00] [1: 0.19 0.15 0.13 0.11] [2: 0.18 0.00 0.00 0.00] [3: 0.24 0.21 0.17 0.15]; tokens a ms by slot class with drafts and without: [0: 0.119 0.081] [1: 0.179 0.191] [2: 0.183 0.000] [3: 0.235 0.243]; with every ready slot and with one in turn: [0: 0.114 0.048] [1: 0.188 0.069] [2: 0.183 0.000] [3: 0.243 0.068]
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.6 tok/s), 256 generated in 33435 ms (7.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4181.1 tok/s), 256 generated in 45412 ms (5.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1949 ms (4204.0 tok/s), 256 generated in 41617 ms (6.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1966 ms (4166.7 tok/s), 256 generated in 39650 ms (6.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.6 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1948 ms (4206.4 tok/s), 256 generated in 37709 ms (6.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1960 ms (4178.7 tok/s), 256 generated in 35839 ms (7.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1955 ms (4189.3 tok/s), 256 generated in 31994 ms (8.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1976 ms (4146.2 tok/s), 256 generated in 30019 ms (8.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1958 ms (4184.5 tok/s), 256 generated in 28045 ms (9.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1958 ms (4183.2 tok/s), 256 generated in 26063 ms (9.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1948 ms (4204.4 tok/s), 256 generated in 24085 ms (10.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1950 ms (4200.1 tok/s), 256 generated in 22100 ms (11.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1968 ms (4162.4 tok/s), 256 generated in 20089 ms (12.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1955 ms (4191.3 tok/s), 256 generated in 18088 ms (14.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1969 ms (4160.7 tok/s), 256 generated in 16072 ms (15.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.6 ms
+basalt serve: elastic KV: 8396 cells backed (+110 MiB), the expert cache 10240 -> 10240 slots, in 1.9 ms
+basalt batch: slot 0 takes 8192 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 1 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 2 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 3 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 4 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 3.0 ms
+basalt batch: slot 5 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 6 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 7 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 8 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 9 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 4.7 ms
+basalt batch: slot 10 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 11 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 12 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 13 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 26.3 ms
+basalt batch: slot 14 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 15 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 16 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 17 rows (14.1 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 4.7 ms
+basalt batch: slot 17 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 18 rows (15.3 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.3 ms
+basalt batch: slot 18 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 19 rows (17.4 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.5 ms
+basalt batch: slot 19 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 20 rows (13.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.2 ms
+basalt batch: slot 20 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.5 ms
+basalt batch: slot 21 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.5 ms
+basalt batch: slot 22 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.6 ms
+basalt batch: slot 23 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.6 ms
+basalt batch: slot 24 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 25 rows (19.9 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.3 ms
+basalt batch: slot 25 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 26 rows (18.7 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.2 ms
+basalt batch: slot 26 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 27 rows (19.9 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.3 ms
+basalt batch: slot 27 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 28 rows (18.7 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.2 ms
+basalt batch: slot 28 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.5 ms
+basalt batch: slot 29 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.8 ms
+basalt batch: slot 30 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt batch: slot 31 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 32 rows (18.7 MiB)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.6 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1972 ms (4154.7 tok/s), 147 generated in 73999 ms (2.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt verify: captured the batch window for 31 rows (4.0 MiB)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt batch: 256 windows, 24.46 rows each: window 85.53 ms (commit 0.87, draft 0.00), between windows 411.59 ms, round upkeep 0.00 ms
+basalt batch: per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.00; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured
+basalt batch: per window: 24.46 slots, 24.46 tokens kept, 0.00 drafts offered, 0.00 accepted
+basalt batch: round groups: 1 groups x229, 2 groups x7, 3 groups x2, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.12 0.06 0.00 0.00] [1: 0.19 0.15 0.13 0.11] [2: 0.20 0.18 0.00 0.00] [3: 0.24 0.21 0.17 0.15] [4: 0.23 0.00 0.00 0.00] [5: 0.29 0.26 0.22 0.20]; tokens a ms by slot class with drafts and without: [0: 0.118 0.081] [1: 0.179 0.191] [2: 0.183 0.197] [3: 0.241 0.234] [4: 0.237 0.000] [5: 0.277 0.288]; with every ready slot and with one in turn: [0: 0.118 0.048] [1: 0.190 0.069] [2: 0.192 0.051] [3: 0.241 0.068] [4: 0.237 0.071] [5: 0.288 0.070]
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1958 ms (4184.3 tok/s), 256 generated in 76866 ms (3.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt verify: captured the batch window for 30 rows (12.3 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1947 ms (4208.1 tok/s), 256 generated in 87490 ms (2.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt verify: captured the batch window for 29 rows (14.4 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1964 ms (4170.2 tok/s), 256 generated in 83811 ms (3.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1955 ms (4190.8 tok/s), 256 generated in 81921 ms (3.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1969 ms (4160.0 tok/s), 256 generated in 80024 ms (3.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1966 ms (4166.3 tok/s), 256 generated in 76226 ms (3.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1968 ms (4163.6 tok/s), 256 generated in 74316 ms (3.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt verify: captured the batch window for 24 rows (10.9 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4181.0 tok/s), 256 generated in 72410 ms (3.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt verify: captured the batch window for 23 rows (16.4 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1970 ms (4158.7 tok/s), 256 generated in 70484 ms (3.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt verify: captured the batch window for 22 rows (12.1 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1955 ms (4189.4 tok/s), 256 generated in 68563 ms (3.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt verify: captured the batch window for 21 rows (16.2 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1965 ms (4168.8 tok/s), 256 generated in 66622 ms (3.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1963 ms (4173.1 tok/s), 256 generated in 64684 ms (4.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4181.8 tok/s), 256 generated in 62745 ms (4.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1968 ms (4163.5 tok/s), 256 generated in 60768 ms (4.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1960 ms (4179.5 tok/s), 256 generated in 58792 ms (4.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1966 ms (4166.8 tok/s), 256 generated in 56867 ms (4.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1963 ms (4172.7 tok/s), 256 generated in 54887 ms (4.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4155.4 tok/s), 256 generated in 52895 ms (4.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 2.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1962 ms (4175.1 tok/s), 256 generated in 50908 ms (5.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.0 tok/s), 256 generated in 48919 ms (5.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1969 ms (4161.5 tok/s), 256 generated in 46925 ms (5.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1962 ms (4174.6 tok/s), 256 generated in 44943 ms (5.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1970 ms (4158.6 tok/s), 256 generated in 42954 ms (6.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.5 tok/s), 256 generated in 40978 ms (6.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1957 ms (4185.7 tok/s), 256 generated in 38957 ms (6.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1975 ms (4146.9 tok/s), 256 generated in 36914 ms (6.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 4.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1961 ms (4178.3 tok/s), 256 generated in 34883 ms (7.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 4.5 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1969 ms (4160.0 tok/s), 256 generated in 32835 ms (7.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1962 ms (4174.6 tok/s), 256 generated in 30853 ms (8.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4187.7 tok/s), 256 generated in 28877 ms (8.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1969 ms (4160.3 tok/s), 256 generated in 26889 ms (9.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.7 ms
+basalt serve: elastic KV: 8396 cells backed (+110 MiB), the expert cache 10240 -> 10240 slots, in 2.2 ms
+basalt batch: slot 0 takes 8192 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 9.4 ms
+basalt batch: slot 1 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 2 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 3 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 4 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 3.0 ms
+basalt batch: slot 5 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 6 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 7 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 8 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 9 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 10 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 11 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 12 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 13 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 14 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 15 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 16 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 17 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 18 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 19 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 20 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 21 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 22 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 23 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 24 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 4.6 ms
+basalt batch: slot 25 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.9 ms
+basalt batch: slot 26 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 27 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt batch: slot 28 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 29 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 30 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 2.7 ms
+basalt batch: slot 31 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 3.5 ms
+basalt batch: slot 32 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 33 rows (15.5 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt batch: slot 33 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 34 rows (15.1 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.3 ms
+basalt batch: slot 34 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 35 rows (23.3 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.2 ms
+basalt batch: slot 35 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 36 rows (18.7 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt batch: slot 36 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.6 ms
+basalt batch: slot 37 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 7.6 ms
+basalt batch: slot 38 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.6 ms
+basalt batch: slot 39 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.6 ms
+basalt batch: slot 40 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 41 rows (27.5 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.3 ms
+basalt batch: slot 41 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 42 rows (31.6 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt batch: slot 42 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 43 rows (23.4 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt batch: slot 43 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 44 rows (15.1 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.3 ms
+basalt batch: slot 44 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 45 rows (24.0 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.6 ms
+basalt batch: slot 45 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 46 rows (18.9 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt batch: slot 46 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.5 ms
+basalt batch: slot 47 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 48 rows (23.8 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.8 ms
+basalt batch: slot 48 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 49 rows (23.5 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 7.8 ms
+basalt batch: slot 49 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 50 rows (7.3 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.5 ms
+basalt batch: slot 50 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 51 rows (24.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.6 ms
+basalt batch: slot 51 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 52 rows (24.2 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.6 ms
+basalt batch: slot 52 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.6 ms
+basalt batch: slot 53 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.8 ms
+basalt batch: slot 54 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.6 ms
+basalt batch: slot 55 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 7.5 ms
+basalt batch: slot 56 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 57 rows (26.1 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.4 ms
+basalt batch: slot 57 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 58 rows (25.1 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.6 ms
+basalt batch: slot 58 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 59 rows (27.0 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.4 ms
+basalt batch: slot 59 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 60 rows (24.7 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 6.6 ms
+basalt batch: slot 60 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 61 rows (24.4 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 5.8 ms
+basalt batch: slot 61 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 62 rows (19.5 MiB)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 14.0 ms
+basalt batch: slot 62 takes 8191 tokens (copied in 0.0 ms)
+basalt serve: elastic KV: 8396 cells backed (+170 MiB), the expert cache 10240 -> 10240 slots, in 3735.7 ms
+basalt batch: slot 63 takes 8191 tokens (copied in 0.0 ms)
+basalt verify: captured the batch window for 64 rows (26.1 MiB)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 3.0 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 2.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 1.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1953 ms (4195.0 tok/s), 147 generated in 161934 ms (0.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt verify: captured the batch window for 63 rows (23.5 MiB)
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt batch: 256 windows, 39.87 rows each: window 133.66 ms (commit 1.50, draft 0.00), between windows 706.71 ms, round upkeep 0.00 ms
+basalt batch: per window: GPU-reach wait 0.00 ms, host per layer 0.00 ms (plan 0.00, activations 0.00, jobs 0.00, CPU run 0.00), stage 0.00; per layer: 0.00 CPU experts (0.00 entries), 0.00 VRAM hits, 0.00 over PCIe, 0.00 on the peer GPU; staged copies 0.0 GB/s measured
+basalt batch: per window: 39.87 slots, 39.87 tokens kept, 0.00 drafts offered, 0.00 accepted
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 3.6 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.6 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 4.2 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt batch: round groups: 1 groups x233, 2 groups x7, 3 groups x2, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.13 0.06 0.00 0.00] [1: 0.19 0.15 0.13 0.11] [2: 0.21 0.18 0.00 0.00] [3: 0.25 0.21 0.17 0.15] [4: 0.26 0.20 0.00 0.00] [5: 0.29 0.26 0.22 0.20] [6: 0.30 0.29 0.00 0.00] [7: 0.31 0.28 0.25 0.22]; tokens a ms by slot class with drafts and without: [0: 0.128 0.081] [1: 0.188 0.177] [2: 0.183 0.205] [3: 0.242 0.234] [4: 0.253 0.235] [5: 0.274 0.284] [6: 0.277 0.297] [7: 0.277 0.308]; with every ready slot and with one in turn: [0: 0.126 0.048] [1: 0.186 0.069] [2: 0.202 0.051] [3: 0.242 0.068] [4: 0.251 0.071] [5: 0.283 0.070] [6: 0.291 0.070] [7: 0.308 0.061]
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.3 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 5.9 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 3.7 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.5 ms
+basalt serve: elastic KV: 8848 cells backed (+6 MiB), the expert cache 10240 -> 10240 slots, in 0.4 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4156.1 tok/s), 256 generated in 174893 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1960 ms (4180.3 tok/s), 256 generated in 186079 ms (1.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.3 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1962 ms (4175.6 tok/s), 256 generated in 182701 ms (1.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4155.6 tok/s), 256 generated in 180904 ms (1.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.8 tok/s), 256 generated in 179116 ms (1.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1958 ms (4184.1 tok/s), 256 generated in 175508 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.3 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1964 ms (4171.6 tok/s), 256 generated in 173700 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt verify: captured the batch window for 56 rows (26.9 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1974 ms (4150.4 tok/s), 256 generated in 171882 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt verify: captured the batch window for 55 rows (22.7 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4181.3 tok/s), 256 generated in 170073 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt verify: captured the batch window for 54 rows (18.6 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1975 ms (4147.5 tok/s), 256 generated in 168240 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt verify: captured the batch window for 53 rows (24.3 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1961 ms (4176.6 tok/s), 256 generated in 166419 ms (1.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 2.4 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.1 tok/s), 256 generated in 164586 ms (1.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1977 ms (4144.0 tok/s), 256 generated in 162731 ms (1.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1970 ms (4157.9 tok/s), 256 generated in 160875 ms (1.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4156.6 tok/s), 256 generated in 159013 ms (1.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.8 tok/s), 256 generated in 157160 ms (1.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt verify: captured the batch window for 47 rows (20.3 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1953 ms (4195.4 tok/s), 256 generated in 155310 ms (1.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1977 ms (4143.6 tok/s), 256 generated in 153420 ms (1.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1962 ms (4175.4 tok/s), 256 generated in 151479 ms (1.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 2.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1968 ms (4163.2 tok/s), 256 generated in 149693 ms (1.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1958 ms (4182.9 tok/s), 256 generated in 147808 ms (1.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4182.6 tok/s), 256 generated in 145918 ms (1.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.3 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1973 ms (4151.4 tok/s), 256 generated in 143991 ms (1.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt verify: captured the batch window for 40 rows (18.8 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1964 ms (4170.5 tok/s), 256 generated in 142091 ms (1.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.1 ms
+basalt verify: captured the batch window for 39 rows (19.3 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4156.5 tok/s), 256 generated in 140173 ms (1.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.2 ms
+basalt verify: captured the batch window for 38 rows (3.9 MiB)
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1961 ms (4176.5 tok/s), 256 generated in 138273 ms (1.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1966 ms (4167.1 tok/s), 256 generated in 136273 ms (1.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1964 ms (4171.2 tok/s), 256 generated in 134376 ms (1.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1952 ms (4196.9 tok/s), 256 generated in 132502 ms (1.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1977 ms (4144.0 tok/s), 256 generated in 130609 ms (2.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1965 ms (4169.5 tok/s), 256 generated in 128659 ms (2.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1968 ms (4163.3 tok/s), 256 generated in 126703 ms (2.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4180.8 tok/s), 256 generated in 124733 ms (2.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1958 ms (4184.3 tok/s), 256 generated in 122764 ms (2.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1977 ms (4143.7 tok/s), 256 generated in 120772 ms (2.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1952 ms (4196.7 tok/s), 256 generated in 118799 ms (2.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1972 ms (4155.2 tok/s), 256 generated in 116802 ms (2.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1952 ms (4195.8 tok/s), 256 generated in 114828 ms (2.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1963 ms (4172.9 tok/s), 256 generated in 112845 ms (2.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1976 ms (4144.8 tok/s), 256 generated in 110848 ms (2.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1957 ms (4186.2 tok/s), 256 generated in 108841 ms (2.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1971 ms (4156.1 tok/s), 256 generated in 106815 ms (2.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1959 ms (4181.3 tok/s), 256 generated in 104799 ms (2.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 5.4 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1972 ms (4154.6 tok/s), 256 generated in 102738 ms (2.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1953 ms (4194.3 tok/s), 256 generated in 100769 ms (2.5 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1965 ms (4169.2 tok/s), 256 generated in 98731 ms (2.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1975 ms (4148.2 tok/s), 256 generated in 96627 ms (2.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.0 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1956 ms (4188.4 tok/s), 256 generated in 94658 ms (2.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 1.2 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2156 ms (3800.5 tok/s), 256 generated in 92404 ms (2.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2173 ms (3769.5 tok/s), 256 generated in 90110 ms (2.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2194 ms (3733.9 tok/s), 256 generated in 87794 ms (2.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2186 ms (3746.9 tok/s), 256 generated in 85479 ms (3.0 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2198 ms (3727.2 tok/s), 256 generated in 83258 ms (3.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2188 ms (3743.4 tok/s), 256 generated in 81047 ms (3.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2197 ms (3728.8 tok/s), 256 generated in 78828 ms (3.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2199 ms (3725.3 tok/s), 256 generated in 76606 ms (3.3 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2191 ms (3738.7 tok/s), 256 generated in 74251 ms (3.4 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2206 ms (3713.7 tok/s), 256 generated in 71877 ms (3.6 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2188 ms (3744.1 tok/s), 256 generated in 69509 ms (3.7 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1997 ms (4101.3 tok/s), 256 generated in 67331 ms (3.8 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 1962 ms (4175.3 tok/s), 256 generated in 65200 ms (3.9 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 0.9 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 2167 ms (3780.5 tok/s), 256 generated in 62851 ms (4.1 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 2.8 ms
+basalt serve: prompt 8192 tokens = 0 reused + 8192 read in 9904 ms (827.1 tok/s), 256 generated in 49001 ms (5.2 tok/s), drafts accepted 0 of 0, 0 checkpoints
+basalt serve: elastic KV: 8848 -> 0 cells backed, the expert cache 10240 -> 10240 slots, in 3.2 ms

@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`system-a`) — Wave-5/6/7 `sm_120` Tier-1/Tier-2 parity-first screen, 2026-12-04
+# RTX 5090 32 GB (`RTX 5090 box`) — Wave-5/6/7 `sm_120` Tier-1/Tier-2 parity-first screen, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -18,13 +18,13 @@ Gate percentages above are against the published champion numbers (`direct+int8`
 - Card: RTX 5090 32 GB, stock clocks, `--ple-io direct --kv int8` (two arms `--ple-io mapped`), 10,240 resident experts, `--max-running 8`, DFlash2 `--spec 8 --exp df2_max_t=8`.
 - Tier-1: `fast_gate.py --tier 1 --parity-first`. Each mode is 4 solo `GEN` plus 4 held `BGEN` prompts × 128 greedy token IDs (1024 IDs) compared with the cached pinned-control oracle `ref-direct-int8-0-{short,batch}` (`9e738488`, spec 0). One cold engine session takes 5.7–13.1 s.
 - Tier-2: `fast_gate.py --tier 2 --parity-first`, then the same warmed 8K sweep as the lane-3 final receipt (`bench_exact.py`, exact 8192 prompt tokens, code/prose/structured, c=1/4/8, 3 reps, 400 tokens). c=1 is the mean of per-workload median stream tok/s; c=4 and c=8 are the mean of per-workload median aggregate tok/s. A full sweep takes about 3.5 min, longer than the nominal 25 s Tier-2 budget, so that numbers are comparable with the champion receipt.
-- Same-session controls bracket the candidates: champion at the start (A1, existing `system-a` binary) and at the end (A2, rebuilt on the hub). Champion same-session mean: c=1 425.59, c=4 402.02, c=8 434.92.
+- Same-session controls bracket the candidates: champion at the start (A1, existing `RTX 5090 box` binary) and at the end (A2, rebuilt on the hub). Champion same-session mean: c=1 425.59, c=4 402.02, c=8 434.92.
 
 ## Throughput (tok/s)
 
 | Arm | c=1 stream | c=4 agg | c=8 agg | vs champion (c1 / c4 / c8) | vs own control (c1 / c4 / c8) |
 |---|---|---|---|---|---|
-| 4849207c8 champion (system-a build, A1) | 426.18 | 402.98 | 435.55 | +0.14% / +0.24% / +0.14% | — |
+| 4849207c8 champion (RTX 5090 box build, A1) | 426.18 | 402.98 | 435.55 | +0.14% / +0.24% / +0.14% | — |
 | 4849207c8 champion (hub deb13 build, A2) | 425.00 | 401.07 | 434.29 | -0.14% / -0.24% / -0.14% | — |
 | 86e1b56d parent of candidates 1 and 2 | 391.53 | 386.76 | 424.96 | -8.00% / -3.80% / -2.29% | — |
 | **3075c5f2 wave7 hybrid dispatch** | 396.89 | 379.60 | 419.77 | -6.74% / -5.58% / -3.48% | +1.37% / -1.85% / -1.22% |
@@ -42,13 +42,13 @@ Gate percentages above are against the published champion numbers (`direct+int8`
 ## What the numbers say
 
 - **Wave-7 hybrid (`3075c5f2`)**: over its parent the lever gives +1.4% at c=1 but loses 1.9% at c=4 and 1.2% at c=8. It is also 3.2% (c=4) and 2.7% (c=8) below its TMA sibling `92d60d8e`, so the hybrid does not retain the TMA batched gain it was meant to combine.
-- **Wave-6 TMA (`92d60d8e`)**: over its parent −0.4% at c=1, +1.4% at c=4, +1.6% at c=8, which matches the ThinkStation result. The branch sits on `86e1b56d`, so on its own it is 8% behind the champion at c=1; the champion already carries this commit.
+- **Wave-6 TMA (`92d60d8e`)**: over its parent −0.4% at c=1, +1.4% at c=4, +1.6% at c=8, which matches the RTX PRO 6000 box result. The branch sits on `86e1b56d`, so on its own it is 8% behind the champion at c=1; the champion already carries this commit.
 - **Carbon2 (`f13df5e2`)**: with all flags off it equals its parent `7466b6e8`. The WHILE loop only engages with `--ple-io mapped` (with `direct` the engine logs `device PLE view unavailable` and the flag is inert); engaged, it is −0.2% at c=1. `df2_adaptive=1` with defaults and with the GB10 busy guard (`busy_slots=8, busy_window=1`) is within noise at c=8. The stack is based on wave-5, so it stays 1.4–1.8% below the champion at c=8.
 - **DDTree**: every tree size tried (9, 12, 16) aborts the first tree window with `ERR verify: commit count out of range` (`trials/c2-tree*/wire.log`).
 
 ## Build and Tier-0
 
-- Binaries were built once per commit on `omarchy-itxed`, pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, 12 GiB), inside a `debian:13` container with gcc 14.2 and CUDA 13.3.73 copied from `system-a`. A native hub build needs `GLIBC_2.43` and does not run on `system-a` (glibc 2.41). The container-built champion reproduces the `system-a`-built one (425.00 / 434.29 vs 426.18 / 435.55), so the toolchain is equivalent.
+- Binaries were built once per commit on `RTX PRO 4500 box`, pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, 12 GiB), inside a `debian:13` container with gcc 14.2 and CUDA 13.3.73 copied from `RTX 5090 box`. A native hub build needs `GLIBC_2.43` and does not run on `RTX 5090 box` (glibc 2.41). The container-built champion reproduces the `RTX 5090 box`-built one (425.00 / 434.29 vs 426.18 / 435.55), so the toolchain is equivalent.
 - **The strict Tier-0 gate (0 spill, 0 stack frame) fails for every build, including the champion and both parents.** Upstream kernels that no candidate touches (sampler, dequant, `mul_mat_q`, `dm_peer_kernel`, …) already carry spills and stack frames: 783 violations across the full `3075c5f2` build log, 383 in the 18 objects rebuilt for the champion. Shared memory passes everywhere (max 48,128 B ≤ 101,376 B). `compile_stage.py stage` therefore wrote `tier0_passed: false` manifests for all binaries (`cas/*/manifest.json`).
 - Because the strict gate cannot separate candidates, `tier0/tools/tier0_diff.py` compares each candidate with a control built by the same toolchain, over the objects rebuilt in both logs (`tier0/out/t0diff-*.json`):
 
@@ -71,6 +71,6 @@ Gate percentages above are against the published champion numbers (`direct+int8`
 | `ctrl-wave6full` (hub rebuild) | `4849207c8c87c6ea02cdc9becf9b659561848569` | `ca3f8d9e60fafdaea7c2e3c82fac557596581a753c274a79fed43d2d2500ac1f` |
 | `parent-clean` (Tier-0 control only) | `86e1b56dcbc184d3ed40f9cf67dc6c6f75a3c7af` | `3149880163f0ae79271183f3f8709e2852d80b54daa4ead7b135f103f97c2ccf` |
 
-The queue entry for carbon2 lists artifact `a2a17a3e…`; no CAS store holding it was found on the hub or on `system-a`, so it was rebuilt.
+The queue entry for carbon2 lists artifact `a2a17a3e…`; no CAS store holding it was found on the hub or on `RTX 5090 box`, so it was rebuilt.
 
 - `gates/` — `fast_gate.py` Tier-1 and Tier-2 JSON per arm. `speed/w67-*/` — receipts, server command lines, per-request rows. `trials/` — token IDs per parity cell. `perf_summary.json`, `deltas.json` — the table above. `harness/`, `tier0/` — scripts used.

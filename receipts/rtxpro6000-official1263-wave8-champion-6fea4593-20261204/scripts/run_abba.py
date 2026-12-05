@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #70 Step 3: Cold bracketed ABBA on RTX PRO 6000 Blackwell (thinkstation) using official #1263 pack.
+"""Item #70 Step 3: Cold bracketed ABBA on RTX PRO 6000 Blackwell (RTX PRO 6000 box) using official #1263 pack.
 Candidate 6fea459319 vs Baseline 6bd4e41480.
 Three cold 4-arm brackets (A1 -> B1 -> B2 -> A2):
   1) DFlash2 c=1,4,8:   --dflash2 /data/hf/RadixArk--Qwen4-35B-A3B-Dflash2 --max-running 8 --max-context 131072

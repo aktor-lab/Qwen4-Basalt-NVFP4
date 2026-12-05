@@ -222,7 +222,7 @@ def main() -> int:
     ap.add_argument("--model", required=True)
     ap.add_argument("--engine", required=True, help="e.g. basalt-pr1242 | tensorfold-fitq | vllm")
     ap.add_argument("--quant", required=True, help="e.g. nvfp4 | fitq-4.0bpw | bf16")
-    ap.add_argument("--card", required=True, help="e.g. rtx5090 | rtxpro6000 | rtx5060ti | spark1")
+    ap.add_argument("--card", required=True, help="e.g. rtx5090 | rtxpro6000 | rtx5060ti | DGX Spark #1")
     ap.add_argument("--drafter", default="none", help="none | mtp | dspark | dfly2 | dflash2")
     ap.add_argument("--contexts", default="8192,65536", help="Comma-separated target prompt lengths")
     ap.add_argument("--concurrency", default="1,4", help="Comma-separated concurrency levels")

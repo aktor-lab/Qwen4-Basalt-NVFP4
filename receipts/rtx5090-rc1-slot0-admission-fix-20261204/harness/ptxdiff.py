@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #164 Tier-0 ptxas comparison, d77c9e3c vs 4e74c440, both built on system-a with one toolchain.
+"""Item #164 Tier-0 ptxas comparison, d77c9e3c vs 4e74c440, both built on RTX 5090 box with one toolchain.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 Key = kernel mangled name with the per-TU anonymous-namespace hashes stripped (they encode the source path).
 Each kernel has a multiset of ptxas -v entries (regs, smem, stack, spill stores, spill loads). Every baseline entry must
@@ -27,7 +27,7 @@ b, c = parse(sys.argv[1]), parse(sys.argv[2])
 missing = {k: list((b[k] - c.get(k, Counter())).elements()) for k in b if b[k] - c.get(k, Counter())}
 extra = {k: list((c[k] - b.get(k, Counter())).elements()) for k in c if c[k] - b.get(k, Counter())}
 tot = lambda d, i: sum(e[i] * n for v in d.values() for e, n in v.items())
-r = {"schema": "item164-ptxas-diff/3", "arch": "sm_120a", "toolchain": "CUDA 13.3 nvcc, GCC 14.2 (system-a, Debian 13)",
+r = {"schema": "item164-ptxas-diff/3", "arch": "sm_120a", "toolchain": "CUDA 13.3 nvcc, GCC 14.2 (RTX 5090 box, Debian 13)",
      "baseline_log": "ptxas-4e74c440-sm_120.log (target basalt)", "candidate_log": "ptxas-d77c9e3c-sm_120.log (all targets incl. tests)",
      "baseline_kernel_entries": tot(b, 0) and sum(sum(v.values()) for v in b.values()),
      "candidate_kernel_entries": sum(sum(v.values()) for v in c.values()),

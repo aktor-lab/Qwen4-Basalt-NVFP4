@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Summary
 
-- **Verdict:** **PASS / KEEP (Tier-1/2 Screen — 100% bit-exact greedy parity `8,704/8,704`, clean `+2.33%` DFlash2 `c=1` and `+3.04%` DFlash2 `c=8` pure concurrent decode wins, zero regressions across `c=1, 8, 16, 32`; does NOT cross `>= +5%` breakthrough on 745 GB/s RTX PRO 4500).** Kept queued for flagship Tier-3 cold ABBA on RTX PRO 6000 (`thinkstation`) and RTX 5090 (`system-a`), where `-0.204 ms/win` projects to `~+4.5%..+4.9%`.
+- **Verdict:** **PASS / KEEP (Tier-1/2 Screen — 100% bit-exact greedy parity `8,704/8,704`, clean `+2.33%` DFlash2 `c=1` and `+3.04%` DFlash2 `c=8` pure concurrent decode wins, zero regressions across `c=1, 8, 16, 32`; does NOT cross `>= +5%` breakthrough on 745 GB/s RTX PRO 4500).** Kept queued for flagship Tier-3 cold ABBA on RTX PRO 6000 (`RTX PRO 6000 box`) and RTX 5090 (`RTX 5090 box`), where `-0.204 ms/win` projects to `~+4.5%..+4.9%`.
 - **Candidate:** `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-resident-shread-natxq`, commit `1e0c6ed9100f2d01fe9c7ff95981c249fabb184e` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `7871189817ceb1fd79fa075eeb4d11c7a268d680c522f995907a42964dc052db`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Mechanism:** Reclaims commit `63c97147` from the A112 bundle without the poisoned 60 MiB persisting L2 pin (`388d6757`) and extends decoupled `hc_fused_read` `sh_read` + `nat_xq` production in 100%-resident (`!dm && ar_on()`) mode across all decode widths up to `kVerifyMaxT` (`1..64`). Eliminates 160 redundant kernel launches per window (`40×` routed `Q8_1` quantize, `40×` shared `Q8_1` quantize, `40×` shared gate GEMV, `40×` `sigmoid_scale_rows`), overlaps shared gate/up across `sh_stream` + `sh_hi2_`, and applies the shared gate inside `native_moe_combine_multi` using inline PTX `mul.rn.f32` (`sh_mul`) to preserve bit-exact IEEE-754 rounding.
@@ -77,10 +77,10 @@ All four high-concurrency cells (`c=16` & `c=32`, both Plain and DFlash2) fit cl
 | **Plain** | 32 | 810.83 tok/s | **813.75 tok/s** | 809.93 tok/s | **`+0.36%`** | **`+0.41%`** | 25,634 / 25,626 / 25,634 |
 | **DFlash2** | 32 | 821.28 tok/s | 817.49 tok/s | 819.24 tok/s | `-0.46%` | `-0.34%` | 27,316 / 27,310 / 27,316 |
 
-### 4. Physics Projection to Flagship 1,800 GB/s GPUs (`thinkstation` PRO 6000 & `system-a` RTX 5090)
+### 4. Physics Projection to Flagship 1,800 GB/s GPUs (`RTX PRO 6000 box` PRO 6000 & `RTX 5090 box` RTX 5090)
 - On 745 GB/s RTX PRO 4500 (`82 SMs`), the reclaimed A112 `sh_read` + `nat_xq` fusion saves **`-0.2035 ms/window`** on `df2 c=1` (`+2.33%` wire, `+2.47%` `structured` HTTP) and boosts `df2 c=8` pure concurrent decode **`+3.04%`** (`662.14 -> 682.29 tok/s`), while staying neutral (`-1.19%` to `+0.36%`) and `-4` to `-8 MiB` leaner at `c=16/32` where decode windows are compute/DRAM saturated (`~22–39 ms/window`).
-- On 1,800 GB/s flagship GPUs (`thinkstation` PRO 6000 `~4.5 ms/win`, `system-a` RTX 5090 `~4.2 ms/win`), a `-0.204 ms/win` launch/quantization elimination projects to **`~+4.5%` to `+4.9%`** on `df2 c=1` and `+3%..+4%` on `df2 c=8`.
-- **Queue status:** `001-neon-a112-reclaim-resident-shread-natxq.json` remains `queued` for flagship Tier-3 cold ABBA on `thinkstation` and `system-a`.
+- On 1,800 GB/s flagship GPUs (`RTX PRO 6000 box` PRO 6000 `~4.5 ms/win`, `RTX 5090 box` RTX 5090 `~4.2 ms/win`), a `-0.204 ms/win` launch/quantization elimination projects to **`~+4.5%` to `+4.9%`** on `df2 c=1` and `+3%..+4%` on `df2 c=8`.
+- **Queue status:** `001-neon-a112-reclaim-resident-shread-natxq.json` remains `queued` for flagship Tier-3 cold ABBA on `RTX PRO 6000 box` and `RTX 5090 box`.
 
 ## Reproduction
 

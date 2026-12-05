@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #91 Tier-1 full-residency exact greedy parity on system-a (RTX 5090 32 GB, sm_120).
+Item #91 Tier-1 full-residency exact greedy parity on RTX 5090 box (RTX 5090 32 GB, sm_120).
 RC 4e74c440 (release/qwen4-rc1-unified) vs baseline 1a4c7f07.
 
 c=1: per mode, RC cold A/A (rc-a, rc-b) then baseline. One reused solo slot (zero_slot reuse), sequence
@@ -13,12 +13,12 @@ Stops at the first failure.
 import fcntl, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("/home/lasse/qwen4-work/item91-screen")
-FIX = Path("/home/lasse/qwen4-work/lane3-dflash2/fixtures")
-LOCK = Path("/home/lasse/qwen4-work/wave3/gpu.lock")
-MODEL = "/home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
-PROFILE = "/home/lasse/qwen4-work/qwen4exp-40x256.prof"
-DF2_DIR = "/home/lasse/models/RadixArk--Qwen4-35B-A3B-Dflash2"
+ROOT = Path("<work>/qwen4-work/item91-screen")
+FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
+LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
+MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
+PROFILE = "<work>/qwen4-work/qwen4exp-40x256.prof"
+DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 RC_BIN = str(ROOT / "bins/basalt-rc-4e74c440")
 BASE_BIN = str(ROOT / "bins/basalt-base-1a4c7f07")
 EXP_STR = "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0"

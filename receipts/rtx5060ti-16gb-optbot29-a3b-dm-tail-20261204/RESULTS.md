@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`brain:0`): optbot29 A3B CPU-tier parity and device-planned MoE tail (`e5a59abf`)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`): optbot29 A3B CPU-tier parity and device-planned MoE tail (`e5a59abf`)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
@@ -21,7 +21,7 @@ Queue card: `queue/basalt-sm120/001-optbot29-a3b-dm-tail.json` (Item #46, `lease
 | Test `dec_moe_parity` | same commit | `7cd52b4e…e6dc8` |
 | Expert profile | `data/profiles/qwen4exp-40x256.prof` at `e5a59abf` (81,940 B) | `ac2ea854…a40b` |
 
-The binaries were pre-staged in brain's CAS cache and bind-mounted read-only. Nothing was built on `nas` or `brain`.
+The binaries were pre-staged in RTX 5060 Ti box's CAS cache and bind-mounted read-only. Nothing was built on `CPU host` or `RTX 5060 Ti box`.
 
 - **Pack:** `Qwen4-35B-A3B-NVFP4.basalt`, the same as Items #12 and #36.
 - **Drafters:** MTP (`--drafter mtp`) and the local NVFP4 DFlash2 (`--dflash2 …/basalt-16gb-dflash2/dflash2`).
@@ -90,17 +90,17 @@ The device arms log `the MoE tail planned on the device`. The host arms log `the
 
 ## Arms C and D: not run
 
-Arm B failed, so the cold ABBA speed arms were not run, as the fail-closed rule requires. Their harness (`harness/measureCD.py`, `harness/abbaCD.py`) is staged on brain and kept here for the follow-up. The prompts would be chat (`conv.ids`), thinking (the same turn with an open `<think>`) and code. Each cell runs host, device, device, host at 128 slots, `c` = 1, 4 and 8, holding `a3b_down_stream_min=65`. Indicative single-launch Arm B decode rates are not a speed result: solo DFlash2 reached 12.8–95.3 tok/s per prompt at 128 slots with 94–96% of lookups missing the cache.
+Arm B failed, so the cold ABBA speed arms were not run, as the fail-closed rule requires. Their harness (`harness/measureCD.py`, `harness/abbaCD.py`) is staged on RTX 5060 Ti box and kept here for the follow-up. The prompts would be chat (`conv.ids`), thinking (the same turn with an open `<think>`) and code. Each cell runs host, device, device, host at 128 slots, `c` = 1, 4 and 8, holding `a3b_down_stream_min=65`. Indicative single-launch Arm B decode rates are not a speed result: solo DFlash2 reached 12.8–95.3 tok/s per prompt at 128 slots with 94–96% of lookups missing the cache.
 
 ## Next step
 
 - **The batch drift is in the batched CPU-miss/verify path of the #1263 base.** It reproduces at `--spec 0` with the host planner, so it is not #1293.
-- **Next, diff the BGEN multi-stream path against the `6b8c080c` champion tree.** Start with `expert_pool_dispatch_multi` callers under BGEN, the batch-window row strides, and whether batch windows share CPU-pool scratch across streams. Then rerun this exact Arm B (batch only, about 15 minutes on brain:0).
+- **Next, diff the BGEN multi-stream path against the `6b8c080c` champion tree.** Start with `expert_pool_dispatch_multi` callers under BGEN, the batch-window row strides, and whether batch windows share CPU-pool scratch across streams. Then rerun this exact Arm B (batch only, about 15 minutes on RTX 5060 Ti box).
 
 ## Guardrails
 
 - **15 container launches on GPU 0 only:** 1 for Arm A and 14 for Arm B. The GPU 1 (Vault) compute-app list was identical before and after every launch, and no container saw `/dev/nvidia1`.
-- **Root disk on `brain`:** 16,465,854,464 bytes free at every sample, above the 16,000,000,000 floor. Runs and logs live in `/home/lasse/runs/basalt-16gb-optbot29/` on `tank/home`. Binaries were mounted read-only from the CAS cache, not copied.
+- **Root disk on `RTX 5060 Ti box`:** 16,465,854,464 bytes free at every sample, above the 16,000,000,000 floor. Runs and logs live in `<work>/runs/basalt-16gb-optbot29/` on `tank/home`. Binaries were mounted read-only from the CAS cache, not copied.
 - **GPU 0 at close-out:** idle at 2 MiB with no containers running. Minimum free VRAM during the runs was 11,059 MiB.
 
 ## Files

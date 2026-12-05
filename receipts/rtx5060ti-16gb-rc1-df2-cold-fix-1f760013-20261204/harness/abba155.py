@@ -1,4 +1,4 @@
-"""Item #155 Two-Order Cold+Warm ABBA driver on brain:0 (S128, production scheduling). Fails closed.
+"""Item #155 Two-Order Cold+Warm ABBA driver on RTX 5060 Ti box (S128, production scheduling). Fails closed.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
 Brackets:
@@ -8,7 +8,7 @@ Brackets:
 """
 import csv, json, pathlib, statistics, subprocess, sys
 
-ROOT = pathlib.Path('/home/lasse/runs/item155-df2-cold-fix')
+ROOT = pathlib.Path('<work>/runs/item155-df2-cold-fix')
 LOGS = ROOT / 'logs'
 BRACKETS = sys.argv[1].split(',') if len(sys.argv) > 1 else ['cmp', 'cmprev']
 CONC = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '4,8').split(',')]
@@ -31,7 +31,7 @@ def launch(tag, arm, mode, c, plan):
     jp = LOGS / f'{tag}.json'
     rc = 0
     if not (jp.exists() and jp.read_text().strip()):
-        rc = subprocess.run(['./run-item155.sh', 'measure155.py', tag, arm, mode, str(c), plan], cwd=ROOT).returncode
+        rc = subprocess.run(['./run-b9436f.sh', 'measure155.py', tag, arm, mode, str(c), plan], cwd=ROOT).returncode
     try:
         d = json.loads(jp.read_text())
     except Exception:

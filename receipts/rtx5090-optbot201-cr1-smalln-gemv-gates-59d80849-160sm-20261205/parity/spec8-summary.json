@@ -1,0 +1,756 @@
+{
+  "mode": "df2",
+  "oracle": "A (cand 59d80849 + BASE_EXP + levers 0/0) --df2 (same mode)",
+  "base_exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40",
+  "levers": {
+    "A": "dense_tc_one_splitk=0,gates_wide_grid=0",
+    "B1": "dense_tc_one_splitk=1,gates_wide_grid=0",
+    "B2": "dense_tc_one_splitk=0,gates_wide_grid=1",
+    "B12": "dense_tc_one_splitk=1,gates_wide_grid=1"
+  },
+  "bins": {
+    "parent": "<cas>/fe1b6830038ecd9cc06067820ab13f9ae1abc4370ad919b4a55a6d862bcc3db6/basalt",
+    "cand": "<cas>/a86a1481da64155f1be987bb71d20a36832fcf9c18210f9103ccf449f2173f09/basalt"
+  },
+  "comparisons": {
+    "B1_solo_vs_A_df2": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B1_batch_vs_A_df2": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B2_solo_vs_A_df2": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B2_batch_vs_A_df2": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B12_solo_vs_A_df2": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "B12_batch_vs_A_df2": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "P_solo_vs_A_df2": {
+      "by_width": {
+        "1": {
+          "matched_tokens": 640,
+          "total_tokens": 640,
+          "rows": 5,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    },
+    "P_batch_vs_A_df2": {
+      "by_width": {
+        "4": {
+          "matched_tokens": 1024,
+          "total_tokens": 1024,
+          "rows": 8,
+          "mismatches": 0
+        },
+        "8": {
+          "matched_tokens": 2048,
+          "total_tokens": 2048,
+          "rows": 16,
+          "mismatches": 0
+        }
+      },
+      "mismatches": [],
+      "passed": true
+    }
+  },
+  "overlap": {
+    "A": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.576
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.54
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.409
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.536
+      }
+    ],
+    "B1": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.597
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.562
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.423
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.556
+      }
+    ],
+    "B2": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.571
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.555
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.413
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.544
+      }
+    ],
+    "B12": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.594
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.565
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.423
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.556
+      }
+    ],
+    "P": [
+      {
+        "round": "r0w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.584
+      },
+      {
+        "round": "r1w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.557
+      },
+      {
+        "round": "r2w4",
+        "width": 4,
+        "admitted_before_first_done": 4,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 2.415
+      },
+      {
+        "round": "r3w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.547
+      }
+    ]
+  },
+  "engine_info": {
+    "A-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21150.0
+    },
+    "A-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 22714.0
+    },
+    "B1-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21152.0
+    },
+    "B1-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 22722.0
+    },
+    "B2-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21150.0
+    },
+    "B2-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 22714.0
+    },
+    "B12-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21152.0
+    },
+    "B12-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 22722.0
+    },
+    "P-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 21150.0
+    },
+    "P-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "ple_ram_staged": false,
+      "ple_file_mapping_fallback": false,
+      "ple_lock_incomplete": false,
+      "ple_log": [
+        "basalt generate: PLE on, table 160003584 rows of <models>/Qwen4-35B-A3B-NVFP4.basalt"
+      ],
+      "peak_vram_mib": 22714.0
+    }
+  },
+  "passed": true,
+  "drafts": {
+    "solo_A": {
+      "accepted": 438,
+      "offered": 1456,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "542.9",
+        "248.2",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w4_A": {
+      "accepted": 1116,
+      "offered": 386,
+      "accept_pct": 289.119,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "1883.5",
+        "83",
+        "137",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w8_A": {
+      "accepted": 0,
+      "offered": 2046,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4068.9",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "solo_B1": {
+      "accepted": 438,
+      "offered": 1456,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "541.7",
+        "251.5",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w4_B1": {
+      "accepted": 1116,
+      "offered": 386,
+      "accept_pct": 289.119,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "1897.8",
+        "83",
+        "137",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w8_B1": {
+      "accepted": 0,
+      "offered": 2046,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4089.8",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "solo_B2": {
+      "accepted": 438,
+      "offered": 1456,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "539.4",
+        "248.4",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w4_B2": {
+      "accepted": 1116,
+      "offered": 386,
+      "accept_pct": 289.119,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "1885.7",
+        "83",
+        "137",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w8_B2": {
+      "accepted": 0,
+      "offered": 2046,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4080.1",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "solo_B12": {
+      "accepted": 438,
+      "offered": 1456,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "541.9",
+        "249.4",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w4_B12": {
+      "accepted": 1116,
+      "offered": 386,
+      "accept_pct": 289.119,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "1898.5",
+        "83",
+        "137",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w8_B12": {
+      "accepted": 0,
+      "offered": 2046,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4091.1",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "solo_P": {
+      "accepted": 438,
+      "offered": 1456,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "542.3",
+        "249.5",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w4_P": {
+      "accepted": 1116,
+      "offered": 386,
+      "accept_pct": 289.119,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "1889.3",
+        "83",
+        "137",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w8_P": {
+      "accepted": 0,
+      "offered": 2046,
+      "accept_pct": 0.0,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4083.1",
+        "0",
+        "0",
+        "127",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "info_A_solo_df2_vs_A_solo_spec0": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 640,
+        "total_tokens": 640,
+        "rows": 5,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  }
+}

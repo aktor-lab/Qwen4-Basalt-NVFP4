@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Item #253 one cold ABBA arm on DGX Spark #6 (GB10 sm_121a): fresh serve.server over one build + speed_receipt.py --profile iterate.
+
+No drafter flags: each build serves the bundled-DF2 pack 85d2c8607e with its own default
+(A 6278d542: the pack's BF16 block drafter; B d3ddafb4: the pack's dflash2 section on the NVFP4 engine).
+The server process group runs under memguard.sh 2.5 GiB / 4 s / 1.0 GiB.
+Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
+"""
+from __future__ import annotations
+
+import argparse, hashlib, json, os, re, shutil, signal, statistics, subprocess, sys, threading, time, urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common253 import BINS, COMMITS, COMMON, I, MEMGUARD, PACK, SRC  # noqa: E402
+
+SPEED_RECEIPT = str(I / "qwen4/bench/speed_receipt.py")
+DONE_RE = re.compile(r"\[server\]\s+\S+\s+done\s+pp=(\d+)/(\d+)c\s+.*?tg=(\d+)\s+([0-9.]+)t/s"
+                     r"(?:\s+acc=(\d+)%)?(?:\s+dl=([0-9.]+))?.*?ttft=([0-9.]+)s")
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""):
+            h.update(c)
+    return h.hexdigest()
+
+
+def wait_ready(port: int, proc: subprocess.Popen, timeout: int = 900) -> float:
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        if proc.poll() is not None:
+            raise RuntimeError(f"server exited early rc={proc.returncode}")
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/v1/models", timeout=2) as r:
+                if r.status == 200:
+                    return round(time.time() - t0, 2)
+        except Exception:
+            pass
+        time.sleep(0.5)
+    raise RuntimeError(f"server not ready after {timeout}s")
+
+
+def telemetry(srv_log: Path, eng_log: Path, workloads, concs, reps):
+    srv = srv_log.read_text(errors="replace") if srv_log.exists() else ""
+    eng = eng_log.read_text(errors="replace") if eng_log.exists() else ""
+    rows = []
+    for m in DONE_RE.finditer(srv):
+        pp, tg, tps = int(m.group(1)), int(m.group(3)), float(m.group(4))
+        if pp < 1000:
+            continue
+        rows.append({"pp": pp, "tg": tg, "engine_tps": tps, "acc_pct": int(m.group(5)) if m.group(5) else None,
+                     "dl": float(m.group(6)) if m.group(6) else None, "ttft_s": float(m.group(7))})
+    by_cell, idx = {}, 0
+    expected = sum(c * reps for _ in workloads for c in concs)
+    if len(rows) == expected:
+        for wl in workloads:
+            for c in concs:
+                grp = rows[idx:idx + c * reps]; idx += c * reps
+                mean = lambda k: round(statistics.mean([r[k] for r in grp if r[k] is not None]), 3) \
+                    if any(r[k] is not None for r in grp) else None
+                by_cell[f"{wl}_c{c}"] = {"count": len(grp), "mean_engine_tps": mean("engine_tps"),
+                                         "mean_acc_pct": mean("acc_pct"), "mean_dl": mean("dl"), "mean_ttft_s": mean("ttft_s")}
+    return {"drafter_lines": [ln.strip() for ln in eng.splitlines() if "drafter" in ln.lower()][:6],
+            "timed_rows_parsed": len(rows), "timed_rows_expected": expected, "by_cell": by_cell}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--side", choices=["A", "B"], required=True)
+    ap.add_argument("--leg-name", required=True)
+    ap.add_argument("--port", type=int, default=18253)
+    ap.add_argument("--concurrency", default="1,4,8")
+    ap.add_argument("--nonce-seed", default="item253-rc2-auto-df2-iterate-8k-v1")
+    a = ap.parse_args()
+    out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
+    binp = BINS[a.side].resolve()
+    cmd = [sys.executable, "-m", "serve.server", "--host", "127.0.0.1", "--model", PACK, "--alias", "qwen4",
+           "--engine-bin", str(binp), "--port", str(a.port), "--vram-elastic", "--answer-room", "0", *COMMON]
+    (out / "launch.json").write_text(json.dumps(cmd, indent=2) + "\n")
+    env = dict(os.environ, PYTHONPATH=str(SRC))
+    srv_log = open(out / "server.log", "w")
+    proc = subprocess.Popen(cmd, cwd=str(SRC), stdout=srv_log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
+    gpid = out / "guard.pid"
+    subprocess.run(["bash", MEMGUARD, "start", f"pid:{proc.pid}", "2.5", str(out / "guard.log"), str(gpid), "4", "1.0"],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    stop = [False]
+    minavail = [10 ** 12]
+
+    def sampler():
+        while not stop[0]:
+            try:
+                minavail[0] = min(minavail[0], int(next(x for x in open("/proc/meminfo")
+                                                        if x.startswith("MemAvailable")).split()[1]))
+            except Exception:
+                pass
+            time.sleep(1.0)
+
+    threading.Thread(target=sampler, daemon=True).start()
+    nvs = subprocess.Popen(["nvidia-smi", "--query-gpu=timestamp,clocks.sm,power.draw,temperature.gpu,utilization.gpu",
+                            "--format=csv,nounits", "-lms", "1000"], stdout=open(out / "nvsmi.csv", "w"))
+    rc, ready_s = 97, None
+    try:
+        ready_s = wait_ready(a.port, proc)
+        bench = [sys.executable, SPEED_RECEIPT, "--base-url", f"http://127.0.0.1:{a.port}/v1", "--model", "qwen4",
+                 "--engine", f"basalt-{COMMITS[a.side]}-default", "--quant", "nvfp4", "--card", "DGX Spark #6",
+                 "--drafter", "dflash2", "--profile", "iterate", "--concurrency", a.concurrency,
+                 "--temperature", "0.0", "--calibrate-prompts", "--cal-cache", str(I / "cal-cache.json"),
+                 "--nonce-seed", a.nonce_seed, "--out", str(out / "receipt.json")]
+        (out / "bench_cmd.json").write_text(json.dumps(bench, indent=2) + "\n")
+        rc = subprocess.run(bench, stdout=open(out / "bench.log", "w"), stderr=subprocess.STDOUT).returncode
+    except Exception as e:
+        (out / "error.txt").write_text(str(e) + "\n")
+    finally:
+        stop[0] = True
+        nvs.terminate()
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+        try:
+            proc.wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL); proc.wait()
+        subprocess.run(["bash", MEMGUARD, "stop", str(gpid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        srv_log.close()
+        m = re.search(r"engine log: (\S+)", (out / "server.log").read_text(errors="replace"))
+        if m and os.path.exists(m.group(1)):
+            shutil.copy(m.group(1), out / "engine.log")
+    concs = [int(c) for c in a.concurrency.split(",")]
+    summ = {"leg": a.leg_name, "side": a.side, "commit": COMMITS[a.side], "binary_sha256": sha256_file(binp),
+            "rc": rc, "ready_s": ready_s, "min_memavail_mib": round(minavail[0] / 1024, 1),
+            "telemetry": telemetry(out / "server.log", out / "engine.log", ["code", "structured"], concs, 2)}
+    (out / "leg_summary.json").write_text(json.dumps(summ, indent=2) + "\n")
+    sys.exit(rc)
+
+
+if __name__ == "__main__":
+    main()

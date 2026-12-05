@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`brain:0`) — Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea4593`) Screening
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`) — Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea4593`) Screening
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -8,9 +8,9 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Reference `6bd4e414` is not a valid 16 GB partial-residency oracle**: `6bd4e414` (based on `#1263` without the upstream 16 GB partial-residency stride fix) fails its own speculative parity (`10/384` at `S128`, `14/384` at `S6300`) and exhibits early-EOS corruptions and non-repeatability in 8K ABBA (`repA=False` on 4/9 DFlash2 cells). Candidate `6fea4593` inherits the upstream `basalt main` (`9de6226b`) solo 16 GB partial-residency fix and produces the fixed `19f107de`/`6b8c080c` token stream (`conv` prefix `[2, 417, 12, 6330, 5972, 13, 87361, 8672]`).
 > - **16 GB `c=4` batch parity**: Candidate `dflash2_ext` is `512/512` repeatable A/A at both `S128` and `S5600` with zero crashes, but `c=4` `spec0` A/A still exhibits the known pre-existing `#1263`-base 16 GB partial-residency batch drift (`431/512` at `S128`, `433/512` at `S5600`; `dflash2_ext vs spec0` `366/512` at `S128`, `427/512` at `S5600`).
 > - **8K Cold ABBA (`c=1,4,8`)**: Candidate `6fea4593` achieved `12/12` repeatable cells (`repB=True`), zero crashes, zero preemptions, and **127.65 tok/s** `c=1` DFlash2 `t=8` decode (**+35.4%** vs old 16 GB champion `6b8c080c` at 94.26 tok/s), **181.43 tok/s** `c=4` agg decode, and **218.82 tok/s** `c=8` agg decode (**+50.8%** vs old 16 GB champion at 145.15 tok/s).
-> - **Queue card**: `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json` is NOT marked completed or rejected here because 32/96 GB full-residency target cards (`system-a`, `thinkstation`, `omarchy-itxed`) still require full ABBA.
+> - **Queue card**: `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json` is NOT marked completed or rejected here because 32/96 GB full-residency target cards (`RTX 5090 box`, `RTX PRO 6000 box`, `RTX PRO 4500 box`) still require full ABBA.
 
-Queue item: Item #62 (`brain:0`, `lease_epoch=5`, worker `brain0-p0-wave8-champion-6fea4593`).
+Queue item: Item #62 (`RTX 5060 Ti box`, `lease_epoch=5`, worker `brain0-p0-wave8-champion-6fea4593`).
 
 ## Binaries & Setup
 
@@ -19,7 +19,7 @@ Queue item: Item #62 (`brain:0`, `lease_epoch=5`, worker `brain0-p0-wave8-champi
 | Candidate (`B`) | `Maxrio9/basalt-lab` `rebase/qwen4-main-9de6226b-wave8-champion` `6fea45931921c69e71ea48935dcafc3044f28420` | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 | Reference (`A`) | `6bd4e4148035c62dc48501e44976f39dec952ab3` (`reference-portable/basalt`) | `41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463` |
 
-- **Hardware**: `brain:0` NVIDIA GeForce RTX 5060 Ti 16 GB (`sm_120`), driver `595.71.05`, CUDA `13.2` / runtime `13.3`, power limit `180.00 W`.
+- **Hardware**: `RTX 5060 Ti box` NVIDIA GeForce RTX 5060 Ti 16 GB (`sm_120`), driver `595.71.05`, CUDA `13.2` / runtime `13.3`, power limit `180.00 W`.
 - **Model / Drafter / Profile**: `/data/models/Qwen4-35B-A3B-NVFP4.basalt` (pre-#1263 pack, MTP embedded, no embedded `dflash2` section), external NVFP4 DFlash2 drafter `/dflash2` (`basalt-16gb-dflash2/dflash2`), expert profile `qwen4exp-40x256.prof`.
 - **Common low-cache flags**: `--gpu 0 --kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --peer-adapt-swaps 0 --prefill-cpu-share 0 --suffix-draft 0 --expert-profile /work/qwen4exp-40x256.prof --exp a3b_down_stream_min=65,df2_max_t=8`. (Native `--serve` protocol; Python-server flags `--answer-room 0` and `--calibrate-prompts` correspond to `--prompt-cache 0` and exact-length 8192-token `single-user-turn-v1` prompts.)
 - **Isolation**: Rootless Docker `python:3.12-slim` with `--device nvidia.com/gpu=0`, `CUDA_DEVICE_ORDER=PCI_BUS_ID`, `CUDA_VISIBLE_DEVICES=0`, `--read-only --network=none --memory=15g`, asserting `/dev/nvidia0` present and `/dev/nvidia1` absent.
@@ -77,7 +77,7 @@ Power limit locked at `180.00 W` on all 48 launches. `A` = Reference `6bd4e414`,
 
 ## 3. Guardrails & Clean-up Verification
 
-- **79 total container launches** on `brain:0` (`GPU 0` only).
+- **79 total container launches** on `RTX 5060 Ti box` (`GPU 0` only).
 - **GPU 1 (Vault / `jarvis_modelle.py`)**: `0` mismatches between `vault.before` and `vault.after` across all 79 launches; no container saw `/dev/nvidia1`.
 - **Root disk (`/`)**: Minimum `16,457,453,568` bytes free during runs (floor `16,000,000,000`); `16,457,457,664` bytes (`16G`) free after deleting staged temp binaries.
 - **Post-run GPU 0**: Idle (`2 MiB` used, `0%` util, zero compute processes, zero running containers).

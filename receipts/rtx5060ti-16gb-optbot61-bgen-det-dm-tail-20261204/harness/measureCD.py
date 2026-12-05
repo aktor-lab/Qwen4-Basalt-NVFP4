@@ -1,4 +1,4 @@
-"""Item #56 optbot53 Arms C/D cold ABBA runner (brain:0 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
+"""Item #56 optbot53 Arms C/D cold ABBA runner (RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)."""
 import hashlib
 import json
 import pathlib

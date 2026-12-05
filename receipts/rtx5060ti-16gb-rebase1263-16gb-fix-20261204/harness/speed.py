@@ -1,9 +1,9 @@
-"""16 GB 8K speed A/B on brain:0: rebase1263 (40b560297b) vs champion fix-16gb-df2 (4849207c8c), ABBA order.
+"""16 GB 8K speed A/B on RTX 5060 Ti box: rebase1263 (40b560297b) vs champion fix-16gb-df2 (4849207c8c), ABBA order.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import csv, json, pathlib, statistics, subprocess
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-r1263fix')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-r1263fix')
 LOGS = ROOT / 'logs'
 BINS = {'champ': '/work/bins/champ-4849207c8c', 'cand': '/work/bins/fix16gb-19f107de'}
 T8 = 'df2_max_t=8,df2_solo_policy=0'

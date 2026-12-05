@@ -1,4 +1,4 @@
-# ThinkStation RTX PRO 6000 Opt2 screen
+# RTX PRO 6000 box RTX PRO 6000 Opt2 screen
 
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 
@@ -23,7 +23,7 @@ The historical champion's c8 result was 153.24 stream and 1,193.43 aggregate tok
 
 Each fixture used native `GEN 128 temperature=0` on the same pack and rank profile. With all 10,240 experts resident, each candidate matched all 384 champion IDs in plain mode and another 384 in MTP. Opt2a's grouped-kernel test on eight A3B rows had zero failures and zero relative RMS difference. Its v1/new microtimes were 47.3/48.0 µs per call.
 
-At 128 resident slots, the gate used int8 KV, direct PLE, disabled adaptive swaps and 8,192 context. All launches filled exactly 128 slots. The routing logs verify host-expert activity on each fixture. The table shows the first differing zero-based offset per fixture against the RTX 5090 control source `9e738488`, freshly built on ThinkStation. A dash means exact equality through the end of the fixture.
+At 128 resident slots, the gate used int8 KV, direct PLE, disabled adaptive swaps and 8,192 context. All launches filled exactly 128 slots. The routing logs verify host-expert activity on each fixture. The table shows the first differing zero-based offset per fixture against the RTX 5090 control source `9e738488`, freshly built on RTX PRO 6000 box. A dash means exact equality through the end of the fixture.
 
 | Build | Plain conv / struct / prose | MTP conv / struct / prose |
 |---|---|---|

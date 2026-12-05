@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-wave8-champion-6fea4593')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-wave8-champion-6fea4593')
 LOGS = ROOT / 'logs'
 REF_BIN = '/cas/41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463/basalt'
 CAND_BIN = '/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05/basalt'

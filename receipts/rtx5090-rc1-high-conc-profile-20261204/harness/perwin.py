@@ -2,7 +2,7 @@
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 Item #98: per-target-window kernel ms from nsys summaries (windows = resident MoE GU launches / 40 layers)."""
 import csv, json, glob, os
-H = "/home/lasse/qwen4-work/item98-profile/nsys"
+H = "<work>/qwen4-work/item98-profile/nsys"
 KEY = {"hc_fused": ["hc_fused_kernel"], "router_bf16": ["bf16_f32_mmvf_multi_kernel", "bf16_f32_mmvf_kernel"],
        "moe_gu": ["native_gu_stream_kernel", "native_gu_multi_kernel", "native_gu_narrow_kernel"],
        "moe_down": ["native_down_stream_kernel", "native_down_multi_kernel"],

@@ -1,11 +1,11 @@
-"""Post-fix verification suite for 16 GB partial-residency DFlash2 on brain:0.
+"""Post-fix verification suite for 16 GB partial-residency DFlash2 on RTX 5060 Ti box.
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json
 import pathlib
 import subprocess
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-wave6')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-wave6')
 LOGS = ROOT / 'logs'
 BIN = '/work/bins/fix-16gb-df2'
 

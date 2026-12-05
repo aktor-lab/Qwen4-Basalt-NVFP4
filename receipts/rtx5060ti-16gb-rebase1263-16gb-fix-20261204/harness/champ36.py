@@ -1,4 +1,4 @@
-"""Item #36 batch reference on the brain:0 champion (6b8c080c lineage): batch A/A and speculation-vs-spec-0.
+"""Item #36 batch reference on the RTX 5060 Ti box champion (6b8c080c lineage): batch A/A and speculation-vs-spec-0.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json

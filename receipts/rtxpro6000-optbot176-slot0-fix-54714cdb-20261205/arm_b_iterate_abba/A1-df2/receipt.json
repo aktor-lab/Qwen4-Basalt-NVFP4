@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-05T00:20:56.728817+00:00",
+  "host": "RTX PRO 6000 box",
+  "engine": "basalt-4e74c440",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtxpro6000",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1,
+      8
+    ],
+    "workloads": [
+      "code",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 21894,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8201,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.11,
+      "median_stream_tok_s": 502.3,
+      "median_agg_tok_s": 254.41,
+      "median_agg_decode_tok_s": 502.3,
+      "median_ttft_s": 0.389,
+      "median_prefill_tok_s": 21104.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8201,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.11,
+      "median_stream_tok_s": 126.8,
+      "median_agg_tok_s": 343.03,
+      "median_agg_decode_tok_s": 372.81,
+      "median_ttft_s": 3.06,
+      "median_prefill_tok_s": 2679.8,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8212,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.244,
+      "median_stream_tok_s": 564.96,
+      "median_agg_tok_s": 269.2,
+      "median_agg_decode_tok_s": 564.96,
+      "median_ttft_s": 0.39,
+      "median_prefill_tok_s": 21044.7,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8212,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.244,
+      "median_stream_tok_s": 148.01,
+      "median_agg_tok_s": 350.2,
+      "median_agg_decode_tok_s": 381.74,
+      "median_ttft_s": 3.181,
+      "median_prefill_tok_s": 2581.3,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/scratch/work/item192-optbot176-54714cdb/arm_b_iterate_abba/cal_cache.json",
+    "hits": 0,
+    "misses": 2,
+    "invalidated": 0,
+    "probe_calls": 4
+  }
+}

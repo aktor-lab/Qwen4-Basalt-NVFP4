@@ -2,7 +2,7 @@
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
-**Host / GPU:** `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
+**Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
 **Queue Card:** `queue/basalt-sm120/000-optbot114-rc1-df2-skip-zero-spare.json` (P0 Item #114 / SM120 High-Concurrency Audit Ticket #2)  
 **Verdict:** **REJECT** (does **not** cross the `>= +5%` breakthrough threshold; peak steady-state gain at saturated `c=64` is `+0.06%`, CI95 `[+0.06%, +0.12%]`)
 
@@ -85,4 +85,4 @@ Anchored strictly on 44 consecutive saturated `c=64` decode windows (`gdn_commit
 
 ## 4. Conclusion
 
-The patch (`610f2d7ac7`) is **mechanistically clean and 100% exact** (passes all 8K parity and `c=64 -> c=1` natural/cancel/reuse decongestion tests and removes 100% of DFlash2 FC/norm/KV scatter kernels at saturated `c=64`). However, because the DFlash2 commit is almost completely hidden on RTX PRO 6000 Blackwell (`~18 µs/win` exposed = `+0.06%`), it delivers **no meaningful decode speedup** and does not cross the `>= +5%` breakthrough bar. **Verdict: REJECT** on `thinkstation` (RTX PRO 6000).
+The patch (`610f2d7ac7`) is **mechanistically clean and 100% exact** (passes all 8K parity and `c=64 -> c=1` natural/cancel/reuse decongestion tests and removes 100% of DFlash2 FC/norm/KV scatter kernels at saturated `c=64`). However, because the DFlash2 commit is almost completely hidden on RTX PRO 6000 Blackwell (`~18 µs/win` exposed = `+0.06%`), it delivers **no meaningful decode speedup** and does not cross the `>= +5%` breakthrough bar. **Verdict: REJECT** on `RTX PRO 6000 box` (RTX PRO 6000).

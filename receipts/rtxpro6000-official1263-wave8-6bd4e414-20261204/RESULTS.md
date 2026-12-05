@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`thinkstation`) — Item #65 Tier-3 Cold ABBA: Wave-8 `kBT=16/64` + A3B `hc_fused` (`6bd4e41480`) vs `40b560297b` on Official `#1263` Pack, 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — Item #65 Tier-3 Cold ABBA: Wave-8 `kBT=16/64` + A3B `hc_fused` (`6bd4e41480`) vs `40b560297b` on Official `#1263` Pack, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -6,15 +6,15 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 ## Provenance
 
-- **Host / GPU:** `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped).
-- **Queue Card:** `queue/basalt-sm120/010-rebase-1263-wave8-kbt16-hc-a3b-pro6000-tier3.json` (Item #65, `lease_epoch=8`, `worker=thinkstation-pro6000-wave8-6bd4e414-tier3`, auto-promoted from RTX 5090 Tier-2 PASS).
+- **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped).
+- **Queue Card:** `queue/basalt-sm120/010-rebase-1263-wave8-kbt16-hc-a3b-pro6000-tier3.json` (Item #65, `lease_epoch=8`, `worker=rtxpro6000-pro6000-wave8-6bd4e414-tier3`, auto-promoted from RTX 5090 Tier-2 PASS).
 - **Official Pack:** `jesdga/Qwen4-35B-A3B-Basalt` (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0)
   - **SHA-256 (verified):** `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`
 - **Baseline (`40b560297b`):** `40b560297b5a9730c86497d266a8801aacdb2d17` (`Maxrio9/basalt-lab`)
   - **Binary:** `/scratch/work/basalt-1263-rebase/repo/bin/basalt`
   - **SHA-256:** `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`
 - **Candidate (`6bd4e41480`):** `6bd4e4148035c62dc48501e44976f39dec952ab3` (`Maxrio9/basalt-lab`, `rebase/qwen4-1263-wave8-kbt16-hc-a3b`)
-  - **Built & CAS-staged on `thinkstation` (`sm_120`, `BASALT_MODELS=qwen4exp`):** `/scratch/cas/e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70/basalt`
+  - **Built & CAS-staged on `RTX PRO 6000 box` (`sm_120`, `BASALT_MODELS=qwen4exp`):** `/scratch/cas/e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70/basalt`
   - **SHA-256:** `e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70`
 
 ---
@@ -35,7 +35,7 @@ All three candidate modes match `40b560297b` (`--spec 0`) bit-for-bit (**1024/10
 
 ## 2. Cold Bracketed ABBA Benchmarks (8192 Context, `c=1,4,8`)
 
-Two cold 4-arm brackets (`A1 → B1 → B2 → A2`) on `thinkstation`, `--kv int8 --ple-io direct --spec 8 --max-context 131072 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --ram-reserve-mib 4096 --vram-reserve-mib 6200 --pool-workers 4 --prefill-cpu-share 0`, workloads `code, prose, structured`, 3 reps × 400 tokens, `--calibrate-prompts --nonce-seed abba-v1`, `temperature=0.0`.
+Two cold 4-arm brackets (`A1 → B1 → B2 → A2`) on `RTX PRO 6000 box`, `--kv int8 --ple-io direct --spec 8 --max-context 131072 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --ram-reserve-mib 4096 --vram-reserve-mib 6200 --pool-workers 4 --prefill-cpu-share 0`, workloads `code, prose, structured`, 3 reps × 400 tokens, `--calibrate-prompts --nonce-seed abba-v1`, `temperature=0.0`.
 
 ### Bracket 1: `--drafter mtp` (`40b560297b` vs `6bd4e41480`)
 

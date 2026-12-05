@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`system-a`) — Carbon #2 WHILE loop + DDTree port `60b5cf6c73` Tier-0/1/2 gate, 2026-12-04
+# RTX 5090 32 GB (`RTX 5090 box`) — Carbon #2 WHILE loop + DDTree port `60b5cf6c73` Tier-0/1/2 gate, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -15,14 +15,14 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - Card: RTX 5090 32 GB, stock clocks, `--kv int8`, `--ple-io direct` unless the arm names another mode, 10,240 resident experts, `--max-running 8`, `--spec 8`, `--answer-room 0 --prompt-cache 0`, `--dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`, every arm with `--exp df2_solo_policy=0`. Peak VRAM 21,276–21,548 MiB across all arms.
 - Throughput: `bench_exact.py`, exact 8192 prompt tokens, code / prose / structured, c=1, 4, 8, 3 reps, 400 tokens, one warmed server session per arm. c=1 is the mean of per-workload median stream tok/s; c=4 and c=8 are the mean of per-workload median aggregate tok/s. Same prompt texts and harness as Item #4 (`rtx5090-rebase1263-rowcost-20261204`).
 - Parity: 4 solo `GEN` + 4 held `BGEN` prompts × 128 greedy token IDs (1024 IDs) per configuration, one cold engine session per kind, compared with the cached `af7153c7` spec-0 oracle from Item #4 (`parity_i8.py`, `cmp_i8.py`). Every arm's parity cells ran before its timing.
-- Controls: the champion binary `40b560297b` (sha256 `71268e7c…`, already on `system-a`) was timed in the same session, three times at `df2_max_t=8` (start, middle, end) and twice at `df2_max_t=40`. The three t=8 controls span 0.7% at c=1, 0.8% at c=4 and 0.4% at c=8; the two t=40 controls differ by 0.4% / 1.0% / 1.1%. Differences below about 1% are noise.
+- Controls: the champion binary `40b560297b` (sha256 `71268e7c…`, already on `RTX 5090 box`) was timed in the same session, three times at `df2_max_t=8` (start, middle, end) and twice at `df2_max_t=40`. The three t=8 controls span 0.7% at c=1, 0.8% at c=4 and 0.4% at c=8; the two t=40 controls differ by 0.4% / 1.0% / 1.1%. Differences below about 1% are noise.
 - `--deterministic-parity` was **not** passed. The flag restricts the engine to one request with a fixed draft width, so it cannot serve the held-batch cells or c=4/c=8, and the cached oracle and the Item #4 champion numbers were taken without it.
 - `fast_gate.py` Tier-1 and Tier-2 (`--parity-first`, 2% regression limit, thresholds = same-session champion mean) were run over the same cells and receipts for Arms A, B and D (`gates/*.tier{1,2}.json`). All return PASS; Tier-2 PASS means "parity holds and not more than 2% slower", it does not mean faster.
 
 ## Tier-0 (hub, 0 s GPU)
 
 - Ancestry: `60b5cf6c73` is one commit on top of `40b560297b`; `a4325592` is not an ancestor.
-- Built on `omarchy-itxed`, pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, 12 GiB), in the `debian:13` container (gcc 14.2, CUDA 13.3.73, ccache on, own build directory): `basalt`, `native_grouped_parity`, `q80_vhead_parity`. 7 min 48 s. No build ran on `nas` or `system-a`.
+- Built on `RTX PRO 4500 box`, pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, 12 GiB), in the `debian:13` container (gcc 14.2, CUDA 13.3.73, ccache on, own build directory): `basalt`, `native_grouped_parity`, `q80_vhead_parity`. 7 min 48 s. No build ran on `CPU host` or `RTX 5090 box`.
 - `compile_stage.py check-ptxas` on the whole build: max shared memory **48,128 B** (limit 101,376 B). The strict 0-spill / 0-stack rule fails with **818 violations, the same count as the parent** (`tier0/ptxas-summary.jsonl`). The queue card's "36 kernel entries, 0 B stack, 0 B spills, max 8192 B" does not describe the whole binary.
 - Differential against the parent build (`tier0/t0diff-c2wd-vs-rebase1263.json`, 115 objects): **11 new kernels, none with a stack frame or spill; no existing kernel is worse.** `differential_passed: true`.
 - Kernel tests on the 5090: `q80_vhead_parity` OK. `native_grouped_parity` exits 2 at `Q8_0/IQ4_XS plan: 7 entries > cap 4`; the parent's own build of the test exits the same way at the same line (`gates/parent-40b56.native_grouped_parity.log`), and the commit does not touch the test or `src/kernels`. Every case printed before the exit is bitwise equal. Inherited, not caused by this commit.
@@ -110,7 +110,7 @@ So the off-by-one explains the abort, but with it removed the tree path still pr
 | Build | Commit | Binary SHA-256 |
 |---|---|---|
 | candidate `c2wd` (hub deb13 build) | `60b5cf6c73c79376f404d514e1f64e85408dc11c` | `d44aac04e89dfbf7ce2337c19b3011569208dc757204ebe627b7d68a049d105c` |
-| champion (already on `system-a`) | `40b560297b5a9730c86497d266a8801aacdb2d17` | `71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85` |
+| champion (already on `RTX 5090 box`) | `40b560297b5a9730c86497d266a8801aacdb2d17` | `71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85` |
 | DDTree diagnostic `c2wd-treefix` | `60b5cf6c73` + `treefix-diag.patch` | `5d71c5c4e47b50a4845ea97200667efdc80eccffe0e1a8c6bea3abde6114c7e7` |
 
 The queue card lists artifact `343f4f59…` for the candidate; that is another host's build. The binary measured here is the hub container build above.

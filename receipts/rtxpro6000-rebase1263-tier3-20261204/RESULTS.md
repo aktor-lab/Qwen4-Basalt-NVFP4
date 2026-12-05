@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`thinkstation`) — Phase 1 (`--kv int8 + df2_solo_policy=0`) & Phase 2 (`#1263` Rebase `40b560297b` Tier-3 ABBA), 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — Phase 1 (`--kv int8 + df2_solo_policy=0`) & Phase 2 (`#1263` Rebase `40b560297b` Tier-3 ABBA), 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -44,9 +44,9 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 ## Artifacts & Provenance
 
-- Hardware: `thinkstation` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`
-- Binaries (native `thinkstation` builds, gcc 15.2.0 + CUDA 13.1.115):
+- Hardware: `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`
+- Binaries (native `RTX PRO 6000 box` builds, gcc 15.2.0 + CUDA 13.1.115):
   - `4849207c8c87c6ea02cdc9becf9b659561848569`: sha256 `c7b85583a3128128969aeec9b222fa2599f533dcc484db9831c1fd22caa08aae`
   - `40b560297b5a9730c86497d266a8801aacdb2d17`: sha256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`
   - `af7153c7a74427d1bcf4e1987166cdaafa551a76`: sha256 `28390ebf66c49eefb7c48cf793abe362e797c6f1e9b1eeffcea7d6da34924fc1`
-- Receipts: `phase1/` and `phase2/` in this directory; full server/wire logs on `thinkstation:/scratch/work/item13-pro6000-rebase1263/`.
+- Receipts: `phase1/` and `phase2/` in this directory; full server/wire logs on `rtxpro6000:/scratch/work/item13-pro6000-rebase1263/`.

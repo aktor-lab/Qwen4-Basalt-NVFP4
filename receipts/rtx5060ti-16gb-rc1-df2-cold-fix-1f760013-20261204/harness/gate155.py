@@ -1,4 +1,4 @@
-"""Item #155 Tier-1 Exact Parity Gate on brain:0 (S128, CPU-tier misses, candidate 1f760013).
+"""Item #155 Tier-1 Exact Parity Gate on RTX 5060 Ti box (S128, CPU-tier misses, candidate 1f760013).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
 Usage:
@@ -7,9 +7,9 @@ Usage:
 """
 import json, os, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("/home/lasse/runs/item155-df2-cold-fix")
+ROOT = pathlib.Path("<work>/runs/item155-df2-cold-fix")
 LOGS = ROOT / "logs"
-REF_IDS_PATH = pathlib.Path("/home/lasse/runs/item106-rc1-unified-4e74c440/logs/all-ids.jsonl")
+REF_IDS_PATH = pathlib.Path("<work>/runs/item106-rc1-unified-4e74c440/logs/all-ids.jsonl")
 ENGINE = os.environ.get(
     "ENGINE",
     "/cas/7fa04e21851494c74280feb1d2c9d3b1030fdef40c055a0c158c831cbc91fddf/basalt",
@@ -45,7 +45,7 @@ def run_arm_b() -> dict:
     jp = LOGS / f"{tag}.json"
     rc = 0
     if not (jp.exists() and jp.read_text().strip()):
-        rc = subprocess.run(["./run-item155.sh", "armB155.py", tag], cwd=ROOT, stdout=sys.stderr).returncode
+        rc = subprocess.run(["./run-b9436f.sh", "armB155.py", tag], cwd=ROOT, stdout=sys.stderr).returncode
     d = json.loads(jp.read_text()) if jp.exists() and jp.read_text().strip() else {}
     ok = rc == 0 and bool(d.get("all_bitwise_equal"))
     log_err(f"{'OK' if ok else 'FAIL':4s} {tag:34s} rc={rc} eq={d.get('checks_equal')} widths={d.get('widths')}")
@@ -63,7 +63,7 @@ def run_identity(mode: str, sname: str, plan: str, rep: str) -> dict:
     rc = 0
     if not (jp.exists() and jp.read_text().strip()):
         rc = subprocess.run(
-            ["./run-item155.sh", "identity.py", tag, ENGINE, SLOTS, spec, drafter, mode, str(det), exp],
+            ["./run-b9436f.sh", "identity.py", tag, ENGINE, SLOTS, spec, drafter, mode, str(det), exp],
             cwd=ROOT,
             stdout=sys.stderr,
         ).returncode

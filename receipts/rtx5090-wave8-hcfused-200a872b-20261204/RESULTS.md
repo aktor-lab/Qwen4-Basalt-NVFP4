@@ -11,9 +11,9 @@ Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 | Candidate | `lane1/dflash2-wave8-hcfused-a3b` at `200a872b5d77788e0c572282785b3673910e8c68` |
 | Direct parent | `aa57fa5036611b13edc4e8779e77af8eaabcc7a8` |
 
-The candidate instantiates the persistent TMA and `mma.f16` HC fused kernel for the Qwen4-35B-A3B shape. This trial was assigned to `system-a` (RTX 5090 32 GB, `sm_120`) under lease epoch 28. GPU preflight read a 450 W power limit.
+The candidate instantiates the persistent TMA and `mma.f16` HC fused kernel for the Qwen4-35B-A3B shape. This trial was assigned to `RTX 5090 box` (RTX 5090 32 GB, `sm_120`) under lease epoch 28. GPU preflight read a 450 W power limit.
 
-The ThinkStation CPU build used CUDA 13.0.88, `sm_120a`, `BASALT_MODELS=qwen4exp`, a four-job build, and the shared `/scratch/ccache`. The two exact revisions were absent from the valid CAS entries at intake. The source bundle verified the direct-parent relation.
+The RTX PRO 6000 box CPU build used CUDA 13.0.88, `sm_120a`, `BASALT_MODELS=qwen4exp`, a four-job build, and the shared `/scratch/ccache`. The two exact revisions were absent from the valid CAS entries at intake. The source bundle verified the direct-parent relation.
 
 ## Tier-0 compiler results
 
@@ -26,7 +26,7 @@ The full-build snapshot produced 262 violation messages. The `native_q6_k_staged
 
 The isolated HC object compiled successfully. The kernel requests 100,352 B of dynamic shared memory. Adding the translation unit's maximum 512 B static allocation gives a conservative upper bound of **100,864 B**, below the 101,376 B ceiling. The 102 resource rows include both function-property and register-use lines. The maximum register count was 252.
 
-| Evidence on ThinkStation under `/scratch/work/item85-hcfused/` | SHA-256 |
+| Evidence on RTX PRO 6000 box under `/scratch/work/item85-hcfused/` | SHA-256 |
 |---|---|
 | `candidate-basalt.early.ptxas.log` | `af736880b65ef28cd5aa1084f2174d67128cadd1d992512aa2ad14ea8f5eacad` |
 | `candidate-hc-only.log` | `f0a592cbfd495e1039efd40bd40dcd8544d94ba1d87d007ea541c962fb19299c` |

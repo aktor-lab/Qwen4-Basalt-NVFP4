@@ -2,7 +2,7 @@
 
 Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`) are equal collaborators.
 
-Workstation: `omarchy-itxed`, NVIDIA RTX PRO 4500 Blackwell (32 GB GDDR7, `sm_120`, 82 SMs, 896 GB/s spec / 745.3 GB/s measured). All GPU trials ran under `experiment_guard.py --timeout 420` background admission, `<= 27 GiB` (`27,648 MiB`) board VRAM cap, `--ple-io direct`, `--kv int8`, `10,240/10,240` resident experts (unless explicitly testing 128-slot offload), quiet CPU before timed runs, and stock automatic P0/P1 clocks.
+Workstation: `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell (32 GB GDDR7, `sm_120`, 82 SMs, 896 GB/s spec / 745.3 GB/s measured). All GPU trials ran under `experiment_guard.py --timeout 420` background admission, `<= 27 GiB` (`27,648 MiB`) board VRAM cap, `--ple-io direct`, `--kv int8`, `10,240/10,240` resident experts (unless explicitly testing 128-slot offload), quiet CPU before timed runs, and stock automatic P0/P1 clocks.
 
 All candidate speed results below are diagnostic until the candidate passes the pinned greedy identity gate.
 

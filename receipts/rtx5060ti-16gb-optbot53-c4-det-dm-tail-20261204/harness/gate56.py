@@ -1,4 +1,4 @@
-"""Item #56 optbot53 Arms B/C: Tier-1 greedy parity on brain:0 (16 GB, CPU-tier misses), candidate 9876d94a.
+"""Item #56 optbot53 Arms B/C: Tier-1 greedy parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 9876d94a.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: gate56.py PHASE SLOTS   PHASE in batchAA | solo | batchspec
   batchAA  : c=4 real BGEN --spec 0, 2 launches host_moe_plan=1 + 2 launches host_moe_plan=0 -> H A/A, D A/A, D vs H (512 each)
@@ -7,7 +7,7 @@ usage: gate56.py PHASE SLOTS   PHASE in batchAA | solo | batchspec
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path('/home/lasse/runs/basalt-16gb-optbot53')
+ROOT = pathlib.Path('<work>/runs/basalt-16gb-optbot53')
 LOGS = ROOT / 'logs'
 ENGINE = '/cas/9faee67219811a376684c8c1377f00f1d93dd5bab74aed274601930fd3651eea/basalt'
 PHASE, SLOTS = sys.argv[1], sys.argv[2]
