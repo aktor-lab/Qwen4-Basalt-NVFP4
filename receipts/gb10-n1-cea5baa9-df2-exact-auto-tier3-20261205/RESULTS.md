@@ -1,5 +1,8 @@
 # GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for `cea5baa9` (DF2-NVFP4 `c=8` exactness fix + auto-DF2 default) vs Unified RC2 `6278d542` (internal run)
 
+> [!NOTE]
+> **Provenance note (2026-12-05, added after the run; measured data below unchanged):** the ABBA speed rows (including the 8K `c=1` DF2 `106.64` per-stream mean; per workload prose `109.56` / code `106.19` / conv `108.28` / structured `102.53`) were measured on `cea5baa9` with an unidentified `45,361,087,898 B` release-contract pack with no dflash2 section — neither the legacy `4c3f4dbf3b` (`45,373,384,493 B`) nor the bundled `85d2c8607e` — + external RadixArk drafter and expert profile `ac2ea854…`. They have **not** been re-measured on the pinned GB10 setup (legacy `4c3f4dbf3b` + `cea5baa9` + profile `2a49b086…`).
+
 **Equal collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 > Scope: **decode and concurrency only.** Prefill is not benchmarked (owner directive). Concurrency is judged on per-stream decode (`median_stream_tok_s`), E2E aggregate (`median_agg_tok_s`) and verify-window latency (`ms/win`), never on the bimodal `median_agg_decode_tok_s`. **Per-workload gating (owner directive):** `prose`, `code`, `conv` and `structured` are reported and gated separately. A workload REGRESSES if it is `< -1%` **and** separated worse (both B runs below both A runs). It is FLAGGED if it is `< -1%` without separation.

@@ -1,5 +1,8 @@
 # RTX PRO 6000 Blackwell 96 GB (`sm_120a`, 188 SMs, 600 W): Unified RC2 Champion Stack (`6278d542` vs RC1 `4e74c440`) — internal run
 
+> [!NOTE]
+> **Provenance note (2026-12-05, added after the run; measured data below unchanged):** these numbers were measured on engine `6278d542` (binary `a47d58bb…`), not on the pinned `d3ddafb4`, with the legacy `4c3f4dbf3b` pack (sha256 `1352133c…`) + external RadixArk drafter and expert profile `ac2ea854…` (`81,940 B`). They have **not** been re-measured on the pinned setup (bundled `85d2c8607e` + `d3ddafb4` + profile `2a49b086…`).
+
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > Scope note: **Decode and concurrency only** — prefill speed is excluded from measurement and reporting.

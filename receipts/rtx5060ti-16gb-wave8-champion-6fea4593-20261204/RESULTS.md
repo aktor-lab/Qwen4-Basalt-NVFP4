@@ -1,5 +1,8 @@
 # RTX 5060 Ti 16 GB (`RTX 5060 Ti box`) — Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea4593`) Screening
 
+> [!NOTE]
+> **Provenance note (2026-12-05, added after the run; measured data below unchanged):** these numbers were measured on engine `6fea4593` with the pre-#1263 pack (`45,358,979,090 B`, no dflash2 section, never hashed) + external RadixArk drafter and expert profile `qwen4exp-40x256.prof` sha256 `ac2ea854…` (`81,940 B`). They have **not** been re-measured on the setup the README recommends (official `85d2c8607e` pack + `6278d542` + pinned profile `2a49b086…`, `40,980 B`) and must not be attributed to `6278d542`. Informational, different harness: aktor-verify 0.1.5 on `85d2c8607e` + `6278d542` (`c=1`, greedy, thinking on, 8K) measured code `101.5–102.5` / prose `106.1–106.3 tok/s` decode.
+
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > [!IMPORTANT]

@@ -5,8 +5,16 @@ branch = "qwen4-nvfp4-opt-candidates"
 revision = "6fea45931921c69e71ea48935dcafc3044f28420"
 upstream = "https://github.com/jesdga95/basalt main (9de6226b) — includes the upstream 16 GB partial-residency stride fix"
 status = "verified-8k"
+# Provenance: the mean_decode_tps / mean_e2e_tps values below were measured on engine 6fea4593 with the earlier
+# pre-bundled pack (45,358,979,090 B, no dflash2 section, never hashed) + external RadixArk drafter and expert profile
+# qwen4exp-40x256.prof sha256 ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b (81,940 B), NOT the
+# profile_sha256 listed here. They have not yet been re-measured on the official 85d2c8607e pack + 6278d542 + pinned
+# profile 2a49b086 (40,980 B). Informational, different harness: aktor-verify 0.1.5 on 85d2c8607e + 6278d542
+# (c=1, greedy, thinking on, 8K) measured code 101.5-102.5 / prose 106.1-106.3 tok/s decode.
 expert_profile = "profiles/qwen4exp-40x256.prof"
 profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+measured_profile_sha256 = "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b"
+measured_pack = "pre-bundled pack, 45,358,979,090 B, no dflash2 section, not hashed"
 dflash2_model_sha256 = "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
 measured_power_limit_w = 180
 exp = "df2_max_t=8,a3b_down_stream_min=65"
@@ -19,6 +27,7 @@ long_context_note = "For 32K-128K use the MTP recipe (configs/rtx5060ti-16gb.tom
 input_tokens = 8192
 streams = 1
 expert_slots = 6300
+# per workload (code / structured / prose): 106.91 / 152.49 / 123.56
 mean_decode_tps = 127.65
 mean_e2e_tps = 73.86
 engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "1", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6300", "--pool-workers", "8", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prefill-cpu-share", "0", "--suffix-draft", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "a3b_down_stream_min=65,df2_max_t=8"]
@@ -27,6 +36,7 @@ engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt",
 input_tokens = 8192
 streams = 4
 expert_slots = 6200
+# per workload (code / structured / prose): 153.38 / 199.93 / 190.98
 mean_decode_tps = 181.43
 mean_e2e_tps = 100.37
 engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt", "--spec", "8", "--kv", "int8", "--max-running", "4", "--max-context", "8704", "--ple-io", "direct", "--ram-reserve-mib", "6144", "--prompt-cache", "0", "--mmap-experts", "--kv-resident", "0", "--vram-reserve-mib", "1024", "--checkpoint-pool-mib", "0", "--expert-cache", "6200", "--pool-workers", "8", "--adapt-swaps", "0", "--peer-adapt-swaps", "0", "--prefill-cpu-share", "0", "--suffix-draft", "0", "--expert-profile", "profiles/qwen4exp-40x256.prof", "--dflash2", "dflash2", "--exp", "a3b_down_stream_min=65,df2_max_t=8"]
@@ -35,6 +45,7 @@ engine_args = ["--serve", "--gpu", "0", "--model", "Qwen4-35B-A3B-NVFP4.basalt",
 input_tokens = 8192
 streams = 8
 expert_slots = 5600
+# per workload (code / structured / prose): 175.80 / 242.54 / 238.12
 mean_decode_tps = 218.82
 mean_e2e_tps = 109.79
 note = "At c=8 == df2_max_t=8 DFlash2 offers 0 drafts while all 8 streams are active"
