@@ -139,13 +139,24 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
         r6000_headline = f"{_max_num(r6000['c8_8k_agg_tok_s']):.1f} tok/s"
         r6000_subline = "PRO 6000 · c=8 agg"
 
-    r5060_peak = _max_num(r5060["c1_8k_mtp_tok_s"])
-    r5060_vram = float(r5060["peak_vram_gib"])
-    card2 = StatCard(
-        key="rtx5060ti_16gb",
-        headline="16 GB · 128K",
-        subline=f"{r5060_peak:.1f} tok/s · <={r5060_vram:.1f} GB",
-    )
+    # 16 GB card: per-workload c=1 8K DFlash2 decode (prose / code) from the shipped-setup
+    # receipt, never a composite. Falls back to the legacy MTP peak if the pin has no
+    # per-workload field.
+    r5060_wl = r5060.get("c1_8k_dflash2_decode_by_workload_tok_s")
+    if r5060_wl:
+        card2 = StatCard(
+            key="rtx5060ti_16gb",
+            headline=f"{float(r5060_wl['prose']):.1f} / {float(r5060_wl['code']):.1f}",
+            subline="16 GB · prose / code tok/s",
+        )
+    else:
+        r5060_peak = _max_num(r5060["c1_8k_mtp_tok_s"])
+        r5060_vram = float(r5060["peak_vram_gib"])
+        card2 = StatCard(
+            key="rtx5060ti_16gb",
+            headline="16 GB · 128K",
+            subline=f"{r5060_peak:.1f} tok/s · <={r5060_vram:.1f} GB",
+        )
 
     spark_solo = float(rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"])
     spark_128k = rspark.get("c1_128k_dflash2_tok_s")

@@ -1,0 +1,3623 @@
+{
+ "authors": [
+  "Lasse (Maxrio9)",
+  "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+ ],
+ "item": 337,
+ "launches": {
+  "abba-c1-A0": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.83784354198724,
+   "wall_s": 57.49,
+   "drafts_accepted": 1634,
+   "drafts_offered": 2402,
+   "acceptance": 0.6802664446294754,
+   "vram_free_loaded": [
+    "1808"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "1",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6300",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.6154305412702494,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1917.5,
+   "min_free_mib": 1681,
+   "peak_used_mib": 14170,
+   "max_power_w": 137.47,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c1-A3": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 5.0311027290299535,
+   "wall_s": 59.36,
+   "drafts_accepted": 1638,
+   "drafts_offered": 2440,
+   "acceptance": 0.671311475409836,
+   "vram_free_loaded": [
+    "1808"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "1",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6300",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.615423412799592,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1918.5,
+   "min_free_mib": 1677,
+   "peak_used_mib": 14174,
+   "max_power_w": 140.7,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c1-B1": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.90959324198775,
+   "wall_s": 51.6,
+   "drafts_accepted": 1721,
+   "drafts_offered": 2408,
+   "acceptance": 0.7147009966777409,
+   "vram_free_loaded": [
+    "1808"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "1",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6300",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/ac2ea854.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.7595229484481851,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1764.5,
+   "min_free_mib": 1679,
+   "peak_used_mib": 14172,
+   "max_power_w": 147.48,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c1-B2": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 7.654183143051341,
+   "wall_s": 52.09,
+   "drafts_accepted": 1731,
+   "drafts_offered": 2494,
+   "acceptance": 0.694065757818765,
+   "vram_free_loaded": [
+    "1808"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "1",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6300",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/ac2ea854.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.760900806451613,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1774.0,
+   "min_free_mib": 1679,
+   "peak_used_mib": 14172,
+   "max_power_w": 147.87,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c4-A0": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.878467359114438,
+   "wall_s": 168.76,
+   "drafts_accepted": 5023,
+   "drafts_offered": 7514,
+   "acceptance": 0.6684854937450093,
+   "vram_free_loaded": [
+    "1878"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.95 rows each: window 37.08 ms (commit 0.04, draft 0.03), between windows 44.23 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.40 slots, 6.06 tokens kept, 4.55 drafts offered, 2.66 accepted",
+    "basalt batch: 256 windows, 7.89 rows each: window 36.59 ms (commit 0.04, draft 0.04), between windows 68.23 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.64 slots, 6.37 tokens kept, 4.25 drafts offered, 2.73 accepted",
+    "basalt batch: 256 windows, 7.94 rows each: window 36.21 ms (commit 0.04, draft 0.05), between windows 69.08 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.91 slots, 6.73 tokens kept, 4.02 drafts offered, 2.82 accepted",
+    "basalt batch: 256 windows, 7.98 rows each: window 36.87 ms (commit 0.04, draft 0.04), between windows 34.78 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.97 slots, 6.70 tokens kept, 4.00 drafts offered, 2.73 accepted",
+    "basalt batch: 256 windows, 7.90 rows each: window 35.75 ms (commit 0.05, draft 0.05), between windows 56.08 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.84 slots, 6.55 tokens kept, 4.07 drafts offered, 2.72 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "4",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6200",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.6058468367462063,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1930.0,
+   "min_free_mib": 1205,
+   "peak_used_mib": 14646,
+   "max_power_w": 140.01,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c4-A3": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.937392919091508,
+   "wall_s": 169.12,
+   "drafts_accepted": 5022,
+   "drafts_offered": 7436,
+   "acceptance": 0.6753630984400215,
+   "vram_free_loaded": [
+    "1878"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.95 rows each: window 37.11 ms (commit 0.04, draft 0.03), between windows 43.55 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.40 slots, 6.06 tokens kept, 4.55 drafts offered, 2.66 accepted",
+    "basalt batch: 256 windows, 7.89 rows each: window 36.67 ms (commit 0.05, draft 0.04), between windows 66.86 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.64 slots, 6.37 tokens kept, 4.25 drafts offered, 2.73 accepted",
+    "basalt batch: 256 windows, 7.94 rows each: window 36.26 ms (commit 0.04, draft 0.05), between windows 68.09 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.91 slots, 6.73 tokens kept, 4.02 drafts offered, 2.82 accepted",
+    "basalt batch: 256 windows, 7.98 rows each: window 36.91 ms (commit 0.04, draft 0.04), between windows 34.96 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.97 slots, 6.70 tokens kept, 4.00 drafts offered, 2.73 accepted",
+    "basalt batch: 256 windows, 7.90 rows each: window 35.67 ms (commit 0.05, draft 0.05), between windows 55.98 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.84 slots, 6.55 tokens kept, 4.07 drafts offered, 2.72 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "4",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6200",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.6058491507550936,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1930.0,
+   "min_free_mib": 1205,
+   "peak_used_mib": 14646,
+   "max_power_w": 140.59,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c4-B1": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.83367883390747,
+   "wall_s": 144.95,
+   "drafts_accepted": 5033,
+   "drafts_offered": 7398,
+   "acceptance": 0.6803190051365234,
+   "vram_free_loaded": [
+    "1878"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.85 rows each: window 24.19 ms (commit 0.05, draft 0.04), between windows 32.17 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.43 slots, 5.98 tokens kept, 4.42 drafts offered, 2.55 accepted",
+    "basalt batch: 256 windows, 7.91 rows each: window 26.44 ms (commit 0.05, draft 0.05), between windows 82.77 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.50 slots, 6.27 tokens kept, 4.42 drafts offered, 2.78 accepted",
+    "basalt batch: 256 windows, 7.92 rows each: window 32.13 ms (commit 0.05, draft 0.07), between windows 60.32 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.88 slots, 6.62 tokens kept, 4.04 drafts offered, 2.74 accepted",
+    "basalt batch: 256 windows, 7.93 rows each: window 28.39 ms (commit 0.04, draft 0.04), between windows 23.83 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.93 slots, 6.68 tokens kept, 4.01 drafts offered, 2.75 accepted",
+    "basalt batch: 256 windows, 7.94 rows each: window 23.46 ms (commit 0.04, draft 0.05), between windows 58.83 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.96 slots, 6.72 tokens kept, 3.98 drafts offered, 2.76 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "4",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6200",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/ac2ea854.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.7544733579432108,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1785.0,
+   "min_free_mib": 1215,
+   "peak_used_mib": 14636,
+   "max_power_w": 149.19,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c4-B2": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.780183408176526,
+   "wall_s": 144.67,
+   "drafts_accepted": 5032,
+   "drafts_offered": 7392,
+   "acceptance": 0.6807359307359307,
+   "vram_free_loaded": [
+    "1878"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.85 rows each: window 24.10 ms (commit 0.05, draft 0.04), between windows 32.20 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.43 slots, 5.98 tokens kept, 4.42 drafts offered, 2.55 accepted",
+    "basalt batch: 256 windows, 7.91 rows each: window 26.42 ms (commit 0.05, draft 0.05), between windows 83.15 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.50 slots, 6.27 tokens kept, 4.42 drafts offered, 2.78 accepted",
+    "basalt batch: 256 windows, 7.92 rows each: window 32.04 ms (commit 0.05, draft 0.07), between windows 60.08 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.88 slots, 6.62 tokens kept, 4.04 drafts offered, 2.74 accepted",
+    "basalt batch: 256 windows, 7.93 rows each: window 28.39 ms (commit 0.04, draft 0.04), between windows 23.81 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.93 slots, 6.68 tokens kept, 4.01 drafts offered, 2.75 accepted",
+    "basalt batch: 256 windows, 7.94 rows each: window 23.50 ms (commit 0.04, draft 0.05), between windows 58.85 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.96 slots, 6.72 tokens kept, 3.98 drafts offered, 2.76 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "4",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6200",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/ac2ea854.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.7544646269950775,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1782.0,
+   "min_free_mib": 1215,
+   "peak_used_mib": 14636,
+   "max_power_w": 149.2,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c8-A0": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.66259828209877,
+   "wall_s": 311.89,
+   "drafts_accepted": 1152,
+   "drafts_offered": 1667,
+   "acceptance": 0.6910617876424715,
+   "vram_free_loaded": [
+    "2780"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.98 rows each: window 40.08 ms (commit 0.11, draft 0.04), between windows 62.74 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.46 slots, 7.48 tokens kept, 1.52 drafts offered, 1.02 accepted",
+    "basalt batch: 256 windows, 7.96 rows each: window 40.09 ms (commit 0.12, draft 0.06), between windows 62.59 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.85 slots, 7.52 tokens kept, 1.12 drafts offered, 0.67 accepted",
+    "basalt batch: 256 windows, 7.95 rows each: window 40.30 ms (commit 0.12, draft 0.04), between windows 62.84 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.36 slots, 7.41 tokens kept, 1.59 drafts offered, 1.05 accepted",
+    "basalt batch: 256 windows, 7.97 rows each: window 40.77 ms (commit 0.20, draft 0.00), between windows 53.30 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.97 slots, 7.97 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: 256 windows, 7.97 rows each: window 39.19 ms (commit 0.19, draft 0.00), between windows 53.37 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.97 slots, 7.97 tokens kept, 0.00 drafts offered, 0.00 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.5466544534217014,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1950.0,
+   "min_free_mib": 1451,
+   "peak_used_mib": 14400,
+   "max_power_w": 139.91,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c8-A3": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.916338023962453,
+   "wall_s": 315.53,
+   "drafts_accepted": 1154,
+   "drafts_offered": 1680,
+   "acceptance": 0.6869047619047619,
+   "vram_free_loaded": [
+    "2780"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.98 rows each: window 43.49 ms (commit 0.10, draft 0.03), between windows 63.56 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.46 slots, 7.48 tokens kept, 1.52 drafts offered, 1.02 accepted",
+    "basalt batch: 256 windows, 7.96 rows each: window 40.31 ms (commit 0.12, draft 0.06), between windows 62.75 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.85 slots, 7.52 tokens kept, 1.12 drafts offered, 0.67 accepted",
+    "basalt batch: 256 windows, 7.95 rows each: window 40.38 ms (commit 0.13, draft 0.04), between windows 62.98 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.36 slots, 7.41 tokens kept, 1.59 drafts offered, 1.05 accepted",
+    "basalt batch: 256 windows, 7.97 rows each: window 40.86 ms (commit 0.20, draft 0.00), between windows 53.25 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.97 slots, 7.97 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: 256 windows, 7.97 rows each: window 39.25 ms (commit 0.20, draft 0.00), between windows 53.24 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.97 slots, 7.97 tokens kept, 0.00 drafts offered, 0.00 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.5466545739865635,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1949.0,
+   "min_free_mib": 1447,
+   "peak_used_mib": 14404,
+   "max_power_w": 140.21,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c8-B1": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.693322784034535,
+   "wall_s": 272.04,
+   "drafts_accepted": 1064,
+   "drafts_offered": 1621,
+   "acceptance": 0.6563849475632326,
+   "vram_free_loaded": [
+    "2780"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.92 rows each: window 26.12 ms (commit 0.12, draft 0.03), between windows 50.51 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.63 slots, 7.35 tokens kept, 1.29 drafts offered, 0.72 accepted",
+    "basalt batch: 256 windows, 7.95 rows each: window 24.50 ms (commit 0.11, draft 0.04), between windows 50.72 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.55 slots, 7.44 tokens kept, 1.40 drafts offered, 0.89 accepted",
+    "basalt batch: 256 windows, 7.98 rows each: window 27.13 ms (commit 0.09, draft 0.04), between windows 58.02 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.92 slots, 7.63 tokens kept, 1.06 drafts offered, 0.71 accepted",
+    "basalt batch: 256 windows, 7.96 rows each: window 38.03 ms (commit 0.19, draft 0.03), between windows 49.33 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.84 slots, 7.92 tokens kept, 0.12 drafts offered, 0.08 accepted",
+    "basalt batch: 256 windows, 7.97 rows each: window 49.58 ms (commit 0.20, draft 0.00), between windows 49.18 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.97 slots, 7.97 tokens kept, 0.00 drafts offered, 0.00 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/ac2ea854.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.7086140915593705,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1794.0,
+   "min_free_mib": 1449,
+   "peak_used_mib": 14402,
+   "max_power_w": 150.25,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "abba-c8-B2": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 7.529523839009926,
+   "wall_s": 269.9,
+   "drafts_accepted": 1064,
+   "drafts_offered": 1624,
+   "acceptance": 0.6551724137931034,
+   "vram_free_loaded": [
+    "2780"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.92 rows each: window 26.04 ms (commit 0.12, draft 0.03), between windows 50.44 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.63 slots, 7.35 tokens kept, 1.29 drafts offered, 0.72 accepted",
+    "basalt batch: 256 windows, 7.95 rows each: window 24.47 ms (commit 0.11, draft 0.04), between windows 50.58 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.55 slots, 7.44 tokens kept, 1.40 drafts offered, 0.89 accepted",
+    "basalt batch: 256 windows, 7.98 rows each: window 27.22 ms (commit 0.09, draft 0.05), between windows 58.09 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.92 slots, 7.63 tokens kept, 1.06 drafts offered, 0.71 accepted",
+    "basalt batch: 256 windows, 7.96 rows each: window 37.96 ms (commit 0.19, draft 0.03), between windows 49.18 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.84 slots, 7.92 tokens kept, 0.12 drafts offered, 0.08 accepted",
+    "basalt batch: 256 windows, 7.97 rows each: window 35.50 ms (commit 0.19, draft 0.00), between windows 48.97 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.97 slots, 7.97 tokens kept, 0.00 drafts offered, 0.00 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/ac2ea854.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.7086175756530227,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1791.0,
+   "min_free_mib": 1447,
+   "peak_used_mib": 14404,
+   "max_power_w": 150.45,
+   "max_sm_mhz": 2737,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "bundled-c1-A": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.785054011968896,
+   "wall_s": 59.27,
+   "drafts_accepted": 1719,
+   "drafts_offered": 2455,
+   "acceptance": 0.70020366598778,
+   "vram_free_loaded": [
+    "1492"
+   ],
+   "drafter_lines": [],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "1",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6300",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.6154164511122607,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1928.0,
+   "min_free_mib": 1421,
+   "peak_used_mib": 14430,
+   "max_power_w": 139.93,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "bundled-c4-A": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.910574509995058,
+   "wall_s": 176.91,
+   "drafts_accepted": 148,
+   "drafts_offered": 208,
+   "acceptance": 0.7115384615384616,
+   "vram_free_loaded": [
+    "1600"
+   ],
+   "drafter_lines": [
+    "basalt batch: 256 windows, 3.16 rows each: window 22.97 ms (commit 0.16, draft 0.39), between windows 2.32 ms, round upkeep 0.05 ms",
+    "basalt batch: per window: 3.07 slots, 3.13 tokens kept, 0.09 drafts offered, 0.06 accepted",
+    "basalt batch: round groups: 1 groups x235, 2 groups x11, 3 groups x2, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.12 0.10 0.07 0.00] [1: 0.19 0.17 0.00 0.00]; tokens a ms by slot class with drafts and without: [0: 0.108 0.117]; with every ready slot and with one in turn: [0: 0.117 0.087]",
+    "basalt batch: 256 windows, 3.32 rows each: window 23.10 ms (commit 0.16, draft 0.17), between windows 31.65 ms, round upkeep 0.06 ms",
+    "basalt batch: per window: 3.27 slots, 3.31 tokens kept, 0.06 drafts offered, 0.05 accepted",
+    "basalt batch: round groups: 1 groups x249, 2 groups x1, 3 groups x0, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.13 0.10 0.07 0.08] [1: 0.21 0.17 0.00 0.00]; tokens a ms by slot class with drafts and without: [0: 0.129 0.123]; with every ready slot and with one in turn: [0: 0.126 0.096]",
+    "basalt batch: 256 windows, 3.65 rows each: window 24.63 ms (commit 0.16, draft 0.52), between windows 31.68 ms, round upkeep 0.09 ms",
+    "basalt batch: per window: 3.52 slots, 3.61 tokens kept, 0.13 drafts offered, 0.09 accepted",
+    "basalt batch: round groups: 1 groups x253, 2 groups x1, 3 groups x1, 4 groups x1; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.13 0.10 0.07 0.08] [1: 0.21 0.17 0.14 0.12]; tokens a ms by slot class with drafts and without: [0: 0.119 0.120]; with every ready slot and with one in turn: [0: 0.119 0.096]",
+    "basalt batch: 256 windows, 3.97 rows each: window 25.12 ms (commit 0.17, draft 0.68), between windows 31.86 ms, round upkeep 0.07 ms",
+    "basalt batch: per window: 3.82 slots, 3.94 tokens kept, 0.15 drafts offered, 0.12 accepted",
+    "basalt batch: round groups: 1 groups x250, 2 groups x1, 3 groups x0, 4 groups x1; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.16 0.10 0.07 0.08] [1: 0.21 0.17 0.14 0.13]; tokens a ms by slot class with drafts and without: [0: 0.127 0.161]; with every ready slot and with one in turn: [0: 0.161 0.116]"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "4",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6200",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.5984072275063703,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1929.5,
+   "min_free_mib": 1125,
+   "peak_used_mib": 14726,
+   "max_power_w": 141.59,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "bundled-c8-A": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.79182601487264,
+   "wall_s": 312.91,
+   "drafts_accepted": 53,
+   "drafts_offered": 76,
+   "acceptance": 0.6973684210526315,
+   "vram_free_loaded": [
+    "2534"
+   ],
+   "drafter_lines": [
+    "basalt batch: 256 windows, 6.30 rows each: window 35.89 ms (commit 0.18, draft 0.51), between windows 2.20 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.28 slots, 6.29 tokens kept, 0.03 drafts offered, 0.02 accepted",
+    "basalt batch: round groups: 1 groups x239, 2 groups x5, 3 groups x2, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [1: 0.16 0.13 0.10 0.11]; tokens a ms by slot class with drafts and without: [1: 0.144 0.161]; with every ready slot and with one in turn: [1: 0.161 0.087]",
+    "basalt batch: 256 windows, 6.96 rows each: window 37.41 ms (commit 0.22, draft 0.37), between windows 54.61 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.95 slots, 6.96 tokens kept, 0.01 drafts offered, 0.01 accepted",
+    "basalt batch: round groups: 1 groups x251, 2 groups x1, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.14 0.00 0.00 0.00] [1: 0.17 0.14 0.10 0.11]; tokens a ms by slot class with drafts and without: [1: 0.137 0.167]; with every ready slot and with one in turn: [1: 0.167 0.089]",
+    "basalt batch: 256 windows, 6.31 rows each: window 35.23 ms (commit 0.19, draft 0.00), between windows 53.39 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.31 slots, 6.31 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x255, 2 groups x1, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.14 0.00 0.00 0.00] [1: 0.15 0.13 0.10 0.11]; tokens a ms by slot class with drafts and without: [1: 0.137 0.152]; with every ready slot and with one in turn: [1: 0.152 0.089]",
+    "basalt batch: 256 windows, 7.75 rows each: window 41.40 ms (commit 0.21, draft 0.00), between windows 54.27 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.75 slots, 7.75 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x252, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.14 0.00 0.00 0.00] [1: 0.21 0.13 0.10 0.11]; tokens a ms by slot class with drafts and without: [1: 0.154 0.204]; with every ready slot and with one in turn: [1: 0.204 0.120]"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.5466530474757415,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1947.0,
+   "min_free_mib": 1217,
+   "peak_used_mib": 14634,
+   "max_power_w": 140.86,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "gate-det1-df2": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.926075122086331,
+   "wall_s": 69.8,
+   "drafts_accepted": 1200,
+   "drafts_offered": 3588,
+   "acceptance": 0.33444816053511706,
+   "vram_free_loaded": [
+    "1612"
+   ],
+   "drafter_lines": [
+    "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+    "basalt generate: drafter: DFlash 2 head + scratch ready (total 718.68 MiB)",
+    "basalt batch: 256 windows, 7.94 rows each: window 41.52 ms (commit 0.10, draft 0.03), between windows 55.00 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 5.57 slots, 7.27 tokens kept, 2.37 drafts offered, 1.70 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "8",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--dflash2",
+    "/dflash2",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8",
+    "--deterministic-parity"
+   ],
+   "decode_hit_rate": 0.5466092609489052,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1942.0,
+   "min_free_mib": 1509,
+   "peak_used_mib": 14342,
+   "max_power_w": 138.1,
+   "max_sm_mhz": 2760,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "gate-det1-spec0": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 3.9104747290257365,
+   "wall_s": 66.36,
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "acceptance": null,
+   "vram_free_loaded": [
+    "2602"
+   ],
+   "drafter_lines": [
+    "basalt batch: 257 windows, 3.98 rows each: window 28.69 ms (commit 0.13, draft 0.00), between windows 52.85 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.98 slots, 3.98 tokens kept, 0.00 drafts offered, 0.00 accepted"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "0",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8",
+    "--deterministic-parity"
+   ],
+   "decode_hit_rate": 0.5466072549429857,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1937.5,
+   "min_free_mib": 2561,
+   "peak_used_mib": 13290,
+   "max_power_w": 138.08,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "spec0-c1-A": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 6.830811087973416,
+   "wall_s": 68.72,
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "acceptance": null,
+   "vram_free_loaded": [
+    "2638"
+   ],
+   "drafter_lines": [],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "0",
+    "--kv",
+    "int8",
+    "--max-running",
+    "1",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6300",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.6154125724871135,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1893.5,
+   "min_free_mib": 2581,
+   "peak_used_mib": 13270,
+   "max_power_w": 141.09,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "spec0-c4-A": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.197649281006306,
+   "wall_s": 173.89,
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "acceptance": null,
+   "vram_free_loaded": [
+    "2790"
+   ],
+   "drafter_lines": [
+    "basalt batch: 256 windows, 3.09 rows each: window 22.48 ms (commit 0.09, draft 0.00), between windows 1.10 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.09 slots, 3.09 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x236, 2 groups x10, 3 groups x2, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.14 0.10 0.07 0.00]; tokens a ms by slot class with drafts and without: [0: 0.129 0.139]; with every ready slot and with one in turn: [0: 0.139 0.082]",
+    "basalt batch: 256 windows, 3.25 rows each: window 22.56 ms (commit 0.10, draft 0.00), between windows 23.22 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.25 slots, 3.25 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x249, 2 groups x1, 3 groups x0, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.13 0.10 0.07 0.08]; tokens a ms by slot class with drafts and without: [0: 0.128 0.134]; with every ready slot and with one in turn: [0: 0.134 0.084]",
+    "basalt batch: 256 windows, 3.53 rows each: window 23.79 ms (commit 0.11, draft 0.00), between windows 22.58 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.53 slots, 3.53 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x255, 2 groups x1, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.14 0.10 0.07 0.08]; tokens a ms by slot class with drafts and without: [0: 0.138 0.119]; with every ready slot and with one in turn: [0: 0.138 0.084]",
+    "basalt batch: 256 windows, 3.89 rows each: window 25.14 ms (commit 0.13, draft 0.00), between windows 23.08 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 3.89 slots, 3.89 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x252, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.16 0.10 0.07 0.08]; tokens a ms by slot class with drafts and without: [0: 0.157 0.131]; with every ready slot and with one in turn: [0: 0.157 0.084]"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "0",
+    "--kv",
+    "int8",
+    "--max-running",
+    "4",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "6200",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.6057787359858572,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1922.0,
+   "min_free_mib": 2193,
+   "peak_used_mib": 13658,
+   "max_power_w": 141.26,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  },
+  "spec0-c8-A": {
+   "ok": true,
+   "error": null,
+   "crash": [],
+   "preempted": false,
+   "ready_s": 4.067494943039492,
+   "wall_s": 310.54,
+   "drafts_accepted": 0,
+   "drafts_offered": 0,
+   "acceptance": null,
+   "vram_free_loaded": [
+    "3770"
+   ],
+   "drafter_lines": [
+    "basalt batch: 256 windows, 6.29 rows each: window 35.57 ms (commit 0.16, draft 0.00), between windows 1.19 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.29 slots, 6.29 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x239, 2 groups x5, 3 groups x2, 4 groups x2; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [1: 0.17 0.13 0.11 0.11]; tokens a ms by slot class with drafts and without: [1: 0.172 0.159]; with every ready slot and with one in turn: [1: 0.172 0.081]",
+    "basalt batch: 256 windows, 6.98 rows each: window 37.58 ms (commit 0.18, draft 0.00), between windows 53.62 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.98 slots, 6.98 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x251, 2 groups x1, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [1: 0.17 0.14 0.11 0.11]; tokens a ms by slot class with drafts and without: [1: 0.169 0.168]; with every ready slot and with one in turn: [1: 0.168 0.082]",
+    "basalt batch: 256 windows, 6.34 rows each: window 35.27 ms (commit 0.16, draft 0.00), between windows 53.13 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 6.34 slots, 6.34 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x255, 2 groups x1, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [1: 0.16 0.13 0.11 0.11]; tokens a ms by slot class with drafts and without: [1: 0.157 0.156]; with every ready slot and with one in turn: [1: 0.156 0.082]",
+    "basalt batch: 256 windows, 7.75 rows each: window 41.17 ms (commit 0.19, draft 0.00), between windows 53.74 ms, round upkeep 0.00 ms",
+    "basalt batch: per window: 7.75 slots, 7.75 tokens kept, 0.00 drafts offered, 0.00 accepted",
+    "basalt batch: round groups: 1 groups x252, 2 groups x0, 3 groups x0, 4 groups x0; rows a ms by round class (4,8,12,16,24,32,48,64) and groups: [0: 0.15 0.00 0.00 0.00] [1: 0.21 0.13 0.11 0.11]; tokens a ms by slot class with drafts and without: [1: 0.167 0.203]; with every ready slot and with one in turn: [1: 0.203 0.083]"
+   ],
+   "args": [
+    "/cas/basalt",
+    "--serve",
+    "--gpu",
+    "0",
+    "--model",
+    "/pack/Qwen4-35B-A3B-NVFP4.basalt",
+    "--spec",
+    "0",
+    "--kv",
+    "int8",
+    "--max-running",
+    "8",
+    "--max-context",
+    "8704",
+    "--ple-io",
+    "direct",
+    "--ram-reserve-mib",
+    "6144",
+    "--prompt-cache",
+    "0",
+    "--mmap-experts",
+    "--kv-resident",
+    "0",
+    "--vram-reserve-mib",
+    "1024",
+    "--checkpoint-pool-mib",
+    "0",
+    "--expert-cache",
+    "5600",
+    "--pool-workers",
+    "8",
+    "--adapt-swaps",
+    "0",
+    "--peer-adapt-swaps",
+    "0",
+    "--prefill-cpu-share",
+    "0",
+    "--suffix-draft",
+    "0",
+    "--expert-profile",
+    "/work/prof/2a49b086.prof",
+    "--exp",
+    "a3b_down_stream_min=65,df2_max_t=8"
+   ],
+   "decode_hit_rate": 0.5466586524731551,
+   "prefill_tokens_max": 8192,
+   "prefill_ms_median": 1938.0,
+   "min_free_mib": 2457,
+   "peak_used_mib": 13394,
+   "max_power_w": 140.66,
+   "max_sm_mhz": 2752,
+   "max_mem_mhz": 14001,
+   "power_limit_w": [
+    "180.00"
+   ]
+  }
+ },
+ "bench": {},
+ "abba": {
+  "c1:prose": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 105.31,
+     "B1": 119.38,
+     "B2": 134.56,
+     "A3": 104.19
+    },
+    "A_mean": 104.75,
+    "A_median": 108.16,
+    "A_sd": 5.71,
+    "B_mean": 126.97,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 21.21,
+    "ci95_pct": [
+     7.27,
+     35.16
+    ],
+    "df": 6.7
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 57.78,
+     "B1": 59.07,
+     "B2": 68.43,
+     "A3": 56.81
+    },
+    "A_mean": 57.3,
+    "A_median": 59.43,
+    "A_sd": 3.76,
+    "B_mean": 63.75,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 11.26,
+    "ci95_pct": [
+     -4.76,
+     27.29
+    ],
+    "df": 6.9
+   }
+  },
+  "c1:code": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 106.44,
+     "B1": 125.15,
+     "B2": 130.21,
+     "A3": 105.4
+    },
+    "A_mean": 105.92,
+    "A_median": 101.69,
+    "A_sd": 8.5,
+    "B_mean": 127.68,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 20.54,
+    "ci95_pct": [
+     11.71,
+     29.38
+    ],
+    "df": 8.2
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 59.21,
+     "B1": 66.91,
+     "B2": 68.31,
+     "A3": 58.52
+    },
+    "A_mean": 58.86,
+    "A_median": 57.71,
+    "A_sd": 2.77,
+    "B_mean": 67.61,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 14.85,
+    "ci95_pct": [
+     9.71,
+     19.99
+    ],
+    "df": 7.6
+   }
+  },
+  "c1:conv": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 104.02,
+     "B1": 144.63,
+     "B2": 144.21,
+     "A3": 103.65
+    },
+    "A_mean": 103.84,
+    "A_median": 105.97,
+    "A_sd": 6.1,
+    "B_mean": 144.42,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 39.08,
+    "ci95_pct": [
+     31.47,
+     46.7
+    ],
+    "df": 10.0
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 58.38,
+     "B1": 72.42,
+     "B2": 71.99,
+     "A3": 58.22
+    },
+    "A_mean": 58.3,
+    "A_median": 59.12,
+    "A_sd": 1.88,
+    "B_mean": 72.21,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 23.86,
+    "ci95_pct": [
+     19.96,
+     27.76
+    ],
+    "df": 9.8
+   }
+  },
+  "c1:structured": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 123.36,
+     "B1": 154.32,
+     "B2": 156.2,
+     "A3": 123.89
+    },
+    "A_mean": 123.62,
+    "A_median": 125.34,
+    "A_sd": 6.83,
+    "B_mean": 155.26,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 25.59,
+    "ci95_pct": [
+     9.91,
+     41.27
+    ],
+    "df": 6.4
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 64.26,
+     "B1": 74.5,
+     "B2": 74.76,
+     "A3": 64.36
+    },
+    "A_mean": 64.31,
+    "A_median": 64.92,
+    "A_sd": 1.75,
+    "B_mean": 74.63,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 16.05,
+    "ci95_pct": [
+     9.22,
+     22.89
+    ],
+    "df": 6.8
+   }
+  },
+  "c4:prose": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 154.41,
+     "B1": 228.52,
+     "B2": 229.14,
+     "A3": 154.43
+    },
+    "A_mean": 154.42,
+    "A_median": 153.1,
+    "A_sd": 2.99,
+    "B_mean": 228.83,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 48.19,
+    "ci95_pct": [
+     37.26,
+     59.11
+    ],
+    "df": 5.4
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 64.29,
+     "B1": 77.1,
+     "B2": 77.61,
+     "A3": 64.2
+    },
+    "A_mean": 64.24,
+    "A_median": 63.82,
+    "A_sd": 3.87,
+    "B_mean": 77.36,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 20.41,
+    "ci95_pct": [
+     12.3,
+     28.52
+    ],
+    "df": 10.0
+   }
+  },
+  "c4:code": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 152.7,
+     "B1": 167.74,
+     "B2": 168.07,
+     "A3": 152.63
+    },
+    "A_mean": 152.66,
+    "A_median": 152.21,
+    "A_sd": 2.25,
+    "B_mean": 167.91,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 9.99,
+    "ci95_pct": [
+     7.55,
+     12.42
+    ],
+    "df": 8.9
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 74.04,
+     "B1": 81.01,
+     "B2": 81.23,
+     "A3": 74.19
+    },
+    "A_mean": 74.12,
+    "A_median": 74.0,
+    "A_sd": 0.86,
+    "B_mean": 81.12,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 9.45,
+    "ci95_pct": [
+     7.68,
+     11.22
+    ],
+    "df": 9.3
+   }
+  },
+  "c4:conv": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 152.37,
+     "B1": 215.79,
+     "B2": 215.72,
+     "A3": 152.56
+    },
+    "A_mean": 152.47,
+    "A_median": 152.58,
+    "A_sd": 8.23,
+    "B_mean": 215.75,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 41.51,
+    "ci95_pct": [
+     35.3,
+     47.71
+    ],
+    "df": 8.9
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 71.52,
+     "B1": 91.06,
+     "B2": 91.06,
+     "A3": 71.55
+    },
+    "A_mean": 71.54,
+    "A_median": 72.98,
+    "A_sd": 3.65,
+    "B_mean": 91.06,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 27.3,
+    "ci95_pct": [
+     21.72,
+     32.87
+    ],
+    "df": 5.8
+   }
+  },
+  "c4:structured": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 166.0,
+     "B1": 214.36,
+     "B2": 211.58,
+     "A3": 165.44
+    },
+    "A_mean": 165.72,
+    "A_median": 163.89,
+    "A_sd": 6.28,
+    "B_mean": 212.97,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 28.51,
+    "ci95_pct": [
+     22.64,
+     34.38
+    ],
+    "df": 9.2
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 77.76,
+     "B1": 90.56,
+     "B2": 90.07,
+     "A3": 77.72
+    },
+    "A_mean": 77.74,
+    "A_median": 77.29,
+    "A_sd": 1.34,
+    "B_mean": 90.31,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 16.18,
+    "ci95_pct": [
+     13.81,
+     18.55
+    ],
+    "df": 9.9
+   }
+  },
+  "c8:prose": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 198.59,
+     "B1": 298.17,
+     "B2": 298.87,
+     "A3": 191.62
+    },
+    "A_mean": 195.1,
+    "A_median": 194.84,
+    "A_sd": 10.64,
+    "B_mean": 298.52,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 53.01,
+    "ci95_pct": [
+     45.06,
+     60.95
+    ],
+    "df": 9.6
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 67.21,
+     "B1": 84.69,
+     "B2": 85.27,
+     "A3": 65.73
+    },
+    "A_mean": 66.47,
+    "A_median": 65.58,
+    "A_sd": 3.1,
+    "B_mean": 84.98,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 27.84,
+    "ci95_pct": [
+     21.74,
+     33.95
+    ],
+    "df": 10.0
+   }
+  },
+  "c8:code": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 183.62,
+     "B1": 180.42,
+     "B2": 201.24,
+     "A3": 183.14
+    },
+    "A_mean": 183.38,
+    "A_median": 186.17,
+    "A_sd": 5.25,
+    "B_mean": 190.83,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 4.06,
+    "ci95_pct": [
+     -8.69,
+     16.82
+    ],
+    "df": 5.6
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 78.9,
+     "B1": 81.37,
+     "B2": 85.79,
+     "A3": 78.81
+    },
+    "A_mean": 78.86,
+    "A_median": 79.42,
+    "A_sd": 0.99,
+    "B_mean": 83.58,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 5.98,
+    "ci95_pct": [
+     -0.03,
+     12.0
+    ],
+    "df": 5.5
+   }
+  },
+  "c8:conv": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 191.05,
+     "B1": 293.0,
+     "B2": 293.37,
+     "A3": 189.56
+    },
+    "A_mean": 190.31,
+    "A_median": 187.51,
+    "A_sd": 11.18,
+    "B_mean": 293.18,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 54.06,
+    "ci95_pct": [
+     46.02,
+     62.09
+    ],
+    "df": 9.9
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 76.23,
+     "B1": 95.36,
+     "B2": 95.42,
+     "A3": 75.83
+    },
+    "A_mean": 76.03,
+    "A_median": 77.99,
+    "A_sd": 4.25,
+    "B_mean": 95.39,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 25.46,
+    "ci95_pct": [
+     18.26,
+     32.67
+    ],
+    "df": 10.0
+   }
+  },
+  "c8:structured": {
+   "decode_tps": {
+    "arm_means": {
+     "A0": 203.62,
+     "B1": 264.91,
+     "B2": 265.79,
+     "A3": 202.58
+    },
+    "A_mean": 203.1,
+    "A_median": 201.03,
+    "A_sd": 4.34,
+    "B_mean": 265.35,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 30.65,
+    "ci95_pct": [
+     25.29,
+     36.01
+    ],
+    "df": 6.8
+   },
+   "e2e_tps": {
+    "arm_means": {
+     "A0": 79.59,
+     "B1": 91.14,
+     "B2": 91.35,
+     "A3": 79.58
+    },
+    "A_mean": 79.59,
+    "A_median": 81.57,
+    "A_sd": 3.19,
+    "B_mean": 91.25,
+    "n": [
+     6,
+     6
+    ],
+    "delta_pct": 14.65,
+    "ci95_pct": [
+     7.35,
+     21.95
+    ],
+    "df": 8.2
+   }
+  }
+ },
+ "parity": {
+  "c1:A0_vs_A3_repeat": {
+   "tokens_matched": 3072,
+   "tokens_total": 3072,
+   "streams_exact": 12,
+   "streams": 12,
+   "diffs": []
+  },
+  "c1:B1_vs_B2_repeat": {
+   "tokens_matched": 3072,
+   "tokens_total": 3072,
+   "streams_exact": 12,
+   "streams": 12,
+   "diffs": []
+  },
+  "c1:profileB_vs_profileA": {
+   "tokens_matched": 272,
+   "tokens_total": 3072,
+   "streams_exact": 0,
+   "streams": 12,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 48,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 5,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 19,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 9,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 0,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 25,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 1,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 62,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 2,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 0,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 25,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 1,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 26,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 2,
+     "kind": "c1",
+     "stream": 0,
+     "first_diff": 51,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "c1:df2_vs_spec0_det0": {
+   "tokens_matched": 3072,
+   "tokens_total": 3072,
+   "streams_exact": 12,
+   "streams": 12,
+   "diffs": []
+  },
+  "c1:bundled_vs_spec0_det0": {
+   "tokens_matched": 3072,
+   "tokens_total": 3072,
+   "streams_exact": 12,
+   "streams": 12,
+   "diffs": []
+  },
+  "c4:A0_vs_A3_repeat": {
+   "tokens_matched": 11693,
+   "tokens_total": 11693,
+   "streams_exact": 48,
+   "streams": 48,
+   "diffs": []
+  },
+  "c4:B1_vs_B2_repeat": {
+   "tokens_matched": 11790,
+   "tokens_total": 11790,
+   "streams_exact": 48,
+   "streams": 48,
+   "diffs": []
+  },
+  "c4:profileB_vs_profileA": {
+   "tokens_matched": 1272,
+   "tokens_total": 11875,
+   "streams_exact": 0,
+   "streams": 48,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 50,
+     "len": [
+      60,
+      66
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 29,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 63,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 6,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 12,
+     "len": [
+      143,
+      96
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 14,
+     "len": [
+      67,
+      146
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 17,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 57,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 19,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 42,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 19,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 19,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 15,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 5,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 7,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 14,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 4,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 8,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 100,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "c4:df2_vs_spec0_det0": {
+   "tokens_matched": 9272,
+   "tokens_total": 11693,
+   "streams_exact": 35,
+   "streams": 48,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 6,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 47,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 253,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 2,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 44,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 102,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 50,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 255,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 2,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 26,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 119,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "c4:bundled_vs_spec0_det0": {
+   "tokens_matched": 4331,
+   "tokens_total": 11828,
+   "streams_exact": 4,
+   "streams": 48,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 6,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 243,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 47,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 58,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 91,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 2,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 50,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 9,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 29,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 230,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 145,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 54,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 105,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 82,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 178,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 1,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 65,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 70,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 144,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 45,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 2,
+     "kind": "c4",
+     "stream": 3,
+     "first_diff": 16,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 0,
+     "first_diff": 65,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 1,
+     "first_diff": 213,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 0,
+     "kind": "c4",
+     "stream": 2,
+     "first_diff": 100,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "c8:A0_vs_A3_repeat": {
+   "tokens_matched": 23102,
+   "tokens_total": 23102,
+   "streams_exact": 96,
+   "streams": 96,
+   "diffs": []
+  },
+  "c8:B1_vs_B2_repeat": {
+   "tokens_matched": 23338,
+   "tokens_total": 23338,
+   "streams_exact": 96,
+   "streams": 96,
+   "diffs": []
+  },
+  "c8:profileB_vs_profileA": {
+   "tokens_matched": 3156,
+   "tokens_total": 23622,
+   "streams_exact": 1,
+   "streams": 96,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 1,
+     "first_diff": 17,
+     "len": [
+      91,
+      66
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 2,
+     "first_diff": 16,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 3,
+     "first_diff": 73,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 4,
+     "first_diff": 16,
+     "len": [
+      134,
+      98
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 5,
+     "first_diff": 85,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 6,
+     "first_diff": 56,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 7,
+     "first_diff": 5,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 5,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 1,
+     "first_diff": 16,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 2,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 4,
+     "first_diff": 39,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 5,
+     "first_diff": 3,
+     "len": [
+      88,
+      174
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 6,
+     "first_diff": 11,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 7,
+     "first_diff": 58,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 1,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 1,
+     "first_diff": 14,
+     "len": [
+      70,
+      152
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 2,
+     "first_diff": 69,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 3,
+     "first_diff": 4,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 4,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 5,
+     "first_diff": 2,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 6,
+     "first_diff": 1,
+     "len": [
+      256,
+      94
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 7,
+     "first_diff": 16,
+     "len": [
+      256,
+      94
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "c8:df2_vs_spec0_det0": {
+   "tokens_matched": 21810,
+   "tokens_total": 23102,
+   "streams_exact": 89,
+   "streams": 96,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 63,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 47,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 8,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 0,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 141,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 26,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 215,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "c8:bundled_vs_spec0_det0": {
+   "tokens_matched": 22520,
+   "tokens_total": 23102,
+   "streams_exact": 91,
+   "streams": 96,
+   "diffs": [
+    {
+     "workload": "prose",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 62,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "prose",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 162,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "code",
+     "rep": 0,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 142,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "conv",
+     "rep": 1,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 131,
+     "len": [
+      256,
+      256
+     ]
+    },
+    {
+     "workload": "structured",
+     "rep": 2,
+     "kind": "c8",
+     "stream": 0,
+     "first_diff": 201,
+     "len": [
+      256,
+      256
+     ]
+    }
+   ]
+  },
+  "gate_det1_df2_vs_spec0": {
+   "tokens_matched": 3938,
+   "tokens_total": 3938,
+   "streams_exact": 16,
+   "streams": 16,
+   "diffs": []
+  },
+  "gate_det1_solo": {
+   "tokens_matched": 1024,
+   "tokens_total": 1024,
+   "streams_exact": 4,
+   "streams": 4,
+   "diffs": []
+  },
+  "gate_det1_bgen4": {
+   "tokens_matched": 1024,
+   "tokens_total": 1024,
+   "streams_exact": 4,
+   "streams": 4,
+   "diffs": []
+  },
+  "gate_det1_bgen8": {
+   "tokens_matched": 1890,
+   "tokens_total": 1890,
+   "streams_exact": 8,
+   "streams": 8,
+   "diffs": []
+  }
+ },
+ "bundled": {
+  "c1": {
+   "prose": {
+    "decode": 98.51,
+    "e2e": 55.74
+   },
+   "code": {
+    "decode": 98.6,
+    "e2e": 56.67
+   },
+   "conv": {
+    "decode": 95.66,
+    "e2e": 55.51
+   },
+   "structured": {
+    "decode": 121.72,
+    "e2e": 63.43
+   }
+  },
+  "c4": {
+   "prose": {
+    "decode": 137.53,
+    "e2e": 61.41
+   },
+   "code": {
+    "decode": 137.57,
+    "e2e": 71.58
+   },
+   "conv": {
+    "decode": 134.47,
+    "e2e": 70.8
+   },
+   "structured": {
+    "decode": 144.45,
+    "e2e": 73.31
+   }
+  },
+  "c8": {
+   "prose": {
+    "decode": 189.23,
+    "e2e": 67.09
+   },
+   "code": {
+    "decode": 181.58,
+    "e2e": 78.6
+   },
+   "conv": {
+    "decode": 187.78,
+    "e2e": 76.12
+   },
+   "structured": {
+    "decode": 199.63,
+    "e2e": 79.27
+   }
+  }
+ },
+ "spec0": {
+  "c1": {
+   "prose": 81.17,
+   "code": 81.64,
+   "conv": 81.52,
+   "structured": 83.59
+  },
+  "c4": {
+   "prose": 141.91,
+   "code": 139.31,
+   "conv": 138.74,
+   "structured": 147.18
+  },
+  "c8": {
+   "prose": 192.12,
+   "code": 183.07,
+   "conv": 188.64,
+   "structured": 201.97
+  }
+ },
+ "prefill": {
+  "requests": 968,
+  "max_prompt_tokens": 8192,
+  "all_le_8192": true,
+  "side": "<=8193 (fast side of the 8,194-token step)",
+  "ms_median": 1928.0,
+  "ms_min": 1731,
+  "ms_max": 2705
+ },
+ "guard": {
+  "min_free_mib": 1125,
+  "power_limits": [
+   "180.00"
+  ],
+  "max_sm_mhz": 2760,
+  "launches_ok": 20,
+  "launches": 20
+ }
+}

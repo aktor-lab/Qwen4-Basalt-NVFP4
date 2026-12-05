@@ -138,7 +138,7 @@ This is a known CUPTI/PerfWorks limitation when attempting single-node replay on
 
 ---
 
-### A.5 Top-3 Priority Kernel Optimization Cards Enqueued (`<=P10` in `queue/basalt-sm120/`)
+### A.5 Top-3 Priority Kernel Optimization Cards Enqueued (`<=P10` in the internal run queue)
 
 1. **`P2` — `hc-fused-wide-m64-tiling-sm120` (`hc_fused_kernel` M=16/32/64 wide tiling):**
    - **Target:** `hc_fused_kernel<8, 0>` — **25.3% of GPU kernel time at `c=64`** (`30,375` launches, 16 launches/layer/step, 8× redundant HC weight reads + 640 graph nodes/step).

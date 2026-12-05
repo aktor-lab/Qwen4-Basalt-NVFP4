@@ -1,0 +1,26 @@
+{
+  "schema": "qwen4-receipt-provenance/1",
+  "item": 337,
+  "authors": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
+  "date": "2026-12-05",
+  "gpu": "RTX 5060 Ti box NVIDIA GeForce RTX 5060 Ti 16 GB (sm_120), GPU 0 only",
+  "driver": "595.71.05",
+  "clocks": "stock: no locks, no offsets; power limit 180.00 W = default (min 150, max 180); max SM 3090 MHz; observed in-run SM max 2760 MHz, P0; Clocks Event Reasons: Applications Clocks Setting not active",
+  "lease": {"board": "fleet_board.py", "gpu": "RTX 5060 Ti box", "lease_epoch": 26, "gpu_run_job": "qualify", "gpu_run_profile": "qualify", "status": "COMPLETED", "elapsed_s": 3363.2},
+  "pack": {"name": "Qwen4-35B-A3B-NVFP4.basalt", "revision": "85d2c8607e", "bytes": 46176601478, "sha256": "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9"},
+  "engine": {"commit": "6278d542", "full_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d", "binary_sha256": "5ff94f81129f430f66fc1c5dcabb586f1bf0ceb068ec767ceeec31ecc8c74221", "binary_bytes": 187317000, "toolchain": "CUDA 13.4.92 + g++-15 15.3.0, sm_120"},
+  "profiles": {
+    "A_shipped": {"path": "configs/profiles/qwen4exp-40x256.prof", "bytes": 40980, "sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"},
+    "B_previous": {"bytes": 81940, "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b", "source": "RTX PRO 6000 box basalt-rc2-unified data/profiles/qwen4exp-40x256.prof"}
+  },
+  "drafter": {"name": "RadixArk/Qwen4-35B-A3B-Dflash2", "flag": "--dflash2 <dir> (explicit on every DF2 leg)", "model_safetensors_bytes": 790326352, "model_safetensors_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d", "config_json_bytes": 2072, "config_json_sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f", "engine_line": "drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded"},
+  "fixtures_sha256": {
+    "prose (technical-prose.ids)": "364f1e9f53cfdffce4d2ff488c157ee8772d2bc0d78211e93246357b6b0e522b",
+    "code": "5af26308ff95151eb7436a4ea297ed5a7ac651dce60c5ca2a3536865a481bce1",
+    "conv": "d11820f93433545689cb29d964b924bb8dccae38ce3513ae07c8e33352705ca0",
+    "structured": "4b9cf35d03d35a6db430ffbc48909cca3cbfd6817329a378ffd320c68ab65cfe",
+    "padding": "8930957bb7c341174ac4c2dff041e0bb39c29b69fbc61e7866cec8a292612489",
+    "separator": "7771068c0f1b5998d2c8677c4f7c88c262e3e316bbc5292f2b2e4189dad6319b"
+  },
+  "config": "configs/rtx5060ti-16gb-wave8-champion-6fea4593.toml engine_args (16 GB 8K DFlash2 tier; identical to tools/start.sh --tier 16gb --mode dflash2 plus --peer-adapt-swaps 0 --suffix-draft 0)"
+}
