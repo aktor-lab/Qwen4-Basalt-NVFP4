@@ -1,0 +1,9 @@
+[server] legend   pp=prompt read  tg=generation  c=cached  acc=drafts accepted  dl=tokens per window  hit=expert cache  pcie=routed experts over PCIe
+[server] ready    http://127.0.0.1:8080/v1  openai+anthropic  stats http://127.0.0.1:8080/
+[server] Qwen4-35B-A3B  ple-io=mapped expert-cache=10240 vram-elastic adapt-swaps=0 peer-adapt-swaps=0 prompt-cache=0 ctx=8704 expert-profile=<work>/run/Qwen4-Basalt-NVFP4/configs/profiles/qwen4exp-40x256.prof dflash2=./models/RadixArk--Qwen4-35B-A3B-Dflash2 exp=q80p_2048=1 max-running=8 spec=8 temp=1.0 top_p=0.95 top_k=20
+[server] engine log: <work>/.cache/basalt/0aca70b570f436be/engine.log
+[server] planning weight allocation
+[server] kv       1.9GiB cuda0 slots=8x8704
+[server] error: qwen4exp dflash2: cannot open ./models/RadixArk--Qwen4-35B-A3B-Dflash2/config.json (92132 MiB of 124608 MiB VRAM free on this GPU)
+[server] engine log: <work>/.cache/basalt/0aca70b570f436be/engine.log
+[server] stopped
