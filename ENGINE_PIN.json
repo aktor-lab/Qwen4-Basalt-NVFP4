@@ -57,7 +57,7 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "d77c9e3c4ada6f3f6efa464d5132da921ee582e6",
+        "commit_sha": "817913cbee4736e5e64ea0e86ae0a529c504a163",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -282,7 +282,7 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "d77c9e3c4ada6f3f6efa464d5132da921ee582e6",
+        "commit_sha": "817913cbee4736e5e64ea0e86ae0a529c504a163",
         "clocks": "stock",
         "c1_8k_dflash2_solo_tok_s": 100.77,
         "c1_8k_dflash2_tok_s": 93.45,
@@ -306,12 +306,14 @@
         "flags_balanced": "--ple-io mapped --spec 8 --dflash2 <DF2> --exp q80p_2048=1",
         "flags_solo": "--ple-io mapped --spec 8 --dflash2 <DF2> --exp q80p_2048=1,a3b_down_stream_min=1000000",
         "solo_note": "c=1 solo setting (100.77 tok/s, prior sm_121 receipt); Tier-3 balanced default is --exp q80p_2048=1",
-        "greedy_parity": "6,912/6,912 exact across spec_0 & spec_8 DFlash2 (RC1 slot-0 fix)",
+        "greedy_parity": "15,180/15,180 bit-exact greedy token IDs across c=1..32 Plain & DFlash2 (Tier-3 --profile qualify)",
         "abba": "Tier-3 cold ABBA (A1 B1 B2 A2 C1 B3 C2 + D1) vs #1263 af7153c7 MTP",
-        "receipt_path": "receipts/gb10-spark2-rc1-slot0-fix-d77c9e3c-20261204/RESULTS.md",
+        "receipt_path": "receipts/gb10-spark1-rc-stack-4cec02b5-on-d77c9e3c-20261204/RESULTS.md",
         "solo_receipt_path": "receipts/spark1-sm121-rebase-1263-20261204/RESULTS.md",
-        "previous_receipt_path": "receipts/gb10-spark1-rc1-unified-4e74c440-tier23-20261204/RESULTS.md",
-        "previous_long_context_receipt_path": "receipts/spark1-sm121-opt-20261204/RESULTS.md"
+        "previous_receipt_path": "receipts/gb10-spark2-rc1-slot0-fix-d77c9e3c-20261204/RESULTS.md",
+        "previous_long_context_receipt_path": "receipts/spark1-sm121-opt-20261204/RESULTS.md",
+        "c16_8k_plain_per_stream_tok_s": 20.0,
+        "c32_8k_plain_per_stream_tok_s": 12.1
       },
       "rtx5060ti_16gb": {
         "card": "RTX 5060 Ti 16 GB",

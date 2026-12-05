@@ -1,0 +1,659 @@
+{
+  "leg": "plain_b2",
+  "commit": "20031013",
+  "binary_sha256": "49680e7aa98dc5d54abd0cd55dd566057b23d88b129c7abac931cd9796ba0ae8",
+  "mode": "plain",
+  "pin": "5-9,15-19",
+  "affinity": [
+    {
+      "pid": 187781,
+      "comm": "python",
+      "cpus_allowed_list": "5-9,15-19",
+      "threads": 10
+    },
+    {
+      "pid": 187797,
+      "comm": "basalt",
+      "cpus_allowed_list": "5-9,15-19",
+      "threads": 1
+    }
+  ],
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40",
+  "rc": 0,
+  "ready_s": 0.515,
+  "peak_rss_mib": 35999.61,
+  "min_memavail_mib": 69058.75,
+  "telemetry": {
+    "drafter_fc_conv_fmt": "BF16",
+    "drafter_weights_mib": 430.48,
+    "cuda0_free_mib": 93249.0,
+    "expert_cache_slots": [],
+    "borrowed_slots": [],
+    "timed_rows_parsed": 52,
+    "timed_rows_expected": 52,
+    "by_cell": {
+      "code_c1": {
+        "count": 2,
+        "mean_engine_tps": 67.75,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 67.75,
+        "mean_ms_per_win": 14.766
+      },
+      "code_c4": {
+        "count": 8,
+        "mean_engine_tps": 26.125,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 26.125,
+        "mean_ms_per_win": 41.2783
+      },
+      "code_c8": {
+        "count": 16,
+        "mean_engine_tps": 16.306,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 16.3062,
+        "mean_ms_per_win": 69.4586
+      },
+      "structured_c1": {
+        "count": 2,
+        "mean_engine_tps": 69.2,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 69.2,
+        "mean_ms_per_win": 14.451
+      },
+      "structured_c4": {
+        "count": 8,
+        "mean_engine_tps": 27.225,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 27.225,
+        "mean_ms_per_win": 40.0053
+      },
+      "structured_c8": {
+        "count": 16,
+        "mean_engine_tps": 16.212,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 16.2125,
+        "mean_ms_per_win": 69.9369
+      }
+    },
+    "rows": [
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 69.1,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 69.1,
+        "ms_per_win": 14.4718,
+        "ttft_s": 2.2
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 66.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 66.4,
+        "ms_per_win": 15.0602,
+        "ttft_s": 2.1
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 17.9,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 17.9,
+        "ms_per_win": 55.8659,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 36.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 36.8,
+        "ms_per_win": 27.1739,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 21.3,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 21.3,
+        "ms_per_win": 46.9484,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 27.0,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 27.0,
+        "ms_per_win": 37.037,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.1,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.1,
+        "ms_per_win": 55.2486,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 21.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 21.8,
+        "ms_per_win": 45.8716,
+        "ttft_s": 4.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 38.3,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 38.3,
+        "ms_per_win": 26.1097,
+        "ttft_s": 8.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 27.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 27.8,
+        "ms_per_win": 35.9712,
+        "ttft_s": 8.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 15.7,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 15.7,
+        "ms_per_win": 63.6943,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 9.6,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 9.6,
+        "ms_per_win": 104.1667,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.1,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.1,
+        "ms_per_win": 55.2486,
+        "ttft_s": 11.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 22.0,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 22.0,
+        "ms_per_win": 45.4545,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 11.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 11.8,
+        "ms_per_win": 84.7458,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 28.2,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 28.2,
+        "ms_per_win": 35.461,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 13.3,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 13.3,
+        "ms_per_win": 75.188,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 10.5,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 10.5,
+        "ms_per_win": 95.2381,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 9.7,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 9.7,
+        "ms_per_win": 103.0928,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 11.9,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 11.9,
+        "ms_per_win": 84.0336,
+        "ttft_s": 6.0
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 22.7,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 22.7,
+        "ms_per_win": 44.0529,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.5,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.5,
+        "ms_per_win": 54.0541,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 15.7,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 15.7,
+        "ms_per_win": 63.6943,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 13.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 13.4,
+        "ms_per_win": 74.6269,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 29.2,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 29.2,
+        "ms_per_win": 34.2466,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8234,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 10.6,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 10.6,
+        "ms_per_win": 94.3396,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 69.0,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 69.0,
+        "ms_per_win": 14.4928,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 69.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 69.4,
+        "ms_per_win": 14.4092,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.4,
+        "ms_per_win": 54.3478,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 29.1,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 29.1,
+        "ms_per_win": 34.3643,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 40.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 40.8,
+        "ms_per_win": 24.5098,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 22.6,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 22.6,
+        "ms_per_win": 44.2478,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 39.0,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 39.0,
+        "ms_per_win": 25.641,
+        "ttft_s": 7.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 28.0,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 28.0,
+        "ms_per_win": 35.7143,
+        "ttft_s": 8.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 21.9,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 21.9,
+        "ms_per_win": 45.6621,
+        "ttft_s": 8.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.0,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.0,
+        "ms_per_win": 55.5556,
+        "ttft_s": 8.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 9.5,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 9.5,
+        "ms_per_win": 105.2632,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 15.3,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 15.3,
+        "ms_per_win": 65.3595,
+        "ttft_s": 9.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 11.7,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 11.7,
+        "ms_per_win": 85.4701,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 22.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 22.4,
+        "ms_per_win": 44.6429,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 10.5,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 10.5,
+        "ms_per_win": 95.2381,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 13.2,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 13.2,
+        "ms_per_win": 75.7576,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.3,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.3,
+        "ms_per_win": 54.6448,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 28.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 28.8,
+        "ms_per_win": 34.7222,
+        "ttft_s": 16.1
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 9.6,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 9.6,
+        "ms_per_win": 104.1667,
+        "ttft_s": 2.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 10.6,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 10.6,
+        "ms_per_win": 94.3396,
+        "ttft_s": 4.0
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 13.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 13.4,
+        "ms_per_win": 74.6269,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 18.2,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 18.2,
+        "ms_per_win": 54.9451,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 15.4,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 15.4,
+        "ms_per_win": 64.9351,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 22.2,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 22.2,
+        "ms_per_win": 45.045,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 11.8,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 11.8,
+        "ms_per_win": 84.7458,
+        "ttft_s": 15.9
+      },
+      {
+        "pp": 8245,
+        "cached": 0,
+        "tg": 200,
+        "engine_tps": 28.5,
+        "acc_pct": null,
+        "dl": null,
+        "step_rate_hz": 28.5,
+        "ms_per_win": 35.0877,
+        "ttft_s": 15.9
+      }
+    ]
+  }
+}
