@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "commit": "003700a9808bc6c4ab68de58b9018a15d87d3fd3",
+  "parent_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "sm_arch": "sm_120",
+  "build_host": "omarchy-itxed (CCD1 --cpuset-cpus=8-15)",
+  "toolchain": "Ubuntu 24.04 (Docker nvidia/cuda:13.0.2-devel-ubuntu24.04), GCC 13.3.0, CUDA 13.0.88, sm_120a",
+  "cu_files_touched": 0,
+  "kernels_parsed": 4001,
+  "baseline_kernels_parsed": 4001,
+  "max_registers": 255,
+  "max_static_smem_bytes": 49152,
+  "max_static_smem_limit_bytes": 101376,
+  "added_kernels": [],
+  "removed_kernels": [],
+  "smem_deltas_vs_4e74c440": [],
+  "new_or_increased_spills_vs_4e74c440": [],
+  "register_deltas_vs_4e74c440": 0,
+  "cpu_test_qwen4exp_df2_nvfp4_q8_test": "PASS",
+  "binary_sha256": "a5fa38dee49598a4565c3a5e3029cd6c36deb98be4b4659af80e0ef6dcda45fa",
+  "binary_bytes": 187821376,
+  "verification_method": "cuobjdump --dump-resource-usage differential vs 4e74c440 CAS 72cc3331 (normalized anonymous-namespace path hash; 0 .cu/.cuh files touched)"
+}

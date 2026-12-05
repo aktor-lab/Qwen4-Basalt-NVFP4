@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-05T01:31:47.942969+00:00",
+  "host": "spark-edf7",
+  "engine": "basalt-4e74c440-A",
+  "model": "qwen4",
+  "quant": "nvfp4",
+  "card": "spark2",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      4,
+      8
+    ],
+    "workloads": [
+      "code",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 0,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 4,
+      "median_prompt_tokens": 8199,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.085,
+      "median_stream_tok_s": 44.51,
+      "median_agg_tok_s": 62.56,
+      "median_agg_decode_tok_s": 74.59,
+      "median_ttft_s": 8.192,
+      "median_prefill_tok_s": 1001.0,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8199,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.085,
+      "median_stream_tok_s": 31.01,
+      "median_agg_tok_s": 70.95,
+      "median_agg_decode_tok_s": 163.3,
+      "median_ttft_s": 16.115,
+      "median_prefill_tok_s": 508.8,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 4,
+      "median_prompt_tokens": 8210,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.22,
+      "median_stream_tok_s": 49.43,
+      "median_agg_tok_s": 63.03,
+      "median_agg_decode_tok_s": 84.11,
+      "median_ttft_s": 8.278,
+      "median_prefill_tok_s": 992.2,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8210,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.22,
+      "median_stream_tok_s": 29.54,
+      "median_agg_tok_s": 69.88,
+      "median_agg_decode_tok_s": 76.32,
+      "median_ttft_s": 16.157,
+      "median_prefill_tok_s": 508.2,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/home/lasse/qwen4-work/item209/cal_cache.json",
+    "hits": 2,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  }
+}

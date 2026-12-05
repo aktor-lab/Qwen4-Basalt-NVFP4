@@ -1,0 +1,132 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "item": 196,
+  "candidate": "4cec02b51f78600f31088c925dfa4a4ed8fbbda9",
+  "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "phase": "spec8",
+  "checks": [
+    {
+      "tag": "S128-batch-df2t16-D-det1-A",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "decode_lookups": 751040,
+      "decode_misses": 719090,
+      "dm_tail_device": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "drafts_accepted": 321,
+      "drafts_offered": 488,
+      "min_free_mib": 10881,
+      "err_tail": [],
+      "sane": true,
+      "vs_base_same_tag": "512/512",
+      "vs_base_spec0_oracle": "512/512",
+      "pass": true
+    },
+    {
+      "tag": "S128-batch-df2t16-D-det1-B",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "decode_lookups": 751040,
+      "decode_misses": 719090,
+      "dm_tail_device": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "drafts_accepted": 321,
+      "drafts_offered": 488,
+      "min_free_mib": 10881,
+      "err_tail": [],
+      "sane": true,
+      "vs_base_same_tag": "512/512",
+      "vs_base_spec0_oracle": "512/512",
+      "pass": true
+    },
+    {
+      "tag": "S128-batch-df2t16-H-det1-A",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0",
+      "decode_lookups": 751360,
+      "decode_misses": 719408,
+      "dm_tail_device": false,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "drafts_accepted": 321,
+      "drafts_offered": 489,
+      "min_free_mib": 10815,
+      "err_tail": [],
+      "sane": true,
+      "vs_base_same_tag": "512/512",
+      "vs_base_spec0_oracle": "512/512",
+      "pass": true
+    }
+  ],
+  "gate_pass": true,
+  "matched": 1536,
+  "total": 1536
+}

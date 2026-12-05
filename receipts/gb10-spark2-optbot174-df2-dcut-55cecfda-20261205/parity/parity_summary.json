@@ -1,0 +1,160 @@
+{
+  "schema": "item186-parity/1",
+  "overall_pass": true,
+  "expected_tokens_per_mode": 4864,
+  "checks": {
+    "dcut_active_ok": true,
+    "c1_spec0_vs_rc1": {
+      "exact": true,
+      "tokens": 1280,
+      "diff": null,
+      "repeat_ok": true
+    },
+    "c1_spec8_vs_rc1": {
+      "exact": true,
+      "tokens": 1280,
+      "diff": null,
+      "repeat_ok": true
+    },
+    "c1_spec8_vs_spec0": {
+      "exact": true,
+      "tokens": 1280,
+      "diff": null
+    },
+    "c4_spec0_vs_rc1": {
+      "exact": true,
+      "tokens": 512,
+      "diff": null
+    },
+    "c4_spec8_vs_rc1": {
+      "exact": true,
+      "tokens": 512,
+      "diff": null
+    },
+    "c4_spec8_vs_spec0": {
+      "exact": true,
+      "tokens": 512,
+      "diff": null
+    },
+    "c8_spec0_vs_rc1": {
+      "exact": true,
+      "tokens": 1024,
+      "diff": null
+    },
+    "c8_spec8_vs_rc1": {
+      "exact": true,
+      "tokens": 1024,
+      "diff": null
+    },
+    "c8_spec8_vs_spec0": {
+      "exact": true,
+      "tokens": 1024,
+      "diff": null
+    },
+    "c16_spec0_vs_rc1": {
+      "exact": true,
+      "tokens": 2048,
+      "diff": null
+    },
+    "c16_spec8_vs_rc1": {
+      "exact": true,
+      "tokens": 2048,
+      "diff": null
+    },
+    "c16_spec8_vs_spec0": {
+      "exact": true,
+      "tokens": 2048,
+      "diff": null
+    },
+    "engine_meta": {
+      "c1_base_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": null,
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 923,
+        "serve_drafts_offered": 2541,
+        "serve_accept_rate": 0.3632
+      },
+      "c1_cand_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": "df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms",
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 1280,
+        "serve_drafts_accepted": 923,
+        "serve_drafts_offered": 2541,
+        "serve_accept_rate": 0.3632
+      },
+      "c4_base_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": null,
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 512,
+        "serve_drafts_accepted": 314,
+        "serve_drafts_offered": 499,
+        "serve_accept_rate": 0.6293
+      },
+      "c4_cand_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": "df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms",
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 512,
+        "serve_drafts_accepted": 235,
+        "serve_drafts_offered": 314,
+        "serve_accept_rate": 0.7484
+      },
+      "c8_base_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": null,
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "c8_cand_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": "df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms",
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 1024,
+        "serve_drafts_accepted": 104,
+        "serve_drafts_offered": 142,
+        "serve_accept_rate": 0.7324
+      },
+      "c16_base_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": null,
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 2048,
+        "serve_drafts_accepted": 0,
+        "serve_drafts_offered": 0,
+        "serve_accept_rate": null
+      },
+      "c16_cand_spec8": {
+        "all_resident_zero_doorbell": true,
+        "mapped_ple": true,
+        "df2_dcut_log": "df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms",
+        "drafter_head_mode": "head",
+        "drafter_total_mib": 719.18,
+        "serve_total_generated": 2048,
+        "serve_drafts_accepted": 15,
+        "serve_drafts_offered": 19,
+        "serve_accept_rate": 0.7895
+      }
+    }
+  }
+}

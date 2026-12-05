@@ -1,0 +1,136 @@
+{
+  "schema": "item206-parity-summary/1",
+  "candidate_commit": "20031013d03097fde405d85559640d06bfeb8912",
+  "candidate_sha256": "0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7",
+  "baseline_commit": "54714cdb4437eb21bda3a18f9800921ac6688f35",
+  "baseline_sha256": "4d9d937e4cb6c3a9adb2ae13a01dea3f5eb2bb1dea0dade54d752829efabe8eb",
+  "prefill_layout_ctest": {
+    "nvfp4": {
+      "passed": true,
+      "summary": "layout nvfp4: 450 cases, 0 failed, least headroom 0 B"
+    },
+    "mixed": {
+      "passed": true,
+      "summary": "layout mixed: 448 cases, 0 failed, least headroom 0 B"
+    },
+    "kquant": {
+      "passed": true,
+      "summary": "layout kquant: 448 cases, 0 failed, least headroom 0 B"
+    },
+    "q2": {
+      "passed": true,
+      "summary": "layout q2: 448 cases, 0 failed, least headroom 0 B"
+    }
+  },
+  "greedy_identity": {
+    "spec0": {
+      "passed": true,
+      "tokens": 384
+    },
+    "df2": {
+      "passed": true,
+      "tokens": 384
+    }
+  },
+  "spec0_cand_vs_base_matched_tokens": 3712,
+  "spec8_cand_vs_base_matched_tokens": 7808,
+  "total_cand_vs_base_matched_tokens": 12288,
+  "slot0_symmetry_c8": {
+    "spec0": {
+      "r0_s0_eq_s4": false,
+      "r0_s0_3_eq_s4_7": false,
+      "r1_s0_eq_s4": false,
+      "r1_s0_3_eq_s4_7": false
+    },
+    "df2": {
+      "r0_s0_eq_s4": false,
+      "r0_s0_3_eq_s4_7": false,
+      "r1_s0_eq_s4": false,
+      "r1_s0_3_eq_s4_7": false
+    },
+    "df2_win16": {
+      "r0_s0_eq_s4": false,
+      "r0_s0_3_eq_s4_7": false,
+      "r1_s0_eq_s4": false,
+      "r1_s0_3_eq_s4_7": false
+    }
+  },
+  "cand_df2_eq_spec0_c1": true,
+  "cand_df2_eq_spec0_c4": true,
+  "base_c1_ram_vram_log": [
+    "basalt generate: resident RAM mode: 2.20 GiB of experts in RAM (page-locked), 10240 in the GPU cache; adaptive swaps off",
+    "basalt serve: the prompt path borrows 1329 CUDA0 cache slots (2.19 GiB)",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident",
+    "basalt serve: 11337 MiB of VRAM free with everything loaded"
+  ],
+  "cand_c1_ram_vram_log": [
+    "basalt generate: resident RAM mode: 2.00 GiB of experts in RAM (page-locked), 10240 in the GPU cache; adaptive swaps off",
+    "basalt serve: the prompt path borrows 1212 CUDA0 cache slots (2.00 GiB)",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident",
+    "basalt serve: 11339 MiB of VRAM free with everything loaded"
+  ],
+  "base_c8_ram_vram_log": [
+    "basalt generate: resident RAM mode: 2.20 GiB of experts in RAM (page-locked), 10240 in the GPU cache; adaptive swaps off",
+    "basalt serve: the prompt path borrows 1329 CUDA0 cache slots (2.19 GiB)",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident",
+    "basalt serve: 9845 MiB of VRAM free with everything loaded"
+  ],
+  "cand_c8_ram_vram_log": [
+    "basalt generate: resident RAM mode: 2.00 GiB of experts in RAM (page-locked), 10240 in the GPU cache; adaptive swaps off",
+    "basalt serve: the prompt path borrows 1212 CUDA0 cache slots (2.00 GiB)",
+    "basalt verify: warning: the device-planned MoE tail is off: every expert is resident",
+    "basalt serve: 9847 MiB of VRAM free with everything loaded"
+  ],
+  "draft_stats": {
+    "base_df2_c1": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "base_df2_c4": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "base_df2_c8": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "base_df2_win16_c1": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "base_df2_win16_c4": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "base_df2_win16_c8": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "cand_df2_c1": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "cand_df2_c4": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "cand_df2_c8": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "cand_df2_win16_c1": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "cand_df2_win16_c4": {
+      "accepted": 0,
+      "offered": 0
+    },
+    "cand_df2_win16_c8": {
+      "accepted": 0,
+      "offered": 0
+    }
+  },
+  "fast_gate_status": "PASS",
+  "all_passed": true
+}

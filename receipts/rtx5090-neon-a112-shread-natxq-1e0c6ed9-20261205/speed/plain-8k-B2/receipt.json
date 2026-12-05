@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-12-05T00:13:33.449535+00:00",
+  "host": "forge",
+  "engine": "basalt-1e0c6ed9",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtx5090",
+  "drafter": "none",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      1,
+      8
+    ],
+    "workloads": [
+      "code",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 200,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 20266,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 1,
+      "median_prompt_tokens": 8232,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.488,
+      "median_stream_tok_s": 345.77,
+      "median_agg_tok_s": 188.61,
+      "median_agg_decode_tok_s": 345.77,
+      "median_ttft_s": 0.485,
+      "median_prefill_tok_s": 17037.1,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8232,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.488,
+      "median_stream_tok_s": 147.66,
+      "median_agg_tok_s": 322.87,
+      "median_agg_decode_tok_s": 544.55,
+      "median_ttft_s": 3.602,
+      "median_prefill_tok_s": 2285.2,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 1,
+      "median_prompt_tokens": 8243,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.623,
+      "median_stream_tok_s": 346.16,
+      "median_agg_tok_s": 193.17,
+      "median_agg_decode_tok_s": 346.16,
+      "median_ttft_s": 0.46,
+      "median_prefill_tok_s": 17917.3,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8243,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.623,
+      "median_stream_tok_s": 153.82,
+      "median_agg_tok_s": 325.3,
+      "median_agg_decode_tok_s": 357.49,
+      "median_ttft_s": 3.621,
+      "median_prefill_tok_s": 2276.4,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "cache"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": true,
+    "path": "/home/lasse/qwen4-work/item193-a112-shread-natxq/speed/cal_cache.json",
+    "hits": 2,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 0
+  }
+}

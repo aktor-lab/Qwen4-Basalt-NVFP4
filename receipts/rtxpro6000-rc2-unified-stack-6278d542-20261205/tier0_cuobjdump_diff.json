@@ -1,0 +1,62 @@
+{
+  "schema": "item204-tier0-cuobjdump-diff/1",
+  "toolchain": "GCC 15.2.0 / CUDA 13.1.115 / sm_120a",
+  "base_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "cand_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+  "cand_sha256": "a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f",
+  "base_kernel_count": 3991,
+  "cand_kernel_count": 3996,
+  "cand_max_static_smem_bytes": 49152,
+  "max_static_smem_limit_bytes": 101376,
+  "added_kernels": [
+    {
+      "kernel": "_ZN6basalt7kernelsANON_13_native_moe_cu19combine4_pdl_kernelILi10ELb0EEEvPKfS4_S4_PfliS4_",
+      "reg": 70,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernelsANON_13_native_moe_cu19combine4_pdl_kernelILi10ELb1EEEvPKfS4_S4_PfliS4_",
+      "reg": 70,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernelsANON_13_native_moe_cu19combine4_pdl_kernelILi8ELb0EEEvPKfS4_S4_PfliS4_",
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernelsANON_13_native_moe_cu19combine4_pdl_kernelILi8ELb1EEEvPKfS4_S4_PfliS4_",
+      "reg": 64,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernelsANON_13_native_moe_cu7combineEPKfS3_S3_PfliS3_",
+      "reg": 40,
+      "stack": 0,
+      "shared": 0,
+      "local": 0
+    },
+    {
+      "kernel": "_ZN6basalt7kernelsANON_14_native_mmvq_cu26native_q80_mma_wide_kernelEPKNS1_8Q80BlockEPKNS1_8Q81BlockEPfii",
+      "reg": 210,
+      "stack": 0,
+      "shared": 17920,
+      "local": 0
+    }
+  ],
+  "removed_kernels": [
+    "_ZN6basalt7kernelsANON_13_native_moe_cu7combineEPKfS3_S3_Pfli"
+  ],
+  "changed_kernels": [],
+  "new_or_increased_stack_or_local_spills": [],
+  "smem_over_limit": [],
+  "passed": true
+}

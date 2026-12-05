@@ -1,0 +1,240 @@
+{
+  "mode": "spec8_df2",
+  "solo_vs_q8fc0_df2": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 1280,
+        "total_tokens": 1280,
+        "rows": 10,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "solo_vs_q8fc0_spec0_oracle": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 1280,
+        "total_tokens": 1280,
+        "rows": 10,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "solo_q8fc1_aa": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 1280,
+        "total_tokens": 1280,
+        "rows": 10,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "batch_vs_q8fc0_df2": {
+    "by_width": {
+      "8": {
+        "matched_tokens": 1024,
+        "total_tokens": 1024,
+        "rows": 8,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "overlap": {
+    "q8fc0": [
+      {
+        "round": "w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.867
+      }
+    ],
+    "q8fc1": [
+      {
+        "round": "w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.846
+      }
+    ]
+  },
+  "drafts": {
+    "solo_q8fc0": {
+      "accepted": 876,
+      "offered": 2912,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "533.7",
+        "251.1",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "solo_q8fc1": {
+      "accepted": 876,
+      "offered": 2912,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "533.9",
+        "251.2",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "solo_q8fc1_aa": {
+      "accepted": 876,
+      "offered": 2912,
+      "accept_pct": 30.082,
+      "sample_done": [
+        "DONE",
+        "128",
+        "8192",
+        "543.1",
+        "250.3",
+        "length",
+        "90",
+        "273",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0.0",
+        "8192",
+        "0",
+        "40"
+      ]
+    },
+    "w8_q8fc0": {
+      "accepted": 630,
+      "offered": 1028,
+      "rounds": 404,
+      "accept_pct": 61.284,
+      "avg_dl": 2.5594,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4081.1",
+        "83",
+        "123",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "w8_q8fc1": {
+      "accepted": 630,
+      "offered": 1028,
+      "rounds": 404,
+      "accept_pct": 61.284,
+      "avg_dl": 2.5594,
+      "sample_done": [
+        "BDONE",
+        "0",
+        "128",
+        "length",
+        "4080.1",
+        "83",
+        "121",
+        "46",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "drafter_weights_mib": {
+    "q8fc0": 430.48,
+    "q8fc1": 402.36,
+    "delta_mib": -28.12
+  },
+  "engine_info": {
+    "q8fc0-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "drafter_fc_conv_fmt": "BF16",
+      "drafter_weights_mib": 430.48,
+      "peak_vram_mib": 21144.0
+    },
+    "q8fc1-solo-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "drafter_fc_conv_fmt": "Q8",
+      "drafter_weights_mib": 402.36,
+      "peak_vram_mib": 21122.0
+    },
+    "q8fc1-solo-df2-aa": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "drafter_fc_conv_fmt": "Q8",
+      "drafter_weights_mib": 402.36,
+      "peak_vram_mib": 21122.0
+    },
+    "q8fc0-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "drafter_fc_conv_fmt": "BF16",
+      "drafter_weights_mib": 430.48,
+      "peak_vram_mib": 22754.0
+    },
+    "q8fc1-batch-df2": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true,
+      "drafter_fc_conv_fmt": "Q8",
+      "drafter_weights_mib": 402.36,
+      "peak_vram_mib": 22714.0
+    }
+  },
+  "passed": true
+}

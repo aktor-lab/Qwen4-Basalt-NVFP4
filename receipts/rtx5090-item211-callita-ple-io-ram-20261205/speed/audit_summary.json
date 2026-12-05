@@ -1,0 +1,630 @@
+{
+ "plain-8k": {
+  "A1": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 333.365,
+     "median_agg_tok_s": 187.045,
+     "median_agg_decode_tok_s": 333.365,
+     "median_ttft_s": 0.472
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "direct",
+    "ple_ram_staged": false,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": false,
+    "ple_log": [
+     "12-05 02:02:26 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2550.0,
+    "active_median_sm_mhz": 2782.0,
+    "active_median_power_w": 429.8,
+    "peak_power_w": 436.4,
+    "max_temp_c": 58.0
+   },
+   "peak_vram_mib": 20500,
+   "clocks": "stock"
+  },
+  "B1": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 335.14,
+     "median_agg_tok_s": 187.055,
+     "median_agg_decode_tok_s": 335.14,
+     "median_ttft_s": 0.47550000000000003
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:02:41 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:02:41 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:02:41 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.2 s",
+     "12-05 02:02:41 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2542.0,
+    "active_median_sm_mhz": 2850.0,
+    "active_median_power_w": 430.6,
+    "peak_power_w": 435.1,
+    "max_temp_c": 61.0
+   },
+   "peak_vram_mib": 20500,
+   "clocks": "stock"
+  },
+  "C1": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 335.28,
+     "median_agg_tok_s": 186.735,
+     "median_agg_decode_tok_s": 335.28,
+     "median_ttft_s": 0.478
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:02:57 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:02:57 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:02:57 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.2 s",
+     "12-05 02:02:57 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2542.0,
+    "active_median_sm_mhz": 2842.0,
+    "active_median_power_w": 431.7,
+    "peak_power_w": 435.2,
+    "max_temp_c": 62.0
+   },
+   "peak_vram_mib": 20500,
+   "clocks": "stock"
+  },
+  "C2": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 335.31,
+     "median_agg_tok_s": 186.785,
+     "median_agg_decode_tok_s": 335.31,
+     "median_ttft_s": 0.478
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:03:11 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:03:11 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:03:11 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s",
+     "12-05 02:03:11 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2542.0,
+    "active_median_sm_mhz": 2835.0,
+    "active_median_power_w": 433.1,
+    "peak_power_w": 444.7,
+    "max_temp_c": 61.0
+   },
+   "peak_vram_mib": 20500,
+   "clocks": "stock"
+  },
+  "B2": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 335.29499999999996,
+     "median_agg_tok_s": 186.815,
+     "median_agg_decode_tok_s": 335.29499999999996,
+     "median_ttft_s": 0.477
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:03:26 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:03:26 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:03:26 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.2 s",
+     "12-05 02:03:26 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2580.0,
+    "active_median_sm_mhz": 2865.0,
+    "active_median_power_w": 429.8,
+    "peak_power_w": 437.2,
+    "max_temp_c": 62.0
+   },
+   "peak_vram_mib": 20500,
+   "clocks": "stock"
+  },
+  "A2": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 333.71500000000003,
+     "median_agg_tok_s": 186.82,
+     "median_agg_decode_tok_s": 333.71500000000003,
+     "median_ttft_s": 0.474
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "direct",
+    "ple_ram_staged": false,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": false,
+    "ple_log": [
+     "12-05 02:03:37 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2715.0,
+    "active_median_sm_mhz": 2865.0,
+    "active_median_power_w": 429.3,
+    "peak_power_w": 436.1,
+    "max_temp_c": 60.0
+   },
+   "peak_vram_mib": 20500,
+   "clocks": "stock"
+  }
+ },
+ "df2-8k": {
+  "A1": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 582.395,
+     "median_agg_tok_s": 242.92000000000002,
+     "median_agg_decode_tok_s": 582.395,
+     "median_ttft_s": 0.48
+    },
+    "4": {
+     "median_stream_tok_s": 233.93,
+     "median_agg_tok_s": 292.96500000000003,
+     "median_agg_decode_tok_s": 352.555,
+     "median_ttft_s": 1.851
+    },
+    "8": {
+     "median_stream_tok_s": 148.39499999999998,
+     "median_agg_tok_s": 315.605,
+     "median_agg_decode_tok_s": 523.23,
+     "median_ttft_s": 3.6765
+    },
+    "16": {
+     "median_stream_tok_s": 92.485,
+     "median_agg_tok_s": 333.20000000000005,
+     "median_agg_decode_tok_s": 876.7049999999999,
+     "median_ttft_s": 7.3294999999999995
+    },
+    "32": {
+     "median_stream_tok_s": 54.845,
+     "median_agg_tok_s": 347.95000000000005,
+     "median_agg_decode_tok_s": 355.365,
+     "median_ttft_s": 14.661
+    },
+    "64": {
+     "median_stream_tok_s": 14.385,
+     "median_agg_tok_s": 292.43,
+     "median_agg_decode_tok_s": 294.155,
+     "median_ttft_s": 29.4405
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 8420,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 17.69,
+    "full_10240": false,
+    "doorbell_mentions": 9,
+    "ple_io": "direct",
+    "ple_ram_staged": false,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": false,
+    "ple_log": [
+     "12-05 02:03:48 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 31056.0,
+    "steady_vram_mib": 30878.0,
+    "median_sm_mhz": 2715.0,
+    "active_median_sm_mhz": 2715.0,
+    "active_median_power_w": 446.3,
+    "peak_power_w": 465.9,
+    "max_temp_c": 67.0
+   },
+   "peak_vram_mib": 23520,
+   "clocks": "stock"
+  },
+  "B1": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 585.325,
+     "median_agg_tok_s": 243.15999999999997,
+     "median_agg_decode_tok_s": 585.325,
+     "median_ttft_s": 0.48
+    },
+    "4": {
+     "median_stream_tok_s": 236.41500000000002,
+     "median_agg_tok_s": 294.805,
+     "median_agg_decode_tok_s": 355.18,
+     "median_ttft_s": 1.85
+    },
+    "8": {
+     "median_stream_tok_s": 149.97,
+     "median_agg_tok_s": 316.67499999999995,
+     "median_agg_decode_tok_s": 566.78,
+     "median_ttft_s": 3.6725
+    },
+    "16": {
+     "median_stream_tok_s": 93.36,
+     "median_agg_tok_s": 334.19,
+     "median_agg_decode_tok_s": 590.27,
+     "median_ttft_s": 7.3335
+    },
+    "32": {
+     "median_stream_tok_s": 55.25,
+     "median_agg_tok_s": 348.33500000000004,
+     "median_agg_decode_tok_s": 716.155,
+     "median_ttft_s": 14.650500000000001
+    },
+    "64": {
+     "median_stream_tok_s": 14.41,
+     "median_agg_tok_s": 292.745,
+     "median_agg_decode_tok_s": 320.855,
+     "median_ttft_s": 29.433500000000002
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 8420,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 18.1,
+    "full_10240": false,
+    "doorbell_mentions": 9,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:09:20 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:09:20 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:09:20 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.2 s",
+     "12-05 02:09:20 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 31056.0,
+    "steady_vram_mib": 30860.0,
+    "median_sm_mhz": 2707.0,
+    "active_median_sm_mhz": 2715.0,
+    "active_median_power_w": 446.2,
+    "peak_power_w": 465.0,
+    "max_temp_c": 67.0
+   },
+   "peak_vram_mib": 23500,
+   "clocks": "stock"
+  },
+  "C1": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 553.155,
+     "median_agg_tok_s": 238.165,
+     "median_agg_decode_tok_s": 553.155,
+     "median_ttft_s": 0.47950000000000004
+    },
+    "4": {
+     "median_stream_tok_s": 249.705,
+     "median_agg_tok_s": 301.945,
+     "median_agg_decode_tok_s": 525.1,
+     "median_ttft_s": 1.8455
+    },
+    "8": {
+     "median_stream_tok_s": 145.485,
+     "median_agg_tok_s": 316.89,
+     "median_agg_decode_tok_s": 348.095,
+     "median_ttft_s": 3.6765
+    },
+    "16": {
+     "median_stream_tok_s": 94.88,
+     "median_agg_tok_s": 338.96500000000003,
+     "median_agg_decode_tok_s": 653.71,
+     "median_ttft_s": 7.334
+    },
+    "32": {
+     "median_stream_tok_s": 55.69,
+     "median_agg_tok_s": 350.56,
+     "median_agg_decode_tok_s": 707.0649999999999,
+     "median_ttft_s": 14.6655
+    },
+    "64": {
+     "median_stream_tok_s": 14.64,
+     "median_agg_tok_s": 294.065,
+     "median_agg_decode_tok_s": 295.815,
+     "median_ttft_s": 29.3825
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 8420,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 17.95,
+    "full_10240": false,
+    "doorbell_mentions": 9,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:14:52 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:14:52 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:14:52 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.2 s",
+     "12-05 02:14:52 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 31056.0,
+    "steady_vram_mib": 30906.0,
+    "median_sm_mhz": 2707.0,
+    "active_median_sm_mhz": 2707.0,
+    "active_median_power_w": 447.9,
+    "peak_power_w": 466.5,
+    "max_temp_c": 68.0
+   },
+   "peak_vram_mib": 23250,
+   "clocks": "stock"
+  },
+  "C2": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 587.1949999999999,
+     "median_agg_tok_s": 243.48000000000002,
+     "median_agg_decode_tok_s": 587.1949999999999,
+     "median_ttft_s": 0.48050000000000004
+    },
+    "4": {
+     "median_stream_tok_s": 253.20000000000002,
+     "median_agg_tok_s": 302.735,
+     "median_agg_decode_tok_s": 683.7750000000001,
+     "median_ttft_s": 1.8425
+    },
+    "8": {
+     "median_stream_tok_s": 146.35,
+     "median_agg_tok_s": 317.41499999999996,
+     "median_agg_decode_tok_s": 348.725,
+     "median_ttft_s": 3.6765
+    },
+    "16": {
+     "median_stream_tok_s": 94.96000000000001,
+     "median_agg_tok_s": 338.97,
+     "median_agg_decode_tok_s": 939.275,
+     "median_ttft_s": 7.3355
+    },
+    "32": {
+     "median_stream_tok_s": 55.68,
+     "median_agg_tok_s": 350.425,
+     "median_agg_decode_tok_s": 371.265,
+     "median_ttft_s": 14.672
+    },
+    "64": {
+     "median_stream_tok_s": 14.635,
+     "median_agg_tok_s": 293.90999999999997,
+     "median_agg_decode_tok_s": 295.65,
+     "median_ttft_s": 29.3875
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 8420,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 17.96,
+    "full_10240": false,
+    "doorbell_mentions": 9,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:20:21 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:20:21 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:20:21 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s",
+     "12-05 02:20:21 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 31056.0,
+    "steady_vram_mib": 30900.0,
+    "median_sm_mhz": 2707.0,
+    "active_median_sm_mhz": 2707.0,
+    "active_median_power_w": 448.3,
+    "peak_power_w": 468.2,
+    "max_temp_c": 68.0
+   },
+   "peak_vram_mib": 23246,
+   "clocks": "stock"
+  },
+  "B2": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 539.5,
+     "median_agg_tok_s": 234.85000000000002,
+     "median_agg_decode_tok_s": 539.5,
+     "median_ttft_s": 0.4825
+    },
+    "4": {
+     "median_stream_tok_s": 236.065,
+     "median_agg_tok_s": 294.03,
+     "median_agg_decode_tok_s": 353.93,
+     "median_ttft_s": 1.85
+    },
+    "8": {
+     "median_stream_tok_s": 149.625,
+     "median_agg_tok_s": 316.015,
+     "median_agg_decode_tok_s": 347.055,
+     "median_ttft_s": 3.6814999999999998
+    },
+    "16": {
+     "median_stream_tok_s": 93.14,
+     "median_agg_tok_s": 333.51,
+     "median_agg_decode_tok_s": 930.75,
+     "median_ttft_s": 7.3335
+    },
+    "32": {
+     "median_stream_tok_s": 54.989999999999995,
+     "median_agg_tok_s": 347.815,
+     "median_agg_decode_tok_s": 709.21,
+     "median_ttft_s": 14.669
+    },
+    "64": {
+     "median_stream_tok_s": 14.345,
+     "median_agg_tok_s": 292.32500000000005,
+     "median_agg_decode_tok_s": 294.85,
+     "median_ttft_s": 29.449
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 8420,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 18.94,
+    "full_10240": false,
+    "doorbell_mentions": 9,
+    "ple_io": "ram",
+    "ple_ram_staged": true,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": true,
+    "ple_log": [
+     "12-05 02:25:51 basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+     "12-05 02:25:51 basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+     "12-05 02:25:51 basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s",
+     "12-05 02:25:51 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 31056.0,
+    "steady_vram_mib": 30884.0,
+    "median_sm_mhz": 2700.0,
+    "active_median_sm_mhz": 2707.0,
+    "active_median_power_w": 446.8,
+    "peak_power_w": 466.7,
+    "max_temp_c": 68.0
+   },
+   "peak_vram_mib": 23526,
+   "clocks": "stock"
+  },
+  "A2": {
+   "cells": {
+    "1": {
+     "median_stream_tok_s": 564.5699999999999,
+     "median_agg_tok_s": 239.08,
+     "median_agg_decode_tok_s": 564.5699999999999,
+     "median_ttft_s": 0.481
+    },
+    "4": {
+     "median_stream_tok_s": 233.555,
+     "median_agg_tok_s": 292.54999999999995,
+     "median_agg_decode_tok_s": 351.95,
+     "median_ttft_s": 1.8525
+    },
+    "8": {
+     "median_stream_tok_s": 148.21,
+     "median_agg_tok_s": 315.205,
+     "median_agg_decode_tok_s": 587.7750000000001,
+     "median_ttft_s": 3.6795
+    },
+    "16": {
+     "median_stream_tok_s": 92.435,
+     "median_agg_tok_s": 332.775,
+     "median_agg_decode_tok_s": 641.89,
+     "median_ttft_s": 7.345000000000001
+    },
+    "32": {
+     "median_stream_tok_s": 54.870000000000005,
+     "median_agg_tok_s": 347.43,
+     "median_agg_decode_tok_s": 383.93,
+     "median_ttft_s": 14.678
+    },
+    "64": {
+     "median_stream_tok_s": 14.415,
+     "median_agg_tok_s": 292.475,
+     "median_agg_decode_tok_s": 307.08,
+     "median_ttft_s": 29.459
+    }
+   },
+   "residency": {
+    "min_expert_cache_slots": 8420,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 17.95,
+    "full_10240": false,
+    "doorbell_mentions": 9,
+    "ple_io": "direct",
+    "ple_ram_staged": false,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": false,
+    "ple_log": [
+     "12-05 02:31:20 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+   },
+   "board": {
+    "peak_vram_mib": 31056.0,
+    "steady_vram_mib": 30882.0,
+    "median_sm_mhz": 2707.0,
+    "active_median_sm_mhz": 2715.0,
+    "active_median_power_w": 447.1,
+    "peak_power_w": 465.3,
+    "max_temp_c": 67.0
+   },
+   "peak_vram_mib": 23528,
+   "clocks": "stock"
+  }
+ }
+}

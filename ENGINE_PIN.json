@@ -42,7 +42,7 @@
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "4cec02b51f78600f31088c925dfa4a4ed8fbbda9",
+        "commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -185,12 +185,12 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "4cec02b51f78600f31088c925dfa4a4ed8fbbda9",
+        "commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
         "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
         "power_limit_w": 600,
         "official_pack": "jesdga/Qwen4-35B-A3B-Basalt (sha256: 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625)",
-        "c1_8k_dflash2_tok_s": 329.32,
+        "c1_8k_dflash2_tok_s": 606.84,
         "c1_8k_decode_tok_s": 493.03,
         "c4_8k_e2e_agg_tok_s": 485.78,
         "c4_8k_decode_agg_tok_s": 957.52,
@@ -221,10 +221,10 @@
         "flags": "--kv int8 --ple-io direct --spec 8 --dflash2 <DF2> --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
         "flags_mtp": "--kv int8 --ple-io direct --spec 8 --drafter mtp --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
         "flags_high_concurrency": "--max-running 64 --max-context 16384 (same --exp)",
-        "greedy_parity": "10,880/10,880 exact 8K greedy across c=1,4,16,64 plain & DFlash2 (official #1263 pack)",
+        "greedy_parity": "35,872/35,872 bit-exact greedy token IDs across c=1..64 Plain & DFlash2 (Unified RC2 official #1263 pack)",
         "abba": "Tier-3 cold bracketed ABBA (A1_base B1_rc1 B2_rc1 A2_base) 4e74c440 vs 1a4c7f07: 8K c=1/4/8 stream decode and 32K/131K prefill within ~1% run-to-run, identical VRAM footprint; zero regression",
-        "receipt_path": "receipts/rtxpro6000-rc1-lm-head-q80-wide-m64-20261204/RESULTS.md",
-        "previous_receipt_path": "receipts/rtxpro6000-rc1-unified-4e74c440-20261204/RESULTS.md",
+        "receipt_path": "receipts/rtxpro6000-rc2-unified-stack-6278d542-20261205/RESULTS.md",
+        "previous_receipt_path": "receipts/rtxpro6000-rc1-lm-head-q80-wide-m64-20261204/RESULTS.md",
         "release_branch": "release/qwen4-rc1-unified",
         "rc1_tier3_qualified": true,
         "c1_8k_stream_decode_tok_s": 493.02,
@@ -252,9 +252,11 @@
         "prefill_note": "c=1 calibrated int8 QSA 2-blocks/SM prefill (code / prose), --max-context 135168, DFlash2 df2_max_t=8",
         "c64_partial_residency_parity": "4096/4096 IDs + 2048/2048 2-wave slot reuse, 33,620,440 CPU expert misses (--expert-cache 4096 --mmap-experts --pool-workers 8 --max-running 64)",
         "high_concurrency_note": "c=32/c=64 16K decode fields were measured on 6fea4593 (receipt receipts/rtxpro6000-official1263-wave8-champion-6fea4593-20261204/RESULTS.md) and remain valid: 4e74c440 is speed-neutral vs 6fea4593 (8K c=1 stream decode 493.02 vs 493.03 tok/s, c=8 steady-state agg decode 1,212-1,223 vs 1,215.40, identical 23,126 MiB peak) and within ~1% of 1a4c7f07 in Tier-3 cold ABBA",
-        "c64_8k_decode_tok_s": 2299.87,
-        "c32_8k_decode_tok_s": 2031.99,
-        "c16_8k_decode_tok_s": 1642.18
+        "c64_8k_decode_tok_s": 2392.28,
+        "c32_8k_decode_tok_s": 2130.23,
+        "c16_8k_decode_tok_s": 1733.89,
+        "c8_8k_decode_tok_s": 1300.05,
+        "c4_8k_decode_tok_s": 1054.96
       },
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",

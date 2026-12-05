@@ -1,0 +1,98 @@
+{
+  "mode": "spec0",
+  "solo": {
+    "by_width": {
+      "1": {
+        "matched_tokens": 1280,
+        "total_tokens": 1280,
+        "rows": 10,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "batch": {
+    "by_width": {
+      "8": {
+        "matched_tokens": 1024,
+        "total_tokens": 1024,
+        "rows": 8,
+        "mismatches": 0
+      },
+      "16": {
+        "matched_tokens": 2048,
+        "total_tokens": 2048,
+        "rows": 16,
+        "mismatches": 0
+      }
+    },
+    "mismatches": [],
+    "passed": true
+  },
+  "overlap": {
+    "base": [
+      {
+        "round": "w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.633
+      },
+      {
+        "round": "w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.625
+      }
+    ],
+    "cand": [
+      {
+        "round": "w8",
+        "width": 8,
+        "admitted_before_first_done": 8,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 4.587
+      },
+      {
+        "round": "w16",
+        "width": 16,
+        "admitted_before_first_done": 16,
+        "bwait": [],
+        "overlap_full": true,
+        "elapsed_s": 8.628
+      }
+    ]
+  },
+  "residency": {
+    "base-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true
+    },
+    "cand-solo-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true
+    },
+    "base-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true
+    },
+    "cand-batch-spec0": {
+      "min_slots": 10240,
+      "max_slots": 10240,
+      "max_cpu_experts": 0.0,
+      "full_10240": true
+    }
+  },
+  "passed": true
+}

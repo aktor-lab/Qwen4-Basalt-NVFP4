@@ -1,0 +1,53 @@
+{
+  "mode": "spec8",
+  "commit": "003700a9808bc6c4ab68de58b9018a15d87d3fd3",
+  "comparison": "df2_nvfp4_q8_fc=1 vs df2_nvfp4_q8_fc=0 (identical 003700a9 binary)",
+  "slots": "4,8",
+  "tokens_per_stream": 128,
+  "streams_total": 27,
+  "streams_exact": 27,
+  "tokens_total": 3456,
+  "tokens_exact": 3456,
+  "diffs": {},
+  "spec8_q8fc1_ref_vs_spec0_q8fc0_ref_diffs": {},
+  "drafter_logs": {
+    "q8fc0": {
+      "batch_identity.4.log": {
+        "fc_conv_fmt": "BF16",
+        "drafter_weights_mib": 430.48
+      },
+      "batch_identity.8.log": {
+        "fc_conv_fmt": "BF16",
+        "drafter_weights_mib": 430.48
+      },
+      "batch_identity.ref.log": {
+        "fc_conv_fmt": "BF16",
+        "drafter_weights_mib": 430.48
+      }
+    },
+    "q8fc1": {
+      "batch_identity.4.log": {
+        "fc_conv_fmt": "Q8",
+        "drafter_weights_mib": 402.36
+      },
+      "batch_identity.8.log": {
+        "fc_conv_fmt": "Q8",
+        "drafter_weights_mib": 402.36
+      },
+      "batch_identity.ref.log": {
+        "fc_conv_fmt": "Q8",
+        "drafter_weights_mib": 402.36
+      }
+    }
+  },
+  "tok_s": {
+    "4": {
+      "q8fc0": 153.18683678004496,
+      "q8fc1": 153.68058204436207
+    },
+    "8": {
+      "q8fc0": 168.6236984909132,
+      "q8fc1": 169.31133739663977
+    }
+  }
+}

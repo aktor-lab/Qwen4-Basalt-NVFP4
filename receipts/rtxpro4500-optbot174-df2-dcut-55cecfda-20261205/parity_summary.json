@@ -1,0 +1,155 @@
+{
+  "passed": true,
+  "candidate_commit": "55cecfda43f8a0f0d974c9a42e3cac5db20a7827",
+  "baseline_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "exp_dcut0": "a3b_down_stream_min=65,df2_max_t=40,df2_dcut=0",
+  "exp_dcut1": "a3b_down_stream_min=65,df2_max_t=40,df2_dcut=1",
+  "scope": "clean fresh-slot c=1/4/8 (round 0); round-1 slot-0 reuse bug in base 4e74c440 documented in r0_r1_diagnostic",
+  "comparisons": {
+    "spec0_c1_vs_rc1_spec0": {
+      "total": 640,
+      "matched": 640,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut0_c1_vs_rc1_spec0": {
+      "total": 640,
+      "matched": 640,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c1_vs_rc1_spec0": {
+      "total": 640,
+      "matched": 640,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c1_vs_dcut0": {
+      "total": 640,
+      "matched": 640,
+      "passed": true,
+      "first_diff": null
+    },
+    "spec0_c4_vs_rc1_spec0": {
+      "total": 512,
+      "matched": 512,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut0_c4_vs_rc1_spec0": {
+      "total": 512,
+      "matched": 512,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c4_vs_rc1_spec0": {
+      "total": 512,
+      "matched": 512,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c4_vs_dcut0": {
+      "total": 512,
+      "matched": 512,
+      "passed": true,
+      "first_diff": null
+    },
+    "spec0_c8_vs_rc1_spec0": {
+      "total": 1024,
+      "matched": 1024,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut0_c8_vs_rc1_spec0": {
+      "total": 1024,
+      "matched": 1024,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c8_vs_rc1_spec0": {
+      "total": 1024,
+      "matched": 1024,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c8_vs_dcut0": {
+      "total": 1024,
+      "matched": 1024,
+      "passed": true,
+      "first_diff": null
+    }
+  },
+  "r0_r1_diagnostic": {
+    "dcut0_c4_r0r1_vs_rc1": {
+      "total": 1024,
+      "matched": 898,
+      "passed": false,
+      "first_diff": {
+        "key": "r1_0_conv",
+        "pos": 0,
+        "ref": 2,
+        "cand": 4350
+      }
+    },
+    "dcut1_c4_r0r1_vs_rc1": {
+      "total": 1024,
+      "matched": 898,
+      "passed": false,
+      "first_diff": {
+        "key": "r1_0_conv",
+        "pos": 0,
+        "ref": 2,
+        "cand": 4350
+      }
+    },
+    "dcut0_c8_r0r1_vs_rc1": {
+      "total": 2048,
+      "matched": 2048,
+      "passed": true,
+      "first_diff": null
+    },
+    "dcut1_c8_r0r1_vs_rc1": {
+      "total": 2048,
+      "matched": 1922,
+      "passed": false,
+      "first_diff": {
+        "key": "r1_0_conv",
+        "pos": 0,
+        "ref": 2,
+        "cand": 4350
+      }
+    }
+  },
+  "draft_stats": {
+    "cand_dcut0_c1": {
+      "drafts_accepted": 452,
+      "drafts_offered": 1386,
+      "dcut_banner": false
+    },
+    "cand_dcut1_c1": {
+      "drafts_accepted": 452,
+      "drafts_offered": 1386,
+      "dcut_banner": true
+    },
+    "cand_dcut0_c4": {
+      "drafts_accepted": 644,
+      "drafts_offered": 970,
+      "dcut_banner": false
+    },
+    "cand_dcut1_c4": {
+      "drafts_accepted": 476,
+      "drafts_offered": 634,
+      "dcut_banner": true
+    },
+    "cand_dcut0_c8": {
+      "drafts_accepted": 1297,
+      "drafts_offered": 1937,
+      "dcut_banner": false
+    },
+    "cand_dcut1_c8": {
+      "drafts_accepted": 648,
+      "drafts_offered": 774,
+      "dcut_banner": true
+    }
+  }
+}

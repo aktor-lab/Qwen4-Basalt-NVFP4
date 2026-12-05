@@ -1,0 +1,219 @@
+{
+  "authors": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"
+  ],
+  "item": 210,
+  "candidate": "55cecfda43f8a0f0d974c9a42e3cac5db20a7827",
+  "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "phase": "spec8",
+  "checks": [
+    {
+      "tag": "S128-solo-cand-df2t16-dc0-D-det1-A",
+      "engine": "cand",
+      "mode": "solo",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0,df2_dcut=0",
+      "decode_lookups": 298880,
+      "decode_misses": 285919,
+      "dm_tail_device": true,
+      "round_groups": null,
+      "batch_rows": [],
+      "drafts_accepted": 271,
+      "drafts_offered": 809,
+      "dcut_lines": [],
+      "min_free_mib": 11555,
+      "err_tail": [],
+      "sane": true,
+      "vs_rc1_same_tag": "384/384",
+      "vs_rc1_spec0_oracle": "384/384",
+      "pass": true
+    },
+    {
+      "tag": "S128-solo-cand-df2t16-dc1-D-det1-A",
+      "engine": "cand",
+      "mode": "solo",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0,df2_dcut=1",
+      "decode_lookups": 298880,
+      "decode_misses": 285919,
+      "dm_tail_device": true,
+      "round_groups": null,
+      "batch_rows": [],
+      "drafts_accepted": 271,
+      "drafts_offered": 809,
+      "dcut_lines": [
+        "basalt serve: df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms"
+      ],
+      "min_free_mib": 11557,
+      "err_tail": [],
+      "sane": true,
+      "vs_rc1_same_tag": "384/384",
+      "vs_rc1_spec0_oracle": "384/384",
+      "pass": true
+    },
+    {
+      "tag": "S128-batch-cand-df2t16-dc0-D-det1-A",
+      "engine": "cand",
+      "mode": "batch",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0,df2_dcut=0",
+      "decode_lookups": 751040,
+      "decode_misses": 719090,
+      "dm_tail_device": true,
+      "round_groups": [
+        60,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "drafts_accepted": 321,
+      "drafts_offered": 488,
+      "dcut_lines": [],
+      "min_free_mib": 10879,
+      "err_tail": [],
+      "sane": true,
+      "vs_rc1_same_tag": "512/512",
+      "vs_rc1_spec0_oracle": "512/512",
+      "pass": true
+    },
+    {
+      "tag": "S128-batch-cand-df2t16-dc1-D-det1-A",
+      "engine": "cand",
+      "mode": "batch",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0,df2_dcut=1",
+      "decode_lookups": 725120,
+      "decode_misses": 693779,
+      "dm_tail_device": true,
+      "round_groups": [
+        73,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        8,
+        9,
+        12,
+        16
+      ],
+      "drafts_accepted": 242,
+      "drafts_offered": 325,
+      "dcut_lines": [
+        "basalt serve: df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms"
+      ],
+      "min_free_mib": 10901,
+      "err_tail": [],
+      "sane": true,
+      "vs_rc1_same_tag": "512/512",
+      "vs_rc1_spec0_oracle": "512/512",
+      "pass": true
+    },
+    {
+      "tag": "S128-batch-cand-df2t16-dc1-D-det1-B",
+      "engine": "cand",
+      "mode": "batch",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=0,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0,df2_dcut=1",
+      "decode_lookups": 725120,
+      "decode_misses": 693779,
+      "dm_tail_device": true,
+      "round_groups": [
+        73,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        8,
+        9,
+        12,
+        16
+      ],
+      "drafts_accepted": 242,
+      "drafts_offered": 325,
+      "dcut_lines": [
+        "basalt serve: df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms"
+      ],
+      "min_free_mib": 10901,
+      "err_tail": [],
+      "sane": true,
+      "vs_rc1_same_tag": "512/512",
+      "vs_rc1_spec0_oracle": "512/512",
+      "pass": true
+    },
+    {
+      "tag": "S128-batch-cand-df2t16-dc1-H-det1-A",
+      "engine": "cand",
+      "mode": "batch",
+      "rc": 0,
+      "crashed": false,
+      "complete": true,
+      "exp": "host_moe_plan=1,a3b_down_stream_min=65,df2_max_t=16,df2_solo_policy=0,df2_dcut=1",
+      "decode_lookups": 725120,
+      "decode_misses": 693779,
+      "dm_tail_device": false,
+      "round_groups": [
+        73,
+        0,
+        0,
+        0
+      ],
+      "batch_rows": [
+        2,
+        4,
+        6,
+        8,
+        9,
+        12,
+        16
+      ],
+      "drafts_accepted": 242,
+      "drafts_offered": 325,
+      "dcut_lines": [
+        "basalt serve: df2_dcut enabled: min_bs=2 max_k=8 knee=8 hyst=0.020 cost=(fixed=3.50 req=0.05 mem=0.15 comp=0.35) ms"
+      ],
+      "min_free_mib": 10849,
+      "err_tail": [],
+      "sane": true,
+      "vs_rc1_same_tag": "512/512",
+      "vs_rc1_spec0_oracle": "512/512",
+      "pass": true
+    }
+  ],
+  "gate_pass": true,
+  "matched": 2816,
+  "total": 2816
+}

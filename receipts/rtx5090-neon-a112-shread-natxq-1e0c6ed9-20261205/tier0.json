@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "build_host": "thinkstation",
+  "arch": "sm_120a",
+  "toolchain": "GCC 15.2.0, CUDA 13.1.115",
+  "commit": "1e0c6ed9100f2d01fe9c7ff95981c249fabb184e",
+  "parent_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "baseline_artifact_sha256": "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a",
+  "changed_cuda_units": [
+    "src/models/qwen4exp/kernels/native_moe.cu"
+  ],
+  "changed_unit_kernels": [
+    {
+      "symbol": "_ZN6basalt7kernels46_GLOBAL__N__a54c202a_13_native_moe_cu_15b99ec718dm_combine4_kernelILi10ELb0ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "regs": 72,
+      "static_smem": 64
+    },
+    {
+      "symbol": "_ZN6basalt7kernels46_GLOBAL__N__a54c202a_13_native_moe_cu_15b99ec718dm_combine4_kernelILi10ELb1ELb0ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "regs": 72,
+      "static_smem": 64
+    },
+    {
+      "symbol": "_ZN6basalt7kernels46_GLOBAL__N__a54c202a_13_native_moe_cu_15b99ec718dm_combine4_kernelILi10ELb1ELb1ELb0EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "regs": 96,
+      "static_smem": 64
+    },
+    {
+      "symbol": "_ZN6basalt7kernels46_GLOBAL__N__a54c202a_13_native_moe_cu_15b99ec718dm_combine4_kernelILi10ELb0ELb1ELb1EEEvPKfS4_S4_PKNS0_6DmPlanES4_S4_PfliPVKjjSA_PjS4_",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "regs": 96,
+      "static_smem": 64
+    },
+    {
+      "symbol": "_ZN6basalt7kernels46_GLOBAL__N__a54c202a_13_native_moe_cu_15b99ec717dm_combine_kernelEPKfS3_S3_PKNS0_6DmPlanES3_S3_PfliPVKjS9_jS3_",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "regs": 40,
+      "static_smem": 64
+    },
+    {
+      "symbol": "_ZN6basalt7kernels46_GLOBAL__N__a54c202a_13_native_moe_cu_15b99ec77combineEPKfS3_S3_PfliS3_",
+      "stack": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "regs": 40,
+      "static_smem": 0
+    }
+  ],
+  "new_or_increased_stack_spill_records": [],
+  "max_static_smem_bytes": 64,
+  "max_static_smem_limit_bytes": 101376,
+  "artifact_sha256": "7871189817ceb1fd79fa075eeb4d11c7a268d680c522f995907a42964dc052db",
+  "staged_at": "2026-12-04T20:59:29.677155+00:00"
+}

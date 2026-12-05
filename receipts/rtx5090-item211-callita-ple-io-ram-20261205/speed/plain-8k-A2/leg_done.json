@@ -1,0 +1,72 @@
+{
+  "leg": "plain-8k-A2",
+  "commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "arm": "A",
+  "ple_io": "direct",
+  "spec": 0,
+  "max_running": 64,
+  "max_context": 8704,
+  "contexts": "8192",
+  "exp": "a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+  "residency": {
+    "min_expert_cache_slots": 10240,
+    "max_expert_cache_slots": 10240,
+    "max_cpu_experts_per_layer": 0.0,
+    "full_10240": true,
+    "doorbell_mentions": 1,
+    "ple_io": "direct",
+    "ple_ram_staged": false,
+    "ple_file_mapping_fallback": false,
+    "ple_lock_incomplete": false,
+    "ple_log": [
+      "12-05 02:03:37 basalt generate: PLE on, table 160003584 rows of /home/lasse/models/Qwen4-35B-A3B-NVFP4.basalt"
+    ]
+  },
+  "board": {
+    "peak_vram_mib": 20674.0,
+    "steady_vram_mib": 20670.0,
+    "median_sm_mhz": 2715.0,
+    "active_median_sm_mhz": 2865.0,
+    "active_median_power_w": 429.3,
+    "peak_power_w": 436.1,
+    "max_temp_c": 60.0
+  },
+  "telemetry_rows": [
+    {
+      "pp": 8232,
+      "tg": 200,
+      "tps": 329.5,
+      "acc_pct": null,
+      "dl": null,
+      "ms_per_win": 3.0349,
+      "ttft_s": 0.5
+    },
+    {
+      "pp": 8232,
+      "tg": 200,
+      "tps": 330.0,
+      "acc_pct": null,
+      "dl": null,
+      "ms_per_win": 3.0303,
+      "ttft_s": 0.5
+    },
+    {
+      "pp": 8243,
+      "tg": 200,
+      "tps": 329.7,
+      "acc_pct": null,
+      "dl": null,
+      "ms_per_win": 3.0331,
+      "ttft_s": 0.5
+    },
+    {
+      "pp": 8243,
+      "tg": 200,
+      "tps": 330.9,
+      "acc_pct": null,
+      "dl": null,
+      "ms_per_win": 3.0221,
+      "ttft_s": 0.5
+    }
+  ]
+}
