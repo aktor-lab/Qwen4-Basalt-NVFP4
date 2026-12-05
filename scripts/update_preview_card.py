@@ -104,19 +104,16 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     rspark = verified["dgx_spark_gb10"]
     r5060 = verified["rtx5060ti_16gb"]
 
-    # Hero prefers the verified community-1 decode-only overall rate (bit-exact
-    # vs --spec 0); falls back to the c=1 8K DFlash2 HTTP receipts.
-    community1 = r5090.get("community1_decode_only_overall_tok_s")
-    if community1 is not None:
-        hero_val = float(community1)
-        hero_pill_label = "RTX 5090 · community-1"
-    else:
-        hero_val = float(
-            r5090.get("c1_8k_dflash2_direct_int8_tok_s")
-            or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
-            or r5090["c1_8k_dflash2_tok_s"]
-        )
-        hero_pill_label = "RTX 5090 · DFlash2 HTTP 8K"
+    # Hero is the balanced multi-workload calibrated c=1 8K DFlash2 HTTP figure.
+    # The community-1 overall rates (877.4 / 901.5 tok/s) are ~75% struct-weighted
+    # (greedy T=0) and are never used as a bare headline; README reports them
+    # only with the explicit per-workload (prose / code / conv / struct) breakdown.
+    hero_val = float(
+        r5090.get("c1_8k_dflash2_direct_int8_tok_s")
+        or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
+        or r5090["c1_8k_dflash2_tok_s"]
+    )
+    hero_pill_label = MASTER_PILL_LABEL
     hero_speed = f"{hero_val:.1f}"
 
     # Card 1 prefers the verified c=64 decode aggregate; falls back to c=8 decode.
@@ -260,6 +257,8 @@ HERO_CLEAR_BOX = (61, 214, 396, 280)
 # gradient and the border, rounded caps and outer glow stay untouched.
 PILL_CLEAR_BOX = (416, 232, 686, 254)
 PILL_CENTER_X = 550.5
+# Label already rendered pixel-perfect in the master backdrop pill.
+MASTER_PILL_LABEL = "RTX 5090 · DFlash2 HTTP 8K"
 PILL_BASELINE = 249.0
 
 
@@ -592,6 +591,20 @@ def _fit_style(cp: _CairoPango, cr: int, text: str, style: TextStyle, max_w: flo
     return TextStyle(style.weight, style.px * 0.8, style.tracking)
 
 
+def _draw_pill_label(cp: _CairoPango, cr: int, model: BannerModel) -> None:
+    g = cp.gobject
+    px0, py0, px1, py1 = PILL_CLEAR_BOX
+    pill = _fit_style(cp, cr, model.hero_pill_label, PILL_STYLE, float(px1 - px0 - 6))
+    lay = cp.layout(cr, model.hero_pill_label, pill)
+    e = _extents(cp, lay)
+    ink_left = PILL_CENTER_X - e.ink_w / 2.0
+    ink_top = PILL_BASELINE - e.baseline + e.ink_y
+    if ink_top < py0 + 1 or ink_top + e.ink_h > py1 - 1:
+        raise RuntimeError(f"Hero pill label {model.hero_pill_label!r} overflows the pill clear box")
+    _draw(cp, cr, lay, ink_left, PILL_BASELINE, rgb=PILL_RGB)
+    g.g_object_unref(lay)
+
+
 def draw_text_layer(cp: _CairoPango, cr: int, model: BannerModel) -> None:
     """Draw hero line and the three stat cards onto an already-cleaned surface."""
     g = cp.gobject
@@ -609,17 +622,10 @@ def draw_text_layer(cp: _CairoPango, cr: int, model: BannerModel) -> None:
     for lay in (lay_num, lay_num_sp, lay_unit):
         g.g_object_unref(lay)
 
-    # Hero pill label, centred on the pill on the master's baseline.
-    px0, py0, px1, py1 = PILL_CLEAR_BOX
-    pill = _fit_style(cp, cr, model.hero_pill_label, PILL_STYLE, float(px1 - px0 - 6))
-    lay = cp.layout(cr, model.hero_pill_label, pill)
-    e = _extents(cp, lay)
-    ink_left = PILL_CENTER_X - e.ink_w / 2.0
-    ink_top = PILL_BASELINE - e.baseline + e.ink_y
-    if ink_top < py0 + 1 or ink_top + e.ink_h > py1 - 1:
-        raise RuntimeError(f"Hero pill label {model.hero_pill_label!r} overflows the pill clear box")
-    _draw(cp, cr, lay, ink_left, PILL_BASELINE, rgb=PILL_RGB)
-    g.g_object_unref(lay)
+    # Hero pill label, centred on the pill on the master's baseline. The master
+    # label is kept as-is (its pixels were never erased).
+    if model.hero_pill_label != MASTER_PILL_LABEL:
+        _draw_pill_label(cp, cr, model)
 
     for (x0, _y0, x1, _y1), card in zip(_CARD_BOXES, model.cards):
         left = float(x0) + CARD_INK_INSET
@@ -665,14 +671,15 @@ def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes
         # The hero box's right edge sits in the hero pill's glow, so it is
         # rebuilt column-by-column from the rows above and below only.
         _coons_fill(data, stride, HERO_CLEAR_BOX, sides=False)
-        _coons_fill(data, stride, PILL_CLEAR_BOX)
+        if model.hero_pill_label != MASTER_PILL_LABEL:
+            _coons_fill(data, stride, PILL_CLEAR_BOX)
         for card_box in _CARD_BOXES:
             _coons_fill(data, stride, _card_clear_box(card_box))
         c.cairo_surface_mark_dirty(surface)
 
         draw_text_layer(cp, cr, model)
 
-        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False, dir=DEFAULT_OUT.parent) as tmp:
             tmp_path = Path(tmp.name)
         try:
             rc = c.cairo_surface_write_to_png(surface, str(tmp_path).encode("utf-8"))
