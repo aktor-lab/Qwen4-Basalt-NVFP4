@@ -2,7 +2,7 @@
 
 **Authors:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
 
-A repeat of the internal run README-setup run (`receipts/gb10-readme-setup-cea5baa9-20261205/`) with one intended change: the engine is the RC3 GB10 stack `829a9755` (internal run, KEEP) instead of public `cea5baa9`. Same box (DGX Spark #2), same legacy pack file, same external RadixArk DFlash2 drafter files, same pinned expert profile, identical `basalt serve` argv, stock clocks, nothing else on the GPU. Measured with public aktor-verify **0.1.6** (internal run used 0.1.5), 1 request, 8K, README Step 6 command with `--weights`. Nothing was tuned.
+A repeat of the internal run README-setup run (`receipts/gb10-readme-setup-cea5baa9-20261205/`) with one intended change: the engine is the RC3 GB10 stack `829a9755` (KEEP) instead of public `cea5baa9`. Same box (DGX Spark #2), same legacy pack file, same external RadixArk DFlash2 drafter files, same pinned expert profile, identical `basalt serve` argv, stock clocks, nothing else on the GPU. Measured with public aktor-verify **0.1.6** (internal run used 0.1.5), 1 request, 8K, README Step 6 command with `--weights`. Nothing was tuned.
 
 ## Engine identity
 
@@ -10,7 +10,7 @@ The run used lab commit `829a9755c1dc63b5d10a69054839212c72e9118a` (`private lab
 
 ## Result
 
-| Field | `829a9755` (this run, aktor-verify 0.1.6) | `cea5baa9` (internal run, aktor-verify 0.1.5) | Δ |
+| Field | `829a9755` (this run, aktor-verify 0.1.6) | `cea5baa9` (aktor-verify 0.1.5) | Δ |
 |---|---|---|---|
 | aktor-verify exit code | **0** (expected range `ok`) | 0 | |
 | Decode, code (median of 3) | **99.72 tok/s** (100.11 / 99.61 / 99.72) | 93.66 (93.68 / 93.08 / 93.66) | **+6.5%** |

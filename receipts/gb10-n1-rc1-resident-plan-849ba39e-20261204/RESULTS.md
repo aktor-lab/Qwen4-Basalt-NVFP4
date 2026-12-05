@@ -11,7 +11,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), internal run card |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified) |
 | Candidate | `private lab engine` `opt/qwen4-rc1-resident-plan-o-n` @ `849ba39e`, "qwen4exp: plan resident expert groups in linear work". basalt sha256 `30d791a2cde963f43954e1f70e8c47a61455de7f44f65012ceca099087614a76`, built on DGX Spark #1 (Grace cores 12-19, ccache `~/qwen4-ccache`) and staged in CAS `<cas>/30d791a2…/` |
 | Baseline | RC1 `4e74c440`, basalt sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d` (pre-staged CAS, not rebuilt) |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt`; DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2` |

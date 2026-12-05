@@ -7,11 +7,11 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 >
 > - **Arm A passes.** `dec_moe_parity --a3b` is bitwise equal to the independent host plan in **90 of 90** checks at T = 1, 3, 8, 9, 12, and 16 rows (including staged split, rows, and tail).
 > - **Arm B (`batchAA` at 128 slots, `c=4` real BGEN `--spec 0`) fails.** Two identical cold launches with `host_moe_plan=1,a3b_down_stream_min=65` agree on only **362 of 512** token IDs (`first_diff=[46, null, 90, 96]` across conv, struct, prose, code).
-> - Pinning nonresident A3B decode experts to the CPU in both planners (`9876d94a`) did **not** eliminate the batched partial-residency nondeterminism seen on parent `e5a59abf` (internal run, 392/512) and `19f107de` (internal run, 354/512).
+> - Pinning nonresident A3B decode experts to the CPU in both planners (`9876d94a`) did **not** eliminate the batched partial-residency nondeterminism seen on parent `e5a59abf` (392/512) and `19f107de` (354/512).
 
 ## Candidate & Provenance
 
-- **Item:** #56 (internal run card)
+- **Item:** #56 (internal run)
 - **Repository / Branch / Commit:** `private lab engine` `fix/qwen4-1263-16gb-batch-c4-determinism` `9876d94a979bcdd6813e82a9be7c7c91a5a21712` (parent `e5a59abf41122a5f2e0b39e573872def449dec1e`)
 - **Verified digests (`binaries.sha256`):**
   - `basalt`: `9faee67219811a376684c8c1377f00f1d93dd5bab74aed274601930fd3651eea`

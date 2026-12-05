@@ -7,7 +7,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 ## Provenance
 
 - **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped).
-- **Queue Card:** internal run card (internal run, auto-promoted from RTX 5090 Tier-2 PASS).
+- **Run:** internal run (auto-promoted from RTX 5090 Tier-2 PASS).
 - **Official Pack:** `jesdga/Qwen4-35B-A3B-Basalt` (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0)
   - **SHA-256 (verified):** `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`
 - **Baseline (`40b560297b`):** `40b560297b5a9730c86497d266a8801aacdb2d17` (`private lab engine`)

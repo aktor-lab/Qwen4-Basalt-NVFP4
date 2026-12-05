@@ -19,7 +19,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 | Role | Commit | CAS sha256 (verified on RTX 5060 Ti box) | Toolchain |
 |---|---|---|---|
-| A (parent) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d` | `58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93` (internal run's parent) | CUDA 13.4.92 (`nvcc-gcc15`) + g++-15 15.3.0, `sm_120a`, Release, `qwen4exp` |
+| A (parent) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d` | `58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93` (the earlier run's parent) | CUDA 13.4.92 (`nvcc-gcc15`) + g++-15 15.3.0, `sm_120a`, Release, `qwen4exp` |
 | B (candidate) | `private lab engine` `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` | `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` (RTX PRO 4500 box build, internal runs) | same, `toolchain_check: match` |
 
 - The card's artifact `9bb44325…` (RTX 5090 box) no longer exists and Site-B cannot reach it (see internal runs). B is therefore the RTX PRO 4500 box CAS build `4e5d07d2` of the same commit.

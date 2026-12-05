@@ -8,7 +8,7 @@
 
 > [!IMPORTANT]
 > **Verdict: PASS / CONDITIONAL KEEP (Parity 100% CLEAN; Clean ABBA Winners Identified — Unheld to `queued` for `RTX 5090 box` RTX 5090 & `RTX PRO 6000 box` RTX PRO 6000 Confirmation ABBA).**
-> 1. **Phase 1 Matched-Control Parity Bisect: 23,552 / 23,552 (100.00% BIT-EXACT PASS).** Every single staged CallitaCrushes flag in `f8139c09` (`abb5f468`) — individually (`arm1..arm4`) and all 5 combined (`arm5`) — matches untouched `4e74c440` (`72cc3331`) **bit-for-bit** at DF2 `c=8` (2 rounds, both with and without `df2_c4_cap=8,df2_busy_slots=8`) and on sampled DF2 `c=4` (`top_k=40`, `top_k=64`, `top_k=0`). Internal run's Round-2 slot-0 token-`2` flip is **100% pre-existing in untouched `72cc3331` under `df2_c4_cap=8`** (consistent with internal run `rtxpro4500-rc1-unified-4e74c440-20261204` and internal run).
+> 1. **Phase 1 Matched-Control Parity Bisect: 23,552 / 23,552 (100.00% BIT-EXACT PASS).** Every single staged CallitaCrushes flag in `f8139c09` (`abb5f468`) — individually (`arm1..arm4`) and all 5 combined (`arm5`) — matches untouched `4e74c440` (`72cc3331`) **bit-for-bit** at DF2 `c=8` (2 rounds, both with and without `df2_c4_cap=8,df2_busy_slots=8`) and on sampled DF2 `c=4` (`top_k=40`, `top_k=64`, `top_k=0`). The earlier run's Round-2 slot-0 token-`2` flip is **100% pre-existing in untouched `72cc3331` under `df2_c4_cap=8`** (consistent with internal run `rtxpro4500-rc1-unified-4e74c440-20261204` and internal run).
 > 2. **Phase 2 Per-Flag Cold ABBA (`speed_receipt.py --profile iterate`, 8K `int8`, stock 200 W, prefill skipped):**
 >    - **`q80p_center_seed=1` (`arm1`):** **CLEAN KEEP** — **`+4.15%`** HTTP decode (`+1.70%` E2E, `−4.46%` engine `ms/win`, 2/2 legs > max baseline, 0.87% A spread) at `c=1` DF2; neutral (`+0.21%`) at `c=1` Plain.
 >    - **`batch_vhead_screen=1` + `q80p_center_seed=1` (`arm2b`):** **CLEAN KEEP AS PAIR** — `batch_vhead_screen=1` **alone (`arm2a`) regresses `−0.88%`** at `c=8` DF2 (batched columns have `seed_tok == nullptr`), whereas pairing with `q80p_center_seed=1` (`arm2b`) delivers **`+3.24%`** (`p2c`, 0.51% A spread) and **`+1.95%`..`+2.90%`** (`p2d`) across `c=4, 8` DF2 with zero regression at `c=16, 32`.
@@ -22,7 +22,6 @@
 
 | Item | Value |
 |---|---|
-| **Queue Card** | internal run card (P1 internal run / #219) |
 | **Candidate Binary** | `private lab engine` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d` (`neon/callita-5090-flags-on-4e74c440`), CAS SHA-256 `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` (verified on host) |
 | **Baseline Binary** | Untouched RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` (verified on host) |
 | **Build Policy** | **Zero builds** — pure pre-staged `sm_120a` CAS binaries (identical Ubuntu 24.04 / CUDA 13.0.88 / GCC 13.3 toolchain) |
@@ -38,7 +37,7 @@
 
 Raw `basalt --serve` with `--deterministic-parity`, 128 greedy tokens/row, 2 rounds (`conv, struct, prose, code` × 2) at DF2 `--spec 8`, `c=8`, plus matched-control sampled DF2 `c=4` (`temperature=0.7, seed=42`, `top_k=40, 64, 0`). Full JSON in `phase1_bisect_summary.json`.
 
-### 2.1 Root-Cause Isolation of internal run's Round-2 Slot-0 Token-`2` Flip (Untouched `72cc3331`)
+### 2.1 Root-Cause Isolation of the earlier run's Round-2 Slot-0 Token-`2` Flip (Untouched `72cc3331`)
 
 | Untouched `72cc3331` Control Leg (`c=8`, 2 rounds) | Round-2 Slot-0 (`conv`) First Token | vs `base_spec0_c8` (2,048 tok) | Finding |
 |---|---:|---:|---|

@@ -8,7 +8,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **The gap is the expert profile.** In the same session, A→B→B→A, the previous 81,940 B profile `ac2ea854` is **+20.5% to +54.1%** faster on every prose/conv/structured cell (all 95% CIs above zero) and +4..+21% on code. Mechanism: decode expert-cache hit rate **61.5% → 76.0%** at `c=1` and **54.7% → 70.9%** at `c=8` with identical slots and VRAM. With `ac2ea854` the 3-workload means are **136.6 / 203.2 / 251.6**, at or above the public row.
 > - **But `ac2ea854` changes the greedy output** on the official pack (`272/3,072` tokens match `2a49b086` at `c=1`, first diffs at token 1–48), so swapping the pin back needs a quality check (KLD vs BF16) and a DF2-vs-`--spec 0` gate on that profile first.
 
-Queue item: Internal run (`RTX 5060 Ti box`), requested by release. Run: `the internal benchmark runner run --profile qualify` job `qualify`, COMPLETED in 3,363 s, 20/20 launches OK.
+Internal run (`RTX 5060 Ti box`), requested by release. Run: `the internal benchmark runner run --profile qualify` job `qualify`, COMPLETED in 3,363 s, 20/20 launches OK.
 
 ## Setup (exactly what users get)
 

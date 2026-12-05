@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (internal run): 8K exact greedy parity (c=1,4,8,16,32,64) and c=64->c=1 decongestion + BSTOP + slot reuse.
+"""Internal run: 8K exact greedy parity (c=1,4,8,16,32,64) and c=64->c=1 decongestion + BSTOP + slot reuse.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import hashlib

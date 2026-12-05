@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`): Enntity GPTQ NVFP4 → `.basalt` quality + speed vs the current Basalt pack — internal run (internal run)
+# RTX 5090 32 GB (`sm_120a`): Enntity GPTQ NVFP4 → `.basalt` quality + speed vs the current Basalt pack — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

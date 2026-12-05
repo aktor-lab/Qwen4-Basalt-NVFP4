@@ -2,7 +2,6 @@
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 
-- **Queue Card:** internal run card (internal run)
 - **Repo / Branch:** `private lab engine` (`rebase/qwen4-main-9de6226b-dflash2`)
 - **Candidate Commit:** `65090c15cbb9e7a1bb040ea053377550512ad309` (binary SHA-256: `3232b1ff52beb9a5fab8712e897064d4f61929a614a366e71054d9ff794d2917`)
 - **Baselines:**

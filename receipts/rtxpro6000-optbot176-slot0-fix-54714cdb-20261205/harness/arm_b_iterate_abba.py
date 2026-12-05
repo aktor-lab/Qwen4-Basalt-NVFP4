@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (P0 internal run) Arm B Part 2: Cold bracketed ABBA via bench/speed_receipt.py --profile iterate.
+"""Internal run Arm B Part 2: Cold bracketed ABBA via bench/speed_receipt.py --profile iterate.
 Baseline RC1 (4e74c440) vs Candidate (54714cdb) on RTX PRO 6000 Blackwell (96 GB, sm_120).
 DECODE AND CONCURRENCY ONLY — prefill metrics omitted from summary.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).

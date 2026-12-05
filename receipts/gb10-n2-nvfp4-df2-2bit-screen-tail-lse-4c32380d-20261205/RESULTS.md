@@ -7,7 +7,7 @@
 ## Summary
 
 - **Branch / commit:** `private lab engine` `opt/qwen4-df2-2bit-screen-tail-lse` (`4c32380d518044bd832900140fe5dbd625501ecc`) on top of `02399f7bb59b52c69e1feed5a869e640efb47bd9` (prior internal run receipt `private recipe repo @ 3bd0294`, archive `basalt-gb10-gb10-n2-run-nvfp4-df2-2bit-screen-02399f7b`).
-- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), internal run card.
+- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`).
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (production NVFP4 DFlash2 path in `dflash2_nvfp4.cpp` / `dflash2_q4.cu`).
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard, **0 kills** across all 20 parity + ABBA sessions). All builds completed on `DGX Spark #2` before timed brackets; zero builds on `CPU host` or `DGX Spark #1`.
 

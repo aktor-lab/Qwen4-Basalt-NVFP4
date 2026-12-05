@@ -22,7 +22,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 >   - `dm=device` was confirmed in every device arm. Host arms log `device-planned MoE tail is off: host planning requested`.
 > - **Resources:** minimum free VRAM was **9,985 MiB** overall; RC device arms stayed at ≥10,035 MiB. There was no OOM, no preemption, and no BWAIT/ERR. Root `/` kept ≥16.489 GB free. GPU 1 (Vault) was never probed.
 
-Queue item: Internal run (`RTX 5060 Ti box`, card internal run card).
+Internal run (`RTX 5060 Ti box`).
 
 ## Binaries and fixed setup
 
@@ -123,4 +123,4 @@ The cold request's submit-to-last-token time was 54.9–61.1 s for base (median 
 - `harness/`: all runner scripts and pinned fixture IDs/profile.
 - `tier1_parity/`: gate summaries, all IDs, `dec_moe_parity` output, binary SHA-256s.
 - `tier23_abba/`: driver logs for both ABBA orders, `abba-summary.json` (per launch and per cell), `analyze.txt`.
-- `run-logs.tar.gz`: every engine stderr log, GPU 0 monitor CSV and JSON result.
+- `run-logs.tar.gz` (not published): every engine stderr log, GPU 0 monitor CSV and JSON result.

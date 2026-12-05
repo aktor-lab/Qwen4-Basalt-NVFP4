@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell (32 GB, sm_120a) — internal run / internal run: RC1 Slot-0 + Verify-Window M-RoPE + CMA/THP Pinned-RAM + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
+# RTX PRO 4500 Blackwell (32 GB, sm_120a) — internal run: RC1 Slot-0 + Verify-Window M-RoPE + CMA/THP Pinned-RAM + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
 
 - **Verdict:** **PASS / KEEP** (exact-lane Tier-1/2 PASS on RTX PRO 4500 32 GB; kept queued for remaining `sm_120` targets: `RTX 5060 Ti box`, `RTX 5090 box`, `RTX PRO 6000 box`)
 - **Equal Co-Authors & Collaborators:** Lasse ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`) & Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / `@niklaslenz_ai`)

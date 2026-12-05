@@ -38,7 +38,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - The c=1 percentages compare different accepted-token mixes and should be read as indicative.
 > - **Startup cost:** RC2 takes about 1.1 s longer to start (4.9 s vs 3.8 s at c=8; 5.4 s vs 3.7 s at c=4). This is likely the cost of the cold-mmap fix doing its work up front instead of during decode. It is not counted in decode or E2E.
 
-Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
+Internal run (`RTX 5060 Ti box`).
 
 ## Binaries and setup
 
@@ -194,4 +194,4 @@ NVMe GiB is the NVMe data read during the launch, from `/sys/block/nvme0n1/stat`
   - `bench224-pooled-analysis.json`, plus the per-order analyses `bench224-aba-analysis.json` and `bench224-bab-analysis.json`.
   - `io-per-launch.json` and the `gpu_run` job receipt.
 - `results.json`: a machine-readable summary.
-- `run-logs.tar.gz`: every engine stderr log, GPU 0 monitor CSV, root-disk samples, ZFS/NVMe I/O snapshots and per-launch JSON result.
+- `run-logs.tar.gz` (not published): every engine stderr log, GPU 0 monitor CSV, root-disk samples, ZFS/NVMe I/O snapshots and per-launch JSON result.

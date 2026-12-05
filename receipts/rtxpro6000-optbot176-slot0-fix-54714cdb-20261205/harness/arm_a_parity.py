@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (P0 internal run) Arm A: Internal run slot-0 admission parity on RTX PRO 6000 (sm_120).
+"""Internal run Arm A: Internal run slot-0 admission parity on RTX PRO 6000 (sm_120).
 Candidate: 54714cdb4437eb21bda3a18f9800921ac6688f35 vs Baseline RC1: 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 

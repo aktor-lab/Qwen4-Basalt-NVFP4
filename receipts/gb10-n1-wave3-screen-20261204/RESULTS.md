@@ -20,6 +20,6 @@ All guarded invocations used 2.5 GiB soft, 4 s hold, and 1 GiB hard thresholds. 
 
 During reference setup the two RAM-PLE processes caused memory pressure. A separate preliminary reference attempt encountered a legitimate EOS at 29 tokens. Those attempts supplied no scored rates. The final reference and candidates shared the same ready-engine configuration, warmup and EOS accounting. A preflight saw the previous process exit after the Opt2 deadline and deferred the Opt1 kernel invocation until GPU idle was confirmed.
 
-[Machine receipt](receipt.json) · [Raw protocol, engines and telemetry](raw-logs.tar.gz) · [Screen config](../../configs/gb10-n1-wave3-screen.toml)
+[Machine receipt](receipt.json) · [Screen config](../../configs/gb10-n1-wave3-screen.toml) · The raw logs are not published; they record machine-specific paths.
 
 Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>

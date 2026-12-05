@@ -10,7 +10,6 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - **Candidate Binary (CAS):** `cafda9ea56127a664ef0a5ce0e107d704d27fbea` (`40b560297b` + PR `#1296` `hc_block_input` tap)
   - **Binary SHA-256:** `6d05daaaea2678cffb1ac85007129c6f8f1bea103e5b27f7b0c736b3b17a47ff`
   - **Unit kernel parity:** `dflash2_tap_parity` **PASS** (0 diffs vs host reference across rows 1, 7, 9, 64, 2048 for both `hc_mean` and `hc_block_input`).
-- **Queue Item:** internal run card (internal run).
 
 ---
 

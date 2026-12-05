@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Q8_0 `fc`/`conv` Planes for NVFP4 DFlash2 Drafter (`--exp df2_nvfp4_q8_fc=1` vs `=0`, `003700a9`) — internal run (P1 internal run)
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): Q8_0 `fc`/`conv` Planes for NVFP4 DFlash2 Drafter (`--exp df2_nvfp4_q8_fc=1` vs `=0`, `003700a9`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

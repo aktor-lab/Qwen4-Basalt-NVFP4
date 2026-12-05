@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): Upstream `22d2323f..0b319831` QSA + Session-Cache Fixes — cross-arch promotion gate (`87f04e88` on `20031013`, internal run / internal run)
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): Upstream `22d2323f..0b319831` QSA + Session-Cache Fixes — cross-arch promotion gate (`87f04e88` on `20031013`, internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -9,7 +9,6 @@
 - **Candidate:** `private lab engine` `opt/qwen4-upstream-0b319831-qsa-fixes` @ `87f04e88fb8f2d97805534b532bc513b105317c0`, CAS `33f5f8bf50d6412b3fa4cb7667e1db90fc3dabd5c628f6f82b21a1754704332d` (pre-staged).
 - **Parent / A-arm:** `20031013d03097fde405d85559640d06bfeb8912`. It was **rebuilt on RTX PRO 4500 box** into CAS `44a9f3cb7aa12b181c00238e05274247c93f5b2f3a9a7bca72373a9ebc9cc293` using the candidate's exact toolchain: overlay `nvcc` CUDA 13.4.92 + `g++-15`, `BASALT_MODELS=qwen4exp`, `120a-real`, ccache. See `harness/build-parent.sh` and `cas-stage-parent.json`.
   - **Why the rebuild:** the queued baseline CAS `0b47770d…` was built in a CUDA 13.0.88 / GCC 13.3 container. The candidate used CUDA 13.4.92 / GCC 15.3. That toolchain difference alone changes 1,475 kernel resource signatures (`tier0/cross_toolchain_A0_vs_B_summary.txt`), which would confound the speed A/B. `0b47770d` was kept as an informational parity cross-check.
-- **Queue cards settled:** internal run card (P12) and internal run card (P20). Internal run.
 - **Weights / drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + DFlash2 (`./qwen4-basalt/qwen4-basalt/dflash2`, 720.18 MiB head + scratch).
 - **Zero kernel edits** by this runner. Zero builds or compute on `CPU host`.
 

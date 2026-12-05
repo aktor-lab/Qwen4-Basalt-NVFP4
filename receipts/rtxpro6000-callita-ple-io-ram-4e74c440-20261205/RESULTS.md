@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`) — `--ple-io ram` launch lever from `recipe/launch_blackwell_5090_qwen4_nvfp4.sh`, used **without** its `sudo -n prlimit --memlock=unlimited` line.
 
-RTX PRO 6000 box confirmation of internal run card (internal run lever); RTX 5090 box RTX 5090 half is internal run (`receipts/rtx5090-callita-ple-io-ram-20261205/`).
+RTX PRO 6000 box confirmation of internal run (internal run lever); RTX 5090 box RTX 5090 half is internal run (`receipts/rtx5090-callita-ple-io-ram-20261205/`).
 
 ## Summary
 

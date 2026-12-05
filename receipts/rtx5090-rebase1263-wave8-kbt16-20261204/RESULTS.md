@@ -2,7 +2,7 @@
 
 Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: PASS (PROMOTE).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Queue item internal run card, 2026-12-04.
+**Verdict: PASS (PROMOTE).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Internal run, 2026-12-04.
 
 | Gate | Result |
 | --- | --- |
@@ -94,4 +94,4 @@ PROMOTE. Parity is exact in every cell (spec 0, spec 8 at t=8/t=40, q80p, batch,
 - The c=4/c=8 pure-decode deltas are dominated by draft-acceptance outliers and should not be quoted as speedups; quote e2e or the fixed-prompt numbers.
 - The deterministic-parity reset uses the non-deterministic oracle because af7153c7 lacks the flag.
 - The shipped Arm A binaries are a Debian 13 rebuild (`73dbc196...`, `06267f3b...`), not the queue's `9a04ebed...` / `36bdd153...`.
-- `raw-logs.tar.gz` holds the engine and server logs of every run.
+- `raw-logs.tar.gz` (not published) holds the engine and server logs of every run.

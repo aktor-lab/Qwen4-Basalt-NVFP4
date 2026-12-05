@@ -5,7 +5,6 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 > [!WARNING]
 > **Verdict: REJECT for 16 GB as built.** `40b560297b` does not carry the 16 GB partial-residency fix `6b8c080c` (`fix/16gb-partial-residency-dflash2`). On this card its speculative decode (MTP and DFlash2) is not lossless against `--spec 0`, is not repeatable from launch to launch, and it crashes (`SIGSEGV in verify batch: the CPU experts of layer`) at `c=4 df2_max_t=16` and `c=8 df2_max_t=40`. The same-toolchain upstream baseline `af7153c7` shows the same parity failures, so the defect comes with #1263's base, not with our rebase commits. The plain `--spec 0` path is clean (384/384 vs `af7153c7`, repeatable) and 8.7% faster than the RTX 5060 Ti box champion. Forward-port `6b8c080c` onto the rebase and re-run this gate before any 16 GB use.
 
-Queue card: internal run card (internal run).
 
 ## What was run
 
@@ -110,5 +109,5 @@ Forward-port `6b8c080c` (runtime `n_embd` strides in `expert_pool_dispatch_multi
 - `speed-summary.json`, `speed.log.txt` — speed A/B
 - `output-ids.jsonl.gz` — generated token IDs for every launch
 - `gpu0.csv.gz` — GPU 0 memory, utilisation, power and clock samples per launch
-- `raw-logs.tar.gz` — engine stderr, root-disk and Vault before/after records
+- `raw-logs.tar.gz` (not published) — engine stderr, root-disk and Vault before/after records
 - `binaries.sha256`, `provenance.json`, `harness/`

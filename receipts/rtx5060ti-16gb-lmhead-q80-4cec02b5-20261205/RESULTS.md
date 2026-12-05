@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Interpretation:** the wide LM head saves about one 540 MB weight pass per verify window with ≥9 rows. On this card that is about 1.2 ms out of a 300–600 ms window, which is dominated by CPU-tier expert misses (~98%). A gain of 0.2–0.4% is expected and is below the noise floor. The breakthrough measured on the RTX PRO 4500, RTX PRO 6000 and GB10 needs M>8 on a bandwidth-bound card. That does not apply to the 16 GB S128 recipe at c≤8.
 > - **Follow-up:** re-check cold c=8 H0 once the candidate is rebased onto the `1f760013` MADV fix, where the stalls disappear. If the −7.6% survives without stalls, treat it as a regression on this card.
 
-Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
+Internal run (`RTX 5060 Ti box`).
 
 ## Binaries and setup
 
@@ -31,7 +31,7 @@ Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
 | Baseline (RC1) | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 
 - **No builds and no kernel edits.** Both binaries are the pre-built `sm_120` CAS artifacts from the RTX PRO 4500 box `qwen4-cas` cache. They were streamed to RTX 5060 Ti box and checked against their SHA-256 on arrival (`tier1_parity/binaries.sha256`).
-- **CAS packaging defect, worked around without a build.** The candidate CAS binary needs `sqrtf@GLIBC_2.43`. It was relinked on RTX PRO 4500 box (Arch, glibc 2.44), even though its manifest claims the RC1 Ubuntu 24.04 toolchain. The first launch in the `python:3.12-slim` container (Debian glibc 2.41) therefore failed with `GLIBC_2.43 not found`. That failed run is kept in `run-logs.tar.gz` under `failed-glibc/`.
+- **CAS packaging defect, worked around without a build.** The candidate CAS binary needs `sqrtf@GLIBC_2.43`. It was relinked on RTX PRO 4500 box (Arch, glibc 2.44), even though its manifest claims the RC1 Ubuntu 24.04 toolchain. The first launch in the `python:3.12-slim` container (Debian glibc 2.41) therefore failed with `GLIBC_2.43 not found`. That failed run is kept in `run-logs.tar.gz` (not published) under `failed-glibc/`.
   - **Workaround:** the pre-built glibc 2.44 `ld-linux-x86-64.so.2`, `libc.so.6` and `libm.so.6` from RTX PRO 4500 box are bind-mounted read-only into the container (`tier1_parity/glibc244.sha256`). **Both arms ran on this same glibc**, so the A/B is matched.
   - The candidate matching the internal run oracle (recorded under glibc 2.41) also shows that the libc swap does not change token IDs.
   - **Follow-up for the build host:** CAS relinks should target the RC1 glibc ≤2.39 baseline.
@@ -132,4 +132,4 @@ Notes:
 - `harness/`: runner (`run-c5f5b9.sh`, with the glibc 2.44 bind-mounts), parity gate (`gate196.py`), measurement (`measure196.py`, `identity.py`, `greedy_identity.py`), bracket driver and analysis (`aba196.py`, `analyze196.py`, `pool196.py`) and fixture IDs.
 - `tier1_parity/`: `gate_pass.json` (fast_gate), per-phase gate summaries, `all-ids.jsonl`, `binaries.sha256`, `glibc244.sha256`.
 - `tier2_aba/`: driver stdout for both orders, per-order analysis JSONs and `pooled196.json`.
-- `run-logs.tar.gz`: every engine stderr log, GPU 0 monitor CSV, root-disk samples, ZFS/NVMe I/O snapshots and JSON result, including the first launch that failed on glibc (`failed-glibc/`).
+- `run-logs.tar.gz` (not published): every engine stderr log, GPU 0 monitor CSV, root-disk samples, ZFS/NVMe I/O snapshots and JSON result, including the first launch that failed on glibc (`failed-glibc/`).

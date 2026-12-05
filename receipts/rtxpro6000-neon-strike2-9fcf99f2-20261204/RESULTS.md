@@ -3,7 +3,7 @@
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
 **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
-**Queue Card:** internal run card *(left open for `RTX 5090 box` RTX 5090 32 GB residency-floor evaluation)*  
+**Run:** internal run *(left open for `RTX 5090 box` RTX 5090 32 GB residency-floor evaluation)*  
 **Verdict (PRO 6000 96 GB):** **REJECT (DOES NOT CROSS >= +5% BREAKTHROUGH BAR; REGRESSES `-1.88%` TO `-3.55%` VS PROMOTED SINGLE-LEVER CHAMPION `4cec02b5`)**
 
 ## Headline Summary

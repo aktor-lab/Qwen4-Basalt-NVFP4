@@ -25,6 +25,6 @@ The existing Opt1 A3B kernel ctest passed in 0.70 s on this GB10. Cold A1/B1/B2/
 
 Minimum sampled MemAvailable was 48.421806 GiB over all thirteen guarded jobs. The watchdog used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor. Stock clocks were unchanged. Telemetry sampled 208–2197 MHz SM and 40.91 W peak. The driver reports N/A for the power cap and memory clock.
 
-[Structured receipt](receipt.json) · [Raw engine logs, token arrays and probes](raw-logs.tar.gz) · [Pinned screen config](../../configs/gb10-n1-wave3-warmed.toml)
+[Structured receipt](receipt.json) · [Pinned screen config](../../configs/gb10-n1-wave3-warmed.toml) · The raw logs are not published; they record machine-specific paths.
 
 Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>

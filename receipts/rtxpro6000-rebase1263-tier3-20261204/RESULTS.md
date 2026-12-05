@@ -4,14 +4,14 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 ## Outcomes
 
-1. **Phase 1 — Queue `009-pro6000-kv-int8-solo-policy0-wave6`: KEEP (`basalt-pro6000-kv-int8-solo-policy0-wave6-keep`).** Zero-compile runtime switch on `4849207c8c` (`--kv int8 --exp df2_max_t=8,df2_solo_policy=0` vs `--kv fp16`, `--ple-io direct`, 8192 ctx) improves every concurrency in a cold ABBA:
+1. **Phase 1 — internal run: KEEP (`basalt-pro6000-kv-int8-solo-policy0-wave6-keep`).** Zero-compile runtime switch on `4849207c8c` (`--kv int8 --exp df2_max_t=8,df2_solo_policy=0` vs `--kv fp16`, `--ple-io direct`, 8192 ctx) improves every concurrency in a cold ABBA:
    - **c=1:** E2E `242.80 → 257.62` (**+6.10%**) | pure decode `327.30 → 355.84` (**+8.72%**)
    - **c=4:** E2E `360.07 → 396.48` (**+10.11%**) | pure decode `576.69 → 660.33` (**+14.50%**)
    - **c=8:** E2E `391.12 → 444.42` (**+13.63%**) | pure decode `674.75 → 804.97` (**+19.30%**)
    - Peak VRAM: `22,112 → 21,630 MiB` (`-482 MiB`).
    - Parity: **1024/1024** exact greedy token IDs (`--kv int8` spec=8 vs `--kv int8` spec=0); `399/1024` prefix IDs vs `--kv fp16` spec=0 due to INT8 KV quantization (`struct` 128/128 solo+batch, `code` 78/128 solo & 65/128 batch, `conv`/`prose` diverge at token 0).
 
-2. **Phase 2 — Queue `010-rebase-1263-dflash2-champions-pro6000-tier3`: KEEP (`basalt-pro6000-rebase-1263-dflash2-champions-tier3-keep`).** Cold nested ABBA (`A1 → B1 → C1(t40) → C2(t40) → B2 → A2`) comparing `private lab engine` `rebase/qwen4-1263-dflash2-champions` (`40b560297b`) against `4849207c8c` (both `--ple-io direct --kv int8 --spec 8 --dflash2 --exp df2_max_t=8,df2_solo_policy=0`, 8192 ctx):
+2. **Phase 2 — internal run: KEEP (`basalt-pro6000-rebase-1263-dflash2-champions-tier3-keep`).** Cold nested ABBA (`A1 → B1 → C1(t40) → C2(t40) → B2 → A2`) comparing `private lab engine` `rebase/qwen4-1263-dflash2-champions` (`40b560297b`) against `4849207c8c` (both `--ple-io direct --kv int8 --spec 8 --dflash2 --exp df2_max_t=8,df2_solo_policy=0`, 8192 ctx):
    - **c=1:** E2E `256.85 → 301.52` (**+17.39%**) | pure decode `351.44 → 439.16` (**+24.96%**)
    - **c=4:** E2E `397.69 → 461.73` (**+16.10%**) | pure decode `680.71 → 874.67` (**+28.49%**)
    - **c=8:** E2E `452.97 → 534.46` (**+17.99%**) | pure decode `821.03 → 1155.15` (**+40.70%**)

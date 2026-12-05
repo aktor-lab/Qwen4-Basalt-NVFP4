@@ -7,7 +7,7 @@
 ## Summary
 
 - **Branch / commit:** `private lab engine` `neon/sm120-c1-decode-fusion` (`62efa29daa75f19cee7ca64c5e4896ee6bc0cf24`) vs RC1 baseline `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`.
-- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48 SMs`, `273 GB/s`, `sm_121a`), internal run card.
+- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48 SMs`, `273 GB/s`, `sm_121a`).
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (`--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240 --expert-profile qwen4exp-40x256.prof`).
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard, **0 kills**). Build completed on `DGX Spark #2` Grace cores 12–19 before timed brackets; zero concurrent builds during timing.
 - **Active Pillars on 48-SM GB10 (`sm_121a`, all-resident `!dm`, `10,240/10,240` experts in VRAM):**

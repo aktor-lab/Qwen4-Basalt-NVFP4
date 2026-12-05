@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA 8K decode (`base/RC/RC/base`, `c=1,4,8`, DFlash2 `df2_max_t=40,df2_solo_policy=0`)**: aggregate E2E is **−0.54% / −0.25% / −0.18%**. Acceptance and kept tokens per window are identical, and ms/window is within +0.1–0.4%. All of this is within run-to-run noise.
 > - **Cold ABBA long prefill (`c=1`, `--max-tokens 1`)**: engine prompt processing is **+0.05% at 32K** (18348 → 18358 tok/s) and **0.00% at 131K** (17771 → 17770 tok/s). TTFT is identical. **131072 fits** in 32 GB with a 22,820 MiB peak (9,787 MiB free).
 
-Queue item: Internal run (`RTX 5090 box`, card internal run card).
+Internal run (`RTX 5090 box`).
 
 ## Binaries and fixed setup
 

@@ -3,7 +3,7 @@
 on DGX Spark #2 (sm_121a).
 
 Each arm boots a fresh cold basalt serve.server (from that arm's own source tree, since RC3 touches serve/*.py)
-wrapped in memguard.sh 2.5 GiB soft / 4s / 1.0 GiB hard, with the RC2 GB10 champion flag set (internal run / #217);
+wrapped in memguard.sh 2.5 GiB soft / 4s / 1.0 GiB hard, with the RC2 GB10 champion flag set (#217);
 the only difference for B is the extra `df2_nvfp4_head_screen=1` exp key. One speed_receipt.py sweep:
   8k (--profile iterate): calibrated 8192-tok code/structured prompts, c=1,4,8,16,32,64, 200 tok, 2 reps, T=0.
 Prefill is skipped. Pre-declared primary metric: median aggregate decode tok/s per c (median_agg_decode_tok_s);

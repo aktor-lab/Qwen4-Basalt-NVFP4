@@ -1,7 +1,7 @@
 # `DGX Spark #1` (`sm_121` GB10) Tier-3 Qualification: `#1263` GB10 Champion `40b560297b`
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
-**Date:** 2026-12-04 · **Queue item:** internal run card (internal run)
+**Date:** 2026-12-04
 **Hardware:** `DGX Spark #1` (NVIDIA GB10 DGX Spark, `sm_121`, 121 GiB unified memory, stock clocks), every arm under `memguard.sh` with a 2.5 GiB soft floor, 4 s hold and 1.0 GiB hard floor. No guard kills.
 **Model:** `Qwen4-35B-A3B-NVFP4.basalt`. Candidate drafter: `RadixArk/Qwen4-35B-A3B-Dflash2`.
 **Candidate (B/C/D/S):** `40b560297b5a9730c86497d266a8801aacdb2d17`, binary SHA-256 `c49e264cf72664353b7ff67cfc2bfe872952ae316a96708971ae1e41554fe6ee`, flags `--spec 8 --dflash2 <DF2> --ple-io mapped --exp q80p_2048=1[,df2_max_t=N]`
@@ -96,7 +96,7 @@ Greedy integer token IDs, 3 prompts (conv/struct/prose) × 512 tokens:
 - `parity_df2maxt40/parity_report.json`: Tier-1 token-ID parity
 - `abba.sh`, `scale.sh`, `d.sh`, `arm.sh`, `arm2.sh`, `run_arm*.py`, `run_parity.py`, `speed_receipt.py`, `analyze.py`, `show.sh`: exact harness
 - `abba.log`, `scale.log`, `d.log`: run timelines (ABBA 13:07–14:10, parity 14:10–14:11, S32K 14:11–14:20, S128K 14:21–14:30, D1 14:30–14:39 CET)
-- `raw-logs.tar.gz`: server/bench logs, telemetry, parity stderr and token IDs. Cumulative `engine.log` files are kept on `gb10-n1:<work>/qwen4-work/runs/rebase-1263-tier3/`.
+- `raw-logs.tar.gz` (not published): server/bench logs, telemetry, parity stderr and token IDs. Cumulative `engine.log` files are kept on `gb10-n1:<work>/qwen4-work/runs/rebase-1263-tier3/`.
 
 ## Caveats
 

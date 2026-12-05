@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-Companion to the PRO 6000 profile (internal run, `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
+Companion to the PRO 6000 profile (`receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
 
 
 **Internal run** · · · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
@@ -47,7 +47,7 @@ Companion to the PRO 6000 profile (internal run, `receipts/rtxpro6000-rc1-high-c
 - **Agg E2E** is total completion tokens divided by wall time per cell (median of 2 reps, mean of 3 workloads). It is the robust throughput metric and includes serialized prefill: 64 × 8K prompts at about 18K tok/s gives a ~29 s TTFT.
 - **Steady agg decode** and **cycle** come from the engine's own 256-window telemetry blocks with `slots ≥ 0.9c`. They are reliable for plain. For DF2 at c=4–32 there are only 4–13 steady blocks, and "between windows" absorbs interleaved prefill, so treat those DF2 steady numbers as noisy.
 - **dl** is tokens kept per slot per window. **Acc** is accepted / offered drafts. **Expert slots (min)** is the smallest resident expert cache logged during the cell.
-- The c=1 DF2 decode (526.7 tok/s) sits about 9% below internal run's 576 tok/s. Two settings differ: `--max-running 64` here (8 there) and 1,024-token generations here (400 there).
+- The c=1 DF2 decode (526.7 tok/s) sits about 9% below the earlier run's 576 tok/s. Two settings differ: `--max-running 64` here (8 there) and 1,024-token generations here (400 there).
 
 #### DFlash2 vs plain crossover
 
@@ -297,7 +297,7 @@ The large SwiGLU "duration" at T≥20 (2.8–4.5 ms per window) is a PDL pre-lau
      - c=32: 62.8 / 1.78 / 31.7 / 55.3
      - c=64 at 2K: 64.0 / **1.00** / **0.006** / 64.0
      - c=64 at 8K: 63.9 / 1.04 / 3.4 / 63.1
-   - Zero spare rows at c=64 is confirmed, yet DF2 vs plain at 2K c=64 is only −0.6% E2E. **On 5090 the DF2 penalty at c=8..32 comes from verifying ~63 target rows, not from exposed drafter work.** Internal run card handles that and complements internal run.
+   - Zero spare rows at c=64 is confirmed, yet DF2 vs plain at 2K c=64 is only −0.6% E2E. **On 5090 the DF2 penalty at c=8..32 comes from verifying ~63 target rows, not from exposed drafter work.** Internal run handles that and complements internal run.
 3. **`native_{gu,down}_stream_kernel` DRAM/L2/TMA counters: not collectable** (`ERR_NVGPUCTRPERM`, see B.6). What nsys and SASS show:
    - GU stream takes 98–138 µs per launch at 63–64 rows: 170 CTAs × 256 threads, 244 registers, 46,080 B dynamic SMEM, 1 CTA per SM. Down stream takes 62–86 µs: 340 × 256, 115 registers, 23,040 B, 2 CTAs per SM.
    - Uniform top-8 routing at T=64 (~222 unique experts × 1.18 MB GU) would need more than the 1.79 TB/s peak in 138 µs. So real routing is correlated: fewer unique experts, and the kernel is likely near the DRAM roof at c≥16.
@@ -334,4 +334,4 @@ The PRO 6000 (internal run) and the 5090 agree on the top-three kernels, so card
 - `ncu/` (permission probe), `sass/` (resource usage), `harness/` (`leg.sh`, `prof.sh`, `load.py`, `nsys_analyze.py`, `perwin.py`, `sweep_agg.py`, `ncu_probe.sh`)
 - `binary.sha256`
 
-**Caveats:** `--cuda-graph-trace=node` timing and the engine's own window telemetry differ. For example, at DF2 c=8 the traced cycle is 24.3 ms against an 18.4 ms engine window, and the engine's "between windows" also absorbs interleaved prefill. So the nsys per-window ms are for ranking only, and throughput claims use the uninstrumented sweep. On plain, the nsys agent dropped the connection after the first capture of a session, so plain c=16/32/64 at 8K were captured one server per cell. Internal run's 8K c=1/4/8 ABBA remains the parity-qualified baseline.
+**Caveats:** `--cuda-graph-trace=node` timing and the engine's own window telemetry differ. For example, at DF2 c=8 the traced cycle is 24.3 ms against an 18.4 ms engine window, and the engine's "between windows" also absorbs interleaved prefill. So the nsys per-window ms are for ranking only, and throughput claims use the uninstrumented sweep. On plain, the nsys agent dropped the connection after the first capture of a session, so plain c=16/32/64 at 8K were captured one server per cell. The earlier run's 8K c=1/4/8 ABBA remains the parity-qualified baseline.

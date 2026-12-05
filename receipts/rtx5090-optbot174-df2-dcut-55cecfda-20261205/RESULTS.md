@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`): D-cut Uniform Adaptive Verify Width for DFlash2 (`--exp df2_dcut=1`, `55cecfda`): Internal run (internal run)
+# RTX 5090 32 GB (`sm_120a`): D-cut Uniform Adaptive Verify Width for DFlash2 (`--exp df2_dcut=1`, `55cecfda`): Internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

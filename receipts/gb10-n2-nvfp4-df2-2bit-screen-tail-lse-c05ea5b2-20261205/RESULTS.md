@@ -15,7 +15,7 @@ Equal collaborators: Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz
 | `q4df2_screen_top16_kernel<true>` (c05ea5b2) | 40 | 0 | 0 / 0 | 6,808 B |
 | `q4df2_screen_score_cols_kernel<8>` | 114 | 0 | 0 / 0 | 20,480 B |
 | `q4df2_screen_score_cols_kernel<16>` | 116 | 0 | 0 / 0 | 40,960 B |
-| ref: `q4df2_screen_top16_kernel<false>` 4c32380d (internal run, double-buffered) | 61 | 0 | 0 / 0 | — |
+| ref: `q4df2_screen_top16_kernel<false>` 4c32380d (double-buffered) | 61 | 0 | 0 / 0 | — |
 
 Whole binary: 8,213 kernels, total spill stores 37,044 B / loads 83,176 B / stack 20,480 B against the long-standing
 RC1/02399f7b/4c32380d baseline of 37,036 / 83,128 / 20,472. The delta (+8 / +48 / +8) is exactly the one
@@ -24,7 +24,7 @@ It reproduces in a standalone `nvcc` compile of `dflash2_q4.cu` with the canonic
 (`--threads 4 -gencode arch=compute_121a,code=sm_121a`), so it is not a CMake cache/flag artifact.
 
 The sm_120a fix (streaming a single Q80Row64 per warp iteration) removed the `<true>` spill on sm_120a (CUDA 13.4),
-but on sm_121a (CUDA 13.0.88) ptxas now spills the `<false>` (non-q80p) path, which internal run's double-buffered variant compiled spill-free.
+but on sm_121a (CUDA 13.0.88) ptxas now spills the `<false>` (non-q80p) path, which the earlier run's double-buffered variant compiled spill-free.
 
 Per the internal run lane rules (no kernel edits on this item), the run stopped after Tier-0: no fast_gate, parity or ABBA ran, and no GPU time was spent.
 RC2 6278d542 was not built because the gate failed before that step.

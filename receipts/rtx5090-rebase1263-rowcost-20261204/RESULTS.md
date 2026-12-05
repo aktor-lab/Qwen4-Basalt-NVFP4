@@ -25,7 +25,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - One sweep per arm. The three champion sweeps span 0.6% at c=1 and 0.5% at c=8, so differences under about 0.6% are noise.
 - The rebase arms run the server Python of their own commit (`serve/` from `40b560297b`, respectively `af7153c7`); the champion runs its own.
 
-## Part 1 — `df2_row_cost` sweep on `4849207c8c` (queue `df2-row-cost-sweep-sm120`)
+## Part 1 — `df2_row_cost` sweep on `4849207c8c`
 
 `df2_row_cost` is only read when `df2_solo_policy > 0` and at most one slot is running (`qfn_session.cpp`, `own_window`). The champion is run with `df2_solo_policy=0`, where the flag is inert, so the sweep arms set `df2_solo_policy=1` (the engine default).
 
@@ -46,7 +46,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - In the 128-token parity cells the lowest row cost offers about twice as many draft rows for the same number accepted (`rc-0.015`: 82/240, 81/256, 88/264 accepted/offered on conv, prose, code; control: 76/118, 80/148, 86/164; struct is 113/123 vs 111/115). That is the measured reason for the loss: more verify rows per round, no more accepted tokens.
 - Not run: the 800-token code check and a c=8 run of a "best candidate", because no value won at c=1.
 
-## Part 2 — #1263 rebase `40b560297b` (queue `rebase-1263-dflash2-champions`)
+## Part 2 — #1263 rebase `40b560297b`
 
 ### Tier-0 (hub, 0 s GPU)
 
@@ -104,5 +104,5 @@ Arm B is the default `a3b_down_stream_min=65`.
 The queue entry lists artifact `a05e4328…` for the rebase; that is the RTX PRO 6000 box build. The binary measured here is the hub container build above.
 
 - `perf_summary.json` — every throughput arm with per-workload cells. `gates/` — `fast_gate.py` Tier-1/Tier-2 JSON for Part 1, per-arm perf JSON and `r1263.parity_vs_base.json` for Part 2. `gates/r1263.tier1.json` is the expected FAIL of the rebase against the old oracle.
-- `speed/i4-*/` — receipts, server command lines, per-request rows, sanity answers. `trials/` — token IDs and engine command per parity cell. `raw-logs.tar.gz` — server, engine and wire logs.
+- `speed/i4-*/` — receipts, server command lines, per-request rows, sanity answers. `trials/` — token IDs and engine command per parity cell. `raw-logs.tar.gz` (not published) — server, engine and wire logs.
 - `tier0/` — build scripts, ptxas summaries, differential. `harness/` — scripts and driver logs.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (P0 internal run) Arm B Part 1: 4-leg Fresh vs Post-Probe solo DFlash2 proof on RTX PRO 6000 (sm_120).
+"""Internal run Arm B Part 1: 4-leg Fresh vs Post-Probe solo DFlash2 proof on RTX PRO 6000 (sm_120).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 Runs the EXACT internal run speed_st 8K code (8,232 tok) and structured (8,189 tok) prompts with

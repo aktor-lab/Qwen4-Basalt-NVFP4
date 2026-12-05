@@ -20,7 +20,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A), internal run, internal run |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A) |
 | Binary | `<cas>/8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c/basalt` = RC `817913cbee4736e5e64ea0e86ae0a529c504a163` (internal run KEEP). Zero builds. |
 | Server | `serve.server --max-running 32 --max-context 8848 --expert-cache 10240 --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --kv int8 --ple-io mapped --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,<df2 flags>`; DF2 arms add `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`, Plain `--spec 0` |
 | Guard | `guard.py` → `memguard.sh` 2.5 GiB soft / 4 s / 1.0 GiB hard on all 18 servers + 3 parity engines; no kills; all rc=0; lowest MemAvailable 62.9 GiB |

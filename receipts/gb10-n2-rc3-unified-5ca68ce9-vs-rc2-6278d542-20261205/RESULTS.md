@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): RC3 Unified Stack `5ca68ce9` vs Unified RC2 `6278d542` — 8K Decode c=1..64 (internal run, internal run card)
+# GB10 (`DGX Spark #2`, `sm_121a`): RC3 Unified Stack `5ca68ce9` vs Unified RC2 `6278d542` — 8K Decode c=1..64 (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -8,7 +8,7 @@
 - **Exact greedy parity: PASS — 8,448 / 8,448 tokens bit-exact** (spec0 2,560, spec8+screen 2,560, spec8 screen-off 2,560, c=1 DF2-vs-spec0 768). `fast_gate` Tier-1 and Tier-2 (exact, parity-first) both **PASS**, `toolchain_check: match`.
 - **Not a breakthrough** (no cell >= +5%).
 - RC3 = RC2 `6278d542` + NVFP4 DF2 2-bit head screen with tail_lse fix (`02399f7b`+`4c32380d`, gated `--exp df2_nvfp4_head_screen=1`) + 8 upstream QSA rotary / session-cache commits (`20031013..87f04e88`). Branch `lab/optbot/rc3-gb10-unified` @ `5ca68ce9e1684cd159c28747287f95adb00d4ac7`.
-- RC3 does **not** contain internal run's `736b4dec` sm_121 DF2 c=4 window-cap default (+5.46% c=4 short / +2.62% 8K c=4 vs RC2). The current GB10 champion line is therefore ahead of RC3 at c=4 without further rebase work.
+- RC3 does **not** contain the earlier run's `736b4dec` sm_121 DF2 c=4 window-cap default (+5.46% c=4 short / +2.62% 8K c=4 vs RC2). The current GB10 champion line is therefore ahead of RC3 at c=4 without further rebase work.
 
 ## Arms & Toolchain
 
@@ -92,7 +92,7 @@ The `iterate` profile's workloads are `code` + `structured`; `code` is the only 
 | 32 | 77.75 / **78.20** / 78.14 | +0.33% | 11.53 / **11.56** / 11.54 | +0.22% |
 | 64 | 78.20 / **78.24** / 78.11 | +0.11% | 11.55 / **11.54** / 10.98 | +2.44% (A2 outlier) |
 
-`code` c=1 decode clears +2% (+3.41%, separated), consistent with internal run's c=1 screen gain, but `code` c=4 regresses beyond both the 1% `code` guard and the -2% card guard (-3.97% stream, separated). This does not change the verdict.
+`code` c=1 decode clears +2% (+3.41%, separated), consistent with the earlier run's c=1 screen gain, but `code` c=4 regresses beyond both the 1% `code` guard and the -2% card guard (-3.97% stream, separated). This does not change the verdict.
 
 ## Verdict Logic
 

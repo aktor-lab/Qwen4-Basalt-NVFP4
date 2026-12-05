@@ -116,5 +116,5 @@ So the off-by-one explains the abort, but with it removed the tree path still pr
 The queue card lists artifact `343f4f59…` for the candidate; that is another host's build. The binary measured here is the hub container build above.
 
 - `perf_summary.json` — every throughput arm with per-workload cells. `gates/` — `fast_gate.py` Tier-1/Tier-2 JSON, per-arm perf JSON, `parity_vs_af7153c7.json`, kernel test logs.
-- `speed/i8-*/` — receipts, server command lines, per-request rows, sanity answers. `trials/` — token IDs and engine command per parity cell. `raw-logs.tar.gz` — server, engine and wire logs.
+- `speed/i8-*/` — receipts, server command lines, per-request rows, sanity answers. `trials/` — token IDs and engine command per parity cell. `raw-logs.tar.gz` (not published) — server, engine and wire logs.
 - `tier0/` — build scripts, ptxas summary, differential, CAS manifest summary. `harness/` — scripts and driver logs (the cell runner `cell67.py` and `run_speed_i4.sh` are the unchanged internal run files in `rtx5090-rebase1263-rowcost-20261204/harness/`).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Internal run / internal run CR-1 on RTX PRO 4500 box (RTX PRO 4500, sm_120a): single-binary exact parity + per-lever ABBA, 59d80849.
+# Internal run CR-1 on RTX PRO 4500 box (RTX PRO 4500, sm_120a): single-binary exact parity + per-lever ABBA, 59d80849.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 QB=./qwen4-basalt/qwen4-basalt

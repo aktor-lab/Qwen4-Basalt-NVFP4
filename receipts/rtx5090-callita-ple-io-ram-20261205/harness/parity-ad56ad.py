@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Internal run (P1 #198) exact greedy parity on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run exact greedy parity on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Untouched RC1 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc, CAS binary sha256 72cc3331...0c4a (zero builds).
 Arms (identical binary): A_direct (--ple-io direct, oracle), B_ram (--ple-io ram),
 C_ram_cap8_busy8 (--ple-io ram + df2_c4_cap=8,df2_busy_slots=8).

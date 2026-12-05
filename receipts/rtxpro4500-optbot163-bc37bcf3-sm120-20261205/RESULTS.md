@@ -16,7 +16,7 @@
   - Plain c=4 is **−4.66 %** and plain c=8 **−4.17 %** agg, both separated. Plain c=1 is neutral.
 - **Tier-0 is clean.** Kernel-by-kernel, all 4,047 records are identical: 0 added, 0 removed, 0 changed, 0 new or increased spill/stack. Max static SMEM is 48,128 B ≤ 101,376 B.
 - **CTest:** the candidate passes 4/5. The non-glue `native_grouped_parity` fails on **both** arms with the same "plan: 7 entries > cap 4" error, so that t=1 harness bug was already on `4e74c440`.
-- **Recommendation:** same as the GB10 sibling (internal run, `private recipe repo @ 55b5327`). Take #1333 + #1328 + 28fe5118. Hold #849 until three things are in place:
+- **Recommendation:** same as the GB10 sibling (`private recipe repo @ 55b5327`). Take #1333 + #1328 + 28fe5118. Hold #849 until three things are in place:
   1. the slot-0 fix;
   2. a root cause for the `prose@0` multi-slot divergence;
   3. a plan that removes the c=4/c=8 cost on sm_120a, for example making it opt-in behind `--deterministic-parity`.
@@ -27,7 +27,7 @@
 
 | | |
 |---|---|
-| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, internal run, internal run |
+| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a` |
 | Candidate (B) | `private lab engine` `rebase/qwen4-rc1-main-9c51e137-fixes` @ `bc37bcf38ce8a475da4291585d6e05addabc9920`. The 4 cherry-picks are 862f7bb8 #1328, 28fe5118 tests, a7652f32 #1333 and bc37bcf3 #849. |
 | Parent (A) | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` |
 | Binaries | A CAS `12cf30bea8f5475a274620b7566246800ee7779d9973583aef331beae38a2b1a`, B CAS `442f14f59fb6a41223865f48a5b2dbe3060fec29d7f8da810a0a2446dec30b22` |

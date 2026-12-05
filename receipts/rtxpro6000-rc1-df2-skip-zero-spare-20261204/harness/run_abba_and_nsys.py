@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run (internal run): Cold OFF/ON/ON/OFF ABBA (c=1,8,16,32,64 at 8K) + separate c=64 nsys trace.
+"""Internal run: Cold OFF/ON/ON/OFF ABBA (c=1,8,16,32,64 at 8K) + separate c=64 nsys trace.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from collections import defaultdict

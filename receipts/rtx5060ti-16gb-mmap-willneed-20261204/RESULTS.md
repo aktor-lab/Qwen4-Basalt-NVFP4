@@ -46,4 +46,4 @@ GPU 0 free VRAM stayed at or above 10,347 MiB. Host available RAM stayed above 1
 
 Before launch, 75.89–85.54% of sampled Linux expert pages were resident. All DFlash2 timed batches matched IDs across arms. DFlash2 c=8 warm decode rose 14.78%, with H0 decode down 3.13% and launch-to-completion up 2.88%.
 
-Candidate commit `2c8481f6bdd5900d4ae16a300d39fc69fb17478b` and control `7e145fe3aa5707d58eb8101a3e5d321945d6995c` have their binary digests in `tier0.json` and `drained.txt`. [Summary JSON](abba-summary.json) · [Raw logs](run-logs.tar.gz)
+Candidate commit `2c8481f6bdd5900d4ae16a300d39fc69fb17478b` and control `7e145fe3aa5707d58eb8101a3e5d321945d6995c` have their binary digests in `tier0.json` and `drained.txt`. [Summary JSON](abba-summary.json). The raw logs are not published; they record machine-specific paths.

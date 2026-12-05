@@ -7,7 +7,7 @@
 ## Summary
 
 - **Branch / commit:** `private lab engine` `opt/qwen4-rc1-nvfp4-df2-2bit-screen` (`02399f7bb59b52c69e1feed5a869e640efb47bd9`) vs RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`.
-- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), internal run card.
+- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`).
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (production NVFP4 DFlash2 path in `dflash2_nvfp4.cpp` / `dflash2_q4.cu`).
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard, **0 kills**). All builds completed on `DGX Spark #2` before timed runs; zero concurrent builds during timing brackets.
 

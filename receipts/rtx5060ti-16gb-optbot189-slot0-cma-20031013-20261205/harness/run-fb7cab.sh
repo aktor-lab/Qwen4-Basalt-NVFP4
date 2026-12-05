@@ -1,5 +1,5 @@
 #!/bin/bash
-# Internal run (P1 internal run): private lab engine 20031013 (slot-0 + verify-window M-RoPE + CMA/THP pinned-RAM + fp4_fused scratch fixes, CAS 0b47770d)
+# Internal run: private lab engine 20031013 (slot-0 + verify-window M-RoPE + CMA/THP pinned-RAM + fp4_fused scratch fixes, CAS 0b47770d)
 # vs baseline 54714cdb (CAS 4d9d937e), 16 GB S128 gate on RTX 5060 Ti box. Both CAS need only GLIBC_2.38: no glibc overlay, matched A/B.
 # Adds host-RAM telemetry: /proc/meminfo every tick, /proc/vmstat THP/compaction/reclaim counters before/after, engine /proc/<pid>/status.
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).

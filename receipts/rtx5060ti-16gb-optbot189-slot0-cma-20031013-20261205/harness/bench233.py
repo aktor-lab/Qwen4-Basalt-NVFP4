@@ -1,4 +1,4 @@
-"""Internal run (P1 internal run) two-order ABBA+BAAB bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling,
+"""Internal run two-order ABBA+BAAB bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling,
 2K calibrated ctx + 128 new). A = baseline 54714cdb (CAS 4d9d937e), B = 20031013 (CAS 0b47770d). Orders per c: ABBA then BAAB.
 Every launch is a fresh process serving a cold H0 request and 3 warm-steady requests (measure233.py). Fails closed.
 Prefill is not measured (owner policy). Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).

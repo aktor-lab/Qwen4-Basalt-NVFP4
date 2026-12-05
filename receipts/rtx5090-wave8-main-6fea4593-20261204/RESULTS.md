@@ -19,9 +19,9 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **High-Concurrency Check (`c=32, 64`, `--max-running 64 --max-context 8704`)**:
 >   - `c=32`: **PASS** on both — `562.32 -> 563.16` E2E tok/s (**+0.15%**, stream `52.18 -> 52.37` tok/s, peak VRAM `31,056 MiB`).
 >   - `c=64`: **Baseline `6bd4e414` CRASHES (`0/3` valid)** with `SIGSEGV in verify batch: the CPU experts of layer (33)`. **Candidate `6fea4593` PASSES `3/3` valid** at **448.96 E2E / 451.66 agg decode tok/s** (`15.19` stream tok/s, peak VRAM `31,056 MiB`, zero errors).
-> - **Breakthrough / Handoff Assessment**: On RTX 5090 32 GB alone, `6fea4593` is a **0%-regression rebase + `c=64` crash fix** over Wave-8 `6bd4e414` (not a `>=+5%` 5090 speedup over `6bd4e414`, though it preserves Wave-8's full `+8.8%–+12.0%` gain over `40b56029` while unifying with `RTX 5060 Ti box` 16 GB's `+35.4% c=1 / +50.8% c=8` breakthrough). Internal run card remains open for `RTX PRO 6000 box` (PRO 6000) and `RTX PRO 4500 box` (PRO 4500).
+> - **Breakthrough / Handoff Assessment**: On RTX 5090 32 GB alone, `6fea4593` is a **0%-regression rebase + `c=64` crash fix** over Wave-8 `6bd4e414` (not a `>=+5%` 5090 speedup over `6bd4e414`, though it preserves Wave-8's full `+8.8%–+12.0%` gain over `40b56029` while unifying with `RTX 5060 Ti box` 16 GB's `+35.4% c=1 / +50.8% c=8` breakthrough). Internal run remains open for `RTX PRO 6000 box` (PRO 6000) and `RTX PRO 4500 box` (PRO 4500).
 
-Queue item: Internal run (`RTX 5090 box`, card internal run card).
+Internal run (`RTX 5090 box`).
 
 ## Binaries & Fixed Setup
 

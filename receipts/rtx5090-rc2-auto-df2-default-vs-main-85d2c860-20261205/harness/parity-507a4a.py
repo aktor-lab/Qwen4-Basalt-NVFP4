@@ -5,7 +5,7 @@ Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal 
 The new default (no --drafter: the build selects dflash2-nvfp4 itself) must be bit-exact against the same
 build with an explicit --drafter dflash2-nvfp4 and with --spec 0.  Each leg is one fresh `basalt --serve`
 (stdin wire) in the ubuntu:26.04 container (glibc 2.43) used for internal run; rows and fixtures as in
-Internal run's parity-5d9b16.py: 7 greedy solo rows plus one 4-slot BGEN round, 3,840 tokens a leg.
+The earlier run's parity-5d9b16.py: 7 greedy solo rows plus one 4-slot BGEN round, 3,840 tokens a leg.
 """
 import argparse, hashlib, json, subprocess, time
 from pathlib import Path

@@ -5,7 +5,7 @@
 ## Summary
 
 - **Verdict: KEEP / PASS (Tier-1 & Tier-2 Exact Gate PASS; Breakthrough `>= +5%` clean `c=4` win).**
-- **Breakthrough at `c=4` (zero extra flags required):** Flipping internal run's runtime flag (`df2_c4_cap=16`) into the default `sm_121` scheduler path on top of Unified RC2 `6278d542` delivers:
+- **Breakthrough at `c=4` (zero extra flags required):** Flipping the earlier run's runtime flag (`df2_c4_cap=16`) into the default `sm_121` scheduler path on top of Unified RC2 `6278d542` delivers:
   - **DecodeBench-matched short prompts (`code`/`prose`, ~80-tok prompt, 400 tok, T=0):** `c=4` E2E aggregate **161.21 -> 170.02 tok/s (+5.46%, cleanly separated above max A; A1 161.87 / A2 160.55, 0.82% spread)** and per-stream **45.27 -> 47.95 tok/s (+5.93%)**. `c=1` (+0.18%), `c=2` (+0.94%), and `c=8` (+0.05%) remain neutral.
   - **Calibrated 8K iterate (`code`/`structured`, 8192-tok prompt, 200 tok, T=0):** `c=4` E2E aggregate **63.10 -> 64.76 tok/s (+2.62%, cleanly separated; 0.13% A-spread)** and per-stream **45.30 -> 48.47 tok/s (+6.99%)**. `c=1` (+0.23%), `c=2` (-0.45%), and `c=8` (+0.40%) remain neutral.
 - **Exact Greedy Parity: PASS (`5,632 / 5,632` matched tokens, 100% bit-exact).**
@@ -74,7 +74,7 @@ Driven via `gpu_run.py run --job-id aba-t2 --profile iterate` (1,026.0 s). Each 
 | **4** | 63.06 | **64.76** | 63.15 | 63.10 | **+2.62%** | 0.13% | **yes** | 45.30 -> **48.47 (+6.99%)** |
 | 8 | 70.86 | 71.01 | 70.60 | 70.73 | +0.40% | 0.37% | yes (tiny) | 30.99 -> 31.26 (+0.86%) |
 
-\* At `c=2`, `round_rows(2)` takes the exact same uncapped path in A and B (verified bit-exact in parity); per-stream decode in the 8K `c=2` cell is sensitive to staggered 8K prefill TTFT (A1 64.74 vs A2 57.79, matching internal run's observation), while E2E aggregate stays within the A1/A2 bracket (`56.75 / 56.24 / 56.23`).
+\* At `c=2`, `round_rows(2)` takes the exact same uncapped path in A and B (verified bit-exact in parity); per-stream decode in the 8K `c=2` cell is sensitive to staggered 8K prefill TTFT (A1 64.74 vs A2 57.79, matching the earlier run's observation), while E2E aggregate stays within the A1/A2 bracket (`56.75 / 56.24 / 56.23`).
 
 - `fast_gate.py --tier 2 --quality-mode exact --parity-first`: **PASS** (`8k_c1 +0.23%`, `8k_c8 +0.40%`, `spec_0 2,560`, `spec_8 3,072`, `unlocks_abba_sweep: true`, `toolchain_check: match`).
 

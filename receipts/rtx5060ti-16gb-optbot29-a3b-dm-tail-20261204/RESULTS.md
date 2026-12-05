@@ -9,9 +9,9 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 > - **Solo passes.** At 128 expert slots with `--deterministic-parity` and real CPU-tier misses, 2304 of 2304 IDs match (6 comparisons × 384). The device planner (`host_moe_plan=0`) and the host planner (`host_moe_plan=1`) give the same IDs at `--spec 0`, with MTP `--spec 8`, and with DFlash2 `df2_max_t=16`.
 > - **Batch (`c=4`) fails.** Two launches of host-planned `--spec 0` agree on only 392 of 512 IDs. The six batch gates total 2167 of 3072.
 >
-> This is the same batched partial-residency nondeterminism that rejected `19f107de` (internal run, 354/512 at 128 slots). The device-planned tail did not cause it: DFlash2 gives the same 512 of 512 IDs under the host and the device planner.
+> This is the same batched partial-residency nondeterminism that rejected `19f107de` (354/512 at 128 slots). The device-planned tail did not cause it: DFlash2 gives the same 512 of 512 IDs under the host and the device planner.
 
-Queue card: internal run card (internal run). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
+Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
 
 ## Binaries and settings
 
@@ -109,5 +109,5 @@ Arm B failed, so the cold ABBA speed arms were not run, as the fail-closed rule 
 - `gateB-solo-summary.json`, `gateB-batch-summary.json`: per-run misses, MoE-tail state, windows, VRAM and comparisons
 - `output-ids.jsonl.gz`: token IDs from every Arm B launch
 - `gpu0.csv.gz`: GPU 0 samples, with the power limit
-- `raw-logs.tar.gz`: engine stderr plus root-disk and Vault before/after records
+- `raw-logs.tar.gz` (not published): engine stderr plus root-disk and Vault before/after records
 - `binaries.sha256`, `provenance.json`, `harness/`

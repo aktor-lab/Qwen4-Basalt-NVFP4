@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`): KV cache quality and speed, `--kv fp16` vs `int8` vs `k8v5` vs `k8v4` (internal run, queue `007-kv-int8-vs-fp16-quality-eval`), 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`): KV cache quality and speed, `--kv fp16` vs `int8` vs `k8v5` vs `k8v4`, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 

@@ -12,7 +12,6 @@ structured at c=1 (within ±0.8 %).
 - Candidate: `private lab engine` `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9` (fix `d72817f5` + auto-DF2 default
   `801d80df`/`cea5baa9`). Parent: RC2 `6278d542`. Zero source/kernel edits.
 - Pack `Qwen4-35B-A3B-NVFP4.basalt` (sha256 `3e69f13e…`), external DFlash 2 drafter dir `qwen4-basalt/dflash2`.
-- Queue card: internal run card (promoted from internal run).
 
 ## Build and Tier 0
 
@@ -50,7 +49,7 @@ identical toolchain: overlay CUDA 13.4.92 `nvcc-gcc15`, g++ 15.3.0, `BASALT_CUDA
 
 ## Tier 1 exact parity (19 rows / 4,864 tokens, incl. the 8-slot bgen8 round)
 
-The row set is internal runs's. There are 7 solo rows: conv, struct, prose and code at 512 tokens, plus 8192-code,
+The row set is the earlier runs'. There are 7 solo rows: conv, struct, prose and code at 512 tokens, plus 8192-code,
 8192-prose and 8192-structured at 256 tokens. Then come a bgen4 round (conv, struct, prose, code; 256 tokens) and a
 bgen8 round (conv, struct, prose, code, 8192-code, 8192-prose, 8192-structured, conv; 128 tokens). All 8 bgen8 slots
 were admitted before the first finished.

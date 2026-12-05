@@ -11,9 +11,9 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Reference `6bd4e414` is not a valid 16 GB partial-residency oracle**: `6bd4e414` (based on `#1263` without the upstream 16 GB partial-residency stride fix) fails its own speculative parity (`10/384` at `S128`, `14/384` at `S6300`) and exhibits early-EOS corruptions and non-repeatability in 8K ABBA (`repA=False` on 4/9 DFlash2 cells). Candidate `6fea4593` inherits the upstream `basalt main` (`9de6226b`) solo 16 GB partial-residency fix and produces the fixed `19f107de`/`6b8c080c` token stream (`conv` prefix `[2, 417, 12, 6330, 5972, 13, 87361, 8672]`).
 > - **16 GB `c=4` batch parity**: Candidate `dflash2_ext` is `512/512` repeatable A/A at both `S128` and `S5600` with zero crashes, but `c=4` `spec0` A/A still exhibits the known pre-existing `#1263`-base 16 GB partial-residency batch drift (`431/512` at `S128`, `433/512` at `S5600`; `dflash2_ext vs spec0` `366/512` at `S128`, `427/512` at `S5600`).
 > - **8K Cold ABBA (`c=1,4,8`)**: Candidate `6fea4593` achieved `12/12` repeatable cells (`repB=True`), zero crashes, zero preemptions, and **127.65 tok/s** `c=1` DFlash2 `t=8` decode (**+35.4%** vs old 16 GB champion `6b8c080c` at 94.26 tok/s), **181.43 tok/s** `c=4` agg decode, and **218.82 tok/s** `c=8` agg decode (**+50.8%** vs old 16 GB champion at 145.15 tok/s).
-> - **Queue card**: internal run card is NOT marked completed or rejected here because 32/96 GB full-residency target cards (`RTX 5090 box`, `RTX PRO 6000 box`, `RTX PRO 4500 box`) still require full ABBA.
+> - The internal run is NOT marked completed or rejected here because 32/96 GB full-residency target cards (`RTX 5090 box`, `RTX PRO 6000 box`, `RTX PRO 4500 box`) still require full ABBA.
 
-Queue item: Internal run (`RTX 5060 Ti box`).
+Internal run (`RTX 5060 Ti box`).
 
 ## Binaries & Setup
 

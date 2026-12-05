@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>` — exact per-lever screen (`59d80849`, internal run / internal run #201)
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>` — exact per-lever screen (`59d80849`, internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -26,7 +26,6 @@
 | B2 | 0 | 1 |
 | B12 | 1 | 1 |
 
-- **Queue card:** internal run card.
 - **Zero kernel edits** by this runner. Zero builds or compute on `CPU host`.
 
 ## Tier 0 — build, unit test, static resources

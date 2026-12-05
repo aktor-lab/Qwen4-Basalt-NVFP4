@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (Maxrio9 / @lasse_ai)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
 
-Queue item: Internal run, card internal run card, `DGX Spark #1`, 2026-12-04.
+Internal run, `DGX Spark #1`, 2026-12-04.
 
 ## Verdict
 

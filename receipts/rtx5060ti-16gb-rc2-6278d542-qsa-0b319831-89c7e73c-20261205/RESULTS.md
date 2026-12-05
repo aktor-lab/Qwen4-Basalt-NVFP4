@@ -10,7 +10,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - `spec_0`: **3,840 / 3,840**
 >   - `spec_8` (MTP + DFlash2 `t=16`, c=1 solo + c=4 BGEN, device & host tails, A/A): **6,656 / 6,656**
 > - **Production IDs**: 100% exact match across all 32 benchmark launches (6 cells × ABBA + BAAB confirmation on `S256 c=1,4`).
-> - **Stall-free RC2 `1f760013` preserved**: **0 stalls ≥500 ms** across all 32 launches (eliminating internal run's `-17.5..-21.8%` c=8 gap and 2–10 stalls/launch).
+> - **Stall-free RC2 `1f760013` preserved**: **0 stalls ≥500 ms** across all 32 launches (eliminating the earlier run's `-17.5..-21.8%` c=8 gap and 2–10 stalls/launch).
 > - **Zero separated >2% regression at any `(slots, c)`**:
 >   - `S128`: `c=1` `64.51 → 74.06` (+14.81%, A1 cold ARC outlier `50.63`; warm `78.40 → 77.99`), `c=4` `34.49 → 34.87` (+1.10%), `c=8` `34.43 → 34.50` (+0.21%; H0 `-0.05%`).
 >   - `S256`: `c=1` `82.52 → 76.49` (−7.30% mean / −6.58% med, overlapping `65.17..85.23` vs `77.68..85.86`, H0 `75.54 → 75.50` −0.04%; single-stream short-phase ZFS jitter), `c=4` `34.14 → 35.06` (+2.67% mean / +1.57% med across counterbalanced ABBA+BAAB `n=4/arm`; ABBA −3.81% flipped to BAAB +9.76%), `c=8` `34.02 → 34.79` (+2.26%; H0 +0.49%).

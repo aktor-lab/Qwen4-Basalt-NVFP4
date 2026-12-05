@@ -2,7 +2,7 @@
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Card: internal run card (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the internal run Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
+Internal run (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the internal run Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
 
 ## Summary
 

@@ -26,7 +26,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Memory and safety:** minimum free VRAM was **10,373 MiB** for `dcut1` at c=8, vs 10,375 MiB for RC1 and `dcut0`. Root `/` kept at least **16.48 GB** free (16,480,649,216 B minimum). There was no OOM, crash, ERR or BWAIT, and the device tail ran in every launch. GPU 1 (Vault) was never touched or probed.
 > - **≥+5% breakthrough on this card: NO.**
 
-Queue item: Internal run, card internal run card (`RTX 5060 Ti box`).
+Internal run (`RTX 5060 Ti box`).
 
 ## Binaries and setup
 
@@ -145,4 +145,4 @@ Metric definitions:
   - Fixture IDs.
 - `tier1_parity/`: `gate_pass.json` (fast_gate), per-phase gate summaries, `all-ids.jsonl` and `binaries.sha256`.
 - `tier2_bench/`: driver stdout for both orders, the per-order analysis JSONs and `bench210-pooled-analysis.json`.
-- `run-logs.tar.gz`: every engine stderr log, GPU 0 monitor CSV, root-disk samples, ZFS/NVMe I/O snapshots and per-launch JSON result.
+- `run-logs.tar.gz` (not published): every engine stderr log, GPU 0 monitor CSV, root-disk samples, ZFS/NVMe I/O snapshots and per-launch JSON result.

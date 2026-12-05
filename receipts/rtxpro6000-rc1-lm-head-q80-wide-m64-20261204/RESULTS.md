@@ -3,7 +3,6 @@
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
 **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, driver `580.178.04`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
-**Queue Card:** internal run card  
 **Verdict:** **KEEP — Tier-3 PASS (CROSSES >= +5% BREAKTHROUGH BAR; READY FOR PUBLIC PROMOTION)**
 
 ## Headline Summary

@@ -4,14 +4,14 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 Upstream credit for the `--ple-io ram` launch lever: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`), used without its `sudo -n prlimit` line.
 
-Queue card internal run card. Follow-up to internal run (`receipts/rtxpro6000-callita-ple-io-ram-4e74c440-20261205/`, RC1 `4e74c440`).
+Follow-up to internal run (`receipts/rtxpro6000-callita-ple-io-ram-4e74c440-20261205/`, RC1 `4e74c440`).
 
 ## Summary
 
 - **Verdict: KEEP `B_rc2_ram` (`--ple-io ram`) on RC2.** Positive in **12/12 cells**, every 95% CI > 0, every cell 2/2 B legs above max(A).
   - DF2 c=1/4/8/16/32/64: **+3.34 / +3.98 / +3.60 / +4.28 / +3.33 / +1.87%**.
   - Plain c=1/4/8/16/32/64: **+2.09 / +4.40 / +3.59 / +4.49 / +3.12 / +2.14%**.
-- **`C_rc2_ram_busy16` (`df2_busy_slots=16` on top of B, RC2's `df2_max_t=8`) is ~a no-op:** vs B −0.01..+0.04% at c=1..8 (CIs straddle 0) and **+0.34% / +0.20% / +0.07%** at c=16/32/64 (CIs > 0, small). It does **not** reproduce internal run's +6.5..+7.7% at c=16..32, because RC2's `df2_max_t=8` already stops DFlash2 drafting once 8 or more slots run: A, B and C all show 0/0 drafts and DL 1.0 at DF2 c>=8. The #250 gain was already captured by RC2's flag choice, so the busy gate has nothing left to remove. **No c=8 regression** (−0.01% [−0.02, 0.01]).
+- **`C_rc2_ram_busy16` (`df2_busy_slots=16` on top of B, RC2's `df2_max_t=8`) is ~a no-op:** vs B −0.01..+0.04% at c=1..8 (CIs straddle 0) and **+0.34% / +0.20% / +0.07%** at c=16/32/64 (CIs > 0, small). It does **not** reproduce the earlier run's +6.5..+7.7% at c=16..32, because RC2's `df2_max_t=8` already stops DFlash2 drafting once 8 or more slots run: A, B and C all show 0/0 drafts and DL 1.0 at DF2 c>=8. The #250 gain was already captured by RC2's flag choice, so the busy gate has nothing left to remove. **No c=8 regression** (−0.01% [−0.02, 0.01]).
 - **New finding: `D_rc2_ram_t40_busy16` (`df2_max_t=40,df2_busy_slots=16`, ram) wins DF2 c=8 by +8.24%** [3.89, 12.73] over C (1,370.92 → 1,483.93 tok/s, DL 1.0 → 2.47, both D legs above both C legs). It equals C at c=1 (+0.28%), c=16 (−0.01%) and c=32 (+0.25%). RC2's `df2_max_t=8` turns drafting off at c=8, where drafting still pays on the PRO 6000. Against the in-run A_rc2_direct c=8 mean (1,324.59, cross-bracket so indicative only), D is **+12.0%**. Not measured in ABBA: c=4 (parity shows D drafts more at c=4: 608/1015 vs 433/612) and c=64 (D should equal C there because the busy gate turns drafting off). **Recommendation:** a follow-up ABBA of D vs B at c=4 and c=64 before making `df2_max_t=40,df2_busy_slots=16` the PRO 6000 RC2 recipe default.
 - **≥ +5% breakthrough on RC2 c=64 (2,392 tok/s)?** **No.** The in-run A_rc2_direct DF2 c=64 reproduces the RC2 number (2,393.20), and the best c=64 arm is C at **2,439.55 (+1.94%)**, with B at 2,437.85 (+1.87%). The ≥ +5% threshold is crossed only at **DF2 c=8**, by D (+8.2% vs C, about +12% vs A).
 - **Parity (fail-fast, `--deterministic-parity`, 8K × 128 greedy):** B vs A **31,488 / 31,488** tokens with identical draft counts in every cell. C vs A **31,488 / 31,488** tokens, also with identical draft counts. D vs A **15,744 / 15,744** tokens (DF2 only); D's draft counts differ at c=4/8 by design. Plain and DF2 cells cover c=1/4/8/16/32.
@@ -19,7 +19,7 @@ Queue card internal run card. Follow-up to internal run (`receipts/rtxpro6000-ca
 - **Binary:** untouched Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, CAS `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f` (SHA-256 re-verified at the start of every script). The same binary ran in every arm: zero builds, zero kernel edits. Pack: official #1263 `Qwen4-35B-A3B-NVFP4.basalt` + RadixArk DFlash2 drafter (`pack.sha256`).
 - **Host caveat, telemetry:** at 06:16 UTC, just before this run, an unattended upgrade moved the NVIDIA userland to **580.196.07** while the loaded kernel module stayed at **580.178.04** (reboot pending, and not allowed here). CUDA works (cuInit/alloc OK, all runs clean), but **NVML/`nvidia-smi` fails** ("Driver/library version mismatch"). Consequences:
   - Peak VRAM comes from a `cuMemGetInfo` poller (`harness/vram_poll.py`, 250 ms). Its own context uses 559 MiB, so tables show raw peak and engine-net peak in parentheses.
-  - **Power, SM clock and temperature could not be recorded.** The power limit and clocks were not touched (stock 600 W per internal run's `host_env.txt` on the same box).
+  - **Power, SM clock and temperature could not be recorded.** The power limit and clocks were not touched (stock 600 W per the earlier run's `host_env.txt` on the same box).
   - internal run ran on 580.178 userland, so compare absolute numbers across the two receipts with care. All comparisons inside this receipt are within-run brackets.
 - **Fairness:** the SIGSTOP/SIGCONT build-pause hook and build watcher were armed on every timed leg. No CPU builds ran during the brackets, and no process was left stopped. **Scope:** decode and concurrency only; prefill not measured.
 

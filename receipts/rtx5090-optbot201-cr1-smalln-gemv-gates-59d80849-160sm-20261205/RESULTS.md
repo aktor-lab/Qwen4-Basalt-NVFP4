@@ -1,8 +1,8 @@
-# RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, internal run / internal run #201)
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Queue card: internal run card, `tier_class: exact`.
+Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Internal run, `tier_class: exact`.
 
 ## Verdicts
 
@@ -160,7 +160,7 @@ Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K
 
 ## Caveats
 
-- This screen uses internal run's production exp (`df2_busy_slots=8`) for comparability with the PRO 4500, not the 5090 RC2 recipe exp (`df2_solo_policy=0`, no busy-slots). B2's spec8 c=8 is therefore measured with DF2 windows off at 8 slots.
+- This screen uses the earlier run's production exp (`df2_busy_slots=8`) for comparability with the PRO 4500, not the 5090 RC2 recipe exp (`df2_solo_policy=0`, no busy-slots). B2's spec8 c=8 is therefore measured with DF2 windows off at 8 slots.
 - The `.nsys-rep` files (~13 MB each) are kept on RTX 5090 box at `<work>/qwen4-work/cr1-160sm-59d80849/nsys/*/report.nsys-rep`. Only `kern_sum.csv` and the summary are in this receipt.
 - No projection or promotion claim is made. Any promotion of B2 needs a separate independent diff audit first.
 

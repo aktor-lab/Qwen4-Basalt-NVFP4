@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Internal run (P1 #198) zero-compile cold bracketed ABBA on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run zero-compile cold bracketed ABBA on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Untouched RC1 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc, CAS sha256 72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a.
 Arms on the identical binary:
   A_direct          --ple-io direct --exp BASE

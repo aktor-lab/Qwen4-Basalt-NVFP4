@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Internal run / internal run CR-1 (RTX PRO 4500 box RTX PRO 4500, sm_120a): single-binary exact greedy token-ID parity of
+"""Internal run CR-1 (RTX PRO 4500 box RTX PRO 4500, sm_120a): single-binary exact greedy token-ID parity of
 59d80849 arms B1/B2/B12 vs A_base (--exp dense_tc_one_splitk=0,gates_wide_grid=0), spec_0 and spec_8 DFlash2, c=1/4/8.
 Reuses the internal run session drivers.  Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """

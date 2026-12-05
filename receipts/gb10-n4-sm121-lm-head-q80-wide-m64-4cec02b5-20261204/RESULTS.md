@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #4 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-B), internal run, internal run |
+| Card / lane | DGX Spark #4 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-B) |
 | Candidate | `private lab engine` `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (basalt sha256 `643af94a6aff67f3799a5ae81a4180f4b0e5f31508e9d874675a961c4188f752`) |
 | Baseline | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (basalt sha256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a`) |
 | Build | Both binaries built on DGX Spark #4 with the same toolchain: CUDA 13.0.88, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `121a-real`, `-Xptxas=-v`. Source diff: `src/kernels/cuda/native_mmvq.cu` only (+105 lines), no edits made here. |

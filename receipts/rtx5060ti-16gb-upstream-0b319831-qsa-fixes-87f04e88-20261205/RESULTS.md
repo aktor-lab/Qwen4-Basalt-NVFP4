@@ -19,7 +19,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - **For 16 GB:** carry the `0b319831` QSA and session-cache fixes onto RC2 `6278d542` rather than shipping `87f04e88` itself.
 > - **Production IDs match across all three arms** at every slot count and every c. Candidate vs parent diverges in 0 / 4 and 0 / 32 streams, and candidate vs champion also in 0 / 4 and 0 / 32.
 
-Queue item: Internal run. The card is internal run card (`tier_class: exact`, `RTX 5060 Ti box`).
+Settings: `tier_class: exact`, `RTX 5060 Ti box`.
 
 ## Binaries and setup
 
@@ -135,7 +135,7 @@ C/P and C/R give the mean delta. "sep" means every candidate launch is below eve
 - **Correctness:** `87f04e88` is token-identical to its toolchain-matched parent on the 16 GB low-cache recipe at S128 and S256. That covers spec 0, MTP and DFlash2 t=16, c=1 solo and c=4 BGEN, device and host tails, deterministic scheduling, and production scheduling at c=1 and c=8. It matches the sm_121 (internal run) and PRO 4500 (internal run) results.
 - **Speed vs parent:** throughput-neutral within this host's stall-regime noise, with per-launch σ of about 5–10%.
   - The QSA-indexer kernel changes from internal run Tier 0 are not on the 16 GB decode critical path. Decode here is dominated by mmap'd CPU-expert misses, and the CPU-miss counts are identical between arms (Gate 1).
-  - internal run's −5.73% c=8 cold-H0 REJECT was against `54714cdb`, so it does not carry over to this A/B.
+  - the earlier run's −5.73% c=8 cold-H0 REJECT was against `54714cdb`, so it does not carry over to this A/B.
 - **Speed vs 16 GB champion:** the candidate line sits on `20031013` and lacks RC2's `1f760013` cold-mmap fix. It therefore trails RC2 by about 20% at c=8, for the same reason RC1 did in internal run.
 - **Recommendation:**
   1. Settle internal run as complete and promote, by the settle rule: exact parity and no separated >2% regression vs the parent.

@@ -88,7 +88,7 @@ The divergence comes from the NVFP4 DF2 engine on sm_121a, not from the harness 
 
 ## Follow-up (enqueued)
 
-Make the NVFP4 DFlash 2 engine (`decode/dflash2_nvfp4`, graphed verify window) greedy-exact against `--spec 0` on sm_121a at c=8. The reproducer is `bgen8` slot 0 conv on pack 85d2c860, token 125, and it already fails on RC2 `6278d542`. Then re-gate d3ddafb4, or its successor, on GB10. The same 8-slot BGEN row should be added to the sm_120a parity set: Internal run's parity covered only solo rows and a 4-slot round, so it may not have reached this case.
+Make the NVFP4 DFlash 2 engine (`decode/dflash2_nvfp4`, graphed verify window) greedy-exact against `--spec 0` on sm_121a at c=8. The reproducer is `bgen8` slot 0 conv on pack 85d2c860, token 125, and it already fails on RC2 `6278d542`. Then re-gate d3ddafb4, or its successor, on GB10. The same 8-slot BGEN row should be added to the sm_120a parity set: The earlier run's parity covered only solo rows and a 4-slot round, so it may not have reached this case.
 
 ## Files
 

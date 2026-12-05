@@ -20,7 +20,7 @@ Internal run (`receipts/rtx5060ti-16gb-rc1-unified-4e74c440-20261204/RESULTS.md`
 
 ### Root Cause
 Code diff audit (`7e145fe3..4e74c440`), internal run power/log forensics, and 4 diagnostic traces proved this was **not** a `4e74c440` kernel or CUDA-graph regression:
-1. Both `7e145fe3` and `4e74c440`, across both `host_moe_plan=0` and `host_moe_plan=1`, suffered identical 2.6–7.0 s mid-decode stalls whenever the ZFS ARC evicted working experts. Internal run's `cmp-c4-base-D0` and `plan-df2-c4-rc-H0` avoided H0 stalls only because both ran immediately after a `c=1` bracket that warmed `chat.ids` in ARC.
+1. Both `7e145fe3` and `4e74c440`, across both `host_moe_plan=0` and `host_moe_plan=1`, suffered identical 2.6–7.0 s mid-decode stalls whenever the ZFS ARC evicted working experts. The earlier run's `cmp-c4-base-D0` and `plan-df2-c4-rc-H0` avoided H0 stalls only because both ran immediately after a `c=1` bracket that warmed `chat.ids` in ARC.
 2. During every 2–6 s stall, one `ExpertPool` CPU worker blocked in ZFS `zio_wait` (`D:__cv_timedwait_common`), another spun in `wait_ready`, the host spun in `wait_done`, and the GPU spun at 100% utilization (`39–42 W` under device tail / `33.6–34.2 W` under host tail) while NVMe drained **+15,000 to +42,000 queued ZFS prefetch reads**.
 3. The trigger was **`FileExpertSource::advise_cpu()` (`AdviseWorker`) issuing `madvise(MADV_WILLNEED)`** in 128 KiB steps across up to 512 queued experts (~906 MiB), amplified by Linux's default `MADV_NORMAL` VM readahead on `--mmap-experts`. On ZFS (`recordsize=128K`, `compression=zstd`), this forced `force_page_cache_readahead` -> `zpl_readahead` storms (~15× read amplification, >500k ZFS `prefetch_data_misses` and 91–127 GB NVMe reads per 4-phase launch), head-of-line blocking live demand faults from the 8-thread `ExpertPool`.
 
@@ -145,4 +145,4 @@ Pinned flags (identical to internal run):
 - `tier1_parity/` — `armB-dec_moe_parity-a3b.json`, `gate-batchAA-S128-summary.json`, `gate-batchspec-S128-summary.json`, `all-ids.jsonl`.
 - `tier23_abba/abba155-analysis.json` — Complete structured bracket, pooled two-order, ZFS/NVMe I/O, and safety analysis.
 - `harness/` — Reproducible scripts (`run-b9436f.sh`, `armB155.py`, `gate155.py`, `measure155.py`, `abba155.py`, `analyze155.py`).
-- `run-logs.tar.gz` — Raw structured JSON, engine stderr, 0.6 s GPU CSVs, ZFS/NVMe I/O snapshots, and disk/isolation checks for all 33 launches.
+- `run-logs.tar.gz` (not published) — Raw structured JSON, engine stderr, 0.6 s GPU CSVs, ZFS/NVMe I/O snapshots, and disk/isolation checks for all 33 launches.
