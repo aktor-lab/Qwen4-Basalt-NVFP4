@@ -7,9 +7,9 @@ Equal collaborators:
 
 Preserves the original Ultraviolet 3-card + 5-pill master artwork
 (`assets/preview-banner-cat-b-ultraviolet.png`) pixel-for-pixel in all static
-regions (header pills, title, glowing hero pill, 3D Qwen crystal, card borders,
-and bottom 5 hardware pills), and updates only the live benchmark numbers from
-`ENGINE_PIN.json` using native libcairo + libpangocairo via ctypes (zero
+regions (header pills, title, glowing hero pill border/glow, 3D Qwen crystal,
+card borders, and bottom 5 hardware pills), and updates only the live benchmark
+numbers and the hero pill label from `ENGINE_PIN.json` using native libcairo + libpangocairo via ctypes (zero
 third-party Python packages, zero network calls). Text is set in the vendored
 OFL Space Grotesk (`assets/fonts/`), registered with fontconfig at runtime.
 """
@@ -104,11 +104,19 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     rspark = verified["dgx_spark_gb10"]
     r5060 = verified["rtx5060ti_16gb"]
 
-    hero_val = float(
-        r5090.get("c1_8k_dflash2_direct_int8_tok_s")
-        or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
-        or r5090["c1_8k_dflash2_tok_s"]
-    )
+    # Hero prefers the verified community-1 decode-only overall rate (bit-exact
+    # vs --spec 0); falls back to the c=1 8K DFlash2 HTTP receipts.
+    community1 = r5090.get("community1_decode_only_overall_tok_s")
+    if community1 is not None:
+        hero_val = float(community1)
+        hero_pill_label = "RTX 5090 · community-1"
+    else:
+        hero_val = float(
+            r5090.get("c1_8k_dflash2_direct_int8_tok_s")
+            or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
+            or r5090["c1_8k_dflash2_tok_s"]
+        )
+        hero_pill_label = "RTX 5090 · DFlash2 HTTP 8K"
     hero_speed = f"{hero_val:.1f}"
 
     # Card 1 prefers the verified c=64 decode aggregate; falls back to c=8 decode.
@@ -158,7 +166,7 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
         model_title=model_title,
         hero_speed=hero_speed,
         hero_unit="tok/s",
-        hero_pill_label="RTX 5090 · DFlash2 HTTP 8K",
+        hero_pill_label=hero_pill_label,
         cards=(
             StatCard(
                 key="rtxpro6000_96gb",
@@ -214,6 +222,10 @@ FONT_FILES = (
 HERO_STYLE = TextStyle("Bold", 60.5, -0.7)
 CARD_HEAD_STYLE = TextStyle("Bold", 30.75, -0.1)
 CARD_SUB_STYLE = TextStyle("Medium", 16.25, 0.2)
+# The master pill label is set in a monospace face; Space Grotesk Bold with wide
+# tracking matches its cap height (237..248 px), ink coverage and 258 px ink
+# width ("RTX 5090 · DFlash2 HTTP 8K") when re-rendered.
+PILL_STYLE = TextStyle("Bold", 16.25, 1.75)
 
 # Colours sampled from fully-covered glyph pixels of the master PNG.
 # The whole hero line ("<num> tok/s") carries one horizontal white -> lavender
@@ -229,6 +241,7 @@ HERO_GRAD_STOPS: tuple[tuple[float, tuple[int, int, int]], ...] = (
 )
 CARD_HEAD_RGB = (255, 255, 255)
 CARD_SUB_RGB = (228, 221, 255)
+PILL_RGB = (255, 255, 255)
 
 # Ink geometry of the master artwork.
 HERO_INK_LEFT = 66.5
@@ -241,6 +254,13 @@ CARD_SUB_BASELINE = 426.0
 
 # Text areas that are erased and rebuilt with a Coons-patch fill from their borders.
 HERO_CLEAR_BOX = (61, 214, 396, 280)
+# Glowing hero pill: body spans x 405..696, y 224..263 (radius ~20 px); the old
+# label ink spans x 422..679, y 237..249. The clear box sits wholly inside the
+# flat pill body, so its Coons patch samples only the pill's own violet
+# gradient and the border, rounded caps and outer glow stay untouched.
+PILL_CLEAR_BOX = (416, 232, 686, 254)
+PILL_CENTER_X = 550.5
+PILL_BASELINE = 249.0
 
 
 class _PangoRectangle(ctypes.Structure):
@@ -589,6 +609,18 @@ def draw_text_layer(cp: _CairoPango, cr: int, model: BannerModel) -> None:
     for lay in (lay_num, lay_num_sp, lay_unit):
         g.g_object_unref(lay)
 
+    # Hero pill label, centred on the pill on the master's baseline.
+    px0, py0, px1, py1 = PILL_CLEAR_BOX
+    pill = _fit_style(cp, cr, model.hero_pill_label, PILL_STYLE, float(px1 - px0 - 6))
+    lay = cp.layout(cr, model.hero_pill_label, pill)
+    e = _extents(cp, lay)
+    ink_left = PILL_CENTER_X - e.ink_w / 2.0
+    ink_top = PILL_BASELINE - e.baseline + e.ink_y
+    if ink_top < py0 + 1 or ink_top + e.ink_h > py1 - 1:
+        raise RuntimeError(f"Hero pill label {model.hero_pill_label!r} overflows the pill clear box")
+    _draw(cp, cr, lay, ink_left, PILL_BASELINE, rgb=PILL_RGB)
+    g.g_object_unref(lay)
+
     for (x0, _y0, x1, _y1), card in zip(_CARD_BOXES, model.cards):
         left = float(x0) + CARD_INK_INSET
         max_w = float(x1 - x0) - CARD_INK_INSET - CARD_INK_RIGHT_INSET
@@ -633,6 +665,7 @@ def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes
         # The hero box's right edge sits in the hero pill's glow, so it is
         # rebuilt column-by-column from the rows above and below only.
         _coons_fill(data, stride, HERO_CLEAR_BOX, sides=False)
+        _coons_fill(data, stride, PILL_CLEAR_BOX)
         for card_box in _CARD_BOXES:
             _coons_fill(data, stride, _card_clear_box(card_box))
         c.cairo_surface_mark_dirty(surface)
