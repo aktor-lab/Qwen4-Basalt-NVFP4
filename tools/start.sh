@@ -4,13 +4,16 @@
 # Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, RadixArk/Qwen4-35B-A3B-Dflash2,
 #                  Jesus Gulfo (jesdga) for the jesdga/Qwen4-35B-A3B-Basalt packs
 #
-# Pack handling (Unified RC2 d3ddafb4 on sm_120; GB10 stays on cea5baa9):
-#   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): sm_120 tiers omit --dflash2; d3ddafb4
-#     auto-selects the pack's dflash2-nvfp4 section (bit-exact with the external drafter).
+# Pack handling (Unified RC2 d3ddafb4 on 32gb-5090/32gb-pro4500/96gb; 16gb pinned to 6278d542,
+# which has no dflash2 auto-default; GB10 stays on cea5baa9):
+#   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2;
+#     d3ddafb4 auto-selects the pack's dflash2-nvfp4 section (bit-exact with the external drafter).
+#     16gb (6278d542) has no auto-default: --mode dflash2 requires --dflash2 <dir> (or QWEN4_DFLASH2).
 #   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
 #     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
 #     next to the pack / in the HF cache when --dflash2 is not given.
-#   - spark (cea5baa9, no auto-default): always --dflash2 <dir>.
+#   - spark (cea5baa9): the GB10 recipe runs the legacy pack + --dflash2 <dir>. cea5baa9 does carry
+#     the auto-default, but this launcher always passes the external drafter on spark.
 #
 # PLE I/O (--ple-io auto, default): discrete sm_120 tiers use --ple-io ram when MemTotal >= 60 GiB
 # (a 64 GB+ host; stages the ~20.3 GiB PLE table in THP host RAM, 3-9 s startup, no sudo needed;
@@ -57,8 +60,8 @@ usage() {
     cat <<'EOF'
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
-Tiers (sm_120 tiers: Unified RC2 d3ddafb4; spark: cea5baa9):
-  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (6278d542: 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode)
+Tiers (32gb-5090/32gb-pro4500/96gb: Unified RC2 d3ddafb4; 16gb: 6278d542, no DFlash2 auto-default; spark: cea5baa9):
+  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: 6278d542 has no auto-default; 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode were measured on 6fea4593 with an earlier pack, not re-measured on 6278d542)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; d3ddafb4 community-1: 877.4 tok/s default flags / 901.5 decode-only vs main 791.3 / 789.2)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0; 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 / 2,114.45 c=64 decode) or --mode mtp, direct PLE + INT8 KV (Qwen4 RC1 Unified 6278d542; speed-neutral vs 6fea4593, ~22K tok/s 32K/131K int8 QSA prefill)
@@ -149,6 +152,24 @@ classify_pack() {
     fi
 }
 
+# basalt serve changes into its install root before starting the server, so a relative
+# --dflash2 directory would no longer resolve ("cannot open .../config.json"). Hand it an
+# absolute path: realpath when available, else cd + pwd (or $PWD prefix if it does not exist yet).
+# Dry-run placeholders (<path/to/...>) and already-absolute paths are passed through unchanged.
+abs_path() {
+    local p="$1"
+    case "$p" in
+        /*|"<"*) printf '%s\n' "$p"; return ;;
+    esac
+    if command -v realpath >/dev/null 2>&1 && realpath -m -- "$p" >/dev/null 2>&1; then
+        realpath -m -- "$p"
+    elif [[ -d "$p" ]]; then
+        (cd -- "$p" && pwd)
+    else
+        printf '%s/%s\n' "$PWD" "${p#./}"
+    fi
+}
+
 # Locate an existing external RadixArk DFlash2 drafter directory without downloading anything.
 find_external_dflash2() {
     local pack_dir cand snap
@@ -235,12 +256,15 @@ if [[ "$PLE_IO" == "auto" ]]; then
     esac
 fi
 
-# sm_120 tiers run Unified RC2 d3ddafb4 (auto-default dflash2-nvfp4 on bundled-DF2 packs);
-# spark (sm_121) stays on cea5baa9, which always needs an external --dflash2 directory.
+# AUTO_DF2_TIER=1: the tier's pinned engine is d3ddafb4 (32gb-5090, 32gb-pro4500, 96gb), which
+# auto-selects dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
+# 16gb is pinned to 6278d542, which has no auto-default: there a bundled pack with no drafter flag
+# would start the pack's BF16 block drafter instead, so --mode dflash2 needs --dflash2 <dir>.
+# spark (cea5baa9) keeps the GB10 recipe: legacy pack + external --dflash2 directory.
 AUTO_DF2_TIER=1
-if [[ "$TIER" == "spark" ]]; then
-    AUTO_DF2_TIER=0
-fi
+case "$TIER" in
+    16gb|spark) AUTO_DF2_TIER=0 ;;
+esac
 
 ARGS=()
 
@@ -252,11 +276,11 @@ case "$TIER" in
         : "${PLE_IO:=direct}"
         : "${KV_FMT:=int8}"
         if [[ "$MODE" == "dflash2" ]] && (( CONTEXT > 8704 )); then
-            echo "Warning: 16 GB DFlash2 is verified at 8K only (6278d542); use --mode mtp for 32K-128K context." >&2
+            echo "Warning: 16 GB DFlash2 is verified at 8K only (6fea4593 receipt); use --mode mtp for 32K-128K context." >&2
         fi
         EXPERT_CACHE=6400
         if [[ "$MODE" == "dflash2" ]]; then
-            # 6278d542 8K receipt slots: c=1 6300, c=4 6200, c=8 5600.
+            # 6fea4593 8K receipt slots: c=1 6300, c=4 6200, c=8 5600.
             if (( MAX_RUNNING <= 1 )); then
                 EXPERT_CACHE=6300
             elif (( MAX_RUNNING <= 4 )); then
@@ -384,8 +408,9 @@ case "$MODE" in
         ;;
     mtp)
         ARGS+=(--spec 8)
-        if (( AUTO_DF2_TIER )); then
-            # Explicit --drafter mtp: on d3ddafb4 a bundled-DF2 pack would otherwise auto-select dflash2-nvfp4.
+        if [[ "$TIER" != "spark" ]]; then
+            # Explicit --drafter mtp: with a bundled-DF2 pack on one card, d3ddafb4 would otherwise
+            # auto-select dflash2-nvfp4 and 6278d542 (16gb) the pack's BF16 block drafter.
             ARGS+=(--drafter mtp)
         fi
         if [[ "$TIER" == "96gb" ]]; then
@@ -396,7 +421,23 @@ case "$MODE" in
     dflash2)
         if [[ -n "$DRAFTER" ]]; then
             # Explicit drafter directory always wins (bit-exact with the bundled section).
-            ARGS+=(--spec 8 --dflash2 "$DRAFTER")
+            ARGS+=(--spec 8 --dflash2 "$(abs_path "$DRAFTER")")
+        elif [[ "$TIER" == "16gb" ]]; then
+            # 6278d542 has no dflash2 auto-default, and the 16 GB DFlash2 recipe was measured with the
+            # external RadixArk drafter. Require it explicitly rather than guess.
+            FOUND_DF2="$(find_external_dflash2)"
+            echo "Error: --tier 16gb --mode dflash2 needs the external DFlash2 drafter passed explicitly:" >&2
+            echo "  --dflash2 <path/to/$DF2_DIRNAME>   (or set QWEN4_DFLASH2)" >&2
+            echo "  The 16 GB engine 6278d542 has no dflash2 auto-default; without the flag a bundled pack" >&2
+            echo "  would run its BF16 block drafter, not the measured NVFP4 DFlash2 path." >&2
+            if [[ -n "$FOUND_DF2" ]]; then
+                echo "  Found one locally: --dflash2 $FOUND_DF2" >&2
+            else
+                echo "  Download it (~754 MiB, NOT the 46 GB pack):" >&2
+                echo "  hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir $(dirname -- "${MODEL:-./models/x}")/$DF2_DIRNAME" >&2
+            fi
+            echo "  Or use the default --mode mtp (8K-128K), which needs no drafter." >&2
+            exit 2
         elif (( AUTO_DF2_TIER )) && [[ "$PACK_KIND" == "bundled" ]]; then
             echo "[start] Bundled-DF2 pack $BUNDLED_PACK_REV detected: omitting --dflash2; d3ddafb4 auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
             ARGS+=(--spec 8)
@@ -417,13 +458,13 @@ case "$MODE" in
                     echo "[start] Reusing existing bit-exact $LEGACY_PACK_REV pack + external DFlash2 ($DRAFTER): zero 46 GB re-download." >&2
                     ;;
                 bundled)
-                    echo "[start] Bundled-DF2 pack on tier '$TIER' (817913cb has no auto-default): passing external DFlash2 $DRAFTER." >&2
+                    echo "[start] Bundled-DF2 pack on tier '$TIER' (GB10 recipe uses the external drafter): passing external DFlash2 $DRAFTER." >&2
                     ;;
                 *)
                     echo "[start] Custom/self-converted pack: passing external DFlash2 $DRAFTER." >&2
                     ;;
             esac
-            ARGS+=(--spec 8 --dflash2 "$DRAFTER")
+            ARGS+=(--spec 8 --dflash2 "$(abs_path "$DRAFTER")")
         fi
         case "$TIER" in
             32gb-5090)
@@ -443,8 +484,9 @@ case "$MODE" in
                 ARGS+=(--exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0")
                 ;;
             16gb)
-                # Wave-8 + basalt main (9de6226b) champion (6278d542), 8K partial residency:
-                #   127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode (384/384 solo + zero_slot parity).
+                # 16 GB 8K partial residency (pinned engine 6278d542). 127.65 c=1 / 181.43 c=4 / 218.82 c=8
+                # decode were measured on 6fea4593 with an earlier pre-bundled pack and a different expert
+                # profile (384/384 solo + zero_slot parity); not yet re-measured on 6278d542 + 85d2c8607e.
                 ARGS+=(--exp "df2_max_t=8,a3b_down_stream_min=65")
                 ;;
             32gb-pro4500)

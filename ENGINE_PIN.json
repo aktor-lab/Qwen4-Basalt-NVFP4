@@ -74,7 +74,7 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": false,
         "bundled_dflash2_pack_ok": false,
-        "pack_note": "Stays on 817913cb until GB10 Tier-3 --profile qualify of d3ddafb4 finishes; uses the legacy 4c3f4dbf3b pack + external RadixArk DFlash2 via --dflash2 <dir> (no auto-default on this build)."
+        "pack_note": "Pinned to cea5baa9. The GB10 recipe runs the legacy 4c3f4dbf3b pack + external RadixArk DFlash2 via --dflash2 <dir>. cea5baa9 does contain the auto-default commit 801d80df, but it never fires on the legacy pack (no dflash2 section) and tools/start.sh always passes --dflash2 on spark, so auto_dflash2_default stays false here: it describes the launcher/installer recipe, not the engine's capability."
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
@@ -96,7 +96,8 @@
           "dflash2"
         ],
         "dflash2_context_verified": "8K (c=1,4,8)",
-        "auto_dflash2_default": true,
+        "auto_dflash2_default": false,
+        "auto_dflash2_note": "6278d542 does not contain the auto-default commit (801d80df / ce56ca55, present in d3ddafb4 and cea5baa9). d3ddafb4's auto-DF2 was inexact on the 16 GB bundled pack (5,012/5,396 tokens), so this tier was rolled back to 6278d542. On the bundled pack, pass --dflash2 <RadixArk dir> for the measured NVFP4 DFlash2 path.",
         "bundled_dflash2_pack_ok": true,
         "release_branch": "release/qwen4-rc2-unified"
       }

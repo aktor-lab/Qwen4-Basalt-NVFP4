@@ -31,11 +31,13 @@ With --download-weights, the default fast-path is the official prebuilt pack
 (jesdga/Qwen4-35B-A3B-Basalt, Apache-2.0, SHA-256 verified; no convert.py step).
 
 Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
-  Fresh sm_120 install -> bundled-DF2 pack 85d2c8607e ONLY (DFlash2 is a pack section; Unified RC2
-                          d3ddafb4 auto-selects dflash2-nvfp4, so RadixArk/Qwen4-35B-A3B-Dflash2
-                          is NOT downloaded).
-  Fresh GB10 install   -> legacy pack 4c3f4dbf3b + external RadixArk DFlash2 (817913cb has no
-                          auto-default; GB10 Tier-3 qualify of d3ddafb4 pending).
+  Fresh sm_120 install -> bundled-DF2 pack 85d2c8607e ONLY. On qwen4-nvfp4 / qwen4-nvfp4-pro6000
+                          (d3ddafb4) DFlash2 is auto-selected from the pack, so
+                          RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
+                          (6278d542) has no auto-default: its default MTP recipe needs no drafter;
+                          8K DFlash2 needs the external drafter via --dflash2 <dir>.
+  Fresh GB10 install   -> legacy pack 4c3f4dbf3b + external RadixArk DFlash2 (the GB10 recipe on
+                          cea5baa9 is qualified on the legacy pack + external drafter).
   Existing pack        -> NEVER re-downloaded. Identified by exact size (instant; --verify-pack
                           adds a cached SHA-256). A legacy 4c3f4dbf3b pack is reused with the
                           external DFlash2 dir wired via --dflash2 (bit-exact, zero 46 GB re-download).
@@ -418,8 +420,8 @@ verify_sha256() {
   [[ "$(cached_sha256 "$1")" == "$2" ]]
 }
 
-# Fresh-install pack for this pin: bundled-DF2 85d2c8607e on sm_120 (d3ddafb4), legacy
-# 4c3f4dbf3b on pins without bundled-DF2 qualification (GB10 817913cb).
+# Fresh-install pack for this pin: bundled-DF2 85d2c8607e where bundled_dflash2_pack_ok (all
+# sm_120 pins), legacy 4c3f4dbf3b otherwise (GB10 cea5baa9 recipe: legacy pack + external drafter).
 select_fresh_pack() {
   if [[ "$PIN_BUNDLED_OK" == "1" || -z "$LEGACY_HF_REPO" ]]; then
     FRESH_KIND="bundled"
@@ -715,8 +717,10 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + d3ddafb4 (auto-default)  -> no: dflash2-nvfp4 is auto-selected from the pack.
-  #   legacy / custom, or GB10 817913cb  -> yes: wire --dflash2 <dir>.
+  #   bundled + auto_dflash2_default pin (d3ddafb4) -> no: dflash2-nvfp4 is auto-selected from the pack.
+  #   dflash2 pins otherwise (legacy / custom pack, or GB10) -> yes: wire --dflash2 <dir>.
+  #   16 GB (6278d542, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
+  #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
   NEED_EXT_DF2=0
   if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then
     if [[ "$PACK_PRESENT" -eq 1 ]]; then
@@ -735,7 +739,11 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
       ;;
     bundled)
       if [[ "$PIN_AUTO_DF2" != "1" ]]; then
-        echo "[install] Bundled-DF2 pack on $PIN_BRANCH ($PIN_COMMIT has no dflash2 auto-default; GB10 Tier-3 qualify of d3ddafb4 pending): wiring external --dflash2 instead."
+        if [[ "$NEED_EXT_DF2" -eq 1 ]]; then
+          echo "[install] Bundled-DF2 pack on $PIN_BRANCH: $PIN_COMMIT's recipe uses the external drafter, so wiring --dflash2 <dir>."
+        else
+          echo "[install] Bundled-DF2 pack on $PIN_BRANCH: $PIN_COMMIT has no dflash2 auto-default. The default MTP recipe needs no drafter; for 8K DFlash2 (tools/start.sh --mode dflash2) pass --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>."
+        fi
       fi
       ;;
     custom)
