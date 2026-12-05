@@ -1,0 +1,54 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T04:20:39.902550+00:00",
+  "candidate": "87f04e88-upstream-0b319831-qsa-fixes-sm120",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 2,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": true,
+  "elapsed_s": 0.0071,
+  "stage1_perf": {
+    "passed": true,
+    "max_regression_pct": 2.0,
+    "cells": {
+      "8k_c1_tok_s": {
+        "champion": 282.68,
+        "candidate": 287.188,
+        "min_allowed": 277.0264,
+        "delta_pct": 1.595,
+        "passed": true
+      },
+      "8k_c8_tok_s": {
+        "champion": 182.882,
+        "candidate": 181.78,
+        "min_allowed": 179.2244,
+        "delta_pct": -0.603,
+        "passed": true
+      }
+    }
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 2816
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 2816
+      }
+    }
+  }
+}

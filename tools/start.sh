@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 # Qwen4-35B-A3B NVFP4 Launcher for Basalt (Blackwell sm_120 & sm_121)
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, RadixArk/Qwen4-35B-A3B-Dflash2
+# Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, RadixArk/Qwen4-35B-A3B-Dflash2,
+#                  Jesus Gulfo (jesdga) for the jesdga/Qwen4-35B-A3B-Basalt packs
+#
+# Pack handling (Unified RC2 d3ddafb4 on sm_120; GB10 stays on 817913cb):
+#   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): sm_120 tiers omit --dflash2; d3ddafb4
+#     auto-selects the pack's dflash2-nvfp4 section (bit-exact with the external drafter).
+#   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
+#     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
+#     next to the pack / in the HF cache when --dflash2 is not given.
+#   - spark (817913cb, no auto-default): always --dflash2 <dir>.
 set -euo pipefail
 
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -10,6 +19,13 @@ REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 TIER=""
 MODEL="${QWEN4_MODEL:-}"
 DRAFTER="${QWEN4_DFLASH2:-}"
+PACK_KIND="${QWEN4_PACK_KIND:-auto}"
+# Exact sizes of the two official jesdga/Qwen4-35B-A3B-Basalt packs (see ENGINE_PIN.json weights.*).
+BUNDLED_PACK_REV="85d2c8607e"
+BUNDLED_PACK_SIZE=46176601478
+LEGACY_PACK_REV="4c3f4dbf3b"
+LEGACY_PACK_SIZE=45373384493
+DF2_DIRNAME="RadixArk--Qwen4-35B-A3B-Dflash2"
 if [[ -z "${BASALT_BIN:-}" ]]; then
     if [[ -x "./bin/basalt" ]]; then
         BASALT_BIN="./bin/basalt"
@@ -33,9 +49,9 @@ usage() {
     cat <<'EOF'
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
-Tiers:
+Tiers (sm_120 tiers: Unified RC2 d3ddafb4; spark: 817913cb):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (6278d542: 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode)
-  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (Wave-8 6bd4e414; df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; d3ddafb4 community-1: 877.4 tok/s default flags / 901.5 decode-only vs main 791.3 / 789.2)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0; 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 / 2,114.45 c=64 decode) or --mode mtp, direct PLE + INT8 KV (Qwen4 RC1 Unified 6278d542; speed-neutral vs 6fea4593, ~22K tok/s 32K/131K int8 QSA prefill)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
@@ -43,7 +59,11 @@ Tiers:
 Options:
   --tier <name>          Hardware tier (required)
   --model <file>         Path to Qwen4-35B-A3B-NVFP4.basalt (or env QWEN4_MODEL)
-  --dflash2 <dir>        Path to RadixArk/Qwen4-35B-A3B-Dflash2 (or env QWEN4_DFLASH2)
+  --dflash2 <dir>        Path to RadixArk/Qwen4-35B-A3B-Dflash2 (or env QWEN4_DFLASH2). Not needed on
+                         sm_120 tiers with the bundled-DF2 pack 85d2c8607e; auto-discovered next to
+                         the pack or in the HF cache for the legacy 4c3f4dbf3b pack
+  --pack-kind <kind>     auto | bundled | legacy | custom (or env QWEN4_PACK_KIND; default auto =
+                         exact file-size match against 85d2c8607e / 4c3f4dbf3b)
   --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN or 'bin/basalt')
   --profile <file>       Path to qwen4exp-40x256.prof (default: configs/profiles/qwen4exp-40x256.prof)
   --mode <mode>          Override speculative mode: dflash2 | mtp | plain
@@ -64,6 +84,7 @@ while (( $# > 0 )); do
         --tier)         TIER="${2:?missing value for --tier}"; shift 2 ;;
         --model)        MODEL="${2:?missing value for --model}"; shift 2 ;;
         --dflash2)      DRAFTER="${2:?missing value for --dflash2}"; shift 2 ;;
+        --pack-kind)    PACK_KIND="${2:?missing value for --pack-kind}"; shift 2 ;;
         --basalt-bin)   BASALT_BIN="${2:?missing value for --basalt-bin}"; shift 2 ;;
         --profile)      PROFILE="${2:?missing value for --profile}"; shift 2 ;;
         --mode)         MODE="${2:?missing value for --mode}"; shift 2 ;;
@@ -94,6 +115,86 @@ if [[ -z "$MODEL" ]]; then
         echo "Error: --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> (or QWEN4_MODEL) is required." >&2
         exit 2
     fi
+fi
+
+file_size_bytes() {
+    stat -L -c %s -- "$1" 2>/dev/null || stat -L -f %z -- "$1" 2>/dev/null || echo ""
+}
+
+# bundled | legacy | custom (exact size match; instant, no 46 GB hash).
+classify_pack() {
+    local f="$1" size
+    if [[ ! -f "$f" ]]; then
+        echo "missing"
+        return 0
+    fi
+    size="$(file_size_bytes "$f")"
+    if [[ "$size" == "$BUNDLED_PACK_SIZE" ]]; then
+        echo "bundled"
+    elif [[ "$size" == "$LEGACY_PACK_SIZE" ]]; then
+        echo "legacy"
+    else
+        echo "custom"
+    fi
+}
+
+# Locate an existing external RadixArk DFlash2 drafter directory without downloading anything.
+find_external_dflash2() {
+    local pack_dir cand snap
+    pack_dir="$(cd -- "$(dirname -- "$MODEL")" 2>/dev/null && pwd || echo "")"
+    local -a cands=()
+    if [[ -n "$pack_dir" ]]; then
+        cands+=("$pack_dir/$DF2_DIRNAME" "$pack_dir/../$DF2_DIRNAME" "$pack_dir/Qwen4-35B-A3B-Dflash2")
+    fi
+    cands+=("$REPO_ROOT/weights/$DF2_DIRNAME" "$REPO_ROOT/models/$DF2_DIRNAME" "$HOME/models/$DF2_DIRNAME")
+    for cand in "${cands[@]}"; do
+        if [[ -d "$cand" ]]; then
+            (cd -- "$cand" && pwd)
+            return 0
+        fi
+    done
+    local hub
+    for hub in "${HF_HOME:+$HF_HOME/hub}" "$HOME/.cache/huggingface/hub"; do
+        [[ -n "$hub" && -d "$hub/models--RadixArk--Qwen4-35B-A3B-Dflash2/snapshots" ]] || continue
+        for snap in "$hub"/models--RadixArk--Qwen4-35B-A3B-Dflash2/snapshots/*/; do
+            if [[ -d "$snap" ]]; then
+                (cd -- "$snap" && pwd)
+                return 0
+            fi
+        done
+    done
+    echo ""
+}
+
+case "$PACK_KIND" in
+    auto)
+        if [[ "$MODEL" == "<"*">" ]]; then
+            # Dry-run without --model: assume the fresh-install default (bundled-DF2 pack).
+            PACK_KIND="bundled"
+        else
+            PACK_KIND="$(classify_pack "$MODEL")"
+            if [[ "$PACK_KIND" == "missing" ]]; then
+                if (( DRY_RUN )); then
+                    PACK_KIND="custom"
+                else
+                    echo "Error: model file not found: $MODEL" >&2
+                    exit 2
+                fi
+            fi
+        fi
+        ;;
+    bundled|legacy|custom) ;;
+    *)
+        echo "Error: unknown --pack-kind '$PACK_KIND'. Expected: auto, bundled, legacy, or custom." >&2
+        exit 2
+        ;;
+esac
+
+# sm_120 tiers run Unified RC2 d3ddafb4 (auto-default dflash2-nvfp4 on bundled-DF2 packs);
+# spark (sm_121) stays on 817913cb, which always needs an external --dflash2 directory.
+AUTO_DF2_TIER=1
+if [[ "$TIER" == "spark" ]]; then
+    AUTO_DF2_TIER=0
 fi
 
 ARGS=()
@@ -238,21 +339,47 @@ case "$MODE" in
         ;;
     mtp)
         ARGS+=(--spec 8)
+        if (( AUTO_DF2_TIER )); then
+            # Explicit --drafter mtp: on d3ddafb4 a bundled-DF2 pack would otherwise auto-select dflash2-nvfp4.
+            ARGS+=(--drafter mtp)
+        fi
         if [[ "$TIER" == "96gb" ]]; then
             # 6fea4593 MTP bracket: 481.31 c=1 / 1,174.87 c=8 decode (23,032 MiB).
-            ARGS+=(--drafter mtp --exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0")
+            ARGS+=(--exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0")
         fi
         ;;
     dflash2)
-        if [[ -z "$DRAFTER" ]]; then
-            if (( DRY_RUN )); then
-                DRAFTER="<path/to/RadixArk--Qwen4-35B-A3B-Dflash2>"
-            else
-                echo "Error: --dflash2 <path/to/RadixArk--Qwen4-35B-A3B-Dflash2> (or QWEN4_DFLASH2) is required for --mode dflash2." >&2
-                exit 2
+        if [[ -n "$DRAFTER" ]]; then
+            # Explicit drafter directory always wins (bit-exact with the bundled section).
+            ARGS+=(--spec 8 --dflash2 "$DRAFTER")
+        elif (( AUTO_DF2_TIER )) && [[ "$PACK_KIND" == "bundled" ]]; then
+            echo "[start] Bundled-DF2 pack $BUNDLED_PACK_REV detected: omitting --dflash2; d3ddafb4 auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
+            ARGS+=(--spec 8)
+        else
+            DRAFTER="$(find_external_dflash2)"
+            if [[ -z "$DRAFTER" ]]; then
+                if (( DRY_RUN )); then
+                    DRAFTER="<path/to/$DF2_DIRNAME>"
+                else
+                    echo "Error: pack kind '$PACK_KIND' on tier '$TIER' needs the external DFlash2 drafter (~754 MiB, NOT the 46 GB pack):" >&2
+                    echo "  hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir $(dirname -- "$MODEL")/$DF2_DIRNAME" >&2
+                    echo "  or pass --dflash2 <dir> (or QWEN4_DFLASH2)." >&2
+                    exit 2
+                fi
             fi
+            case "$PACK_KIND" in
+                legacy)
+                    echo "[start] Reusing existing bit-exact $LEGACY_PACK_REV pack + external DFlash2 ($DRAFTER): zero 46 GB re-download." >&2
+                    ;;
+                bundled)
+                    echo "[start] Bundled-DF2 pack on tier '$TIER' (817913cb has no auto-default): passing external DFlash2 $DRAFTER." >&2
+                    ;;
+                *)
+                    echo "[start] Custom/self-converted pack: passing external DFlash2 $DRAFTER." >&2
+                    ;;
+            esac
+            ARGS+=(--spec 8 --dflash2 "$DRAFTER")
         fi
-        ARGS+=(--spec 8 --dflash2 "$DRAFTER")
         case "$TIER" in
             32gb-5090)
                 # Wave-8 champion (6bd4e414), 8K: +9-12% c=1 decode over 40b56029 + zero_slot race fix.

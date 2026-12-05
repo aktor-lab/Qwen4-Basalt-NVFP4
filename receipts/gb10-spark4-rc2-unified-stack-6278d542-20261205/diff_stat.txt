@@ -1,0 +1,22 @@
+ CMakeLists.txt                                     |   3 +
+ .../models/qwen4exp/decode/dflash2_nvfp4.hpp       |   4 +
+ include/basalt/models/qwen4exp/decode/verify.hpp   |   7 +-
+ .../basalt/models/qwen4exp/kernels/native_moe.hpp  |   5 +-
+ src/core/expert_source.cpp                         |  24 ++++
+ src/kernels/cuda/native_mmvq.cu                    | 105 +++++++++++++++
+ src/models/qwen4exp/decode/dflash2_nvfp4.cpp       | 102 ++++++++++++++
+ src/models/qwen4exp/decode/verify/execution.cpp    | 149 +++++++++++++++++++--
+ src/models/qwen4exp/decode/verify/lifecycle.cpp    |   4 +-
+ src/models/qwen4exp/decode/verify/record_head.cpp  |   4 +
+ .../qwen4exp/decode/verify/record_inputs.cpp       |   2 +-
+ src/models/qwen4exp/decode/verify/record_layer.cpp |  29 ++--
+ src/models/qwen4exp/decode/verify/record_moe.cpp   |   6 +-
+ src/models/qwen4exp/kernels/native_moe.cu          |  69 +++++++++-
+ src/models/qwen4exp/serve/batch.cpp                |  22 ++-
+ src/models/qwen4exp/serve/qfn_engine.hpp           |   7 +
+ src/models/qwen4exp/serve/qfn_session.cpp          |   4 +-
+ src/models/qwen4exp/serve/qfn_slot_reset.hpp       |  17 +++
+ src/models/qwen4exp/serve/qfn_slots.cpp            |  22 ++-
+ src/models/qwen4exp/serve/qfn_solo.cpp             |  71 ++++++++--
+ tests/models/qwen4exp/slot_reset_test.cpp          |  73 ++++++++++
+ 21 files changed, 671 insertions(+), 58 deletions(-)

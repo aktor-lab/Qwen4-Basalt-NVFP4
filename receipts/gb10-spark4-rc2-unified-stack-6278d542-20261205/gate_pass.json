@@ -1,0 +1,54 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T03:41:00.415278+00:00",
+  "candidate": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+  "track": "basalt",
+  "arch": "sm_121",
+  "tier": 2,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": true,
+  "elapsed_s": 0.0072,
+  "stage1_perf": {
+    "passed": true,
+    "max_regression_pct": 2.0,
+    "cells": {
+      "8k_c1_tok_s": {
+        "champion": 121.793,
+        "candidate": 125.352,
+        "min_allowed": 119.3571,
+        "delta_pct": 2.922,
+        "passed": true
+      },
+      "8k_c8_tok_s": {
+        "champion": 28.88,
+        "candidate": 29.705,
+        "min_allowed": 28.3024,
+        "delta_pct": 2.857,
+        "passed": true
+      }
+    }
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 9344
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 9344
+      }
+    }
+  }
+}

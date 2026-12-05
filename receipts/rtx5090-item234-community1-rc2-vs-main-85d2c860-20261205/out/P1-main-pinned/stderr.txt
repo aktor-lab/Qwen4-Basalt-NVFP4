@@ -1,0 +1,22 @@
+basalt-bench: warning: the host-to-device copy speed could not be measured; the rows' gpus have no h2d_gbps
+basalt-bench: starting /w/bins/main-9de6226b/bin/basalt (log: /w/out/P1-main-pinned/logs/engine.log)
+basalt-bench: loading 19.7 GiB
+basalt-bench: engine: warning: the device-planned MoE tail is off: every expert is resident
+basalt-bench: loading weights 19.7 / 19.7 GiB done (6 s)
+basalt-bench: engine ready in 8 s
+  run 1 conv    506.0 tok/s, 1090 tokens
+  run 1 struct  680.7 tok/s, 7230 tokens
+  run 1 prose   461.1 tok/s, 1200 tokens
+basalt-bench: starting /w/bins/main-9de6226b/bin/basalt (log: /w/out/P1-main-pinned/logs/engine-1.log)
+basalt-bench: loading 19.7 GiB
+basalt-bench: engine: warning: the device-planned MoE tail is off: every expert is resident
+basalt-bench: loading weights 19.7 / 19.7 GiB done (6 s)
+basalt-bench: engine ready in 8 s
+  run 1 pp16384 16676 tokens, 17572 t/s engine, 16119 t/s wall
+basalt-bench: starting /w/bins/main-9de6226b/bin/basalt (log: /w/out/P1-main-pinned/logs/engine-2.log)
+basalt-bench: loading 19.7 GiB
+basalt-bench: engine: warning: the device-planned MoE tail is off: every expert is resident
+basalt-bench: loading weights 19.7 / 19.7 GiB done (6 s)
+basalt-bench: engine ready in 8 s
+  run 1 pp65536 66617 tokens, 18107 t/s engine, 17539 t/s wall
+basalt-bench: the run was written to /w/out/P1-main-pinned/community/runs/qwen4-35b-a3b/1d6ff73b1b93.json; review it, commit it and open a pull request (docs/community.md)

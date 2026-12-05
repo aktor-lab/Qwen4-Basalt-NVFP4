@@ -23,3 +23,9 @@
   - Niklas's 6 boxes → assigned per fleet schedule once onboarded
   - Never cross-touch GPUs belonging to another lane.
 - **Hold only irreversible public actions:** Pause for explicit human approval only before genuinely irreversible public actions (e.g., publishing public X posts or flipping private recipe repos to public).
+
+## Current Release Pins & Pack Rule (zero-redownload upgrade)
+
+- **Engine:** every `sm_120` branch (`qwen4-nvfp4`, `qwen4-nvfp4-pro6000`, `qwen4-nvfp4-opt-candidates`) is pinned to Unified RC2 + auto-default DFlash2 `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c`; `qwen4-nvfp4-gb10` stays on `817913cbee4736e5e64ea0e86ae0a529c504a163` until the GB10 Tier-3 `--profile qualify` finishes. `ENGINE_PIN.json` is the source of truth.
+- **Fresh installs:** download only `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e` (SHA-256 `40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9`, `46,176,601,478` B; DFlash2 bundled, auto-selected on `sm_120`). GB10 uses the legacy pack + external `RadixArk/Qwen4-35B-A3B-Dflash2`.
+- **Existing installs:** never re-download an existing `Qwen4-35B-A3B-NVFP4.basalt`. A legacy `4c3f4dbf3b` pack (`45,373,384,493` B, SHA-256 `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`) is reused with `--dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>` (bit-exact). `scripts/install.sh` and `tools/start.sh` implement this rule; keep them in sync with `ENGINE_PIN.json` (`weights.prebuilt_pack`, `weights.legacy_pack`).

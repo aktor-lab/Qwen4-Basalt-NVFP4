@@ -1,0 +1,108 @@
+{
+  "schema": "item251-tier0/1",
+  "commit": "c05ea5b2135af75e0ec627f1069c694255f229f9",
+  "parent_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+  "sm_arch": "sm_121a",
+  "toolchain": {
+    "nvcc": "13.0.88",
+    "cxx": "GNU 13.3.0"
+  },
+  "whole_binary": {
+    "passed": false,
+    "kernels_checked": 8213,
+    "max_registers": 255,
+    "max_smem_bytes": 48128,
+    "total_spill_stores": 37044,
+    "total_spill_loads": 83176,
+    "total_stack_bytes": 20480
+  },
+  "preexisting_baseline_rc1_02399f7b_4c32380d": {
+    "total_spill_stores": 37036,
+    "total_spill_loads": 83128,
+    "total_stack_bytes": 20472
+  },
+  "delta_vs_baseline": {
+    "spill_stores": 8,
+    "spill_loads": 48,
+    "stack": 8
+  },
+  "screen_kernels": [
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb0EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf",
+      "registers": 0,
+      "smem_bytes": 0,
+      "stack_bytes": 8,
+      "spill_stores": 8,
+      "spill_loads": 48
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb0EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf",
+      "registers": 39,
+      "smem_bytes": 6808,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb1EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf",
+      "registers": 0,
+      "smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb1EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf",
+      "registers": 40,
+      "smem_bytes": 6808,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi8EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_",
+      "registers": 0,
+      "smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi8EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_",
+      "registers": 114,
+      "smem_bytes": 20480,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi16EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_",
+      "registers": 0,
+      "smem_bytes": 0,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    },
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi16EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_",
+      "registers": 116,
+      "smem_bytes": 40960,
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0
+    }
+  ],
+  "dflash2_q4_spilling_kernels": [
+    {
+      "kernel": "_ZN6basalt6models8qwen4exp46_GLOBAL__N__af4affaf_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb0EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf",
+      "registers": 0,
+      "smem_bytes": 0,
+      "stack_bytes": 8,
+      "spill_stores": 8,
+      "spill_loads": 48
+    }
+  ],
+  "reference_4c32380d_item217": "q4df2_screen_top16_kernel<false> 61 regs / 0 stack / 0 spills (double-buffered Q80Row64), same nvcc 13.0.88",
+  "canonical_flag_repro": "standalone nvcc of dflash2_q4.cu with --threads 4 -gencode arch=compute_121a,code=sm_121a: identical 8 B stack / 8 B spill stores / 48 B spill loads / 39 regs for <false>",
+  "verdict": "TIER0_FAIL_NEW_KERNEL_SPILL"
+}

@@ -1,0 +1,1079 @@
+{
+  "schema": "item229-tier0/1",
+  "commit": "87f04e88",
+  "parent_commit": "20031013d03097fde405d85559640d06bfeb8912",
+  "sm_arch": "sm_121",
+  "binary_sha256": "562175930d41af9a909c2794eb7d9f859bd9c3afffee10aaccdf4fc70c838348",
+  "parent_binary_sha256": "cdc2d3358bc0ef138f86f478f86dca1d090a71f4ad43d78d732915fc9aae9b65",
+  "tier0_passed": true,
+  "touched_tu": "src/models/qwen4exp/kernels/native_qsa_indexer.cu",
+  "touched_tu_check_ptxas_parent": {
+    "passed": true,
+    "kernels_checked": 44,
+    "max_registers": 40,
+    "max_smem_bytes": 1152,
+    "max_smem_limit_bytes": 101376,
+    "total_spill_stores": 0,
+    "total_spill_loads": 0,
+    "total_stack_bytes": 0,
+    "violations": [],
+    "kernels": [
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 20,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 22,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 18,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 17,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 39,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 40,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 39,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 35,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 21,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 21,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f11append_tailEPKfllPf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f11append_tailEPKfllPf",
+        "registers": 12,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 20,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 22,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 18,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 17,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 39,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 40,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 39,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 35,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 21,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE",
+        "registers": 21,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f11append_tailEPKfllPf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f11append_tailEPKfllPf",
+        "registers": 12,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      }
+    ]
+  },
+  "touched_tu_check_ptxas_cand": {
+    "passed": true,
+    "kernels_checked": 44,
+    "max_registers": 39,
+    "max_smem_bytes": 1152,
+    "max_smem_limit_bytes": 101376,
+    "total_spill_stores": 0,
+    "total_spill_loads": 0,
+    "total_stack_bytes": 0,
+    "violations": [],
+    "kernels": [
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 20,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 22,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 18,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 17,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 35,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 35,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 38,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 39,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 21,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 21,
+        "smem_bytes": 1152,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b411append_tailEPKfllPf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b411append_tailEPKfllPf",
+        "registers": 12,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 20,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE",
+        "registers": 22,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 18,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE",
+        "registers": 17,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 35,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE",
+        "registers": 35,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 38,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE",
+        "registers": 39,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 21,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_",
+        "registers": 21,
+        "smem_bytes": 640,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b411append_tailEPKfllPf",
+        "registers": 0,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      },
+      {
+        "kernel": "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b411append_tailEPKfllPf",
+        "registers": 12,
+        "smem_bytes": 0,
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0
+      }
+    ]
+  },
+  "rc1_reference_tier0": {
+    "baseline": {
+      "cuda_units": 114,
+      "functions": 4058,
+      "max_static_smem_bytes": 48128,
+      "stack_bytes": 20472,
+      "spill_stores_bytes": 37036,
+      "spill_loads_bytes": 83128
+    },
+    "candidate": {
+      "cuda_units": 114,
+      "functions": 4058,
+      "max_static_smem_bytes": 48128,
+      "stack_bytes": 20472,
+      "spill_stores_bytes": 37036,
+      "spill_loads_bytes": 83128
+    },
+    "candidate_added_records": [],
+    "candidate_removed_records": [],
+    "candidate_missing_units": [],
+    "new_or_increased_stack_spill_records": [],
+    "max_static_smem_limit_bytes": 101376,
+    "passed": true
+  },
+  "cuobjdump_native_qsa_indexer_parent": {
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 20,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 22,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 18,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 17,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 39,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1368
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 40,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1368
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 39,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 2000
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 35,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 2000
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1032
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1032
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f11append_tailEPKfllPf": {
+      "reg": 12,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "constant0": 928
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 20,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 22,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 18,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f12append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 17,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 39,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1368
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f10commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 40,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1368
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 39,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 2000
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f13commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 35,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 2000
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1032
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f6appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabE": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1032
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__7c5ea44d_21_native_qsa_indexer_cu_c876df5f11append_tailEPKfllPf": {
+      "reg": 12,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "constant0": 928
+    }
+  },
+  "cuobjdump_native_qsa_indexer_cand": {
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 20,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 22,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 18,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 17,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 35,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1384
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 35,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1384
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 38,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 2008
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 39,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 2008
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1040
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 2176,
+      "local": 0,
+      "constant0": 1040
+    },
+    "_ZN6basalt7kernels6q4_moe54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b411append_tailEPKfllPf": {
+      "reg": 12,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "constant0": 928
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb0EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 20,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413append_blocksILb1EEEvPKflliS5_fS5_S5_PfPillffffffPKiNS0_7RopeTabE": {
+      "reg": 22,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1048
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb0EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 18,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b412append_firstILb1EEEvPKfS5_fPfS6_ffffffPKiNS0_7RopeTabE": {
+      "reg": 17,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 992
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb0EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 35,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1384
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b410commit_segILb1EEEvNS0_12QsaSegCommitEffffffPKiNS0_7RopeTabE": {
+      "reg": 35,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1384
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb0EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 38,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 2008
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b413commit_layersILb1EEEvNS0_15QsaCommitLayersEffffffPKiNS0_7RopeTabE": {
+      "reg": 39,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 2008
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb0EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1040
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b46appendILb1EEEvPKfPKiiS5_fPfS8_S8_PiiffffffS7_NS0_7RopeTabES7_": {
+      "reg": 21,
+      "stack": 0,
+      "shared": 1664,
+      "local": 0,
+      "constant0": 1040
+    },
+    "_ZN6basalt7kernels8q4_flash54_GLOBAL__N__fed40218_21_native_qsa_indexer_cu_1078a3b411append_tailEPKfllPf": {
+      "reg": 12,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "constant0": 928
+    }
+  },
+  "cuobjdump_nonzero_stack_or_local": [],
+  "cuobjdump_over_99kib_smem": [],
+  "max_smem_bytes": 48128
+}

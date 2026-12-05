@@ -18,6 +18,7 @@ FROM_SAFETENSORS=0
 SKIP_WEIGHTS=0
 UNSAFE_DEV_REF=""
 DRY_RUN=0
+VERIFY_PACK=0
 
 usage() {
   cat <<'EOF'
@@ -28,6 +29,16 @@ and 40-char commit SHA recorded in ENGINE_PIN.json, then discovers existing loca
 weights, DFlash2 drafters, or .basalt packs before downloading anything new.
 With --download-weights, the default fast-path is the official prebuilt pack
 (jesdga/Qwen4-35B-A3B-Basalt, Apache-2.0, SHA-256 verified; no convert.py step).
+
+Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
+  Fresh sm_120 install -> bundled-DF2 pack 85d2c8607e ONLY (DFlash2 is a pack section; Unified RC2
+                          d3ddafb4 auto-selects dflash2-nvfp4, so RadixArk/Qwen4-35B-A3B-Dflash2
+                          is NOT downloaded).
+  Fresh GB10 install   -> legacy pack 4c3f4dbf3b + external RadixArk DFlash2 (817913cb has no
+                          auto-default; GB10 Tier-3 qualify of d3ddafb4 pending).
+  Existing pack        -> NEVER re-downloaded. Identified by exact size (instant; --verify-pack
+                          adds a cached SHA-256). A legacy 4c3f4dbf3b pack is reused with the
+                          external DFlash2 dir wired via --dflash2 (bit-exact, zero 46 GB re-download).
 
 Tier-to-branch mapping (ENGINE_PIN.json):
   sm_121 (DGX Spark GB10)          -> qwen4-nvfp4-gb10
@@ -48,6 +59,7 @@ Options:
   --from-safetensors   With --download-weights: download RadixArk NVFP4 safetensors + convert.py
                        instead of the prebuilt pack (fallback path)
   --skip-weights       Skip local-weight discovery and conversion/download checks
+  --verify-pack        Also SHA-256-verify an existing pack (cached in <weights-dir>/.pack-sha256-cache)
   --unsafe-dev REF     Bypass pin lock and checkout an unpinned branch/ref (NOT FOR RELEASE)
   --dry-run            Print exact commands without cloning, building, or calling nvidia-smi (with --arch 120|121)
   -h, --help           Show this help text
@@ -102,6 +114,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --dry-run)
       DRY_RUN=1
+      shift
+      ;;
+    --verify-pack)
+      VERIFY_PACK=1
       shift
       ;;
     -h|--help)
@@ -287,6 +303,15 @@ print(f"PREBUILT_HF_REPO={shlex.quote(str(prebuilt.get('hf_repo', '')))}")
 print(f"PREBUILT_REVISION={shlex.quote(str(prebuilt.get('revision', '')))}")
 print(f"PREBUILT_FILENAME={shlex.quote(str(prebuilt.get('filename', weights['pack_filename'])))}")
 print(f"PREBUILT_SHA256={shlex.quote(str(prebuilt.get('sha256', '')))}")
+print(f"PREBUILT_SIZE={shlex.quote(str(prebuilt.get('size_bytes', '')))}")
+legacy = weights.get("legacy_pack") or {}
+print(f"LEGACY_HF_REPO={shlex.quote(str(legacy.get('hf_repo', '')))}")
+print(f"LEGACY_REVISION={shlex.quote(str(legacy.get('revision', '')))}")
+print(f"LEGACY_FILENAME={shlex.quote(str(legacy.get('filename', weights['pack_filename'])))}")
+print(f"LEGACY_SHA256={shlex.quote(str(legacy.get('sha256', '')))}")
+print(f"LEGACY_SIZE={shlex.quote(str(legacy.get('size_bytes', '')))}")
+print(f"PIN_AUTO_DF2={'1' if selected.get('auto_dflash2_default') else '0'}")
+print(f"PIN_BUNDLED_OK={'1' if selected.get('bundled_dflash2_pack_ok') else '0'}")
 PY
 )"
 
@@ -340,30 +365,107 @@ verify_sha256() {
   [[ "$actual" == "$expected" ]]
 }
 
+# Run a mutating command, or print it under --dry-run.
+run_cmd() {
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] $*"
+  else
+    "$@"
+  fi
+}
+
+file_size_bytes() {
+  stat -L -c %s -- "$1" 2>/dev/null || stat -L -f %z -- "$1" 2>/dev/null || echo ""
+}
+
+# Prints: bundled | legacy | custom. Exact size match only (instant, no 46 GB read).
+classify_pack() {
+  local size
+  size="$(file_size_bytes "$1")"
+  if [[ -n "$PREBUILT_SIZE" && "$size" == "$PREBUILT_SIZE" ]]; then
+    echo "bundled"
+  elif [[ -n "$LEGACY_SIZE" && "$size" == "$LEGACY_SIZE" ]]; then
+    echo "legacy"
+  else
+    echo "custom"
+  fi
+}
+
+# SHA-256 with a cache keyed by realpath + size + mtime, so a re-run is instant.
+cached_sha256() {
+  local file="$1" cache="$WEIGHTS_DIR/.pack-sha256-cache" real size mtime key hit actual
+  real="$(cd -- "$(dirname -- "$file")" && pwd)/$(basename -- "$file")"
+  size="$(file_size_bytes "$file")"
+  mtime="$(stat -L -c %Y -- "$file" 2>/dev/null || stat -L -f %m -- "$file" 2>/dev/null || echo 0)"
+  key="$real|$size|$mtime"
+  if [[ -f "$cache" ]]; then
+    hit="$(awk -F'\t' -v k="$key" '$1 == k { print $2 }' "$cache" | tail -n 1)"
+    if [[ -n "$hit" ]]; then
+      echo "$hit"
+      return 0
+    fi
+  fi
+  if command -v sha256sum >/dev/null 2>&1; then
+    actual="$(sha256sum "$file" | awk '{print $1}')"
+  else
+    actual="$(shasum -a 256 "$file" | awk '{print $1}')"
+  fi
+  mkdir -p "$WEIGHTS_DIR" && printf '%s\t%s\n' "$key" "$actual" >>"$cache" || true
+  echo "$actual"
+}
+
+verify_sha256() {
+  [[ "$(cached_sha256 "$1")" == "$2" ]]
+}
+
+# Fresh-install pack for this pin: bundled-DF2 85d2c8607e on sm_120 (d3ddafb4), legacy
+# 4c3f4dbf3b on pins without bundled-DF2 qualification (GB10 817913cb).
+select_fresh_pack() {
+  if [[ "$PIN_BUNDLED_OK" == "1" || -z "$LEGACY_HF_REPO" ]]; then
+    FRESH_KIND="bundled"
+    FRESH_HF_REPO="$PREBUILT_HF_REPO"
+    FRESH_REVISION="$PREBUILT_REVISION"
+    FRESH_FILENAME="$PREBUILT_FILENAME"
+    FRESH_SHA256="$PREBUILT_SHA256"
+  else
+    FRESH_KIND="legacy"
+    FRESH_HF_REPO="$LEGACY_HF_REPO"
+    FRESH_REVISION="$LEGACY_REVISION"
+    FRESH_FILENAME="$LEGACY_FILENAME"
+    FRESH_SHA256="$LEGACY_SHA256"
+  fi
+}
+
 # Official upstream prebuilt pack (no convert.py step). Returns non-zero if unavailable.
 download_prebuilt_pack() {
-  [[ -n "$PREBUILT_HF_REPO" && -n "$PREBUILT_SHA256" ]] || return 1
-  require_hf_cli
-  local dest="$WEIGHTS_DIR/$PREBUILT_FILENAME"
-  echo "[install] Downloading prebuilt pack $PREBUILT_HF_REPO@$PREBUILT_REVISION ($PREBUILT_FILENAME, Apache-2.0, credit: Jesus Gulfo / jesdga)"
-  "$HF_CLI" download "$PREBUILT_HF_REPO" "$PREBUILT_FILENAME" \
-    ${PREBUILT_REVISION:+--revision "$PREBUILT_REVISION"} --local-dir "$WEIGHTS_DIR" || return 1
-  echo "[install] Verifying SHA-256 of $dest ..."
-  if ! verify_sha256 "$dest" "$PREBUILT_SHA256"; then
-    echo "Error: SHA-256 mismatch for $dest (expected $PREBUILT_SHA256). Delete it and retry, or use --from-safetensors." >&2
-    exit 1
+  [[ -n "$FRESH_HF_REPO" && -n "$FRESH_SHA256" ]] || return 1
+  [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
+  local dest="$WEIGHTS_DIR/$FRESH_FILENAME"
+  echo "[install] Downloading prebuilt pack $FRESH_HF_REPO@$FRESH_REVISION ($FRESH_FILENAME, $FRESH_KIND, Apache-2.0, credit: Jesus Gulfo / jesdga)"
+  run_cmd "${HF_CLI:-hf}" download "$FRESH_HF_REPO" "$FRESH_FILENAME" \
+    ${FRESH_REVISION:+--revision "$FRESH_REVISION"} --local-dir "$WEIGHTS_DIR" || return 1
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] sha256($dest) == $FRESH_SHA256"
+  else
+    echo "[install] Verifying SHA-256 of $dest ..."
+    if ! verify_sha256 "$dest" "$FRESH_SHA256"; then
+      echo "Error: SHA-256 mismatch for $dest (expected $FRESH_SHA256). Delete it and retry, or use --from-safetensors." >&2
+      exit 1
+    fi
+    echo "[install] SHA-256 OK: $FRESH_SHA256"
   fi
-  echo "[install] SHA-256 OK: $PREBUILT_SHA256"
   RESOLVED_PACK="$dest"
+  RESOLVED_PACK_KIND="$FRESH_KIND"
 }
 
 download_and_convert_safetensors() {
-  require_hf_cli
-  "$HF_CLI" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
-  python3 "$TARGET_DIR/tools/convert/convert.py" \
+  [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
+  run_cmd "${HF_CLI:-hf}" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
+  run_cmd python3 "$TARGET_DIR/tools/convert/convert.py" \
     --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
     --out "$RESOLVED_PACK" \
     --workers "$JOBS" --force
+  RESOLVED_PACK_KIND="custom"
 }
 
 download_missing_pack() {
@@ -386,7 +488,8 @@ import sys
 weights_dir = pathlib.Path(sys.argv[1]).expanduser()
 pack_name = sys.argv[2]
 
-roots_raw = [
+override = os.environ.get("QWEN4_DISCOVERY_ROOTS", "")
+roots_raw = [weights_dir] + [pathlib.Path(p).expanduser() for p in override.split(":") if p] if override else [
     weights_dir,
     pathlib.Path(os.environ["HF_HOME"]).expanduser() / "hub" if os.environ.get("HF_HOME") else None,
     pathlib.Path.home() / ".cache" / "huggingface" / "hub",
@@ -509,107 +612,164 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "[dry-run] cmake -S $TARGET_DIR -B $TARGET_DIR/build ${CMAKE_EXTRA[*]} -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=$RESOLVED_ARCH -DBASALT_CUDA_CC=$RESOLVED_ARCH -DBASALT_MODELS=$PIN_MODELS"
   echo "[dry-run] cmake --build $TARGET_DIR/build --target basalt basalt-probe basalt-plan -j $JOBS"
   if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
-    echo "[dry-run] Local-weight discovery roots (checked BEFORE any download):"
-    echo "[dry-run]   $WEIGHTS_DIR, \${HF_HOME}/hub, ~/.cache/huggingface/hub, ~/models, /data, /mnt, ."
-    echo "[dry-run]   Looks for: $PACK_NAME | $HF_REPO | $BASE_HF_REPO | $DFLASH2_HF_REPO"
-    echo "[dry-run]   If local safetensors found without pack: python3 $TARGET_DIR/tools/convert/convert.py --checkpoint <local_dir> --out $WEIGHTS_DIR/$PACK_NAME --workers $JOBS --force"
-    if [[ -n "$PREBUILT_HF_REPO" && "$FROM_SAFETENSORS" -eq 0 ]]; then
-      echo "[dry-run]   Else (fast-path): hf download $PREBUILT_HF_REPO $PREBUILT_FILENAME --revision $PREBUILT_REVISION --local-dir $WEIGHTS_DIR && sha256 == $PREBUILT_SHA256"
+    echo "[dry-run] Local-weight discovery roots (checked BEFORE any download; read-only):"
+    if [[ -n "${QWEN4_DISCOVERY_ROOTS:-}" ]]; then
+      echo "[dry-run]   $WEIGHTS_DIR, $QWEN4_DISCOVERY_ROOTS (QWEN4_DISCOVERY_ROOTS)"
     else
-      echo "[dry-run]   Else (fallback): hf download $HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 && convert.py"
+      echo "[dry-run]   $WEIGHTS_DIR, \${HF_HOME}/hub, ~/.cache/huggingface/hub, ~/models, /data, /mnt, ."
     fi
-    echo "[dry-run]   Only downloads missing artifacts when --download-weights is passed."
-  fi
-  echo "[dry-run] Launch: ./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $WEIGHTS_DIR/$PACK_NAME"
-  exit 0
-fi
-
-if [[ -d "$TARGET_DIR/.git" ]]; then
-  echo "[install] Fetching pinned branch $PIN_BRANCH in $TARGET_DIR..."
-  git -C "$TARGET_DIR" fetch --depth 1 origin "$PIN_BRANCH"
-  if [[ -n "$PIN_COMMIT" ]]; then
-    git -C "$TARGET_DIR" checkout -f "$PIN_COMMIT"
-  else
-    git -C "$TARGET_DIR" checkout -f FETCH_HEAD
+    echo "[dry-run]   Looks for: $PACK_NAME | $HF_REPO | $BASE_HF_REPO | $DFLASH2_HF_REPO"
   fi
 else
-  if [[ -e "$TARGET_DIR" ]]; then
-    echo "Error: $TARGET_DIR exists and is not a git repo." >&2
-    exit 1
+  if [[ -d "$TARGET_DIR/.git" ]]; then
+    echo "[install] Fetching pinned branch $PIN_BRANCH in $TARGET_DIR..."
+    git -C "$TARGET_DIR" fetch --depth 1 origin "$PIN_BRANCH"
+    if [[ -n "$PIN_COMMIT" ]]; then
+      git -C "$TARGET_DIR" checkout -f "$PIN_COMMIT"
+    else
+      git -C "$TARGET_DIR" checkout -f FETCH_HEAD
+    fi
+  else
+    if [[ -e "$TARGET_DIR" ]]; then
+      echo "Error: $TARGET_DIR exists and is not a git repo." >&2
+      exit 1
+    fi
+    git clone --branch "$PIN_BRANCH" --depth 1 "$PIN_REPO_URL" "$TARGET_DIR"
   fi
-  git clone --branch "$PIN_BRANCH" --depth 1 "$PIN_REPO_URL" "$TARGET_DIR"
+
+  if [[ -n "$PIN_COMMIT" ]]; then
+    ACTUAL_COMMIT="$(git -C "$TARGET_DIR" rev-parse HEAD)"
+    if [[ "$ACTUAL_COMMIT" != "$PIN_COMMIT" ]]; then
+      echo "Error: pinned commit mismatch! Expected $PIN_COMMIT, got $ACTUAL_COMMIT" >&2
+      exit 1
+    fi
+    echo "[install] Verified commit SHA: $ACTUAL_COMMIT"
+  fi
+
+  cmake -S "$TARGET_DIR" -B "$TARGET_DIR/build" \
+    "${CMAKE_EXTRA[@]}" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CUDA_ARCHITECTURES="$RESOLVED_ARCH" \
+    -DBASALT_CUDA_CC="$RESOLVED_ARCH" \
+    -DBASALT_MODELS="$PIN_MODELS"
+
+  cmake --build "$TARGET_DIR/build" --target basalt basalt-probe basalt-plan -j "$JOBS"
+  mkdir -p "$WEIGHTS_DIR"
 fi
 
-if [[ -n "$PIN_COMMIT" ]]; then
-  ACTUAL_COMMIT="$(git -C "$TARGET_DIR" rev-parse HEAD)"
-  if [[ "$ACTUAL_COMMIT" != "$PIN_COMMIT" ]]; then
-    echo "Error: pinned commit mismatch! Expected $PIN_COMMIT, got $ACTUAL_COMMIT" >&2
-    exit 1
-  fi
-  echo "[install] Verified commit SHA: $ACTUAL_COMMIT"
-fi
-
-cmake -S "$TARGET_DIR" -B "$TARGET_DIR/build" \
-  "${CMAKE_EXTRA[@]}" \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CUDA_ARCHITECTURES="$RESOLVED_ARCH" \
-  -DBASALT_CUDA_CC="$RESOLVED_ARCH" \
-  -DBASALT_MODELS="$PIN_MODELS"
-
-cmake --build "$TARGET_DIR/build" --target basalt basalt-probe basalt-plan -j "$JOBS"
-
-mkdir -p "$WEIGHTS_DIR"
-RESOLVED_PACK="$WEIGHTS_DIR/$PACK_NAME"
+select_fresh_pack
+RESOLVED_PACK="$WEIGHTS_DIR/$FRESH_FILENAME"
+RESOLVED_PACK_KIND=""
 RESOLVED_DFLASH2=""
+PACK_PRESENT=0
 
 if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   eval "$(discover_local_assets)"
 
   if [[ -n "$DISCOVERED_PACK" ]]; then
     RESOLVED_PACK="$DISCOVERED_PACK"
-    echo "[install] Reusing existing local .basalt pack: $RESOLVED_PACK"
+    RESOLVED_PACK_KIND="$(classify_pack "$RESOLVED_PACK")"
+    PACK_PRESENT=1
+    echo "[install] Reusing existing local .basalt pack (never re-downloaded): $RESOLVED_PACK"
   elif [[ -n "$DISCOVERED_NVFP4" ]]; then
     echo "[install] Reusing existing local NVFP4 checkpoint (skipping download): $DISCOVERED_NVFP4"
-    python3 "$TARGET_DIR/tools/convert/convert.py" \
+    RESOLVED_PACK="$WEIGHTS_DIR/$PACK_NAME"
+    run_cmd python3 "$TARGET_DIR/tools/convert/convert.py" \
       --checkpoint "$DISCOVERED_NVFP4" \
       --out "$RESOLVED_PACK" \
       --workers "$JOBS" --force
-  elif [[ -n "$DISCOVERED_BASE" ]]; then
-    echo "[install] Found local base checkpoint $DISCOVERED_BASE (BF16; not directly convertible to the NVFP4 pack)."
-    if [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
-      download_missing_pack
-    else
-      echo "[install] Pass --download-weights to fetch the prebuilt pack $PREBUILT_HF_REPO (or --from-safetensors for $HF_REPO + convert.py)."
-    fi
+    RESOLVED_PACK_KIND="custom"
+    PACK_PRESENT=1
   elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
+    if [[ -n "$DISCOVERED_BASE" ]]; then
+      echo "[install] Found local base checkpoint $DISCOVERED_BASE (BF16; not directly convertible to the NVFP4 pack)."
+    fi
     download_missing_pack
+    PACK_PRESENT=1
   else
+    if [[ -n "$DISCOVERED_BASE" ]]; then
+      echo "[install] Found local base checkpoint $DISCOVERED_BASE (BF16; not directly convertible to the NVFP4 pack)."
+    fi
     echo "[install] No local $PACK_NAME or $HF_REPO checkpoint found."
     echo "[install] Re-run with --download-weights, or download the prebuilt pack manually (recommended, no conversion):"
-    echo "  hf download $PREBUILT_HF_REPO $PREBUILT_FILENAME --revision $PREBUILT_REVISION --local-dir $WEIGHTS_DIR"
-    echo "  echo \"$PREBUILT_SHA256  $WEIGHTS_DIR/$PREBUILT_FILENAME\" | sha256sum -c -"
+    echo "  hf download $FRESH_HF_REPO $FRESH_FILENAME --revision $FRESH_REVISION --local-dir $WEIGHTS_DIR"
+    echo "  echo \"$FRESH_SHA256  $WEIGHTS_DIR/$FRESH_FILENAME\" | sha256sum -c -"
     echo "[install] Fallback (download safetensors & convert):"
     echo "  hf download $HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
-    echo "  python3 $TARGET_DIR/tools/convert/convert.py --checkpoint $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 --out $RESOLVED_PACK --workers $JOBS --force"
+    echo "  python3 $TARGET_DIR/tools/convert/convert.py --checkpoint $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 --out $WEIGHTS_DIR/$PACK_NAME --workers $JOBS --force"
+    RESOLVED_PACK_KIND="$FRESH_KIND"
   fi
 
-  if [[ "$PIN_SPEC_MODE" == "dflash2" ]]; then
+  if [[ "$VERIFY_PACK" -eq 1 && -f "$RESOLVED_PACK" && ( "$RESOLVED_PACK_KIND" == "bundled" || "$RESOLVED_PACK_KIND" == "legacy" ) ]]; then
+    if [[ "$RESOLVED_PACK_KIND" == "bundled" ]]; then
+      EXPECTED_SHA="$PREBUILT_SHA256"
+    else
+      EXPECTED_SHA="$LEGACY_SHA256"
+    fi
+    echo "[install] --verify-pack: SHA-256 of $RESOLVED_PACK (cached after first run) ..."
+    if ! verify_sha256 "$RESOLVED_PACK" "$EXPECTED_SHA"; then
+      echo "Error: $RESOLVED_PACK has the $RESOLVED_PACK_KIND pack size but not its SHA-256 ($EXPECTED_SHA). The file is corrupt or truncated; delete it and re-run." >&2
+      exit 1
+    fi
+    echo "[install] SHA-256 OK ($RESOLVED_PACK_KIND): $EXPECTED_SHA"
+  fi
+
+  # Does this pack + pin need the external RadixArk DFlash2 directory?
+  #   bundled + d3ddafb4 (auto-default)  -> no: dflash2-nvfp4 is auto-selected from the pack.
+  #   legacy / custom, or GB10 817913cb  -> yes: wire --dflash2 <dir>.
+  NEED_EXT_DF2=0
+  if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then
+    if [[ "$PACK_PRESENT" -eq 1 ]]; then
+      echo "[install] Bundled-DF2 pack $PREBUILT_REVISION detected: no external DFlash2 needed; $PIN_COMMIT auto-selects dflash2-nvfp4 (omit --dflash2)."
+    fi
+  elif [[ "$PIN_SPEC_MODE" == "dflash2" ]]; then
+    NEED_EXT_DF2=1
+  fi
+  case "$RESOLVED_PACK_KIND" in
+    legacy)
+      if [[ -n "${DISCOVERED_PACK:-}" ]]; then
+        echo "[install] Existing legacy $LEGACY_REVISION pack: reusing it + external RadixArk DFlash2 (bit-exact with $PREBUILT_REVISION), zero 46 GB re-download."
+      else
+        echo "[install] Pin $PIN_BRANCH uses the legacy $LEGACY_REVISION pack + external RadixArk DFlash2."
+      fi
+      ;;
+    bundled)
+      if [[ "$PIN_AUTO_DF2" != "1" ]]; then
+        echo "[install] Bundled-DF2 pack on $PIN_BRANCH ($PIN_COMMIT has no dflash2 auto-default; GB10 Tier-3 qualify of d3ddafb4 pending): wiring external --dflash2 instead."
+      fi
+      ;;
+    custom)
+      if [[ "$PACK_PRESENT" -eq 1 ]]; then
+        echo "[install] Pack is neither $PREBUILT_REVISION nor $LEGACY_REVISION by size (self-converted?): treating it as having no DFlash2 section."
+      fi
+      ;;
+  esac
+
+  if [[ "$NEED_EXT_DF2" -eq 1 ]]; then
     if [[ -n "$DISCOVERED_DFLASH2" ]]; then
       RESOLVED_DFLASH2="$DISCOVERED_DFLASH2"
       echo "[install] Reusing existing local DFlash2 drafter: $RESOLVED_DFLASH2"
     elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
-      require_hf_cli
+      [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
       RESOLVED_DFLASH2="$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-Dflash2"
-      "$HF_CLI" download "$DFLASH2_HF_REPO" --local-dir "$RESOLVED_DFLASH2"
+      echo "[install] Downloading only the ~754 MiB external DFlash2 drafter ($DFLASH2_HF_REPO), not the 46 GB pack."
+      run_cmd "${HF_CLI:-hf}" download "$DFLASH2_HF_REPO" --local-dir "$RESOLVED_DFLASH2"
     else
       echo "[install] No local DFlash2 drafter found ($DFLASH2_HF_REPO)."
       echo "[install] Download with: hf download $DFLASH2_HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-Dflash2"
     fi
+  elif [[ "$RESOLVED_PACK_KIND" != "bundled" && "$RESOLVED_TIER" == "16gb" ]]; then
+    echo "[install] 16 GB default is MTP (no drafter needed). For 8K --mode dflash2 on this pack, add --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>."
   fi
 fi
 
 START_CMD="./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $RESOLVED_PACK"
 if [[ -n "$RESOLVED_DFLASH2" ]]; then
   START_CMD+=" --dflash2 $RESOLVED_DFLASH2"
+fi
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  echo "[dry-run] Pack: $RESOLVED_PACK (kind: ${RESOLVED_PACK_KIND:-unknown}); external DFlash2: ${RESOLVED_DFLASH2:-none}"
+  echo "[dry-run] Launch: $START_CMD"
+  exit 0
 fi
 echo "[install] Ready. Launch with: $START_CMD"

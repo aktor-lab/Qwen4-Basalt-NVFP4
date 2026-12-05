@@ -1,0 +1,882 @@
+{
+  "schema": "qwen4-tier0/1",
+  "created_at": "2026-12-05T00:32:50+00:00",
+  "commit": "f8139c09",
+  "full_commit": "f8139c0964d6ce33706b8f04aff020a3db16ae9d",
+  "parent_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
+  "sm_arch": "sm_120",
+  "artifact_name": "basalt",
+  "binary_sha256": "abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f",
+  "binary_bytes": 188954280,
+  "tier0_passed": true,
+  "modified_cuda_files": [
+    "src/models/qwen4exp/kernels/q80_vhead.cu",
+    "src/prefill/fp4_dense.cu"
+  ],
+  "scoped_kernels_checked": 85,
+  "scoped_violations": 0,
+  "scoped_max_registers": 168,
+  "scoped_max_smem_bytes": 31536,
+  "total_ptxas_entries_logged": 4063,
+  "max_static_smem_bytes": 44800,
+  "max_dynamic_smem_limit_bytes": 101376,
+  "cpu_ctests_passed": "106/106 (106 cpu, 4 avx2, 1 avx512, 0 failed, CUDA_VISIBLE_DEVICES=empty)",
+  "builder": "omarchy-itxed CCD1 (nvidia/cuda:13.0.2-devel-ubuntu24.04, CUDA 13.0.88, GCC 13.3, glibc 2.39)",
+  "upstream_credit": "CallitaCrushes/blackwell-builder-lab (MIT License, commit 132aba88)",
+  "collaborators": [
+    "Lasse (Maxrio9)",
+    "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
+  ],
+  "modified_kernels": [
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi8EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 91,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi7ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 107,
+      "barriers": 1,
+      "smem_bytes": 21760
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi7ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 112,
+      "barriers": 1,
+      "smem_bytes": 22208
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi7EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 90,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi6ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 108,
+      "barriers": 1,
+      "smem_bytes": 18656
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi6ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 108,
+      "barriers": 1,
+      "smem_bytes": 19040
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi6EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 90,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi5ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 108,
+      "barriers": 1,
+      "smem_bytes": 15552
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi5ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 108,
+      "barriers": 1,
+      "smem_bytes": 15872
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi5EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 80,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi4ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 109,
+      "barriers": 1,
+      "smem_bytes": 12448
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi4ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 104,
+      "barriers": 1,
+      "smem_bytes": 12704
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi4EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 94,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi3ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 96,
+      "barriers": 1,
+      "smem_bytes": 9328
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi3ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 96,
+      "barriers": 1,
+      "smem_bytes": 9520
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi3EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 86,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi2ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 84,
+      "barriers": 1,
+      "smem_bytes": 6224
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi2ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 90,
+      "barriers": 1,
+      "smem_bytes": 6352
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi2EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 71,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi1ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 78,
+      "barriers": 1,
+      "smem_bytes": 3120
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi1ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 78,
+      "barriers": 1,
+      "smem_bytes": 3184
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi64ELi1EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 64,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi8ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 113,
+      "barriers": 1,
+      "smem_bytes": 24880
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi64ELi8ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 113,
+      "barriers": 1,
+      "smem_bytes": 25392
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi8EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 128,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi7ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 127,
+      "barriers": 1,
+      "smem_bytes": 27136
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi7ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 127,
+      "barriers": 1,
+      "smem_bytes": 27584
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi7EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 127,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi6ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 127,
+      "barriers": 1,
+      "smem_bytes": 23264
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi6ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 126,
+      "barriers": 1,
+      "smem_bytes": 23648
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi6EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 123,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi5ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 123,
+      "barriers": 1,
+      "smem_bytes": 19392
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi5ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 125,
+      "barriers": 1,
+      "smem_bytes": 19712
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi5EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 120,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi4ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 117,
+      "barriers": 1,
+      "smem_bytes": 15520
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi4ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 119,
+      "barriers": 1,
+      "smem_bytes": 15776
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi4EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 121,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi3ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 118,
+      "barriers": 1,
+      "smem_bytes": 11632
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi3ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 120,
+      "barriers": 1,
+      "smem_bytes": 11824
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi3EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 110,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi2ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 109,
+      "barriers": 1,
+      "smem_bytes": 7760
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi2ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 109,
+      "barriers": 1,
+      "smem_bytes": 7888
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi2EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 106,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi1ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 89,
+      "barriers": 1,
+      "smem_bytes": 3888
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi1ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 93,
+      "barriers": 1,
+      "smem_bytes": 3952
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_rows_kernelILi80ELi1EEEvPKhPKNS1_8Q81BlockEPfiiiPKiPKNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 108,
+      "barriers": 1,
+      "smem_bytes": 4112
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi8ELb0EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 130,
+      "barriers": 1,
+      "smem_bytes": 31024
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_screen_kernelILi80ELi8ELb1EEEvPKhPKNS1_8Q81BlockEPfiiPKiPNS1_8VScratchEPjPKjSA_i",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 134,
+      "barriers": 1,
+      "smem_bytes": 31536
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi8EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 48
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi7EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 32
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi6EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 32
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi5EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 32
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi4EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 32
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi3EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 16
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi2EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 16
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_list_kernelILi1EEEvPKfiPKiPNS1_8VScratchEPjS9_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 24,
+      "barriers": 1,
+      "smem_bytes": 16
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_unpack_kernelILi64EEEvPh",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f18q80p_unpack_kernelILi80EEEvPh",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 32,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_pack_kernelILi64EEEvPh",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 43,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_pack_kernelILi80EEEvPh",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 46,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f17q80p_merge_kernelEPfiiiiPKiPKjPj",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 28,
+      "barriers": 1,
+      "smem_bytes": 16
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f17q80p_fetch_kernelEPK5uint4iiPKjPS2_PiPNS1_8VScratchE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 18,
+      "barriers": 1,
+      "smem_bytes": 16
+    },
+    {
+      "file": "/work/src/src/models/qwen4exp/kernels/q80_vhead.cu",
+      "kernel": "_ZN6basalt7kernels45_GLOBAL__N__71809bed_12_q80_vhead_cu_a9b8228f16q80p_post_kernelEPK5uint4iPKiPS2_iPj",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 18,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi256ELb1ELb0ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi64ELb1ELb0ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi16ELb1ELb0ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi256ELb0ELb1ELb1EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi64ELb0ELb1ELb1EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi16ELb0ELb1ELb1EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi256ELb0ELb0ELb1EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi64ELb0ELb0ELb1EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi16ELb0ELb0ELb1EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac7kernel3ILi256EEEvNS2_7Params3E",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac7kernel3ILi64EEEvNS2_7Params3E",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac7kernel3ILi16EEEvNS2_7Params3E",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi256ELb0ELb0ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi64ELb0ELb0ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi16ELb0ELb0ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi256ELb0ELb1ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi64ELb0ELb1ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac6kernelILi16ELb0ELb1ELb0EEEvNS2_6ParamsE",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 168,
+      "barriers": 1,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac15quantize_kernelILb1ELb0E13__nv_bfloat16S4_EEvPKT1_PhS8_PfillPKffPT2_SB_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 40,
+      "barriers": 0,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac15quantize_kernelILb1ELb0EffEEvPKT1_PhS7_PfillPKffPT2_SA_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 44,
+      "barriers": 0,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac15quantize_kernelILb0ELb1E13__nv_bfloat16fEEvPKT1_PhS8_PfillPKffPT2_SB_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 38,
+      "barriers": 0,
+      "smem_bytes": 0
+    },
+    {
+      "file": "/work/src/src/prefill/fp4_dense.cu",
+      "kernel": "_ZN6basalt7prefill9fp4_dense45_GLOBAL__N__eba5201e_12_fp4_dense_cu_caa839ac15quantize_kernelILb0ELb0EffEEvPKT1_PhS7_PfillPKffPT2_SA_",
+      "stack_bytes": 0,
+      "spill_stores": 0,
+      "spill_loads": 0,
+      "registers": 40,
+      "barriers": 0,
+      "smem_bytes": 0
+    }
+  ]
+}

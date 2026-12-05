@@ -1,0 +1,252 @@
+{
+  "panel": "p2c",
+  "desc": "Batched DF2 c=4,8 isolation (arm2a screen, arm2b screen+seed vs matched 72cc BASE+CAP)",
+  "spec": 8,
+  "baseline_arm": "A_base_cap",
+  "concurrencies": {
+    "4": {
+      "baseline_stream_c": [
+        486.38,
+        512.1
+      ],
+      "baseline_stream_mean": 499.24,
+      "baseline_stream_spread_pct": 5.15,
+      "baseline_e2e": [
+        165.89,
+        165.01
+      ],
+      "baseline_e2e_mean": 165.45,
+      "baseline_e2e_spread_pct": 0.53,
+      "arms": {
+        "arm2a_screen": {
+          "stream_c": [
+            504.06,
+            489.44
+          ],
+          "stream_mean": 496.75,
+          "stream_delta_vs_mean_pct": -0.5,
+          "stream_delta_vs_best_pct": -3.0,
+          "all_above_base_max": false,
+          "all_below_base_min": false,
+          "e2e": [
+            164.1,
+            162.48
+          ],
+          "e2e_mean": 163.29,
+          "e2e_delta_vs_mean_pct": -1.31,
+          "legs_detail": [
+            {
+              "leg": "arm2a_screen_1",
+              "stream_c": 504.06,
+              "e2e": 164.1,
+              "agg_dec": 212.75,
+              "ttft": 3.248,
+              "per_wl": {
+                "code": {
+                  "stream_c": 480.16,
+                  "e2e": 161.83
+                },
+                "structured": {
+                  "stream_c": 527.96,
+                  "e2e": 166.37
+                }
+              }
+            },
+            {
+              "leg": "arm2a_screen_2",
+              "stream_c": 489.44,
+              "e2e": 162.48,
+              "agg_dec": 280.45,
+              "ttft": 3.243,
+              "per_wl": {
+                "code": {
+                  "stream_c": 485.24,
+                  "e2e": 161.93
+                },
+                "structured": {
+                  "stream_c": 493.64,
+                  "e2e": 163.03
+                }
+              }
+            }
+          ]
+        },
+        "arm2b_scrseed": {
+          "stream_c": [
+            523.02,
+            481.56
+          ],
+          "stream_mean": 502.29,
+          "stream_delta_vs_mean_pct": 0.61,
+          "stream_delta_vs_best_pct": -1.92,
+          "all_above_base_max": false,
+          "all_below_base_min": false,
+          "e2e": [
+            165.94,
+            165.47
+          ],
+          "e2e_mean": 165.7,
+          "e2e_delta_vs_mean_pct": 0.15,
+          "legs_detail": [
+            {
+              "leg": "arm2b_scrseed_1",
+              "stream_c": 523.02,
+              "e2e": 165.94,
+              "agg_dec": 298.18,
+              "ttft": 3.237,
+              "per_wl": {
+                "code": {
+                  "stream_c": 503.56,
+                  "e2e": 164.55
+                },
+                "structured": {
+                  "stream_c": 542.48,
+                  "e2e": 167.34
+                }
+              }
+            },
+            {
+              "leg": "arm2b_scrseed_2",
+              "stream_c": 481.56,
+              "e2e": 165.47,
+              "agg_dec": 202.0,
+              "ttft": 3.042,
+              "per_wl": {
+                "code": {
+                  "stream_c": 495.2,
+                  "e2e": 163.31
+                },
+                "structured": {
+                  "stream_c": 467.92,
+                  "e2e": 167.63
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "8": {
+      "baseline_stream_c": [
+        672.64,
+        669.24
+      ],
+      "baseline_stream_mean": 670.94,
+      "baseline_stream_spread_pct": 0.51,
+      "baseline_e2e": [
+        180.57,
+        180.04
+      ],
+      "baseline_e2e_mean": 180.31,
+      "baseline_e2e_spread_pct": 0.29,
+      "arms": {
+        "arm2a_screen": {
+          "stream_c": [
+            662.28,
+            667.84
+          ],
+          "stream_mean": 665.06,
+          "stream_delta_vs_mean_pct": -0.88,
+          "stream_delta_vs_best_pct": -1.13,
+          "all_above_base_max": false,
+          "all_below_base_min": true,
+          "e2e": [
+            179.7,
+            180.12
+          ],
+          "e2e_mean": 179.91,
+          "e2e_delta_vs_mean_pct": -0.22,
+          "legs_detail": [
+            {
+              "leg": "arm2a_screen_1",
+              "stream_c": 662.28,
+              "e2e": 179.7,
+              "agg_dec": 197.03,
+              "ttft": 6.495,
+              "per_wl": {
+                "code": {
+                  "stream_c": 677.76,
+                  "e2e": 180.95
+                },
+                "structured": {
+                  "stream_c": 646.8,
+                  "e2e": 178.45
+                }
+              }
+            },
+            {
+              "leg": "arm2a_screen_2",
+              "stream_c": 667.84,
+              "e2e": 180.12,
+              "agg_dec": 323.7,
+              "ttft": 6.495,
+              "per_wl": {
+                "code": {
+                  "stream_c": 675.52,
+                  "e2e": 180.86
+                },
+                "structured": {
+                  "stream_c": 660.16,
+                  "e2e": 179.37
+                }
+              }
+            }
+          ]
+        },
+        "arm2b_scrseed": {
+          "stream_c": [
+            689.32,
+            696.08
+          ],
+          "stream_mean": 692.7,
+          "stream_delta_vs_mean_pct": 3.24,
+          "stream_delta_vs_best_pct": 2.98,
+          "all_above_base_max": true,
+          "all_below_base_min": false,
+          "e2e": [
+            181.47,
+            181.7
+          ],
+          "e2e_mean": 181.58,
+          "e2e_delta_vs_mean_pct": 0.71,
+          "legs_detail": [
+            {
+              "leg": "arm2b_scrseed_1",
+              "stream_c": 689.32,
+              "e2e": 181.47,
+              "agg_dec": 199.19,
+              "ttft": 6.502,
+              "per_wl": {
+                "code": {
+                  "stream_c": 710.56,
+                  "e2e": 183.03
+                },
+                "structured": {
+                  "stream_c": 668.08,
+                  "e2e": 179.91
+                }
+              }
+            },
+            {
+              "leg": "arm2b_scrseed_2",
+              "stream_c": 696.08,
+              "e2e": 181.7,
+              "agg_dec": 199.5,
+              "ttft": 6.512,
+              "per_wl": {
+                "code": {
+                  "stream_c": 722.0,
+                  "e2e": 183.73
+                },
+                "structured": {
+                  "stream_c": 670.16,
+                  "e2e": 179.68
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

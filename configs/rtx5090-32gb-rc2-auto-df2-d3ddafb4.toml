@@ -1,0 +1,49 @@
+title = "Qwen4-35B-A3B RTX 5090 32 GB — Unified RC2 + auto-default dflash2-nvfp4 (d3ddafb4), bundled-DF2 pack 85d2c8607e, official community-1"
+authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+engine = "https://github.com/Maxrio9/basalt"
+branch = "qwen4-nvfp4"
+revision = "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c"
+rc2_stack = "6278d54247f615a6103b7b917b87d6d173cfa13d"
+upstream_baseline = "https://github.com/jesdga95/basalt main (9de6226b27)"
+model = "Qwen4-35B-A3B-NVFP4.basalt"
+model_hf_repo = "jesdga/Qwen4-35B-A3B-Basalt"
+model_revision = "85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f"
+model_sha256 = "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9"
+model_size_bytes = 46176601478
+model_bundles_dflash2 = true
+# Zero-redownload upgrade path: the legacy pack + external drafter is bit-exact (11/11 rows, 3,840/3,840 tokens).
+legacy_model_revision = "4c3f4dbf3b"
+legacy_model_sha256 = "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625"
+legacy_model_size_bytes = 45373384493
+legacy_extra_args = ["--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>"]
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+cuda_device_order = "PCI_BUS_ID"
+cuda_visible_devices = "0"
+# Official community-1 preset engine args: no drafter flags; d3ddafb4 auto-selects dflash2-nvfp4.
+engine_args = ["--gpu", "0", "--max-context", "66661", "--kv", "int8"]
+decode_only_args = ["--gpu", "0", "--max-context", "66661", "--kv", "int8", "--drafter", "dflash2-nvfp4"]
+stock_p0_clock_offsets_mhz = [0, 0]
+measured_power_limit_w = 450
+greedy_parity = "default == --drafter dflash2-nvfp4 == --spec 0: 11/11 rows, 3,840/3,840 tokens bit-exact"
+receipt = "receipts/rtx5090-item244-rc2-auto-df2-default-vs-main-85d2c860-20261205/RESULTS.md"
+decode_only_receipt = "receipts/rtx5090-item234-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md"
+
+[results.community1_default_flags]
+# Cold matched ABBA (A1 B1 B2 A2), tok/s: [d3ddafb4, main 9de6226b27]
+overall = [877.4, 791.3]
+struct = [1190.9, 1035.4]
+conv = [531.2, 502.1]
+prose = [454.2, 407.6]
+delta_overall_pct = 10.9
+pp16k = [17789, 17150]
+pp64k = [18528, 18244]
+
+[results.community1_decode_only]
+# Same decode-only harness, ABBA Y legs: [RC2 --drafter dflash2-nvfp4, main default DF2]
+overall = [901.5, 789.2]
+struct = [1197.5, 1039.3]
+delta_overall_pct = 14.2
+delta_conv_pct = 19.6
+delta_prose_pct = 5.4
+legacy_pack_ext_df2_overall = 889.6

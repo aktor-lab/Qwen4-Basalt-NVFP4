@@ -1,0 +1,127 @@
+{
+  "leg": "plain_a2",
+  "side": "base",
+  "commit": "4e74c440",
+  "binary_sha256": "8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a",
+  "mode": "plain",
+  "concurrency": "1,4,8,16,32",
+  "max_running": 32,
+  "exp": "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40",
+  "rc": 0,
+  "ready_s": 0.515,
+  "peak_rss_mib": 34380.01,
+  "min_memavail_mib": 64531.8,
+  "vmstat_delta": {
+    "pswpin": 0,
+    "pswpout": 0,
+    "compact_stall": 0,
+    "thp_fault_alloc": 1142
+  },
+  "telemetry": {
+    "drafter_fc_conv_fmt": "BF16",
+    "drafter_weights_mib": 430.48,
+    "pdl_counts": [
+      129,
+      168
+    ],
+    "pdl_lines": [
+      "12-04 22:00:18 basalt verify: captured the 1-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 2-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 3-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 4-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 5-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 6-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 7-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:18 basalt verify: captured the 8-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:19 basalt verify: captured the 1-token window (upload no error, sync no error), 129 programmatic dependent launches",
+      "12-04 22:00:19 basalt verify: captured the 2-token window (upload no error, sync no error), 129 programmatic dependent launches"
+    ],
+    "cuda0_free_mib": 92005.0,
+    "expert_cache_slots": [],
+    "borrowed_slots": [],
+    "timed_rows_parsed": 244,
+    "timed_rows_expected": 244,
+    "by_cell": {
+      "code_c1": {
+        "count": 2,
+        "mean_engine_tps": 68.9,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 68.9,
+        "mean_ms_per_win": 14.5138
+      },
+      "code_c4": {
+        "count": 8,
+        "mean_engine_tps": 26.3,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 26.3,
+        "mean_ms_per_win": 41.0302
+      },
+      "code_c8": {
+        "count": 16,
+        "mean_engine_tps": 15.775,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 15.775,
+        "mean_ms_per_win": 71.0296
+      },
+      "code_c16": {
+        "count": 32,
+        "mean_engine_tps": 8.878,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 8.8781,
+        "mean_ms_per_win": 130.1115
+      },
+      "code_c32": {
+        "count": 64,
+        "mean_engine_tps": 4.759,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 4.7594,
+        "mean_ms_per_win": 247.8806
+      },
+      "structured_c1": {
+        "count": 2,
+        "mean_engine_tps": 69.25,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 69.25,
+        "mean_ms_per_win": 14.4405
+      },
+      "structured_c4": {
+        "count": 8,
+        "mean_engine_tps": 27.125,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 27.125,
+        "mean_ms_per_win": 40.0757
+      },
+      "structured_c8": {
+        "count": 16,
+        "mean_engine_tps": 16.306,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 16.3062,
+        "mean_ms_per_win": 69.3367
+      },
+      "structured_c16": {
+        "count": 32,
+        "mean_engine_tps": 8.844,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 8.8438,
+        "mean_ms_per_win": 130.8368
+      },
+      "structured_c32": {
+        "count": 64,
+        "mean_engine_tps": 4.698,
+        "mean_acc_pct": null,
+        "mean_dl": null,
+        "mean_step_rate_hz": 4.6984,
+        "mean_ms_per_win": 250.4237
+      }
+    }
+  }
+}

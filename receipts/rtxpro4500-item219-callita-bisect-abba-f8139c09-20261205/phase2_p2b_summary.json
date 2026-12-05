@@ -1,0 +1,77 @@
+{
+  "panel": "p2b",
+  "desc": "Solo c=1 Plain isolation (arm1 seed vs 72cc BASE)",
+  "spec": 0,
+  "baseline_arm": "A_base",
+  "concurrencies": {
+    "1": {
+      "baseline_stream_c": [
+        199.38,
+        198.4
+      ],
+      "baseline_stream_mean": 198.89,
+      "baseline_stream_spread_pct": 0.49,
+      "baseline_e2e": [
+        106.89,
+        106.66
+      ],
+      "baseline_e2e_mean": 106.78,
+      "baseline_e2e_spread_pct": 0.22,
+      "arms": {
+        "arm1_seed": {
+          "stream_c": [
+            199.56,
+            199.04
+          ],
+          "stream_mean": 199.3,
+          "stream_delta_vs_mean_pct": 0.21,
+          "stream_delta_vs_best_pct": -0.04,
+          "all_above_base_max": false,
+          "all_below_base_min": false,
+          "e2e": [
+            106.96,
+            106.76
+          ],
+          "e2e_mean": 106.86,
+          "e2e_delta_vs_mean_pct": 0.08,
+          "legs_detail": [
+            {
+              "leg": "arm1_seed_1",
+              "stream_c": 199.56,
+              "e2e": 106.96,
+              "agg_dec": 199.56,
+              "ttft": 0.88,
+              "per_wl": {
+                "code": {
+                  "stream_c": 199.65,
+                  "e2e": 103.12
+                },
+                "structured": {
+                  "stream_c": 199.47,
+                  "e2e": 110.79
+                }
+              }
+            },
+            {
+              "leg": "arm1_seed_2",
+              "stream_c": 199.04,
+              "e2e": 106.76,
+              "agg_dec": 199.04,
+              "ttft": 0.881,
+              "per_wl": {
+                "code": {
+                  "stream_c": 199.02,
+                  "e2e": 102.8
+                },
+                "structured": {
+                  "stream_c": 199.05,
+                  "e2e": 110.72
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

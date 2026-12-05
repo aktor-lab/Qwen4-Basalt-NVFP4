@@ -1,0 +1,52 @@
+basalt-bench  build 6278d54247  power limit 450 W
+
+| test      |   t/s | accept % | draft len |
+| --------- | ----: | -------: | --------: |
+| pp16384   | 17498 |        - |         - |
+| pp65536   | 18489 |        - |         - |
+| tg conv   |   539 |     68.5 |      1.51 |
+| tg struct |   691 |     73.5 |      3.02 |
+| tg prose  |   503 |     62.8 |      1.33 |
+
+hardware (measured before the engine starts)
+  CPU   AMD Ryzen 9 9950X, 16 cores
+  RAM   read 57.9 GB/s
+  GPU   RTX 5090  PCIe 5.0 x16  host-to-device not measured
+
+community-1: prefill 16K 17498.4 t/s (1.0 s), prefill 64K 18489.3 t/s (3.6 s), decode 638.8 t/s (9630 tokens in 15.1 s), each measured cold
+
+COMMUNITY ROW:
+{
+  "submitter": "Maxrio9-Nipale-ai",
+  "date": "2026-12-05",
+  "commit": "6278d54247",
+  "preset": "community-1",
+  "model": "Qwen4-35B-A3B",
+  "gpus": [
+    {
+      "name": "RTX 5090",
+      "vram_gib": 32,
+      "power_w": 450,
+      "pcie": "5.0 x16"
+    }
+  ],
+  "ram_gib": 92,
+  "cpu": "AMD Ryzen 9 9950X, 16 cores",
+  "ram_gbps": 57.9,
+  "os": "Linux",
+  "quant": "unknown",
+  "kv": "int8",
+  "prefill_16k_tps": 17498.4,
+  "prefill_64k_tps": 18489.3,
+  "decode_tps": 638.8,
+  "decode_conv_tps": 539.3,
+  "decode_struct_tps": 691.0,
+  "decode_prose_tps": 502.8,
+  "accept_conv_pct": 68.5,
+  "accept_struct_pct": 73.5,
+  "accept_prose_pct": 62.8,
+  "draft_len_conv": 1.5,
+  "draft_len_struct": 3.0,
+  "draft_len_prose": 1.3,
+  "engine_args": "--gpu 0 --max-context 66661 --kv int8"
+}

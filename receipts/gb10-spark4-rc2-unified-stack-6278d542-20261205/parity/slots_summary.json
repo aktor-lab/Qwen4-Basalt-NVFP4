@@ -1,0 +1,49 @@
+{
+  "base_spec0": {
+    "total_diffs": 10,
+    "alone_diffs": 2,
+    "tok0_diffs": 5,
+    "alone_diff_lines": [
+      "GREEDY DIFFERS: conv alone in slot 0, token 0: solo [2, 417, 12, 6330, 5972] batch [33, 2308, 7610, 321, 2743]",
+      "GREEDY DIFFERS: prose alone in slot 0, token 7: solo [321, 279, 10774, 14738, 271] batch [271, 550, 27416, 271, 39]"
+    ],
+    "tok0_diff_lines": [
+      "GREEDY DIFFERS: conv alone in slot 0, token 0: solo [2, 417, 12, 6330, 5972] batch [33, 2308, 7610, 321, 2743]",
+      "GREEDY DIFFERS: prose together (conv@0 struct@1 prose@2), token 0: solo [2, 561, 63562, 25, 357] batch [332, 760, 3839, 1618, 41165]",
+      "GREEDY DIFFERS: prose together (conv@1 struct@2 prose@3), token 0: solo [2, 561, 63562, 25, 357] batch [332, 760, 3839, 1618, 41165]",
+      "GREEDY DIFFERS: prose together (conv@2 struct@3 prose@0), token 0: solo [2, 561, 63562, 25, 357] batch [332, 760, 3839, 1618, 41165]",
+      "GREEDY DIFFERS: prose together (conv@3 struct@0 prose@1), token 0: solo [2, 561, 63562, 25, 357] batch [332, 760, 3839, 1618, 41165]"
+    ]
+  },
+  "base_df2": {
+    "total_diffs": 15,
+    "alone_diffs": 3,
+    "tok0_diffs": 5,
+    "alone_diff_lines": [
+      "GREEDY DIFFERS: conv alone in slot 0, token 0: solo [2, 417, 12, 6330, 5972] batch [40, 1144, 310, 7936, 264]",
+      "GREEDY DIFFERS: struct alone in slot 0, token 1: solo [198, 4754, 306, 763, 16] batch [4754, 306, 763, 16, 1288]",
+      "GREEDY DIFFERS: prose alone in slot 0, token 4: solo [1473, 3839, 1618, 41165, 271] batch [357, 41165, 5211, 321, 279]"
+    ],
+    "tok0_diff_lines": [
+      "GREEDY DIFFERS: conv alone in slot 0, token 0: solo [2, 417, 12, 6330, 5972] batch [40, 1144, 310, 7936, 264]",
+      "GREEDY DIFFERS: prose together (conv@0 struct@1 prose@2), token 0: solo [2, 561, 63562, 25, 1473] batch [332, 760, 3839, 1618, 41165]",
+      "GREEDY DIFFERS: prose together (conv@1 struct@2 prose@3), token 0: solo [2, 561, 63562, 25, 1473] batch [332, 760, 3839, 1618, 41165]",
+      "GREEDY DIFFERS: prose together (conv@2 struct@3 prose@0), token 0: solo [2, 561, 63562, 25, 1473] batch [332, 760, 3839, 1618, 41165]",
+      "GREEDY DIFFERS: prose together (conv@3 struct@0 prose@1), token 0: solo [2, 561, 63562, 25, 1473] batch [332, 760, 3839, 1618, 41165]"
+    ]
+  },
+  "cand_spec0": {
+    "total_diffs": 8,
+    "alone_diffs": 0,
+    "tok0_diffs": 0,
+    "alone_diff_lines": [],
+    "tok0_diff_lines": []
+  },
+  "cand_df2": {
+    "total_diffs": 8,
+    "alone_diffs": 0,
+    "tok0_diffs": 0,
+    "alone_diff_lines": [],
+    "tok0_diff_lines": []
+  }
+}
