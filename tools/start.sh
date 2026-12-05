@@ -34,7 +34,7 @@ usage() {
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
 Tiers:
-  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (1f760013: 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode)
+  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (6278d542: 127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (Wave-8 6bd4e414; df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0; 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 / 2,114.45 c=64 decode) or --mode mtp, direct PLE + INT8 KV (Qwen4 RC1 Unified 6278d542; speed-neutral vs 6fea4593, ~22K tok/s 32K/131K int8 QSA prefill)
@@ -106,11 +106,11 @@ case "$TIER" in
         : "${PLE_IO:=direct}"
         : "${KV_FMT:=int8}"
         if [[ "$MODE" == "dflash2" ]] && (( CONTEXT > 8704 )); then
-            echo "Warning: 16 GB DFlash2 is verified at 8K only (1f760013); use --mode mtp for 32K-128K context." >&2
+            echo "Warning: 16 GB DFlash2 is verified at 8K only (6278d542); use --mode mtp for 32K-128K context." >&2
         fi
         EXPERT_CACHE=6400
         if [[ "$MODE" == "dflash2" ]]; then
-            # 1f760013 8K receipt slots: c=1 6300, c=4 6200, c=8 5600.
+            # 6278d542 8K receipt slots: c=1 6300, c=4 6200, c=8 5600.
             if (( MAX_RUNNING <= 1 )); then
                 EXPERT_CACHE=6300
             elif (( MAX_RUNNING <= 4 )); then
@@ -271,7 +271,7 @@ case "$MODE" in
                 ARGS+=(--exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0")
                 ;;
             16gb)
-                # Wave-8 + basalt main (9de6226b) champion (1f760013), 8K partial residency:
+                # Wave-8 + basalt main (9de6226b) champion (6278d542), 8K partial residency:
                 #   127.65 c=1 / 181.43 c=4 / 218.82 c=8 decode (384/384 solo + zero_slot parity).
                 ARGS+=(--exp "df2_max_t=8,a3b_down_stream_min=65")
                 ;;

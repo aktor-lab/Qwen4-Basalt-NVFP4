@@ -1,0 +1,91 @@
+{
+  "commit": "4c32380d",
+  "parent_commit": "02399f7bb59b52c69e1feed5a869e640efb47bd9",
+  "sm_arch": "sm_121",
+  "binary_sha256": "79e9d8a38d55733755faab277fa80283cb3ea7d810232365709b779ff5dcf6c3",
+  "parent_02399f7b": {
+    "ptxas_records": 8203,
+    "max_registers": 255,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "rc1_4e74c440": {
+    "cuda_units": 114,
+    "functions": 4058,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "candidate": {
+    "ptxas_records": 8203,
+    "max_registers": 255,
+    "max_static_smem_bytes": 48128,
+    "stack_bytes": 20472,
+    "spill_stores_bytes": 37036,
+    "spill_loads_bytes": 83128
+  },
+  "delta_vs_02399f7b": {
+    "max_smem_bytes": 0,
+    "new_stack_bytes": 0,
+    "new_spill_stores_bytes": 0,
+    "new_spill_loads_bytes": 0
+  },
+  "screen_kernels_cuobjdump": {
+    "_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb0EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf": {
+      "reg": 61,
+      "stack": 0,
+      "shared": 7832,
+      "local": 0,
+      "raw": "REG:61 STACK:0 SHARED:7832 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb1EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf": {
+      "reg": 64,
+      "stack": 0,
+      "shared": 7832,
+      "local": 0,
+      "raw": "REG:64 STACK:0 SHARED:7832 LOCAL:0 CONSTANT[0]:952 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi8EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_": {
+      "reg": 114,
+      "stack": 0,
+      "shared": 21504,
+      "local": 0,
+      "raw": "REG:114 STACK:0 SHARED:21504 LOCAL:0 CONSTANT[0]:960 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi16EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_": {
+      "reg": 116,
+      "stack": 0,
+      "shared": 41984,
+      "local": 0,
+      "raw": "REG:116 STACK:0 SHARED:41984 LOCAL:0 CONSTANT[0]:960 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c29q4df2_head_screen_pack_kernelILb0EEEvPKvlP5uint4Pt": {
+      "reg": 56,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:56 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    },
+    "_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c29q4df2_head_screen_pack_kernelILb1EEEvPKvlP5uint4Pt": {
+      "reg": 56,
+      "stack": 0,
+      "shared": 0,
+      "local": 0,
+      "raw": "REG:56 STACK:0 SHARED:0 LOCAL:0 CONSTANT[0]:928 TEXTURE:0 SURFACE:0 SAMPLER:0"
+    }
+  },
+  "screen_kernels_ptxas": [
+    "ptxas info    : Compiling entry function '_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb0EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb0EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf\nptxas info    : Used 61 registers, used 1 barriers, 6808 bytes smem\nptxas info    : Compile time = 111.184 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb1EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c25q4df2_screen_top16_kernelILb1EEEvPKvPKNS2_3Q81EifPK6float2SB_PiPf\nptxas info    : Used 64 registers, used 1 barriers, 6808 bytes smem\nptxas info    : Compile time = 116.541 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi8EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi8EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_\nptxas info    : Used 114 registers, used 1 barriers, 20480 bytes smem\nptxas info    : Compile time = 286.841 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi16EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c30q4df2_screen_score_cols_kernelILi16EEEvPK5uint4PKjPKNS_7kernels2px46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c3X81EiilfP6float2SG_\nptxas info    : Used 116 registers, used 1 barriers, 40960 bytes smem\nptxas info    : Compile time = 461.741 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c29q4df2_head_screen_pack_kernelILb0EEEvPKvlP5uint4Pt' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c29q4df2_head_screen_pack_kernelILb0EEEvPKvlP5uint4Pt\nptxas info    : Used 56 registers, used 0 barriers\nptxas info    : Compile time = 80.055 ms",
+    "ptxas info    : Compiling entry function '_ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c29q4df2_head_screen_pack_kernelILb1EEEvPKvlP5uint4Pt' for 'sm_121a'\nptxas info    : Function properties for _ZN6basalt6models8qwen4exp46_GLOBAL__N__c80b8f54_13_dflash2_q4_cu_0823395c29q4df2_head_screen_pack_kernelILb1EEEvPKvlP5uint4Pt\nptxas info    : Used 56 registers, used 0 barriers\nptxas info    : Compile time = 80.367 ms"
+  ],
+  "screen_cuobjdump_shared_limit_bytes": 41984,
+  "max_static_smem_limit_bytes": 101376,
+  "passed": true
+}
