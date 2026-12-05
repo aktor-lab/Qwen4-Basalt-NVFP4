@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #215 Tier-1 exact greedy parity gate: f8139c09 (CAS abb5f468, CallitaCrushes MIT per-flag stack)
+"""Internal run Tier-1 exact greedy parity gate: f8139c09 (CAS abb5f468, CallitaCrushes MIT per-flag stack)
 vs untouched 4e74c440 (CAS 72cc3331) --spec 0 oracle on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 Pure pre-built CAS binaries, --deterministic-parity, 128 greedy tokens per row.
@@ -24,13 +24,13 @@ import time
 from pathlib import Path
 
 QB = Path("./qwen4-basalt/qwen4-basalt")
-REF_ROOT = QB / "item103-rc1-4e74c440"
-WORK = QB / "item215-callita-perflag"
+REF_ROOT = QB / "rc1-4e74c440"
+WORK = QB / "callita-perflag"
 OUT = WORK / "parity"
 MODEL = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(QB / "qwen4exp-40x256.prof")
 DF2_DIR = str(QB / "dflash2")
-FIXTURES = QB / "item206-rc1-slot0-cma/src/data/bench"
+FIXTURES = QB / "rc1-slot0-cma/src/data/bench"
 
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
 CAND_SHA = "abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f"
@@ -324,7 +324,7 @@ def main() -> int:
     samp_cand_fail = [c["check"] for c in CHECKS if c["kind"] == "sampled_cand_vs_base" and not c["passed"]]
     samp_aa_fail = [c["check"] for c in CHECKS if c["kind"] == "sampled_base_AA" and not c["passed"]]
     summary = {
-        "schema": "item215-parity-summary/1",
+        "schema": "parity-summary/1",
         "candidate_commit": CAND_COMMIT, "candidate_sha256": CAND_SHA,
         "baseline_commit": BASE_COMMIT, "baseline_sha256": BASE_SHA,
         "base_exp": BASE_EXP, "arm_exp": ARM_EXP, "arm5_exp": ARM5_EXP,
@@ -339,7 +339,7 @@ def main() -> int:
         "all_passed": greedy_ok and not samp_cand_fail and fg.returncode == 0,
     }
     (OUT / "parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(f"ITEM215_PARITY {'PASS' if summary['all_passed'] else 'FAIL'} by_kind={json.dumps(by_kind)} "
+    print(f"PARITY {'PASS' if summary['all_passed'] else 'FAIL'} by_kind={json.dumps(by_kind)} "
           f"fast_gate_rc={fg.returncode} samp_cand_fail={len(samp_cand_fail)} samp_AA_fail={len(samp_aa_fail)}", flush=True)
     return 0 if summary["all_passed"] else 1
 

@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Item #237 — Matched-Control Parity & Per-Flag Cold ABBA of CallitaCrushes MIT Flags (`f8139c09` vs RC1 `4e74c440`)
+# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Internal run — Matched-Control Parity & Per-Flag Cold ABBA of CallitaCrushes MIT Flags (`f8139c09` vs RC1 `4e74c440`)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -14,7 +14,7 @@ Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/Cal
   - **arm3 `fp4_head_evict=1`:** DF2 c=1 -0.36% [-1.54, 0.64] (A-spread 2.17%), DF2 c=4 **-0.61%** [-1.52, -0.02], 0/2 above max(A) in both. The 96 MB L2 does not turn it into a gain.
   - **arm4 `df2_reorder_sel=1,df2_graph_upload=1`:** DF2 c=1 -0.42% [-1.08, 0.37] (neutral; does not reproduce the +0.83% seen on PRO 4500).
   - **arm5 combined + CAP:** DF2 c=1/4/8 **+2.19% / +2.31% / +2.30%** (all CIs > 0, 2/2 above max(A)); DF2 c=16/32/64 -0.11% / +1.27% (A-spread 2.44%; +0.05% vs max(A)) / +0.15%; Plain c=1..64 within ±0.35% except c=4 **-0.70%** [-1.61, -0.04].
-- **Candidate:** `Maxrio9/basalt-lab` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d`, CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` (Tier-0 PASS, `tier0.json`). **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. Both SHA-256 digests re-verified on host before every run (`binaries.sha256`). Zero kernel edits, zero builds.
+- **Candidate:** `private lab engine` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d`, CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` (Tier-0 PASS, `tier0.json`). **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. Both SHA-256 digests re-verified on host before every run (`binaries.sha256`). Zero kernel edits, zero builds.
 - **Host:** RTX PRO 6000 box, RTX PRO 6000 Blackwell Workstation Edition 96 GB (96 MB L2), driver 580.178.04, stock 600 W limit (= default) and stock clocks, glibc 2.43 (both binaries native), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`.
 - **Pack:** official #1263 `Qwen4-35B-A3B-NVFP4.basalt` + RadixArk Qwen4-35B-A3B DFlash2 drafter (`pack.sha256`, matches host `SHA256SUMS`).
 - **Common flags (raw `basalt --serve`):** `--max-context 8704 --kv int8 --ple-io direct --prompt-cache 0 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 --prefill-cpu-share 0`. Base `--exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`; CAP = `df2_c4_cap=8,df2_busy_slots=8`. DFlash2 adds `--spec 8 --dflash2 <drafter>`, Plain uses `--spec 0`. `--answer-room 0` from the card is an HTTP front-end flag that the raw binary does not have; the wire protocol fixes output length per request, so it has no effect here. Full commands in `harness/`.
@@ -23,7 +23,7 @@ Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/Cal
 
 ## 1. Matched-control exact greedy parity (fail-fast, `--deterministic-parity`, 8K prompts × 128 greedy tokens)
 
-Control: `72cc3331` with base exp + CAP. Candidate: `abb5f468` with base exp + all five flags + CAP. c=1 runs code/prose/structured as three GENs in one process; c>=4 runs two BGEN rounds, round 2 reusing every slot with a different workload (the pattern that exposed the Item #215 slot-0 flip).
+Control: `72cc3331` with base exp + CAP. Candidate: `abb5f468` with base exp + all five flags + CAP. c=1 runs code/prose/structured as three GENs in one process; c>=4 runs two BGEN rounds, round 2 reusing every slot with a different workload (the pattern that exposed the internal run slot-0 flip).
 
 | Cell | Exact token IDs | Drafts ctrl → cand | Status |
 |---|---:|---|---|
@@ -37,7 +37,7 @@ Control: `72cc3331` with base exp + CAP. Candidate: `abb5f468` with base exp + a
 | df2 c=16 | 4,096 / 4,096 | 0/0 → 0/0 | PASS |
 | **Total** | **15,104 / 15,104** | 10,240/10,240 resident (0 spill) every run | **PASS** |
 
-Informational, not gated: DF2 vs Plain cross-mode identity is exact at c=1/8/16 for both binaries, and 906/1,024 at DF2 c=4 for **both** control and candidate (identical pre-existing behaviour of RC1 with CAP, consistent with Item #219).
+Informational, not gated: DF2 vs Plain cross-mode identity is exact at c=1/8/16 for both binaries, and 906/1,024 at DF2 c=4 for **both** control and candidate (identical pre-existing behaviour of RC1 with CAP, consistent with internal run).
 
 ## 2. Per-flag cold A1→B1→B2→A2 (8K int8, 128 tok/request)
 
@@ -66,7 +66,7 @@ Each arm is a fresh process. 1 cold + 12 steady samples (code/prose/structured �
 | arm5 all+CAP | plain | 64 | 2152.52 | 2152.28 | 2152.29 | 2152.29 | 2152.40 → 2152.28 | -0.01% [-0.04, 0.03] | -0.01% [-0.07, 0.01] | 0.01% | 0/2 | +0.002 | 31834 / 31834 | 548.0 / 548.1 | 2595 / 2595 | — |
 
 Notes:
-- DF2 c>=8 logs `0/0` drafts on both binaries under `--max-running c` (BGEN), as on Items #204/#222; those cells measure the R<=8 batched verify path (`run_slot_segs`), which is where `batch_vhead_screen=1` hooks in, so arm2b still gains +2.5% at c=8.
+- DF2 c>=8 logs `0/0` drafts on both binaries under `--max-running c` (BGEN), as on internal runs; those cells measure the R<=8 batched verify path (`run_slot_segs`), which is where `batch_vhead_screen=1` hooks in, so arm2b still gains +2.5% at c=8.
 - arm5 at DF2 c=1 (+2.19%) is below arm1 alone (+3.30%); with arm3 and arm4 measured neutral-to-slightly-negative, the stack is best taken as arm1 + arm2b only. arm5 B1/B2 spread at c=1 is 1.9% (598.6 vs 587.1), so the gap between the two is within noise.
 - arm5 DF2 c=32 has a 2.44% A-spread (A2 1943 vs A1 1991); vs max(A) the delta is +0.05%, i.e. neutral.
 - VRAM, median power and SM clocks match between A and B in every cell (stock 600 W limit, no throttling).
@@ -93,5 +93,5 @@ Notes:
 
 - `parity/summary.json`: per-cell parity, draft counts, timings.
 - `abba/<arm>/summary-<mode>.json`: per-arm means, bootstrap CIs, A-spread, VRAM, power, clocks, drafts.
-- `harness/run_parity.py`, `harness/run_abba.py`, `harness/run_all_abba.sh`: exact harnesses (derived from Items #204/#222), run via `tools/gpu_run.py run --profile iterate --lease-epoch 21`.
+- `harness/run_parity.py`, `harness/run_abba.py`, `harness/run_all_abba.sh`: exact harnesses (derived from internal runs), run via `tools/gpu_run.py run --profile iterate --lease-epoch 21`.
 - `binaries.sha256`, `pack.sha256`, `tier0.json`.

@@ -1,4 +1,4 @@
-# Item #167 — Neon-High Strike #2 (`9fcf99f2`) Unified sm_120 High-C Stack Qualification on RTX PRO 6000 Blackwell
+# Internal run — Neon-High Strike #2 (`9fcf99f2`) Unified sm_120 High-C Stack Qualification on RTX PRO 6000 Blackwell
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
@@ -8,7 +8,7 @@
 
 ## Headline Summary
 
-Candidate Strike #2 (`9fcf99f297383bf884e5a7d90bccd8a699cfeae8`, `Maxrio9/basalt-lab` branch `neon/sm120-high-c-fusion-stack`, stacked on RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` and including verified KEEP `4cec02b5`) bundles six levers: (1) host/graph sync collapse, (2) wide Q8_0 LM head (`4cec02b5`), (3) M>=32 PDL `hc_fused_wide_kernel`, (4) dense/shared wide M=16..64 fusion (`dense_tc_one`/`tile`/`pair` WIDE+DB, Q6_K/BF16 wide), (5) Blackwell GDN `rec_single_seg_wide_kernel` (`ld/st.global.cs`), and (6) DFlash2 `c>=8` plain crossover (`df2_busy_slots=8` + `df2_hooks.reset()`) + 32 GB elastic-KV expert-residency floor (`kv_expert_floor=-1`).
+Candidate Strike #2 (`9fcf99f297383bf884e5a7d90bccd8a699cfeae8`, `private lab engine` branch `neon/sm120-high-c-fusion-stack`, stacked on RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` and including verified KEEP `4cec02b5`) bundles six levers: (1) host/graph sync collapse, (2) wide Q8_0 LM head (`4cec02b5`), (3) M>=32 PDL `hc_fused_wide_kernel`, (4) dense/shared wide M=16..64 fusion (`dense_tc_one`/`tile`/`pair` WIDE+DB, Q6_K/BF16 wide), (5) Blackwell GDN `rec_single_seg_wide_kernel` (`ld/st.global.cs`), and (6) DFlash2 `c>=8` plain crossover (`df2_busy_slots=8` + `df2_hooks.reset()`) + 32 GB elastic-KV expert-residency floor (`kv_expert_floor=-1`).
 
 1. **100% Exact Greedy Parity + `c=16 -> c=1` Decongestion PASS:** **17,296 / 17,296 exact token IDs (0 diffs)** against RC1 `4e74c440` across `c=1, 4, 8, 16, 32, 64` (Plain `--spec 0` and DFlash2 `--spec 8`) PLUS `c=16 -> c=1` live in-flight decongestion (`456/456` exact, candidate slot-0 re-entered drafting `52/96`), post-congestion `BGEN c=1` (`64/64` exact, `38/100 == 38/100` drafts), post-congestion `GEN c=1` (`64/64` exact, `44/140 == 44/140` drafts), and fresh-cold `c=1` (`128/128` exact).
 2. **Fails >= +5% Breakthrough Bar vs RC1 `4e74c440` on Every Cell (PRO 6000, 8K int8, 10,240 resident experts):**
@@ -20,21 +20,21 @@ Candidate Strike #2 (`9fcf99f297383bf884e5a7d90bccd8a699cfeae8`, `Maxrio9/basalt
    - **Plain `c=16`:** `1,550.30 -> 1,572.73 tok/s` (**+1.45%** vs mean, 95% CI `[+0.79%, +1.62%]`)
    - **Micro-win at `c=8`:** DFlash2 `+0.40%` (`1,220.26 -> 1,225.11 tok/s`, CI `[+0.36%, +0.84%]`), Plain `+0.64%` (`1,194.45 -> 1,202.08 tok/s`, CI `[+0.19%, +0.71%]`), driven by Lever #1 commit sync reduction (`commit 0.07 -> 0.05 ms`).
    - **`c=1..4` neutral / slight plain `c=4` regression:** DFlash2 `c=1` `+0.29%` (CI `[-0.39%, +1.09%]`), DFlash2 `c=4` `-0.69%` (CI `[-6.23%, +0.42%]`), Plain `c=1` `-0.25%` (CI `[-3.41%, +0.12%]`), Plain `c=4` `-0.40%` (CI `[-0.89%, -0.31%]`).
-3. **Regresses `-1.88%` to `-3.55%` vs Promoted Single-Lever Champion `4cec02b5` (Item #149):**
-   Because `9fcf99f2` already includes `4cec02b5` (wide Q8_0 LM head), comparing directly against Item #149 (`4cec02b5` alone on the exact same machine, pack, and harness) exposes a clear regression from the additional bundled wide kernels:
+3. **Regresses `-1.88%` to `-3.55%` vs Promoted Single-Lever Champion `4cec02b5` (internal run):**
+   Because `9fcf99f2` already includes `4cec02b5` (wide Q8_0 LM head), comparing directly against internal run (`4cec02b5` alone on the exact same machine, pack, and harness) exposes a clear regression from the additional bundled wide kernels:
    - **`c=16` DF2:** `1,642.18` (`4cec02b5`) -> `1,611.28 tok/s` (`9fcf99f2`, **`-1.88%`**, `+0.186 ms/win`) — already regresses BEFORE `M>=32`-gated `hc_fused_wide_kernel` activates!
    - **`c=32` DF2:** `2,031.99` (`4cec02b5`) -> `1,988.55 tok/s` (`9fcf99f2`, **`-2.14%`**, `+0.343 ms/win`; peak power drops `589 -> 564 W`, `-25 W`).
    - **`c=64` DF2:** `2,299.87` (`4cec02b5`) -> `2,222.98 tok/s` (`9fcf99f2`, **`-3.34%`**, `+0.962 ms/win`; peak power drops `599 -> 564 W`, `-35 W`).
    - **`c=64` Plain:** `2,267.86` (`4cec02b5`) -> `2,187.36 tok/s` (`9fcf99f2`, **`-3.55%`**, `+1.038 ms/win`; peak power drops `596 -> 568 W`, `-28 W`).
 4. **Mechanistic Diagnosis & Next Action:**
-   - The onset of regression at `c=16` (`-1.88%`, before `hc_fused_wide_kernel` activates) together with the `-25 W` to `-35 W` GPU power drop at `c=32..64` points directly to SM occupancy / L2-throughput starvation in the bundled wide-fusion kernels (`dense_tc_pair` WIDE+DB at `occ=1` / `dense_tc` wide — matching Item #158 `bded1f50`'s `-3.94%` regression on RTX 5090 — plus `rec_single_seg_wide_kernel` `ld/st.global.cs` L2 streaming and `hc_fused_wide_kernel` 210-reg M>=32).
+   - The onset of regression at `c=16` (`-1.88%`, before `hc_fused_wide_kernel` activates) together with the `-25 W` to `-35 W` GPU power drop at `c=32..64` points directly to SM occupancy / L2-throughput starvation in the bundled wide-fusion kernels (`dense_tc_pair` WIDE+DB at `occ=1` / `dense_tc` wide — matching internal run `bded1f50`'s `-3.94%` regression on RTX 5090 — plus `rec_single_seg_wide_kernel` `ld/st.global.cs` L2 streaming and `hc_fused_wide_kernel` 210-reg M>=32).
    - **Action:** Retain `4cec02b5` (`2,300 tok/s` DF2 `c=64`, `+7.56%`) as the PRO 6000 / `sm_120` champion. Do NOT promote bundled `9fcf99f2` to Release Bot. Cherry-pick/ablate Lever #1 (host/graph sync collapse) and Lever #6 (`df2_hooks.reset()` + 32 GB residency floor) individually on top of `4cec02b5`, and keep the shared `basalt-sm120` queue card open for `RTX 5090 box` (RTX 5090 32 GB) where Lever #6's 32 GB residency floor can be evaluated on the 32 GB `c=64` cliff.
 
 ## Provenance
 
 | Artifact | Value |
 |---|---|
-| Candidate commit | `9fcf99f297383bf884e5a7d90bccd8a699cfeae8` (`Maxrio9/basalt-lab`, branch `neon/sm120-high-c-fusion-stack`) |
+| Candidate commit | `9fcf99f297383bf884e5a7d90bccd8a699cfeae8` (`private lab engine`, branch `neon/sm120-high-c-fusion-stack`) |
 | Candidate binary SHA-256 | `077d82a37156ccd911f968c0b8fa6e5352ee30a4244604f923d66273a278b5f3` (`tier0.json`: 54/54 scoped `sm_120a` kernels, 0 stack, 0 spills, `<=99 KiB` SMEM) |
 | Baseline RC1 commit | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` |
 | Baseline binary SHA-256 | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
@@ -96,7 +96,7 @@ Measured strictly over full-overlap decode windows using direct `BGEN` simultane
 | 32 | 1,923.44 | 1,988.49 | 1,988.61 | 1,923.62 | 1,923.53 -> 1,988.55 | **+3.38%** `[+3.28%, +3.72%]` | +3.38% `[+3.23%, +3.65%]` | 16.636 -> 16.092 | 1.000 / `0/0` | 27,688 -> 27,690 | 589 -> 564 |
 | 64 | 2,139.20 | 2,223.27 | 2,222.70 | 2,135.35 | 2,137.27 -> 2,222.98 | **+4.01%** `[+3.64%, +4.13%]` | +3.92% `[+3.61%, +4.04%]` | 29.945 -> 28.790 | 1.000 / `0/0` | 34,278 -> 34,274 | 599 -> 564 |
 
-## 3. Direct Comparison vs Verified Champion `4cec02b5` (Item #149)
+## 3. Direct Comparison vs Verified Champion `4cec02b5` (internal run)
 
 | Cell (8K int8, PRO 6000) | RC1 `4e74c440` | `4cec02b5` (LM-head wide only) | Strike #2 `9fcf99f2` (6-lever bundle) | Strike #2 vs `4cec02b5` |
 |---|---:|---:|---:|---:|

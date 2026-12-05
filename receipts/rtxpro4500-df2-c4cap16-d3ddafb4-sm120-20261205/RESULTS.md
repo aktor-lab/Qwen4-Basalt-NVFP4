@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): runtime flag `df2_c4_cap=16` on RC2 `d3ddafb4` — exact cross-arch screen of the sm_121 Item #228 lever (Item #256)
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): runtime flag `df2_c4_cap=16` on RC2 `d3ddafb4` — exact cross-arch screen of the sm_121 internal run lever (internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -6,7 +6,7 @@
 
 - **Parity: exact.** B (`df2_c4_cap=16`) matches A (RC2 default) on **6,144 / 6,144** greedy token IDs: 3,072 / 3,072 in spec_0 and 3,072 / 3,072 in spec_8 DFlash2, at c=1/2/4/8, with every slot identical.
   - DFlash2 equals `--spec 0` bit-for-bit in both arms.
-  - This is stricter than the GB10 result (Item #228: 1 of 4 slots diverged at c=4). The sm_120 harness runs with `--deterministic-parity`.
+  - This is stricter than the GB10 result (internal run: 1 of 4 slots diverged at c=4). The sm_120 harness runs with `--deterministic-parity`.
 - **Perf, short DecodeBench-matched prompts:** c=4 E2E aggregate **470.41 → 462.95 tok/s (−1.58 %)**. c=4 per-stream is −2.55 % (separated), c=2 −1.66 %, c=8 −0.82 %, and c=1 −0.34 %, which is noise because c=1 is untouched by construction.
 - **Perf, 8K iterate:** c=4 aggregate **+0.26 %** (162.55 → 162.98, not separated). c=4 per-stream is +3.13 %: separated, but A's own run-to-run drift was 5.9 %, so it is not a usable signal. c=1/2/8 are within ±0.3 %.
 - **Promotion gate:** clean exact ≥ +2 % at c=4 with no c=1/c=8 regression > 1 %. **Not met.**
@@ -14,7 +14,7 @@
 
 ## Why the GB10 lever does not carry over
 
-On sm_121 (GB10, Item #228) capping the batched DFlash2 verify window from 40 to 16 rows at 4–7 slots gave +8.45 % at c=4 on short prompts. There, DF2 at c=4 ran at only 169 tok/s, and a 40-row verify round costs much more than the drafts it returns.
+On sm_121 (GB10, internal run) capping the batched DFlash2 verify window from 40 to 16 rows at 4–7 slots gave +8.45 % at c=4 on short prompts. There, DF2 at c=4 ran at only 169 tok/s, and a 40-row verify round costs much more than the drafts it returns.
 
 On the PRO 4500 the same cell already runs at **~470 tok/s**. DF2 acceptance at c=4 is ~61 % and barely changes with the cap: 330 / 537 drafts accepted without it, 325 / 529 with it. The 40-row window is not the bottleneck on this card, so the cap only removes useful draft rows.
 
@@ -26,21 +26,21 @@ The flag does what it should here:
 
 | | |
 |---|---|
-| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, `basalt-sm120`, Item #256, lease epoch 23 |
-| Commit | `Maxrio9/basalt-lab` RC2 auto-DF2 default `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` (parent `6278d542`), zero source/kernel edits |
+| Card / lane | `RTX PRO 4500 box`, RTX PRO 4500 Blackwell 32 GB, 82 SMs, `sm_120a`, `basalt-sm120`, internal run, lease epoch 23 |
+| Commit | `private lab engine` RC2 auto-DF2 default `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` (parent `6278d542`), zero source/kernel edits |
 | Binary | CAS `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` — **one binary for both arms** |
-| Common `--exp` | `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (the sm_120 harness of Items #245/#247) |
+| Common `--exp` | `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (the sm_120 harness of internal runs) |
 | Arms | A = common `--exp`; B = common `--exp` + `df2_c4_cap=16` |
 | Server | `--kv int8 --ple-io direct --resident-experts --expert-cache 10240 --max-running 8 --prompt-cache 0 --answer-room 0 --suffix-draft 0 --spec 8 --dflash2 <dflash2 dir>`; fresh server per leg |
 | Pack | `3e69f13e` (no bundled DF2 section), so the DFlash2 drafter is passed explicitly with `--dflash2`. The lever is a scheduler cap and does not depend on the drafter flavour. |
-| Guard | `gpu_run.py run` (job `item256-df2cap-sm120`, 809 s) → `desktop-gpu --timeout 5100`; peak VRAM 22.5 GiB; all legs rc=0 and valid |
+| Guard | `gpu_run.py run` (job `df2cap-sm120`, 809 s) → `desktop-gpu --timeout 5100`; peak VRAM 22.5 GiB; all legs rc=0 and valid |
 | Prefill | Not benchmarked (decode + concurrency only) |
 
 **About the binary:**
 - The RTX 5090 box CAS entry `9bb44325` for `d3ddafb4` was not reachable from Site A, so `d3ddafb4` was rebuilt on `RTX PRO 4500 box` CCD1. The build used `taskset 6-11,18-23` and `-j6`, the overlay CUDA `nvcc` with `g++-15`, `BASALT_MODELS=qwen4exp`, and `120a`. See `harness/build-176d8f.sh`.
-- Tier-0 `check-ptxas` fails with 858 violations across 8,201 kernels (`tier0/ptxas_gate.json.gz`). Item #244 recorded 769 violations it judged pre-existing on this same commit (`d3ddafb4`). This build changes no code, so these are taken to be the same pre-existing violations; they were not compared kernel by kernel. Both arms run the identical binary, so the A/B comparison is unaffected.
+- Tier-0 `check-ptxas` fails with 858 violations across 8,201 kernels (`tier0/ptxas_gate.json.gz`). Internal run recorded 769 violations it judged pre-existing on this same commit (`d3ddafb4`). This build changes no code, so these are taken to be the same pre-existing violations; they were not compared kernel by kernel. Both arms run the identical binary, so the A/B comparison is unaffected.
 
-## Tier 1/2 — exact greedy token-ID parity (`harness/parity-0131fd.py`, Item #245 session drivers)
+## Tier 1/2 — exact greedy token-ID parity (`harness/parity-0131fd.py`, internal run session drivers)
 
 - **Engine flags:** `--deterministic-parity --eos-ids 2147483647` plus the card flags.
 - **Workload:** c=1 is 5 × 256 tokens (conv, struct, prose, conv, struct, with zero-slot repeat). c=2/4/8 are cold BGEN runs of 128 tokens per slot on 8K and bench fixtures.
@@ -82,7 +82,7 @@ The zero-slot repeat is OK in both arms and modes, and spec_8 equals spec_0 in b
 
 ## Reading
 
-1. **No sm_120 default flip.** The Item #254 change for sm_121 (default cap = `kVerifyDmMaxRows` at 4 ≤ slots < `df2_busy_slots`) should stay gated to `BASALT_CUDA_CC == 121`, or at least it should not be extended to sm_120a without a ≥ 160-SM data point.
+1. **No sm_120 default flip.** The internal run change for sm_121 (default cap = `kVerifyDmMaxRows` at 4 ≤ slots < `df2_busy_slots`) should stay gated to `BASALT_CUDA_CC == 121`, or at least it should not be extended to sm_120a without a ≥ 160-SM data point.
 2. **≥ 160-SM cards:** the flag is exact and costs nothing to try on RTX PRO 6000 box / RTX 5090 box (RTX PRO 6000, 188 SMs). The PRO 4500 result points the other way, so no card is enqueued from this receipt.
 
 ## Files

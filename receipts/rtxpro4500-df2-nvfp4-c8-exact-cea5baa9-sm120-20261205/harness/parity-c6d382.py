@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Item #278 (RTX PRO 4500 box RTX PRO 4500, 82 SMs, sm_120a): exact greedy token-ID parity of basalt-lab cea5baa9
+"""Internal run (RTX PRO 4500 box RTX PRO 4500, 82 SMs, sm_120a): exact greedy token-ID parity of private lab engine cea5baa9
 (d72817f5 c=8 DF2-NVFP4 exactness fix + auto-DF2 default) vs RC2 parent 6278d542, toolchain-matched.
 
-Row set = Item #253/#257: 7 solo rows (conv/struct/prose/code x 512, 8192-code/prose/structured x 256), a 4-slot
+Row set = internal runs: 7 solo rows (conv/struct/prose/code x 512, 8192-code/prose/structured x 256), a 4-slot
 BGEN round (256) and an 8-slot BGEN round (128) = 19 rows, 4,864 tokens. One fresh `basalt --serve` (raw wire,
 --deterministic-parity, --max-running 8) per leg. Every leg holds --exp a3b_down_stream_min=65,df2_max_t=8 unless noexp.
 The local pack (3e69f13e) has no bundled dflash2 section, so DF2 legs use the external NVFP4 DF2 engine
@@ -13,7 +13,7 @@ import argparse, hashlib, json, os, signal, subprocess, sys, time
 from pathlib import Path
 
 QB = Path("./qwen4-basalt/qwen4-basalt")
-H = Path.home() / "q4b-item278"
+H = Path.home() / "q4b"
 PACK = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 DF2 = str(QB / "dflash2")
 PROFILE = str(QB / "qwen4exp-40x256.prof")
@@ -216,7 +216,7 @@ def main():
     if REF in res:
         (a.out / "gate_ref_spec0.json").write_text(json.dumps({"mode": "spec_0", "token_ids": flat(res[REF]),
                                                                "reference_token_ids": flat(res[REF])}))
-    summary = {"schema": "item278-parity/1", "reference": REF, "required": REQUIRED, "required_pass": req_ok,
+    summary = {"schema": "parity/1", "reference": REF, "required": REQUIRED, "required_pass": req_ok,
                "rows_expected": 19, "tokens_expected": N_EXPECT, "exp": EXP, "legs": {n: LEGS[n][1] for n in LEGS},
                "meta": meta, "errors": errors,
                "sha256": {n: hashlib.sha256(",".join(map(str, flat(r))).encode()).hexdigest() for n, r in res.items()},

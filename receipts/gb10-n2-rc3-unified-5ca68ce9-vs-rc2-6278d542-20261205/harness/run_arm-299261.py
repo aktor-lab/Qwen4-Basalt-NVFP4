@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Item #259 (card item239-gb10-rc3-unified-sm121) cold A(RC2 6278d542)->B(RC3 5ca68ce9)->A arm runner
+"""Internal run (card gb10-rc3-unified-sm121) cold A(RC2 6278d542)->B(RC3 5ca68ce9)->A arm runner
 on DGX Spark #2 (sm_121a).
 
 Each arm boots a fresh cold basalt serve.server (from that arm's own source tree, since RC3 touches serve/*.py)
-wrapped in memguard.sh 2.5 GiB soft / 4s / 1.0 GiB hard, with the RC2 GB10 champion flag set (Item #254 / #217);
+wrapped in memguard.sh 2.5 GiB soft / 4s / 1.0 GiB hard, with the RC2 GB10 champion flag set (internal run / #217);
 the only difference for B is the extra `df2_nvfp4_head_screen=1` exp key. One speed_receipt.py sweep:
   8k (--profile iterate): calibrated 8192-tok code/structured prompts, c=1,4,8,16,32,64, 200 tok, 2 reps, T=0.
 Prefill is skipped. Pre-declared primary metric: median aggregate decode tok/s per c (median_agg_decode_tok_s);
@@ -28,7 +28,7 @@ import urllib.request
 from pathlib import Path
 
 HOME = Path.home()
-PYTHON = str(HOME / "qwen4-work/item19/venv/bin/python")
+PYTHON = str(HOME / "qwen4-work/run/venv/bin/python")
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
 SPEED_RECEIPT = str(HOME / "qwen4/bench/speed_receipt.py")
@@ -185,7 +185,7 @@ def main() -> int:
         "--card", "DGX Spark #2",
         "--drafter", "dflash2-nvfp4",
         "--temperature", "0.0",
-        "--nonce-seed", "item259",
+        "--nonce-seed", "run",
     ]
     sweeps = [
         (

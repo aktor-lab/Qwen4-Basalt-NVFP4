@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #94 Tier-3 Part 2:
+"""Internal run Tier-3 Part 2:
   A) Calibrated 32K and 131072-token int8 prefill at c=1 (Baseline 1a4c7f07 vs RC1 4e74c440)
   B) Pinned partial-residency c=64 batched DFlash2 stress on PRO 6000 (expert-cache 4096 / 10240)
      exercising CPU expert work + row-stride path, 2-wave slot reuse (64 + 64 = 128 requests),
@@ -9,7 +9,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 import contextlib, json, os, pathlib, re, signal, statistics, subprocess as sp, sys, time, urllib.request as http
 from datetime import datetime, timezone
 
-OUT = pathlib.Path("/scratch/work/item94-rc1-pro6000/tier3_stress")
+OUT = pathlib.Path("/scratch/work/rc1-pro6000/tier3_stress")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_BASE = "/scratch/cas/0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be/basalt"
@@ -20,7 +20,7 @@ DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = pathlib.Path("/scratch/work/lane1-pro6000/fixtures")
 VENV_PY = "/scratch/ocr-6000-venv/bin/python"
-SPEED_RECEIPT = "/scratch/work/item94-rc1-pro6000/speed_receipt_rc1.py"
+SPEED_RECEIPT = "/scratch/work/rc1-pro6000/speed_receipt_rc1.py"
 
 EXP_FIXED = "a3b_down_stream_min=65,df2_max_t=8"
 PORT = 18495

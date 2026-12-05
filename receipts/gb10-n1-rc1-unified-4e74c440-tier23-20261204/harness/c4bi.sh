@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Item #107 c=4 batched oracle via the engine's own tools/batch_identity.py (works on both binaries; base 1a4c7f07 lacks the
-# RC's keyword-BGEN parity path). Same tool copy (base tree) for both sides. 4 slots, 512 tokens, card flags, no --deterministic-parity (base 1a4c7f07 refuses BGEN under it), matching Item #93 bi runs.
+# Internal run c=4 batched oracle via the engine's own tools/batch_identity.py (works on both binaries; base 1a4c7f07 lacks the
+# RC's keyword-BGEN parity path). Same tool copy (base tree) for both sides. 4 slots, 512 tokens, card flags, no --deterministic-parity (base 1a4c7f07 refuses BGEN under it), matching internal run bi runs.
 set -u
 O=$HOME/qwen4/rc1-tier23b/c4bi; mkdir -p $O; cd $O
 W=$HOME/qwen4/build/optbot84-rc1; PY=$HOME/.venvs/sgbench/bin/python; T=$W/base/tools/batch_identity.py

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Item #258 on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a): Optbot #163 bc37bcf3 vs RC1 4e74c440, toolchain-matched.
+# Internal run on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a): Optbot #163 bc37bcf3 vs RC1 4e74c440, toolchain-matched.
 # Phase ctest: GPU CTest both builds. Phase slots: greedy_identity --slots (solo vs batch) both arms, spec0 + DF2.
 # Phase parity: exact B vs A spec0+spec8 c=1/2/4/8 + fast_gate tier 1. Phase abba: cold A1->B1->B2->A2 8K iterate
 # (DF2 spec8 + plain spec0, c=1/2/4/8, --deterministic-parity), aggregate + fast_gate tier 2. Zero kernel edits.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -uo pipefail
 QB=./qwen4-basalt/qwen4-basalt
-W=$QB/item258
-H=$HOME/q4b-item258
+W=$QB/run
+H=$HOME/q4b
 PBIN=$(cat $W/bin-parent.txt); CBIN=$(cat $W/bin-cand.txt)
 PHASES=${1:-ctest,slots,parity,abba}
 export LD_LIBRARY_PATH=$QB/overlay/lib64 CUDA_VISIBLE_DEVICES=0 XDG_CACHE_HOME=$QB/cache CUDA_CACHE_PATH=$QB/cache/cuda
@@ -50,7 +50,7 @@ if has parity; then
 fi
 if has abba; then
   CAL=$W/cal_cache.json
-  [[ -f $CAL ]] || cp $QB/item256/cal_cache.json $CAL
+  [[ -f $CAL ]] || cp $QB/run/cal_cache.json $CAL
   echo "=== cold A1->B1->B2->A2 8K iterate, DF2 spec8 then plain spec0 ==="
   for spec in 8 0; do
     i=0
@@ -58,7 +58,7 @@ if has abba; then
       i=$((i+1))
       bin=$PBIN; src=$H/src-parent; [[ $arm == B ]] && { bin=$CBIN; src=$H/src-cand; }
       python3 $W/run_arm-eb4ff0.py --out-dir $W/abba_s$spec/${i}_$arm --engine-bin "$bin" --serve-dir $src \
-        --engine-label basalt-item258-$arm-s$spec --cal-cache $CAL --spec $spec --sweeps i8k
+        --engine-label basalt-$arm-s$spec --cal-cache $CAL --spec $spec --sweeps i8k
     done
   done
   for spec in 8 0; do python3 $W/aggregate-521e92.py $W abba_s$spec; done

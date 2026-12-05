@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #242 parity-first exact greedy gate on DGX Spark #1 (GB10 sm_121a), 6278d542 (CAS 717907b3) vs RC1 4e74c440 (CAS 8b3b98d0).
+"""Internal run parity-first exact greedy gate on DGX Spark #1 (GB10 sm_121a), 6278d542 (CAS 717907b3) vs RC1 4e74c440 (CAS 8b3b98d0).
 
 Usage: parity242.py <spec0|spec8>
   c=1      : base FRESH per prompt (clean oracle; RC1 has a known solo slot-0 ple_prev leak) vs cand sequential
@@ -13,7 +13,7 @@ from __future__ import annotations
 import json, re, subprocess, sys
 from pathlib import Path
 
-I = Path.home() / "qwen4-work/item242"
+I = Path.home() / "qwen4-work/run"
 BASE_BIN = str((I / "bin/base/basalt").resolve())
 CAND_BIN = str((I / "bin/cand/basalt").resolve())
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"

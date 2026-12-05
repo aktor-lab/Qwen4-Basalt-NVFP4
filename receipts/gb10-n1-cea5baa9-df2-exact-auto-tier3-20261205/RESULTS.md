@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for `cea5baa9` (DF2-NVFP4 `c=8` exactness fix + auto-DF2 default) vs Unified RC2 `6278d542` (Item #277)
+# GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for `cea5baa9` (DF2-NVFP4 `c=8` exactness fix + auto-DF2 default) vs Unified RC2 `6278d542` (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -22,7 +22,7 @@
   | **conv** | **PASS** (c1 `+8.22%`, c4 `+5.93%`, c8 `+1.85%`, short c4 `+1.29%`) | **PASS** (`+0.79..+2.42%`, all sep) | No regression anywhere |
   | **structured** | **REGRESSION at 8K c1** (`107.97 -> 102.53`, **`-5.04%`** sep; E2E `-3.49%`); c4 `+3.73%`, c8 `+1.14%` | **PASS** (`+0.52..+0.70%`) | dl `2.67 -> 2.50` (`-6.3%`) while ms/win is **`+1.9%` better** (sep) |
 
-  The Plain arms (no drafting, so no acceptance effects) are **faster in every cell and every workload**: 8K stream c1 `+0.76%`, c4 `+2.20%`, c8 `+1.22%`, short c4 `+1.31%`, all separated, with ms/win better everywhere. The candidate kernels have no latency regression. Both DF2 dips (structured c1 and code short c4) come from different greedy continuations accepting fewer draft tokens, the same mechanism Item #257 reported on DGX Spark #6 (structured c1 dl `-5.45%`, ms/win `-2.84%`). This is not a kernel slowdown.
+  The Plain arms (no drafting, so no acceptance effects) are **faster in every cell and every workload**: 8K stream c1 `+0.76%`, c4 `+2.20%`, c8 `+1.22%`, short c4 `+1.31%`, all separated, with ms/win better everywhere. The candidate kernels have no latency regression. Both DF2 dips (structured c1 and code short c4) come from different greedy continuations accepting fewer draft tokens, the same mechanism internal run reported on DGX Spark #6 (structured c1 dl `-5.45%`, ms/win `-2.84%`). This is not a kernel slowdown.
 - **Release Bot implication:** promote `cea5baa9` (it fixes the RC2 batch-variance bug and keeps every prose/conv cell green). **Do not reuse the RC2 DF2 `structured` `c=1` figure.** Republish it from this receipt (`102.5 tok/s` per-stream at 8K).
 - **Hygiene:** `120 / 120` timed cells valid (`156/156` 8K and `36/36` short rows per run). Stock clocks (median busy SM `2184` MHz DF2 / `2190` MHz Plain). **`0` memguard triggers** across `31` parity sessions + `8` ABBA servers (2.5 GiB / 4 s / 1.0 GiB hard). Min MemAvailable `>= 67.8 GiB`, `pswpout` delta `<= 19` pages. **No builds on DGX Spark #1, no kernel edits, nothing on `CPU host`.**
 
@@ -30,12 +30,12 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified, `sm_121a`), lane `basalt-sm121`, Item #277, `lease_epoch=20` |
-| Queue card | `queue/basalt-sm121/002-gb10-cea5baa9-df2-exact-auto-default-tier3-qualify.json` (Neon audit Item #274 APPROVED) |
-| Candidate (B) | `Maxrio9/basalt-lab@cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`neon/gb10-df2-nvfp4-c8-exact-6278d542`: `d72817f5` fix + `801d80df`/`cea5baa9` auto-DF2 default), `sm_121a` CAS SHA-256 `c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4` |
+| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified, `sm_121a`), lane `basalt-sm121`, internal run, `lease_epoch=20` |
+| Queue card | `queue/basalt-sm121/002-gb10-cea5baa9-df2-exact-auto-default-tier3-qualify.json` (Neon audit internal run APPROVED) |
+| Candidate (B) | `private lab engine @ cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`neon/gb10-df2-nvfp4-c8-exact-6278d542`: `d72817f5` fix + `801d80df`/`cea5baa9` auto-DF2 default), `sm_121a` CAS SHA-256 `c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4` |
 | Baseline (A) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, `sm_121a` CAS SHA-256 `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` |
-| Binaries | Matched-toolchain pair from Item #257 on DGX Spark #6 (`nvcc 13.0.88`, `GCC 13.3.0`, receipt `qwen4-nvfp4-recipes@0e6f1fc`). Copied to DGX Spark #1 and SHA-256 re-verified. `ldd`: 0 missing libraries (glibc 2.39 on both hosts). `--version` `v0.6.2`, `--help` rc 0. **No rebuild.** Diff: `git_log_diff_stat.txt` (14 files). |
-| Packs | ABBA and `*rel` parity: release-contract `Qwen4-35B-A3B-NVFP4.basalt` (no dflash2 section) + `RadixArk--Qwen4-35B-A3B-Dflash2`. Auto/NVFP4 parity: bundled-DF2 pack `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e` (SHA-256 `40f7b2c0…dee9`, identical to the DGX Spark #6 Item #253/#257 copy; `bundled_pack_85d2c8607e.sha256`). |
+| Binaries | Matched-toolchain pair from internal run on DGX Spark #6 (`nvcc 13.0.88`, `GCC 13.3.0`, receipt `private recipe repo @ 0e6f1fc`). Copied to DGX Spark #1 and SHA-256 re-verified. `ldd`: 0 missing libraries (glibc 2.39 on both hosts). `--version` `v0.6.2`, `--help` rc 0. **No rebuild.** Diff: `git_log_diff_stat.txt` (14 files). |
+| Packs | ABBA and `*rel` parity: release-contract `Qwen4-35B-A3B-NVFP4.basalt` (no dflash2 section) + `RadixArk--Qwen4-35B-A3B-Dflash2`. Auto/NVFP4 parity: bundled-DF2 pack `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e` (SHA-256 `40f7b2c0…dee9`, identical to the DGX Spark #6 internal runs copy; `bundled_pack_85d2c8607e.sha256`). |
 | Common flags | `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --max-context 8848 --max-running 8 --expert-cache 10240 --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8`; DF2 arms `--spec 8 --dflash2 <RadixArk dir>`, Plain arms `--spec 0` |
 
 ## 2. Parity-first exact greedy gate (`parity/`)
@@ -60,7 +60,7 @@ Zero-slot repeats are exact on both packs. The release pack and the bundled pack
 | `spec0rel` / `df2rel` | 258/640 (conv, prose differ from token 0) | 145/512 | 418/1024 |
 | `spec0` / `nvfp4` (bundled) | 311/640 (first diffs at tokens 25 / 1) | 369/512 | 749/1024 |
 
-- RC2 is internally consistent per cell (`df2rel == spec0rel`, `nvfp4 == spec0` at every `c`, A/A exact), so this fixture set does not reproduce the Item #253 `bgen8` fork on RC2.
+- RC2 is internally consistent per cell (`df2rel == spec0rel`, `nvfp4 == spec0` at every `c`, A/A exact), so this fixture set does not reproduce the internal run `bgen8` fork on RC2.
 - **RC2 batch rows differ from RC2 solo streams** (first diff: release pack `[29, -, 54, 0]`, bundled `[25, -, 0, 25]`). The candidate's rows are all identical to solo.
 - `structured` is token-identical between RC2 and the candidate in every cell.
 - Decoded `conv` / `prose` continuations are fluent on both sides (different but equally valid openings).
@@ -70,7 +70,7 @@ Zero-slot repeats are exact on both packs. The release pack and the bundled pack
 Each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (stock clocks and telemetry), with a pre-run check that no CPU build is running. On the same server it then runs three sweeps:
 
 1. A symmetric warm-up/calibration pass (not timed).
-2. `bench/speed_receipt.py --profile qualify` (control repo @ Item #267): 8192 tokens calibrated, `prose,code,conv,structured`, 3 reps, 400 tokens, `T=0`, `c=1,4,8`.
+2. `bench/speed_receipt.py --profile qualify` (private control repo): 8192 tokens calibrated, `prose,code,conv,structured`, 3 reps, 400 tokens, `T=0`, `c=1,4,8`.
 3. A DecodeBench-matched short sweep (ctx 128, `prose,code,conv`, 3 reps, 400 tokens), `c=4`.
 
 A = mean(A1, A2) and B = mean(B1, B2). "sep" means min(B) > max(A); for ms/win it means max(B) < min(A).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #158 exact greedy parity on RTX 5090 box (RTX 5090 32 GB, sm_120).
-Candidate bded1f50 (Item #158 dense_tc one_ok SMEM + hc_fused wide lbar, T>=25 gate) vs baseline RC1 4e74c440.
+Internal run exact greedy parity on RTX 5090 box (RTX 5090 32 GB, sm_120).
+Candidate bded1f50 (internal run dense_tc one_ok SMEM + hc_fused wide lbar, T>=25 gate) vs baseline RC1 4e74c440.
 
 One engine process per (arm, mode): --serve --deterministic-parity --max-running 64, 8192-token per-slot fixtures.
 Real BGEN rounds at widths 1, 8, 16, 32, 64 (slots 0..w-1 <- fixtures 0..w-1, more=1 on all but the last), then a
@@ -12,7 +12,7 @@ Every row is also checked against the same fixture's first spec-0 IDs (cross-wid
 import fcntl, hashlib, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item158-hc115-dense118")
+ROOT = Path("<work>/qwen4-work/hc115-dense118")
 W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
@@ -35,7 +35,7 @@ def build_fixtures():
     fx = []
     for n in ("code", "prose", "structured"):
         fx.append(W.joinpath(f"lane3-dflash2/fixtures/8192-{n}.ids").read_text().replace(",", " ").split())
-    big = W.joinpath("item91-screen/fixtures/32k.ids").read_text().replace(",", " ").split()
+    big = W.joinpath("screen/fixtures/32k.ids").read_text().replace(",", " ").split()
     j = 0
     while len(fx) < 64:
         fx.append(big[j * 384: j * 384 + CTX]); j += 1

@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
-# Item #273 cold matched A1->B1->B2->A2 ABBA on DGX Spark #4 (GB10 sm_121a):
+# Internal run cold matched A1->B1->B2->A2 ABBA on DGX Spark #4 (GB10 sm_121a):
 #   A = Unified RC2 6278d542 (CAS 717907b3)
 #   B = Stacked CallitaCrushes MIT pair 23f161be (default-on q80p_center_seed + batch_vhead_screen)
 #   Workloads: prose,code,conv,structured (per-workload gating; skip prefill)
 #   Modes: df2 (c=1,4,8) and plain (c=1,4,8)
 set -u
 MODE_FILTER="${1:-all}"
-I="$HOME/item273"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 WORKLOADS="prose,code,conv,structured"
 mkdir -p "$I/abba" "$I/sysstate"
 
 # Pre-seed cal-cache.json so ALL 4 workloads (prose, code, conv, structured) are cached before A1
 # (guarantees identical probe_calls=0 on A1, B1, B2, A2).
-if [[ ! -f "$I/cal-cache.json" && -f "$HOME/item225/cal-cache.json" ]]; then
-  cp "$HOME/item225/cal-cache.json" "$I/cal-cache.json"
+if [[ ! -f "$I/cal-cache.json" && -f "$HOME/run/cal-cache.json" ]]; then
+  cp "$HOME/run/cal-cache.json" "$I/cal-cache.json"
 fi
 need_preseed=0
 if [[ ! -f "$I/cal-cache.json" ]]; then

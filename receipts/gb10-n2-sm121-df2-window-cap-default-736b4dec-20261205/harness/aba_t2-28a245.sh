@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-OUT="$HOME/qwen4-work/item254"
+OUT="$HOME/qwen4-work/run"
 CAS="$HOME/qwen4-cas"
 PARENT_DIGEST="f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368"
 CAND_DIGEST="1e374e56b41fe22447b1186e895cd9f11b8b1c803ddd35579385e32cacb91bf8"
@@ -31,7 +31,7 @@ python3 "$OUT/aggregate-076d1d.py" "$ABA_DIR" "$OUT/aba_summary.json" "$OUT/perf
 BASE_C1="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base_8k_c1_tok_s"])' "$OUT/perf_for_gate.json")"
 BASE_C8="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base_8k_c8_tok_s"])' "$OUT/perf_for_gate.json")"
 
-echo "=== Item #254 Step 4: fast_gate.py --tier 2 --quality-mode exact --parity-first ==="
+echo "=== internal run Step 4: fast_gate.py --tier 2 --quality-mode exact --parity-first ==="
 python3 "$HOME/qwen4/tools/fast_gate.py" \
   --candidate 736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1 \
   --track basalt \
@@ -50,4 +50,4 @@ python3 "$HOME/qwen4/tools/fast_gate.py" \
   --cas-root "$CAS" \
   --out "$OUT/fast_gate_tier2.json"
 
-echo "ITEM254_ABA_T2_COMPLETE"
+echo "ABA_T2_COMPLETE"

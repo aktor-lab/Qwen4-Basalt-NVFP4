@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #35: KV mode multi-needle (64K/128K) + speed receipts on RTX PRO 6000, basalt 40b560297b.
+"""Internal run: KV mode multi-needle (64K/128K) + speed receipts on RTX PRO 6000, basalt 40b560297b.
 Arms (one cold server each): fp16 -> int8 -> k8v5 -> k8v4 -> int8(R) -> fp16(R). Needles on first pass only.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import contextlib, json, os, pathlib, random, re, signal, statistics, subprocess as sp, sys, time, urllib.request as http
 from datetime import datetime, timezone
 
-BASE = pathlib.Path("/scratch/work/item35-kv-quality"); OUT = BASE / "serve"; OUT.mkdir(parents=True, exist_ok=True)
+BASE = pathlib.Path("/scratch/work/kv-quality"); OUT = BASE / "serve"; OUT.mkdir(parents=True, exist_ok=True)
 BIN = "/scratch/work/basalt-1263-rebase/build/bin/basalt"; REPO = "/scratch/work/basalt-1263-rebase/repo"
 MODEL = "/scratch/models/Qwen4-35B-A3B-NVFP4.basalt"; DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = REPO + "/data/profiles/qwen4exp-40x256.prof"; PY = "/scratch/ocr-6000-venv/bin/python"

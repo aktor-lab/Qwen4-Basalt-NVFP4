@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #221 (Optbot #203) pack-vs-pack cold bracketed ABBA on RTX 5090 box (RTX 5090 32 GB, sm_120a).
+Internal run (Optbot #203) pack-vs-pack cold bracketed ABBA on RTX 5090 box (RTX 5090 32 GB, sm_120a).
 Untouched RC1 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc, CAS sha256 72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a
-(serve layer from basalt-lab 8ebdcf00 = 4e74c440 + converter-only changes). Arms differ ONLY in the pack:
+(serve layer from private lab engine 8ebdcf00 = 4e74c440 + converter-only changes). Arms differ ONLY in the pack:
   P  current RTX 5090 box pack  ~/models/Qwen4-35B-A3B-NVFP4.basalt (RadixArk NVFP4 experts, Q6_K dense)
   E  Pack A    Enntity GPTQ NVFP4 experts (lossless type-40 repack) + GPTQ-MXFP8 dense -> Q6_K
   Q  Pack A-Q8 Enntity GPTQ NVFP4 experts + GPTQ-MXFP8 dense -> Q8_0 (--dense-q8-0)
@@ -24,7 +24,7 @@ import threading
 from pathlib import Path
 
 
-ROOT = Path("<work>/qwen4-work/item221-enntity-8ebdcf00")
+ROOT = Path("<work>/qwen4-work/enntity-8ebdcf00")
 WORK = ROOT.parent
 MODELS = Path.home() / "models"
 SERVE_SRC = ROOT / "src"
@@ -272,9 +272,9 @@ def terminate(_signum, _frame):
 
 
 PANELS = {
-    "plain-8k": dict(spec=0, concurrency="1,8", nonce_seed="item221-plain-8k-v1", timeout_s=1500, order=ORDER),
-    "df2-8k": dict(spec=8, concurrency="1,8", nonce_seed="item221-df2-8k-v1", timeout_s=1500, order=ORDER),
-    "df2-8k-Eemb": dict(spec=8, concurrency="1,8", nonce_seed="item221-df2-8k-v1", timeout_s=1500, order=["E1"], embedded=True),
+    "plain-8k": dict(spec=0, concurrency="1,8", nonce_seed="plain-8k-v1", timeout_s=1500, order=ORDER),
+    "df2-8k": dict(spec=8, concurrency="1,8", nonce_seed="df2-8k-v1", timeout_s=1500, order=ORDER),
+    "df2-8k-Eemb": dict(spec=8, concurrency="1,8", nonce_seed="df2-8k-v1", timeout_s=1500, order=["E1"], embedded=True),
 }
 
 

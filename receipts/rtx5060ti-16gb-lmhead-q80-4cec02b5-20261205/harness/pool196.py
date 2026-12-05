@@ -1,4 +1,4 @@
-"""Item #196 pooled two-order A/B/A + B/A/B (3 base + 3 cand launches per c). Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""
+"""Internal run pooled two-order A/B/A + B/A/B (3 base + 3 cand launches per c). Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""
 import json, statistics as st
 a = json.load(open("logs/aba196-analysis.json")); b = json.load(open("logs/bab196-analysis.json"))
 K = ("warm_agg_decode", "warm_stream_decode", "warm_e2e", "warm_tail_s", "h0_agg_decode", "h0_e2e", "h0_tail_s", "startup_s")

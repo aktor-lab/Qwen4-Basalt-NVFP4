@@ -1,11 +1,11 @@
 #!/bin/bash
-# Item #258 build on RTX PRO 4500 box CCD1: basalt-lab bc37bcf3 (Optbot #163) + parent RC1 4e74c440, sm_120a,
+# Internal run build on RTX PRO 4500 box CCD1: private lab engine bc37bcf3 (Optbot #163) + parent RC1 4e74c440, sm_120a,
 # identical toolchain (overlay CUDA 13.4.92 nvcc + g++-15), BUILD_TESTING=ON, zero source/kernel edits.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 R=./qwen4-basalt/qwen4-basalt
-W=$R/item258
-H=$HOME/q4b-item258
+W=$R/run
+H=$HOME/q4b
 mkdir -p $W $H/tmp
 export TMPDIR=$H/tmp LD_LIBRARY_PATH=$R/overlay/lib64 PATH=$R/overlay/bin:$PATH
 export CC=/usr/bin/gcc-15 CXX=/usr/bin/g++-15 CUDACXX=$R/overlay/bin/nvcc-gcc15 CUDAHOSTCXX=/usr/bin/g++-15 CUDAToolkit_ROOT=$R/overlay
@@ -14,7 +14,7 @@ TESTS="prompt_split_state_test dec_gdn_parity native_grouped_parity mid_chain_pa
 build_one() { # name commit parent
   local n=$1 c=$2 p=$3 src=$H/src-$1 b=$H/build-$1
   if [[ ! -d $src/.git ]]; then
-    git clone -q --shared --no-checkout $R/src-item214 $src
+    git clone -q --shared --no-checkout $R/src $src
     git -C $src checkout -q --detach $c
   fi
   test "$(git -C $src rev-parse HEAD)" = $c

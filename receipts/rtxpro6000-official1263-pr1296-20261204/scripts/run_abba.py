@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #42 Step 3: Cold bracketed ABBA on RTX PRO 6000 Blackwell (RTX PRO 6000 box) using official #1263 pack.
+"""Internal run Step 3: Cold bracketed ABBA on RTX PRO 6000 Blackwell (RTX PRO 6000 box) using official #1263 pack.
 Compares:
   Arm A: cafda9ea + --drafter mtp
   Arm B: cafda9ea + --dflash2 /data/hf/RadixArk--Qwen4-35B-A3B-Dflash2 --dflash2-features hc_block_input --exp df2_max_t=40
@@ -9,7 +9,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 import contextlib, json, os, pathlib, signal, statistics, subprocess as sp, time, urllib.request as http
 from datetime import datetime, timezone
 
-OUT = pathlib.Path("/scratch/work/item42-official1263-pack/abba")
+OUT = pathlib.Path("/scratch/work/official1263-pack/abba")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_CAFD = "/scratch/cas/6d05daaaea2678cffb1ac85007129c6f8f1bea103e5b27f7b0c736b3b17a47ff/basalt"

@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Optbot #189 RC1 slot-0 / M-RoPE / CMA-THP / fp4_fused fixes `20031013` vs `54714cdb` (Item #233)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Optbot #189 RC1 slot-0 / M-RoPE / CMA-THP / fp4_fused fixes `20031013` vs `54714cdb` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -51,24 +51,24 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - c=4 and c=8 were re-run as A/B/B/A2 + B/A/A/B2 behind an in-job RAM guard requiring MemAvailable ≥12 GiB, which every launch passed at 17.3–20.4 GiB.
 >   - The contaminated c=8 B/A/A/B set is excluded. Including it gives c=8 cold H0 −2.82% and warm −0.31% (`bench233-c8-all-analysis.json`).
 
-Queue item: Item #233 (P1 Optbot Item #189), card `queue/basalt-sm120/001-optbot189-rc1-slot0-cma-fixes-sm120.json` (`RTX 5060 Ti box`, `lease_epoch=13`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 Item #206 KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
+Queue item: Internal run (P1 Optbot internal run), card `queue/basalt-sm120/001-optbot189-rc1-slot0-cma-fixes-sm120.json` (`RTX 5060 Ti box`, `lease_epoch=13`). This settles only the `RTX 5060 Ti box` target. The PRO 4500 internal run KEEP stands, and RTX 5090 box and RTX PRO 6000 box remain queued.
 
 ## Binaries and setup
 
 | Role | Commit | Binary SHA-256 (verified on RTX 5060 Ti box) |
 |---|---|---|
-| Candidate | `20031013d03097fde405d85559640d06bfeb8912` (`Maxrio9/basalt-lab` `rebase/qwen4-rc1-slot0-cma-fixes`: `22d2323f` verify-window M-RoPE, `ba634d8c` THP defrag guard, `19633e8d` CMA pageblock sizing, `bea212fd` NOHUGEPAGE pinned tiers, `3536659f` fp4_fused scratch) | `0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7` |
+| Candidate | `20031013d03097fde405d85559640d06bfeb8912` (`private lab engine` `rebase/qwen4-rc1-slot0-cma-fixes`: `22d2323f` verify-window M-RoPE, `ba634d8c` THP defrag guard, `19633e8d` CMA pageblock sizing, `bea212fd` NOHUGEPAGE pinned tiers, `3536659f` fp4_fused scratch) | `0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7` |
 | Baseline | `54714cdb4437eb21bda3a18f9800921ac6688f35` | `4d9d937e4cb6c3a9adb2ae13a01dea3f5eb2bb1dea0dade54d752829efabe8eb` |
 
 - **No builds and no kernel edits.**
-  - Both binaries are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:~/.cache/qwen4-cas/`, built in Item #206 (Tier-0: 3,893/3,893 cuobjdump-identical kernels).
+  - Both binaries are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:~/.cache/qwen4-cas/`, built in internal run (Tier-0: 3,893/3,893 cuobjdump-identical kernels).
   - They were streamed to RTX 5060 Ti box via the `RTX PRO 4500 box` jump host, and their SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`).
   - Both need only `GLIBC_2.38`, so they ran on the stock container libc with **no glibc overlay**. The A/B is matched.
 - **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only.
   - The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`. The container asserts that `/dev/nvidia1` is absent, and GPU 1 (Vault) was never touched or probed.
-  - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the Item #61 CUDA 13 runtime overlay.
-  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/item233/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free. The minimum seen was 16,463,826,944 B.
-- **Model, profile and drafters:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof`, the built-in MTP head, and the pinned Item #61 external NVFP4 DFlash2 (`/dflash2`).
+  - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay.
+  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free. The minimum seen was 16,463,826,944 B.
+- **Model, profile and drafters:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof`, the built-in MTP head, and the pinned internal run external NVFP4 DFlash2 (`/dflash2`).
 - **S128 recipe (both arms):**
   ```
   --kv int8 --kv-resident 0 --expert-cache 128 --ple-io direct --mmap-experts
@@ -85,10 +85,10 @@ Queue item: Item #233 (P1 Optbot Item #189), card `queue/basalt-sm120/001-optbot
 
   | Job | Duration |
   |---|---:|
-  | `item233-gate1` | 584 s |
-  | `item233-bench` | 2,708 s |
-  | `item233-bench2` | 2,507 s |
-  | `item233-gate2` | — |
+  | `gate1` | 584 s |
+  | `bench` | 2,708 s |
+  | `bench2` | 2,507 s |
+  | `gate2` | — |
 
 ## 1. Gate 1: exact parity-first (`tier1_parity/`)
 
@@ -108,7 +108,7 @@ Harness: `harness/gate233.py`. The oracle is the baseline spec 0 run here, per m
 | **All 19 runs (base and candidate) vs spec-0 oracle** | | **5,632 / 5,632** | | | | |
 
 - **Min free VRAM** was identical per config: 12,389, 11,885, 11,863, 12,005, 11,435, 11,557 and 10,875–10,879 MiB.
-- **Not run:** `dec_moe_parity --a3b`. It is a kernel unit test, the CAS has no test binary, and both arms have 0 `.cu` changes with cuobjdump-identical kernels (Item #206).
+- **Not run:** `dec_moe_parity --a3b`. It is a kernel unit test, the CAS has no test binary, and both arms have 0 `.cu` changes with cuobjdump-identical kernels (internal run).
 
 ## 2. Gate 2: cold c=1/4/8 decode ABBA (`tier2_abba/`)
 
@@ -116,8 +116,8 @@ Harness: `harness/bench233.py` drives `measure233.py`. Analysis is done by `anal
 
 - **Launches:** each launch is a fresh process. It serves a cold H0 request (chat), then 3 warm-steady requests (thinking, code, chat). Prompts are 2,048 tokens with zero prefix reuse, plus 128 greedy tokens, using BGEN `more=1`.
 - **Brackets:**
-  - Bracket 1 (`item233-bench`): A/B/B/A + B/A/A/B at c=1, 4 and 8. That is 24 launches, all `OK`.
-  - Bracket 2 (`item233-bench2`), RAM-guarded: A/B/B/A2 + B/A/A/B2 at c=4 and 8. That is 16 launches, all `OK`.
+  - Bracket 1 (`bench`): A/B/B/A + B/A/A/B at c=1, 4 and 8. That is 24 launches, all `OK`.
+  - Bracket 2 (`bench2`), RAM-guarded: A/B/B/A2 + B/A/A/B2 at c=4 and 8. That is 16 launches, all `OK`.
 - **Production IDs:** identical across all launches of both arms at every c (`ids_equal_all: true`, 0/4, 0/16 and 0/32 streams diverge). Acceptance is identical: c=4 56.0%, c=8 68.05%.
 
 ### Per-launch decode (tok/s; order within each list follows the bracket positions)
@@ -146,7 +146,7 @@ Harness: `harness/bench233.py` drives `measure233.py`. Analysis is done by `anal
 - **Cherry-pick onto RC2 for 16 GB?**
   - **`22d2323f` (verify-window M-RoPE):** carry it into RC2 as a latent correctness fix. It was token-neutral here and on the PRO 4500.
   - **Host-RAM commits (`ba634d8c`, `19633e8d`, `bea212fd`) and `3536659f`:** they are not worth carrying *for 16 GB*, because there is no benefit on RTX 5060 Ti box.
-  - If they go into RC2 for the larger cards (PRO 4500: load/pin −43%, −0.19 GiB pinned), re-measure RC2+fixes on RTX 5060 Ti box against RC2. RC2's `1f760013` removes the ZFS stall storms (0 stalls, about ±1% per launch in Item #224), so only that baseline can resolve the c=8 cold-H0 THP question at the 1% level.
+  - If they go into RC2 for the larger cards (PRO 4500: load/pin −43%, −0.19 GiB pinned), re-measure RC2+fixes on RTX 5060 Ti box against RC2. RC2's `1f760013` removes the ZFS stall storms (0 stalls, about ±1% per launch in internal run), so only that baseline can resolve the c=8 cold-H0 THP question at the 1% level.
 
 ## Files
 

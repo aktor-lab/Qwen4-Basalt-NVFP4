@@ -1,18 +1,18 @@
 #!/bin/bash
-# Item #256 build on RTX PRO 4500 box CCD1: basalt-lab RC2 d3ddafb4 (auto-DF2 default) sm_120a, Tier-0 ptxas.
+# Internal run build on RTX PRO 4500 box CCD1: private lab engine RC2 d3ddafb4 (auto-DF2 default) sm_120a, Tier-0 ptxas.
 # d3ddafb4 CAS 9bb44325 exists only on RTX 5090 box (unreachable from Site A); rebuild here, zero source/kernel edits.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 R=./qwen4-basalt/qwen4-basalt
-W=$R/item256
-SRC=$R/src-item256
+W=$R/run
+SRC=$R/src
 B=$W/build-sm120
 C=d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c
 P=6278d54247f615a6103b7b917b87d6d173cfa13d
 mkdir -p $W $R/tmp
-git -C $R/src-item214 cat-file -e $C^{commit} 2>/dev/null || git -C $R/src-item214 fetch -q origin $C
+git -C $R/src cat-file -e $C^{commit} 2>/dev/null || git -C $R/src fetch -q origin $C
 if [[ ! -d $SRC/.git ]]; then
-  git clone -q --shared --no-checkout $R/src-item214 $SRC
+  git clone -q --shared --no-checkout $R/src $SRC
   git -C $SRC checkout -q --detach $C
 fi
 test "$(git -C $SRC rev-parse HEAD)" = $C

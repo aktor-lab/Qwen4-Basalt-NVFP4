@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Item #247 / Item201 CR-1 (RTX PRO 4500 box RTX PRO 4500, sm_120a): single-binary exact greedy token-ID parity of
+"""Internal run / internal run CR-1 (RTX PRO 4500 box RTX PRO 4500, sm_120a): single-binary exact greedy token-ID parity of
 59d80849 arms B1/B2/B12 vs A_base (--exp dense_tc_one_splitk=0,gates_wide_grid=0), spec_0 and spec_8 DFlash2, c=1/4/8.
-Reuses the Item #245 session drivers.  Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
+Reuses the internal run session drivers.  Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/item245")
-import item245_parity as P  # noqa: E402
+sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
+import parity as P  # noqa: E402
 
 BASE_EXP = P.EXP_STR
 ARMS = {
@@ -23,7 +23,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bin", required=True)
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--src", type=Path, default=Path("./qwen4-basalt/qwen4-basalt/src-item201"))
+    ap.add_argument("--src", type=Path, default=Path("./qwen4-basalt/qwen4-basalt/src"))
     a = ap.parse_args()
     out_root = a.out_dir
     out_root.mkdir(parents=True, exist_ok=True)
@@ -89,7 +89,7 @@ def main() -> int:
         overall = overall and arm_ok
     a_s8 = sum((ids["A_base"]["spec8"][c] for c in ("c1", "c4", "c8")), [])
     a_s0 = sum((ids["A_base"]["spec0"][c] for c in ("c1", "c4", "c8")), [])
-    summary = {"schema": "item201-cr1-parity/1", "reference_arm": "A_base", "overall_pass": overall,
+    summary = {"schema": "cr1-parity/1", "reference_arm": "A_base", "overall_pass": overall,
                "A_base_spec8_vs_spec0": {"exact": a_s8 == a_s0, "diff": P.first_diff(a_s8, a_s0)},
                "A_base_repeat_ok": {m: meta["A_base"][m]["repeat_ok"] for m in modes},
                "tokens_per_arm_mode": N_EXPECT, "checks": checks, "engine_meta": meta}

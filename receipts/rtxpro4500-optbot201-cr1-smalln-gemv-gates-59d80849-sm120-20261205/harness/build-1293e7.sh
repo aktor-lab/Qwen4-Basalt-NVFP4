@@ -1,14 +1,14 @@
 #!/bin/bash
-# Item #247 (Item201 CR-1) build on RTX PRO 4500 box CCD1: 59d80849 sm_120a, ctest + Tier-0 ptxas.
+# Internal run (internal run CR-1) build on RTX PRO 4500 box CCD1: 59d80849 sm_120a, ctest + Tier-0 ptxas.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 R=./qwen4-basalt/qwen4-basalt
-W=$R/item201
-SRC=$R/src-item201
+W=$R/run
+SRC=$R/src
 B=$W/build-sm120
 mkdir -p $W
 if [[ ! -d $SRC/.git ]]; then
-  git clone -q --shared --no-checkout $R/src-item214 $SRC
+  git clone -q --shared --no-checkout $R/src $SRC
   git -C $SRC checkout -q --detach 59d808499a9445b494770f6e61606cb74bc1219e
 fi
 test "$(git -C $SRC rev-parse HEAD)" = 59d808499a9445b494770f6e61606cb74bc1219e

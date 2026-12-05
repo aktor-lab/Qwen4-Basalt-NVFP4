@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #235 Tier-1 Exact Greedy Parity Gate on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
+"""Internal run Tier-1 Exact Greedy Parity Gate on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 Verifies rebased RC2 + 2-bit screen + tile tail_lse (84a9e50b, rebase of 02399f7b+4c32380d onto 6278d542)
 against untouched RC2 champion (6278d542) across:
@@ -24,8 +24,8 @@ import time
 from pathlib import Path
 
 QB = Path("./qwen4-basalt/qwen4-basalt")
-REF_ROOT = QB / "item103-rc1-4e74c440"
-WORK = QB / "item235-df2-screen-tail-lse"
+REF_ROOT = QB / "rc1-4e74c440"
+WORK = QB / "df2-screen-tail-lse"
 OUT = WORK / "parity"
 CAS = Path.home() / ".cache/qwen4-cas"
 FAST_GATE = "<lab>/tools/fast_gate.py"
@@ -380,7 +380,7 @@ def main() -> int:
     p8.write_text(json.dumps({"token_ids": spec8_cand, "reference_token_ids": spec8_ref}))
 
     summary = {
-        "schema": "item235-parity-summary/1",
+        "schema": "parity-summary/1",
         "rebased_commit": "c05ea5b2135af75e0ec627f1069c694255f229f9",
         "rebased_pre_spill_fix_commit": "84a9e50b94474333d298c3d7287198cac8d9fd2a",
         "rebased_sha256": reb_sha,
@@ -431,7 +431,7 @@ def main() -> int:
         return p.returncode
 
     print(
-        f"ITEM235_PARITY_PASS checks={len(checks)}/{len(checks)} spec0={len(spec0_cand)} spec8={len(spec8_cand)} "
+        f"PARITY_PASS checks={len(checks)}/{len(checks)} spec0={len(spec0_cand)} spec8={len(spec8_cand)} "
         f"s0_mib={legs['cand_s0_df2_c1']['drafter_mib']} s1_mib={legs['cand_s1_df2_c1']['drafter_mib']}",
         flush=True,
     )

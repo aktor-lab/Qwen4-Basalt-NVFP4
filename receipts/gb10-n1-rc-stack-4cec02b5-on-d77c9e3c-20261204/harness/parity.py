@@ -1,4 +1,4 @@
-"""Item #187 exact greedy token-ID parity on DGX Spark #1 GB10: stacked RC 817913cb (4cec02b5 on d77c9e3c) vs d77c9e3c4a (two binaries, identical flags).
+"""Internal run exact greedy token-ID parity on DGX Spark #1 GB10: stacked RC 817913cb (4cec02b5 on d77c9e3c) vs d77c9e3c4a (two binaries, identical flags).
 
 Engine-direct stdin protocol (--serve --max-running 32), card flags, fixed full residency (--expert-cache 10240 = 40x256,
 the zero-doorbell graph that runs resident_plan_kernel). One engine process per (binary, arm); inside it the together runs

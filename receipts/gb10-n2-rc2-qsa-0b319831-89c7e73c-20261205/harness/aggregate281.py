@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #281 ABBA aggregate: per-workload (prose/code/conv/structured) x c=1/4/8, per-stream decode and E2E
+"""Internal run ABBA aggregate: per-workload (prose/code/conv/structured) x c=1/4/8, per-stream decode and E2E
 aggregate tok/s, A1/B1/B2/A2 with A-drift bracket. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""
 import json, statistics, sys
 from pathlib import Path

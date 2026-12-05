@@ -1,11 +1,11 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — Item #173
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
 
 - **Verdict:** **PASS / KEEP (Tier-1/2 Screen — 100% bit-exact greedy parity `8,704/8,704`, clean `+2.33%` DFlash2 `c=1` and `+3.04%` DFlash2 `c=8` pure concurrent decode wins, zero regressions across `c=1, 8, 16, 32`; does NOT cross `>= +5%` breakthrough on 745 GB/s RTX PRO 4500).** Kept queued for flagship Tier-3 cold ABBA on RTX PRO 6000 (`RTX PRO 6000 box`) and RTX 5090 (`RTX 5090 box`), where `-0.204 ms/win` projects to `~+4.5%..+4.9%`.
-- **Candidate:** `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-resident-shread-natxq`, commit `1e0c6ed9100f2d01fe9c7ff95981c249fabb184e` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `7871189817ceb1fd79fa075eeb4d11c7a268d680c522f995907a42964dc052db`.
+- **Candidate:** `private lab engine` branch `opt/qwen4-rc1-resident-shread-natxq`, commit `1e0c6ed9100f2d01fe9c7ff95981c249fabb184e` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `7871189817ceb1fd79fa075eeb4d11c7a268d680c522f995907a42964dc052db`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Mechanism:** Reclaims commit `63c97147` from the A112 bundle without the poisoned 60 MiB persisting L2 pin (`388d6757`) and extends decoupled `hc_fused_read` `sh_read` + `nat_xq` production in 100%-resident (`!dm && ar_on()`) mode across all decode widths up to `kVerifyMaxT` (`1..64`). Eliminates 160 redundant kernel launches per window (`40×` routed `Q8_1` quantize, `40×` shared `Q8_1` quantize, `40×` shared gate GEMV, `40×` `sigmoid_scale_rows`), overlaps shared gate/up across `sh_stream` + `sh_hi2_`, and applies the shared gate inside `native_moe_combine_multi` using inline PTX `mul.rn.f32` (`sh_mul`) to preserve bit-exact IEEE-754 rounding.
 

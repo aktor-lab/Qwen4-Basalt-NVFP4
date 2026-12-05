@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #264 exact greedy parity for fast_gate.py --tier 1 --quality-mode exact --parity-first.
+"""Internal run exact greedy parity for fast_gate.py --tier 1 --quality-mode exact --parity-first.
 
 Usage: parity_exact264.py <spec0|spec8>
 
@@ -22,7 +22,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-I = Path.home() / "item264"
+I = Path.home() / "run"
 CAND_BIN = str((I / "bin/cand/basalt").resolve())
 PARENT_BIN = str((I / "bin/base/basalt").resolve())
 MODEL = str(Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")

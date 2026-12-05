@@ -1,4 +1,4 @@
-"""Item #78 wire benchmark, with no server-layer answer reserve."""
+"""Internal run wire benchmark, with no server-layer answer reserve."""
 import ctypes
 import hashlib
 import json

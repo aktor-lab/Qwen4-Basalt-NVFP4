@@ -23,7 +23,7 @@
   },
   "binaries": {
     "candidate": {
-      "repository": "Maxrio9/basalt-lab",
+      "repository": "private lab engine",
       "branch": "fix/qwen4-1263-16gb-batch-c4-determinism",
       "revision": "9876d94a979bcdd6813e82a9be7c7c91a5a21712",
       "parent": "e5a59abf41122a5f2e0b39e573872def449dec1e",
@@ -39,7 +39,7 @@
       "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b"
     }
   },
-  "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (rtx5060ti:<work>/runs/basalt5090/models, same pack as Items #12/#36/#46)",
+  "model_pack": "Qwen4-35B-A3B-NVFP4.basalt (rtx5060ti:<work>/runs/basalt5090/models, same pack as internal runs)",
   "settings": "--serve --gpu 0 --expert-profile data/profiles/qwen4exp-40x256.prof --expert-cache 128 --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --kv-resident 0 --ple-io direct --suffix-draft 0 --prompt-cache 0 --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --max-context 8192; --exp host_moe_plan=1,a3b_down_stream_min=65; batch c=4 --max-running 4 --spec 0 temperature=0 without --deterministic-parity",
   "guardrails": {
     "root_avail_min_bytes": 16465846272,

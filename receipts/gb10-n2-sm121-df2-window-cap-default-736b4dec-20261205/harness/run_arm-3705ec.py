@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #254 cold A(6278d542 default)->B(736b4dec new default)->A arm runner on DGX Spark #2 (sm_121a).
+"""Internal run cold A(6278d542 default)->B(736b4dec new default)->A arm runner on DGX Spark #2 (sm_121a).
 
 Each arm boots a fresh cold basalt serve.server wrapped in memguard.sh 2.5 GiB soft / 4s / 1.0 GiB hard,
 with IDENTICAL server flags (no df2_c4_cap override), and runs two speed_receipt.py sweeps:
@@ -26,10 +26,10 @@ import urllib.request
 from pathlib import Path
 
 HOME = Path.home()
-PYTHON = str(HOME / "qwen4-work/item19/venv/bin/python")
+PYTHON = str(HOME / "qwen4-work/run/venv/bin/python")
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SERVE_DIR = HOME / "qwen4-work/wt-item254-736b4dec"
+SERVE_DIR = HOME / "qwen4-work/wt-736b4dec"
 PROFILE = str(SERVE_DIR / "data/profiles/qwen4exp-40x256.prof")
 SPEED_RECEIPT = str(HOME / "qwen4/bench/speed_receipt.py")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
@@ -180,7 +180,7 @@ def main() -> int:
         "--card", "DGX Spark #2",
         "--drafter", "dflash2-nvfp4",
         "--temperature", "0.0",
-        "--nonce-seed", "item254",
+        "--nonce-seed", "run",
     ]
     sweeps = [
         (

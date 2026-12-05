@@ -56,7 +56,7 @@ BENCHMARK_PROFILES: dict[str, dict[str, Any]] = {
     "qualify": {"arms": 4, "contexts": "8192", "concurrency": "1,4,8", "workloads": "code,prose,conv,structured", "reps": 3, "max_tokens": 400, "calibrate_prompts": True},
 }
 
-# Owner directive (Item #267): prose + code + conv are the optimization targets. The primary
+# Owner directive (internal run): prose + code + conv are the optimization targets. The primary
 # decision metric is the UNWEIGHTED mean of their per-workload medians; prose and code carry hard
 # regression guards. structured is reported separately and never enters the primary metric.
 PRIMARY_WORKLOADS: tuple[str, ...] = ("prose", "code", "conv")

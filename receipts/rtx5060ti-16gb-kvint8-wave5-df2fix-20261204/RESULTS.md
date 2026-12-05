@@ -3,7 +3,7 @@
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
 > [!NOTE]
-> **Status: Verified — graduated off `experimental_hold`.** Branch [`fix/16gb-partial-residency-dflash2`](https://github.com/Maxrio9/basalt-lab/tree/fix/16gb-partial-residency-dflash2) (`6b8c080ce18bec4c1b0c9e0bc128169798a28b38` on top of Wave-5 `388803c7029530dace56d63151691be317c611c8`) fixes all three partial-residency blockers on 16 GB (`c=4 df2_max_t=16` verify-batch SIGSEGV, partial-residency greedy parity divergence vs plain, and solo A/A non-repeatability). All **116** cold `single-user-turn-v1` receipt launches (8K/32K `c=1` & `c=4`, 128K `c=1`) and all **18** same-residency parity gates (`384/384` solo, `512/512` batched) passed with zero crashes, zero KV preemptions, and `>= 1,093 MiB` free VRAM.
+> **Status: Verified — graduated off `experimental_hold`.** Branch `fix/16gb-partial-residency-dflash2` (`6b8c080ce18bec4c1b0c9e0bc128169798a28b38` on top of Wave-5 `388803c7029530dace56d63151691be317c611c8`) fixes all three partial-residency blockers on 16 GB (`c=4 df2_max_t=16` verify-batch SIGSEGV, partial-residency greedy parity divergence vs plain, and solo A/A non-repeatability). All **116** cold `single-user-turn-v1` receipt launches (8K/32K `c=1` & `c=4`, 128K `c=1`) and all **18** same-residency parity gates (`384/384` solo, `512/512` batched) passed with zero crashes, zero KV preemptions, and `>= 1,093 MiB` free VRAM.
 
 ## Root Cause & Fix (`expert_dispatch.cpp`)
 

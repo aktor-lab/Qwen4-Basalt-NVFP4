@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item #79 cold ABBA leg: df2_max_t=8 (A) vs df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8 (B), both df2_solo_policy=0, on 6fea459319.
+# Internal run cold ABBA leg: df2_max_t=8 (A) vs df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8 (B), both df2_solo_policy=0, on 6fea459319.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 source <WORK_DIR>/qwen4-basalt/env.sh
-WORKDIR=<WORK_DIR>/qwen4-basalt/item79-df2t40cap8
+WORKDIR=<WORK_DIR>/qwen4-basalt/df2t40cap8
 BRACKET=$1   # ctx8k | ctx32k
 LEG=$2       # B1_t8 | C1_t40cap8 | C2_t40cap8 | B2_t8
 ARM=$3       # t8 | t40cap8

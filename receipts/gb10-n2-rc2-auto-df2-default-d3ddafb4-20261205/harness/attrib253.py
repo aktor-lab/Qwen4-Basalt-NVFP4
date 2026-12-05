@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #253 attribution after the Tier-1 FAIL: run parent A (6278d542) legs A-spec0, A-df2nvfp4, A-default with the
+"""Internal run attribution after the Tier-1 FAIL: run parent A (6278d542) legs A-spec0, A-df2nvfp4, A-default with the
 same rows/flags, and compare them to each other and to the finished B legs. Diagnostic only (no ABBA follows).
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators."""
 import json, sys, time

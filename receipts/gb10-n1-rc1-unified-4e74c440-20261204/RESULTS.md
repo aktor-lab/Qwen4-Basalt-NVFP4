@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (Maxrio9 / @lasse_ai)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
 
-Queue item: Item #93, card `queue/basalt-sm121/000-release-qwen4-rc1-unified-sm121.json`, `DGX Spark #1`, worker `gb10-n1-gb10-rc1-unified-4e74c440`, lease_epoch 9, 2026-12-04.
+Queue item: Internal run, card `queue/basalt-sm121/000-release-qwen4-rc1-unified-sm121.json`, `DGX Spark #1`, worker `gb10-n1-gb10-rc1-unified-4e74c440`, lease_epoch 9, 2026-12-04.
 
 ## Verdict
 
@@ -30,7 +30,7 @@ Queue item: Item #93, card `queue/basalt-sm121/000-release-qwen4-rc1-unified-sm1
 2. Dropping `q80p_2048=1` gives the identical divergence. The exp flag is not the cause.
 3. The repo's own `tools/batch_identity.py` (normal batching, no `--deterministic-parity`, spec 0, 4 slots) reports `BATCH DIFFERS` for both binaries. Base `1a4c7f07` and RC produce **bit-identical batched outputs**, including prose at token 54 (13437 → 12838). Every "alone" run matches solo.
 
-On sm_121a, rows decoded together in one batched group are not bit-equal to solo decode. The RTX 5090 (sm_120, Item #91) and PRO 6000 (Item #94) lanes do show c=4 == c=1. The RC's new batched-parity gate therefore cannot pass on GB10 until the sm_121 batched decode path is made batch-invariant, or the gate's oracle is redefined as c=4 spec0, which passes here.
+On sm_121a, rows decoded together in one batched group are not bit-equal to solo decode. The RTX 5090 (sm_120, internal run) and PRO 6000 (internal run) lanes do show c=4 == c=1. The RC's new batched-parity gate therefore cannot pass on GB10 until the sm_121 batched decode path is made batch-invariant, or the gate's oracle is redefined as c=4 spec0, which passes here.
 
 **Breakthrough:** none. No Tier-2/3 speed numbers were taken, so this is not a `>=+5%` result and not a new GB10 champion. Home Chat and Release Bot should not announce anything for GB10.
 

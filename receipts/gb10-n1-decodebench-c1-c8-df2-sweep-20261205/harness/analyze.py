@@ -1,4 +1,4 @@
-"""Item #228 analysis: cold A->B->B->A for B = df2_c4_cap=16 vs A = default DF2 (df2_busy_slots=8) on CAS 8925618a.
+"""Internal run analysis: cold A->B->B->A for B = df2_c4_cap=16 vs A = default DF2 (df2_busy_slots=8) on CAS 8925618a.
 Metric: E2E aggregate tok/s (median over workloads of median_agg_tok_s) and per-stream decode. analyze.py <raw_dir> -> abba_summary.json"""
 import json, statistics as st, sys
 from pathlib import Path

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #265 ABBA summarizer: per-stream decode, E2E agg, ms/win (A=mean(A1,A2), B=mean(B1,B2)); never bimodal median_agg_decode_tok_s.
+"""Internal run ABBA summarizer: per-stream decode, E2E agg, ms/win (A=mean(A1,A2), B=mean(B1,B2)); never bimodal median_agg_decode_tok_s.
 Cells: 8K qualify DFlash2 c=1,4,8 (receipt.json, telemetry) and DecodeBench-matched short c=4 (receipt_short.json, telemetry_short)."""
 import json, statistics as st, sys
 from pathlib import Path
@@ -45,7 +45,7 @@ def cell(kind, c):
         sep_worse = (max(B) < min(A)) if k != "ms_win" else (min(B) > max(A))
         row[k] = {"base": round(a, 3), "cand": round(b, 3), "delta_pct": round(delta, 2), "sep_better": sep, "sep_worse": sep_worse,
                   "a_spread_pct": round(abs(A[0] - A[1]) / a * 100, 2)}
-    # Item #267 owner directive: gate on unweighted mean of free-form (prose, code) per-workload medians,
+    # Internal run owner directive: gate on unweighted mean of free-form (prose, code) per-workload medians,
     # with a 1% regression guard on prose and code; structured is informational only.
     pw = {}
     for wl in ("code", "prose", "structured"):

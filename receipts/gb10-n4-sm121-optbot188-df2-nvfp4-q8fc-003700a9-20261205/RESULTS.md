@@ -1,10 +1,10 @@
-# NVIDIA GB10 DGX Spark (`sm_121a`, 121 GiB): Q8_0 `fc`/`conv` Planes for NVFP4 DFlash2 Drafter (`--exp df2_nvfp4_q8_fc=1` vs `=0`, `003700a9`) — Item #212 (P1 Item #188)
+# NVIDIA GB10 DGX Spark (`sm_121a`, 121 GiB): Q8_0 `fc`/`conv` Planes for NVFP4 DFlash2 Drafter (`--exp df2_nvfp4_q8_fc=1` vs `=0`, `003700a9`) — internal run (P1 internal run)
 
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-05
 **Hardware:** NVIDIA GB10 DGX Spark (`121 GiB` unified LPDDR5x, `sm_121a`, 48 SMs, CUDA `13.0.88`)
 **Model & Drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`
-**Candidate:** `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-df2-nvfp4-q8fc-swiglu` @ `003700a9808bc6c4ab68de58b9018a15d87d3fd3` (parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`)
+**Candidate:** `private lab engine` branch `opt/qwen4-rc1-df2-nvfp4-q8fc-swiglu` @ `003700a9808bc6c4ab68de58b9018a15d87d3fd3` (parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`)
 **Binary SHA-256 (`sm_121a`):** `d4622716ea7c8e3082cd0168d1b77e1a5088c4ec6bec757e6f4b1918596c0fef` (identical binary for all A and B arms)
 
 ---
@@ -45,7 +45,7 @@
 ## 2. Cold 8K Calibrated ABBA Decode + Concurrency (`abba/abba_summary.json`)
 
 - **Protocol:** Cold bracketed `A1 (q8_fc=0) → B1 (q8_fc=1) → B2 (q8_fc=1) → A2 (q8_fc=0)`, fresh `serve.server` per arm on identical `003700a9` binary, zero competing CPU builds (unified LPDDR5x bandwidth rule), under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard; **`0` kills**).
-- **Sweep:** `bench/speed_receipt.py --profile iterate`, calibrated 8K prompts (`code`: `8,233` tok; `structured`: `8,244` tok), `c = 1, 4, 8`, `reps = 2`, `max_tokens = 200`, `temperature = 0.0`, deterministic `--nonce-seed item212-df2-8k-v1`, strictly decode+concurrency (prefill skipped). All **`24 / 24` cells** finished `valid = true`.
+- **Sweep:** `bench/speed_receipt.py --profile iterate`, calibrated 8K prompts (`code`: `8,233` tok; `structured`: `8,244` tok), `c = 1, 4, 8`, `reps = 2`, `max_tokens = 200`, `temperature = 0.0`, deterministic `--nonce-seed df2-8k-v1`, strictly decode+concurrency (prefill skipped). All **`24 / 24` cells** finished `valid = true`.
 - **GB10 Metric Rule:** Judged on per-stream decode (`median_stream_tok_s`) and E2E aggregate (`median_agg_tok_s`), never bimodal `median_agg_decode_tok_s`.
 
 ### Pooled Across Workloads (`code` + `structured`)
@@ -88,7 +88,7 @@
   - Moving `fc` (`[2048, 10240]`: `40.00 → 21.25 MiB`) and 10× `conv_a`/`conv_f` (`[512, 2048]`: `20.00 → 10.625 MiB`) from BF16 to Q8_0 saves `28.125 MiB` (`29.49 MB`) of weight reads per commit+draft cycle. On GB10's `~242–273 GB/s` unified LPDDR5x, this saves `~0.12–0.50 ms/win` (`~0.7%–2.0%` of a `26 ms` `c=1` window), which matches our cleanly separated step-rate gains (`c=1 +0.84%`, `code_c1 +2.05%` / `-0.505 ms/win`, `c=4 +1.20%`, `c=8 +1.14%`).
   - However, Q8_0 quantization of `fc`/`conv` slightly perturbs drafter hidden activations, causing a reproducible drop in mean draft length whenever drafting is active: on `code_c1` (`0.00%` A-spread, `0.00%` B-spread across both reps), `acc` drops `40.5% → 38.5%` (`-2.0 pp`) and `dl` drops `2.75 → 2.65` (`-3.64%`), outweighing the `+2.05%` step-rate gain for a net `-1.74%` per-stream regression (`109.53 → 107.63 tok/s`, separated down). Likewise at `c=4`, pooled `dl` drops `-1.39%` (`2.928 → 2.888`, separated down), outweighing `+1.20%` step rate for `-0.50%` E2E agg (separated down) and `-0.97%` per-stream decode.
   - Only at `c=8`—where `df2_busy_slots=8` throttles drafting so `dl = 1.000` identically on both arms—can the `fc` commit bandwidth savings translate directly into decode throughput (`+1.72%` per-stream decode, `29.58 → 30.09 tok/s`, separated up; E2E agg flat at `-0.05%`).
-- **Cross-architecture consistency:** Both RTX 5090 (`sm_120a`, `1,792 GB/s`, Item #202) and GB10 (`sm_121a`, `242–273 GB/s`, Item #212) independently reach the same verdict: **`CONDITIONAL` — keep `--exp df2_nvfp4_q8_fc=0` as default.**
+- **Cross-architecture consistency:** Both RTX 5090 (`sm_120a`, `1,792 GB/s`, internal run) and GB10 (`sm_121a`, `242–273 GB/s`, internal run) independently reach the same verdict: **`CONDITIONAL` — keep `--exp df2_nvfp4_q8_fc=0` as default.**
 
 ---
 

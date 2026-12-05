@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #187 on DGX Spark #1 GB10 sm_121a: A = d77c9e3c4a, B = stacked RC 817913cb (4cec02b5 cherry-picked onto d77c9e3c).
+# Internal run on DGX Spark #1 GB10 sm_121a: A = d77c9e3c4a, B = stacked RC 817913cb (4cec02b5 cherry-picked onto d77c9e3c).
 # 1) Parity-first: exact greedy token IDs at c=1,4,8,16,32 (256 tok/slot, 8192-token prompts), DFlash2 (--spec 8) and Plain (--spec 0);
 #    order A1,B1 (A/B check, fail fast) -> A2 (A/A) -> B2 (B/B, A2/B2). Fail fast on any mismatch.
 # 2) Cold A->B->B->A per mode: --profile qualify (c=1,4,8) + high-C c=16,32 on the same fresh server. Prefill not benchmarked.

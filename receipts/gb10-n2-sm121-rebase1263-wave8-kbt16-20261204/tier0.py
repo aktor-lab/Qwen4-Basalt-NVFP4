@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Item 19 Tier-0: ptxas -v per-kernel stats. Full-tree from the build logs, and the three modified CUDA TUs
+"""Internal run Tier-0: ptxas -v per-kernel stats. Full-tree from the build logs, and the three modified CUDA TUs
 recompiled one at a time (clean, uninterleaved output) for base and candidate."""
 import json, re, subprocess, sys, pathlib, shlex, os
 W = pathlib.Path.home() / "qwen4-work"
-OUT = W / "item19"
+OUT = W / "run"
 TAGS = {"base_40b56029": "base-40b56029", "cand_6bd4e414": "cand-6bd4e414"}
 TUS = ["src/prefill/fp4_dense.cu", "src/models/qwen4exp/kernels/hc_fused.cu", "src/models/qwen4exp/kernels/hc_fused_a3b.cu"]
 RE_F = re.compile(r"Function properties for (\S+)")
@@ -40,7 +40,7 @@ per_tu = {}
 for label, tag in TAGS.items():
     full = parse((OUT / f"build-{tag}.log").read_text(errors="replace"))
     res["full_tree"][label] = summarize(full)
-    bld = W / f"build-item19-{tag}"
+    bld = W / f"build-{tag}"
     cc = json.loads((bld / "compile_commands.json").read_text())
     per_tu[label] = {}
     for tu in TUS:
@@ -50,7 +50,7 @@ for label, tag in TAGS.items():
         for i, e in enumerate(ents):
             args = shlex.split(e["command"])
             if args[0].endswith("ccache"): args = args[1:]          # real compile, no cache
-            o = args.index("-o"); args[o + 1] = f"/tmp/item19-tier0-{label}-{i}.o"
+            o = args.index("-o"); args[o + 1] = f"/tmp/tier0-{label}-{i}.o"
             p = subprocess.run(args, cwd=e["directory"], capture_output=True, text=True)
             if p.returncode != 0: sys.exit(f"compile failed {label} {tu}: {p.stderr[-2000:]}")
             (OUT / f"ptxas-{tag}-{pathlib.Path(tu).stem}-{i}.log").write_text(p.stderr)

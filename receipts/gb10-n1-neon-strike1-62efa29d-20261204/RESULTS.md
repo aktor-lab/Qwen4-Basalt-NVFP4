@@ -1,4 +1,4 @@
-# Item #178 — Neon-High Strike #1 (62efa29d) cross-arch on GB10 DGX Spark #1 (sm_121a)
+# Internal run — Neon-High Strike #1 (62efa29d) cross-arch on GB10 DGX Spark #1 (sm_121a)
 
 **Verdict: PASS / KEEP-compatible on sm_121 (exact, no regression) — not a ≥+5% breakthrough on GB10.**
 
@@ -6,7 +6,7 @@ Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @n
 
 | | |
 |---|---|
-| Candidate (B) | `Maxrio9/basalt-lab` `neon/sm120-c1-decode-fusion` @ `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24`, sm_121a CAS `af003978a01a1fc3…` |
+| Candidate (B) | `private lab engine` `neon/sm120-c1-decode-fusion` @ `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24`, sm_121a CAS `af003978a01a1fc3…` |
 | Baseline (A) | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, sm_121a CAS `481a9b54e5c0b06d…` |
 | Hardware | NVIDIA GB10 DGX Spark (DGX Spark #1), 48 SM, 121 GiB unified, stock clocks |
 | Model | Qwen4-35B-A3B NVFP4 (.basalt), full residency `--expert-cache 10240` (40×256) |
@@ -62,7 +62,7 @@ The c=8 harness metric `agg_decode` has a two-peak spread across reps (~113 vs 1
 
 ## Interpretation
 
-- On sm_121 the fusions are exact and every cell is neutral or better. The gains are about half of what PRO 4500 Item #169 showed (DF2 c=1 +4.4% pooled / +5.6% HTTP, Plain c=1 +2.5%, c=8 +2.95%/+1.08%).
+- On sm_121 the fusions are exact and every cell is neutral or better. The gains are about half of what PRO 4500 internal run showed (DF2 c=1 +4.4% pooled / +5.6% HTTP, Plain c=1 +2.5%, c=8 +2.95%/+1.08%).
 - GB10 is LPDDR5X bandwidth-bound (~273 GB/s) with ~25 ms DF2 windows, so cutting ~160 launches per window (~0.4 ms) is a ~1.6% window saving. On the PRO 4500 the windows are shorter and launch overhead is a larger fraction. Pillar 3 (k_mid T=5..8, ≥160 SM) is inactive on the 48-SM GB10, as expected.
 - DF2 c=1 tok/s is flat because A2 drew a higher accept length (2.69 vs 2.56/2.57 tok/window). Time per window, which does not depend on acceptance, improves 1.6%.
 - nsys traced graphs at graph level, so its kernel counts (3,754 in both A and B for the c=1 128-token profile) cannot show the in-graph launch reduction. Total GPU kernel time went 1.958 s → 1.934 s (−1.2%) (`raw/prof/*_cuda_gpu_kern_sum.csv`).

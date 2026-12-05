@@ -1,10 +1,10 @@
-# Item #182 — GB10 `sm_121a` Evaluation: RC1 Main `9c51e137` Cherry-Picks (`bc37bcf3` vs `4e74c440`)
+# Internal run — GB10 `sm_121a` Evaluation: RC1 Main `9c51e137` Cherry-Picks (`bc37bcf3` vs `4e74c440`)
 
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-04 / 2026-12-05
 **Host / GPU:** NVIDIA GB10 DGX Spark (`121 GiB` unified LPDDR5x, `sm_121a`, 48 SMs, CUDA `13.0.88`)
 **Model:** `Qwen4-35B-A3B-NVFP4.basalt` (`45.36 GB`) + `RadixArk--Qwen4-35B-A3B-Dflash2`
-**Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-rc1-main-9c51e137-fixes` @ `bc37bcf38ce8a475da4291585d6e05addabc9920`
+**Candidate:** `private lab engine` branch `rebase/qwen4-rc1-main-9c51e137-fixes` @ `bc37bcf38ce8a475da4291585d6e05addabc9920`
 **Parent / Control:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`
 **Candidate CAS SHA-256 (`sm_121a`):** `aa2b3f4757bd98f5b938900cb3fb982568933753cf6c71fe2d9fecf9222fd325`
 **Baseline CAS SHA-256 (`sm_121a`):** `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a`
@@ -13,8 +13,8 @@
 
 - **Not a breakthrough and not ready to stack onto the GB10 speed champion as a single branch.**
 - `#849` (`bc37bcf3`) genuinely fixes the GDN `mid_chain` vs `dense_tc` output-projection reduction-order mismatch on 48-SM GB10 (`conv together` 4/4 rotations fixed; `batch_identity.py` `c=4,8` improved from `12/24 -> 15/24` in `spec 0` and `6/24 -> 12/24` in `DFlash2`, with all 7 non-slot-0 `conv`/`struct` `together` streams now bit-exact to 1-slot `spec 0` ref).
-- **However, Item #93 is NOT closed and `fast_gate.py --quality-mode exact --parity-first` FAILS** because two independent divergences remain:
-  1. **RC1 `4e74c440` slot-0 `solo_leave()` stale `ple_prev[0..1]` leak** (Item #176 `54714cdb` / `optbot189`, absent from `bc37bcf3`): fails all `3/3` `alone in slot 0` runs (while `9/9` `alone in slots 1–3` are bit-exact!) and slot-0 `together` streams (`c4:together:0`, `c8:together:0`).
+- **However, internal run is NOT closed and `fast_gate.py --quality-mode exact --parity-first` FAILS** because two independent divergences remain:
+  1. **RC1 `4e74c440` slot-0 `solo_leave()` stale `ple_prev[0..1]` leak** (internal run `54714cdb` / `optbot189`, absent from `bc37bcf3`): fails all `3/3` `alone in slot 0` runs (while `9/9` `alone in slots 1–3` are bit-exact!) and slot-0 `together` streams (`c4:together:0`, `c8:together:0`).
   2. **Remaining multi-slot `prose` token-0 divergence:** `prose together` still diverges at token 0 (`[2, 561, ...]` vs `[332, 760, ...]`) across all 4 rotations in `--slots` and at `c=4, 8` (`c4:together:2`, `c8:together:2,5`) in `spec 0`, `DFlash2`, and stock flags (no `--exp`), proving a second solo (`n=1`) vs multi-slot (`n>=2`) 1-ULP difference on GB10 beyond `mid_chain` out-proj.
 - **Measured GB10 speed cost of `#849`:** Splitting `ma.out = false` out of persistent `mid_chain` into a separate non-PDL `dense_tc` launch across all 30 GDN layers on 48-SM GB10 regresses **Plain `c=1` decode by `-2.89%`** (`68.50 -> 66.52 tok/s`, `+0.434 ms/tok`, `+14.5 us/GDN layer`, brackets cleanly separated) and **DFlash2 `c=1` decode by `-1.93%`** (`138.58 -> 135.90 tok/s`, E2E `-1.33%`), while `c=4` and `c=8` E2E remain neutral (`-0.47%..+0.21%`).
 - **Actionable split:** Cherry-pick `#1333` (`a7652f32`, 2D strided `QsaKvGroup` copy — `prompt_split_state_test` PASS) and `#1328` (`862f7bb8`, steady low-RAM admission fix) cleanly with zero decode cost. Hold `#849` until combined with the slot-0 `ple_prev` fix (`54714cdb` / `optbot189`), a fix for the remaining `prose@0` multi-slot 1-ULP diff, and `mid_chain_out_exact` parameterized by `(ZV, N)` (or opt-in behind `--deterministic-parity` on 48-SM GB10).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item #260: exact greedy parity of --ple-io ram (B_rc2_ram), --ple-io ram + df2_busy_slots=16 (C_rc2_ram_busy16)
+"""Internal run: exact greedy parity of --ple-io ram (B_rc2_ram), --ple-io ram + df2_busy_slots=16 (C_rc2_ram_busy16)
 and --ple-io ram + df2_max_t=40,df2_busy_slots=16 (D_rc2_ram_t40_busy16, DF2 only) vs --ple-io direct (A_rc2_direct)
-on the untouched Unified RC2 6278d542 binary (CAS a47d58bb), RTX PRO 6000 (sm_120). Derived from the Item #250 harness.
+on the untouched Unified RC2 6278d542 binary (CAS a47d58bb), RTX PRO 6000 (sm_120). Derived from the internal run harness.
 B vs A is gated on tokens + draft counts; C/D vs A tokens are gated, draft counts informational (busy_slots=16 turns
 DF2 drafting off at >=16 running slots; df2_max_t changes the batched DF2 window budget).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item260-rc2-ple-ram-busy16-6278d542")
+ROOT = Path("/scratch/work/rc2-ple-ram-busy16-6278d542")
 OUT = ROOT / "parity"
 BIN = "/scratch/cas/a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f/basalt"
 BIN_SHA = "a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f"
@@ -71,7 +71,7 @@ def make_8k_prompt(tag: str, slot: int, wl: str) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item260-parity:{tag}:{wl}:{slot}"
+    nonce = f"parity:{tag}:{wl}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)

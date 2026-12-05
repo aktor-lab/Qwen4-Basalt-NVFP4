@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Item #259 cold A(RC2 6278d542)->B(RC3 5ca68ce9 + df2_nvfp4_head_screen=1)->A, 8K iterate c=1,4,8,16,32,64.
+# Internal run cold A(RC2 6278d542)->B(RC3 5ca68ce9 + df2_nvfp4_head_screen=1)->A, 8K iterate c=1,4,8,16,32,64.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
-OUT="$HOME/qwen4-work/item259"
+OUT="$HOME/qwen4-work/run"
 CAS="$HOME/qwen4-cas"
 PARENT_BIN="$CAS/f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368/basalt"
 CAND_BIN="$CAS/4cb5553f5e448d67bdc214e92fed6e5d2d6bc9096959cd7051645010126bc955/basalt"
-A_SRC="$HOME/qwen4-work/wt-item251-6278d542"
-B_SRC="$HOME/qwen4-work/wt-item239-rc3-5ca68ce9"
+A_SRC="$HOME/qwen4-work/wt-6278d542"
+B_SRC="$HOME/qwen4-work/wt-rc3-5ca68ce9"
 EXP_A="a3b_down_stream_min=65,q80p_2048=1"
 EXP_B="a3b_down_stream_min=65,q80p_2048=1,df2_nvfp4_head_screen=1"
 test -x "$PARENT_BIN"; test -x "$CAND_BIN"
@@ -36,4 +36,4 @@ python3 "$HOME/qwen4/tools/fast_gate.py" \
   --parent-binary "$PARENT_BIN" --candidate-binary "$CAND_BIN" --cas-root "$CAS" \
   --out "$OUT/fast_gate_tier2.json"
 echo "fast_gate tier2 rc=$?"
-echo "ITEM259_ABA_T2_COMPLETE"
+echo "ABA_T2_COMPLETE"

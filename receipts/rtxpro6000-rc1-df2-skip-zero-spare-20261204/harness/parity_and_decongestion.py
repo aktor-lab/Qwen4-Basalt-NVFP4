@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #130 (optbot114): 8K exact greedy parity (c=1,4,8,16,32,64) and c=64->c=1 decongestion + BSTOP + slot reuse.
+"""Internal run (optbot114): 8K exact greedy parity (c=1,4,8,16,32,64) and c=64->c=1 decongestion + BSTOP + slot reuse.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import hashlib
@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item130-optbot114-df2-skip-zero-spare")
+ROOT = Path("/scratch/work/optbot114-df2-skip-zero-spare")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -54,7 +54,7 @@ def make_8k_prompt(tag: str, slot: int) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item130-parity:{tag}:{slot}"
+    nonce = f"parity:{tag}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)

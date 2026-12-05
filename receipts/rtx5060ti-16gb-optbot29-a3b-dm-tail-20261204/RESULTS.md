@@ -9,28 +9,28 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 > - **Solo passes.** At 128 expert slots with `--deterministic-parity` and real CPU-tier misses, 2304 of 2304 IDs match (6 comparisons × 384). The device planner (`host_moe_plan=0`) and the host planner (`host_moe_plan=1`) give the same IDs at `--spec 0`, with MTP `--spec 8`, and with DFlash2 `df2_max_t=16`.
 > - **Batch (`c=4`) fails.** Two launches of host-planned `--spec 0` agree on only 392 of 512 IDs. The six batch gates total 2167 of 3072.
 >
-> This is the same batched partial-residency nondeterminism that rejected `19f107de` (Item #36, 354/512 at 128 slots). The device-planned tail did not cause it: DFlash2 gives the same 512 of 512 IDs under the host and the device planner.
+> This is the same batched partial-residency nondeterminism that rejected `19f107de` (internal run, 354/512 at 128 slots). The device-planned tail did not cause it: DFlash2 gives the same 512 of 512 IDs under the host and the device planner.
 
-Queue card: `queue/basalt-sm120/001-optbot29-a3b-dm-tail.json` (Item #46, `lease_epoch=3`). Follows Item #36, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
+Queue card: `queue/basalt-sm120/001-optbot29-a3b-dm-tail.json` (internal run, `lease_epoch=3`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-16gb-fix-20261204/` (archive `basalt-5060ti-16gb-rebase-1263-16gb-fix-19f107de-reject`), whose rule made the batch test mandatory.
 
 ## Binaries and settings
 
 | Role | Revision | sha256 |
 |---|---|---|
-| Candidate `basalt` | `Maxrio9/basalt-lab` `rebase/qwen4-1263-a3b-1284-1290-1293-dm-tail` `e5a59abf41122a5f2e0b39e573872def449dec1e` (= `40b560297b` + `8897c629` port of #1284/#1290 + #1293 device-planned tail + #1288, `22c4c1d2`, `e5a59abf`) | `0f716fe2…0a87` |
+| Candidate `basalt` | `private lab engine` `rebase/qwen4-1263-a3b-1284-1290-1293-dm-tail` `e5a59abf41122a5f2e0b39e573872def449dec1e` (= `40b560297b` + `8897c629` port of #1284/#1290 + #1293 device-planned tail + #1288, `22c4c1d2`, `e5a59abf`) | `0f716fe2…0a87` |
 | Test `dec_moe_parity` | same commit | `7cd52b4e…e6dc8` |
 | Expert profile | `data/profiles/qwen4exp-40x256.prof` at `e5a59abf` (81,940 B) | `ac2ea854…a40b` |
 
 The binaries were pre-staged in RTX 5060 Ti box's CAS cache and bind-mounted read-only. Nothing was built on `CPU host` or `RTX 5060 Ti box`.
 
-- **Pack:** `Qwen4-35B-A3B-NVFP4.basalt`, the same as Items #12 and #36.
+- **Pack:** `Qwen4-35B-A3B-NVFP4.basalt`, the same as internal runs.
 - **Drafters:** MTP (`--drafter mtp`) and the local NVFP4 DFlash2 (`--dflash2 …/basalt-16gb-dflash2/dflash2`).
 - **Common flags:** `--expert-cache 128 --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --kv-resident 0 --ple-io direct --suffix-draft 0 --prompt-cache 0 --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0`.
 - **Planner arms:** the host arm uses `--exp host_moe_plan=1,a3b_down_stream_min=65` and the device arm `host_moe_plan=0,a3b_down_stream_min=65`. The DFlash2 arms add `df2_max_t=16,df2_solo_policy=0`.
 - **Isolation:** each container gets only `nvidia.com/gpu=0` with `CUDA_VISIBLE_DEVICES=0`, and asserts that `/dev/nvidia1` is absent.
 - **Power limit:** 180 W.
 
-**The profile differs from Items #12 and #36.** Those runs used `profile.bin` (`2a49b086…`, 40,980 B, the recipe repo's `configs/qwen4exp-40x256.prof`). This run used the card's `data/profiles/qwen4exp-40x256.prof` from the engine tree, the 16 GB-learned profile added in `c1f0fa1d`.
+**The profile differs from internal runs.** Those runs used `profile.bin` (`2a49b086…`, 40,980 B, the recipe repo's `configs/qwen4exp-40x256.prof`). This run used the card's `data/profiles/qwen4exp-40x256.prof` from the engine tree, the 16 GB-learned profile added in `c1f0fa1d`.
 
 **`--deterministic-parity` forces `o.batch = 0`** (`cli/options.cpp`), which serves one GEN at a time. So the solo arms use it, but the `c=4` arms run the real batched path (`--max-running 4`) without it. That batched path is the one the archive rule requires us to gate.
 
@@ -73,7 +73,7 @@ Pairwise among the batch launches (from `output-ids.jsonl.gz`):
 - **Host MTP is the outlier.** It also diverges in prose (token 61) and code (token 80).
 - **Struct never diverges.**
 
-The divergence is mid-stream drift that changes from launch to launch, mostly in the conv stream. It is not tied to the planner. In Item #36 the champion (`6b8c080c`) scored 512/512 on the same kind of checks, so the batched CPU-miss path on the #1263 base is still a regression against it.
+The divergence is mid-stream drift that changes from launch to launch, mostly in the conv stream. It is not tied to the planner. In internal run the champion (`6b8c080c`) scored 512/512 on the same kind of checks, so the batched CPU-miss path on the #1263 base is still a regression against it.
 
 ### CPU-tier misses (required: they really happen)
 

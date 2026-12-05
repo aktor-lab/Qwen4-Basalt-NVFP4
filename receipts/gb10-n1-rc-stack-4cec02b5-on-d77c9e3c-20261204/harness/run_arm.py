@@ -1,6 +1,6 @@
-"""Item #187 one cold ABBA arm on DGX Spark #1: fresh basalt serve.server, then two speed_receipt.py sweeps on the same server:
+"""Internal run one cold ABBA arm on DGX Spark #1: fresh basalt serve.server, then two speed_receipt.py sweeps on the same server:
   (1) --profile qualify (8K calibrated, c=1,4,8, code/prose/structured, 3 reps, 400 tok)
-  (2) high-C cell c=16,32 (8K calibrated, code/structured, 2 reps, 200 tok; Item #153 settings). Prefill not benchmarked."""
+  (2) high-C cell c=16,32 (8K calibrated, code/structured, 2 reps, 200 tok; internal run settings). Prefill not benchmarked."""
 import argparse, json, os, pathlib, re, shutil, signal, subprocess, sys, threading, time, urllib.request
 H = pathlib.Path(__file__).resolve().parent
 R = H.parent
@@ -62,7 +62,7 @@ def main():
     rc = 97
     common = [PYTHON, SPEED_RECEIPT, "--base-url", f"http://127.0.0.1:{a.port}/v1", "--model", "qwen4",
               "--engine", a.engine_label, "--quant", "nvfp4", "--card", "DGX Spark #1", "--drafter", a.drafter_label,
-              "--temperature", "0.0", "--calibrate-prompts", "--cal-cache", str(R / "cal-cache.json"), "--nonce-seed", "item187-abba"]
+              "--temperature", "0.0", "--calibrate-prompts", "--cal-cache", str(R / "cal-cache.json"), "--nonce-seed", "abba"]
     try:
         wait_ready(a.port, proc)
         rc1 = subprocess.run(common + ["--profile", "qualify", "--out", str(out / "receipt_qualify.json")],

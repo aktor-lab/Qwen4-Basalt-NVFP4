@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #229 (DGX Spark #2, sm_121a): Exact greedy token-ID parity for 87f04e88 vs parent 20031013 (and RC1 4e74c440).
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for 87f04e88 vs parent 20031013 (and RC1 4e74c440).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item229-87f04e88"
+SRC = HOME / "qwen4-work/wt-87f04e88"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 
@@ -397,7 +397,7 @@ def main() -> int:
         and checks["c8_cand_spec8_vs_spec0"]["exact"]
     )
     summary = {
-        "schema": "item229-parity/1",
+        "schema": "parity/1",
         "overall_pass": overall_pass,
         "total_tokens_checked": len(cand_s0_ids) + len(cand_s8_ids),
         "checks": checks,

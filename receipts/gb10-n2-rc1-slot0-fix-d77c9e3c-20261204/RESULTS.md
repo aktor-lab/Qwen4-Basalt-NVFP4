@@ -6,7 +6,7 @@
 
 ## Summary
 
-- **Branch / commit:** `Maxrio9/basalt-lab` `fix/qwen4-rc1-slot0-admission-parity` (`d77c9e3c4ada6f3f6efa464d5132da921ee582e6`) vs RC1 baseline `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`.
+- **Branch / commit:** `private lab engine` `fix/qwen4-rc1-slot0-admission-parity` (`d77c9e3c4ada6f3f6efa464d5132da921ee582e6`) vs RC1 baseline `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`.
 - **Diff audit (host-only C++):** 7 files changed (+89 / -10 lines), **0 `.cu` files touched** (`CMakeLists.txt`, `src/models/qwen4exp/serve/qfn_engine.hpp`, `qfn_session.cpp`, `qfn_slot_reset.hpp`, `qfn_slots.cpp`, `qfn_solo.cpp`, `tests/models/qwen4exp/slot_reset_test.cpp`). `QfnEngine::zero_slot` now unconditionally drains `commit_settle + ver.wait_commit + mtp.idle` before `clear_slot` and refreshes `solo_bound_`'s PLE token window.
 - **Tier-0 ptxas & CAS (`sm_121a`):**
   - Baseline `4e74c440` binary SHA-256: `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d` (pre-staged `sm_121a` CAS reused without rebuild).
@@ -40,7 +40,7 @@ Combined exact token stream per mode = `c=1` 5-prompt sequence with zero-slot re
 
 ## 2. Decode + Concurrency ABBA (`speed_receipt.py --profile iterate`, Skip Prefill)
 
-Cold bracketed ABBA (`A1 = 4e74c440`, `B1 = d77c9e3c`, `B2 = d77c9e3c`, `A2 = 4e74c440`), fresh server process per arm under `memguard.sh`, calibrated 8K prompts (`8,199` code / `8,210` structured, deterministic `--nonce-seed item154-sm121`, `--cal-cache`), `c=1,8`, 2 reps, 200 output tokens, DFlash2 (`--spec 8 --dflash2`, `df2_max_t=40`), `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240`. Long prefill sweeps skipped per task directive.
+Cold bracketed ABBA (`A1 = 4e74c440`, `B1 = d77c9e3c`, `B2 = d77c9e3c`, `A2 = 4e74c440`), fresh server process per arm under `memguard.sh`, calibrated 8K prompts (`8,199` code / `8,210` structured, deterministic `--nonce-seed sm121`, `--cal-cache`), `c=1,8`, 2 reps, 200 output tokens, DFlash2 (`--spec 8 --dflash2`, `df2_max_t=40`), `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240`. Long prefill sweeps skipped per task directive.
 
 ### Headline ABBA Comparison (`base = mean(A1, A2)`, `cand = mean(B1, B2)`)
 
@@ -52,7 +52,7 @@ Cold bracketed ABBA (`A1 = 4e74c440`, `B1 = d77c9e3c`, `B2 = d77c9e3c`, `A2 = 4e
 | `c=8` Per-Stream Decode (tok/s) | **30.30** (30.29 / 30.30) | **30.51** (30.47 / 30.56) | **+0.71%** |
 | `c=8` Aggregate Decode Span (tok/s)* | 84.50 (79.18 / 89.83) | 100.15 (96.19 / 104.11) | +18.51%* |
 
-*\*At `c=8`, `median_agg_decode_tok_s` is sensitive to staggered 8K prefill overlap in `speed_receipt.py` (as documented in GB10 Item #107). Wall-clock `c=8` Aggregate E2E (`+0.49%`) and Per-Stream Decode (`+0.71%`) are the stable concurrency metrics and confirm strict performance neutrality with zero steady-state decode overhead.*
+*\*At `c=8`, `median_agg_decode_tok_s` is sensitive to staggered 8K prefill overlap in `speed_receipt.py` (as documented in GB10 internal run). Wall-clock `c=8` Aggregate E2E (`+0.49%`) and Per-Stream Decode (`+0.71%`) are the stable concurrency metrics and confirm strict performance neutrality with zero steady-state decode overhead.*
 
 ### Per-Arm Cell Breakdown & Memory Telemetry
 

@@ -1,4 +1,4 @@
-"""Item #36 attribution of the --spec 0 change: cand 19f107de vs upstream af7153c7 + #1290 port (b1290) and vs port-only e79eee78 (port).
+"""Internal run attribution of the --spec 0 change: cand 19f107de vs upstream af7153c7 + #1290 port (b1290) and vs port-only e79eee78 (port).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json

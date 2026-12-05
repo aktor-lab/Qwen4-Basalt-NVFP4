@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #276 aggregation: per-workload (prose, code, conv) c=1 stream and c=8 aggregate decode tok/s, dl, verify ms
+"""Internal run aggregation: per-workload (prose, code, conv) c=1 stream and c=8 aggregate decode tok/s, dl, verify ms
 for RC2 d3ddafb4 draft-width arms. A = df2_s8 (mean of A1, A2 brackets).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import json, sys
@@ -55,7 +55,7 @@ for wl in WL:
                 if m != ref and v is not None and v < rv * 0.99:
                     flags.append({"mode": m, "workload": wl, "c": int(c), "vs": ref, "delta_pct": round(100 * (v / rv - 1), 2)})
 a_brackets = {f"{wl}_c{c}": arms.get("df2_s8", {}).get(f"{wl}_c{c}", {}).get("brackets") for wl in WL for c in ("1", "8")}
-summary = {"schema": "item276-draft-width-sweep/1", "arms": arms, "best_by_cell": best,
+summary = {"schema": "draft-width-sweep/1", "arms": arms, "best_by_cell": best,
            "regression_flags_vs_A_or_MTP_gt1pct": flags, "A_bracket_values": a_brackets}
 (W / "sweep_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 lines = ["| arm | " + " | ".join(f"{wl} c1 tok/s | {wl} c8 agg | {wl} dl | {wl} verify ms" for wl in WL) + " |",

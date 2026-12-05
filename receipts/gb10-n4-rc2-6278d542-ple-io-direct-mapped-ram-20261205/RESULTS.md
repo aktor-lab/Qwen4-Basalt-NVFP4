@@ -1,4 +1,4 @@
-# Item #288: GB10 `--ple-io` direct (pread) vs mapped vs ram on RC2 6278d542 (DGX Spark #4, sm_121a)
+# Internal run: GB10 `--ple-io` direct (pread) vs mapped vs ram on RC2 6278d542 (DGX Spark #4, sm_121a)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -7,7 +7,7 @@ REJECT `direct` (pread) as the >=96 GiB default: it is 2–4% slower on decode, 
 as the low-memory fallback, because it frees about 19.5 GiB of MemAvailable.
 
 ## Setup
-- One binary, no code changes, no compiles: Unified RC2 `Maxrio9/basalt-lab@6278d542`, CAS `717907b3b6c5…f54` (pre-built sm_121a on DGX Spark #4).
+- One binary, no code changes, no compiles: Unified RC2 `private lab engine @ 6278d542`, CAS `717907b3b6c5…f54` (pre-built sm_121a on DGX Spark #4).
   The serve layer is a detached git worktree at 6278d542. Nothing was built.
 - Arms differ ONLY in `--ple-io`: **A = direct** (pread, 4 KiB SSD reads; the RC2 binary names this mode `direct`), **B = mapped** (Q8_0 table in
   zero-copy mapped host memory, gathered by the GPU), **C = ram** (mmap with the whole table locked in RAM). 6278d542 supports `ram`.

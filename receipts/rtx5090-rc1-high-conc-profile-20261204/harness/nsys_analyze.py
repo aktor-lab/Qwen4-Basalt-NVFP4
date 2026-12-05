@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #98: summarize an nsys sqlite export -> JSON (+ top-kernel CSV): top-15 kernels, 6 buckets, GPU busy/gap, API/sync/graph stats."""
+Internal run: summarize an nsys sqlite export -> JSON (+ top-kernel CSV): top-15 kernels, 6 buckets, GPU busy/gap, API/sync/graph stats."""
 import json, re, sqlite3, sys, collections, csv
 db, out = sys.argv[1], sys.argv[2]
 con = sqlite3.connect(db)

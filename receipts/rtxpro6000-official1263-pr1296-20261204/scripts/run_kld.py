@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #42 Step 2: Full-vocab teacher-forced KLD, top-1, and PPL sanity on official #1263 pack.
+"""Internal run Step 2: Full-vocab teacher-forced KLD, top-1, and PPL sanity on official #1263 pack.
 Evaluates:
   1) official #1263 pack (cafda9ea, --kv fp16) — reference stream, NLL/PPL, finiteness, greedy=TF argmax
   2) official #1263 pack (cafda9ea, --kv int8) vs official fp16 — KV int8 KLD/top-1/PPL ratio
@@ -14,7 +14,7 @@ MODEL_OFFICIAL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVF
 MODEL_PRE1263 = "/scratch/models/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = "/scratch/work/basalt-1263-pr1296/repo/data/profiles/qwen4exp-40x256.prof"
 FIX = pathlib.Path("/scratch/work/lane1-pro6000/fixtures")
-OUT = pathlib.Path("/scratch/work/item42-official1263-pack/kld")
+OUT = pathlib.Path("/scratch/work/official1263-pack/kld")
 OUT.mkdir(parents=True, exist_ok=True)
 
 NGEN = 256

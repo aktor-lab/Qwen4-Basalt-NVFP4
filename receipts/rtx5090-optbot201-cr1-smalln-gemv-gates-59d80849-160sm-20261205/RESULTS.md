@@ -1,8 +1,8 @@
-# RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, Item #292 / Optbot Item #201)
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, internal run / Optbot internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Follow-up to Item #247 (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Queue card: `basalt-sm120/optbot201-cr1-smalln-gemv-gates-160sm-screen`, `tier_class: exact`, lease epoch 52.
+Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Queue card: `basalt-sm120/optbot201-cr1-smalln-gemv-gates-160sm-screen`, `tier_class: exact`, lease epoch 52.
 
 ## Verdicts
 
@@ -61,7 +61,7 @@ Follow-up to Item #247 (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K ha
 
 ## Per-lever ABBA — single binary, cold `A→B1→B2→B12→B12→B2→B1→A` per mode
 
-- **Bench:** `speed_receipt.py --profile iterate`, 8K `--calibrate-prompts` (cal cache from Item #282; `conv` was probed and cached on the first leg, drift ≤1 %, all cells valid), 200 greedy tokens, 2 reps, c=1/4/8, workloads prose, conv, code, structured. Decode and concurrency only (prefill skipped). Fresh server per leg.
+- **Bench:** `speed_receipt.py --profile iterate`, 8K `--calibrate-prompts` (cal cache from internal run; `conv` was probed and cached on the first leg, drift ≤1 %, all cells valid), 200 greedy tokens, 2 reps, c=1/4/8, workloads prose, conv, code, structured. Decode and concurrency only (prefill skipped). Fresh server per leg.
 - **Server:** `--answer-room 0 --prompt-cache 0 --max-running 8`.
 - **Validity:** all 16 legs valid. Every leg had all experts resident (10,240 / 10,240, 0 CPU experts, 0 BWAIT). Spec0 leg 2_B1's engine log was not captured, and its `serve` log shows "every expert is resident".
 - **Board:** 448–450 W active median (power limit reads 450 W, default 600 W, not modified), 2,696–2,730 MHz, max 67 °C on every leg. Peak VRAM 22.8 GiB (spec8) and 21.6 GiB (spec0), with no change between arms.
@@ -129,39 +129,39 @@ Follow-up to Item #247 (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K ha
 
 ## Sanity checks
 
-- A-arm absolute numbers match Item #263 / #282 on the same card. Spec8 c=1 is 584–682 tok/s per stream (#263: 652–656 on code + structured with RC2 and `df2_solo_policy=0`). Spec8 c=8 E2E is 320–322 (#263: 319–321).
+- A-arm absolute numbers match internal run / #282 on the same card. Spec8 c=1 is 584–682 tok/s per stream (#263: 652–656 on code + structured with RC2 and `df2_solo_policy=0`). Spec8 c=8 E2E is 320–322 (#263: 319–321).
 - Run-to-run A drift at c=1 is 0.03–0.44 % in every cell. So the −1.2 to −1.5 % B1 deltas at c=1 are 3–40× the A-spread and appear in both modes. They are consistent with the +18 % Q6_K kernel time from nsys.
 - Parity timings are plausible for the 5090: solo 8K + 128 tokens ≈ 0.80 s, w4 2.57 s, w8 4.5 s.
 
 ## Setup
 
-- **Candidate:** `Maxrio9/basalt-lab` `opt/qwen4-cr1-smalln-gemv-gates` @ `59d808499a9445b494770f6e61606cb74bc1219e`. **Parent:** `e9cbba9f6632c4bcf2d9cfea40014f59b9d77333`.
-- **Why the binaries were rebuilt:** CAS `142cb9a6` (Item #247: host CUDA 13.4 / GCC 15 on Arch) needs `GLIBC_2.43` and does not load on RTX 5090 box (Debian 13, glibc 2.41). Both arms were rebuilt with the same toolchain:
+- **Candidate:** `private lab engine` `opt/qwen4-cr1-smalln-gemv-gates` @ `59d808499a9445b494770f6e61606cb74bc1219e`. **Parent:** `e9cbba9f6632c4bcf2d9cfea40014f59b9d77333`.
+- **Why the binaries were rebuilt:** CAS `142cb9a6` (internal run: host CUDA 13.4 / GCC 15 on Arch) needs `GLIBC_2.43` and does not load on RTX 5090 box (Debian 13, glibc 2.41). Both arms were rebuilt with the same toolchain:
   - Builder: RTX PRO 4500 box CCD1, `docker run --cpuset-cpus=6-11,18-23`, `nvidia/cuda:13.0.2-devel-ubuntu24.04` (CUDA 13.0.88, GCC 13.3, glibc 2.39; binaries need ≤ `GLIBC_2.38`).
   - Method: `tools/basalt_build.sh` (`-Xptxas=-v`, `-j6`, `--force`, never `--allow-zero-kernels`), then `compile_stage.py stage`.
   - Script: `harness/docker_build-b8fadc.sh`. Build trees were on `/tmp` tmpfs, because the shared data disk on RTX PRO 4500 box is 100 % full (303 MB free). They were removed after staging.
   - Zero builds on CPU host or RTX 5090 box. Zero source or kernel edits.
 - **CAS:** parent `fe1b6830038ecd9cc06067820ab13f9ae1abc4370ad919b4a55a6d862bcc3db6`, candidate `a86a1481da64155f1be987bb71d20a36832fcf9c18210f9103ccf449f2173f09`. `gpu_run.py` and `fast_gate.py` toolchain check: `match`.
 - **Tier 0** (`tier0/tier0_delta.json`):
-  - The absolute `check-ptxas` gate fails for both arms on the same 762 pre-existing violations (37,008 B spill stores, 20,456 B stack). So `tier0_passed: false` in both manifests, the same situation as Items #247 and #263.
+  - The absolute `check-ptxas` gate fails for both arms on the same 762 pre-existing violations (37,008 B spill stores, 20,456 B stack). So `tier0_passed: false` in both manifests, the same situation as internal runs.
   - **Delta Tier-0: PASS.** 4,021 / 4,021 parent kernels are identical in regs, SMEM, stack and spills after normalizing anonymous-namespace hashes. 0 new violations.
   - The 4 new kernels have 0 stack and 0 spills: `gates_wide_kernel<8>` 80 regs, `dense_tc_one_kernel<14,16>` 73, `dense_tc_one_splitk_kernel` 82, `dense_tc_one_splitk_reduce_kernel` 28.
   - `ctest -R qwen4exp_cr1_smalln_gates_test`: PASS.
 - **Engine:**
-  - Base exp, identical to Item #247: `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`, plus the lever pair.
+  - Base exp, identical to internal run: `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`, plus the lever pair.
   - Flags: `--kv int8 --ple-io direct --resident-experts --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 --prefill-cpu-share 0 --checkpoint-pool-mib 0 --prompt-cache 0`.
   - Parity adds `--deterministic-parity --eos-ids 2147483647`.
   - DF2: `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`.
   - `serve/` and `tools/` come from the candidate tree (`git archive 59d80849`).
 - **Runner:** `tools/gpu_run.py run --gpu RTX 5090 box --lease-epoch 52 --profile iterate`, three jobs:
-  - `item292-cr1-160sm`: Tier 1 passed, then the ABBA's first server failed. My first `serve/` export missed `tools/model_file.py`. It was fixed and no measurement was affected.
-  - `item292-cr1-160sm-r2`: parity rows reused, full ABBA. The analysis then stopped on the empty-engine-log residency parse; that was fixed and a server-log fallback added.
-  - `item292-cr1-160sm-r3-nsys`: analysis, Tier 2, nsys. After that, the nsys regexes were fixed to match nsys's `(int)` template demangling, and the summary was regenerated from the same CSVs (no extra GPU work).
+  - `cr1-160sm`: Tier 1 passed, then the ABBA's first server failed. My first `serve/` export missed `tools/model_file.py`. It was fixed and no measurement was affected.
+  - `cr1-160sm-r2`: parity rows reused, full ABBA. The analysis then stopped on the empty-engine-log residency parse; that was fixed and a server-log fallback added.
+  - `cr1-160sm-r3-nsys`: analysis, Tier 2, nsys. After that, the nsys regexes were fixed to match nsys's `(int)` template demangling, and the summary was regenerated from the same CSVs (no extra GPU work).
 
 ## Caveats
 
-- This screen uses Item #247's production exp (`df2_busy_slots=8`) for comparability with the PRO 4500, not the 5090 RC2 recipe exp (`df2_solo_policy=0`, no busy-slots). B2's spec8 c=8 is therefore measured with DF2 windows off at 8 slots.
-- The `.nsys-rep` files (~13 MB each) are kept on RTX 5090 box at `~/qwen4-work/item292-cr1-160sm-59d80849/nsys/*/report.nsys-rep`. Only `kern_sum.csv` and the summary are in this receipt.
+- This screen uses internal run's production exp (`df2_busy_slots=8`) for comparability with the PRO 4500, not the 5090 RC2 recipe exp (`df2_solo_policy=0`, no busy-slots). B2's spec8 c=8 is therefore measured with DF2 windows off at 8 slots.
+- The `.nsys-rep` files (~13 MB each) are kept on RTX 5090 box at `~/qwen4-work/cr1-160sm-59d80849/nsys/*/report.nsys-rep`. Only `kern_sum.csv` and the summary are in this receipt.
 - No projection or promotion claim is made. Any promotion of B2 needs a separate Neon diff audit first.
 
 ## Files
@@ -170,4 +170,4 @@ Follow-up to Item #247 (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K ha
 - `abba/spec{8,0}/N_ARM/`: `receipt.json`, `leg_done.json`, `command.txt`, `bench-command.txt`, `board.csv`, `server.log`. Also `abba/analysis.json` and `abba/perf_for_gate_*.json`.
 - `nsys/`: `nsys_summary.json` and per-session `kern_sum.csv`, `cmd.json`, `wire.log`.
 - `tier0/`: ptxas logs (parent + candidate), gate JSONs, `tier0_delta.json`, CAS manifests, toolchain JSONs, ctest log, build logs.
-- `harness/`: build, parity, ABBA, analysis, perf-for-gate, nsys and job scripts. Adapted from the Item #282 drivers; `speed_receipt.py` is the control-repo copy, sha256 `f841ae55…`.
+- `harness/`: build, parity, ABBA, analysis, perf-for-gate, nsys and job scripts. Adapted from the internal run drivers; `speed_receipt.py` is the private control repo copy, sha256 `f841ae55…`.

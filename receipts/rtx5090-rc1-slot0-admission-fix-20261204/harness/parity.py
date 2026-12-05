@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #164 on RTX 5090 box (RTX 5090 32 GB, sm_120): RC1 slot-0 deferred-commit drain fix d77c9e3c vs RC1 4e74c440.
-Reproduces the Item #129 fixture-0 slot-0 admission divergence and checks that the fix removes it.
+Internal run on RTX 5090 box (RTX 5090 32 GB, sm_120): RC1 slot-0 deferred-commit drain fix d77c9e3c vs RC1 4e74c440.
+Reproduces the internal run fixture-0 slot-0 admission divergence and checks that the fix removes it.
 
 One engine process per (arm, mode, leg): --serve --deterministic-parity --max-running max(width) (64 spec 0, 8 DFlash2), 8192-token per-slot
-fixtures (the Item #129/#158 panel), 128 greedy IDs per slot, seed 42. Rounds run in one process in this order:
+fixtures (the internal runs panel), 128 greedy IDs per slot, seed 42. Rounds run in one process in this order:
 w1 (slot 0 <- fixture 0, c=1), w8, w16, w32, w64 (slot s <- fixture s), then w8perm (slot s <- fixture 7-s, so fixture 0
 sits in slot 7). The w1 solo leaves a deferred commit on slot 0, which is what corrupted w8 slot 0 on 4e74c440.
 Modes: spec 0 (base A/A, cand A/A) and matched DFlash2 (--spec 8 --dflash2, widths 1, 8 + w8perm; base and cand).
@@ -13,7 +13,7 @@ Primary gate: candidate fixture 0 at c=8 slot 0 == c=1 == c=8 reversed slot 7, 1
 import fcntl, hashlib, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item164")
+ROOT = Path("<work>/qwen4-work/run")
 W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
@@ -172,7 +172,7 @@ def allok(d): return all(v["match"] for v in d.values())
 
 
 def main():
-    S = {"schema": "item164-parity/1", "candidate": "d77c9e3c4ada6f3f6efa464d5132da921ee582e6",
+    S = {"schema": "parity/1", "candidate": "d77c9e3c4ada6f3f6efa464d5132da921ee582e6",
          "baseline": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc", "exp": EXP_STR, "common": COMMON,
          "n_tokens": N_TOK, "ctx": CTX, "modes": {}}
     sp = ROOT / "parity"; sp.mkdir(exist_ok=True)

@@ -1,5 +1,5 @@
-"""Item #196 Tier-1 exact parity gate on RTX 5060 Ti box (S128, c=4 BGEN, --deterministic-parity).
-Candidate 4cec02b5 (lm-head-q80-mma-wide-m64-sm120) vs baseline oracle = Item #106 RC1 4e74c440 all-ids.jsonl
+"""Internal run Tier-1 exact parity gate on RTX 5060 Ti box (S128, c=4 BGEN, --deterministic-parity).
+Candidate 4cec02b5 (lm-head-q80-mma-wide-m64-sm120) vs baseline oracle = internal run RC1 4e74c440 all-ids.jsonl
 (the same binary, sha256 72cc3331..., as this item's baseline). Equal collaborators: Lasse (Maxrio9) and
 Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
@@ -8,9 +8,9 @@ Fails closed (exit 1) on any crash, missing CPU misses, missing device tail, mis
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("<work>/qwen4-bench/item196")
+ROOT = pathlib.Path("<work>/qwen4-bench/run")
 LOGS = ROOT / "logs"
-REF = pathlib.Path("<work>/runs/item106-rc1-unified-4e74c440/logs/all-ids.jsonl")
+REF = pathlib.Path("<work>/runs/rc1-unified-4e74c440/logs/all-ids.jsonl")
 ENGINE = "/cas/cand/basalt"
 SLOTS = "128"
 PIN = "a3b_down_stream_min=65"

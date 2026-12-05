@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #107 ABBA summary: per drafter x concurrency, base (A1,A2) vs RC (B1,B2). Uses analyze.arm() + per-rep receipt data.
+"""Internal run ABBA summary: per drafter x concurrency, base (A1,A2) vs RC (B1,B2). Uses analyze.arm() + per-rep receipt data.
 cold = rep 0 of each cell (first timed batch at that shape), warm = median of reps 1..2. Workload aggregate = median over code/prose/structured."""
 import json, pathlib, re, statistics as st, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import analyze

@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #91 cold ABBA leg (RC 4e74c440 vs 1a4c7f07). kind=pf (long prefill 32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
+# Internal run cold ABBA leg (RC 4e74c440 vs 1a4c7f07). kind=pf (long prefill 32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
 arm=$1; bin_path=$2; engine_tag=$3; kind=$4
-H=<work>/qwen4-work/item91-screen
-SRC=<work>/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/screen
+SRC=<work>/qwen4-work/screen/src-rebase1263
 EXP="df2_max_t=40,df2_solo_policy=0,a3b_down_stream_min=65"
 if [[ "$kind" == "pf" ]]; then
   max_ctx=135168; max_running=1; contexts=32768,131072; conc=1; max_tokens=1; reps=3
@@ -60,7 +60,7 @@ python3 $H/harness/speed_receipt.py \
   --base-url http://127.0.0.1:24982/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
   --engine "$engine_tag" --quant nvfp4 --card rtx5090 --drafter dflash2 --temperature 0 \
   --contexts "$contexts" --concurrency "$conc" --workloads code,prose,structured \
-  --reps "$reps" --max-tokens "$max_tokens" --calibrate-prompts --nonce-seed item91-abba-v1 \
+  --reps "$reps" --max-tokens "$max_tokens" --calibrate-prompts --nonce-seed abba-v1 \
   --out "$out/receipt.json" > "$out/harness.log" 2>&1 || rc=$?
 nvidia-smi --query-gpu=memory.used,power.limit --format=csv,noheader,nounits > "$out/vram_end.txt"
 echo "LEG_DONE arm=$arm rc=$rc $(date -u +%FT%TZ)"

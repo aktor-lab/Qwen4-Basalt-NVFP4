@@ -10,11 +10,11 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 - **8K HTTP Bracket:** Exact `8192` input tokens, `c=1,4,8`, workloads `code`, `prose`, `structured`, `reps=3`, `temperature=0.0` (`--answer-room 0` eliminates silent re-prefill present under default `--answer-room auto`). `c=1` reports median stream tok/s; `c=4` and `c=8` report median aggregate tok/s across workloads.
 - **Greedy Parity Reference:** Pinned `9e738488` across `4` short fixtures (`512` tokens), `4` batched `c=4` fixtures (`512` tokens), and `3` depth-8K fixtures (`384` tokens), cross-checked against both `9e738488` (`control-short`, `control-batch`, `reference-depth8k`) and same-binary `--spec 0` (`11/11` prompts / `1,408/1,408` tokens total). Full bit-exact verification results are recorded in [`parity_summary.json`](parity_summary.json).
 
-## Verified Progression on `Maxrio9/basalt-lab`
+## Verified Progression on `private lab engine`
 
 All brackets below ran cleanly at stock clocks before RTX PRO 6000 box yielded GPU 0 to `lease_epoch=4`.
 
-| Branch / Commit (`Maxrio9/basalt-lab`) | Config | `c=1` mean (code / prose / struct) | `c=4` agg mean | `c=8` agg mean | Peak VRAM (MiB) | Parity vs `9e738488` + self0 | Status |
+| Branch / Commit (`private lab engine`) | Config | `c=1` mean (code / prose / struct) | `c=4` agg mean | `c=8` agg mean | Peak VRAM (MiB) | Parity vs `9e738488` + self0 | Status |
 |---|---|---:|---:|---:|---:|---|---|
 | `86e1b56d` plain (`bracket-r3-plain`) | `--spec 0` | **221.15** (221.56 / 221.23 / 220.67) | 374.67 | 469.92 | 20504 | PASS (`11/11`) | Reference |
 | `86e1b56d` DFlash2 (`bracket-r3-A1/A2`) | `--spec 8 --exp df2_max_t=8` | **337.25** (A1 336.22 / A2 338.27) | 412.24 | 470.91 | 21664 | PASS (`11/11`) | Baseline |
@@ -47,7 +47,7 @@ In [`profile-carbon2-code/profile_summary.txt`](profile-carbon2-code/profile_sum
 - **QSA layers:** `hc-read0` `0.24 ms` + `hc-read1+router` `0.32 ms`
 - **Combined HC reads + router + activation quant:** **`2.30 ms/window` (`35.4%` of GPU verify)**
 
-To eliminate this bottleneck cleanly, branch **`lane1/dflash2-wave8-hcfused-a3b`** ([`200a872b`](https://github.com/Maxrio9/basalt-lab/commit/200a872b5d77788e0c572282785b3673910e8c68)) is pushed to private `Maxrio9/basalt-lab`:
+To eliminate this bottleneck cleanly, branch **`lane1/dflash2-wave8-hcfused-a3b`** (`200a872b`) is pushed to private `private lab engine`:
 - Instantiates the true persistent TMA + Tensor-Core `mma.f16` `hc_fused_kernel` (`hc_fused_impl.cuh` + `hc_fused.cu`) for `kA3b` (`N=2048, LR=256, NE=256, KT=8, NRT=81`) using `hc_q8_1_store_native` on `xq_sh`, removing the `LR == 256` fallbacks so `mixed_tap`, `dec_hc`, `read_q8`, and `router_hc` run natively on `kA3b`.
 - Parameterizes `tests/models/qwen4exp/kernels/hc_fused_parity.cpp` (`--a3b`) preserving strict invariance and stress checks.
 - **Unbuilt & untested due to yield:** RTX PRO 6000 box yielded cleanly before compiling or touching GPU 0 for Fleetbot `lease_epoch=4`. Next steps once RTX PRO 6000 box is free: build `200a872b`, run `hc_fused_parity --a3b` + `profile-one.py --kind gate` + `11/11` greedy parity + clean 8K HTTP bracket, then stack `--ple-io vram` (`PleIo::Vram` + `572935cb`/`5e9b180d`/`b7d1ee79`) toward `>= 500.0 tok/s` `c=1`.

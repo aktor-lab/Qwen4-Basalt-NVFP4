@@ -1,15 +1,15 @@
 #!/bin/bash
-# Item #196 lm-head-q80-mma-wide-m64-sm120 (4cec02b5) vs RC1 4e74c440, 16 GB S128 gate.
+# Internal run lm-head-q80-mma-wide-m64-sm120 (4cec02b5) vs RC1 4e74c440, 16 GB S128 gate.
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/qwen4-bench/item196
-export TMPDIR=<work>/qwen4-bench/item196/tmp
+cd <work>/qwen4-bench/run
+export TMPDIR=<work>/qwen4-bench/run/tmp
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/qwen4-bench/item196/cas
+cas_dir=<work>/qwen4-bench/run/cas
 # Candidate CAS 73538289 needs sqrtf@GLIBC_2.43 (relinked on Arch glibc 2.44); both arms run on the same
 # pre-built glibc 2.44 (ld.so/libc/libm from RTX PRO 4500 box, glibc244/SHA256SUMS) bind-mounted into the container.
-glibc=<work>/qwen4-bench/item196/glibc244
+glibc=<work>/qwen4-bench/run/glibc244
 script=$1; tag=$2
 shift 2
 mkdir -p logs cache tmp
@@ -39,7 +39,7 @@ test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
 io_snap > "logs/$tag.io.before"
-name="brain0-item196-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CTX -e NEW \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #88 cold ABBA leg on RTX PRO 4500 box (RTX PRO 4500). kind=pf (32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
+# Internal run cold ABBA leg on RTX PRO 4500 box (RTX PRO 4500). kind=pf (32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
 set -euo pipefail
 source ./qwen4-basalt/env.sh
-W=./qwen4-basalt/item88-qsa2blk
+W=./qwen4-basalt/qsa2blk
 QB=./qwen4-basalt
 arm=$1; bin_path=$2; engine_tag=$3; kind=$4; PORT=${5:-24988}
 EXP="a3b_down_stream_min=65,q80p_2048=1,df2_max_t=8,df2_solo_policy=0"

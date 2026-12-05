@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #278 ABBA arm runner (forked from Item #276) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
+"""Internal run ABBA arm runner (forked from internal run) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 One fresh server per arm (A = RC2 6278d542, B = cea5baa9; same toolchain). Both arms run the NVFP4 DFlash 2 engine
 (--dflash2 DIR, default width; the local pack has no bundled dflash2 section, so this is the engine cea5baa9's auto
@@ -25,7 +25,7 @@ from pathlib import Path
 QB = Path("./qwen4-basalt/qwen4-basalt")
 HERE = Path(__file__).resolve().parent
 SERVE_PY = str(QB.parent / "local-ai-experiments/models/raon-20261126-venv/bin/python")
-LAUNCH_CAPTURE = str(QB / "item103-rc1-4e74c440/launch_capture.py")
+LAUNCH_CAPTURE = str(QB / "rc1-4e74c440/launch_capture.py")
 SPEED_RECEIPT = str(HERE / "speed_receipt.py")
 MODEL = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(QB / "qwen4exp-40x256.prof")
@@ -123,7 +123,7 @@ def main() -> int:
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=25278)
     ap.add_argument("--engine-label", required=True)
-    ap.add_argument("--nonce-seed", default="item278-cea5baa9-abba-sm120")
+    ap.add_argument("--nonce-seed", default="cea5baa9-abba-sm120")
     ap.add_argument("--workloads", default="prose,code,conv,structured")
     ap.add_argument("--concurrency", default="1,4,8")
     a = ap.parse_args()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #154 cold ABBA arm runner on DGX Spark #2 (sm_121a) under memguard.sh.
+"""Internal run cold ABBA arm runner on DGX Spark #2 (sm_121a) under memguard.sh.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
@@ -19,10 +19,10 @@ import urllib.request
 from pathlib import Path
 
 HOME = Path.home()
-PYTHON = str(HOME / "qwen4-work/item19/venv/bin/python")
+PYTHON = str(HOME / "qwen4-work/run/venv/bin/python")
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SERVE_DIR = HOME / "qwen4-work/wt-item154-d77c9e3c"
+SERVE_DIR = HOME / "qwen4-work/wt-d77c9e3c"
 PROFILE = str(SERVE_DIR / "data/profiles/qwen4exp-40x256.prof")
 SPEED_RECEIPT = str(HOME / "qwen4/bench/speed_receipt.py")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
@@ -68,7 +68,7 @@ def main() -> int:
     ap.add_argument("--engine-label", required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=18194)
-    ap.add_argument("--nonce-seed", default="item154-sm121")
+    ap.add_argument("--nonce-seed", default="sm121")
     a = ap.parse_args()
 
     out = a.out_dir

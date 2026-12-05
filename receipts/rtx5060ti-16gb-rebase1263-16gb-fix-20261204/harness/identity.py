@@ -123,7 +123,7 @@ elif mode == 'batch':
         proc.stdin.write('QUIT\n')
         proc.stdin.flush()
         proc.wait(timeout=120)
-        assert overlap and len(admissions) == 4 and all(0 < len(o) <= 128 for o in outputs)  # Item #36: allow EOS before 128, (overlap, len(admissions), list(map(len, outputs)))
+        assert overlap and len(admissions) == 4 and all(0 < len(o) <= 128 for o in outputs)  # Internal run: allow EOS before 128, (overlap, len(admissions), list(map(len, outputs)))
     print(
         json.dumps(
             dict(

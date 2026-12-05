@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #217 (DGX Spark #2, sm_121a): Exact greedy token-ID parity for NVFP4 DFlash2 2-bit screen + tile tail_lse.
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for NVFP4 DFlash2 2-bit screen + tile tail_lse.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item217-tail-lse"
+SRC = HOME / "qwen4-work/wt-tail-lse"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 
@@ -432,7 +432,7 @@ def main() -> int:
         and checks["c1_spec8_screen1_vs_spec0"]["exact"]
     )
     summary = {
-        "schema": "item217-parity/1",
+        "schema": "parity/1",
         "overall_pass": overall_pass,
         "checks": checks,
     }

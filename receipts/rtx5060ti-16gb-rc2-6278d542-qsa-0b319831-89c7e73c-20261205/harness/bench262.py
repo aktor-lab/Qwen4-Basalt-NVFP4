@@ -1,4 +1,4 @@
-"""Item #262 ABBA bracket on RTX 5060 Ti box (S128/S256, c=1/4/8, DFlash2 t=16, device tail, production scheduling,
+"""Internal run ABBA bracket on RTX 5060 Ti box (S128/S256, c=1/4/8, DFlash2 t=16, device tail, production scheduling,
 2K calibrated ctx + 128 new at --max-context 8192).
 A = RC2 6278d542 (CAS 58785f8d, toolchain-matched), B = 89c7e73c (CAS 7f2b1242, RC2 + 0b319831 QSA + session-cache fixes).
 Order per (slots, c): A B B A (base, cand, cand, base).
@@ -8,7 +8,7 @@ argv: [CONC=1,4,8] [SLOTS=128,256]
 """
 import csv, json, os, pathlib, statistics, subprocess, sys, time
 
-ROOT = pathlib.Path('<work>/qwen4-bench/item262')
+ROOT = pathlib.Path('<work>/qwen4-bench/run')
 LOGS = ROOT / 'logs'
 CONC = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1,4,8').split(',')]
 SLOTS = (sys.argv[2] if len(sys.argv) > 2 else '128,256').split(',')

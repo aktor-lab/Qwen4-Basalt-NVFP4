@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #26 multi-request reset cell. One engine session, a sequence of solo GEN requests that each start at position 0
+Internal run multi-request reset cell. One engine session, a sequence of solo GEN requests that each start at position 0
 (so every request after the first goes through QfnEngine::zero_slot on a slot the previous request used), with
 prompts repeated out of order. Every request's 128 greedy IDs must equal the af7153c7 spec-0 oracle for that prompt.
 --mr 1 and --det 1 select the solo engine (no batch slots), the path the new zero_slot async-commit drain is on.
 usage: reset_i26.py --tag T --binary B --spec 8 --width 8 [--extra-exp ..] [--mr 8] [--det 0]"""
 import argparse, json, os, subprocess, sys, time, fcntl
 from pathlib import Path
-L = Path.home() / "qwen4-work/lane3-dflash2"; H = Path.home() / "qwen4-work/item26-screen"; O = Path.home() / "qwen4-work/item4-screen"
+L = Path.home() / "qwen4-work/lane3-dflash2"; H = Path.home() / "qwen4-work/screen"; O = Path.home() / "qwen4-work/screen"
 M = Path.home() / "models"
 p = argparse.ArgumentParser()
 p.add_argument("--tag", required=True); p.add_argument("--binary", required=True)

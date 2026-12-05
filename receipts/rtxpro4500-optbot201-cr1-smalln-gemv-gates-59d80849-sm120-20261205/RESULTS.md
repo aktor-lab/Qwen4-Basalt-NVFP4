@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>` — exact per-lever screen (`59d80849`, Item #247 / Optbot Item #201)
+# RTX PRO 4500 Blackwell 32 GB (`RTX PRO 4500 box`, `sm_120a`): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>` — exact per-lever screen (`59d80849`, internal run / Optbot internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -14,7 +14,7 @@
 
 ## Summary
 
-- **Candidate:** `Maxrio9/basalt-lab` `opt/qwen4-cr1-smalln-gemv-gates` @ `59d808499a9445b494770f6e61606cb74bc1219e` (parent `e9cbba9f6632c4bcf2d9cfea40014f59b9d77333`), `tier_class: exact`.
+- **Candidate:** `private lab engine` `opt/qwen4-cr1-smalln-gemv-gates` @ `59d808499a9445b494770f6e61606cb74bc1219e` (parent `e9cbba9f6632c4bcf2d9cfea40014f59b9d77333`), `tier_class: exact`.
   - Built on `RTX PRO 4500 box` CCD1 (`taskset 6-11,18-23`, `-j6`) with the overlay CUDA 13.4 `nvcc` + `g++-15`, `BASALT_MODELS=qwen4exp`, `120a`.
   - CAS `142cb9a6d2bdd3efdc67adf275355791986d487d8602fb5d2eb103b19dfe6dae`. See `harness/build-1293e7.sh` and `tier0/cas-stage.json`.
 - **Single binary, four arms:** `--exp dense_tc_one_splitk=X,gates_wide_grid=Y`, appended to the production `--exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`:
@@ -32,7 +32,7 @@
 ## Tier 0 — build, unit test, static resources
 
 - `ctest -R qwen4exp_cr1_smalln_gates_test`: **PASS** (1/1).
-- **The build's ptxas log is empty.** The build tree was pre-configured with an empty `CMAKE_CUDA_FLAGS`, so `basalt_build.sh`'s `CUDAFLAGS=-Xptxas=-v` never applied. As in Item #245, `check-ptxas` on that log reports `kernels_checked: 0` (a vacuous pass).
+- **The build's ptxas log is empty.** The build tree was pre-configured with an empty `CMAKE_CUDA_FLAGS`, so `basalt_build.sh`'s `CUDAFLAGS=-Xptxas=-v` never applied. As in internal run, `check-ptxas` on that log reports `kernels_checked: 0` (a vacuous pass).
 - **The real gate:** the two changed translation units (`src/kernels/cuda/gdn_window.cu`, `src/models/qwen4exp/kernels/dense_tc.cu`) were recompiled with the build's exact `nvcc` command line plus `-Xptxas=-v` (`tier0/ptxas-59d80849-sm_120-cr1.log.gz`). The parent `e9cbba9f` `gdn_window.cu` was compiled the same way (`tier0/ptxas-e9cbba9f-gdn_window.log.gz`).
 
 | Kernel (sm_120a) | Regs | Stack | Spill st/ld |
@@ -114,4 +114,4 @@ A drift: c1 0.08 %, c4 0.91 %, c8 0.31 %.
 - `abba/spec{8,0}/N_ARM/` — `receipt.json`, `bench.log`, `board.csv`, `launch.json`, `sanity.json`, `engine.sha256`, `resident.json`.
 - `abba_summary.json`, `perf_for_gate_*.json`, `fast_gate_tier{1,2}_*.json`.
 - `tier0/` — ptxas logs (CR-1 TUs + parent `gdn_window.cu`), gate JSONs, attribution, `cas-stage.json`, `ctest.out`.
-- `harness/` — build, parity, arm runner, aggregate and eval scripts. The parity script reuses the Item #245 session drivers.
+- `harness/` — build, parity, arm runner, aggregate and eval scripts. The parity script reuses the internal run session drivers.

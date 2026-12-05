@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for Unified RC2 `6278d542` vs RC1 `4e74c440` (Item #242)
+# GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for Unified RC2 `6278d542` vs RC1 `4e74c440` (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -18,11 +18,11 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, `sm_121a`), lane `basalt-sm121`, Item #242, `lease_epoch=18` |
+| Card / lane | `DGX Spark #1` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, `sm_121a`), lane `basalt-sm121`, internal run, `lease_epoch=18` |
 | Queue card | `queue/basalt-sm121/001-gb10-rc2-6278d542-tier3-qualify.json` (`gb10-rc2-6278d542-tier3-qualify`) |
-| Candidate (B) | `Maxrio9/basalt-lab@6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
+| Candidate (B) | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
 | Baseline (A) | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, `sm_121a` CAS SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` |
-| Binaries | Matched pair built on `DGX Spark #4` (Item #225: CUDA 13.0.88, GCC 13.3.0, `121a-real`, `-DBASALT_MODELS=qwen4exp`). Copied to `DGX Spark #1` with SHA-256 re-verified; both hosts run Ubuntu glibc 2.39, `ldd` finds every library, and `--help` / `--version` (`v0.6.2`) run cleanly. **No rebuild and no kernel edits.** The Tier-0 `ptxas` / `cuobjdump` diff for these exact binaries is in `tier0_diff.json` (PASS, `changed_functions: []` on unchanged kernels). |
+| Binaries | Matched pair built on `DGX Spark #4` (internal run: CUDA 13.0.88, GCC 13.3.0, `121a-real`, `-DBASALT_MODELS=qwen4exp`). Copied to `DGX Spark #1` with SHA-256 re-verified; both hosts run Ubuntu glibc 2.39, `ldd` finds every library, and `--help` / `--version` (`v0.6.2`) run cleanly. **No rebuild and no kernel edits.** The Tier-0 `ptxas` / `cuobjdump` diff for these exact binaries is in `tier0_diff.json` (PASS, `changed_functions: []` on unchanged kernels). |
 | Model & drafter | `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`, `--expert-cache 10240`, `qwen4exp-40x256.prof` |
 | Common flags | `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --max-context 8848 --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8` |
 | Modes | DFlash2: `--spec 8 --dflash2 … --max-running 8`, `c=1,4,8`. Plain: `--spec 0 --max-running 32`, `c=1,4,8,16,32` |
@@ -43,7 +43,7 @@
 
 ## 3. Cold `A1 -> B1 -> B2 -> A2` ABBA, `--profile qualify` (`abba/`, `abba_summary.json`)
 
-- **Protocol:** each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (which also records stock clocks and telemetry), with no competing CPU builds (checked before every run). Prompts come from the pre-calibrated 8K cache (`cal-cache.json`). `speed_receipt.py --profile qualify`: `8192` ctx, `code,prose,structured`, `3` reps, `400` tokens, `T=0`, `--nonce-seed item242-rc2-qualify-8k-v1`.
+- **Protocol:** each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (which also records stock clocks and telemetry), with no competing CPU builds (checked before every run). Prompts come from the pre-calibrated 8K cache (`cal-cache.json`). `speed_receipt.py --profile qualify`: `8192` ctx, `code,prose,structured`, `3` reps, `400` tokens, `T=0`, `--nonce-seed rc2-qualify-8k-v1`.
 - A = mean(A1, A2) and B = mean(B1, B2); each run's value is the mean across the 3 workloads. "Sep" means min(B) > max(A).
 
 | Mode | c | Per-stream `A1 / B1 / B2 / A2` (tok/s) | A -> B | Δ stream | Sep | E2E agg A -> B | Δ E2E | ms/win A -> B (win-rate Δ) |
@@ -66,7 +66,7 @@
 | B2 (RC2) | **`99.56`**, dl `2.467`, `36.3%`, **`24.14`** | `98.52`, **dl `2.500`, `38.3%`**, **`24.10`** | **`107.11`**, dl `2.700`, `40.7%`, **`24.66`** |
 | A2 (RC1) | `98.39`, dl `2.467`, `36.3%`, `24.49` | `116.01`, dl `2.767`, `42.7%`, `24.91` | `105.72`, dl `2.700`, `40.7%`, `25.05` |
 
-When acceptance matches, RC2 is faster in **5 of 5** workload cells (`+1.3%..+1.9%`). The only loss is `B2 prose`, where the HTTP run drew a shorter accepted-draft trajectory (`dl 2.50` vs `2.77`, acceptance `38.3%` vs `42.7%`). The verify-window latency in that same cell is still the lowest of all runs (`24.10 ms/win`). Exact c=1 DFlash2 token parity (§2) rules out a correctness change, so this is variance in draft acceptance, not a kernel regression. Item #225 on DGX Spark #4 saw the same pattern at DF2 `c=4`.
+When acceptance matches, RC2 is faster in **5 of 5** workload cells (`+1.3%..+1.9%`). The only loss is `B2 prose`, where the HTTP run drew a shorter accepted-draft trajectory (`dl 2.50` vs `2.77`, acceptance `38.3%` vs `42.7%`). The verify-window latency in that same cell is still the lowest of all runs (`24.10 ms/win`). Exact c=1 DFlash2 token parity (§2) rules out a correctness change, so this is variance in draft acceptance, not a kernel regression. Internal run on DGX Spark #4 saw the same pattern at DF2 `c=4`.
 
 ### Run telemetry and memory hygiene
 
@@ -82,11 +82,11 @@ When acceptance matches, RC2 is faster in **5 of 5** workload cells (`+1.3%..+1.
 | `plain_a2` | `4e74c440` | 15/15 | 549/549 | 50,586.6 | 66,436.1 | 0 |
 
 - Stock clocks: `sysstate/clock_summary.json`. Every run has a median busy SM clock of `2184 MHz`.
-- Note: the `pdl_counts` field in `leg_summary.json` is unreliable on DGX Spark #1. The engine log copied into each run is a shared cumulative log, so the PDL counts cannot be attributed to a single run and this receipt makes no PDL claim (Item #225 on DGX Spark #4 measured PDL2 `129 -> 168`).
+- Note: the `pdl_counts` field in `leg_summary.json` is unreliable on DGX Spark #1. The engine log copied into each run is a shared cumulative log, so the PDL counts cannot be attributed to a single run and this receipt makes no PDL claim (internal run on DGX Spark #4 measured PDL2 `129 -> 168`).
 
 ### Run integrity note
 
-At 06:05:07 CET another worker's Item #253 build (`d3ddafb4`, `-j 8`) started on DGX Spark #1 by mistake; it was meant for `DGX Spark #6`. The pre-run build check in `abba242.sh` stopped the job before `plain_b1` (exit 3). `plain_a1`'s receipt had been written at 06:05:04, before the build started. The coordinator killed the build; `DGX Spark #1` was confirmed free of compilers and foreign GPU apps, and the resume-safe driver ran `plain_b1`, `plain_b2` and `plain_a2` from 06:07 to 07:42 (job `item242-rc2-6278d542-qualify-r2`). No timed cell overlapped the build.
+At 06:05:07 CET another worker's internal run build (`d3ddafb4`, `-j 8`) started on DGX Spark #1 by mistake; it was meant for `DGX Spark #6`. The pre-run build check in `abba242.sh` stopped the job before `plain_b1` (exit 3). `plain_a1`'s receipt had been written at 06:05:04, before the build started. The coordinator killed the build; `DGX Spark #1` was confirmed free of compilers and foreign GPU apps, and the resume-safe driver ran `plain_b1`, `plain_b2` and `plain_a2` from 06:07 to 07:42 (job `rc2-6278d542-qualify-r2`). No timed cell overlapped the build.
 
 ## 4. Artifacts
 

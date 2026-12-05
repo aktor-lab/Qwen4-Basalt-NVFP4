@@ -1,12 +1,12 @@
-# Item #215 — CallitaCrushes MIT per-flag stack (f8139c09) on RTX PRO 4500 32 GB: Tier-1 exact parity FAIL → STOP (Neon audit)
+# Internal run — CallitaCrushes MIT per-flag stack (f8139c09) on RTX PRO 4500 32 GB: Tier-1 exact parity FAIL → STOP (Neon audit)
 
 **Equal collaborators:** Lasse (`Maxrio9` / @lasse_ai) & Niklas Lenz (`Nipale-ai` / @niklaslenz_ai).
 **Upstream credit:** CallitaCrushes/blackwell-builder-lab (MIT License, commit `132aba88`).
 
 | | |
 |---|---|
-| Queue card | `basalt-sm120/001-neon-callita-per-flag-kernel-abba-sm120` (P1 Item #198) |
-| Candidate | `Maxrio9/basalt-lab@f8139c0964d6ce33706b8f04aff020a3db16ae9d` (`neon/callita-5090-flags-on-4e74c440`), CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` |
+| Queue card | `basalt-sm120/001-neon-callita-per-flag-kernel-abba-sm120` (P1 internal run) |
+| Candidate | `private lab engine @ f8139c0964d6ce33706b8f04aff020a3db16ae9d` (`neon/callita-5090-flags-on-4e74c440`), CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f` |
 | Baseline | untouched `4e74c440` CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 | GPU | RTX PRO 4500 box, RTX PRO 4500 Blackwell 32 GB, sm_120a, stock 200 W / stock clocks (never modified) |
 | Binaries | pure pre-built CAS, sha256-verified on host; zero builds, zero kernel edits |
@@ -48,10 +48,10 @@ With this base_exp, the untouched `72cc3331` itself fails cross-width identity: 
 ## Audit asks (Neon)
 
 1. Run a baseline+CAP control (`72cc3331` with `--exp <base_exp>,df2_c4_cap=8,df2_busy_slots=8`, DF2 c=8). This shows whether the slot-0 token-`2` corruption is the existing CAP/busy_slots path or new code (`batch_vhead_screen` R≤8 `batch_keep`, `q80p_center_seed`, `fp4_head_evict`, `df2_reorder_sel`/`df2_graph_upload`). Then bisect each flag at DF2 c=8 with two rounds.
-2. Explain the baseline's c=1 GEN vs c≥4 BGEN divergence under `df2_solo_policy=0,q80p_2048=1` with `--deterministic-parity` (Item #206's base_exp without these two flags was cross-width identical).
+2. Explain the baseline's c=1 GEN vs c≥4 BGEN divergence under `df2_solo_policy=0,q80p_2048=1` with `--deterministic-parity` (internal run's base_exp without these two flags was cross-width identical).
 
 ## Files
 
 * `parity_summary.json`, `parity_diagnostics.json`, `gate_pass.json`, `fast_gate.log`, `parity_gate-d3b9b4.py`
 * `raw/<leg>/{rows.json,cmd.json,engine.log}` for the implicated legs
-* Full raw tree (76 legs, wire + engine logs): RTX PRO 4500 box `item215-callita-perflag/item215-parity-raw.tgz` (sha256 `6c2742978943416bf1f886f7b88b9f4fc12d58a5eb7b5a5cb5991e1bc92235ff`)
+* Full raw tree (76 legs, wire + engine logs): RTX PRO 4500 box `callita-perflag/parity-raw.tgz` (sha256 `6c2742978943416bf1f886f7b88b9f4fc12d58a5eb7b5a5cb5991e1bc92235ff`)

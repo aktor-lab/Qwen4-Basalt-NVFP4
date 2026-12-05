@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item #216: cold matched A1->B1->B2->A2 for DFlash2 (--spec 8) and Plain (--spec 0).
+# Internal run: cold matched A1->B1->B2->A2 for DFlash2 (--spec 8) and Plain (--spec 0).
 # A = unpinned, B = taskset -c 5-9,15-19 (Grace Cortex-X925, verified via lscpu -e).
 set -u
-I="$HOME/item216"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 PIN="5-9,15-19"
 mkdir -p "$I/abba" "$I/sysstate"
 lscpu -e > "$I/sysstate/lscpu_e.txt"

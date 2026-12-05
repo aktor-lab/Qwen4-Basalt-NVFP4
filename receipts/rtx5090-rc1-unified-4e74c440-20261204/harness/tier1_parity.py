@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #91 Tier-1 full-residency exact greedy parity on RTX 5090 box (RTX 5090 32 GB, sm_120).
+Internal run Tier-1 full-residency exact greedy parity on RTX 5090 box (RTX 5090 32 GB, sm_120).
 RC 4e74c440 (release/qwen4-rc1-unified) vs baseline 1a4c7f07.
 
 c=1: per mode, RC cold A/A (rc-a, rc-b) then baseline. One reused solo slot (zero_slot reuse), sequence
@@ -13,7 +13,7 @@ Stops at the first failure.
 import fcntl, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item91-screen")
+ROOT = Path("<work>/qwen4-work/screen")
 FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
 LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"

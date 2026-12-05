@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Item #281 Tier-1/Tier-2 exact greedy token-ID parity on DGX Spark #6 (GB10 sm_121a), bundled-DF2 pack 85d2c8607e:
+"""Internal run Tier-1/Tier-2 exact greedy token-ID parity on DGX Spark #6 (GB10 sm_121a), bundled-DF2 pack 85d2c8607e:
 89c7e73c (RC2 6278d542 + upstream 0b319831 QSA fixes) vs RC2 6278d542, per mode (spec0 / spec8 bundled BF16 DF2 / dflash2-nvfp4 / default = no flag, which on raw --serve does not draft).
-Adapted unchanged from Item #257 parity257.py. Runs all 19 rows (7 solo + bgen4 + bgen8 = 4864 tokens) under memguard.sh 2.5 GiB / 4 s / 1.0 GiB.
+Adapted unchanged from internal run parity257.py. Runs all 19 rows (7 solo + bgen4 + bgen8 = 4864 tokens) under memguard.sh 2.5 GiB / 4 s / 1.0 GiB.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai).
 """
 import argparse, hashlib, json, subprocess, sys, time
 from pathlib import Path
 
-I253 = Path.home() / "qwen4-work/item253"
+I253 = Path.home() / "qwen4-work/run"
 PACK = str(I253 / "packs/85d2c8607e/Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(I253 / "src/data/profiles/qwen4exp-40x256.prof")
 FIXTURES = I253 / "fixtures"

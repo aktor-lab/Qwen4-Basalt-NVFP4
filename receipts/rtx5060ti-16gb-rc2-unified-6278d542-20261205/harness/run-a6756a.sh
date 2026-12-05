@@ -1,14 +1,14 @@
 #!/bin/bash
-# Item #224 Unified RC2 Champion Stack (6278d542, CAS a47d58bb) vs RC1 4e74c440 (CAS 72cc3331), 16 GB S128 gate.
-# Candidate CAS needs GLIBC_2.43: both arms run on the pre-built glibc 2.44 overlay from Item #196 (bind-mounted, matched A/B).
+# Internal run Unified RC2 Champion Stack (6278d542, CAS a47d58bb) vs RC1 4e74c440 (CAS 72cc3331), 16 GB S128 gate.
+# Candidate CAS needs GLIBC_2.43: both arms run on the pre-built glibc 2.44 overlay from internal run (bind-mounted, matched A/B).
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/qwen4-bench/item224
-export TMPDIR=<work>/qwen4-bench/item224/tmp
+cd <work>/qwen4-bench/run
+export TMPDIR=<work>/qwen4-bench/run/tmp
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/qwen4-bench/item224/cas
-glibc=<work>/qwen4-bench/item196/glibc244
+cas_dir=<work>/qwen4-bench/run/cas
+glibc=<work>/qwen4-bench/run/glibc244
 script=$1; tag=$2
 shift 2
 mkdir -p logs cache tmp
@@ -38,7 +38,7 @@ test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
 io_snap > "logs/$tag.io.before"
-name="brain0-item224-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CTX -e NEW \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

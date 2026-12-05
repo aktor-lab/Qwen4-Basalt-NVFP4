@@ -1,4 +1,4 @@
-"""Item #62 c=4 batch parity worker on RTX 5060 Ti box (16 GB low-cache).
+"""Internal run c=4 batch parity worker on RTX 5060 Ti box (16 GB low-cache).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 argv: tag engine slots drafter(spec0|dflash2_ext) exp_flags
 """

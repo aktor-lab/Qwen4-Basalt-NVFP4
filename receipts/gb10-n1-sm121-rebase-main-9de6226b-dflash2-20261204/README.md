@@ -2,8 +2,8 @@
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 
-- **Queue Card:** `queue/basalt-sm121/000-rebase-main-9de6226b-dflash2-sm121.json` (Item #55, `lease_epoch=8`)
-- **Repo / Branch:** `Maxrio9/basalt-lab` (`rebase/qwen4-main-9de6226b-dflash2`)
+- **Queue Card:** `queue/basalt-sm121/000-rebase-main-9de6226b-dflash2-sm121.json` (internal run, `lease_epoch=8`)
+- **Repo / Branch:** `private lab engine` (`rebase/qwen4-main-9de6226b-dflash2`)
 - **Candidate Commit:** `65090c15cbb9e7a1bb040ea053377550512ad309` (binary SHA-256: `3232b1ff52beb9a5fab8712e897064d4f61929a614a366e71054d9ff794d2917`)
 - **Baselines:**
   - Parent: `40b560297b5a9730c86497d266a8801aacdb2d17` (binary SHA-256: `8d170873d26946ab1f7feba383fbcb4e34f21dd59c683dbd405d7343e676c00c`)

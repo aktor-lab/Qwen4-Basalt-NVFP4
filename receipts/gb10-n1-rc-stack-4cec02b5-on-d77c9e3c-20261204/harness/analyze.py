@@ -1,4 +1,4 @@
-"""Item #187 ABBA analysis: per-stream decode (median over workloads of median_stream_tok_s) and E2E aggregate.
+"""Internal run ABBA analysis: per-stream decode (median over workloads of median_stream_tok_s) and E2E aggregate.
 base = mean(A1, A2) = d77c9e3c4a, cand = mean(B1, B2) = stacked RC 817913cb.  analyze.py <run_dir> -> abba_summary.json + markdown table."""
 import json, statistics as st, sys
 from pathlib import Path

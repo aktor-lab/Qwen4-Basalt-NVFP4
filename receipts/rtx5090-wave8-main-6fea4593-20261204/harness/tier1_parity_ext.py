@@ -3,7 +3,7 @@
 import fcntl, json, subprocess, sys
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item64-screen")
+ROOT = Path("<work>/qwen4-work/screen")
 FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
 LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"

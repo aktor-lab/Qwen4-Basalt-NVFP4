@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #35 KV quality: teacher-forced full-vocab KL + top-1 agreement + greedy prefix vs --kv fp16.
+"""Internal run KV quality: teacher-forced full-vocab KL + top-1 agreement + greedy prefix vs --kv fp16.
 Raw basalt engine (--serve stdin protocol), spec 0, solo. Per prompt: fp16 greedy GEN N (EOS disabled)
 -> reference stream; every mode teacher-forces that stream with `score=<len(prompt)-1> score_top=0`
 (whole-vocab f32 log-prob rows) and also greedy-decodes N tokens for the exact-prefix comparison.
@@ -11,7 +11,7 @@ BIN = "/scratch/work/basalt-1263-rebase/build/bin/basalt"
 MODEL = "/scratch/models/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = "/scratch/work/basalt-1263-rebase/repo/data/profiles/qwen4exp-40x256.prof"
 FIX = pathlib.Path("/scratch/work/lane1-pro6000/fixtures")
-OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/scratch/work/item35-kv-quality/kl")
+OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/scratch/work/kv-quality/kl")
 NGEN = int(os.environ.get("NGEN", "512"))
 MODES = os.environ.get("MODES", "fp16,int8,k8v5,k8v4").split(",")
 PROMPTS = [("code", "code"), ("prose", "prose"), ("structured", "struct"),

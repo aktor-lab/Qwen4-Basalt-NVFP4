@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate Item #259 A1(RC2 6278d542)->B1(RC3 5ca68ce9 +screen)->A2 receipts (8K iterate, c=1,4,8,16,32,64).
+"""Aggregate internal run A1(RC2 6278d542)->B1(RC3 5ca68ce9 +screen)->A2 receipts (8K iterate, c=1,4,8,16,32,64).
 
 Primary metric (pre-declared): median aggregate decode tok/s per c. E2E aggregate and per-stream also reported.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).

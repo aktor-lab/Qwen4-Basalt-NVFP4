@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #292 per-lever, per-workload ABBA analysis (Lasse/Maxrio9 & Niklas Lenz/Nipale-ai). Raw per-cell deltas, no projections.
+"""Internal run per-lever, per-workload ABBA analysis (Lasse/Maxrio9 & Niklas Lenz/Nipale-ai). Raw per-cell deltas, no projections.
 Per panel (spec8, spec0) the A arm = mean of legs 1_A, 8_A; arm X = mean of its two legs (k_X, 9-k_X).
 Default-path gate per lever (card rule): REJECT if prose or conv regresses (delta < -1.0%) at any c in either mode on
 per-stream decode or E2E aggregate tok/s. 'sep' = both arm legs outside the A bracket on the same side."""
 import json, os, statistics, sys
 from pathlib import Path
-ROOT = Path(os.environ.get("ITEM292_ROOT", "<work>/qwen4-work/item292-cr1-160sm-59d80849")) / "speed"
+ROOT = Path(os.environ.get("ROOT", "<work>/qwen4-work/cr1-160sm-59d80849")) / "speed"
 METRICS = ["median_stream_tok_s", "median_agg_tok_s", "median_ttft_s", "median_agg_decode_tok_s"]
 GATED_WL = ("prose", "conv")
 GATED_METRICS = ("median_stream_tok_s", "median_agg_tok_s")

@@ -2,7 +2,7 @@
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-**Outcome: REJECT (no winner).** `60b5cf6c73` (`Maxrio9/basalt-lab`, `rebase/qwen4-1263-carbon2-while-ddtree`) does not beat its parent, the champion `40b560297b`, with any of the new flags on the RTX 5090. Nothing promoted.
+**Outcome: REJECT (no winner).** `60b5cf6c73` (`private lab engine`, `rebase/qwen4-1263-carbon2-while-ddtree`) does not beat its parent, the champion `40b560297b`, with any of the new flags on the RTX 5090. Nothing promoted.
 
 - **Flags off (Arm A):** token IDs identical to `af7153c7` (1024/1024 at spec 0 and spec 8) and the same speed as the champion: c=1 609.19, c=4 477.94, c=8 526.49 tok/s against a same-session champion mean of 607.11 / 478.80 / 525.73. The commit is safe as a base.
 - **WHILE loop + PLE GPU gather (Arm B):** parity 1024/1024 with `--ple-io mapped`, `ram` and `direct`; speed is inside the noise of the champion or slightly below (mapped, mean of 2: 603.63 / 474.19 / 525.30 = −0.6% / −1.0% / −0.1%). With `--ple-io direct` the flags are inert.
@@ -13,10 +13,10 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 ## Protocol
 
 - Card: RTX 5090 32 GB, stock clocks, `--kv int8`, `--ple-io direct` unless the arm names another mode, 10,240 resident experts, `--max-running 8`, `--spec 8`, `--answer-room 0 --prompt-cache 0`, `--dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`, every arm with `--exp df2_solo_policy=0`. Peak VRAM 21,276–21,548 MiB across all arms.
-- Throughput: `bench_exact.py`, exact 8192 prompt tokens, code / prose / structured, c=1, 4, 8, 3 reps, 400 tokens, one warmed server session per arm. c=1 is the mean of per-workload median stream tok/s; c=4 and c=8 are the mean of per-workload median aggregate tok/s. Same prompt texts and harness as Item #4 (`rtx5090-rebase1263-rowcost-20261204`).
-- Parity: 4 solo `GEN` + 4 held `BGEN` prompts × 128 greedy token IDs (1024 IDs) per configuration, one cold engine session per kind, compared with the cached `af7153c7` spec-0 oracle from Item #4 (`parity_i8.py`, `cmp_i8.py`). Every arm's parity cells ran before its timing.
+- Throughput: `bench_exact.py`, exact 8192 prompt tokens, code / prose / structured, c=1, 4, 8, 3 reps, 400 tokens, one warmed server session per arm. c=1 is the mean of per-workload median stream tok/s; c=4 and c=8 are the mean of per-workload median aggregate tok/s. Same prompt texts and harness as internal run (`rtx5090-rebase1263-rowcost-20261204`).
+- Parity: 4 solo `GEN` + 4 held `BGEN` prompts × 128 greedy token IDs (1024 IDs) per configuration, one cold engine session per kind, compared with the cached `af7153c7` spec-0 oracle from internal run (`parity_i8.py`, `cmp_i8.py`). Every arm's parity cells ran before its timing.
 - Controls: the champion binary `40b560297b` (sha256 `71268e7c…`, already on `RTX 5090 box`) was timed in the same session, three times at `df2_max_t=8` (start, middle, end) and twice at `df2_max_t=40`. The three t=8 controls span 0.7% at c=1, 0.8% at c=4 and 0.4% at c=8; the two t=40 controls differ by 0.4% / 1.0% / 1.1%. Differences below about 1% are noise.
-- `--deterministic-parity` was **not** passed. The flag restricts the engine to one request with a fixed draft width, so it cannot serve the held-batch cells or c=4/c=8, and the cached oracle and the Item #4 champion numbers were taken without it.
+- `--deterministic-parity` was **not** passed. The flag restricts the engine to one request with a fixed draft width, so it cannot serve the held-batch cells or c=4/c=8, and the cached oracle and the internal run champion numbers were taken without it.
 - `fast_gate.py` Tier-1 and Tier-2 (`--parity-first`, 2% regression limit, thresholds = same-session champion mean) were run over the same cells and receipts for Arms A, B and D (`gates/*.tier{1,2}.json`). All return PASS; Tier-2 PASS means "parity holds and not more than 2% slower", it does not mean faster.
 
 ## Tier-0 (hub, 0 s GPU)
@@ -90,7 +90,7 @@ Arm D per workload (code / prose / structured aggregate tok/s):
 - **No arm is faster than the champion beyond noise.** The largest positive delta of any configuration is +0.5%, inside the control spread.
 - **WHILE + gather costs nothing measurable at c=8 and is 0.5–0.6% below the champion at c=1 with `mapped`** (two runs agree: 603.26, 604.00; the control range is 604.32–608.79). The c=4 value of about 474 also appears with flags off (`ram`: 474.06) and in the direct arm where the flags are inert, so it is the low mode of the c=4 measurement, not an effect of the flags.
 - **Adaptive concurrency does nothing at `--max-running 8`.** `df2_busy_slots=24` can never be reached with 8 slots. One prose cell at c=8 is higher in run 2 (543.69 vs 527–532 elsewhere) and c=1 is lower in the same run (599.26); neither repeats in run 1.
-- **`df2_max_t=40` vs `8` on this binary and on the champion:** c=8 +3.4% to +4.0%, c=4 +1.3% to +2.0%, c=1 unchanged. This repeats the Item #4 observation and is independent of the new commit.
+- **`df2_max_t=40` vs `8` on this binary and on the champion:** c=8 +3.4% to +4.0%, c=4 +1.3% to +2.0%, c=1 unchanged. This repeats the internal run observation and is independent of the new commit.
 - One HTTP question per arm ("capital of France") returned "The capital of France is Paris." in all 20 arms that ran; the DDTree arm returned the engine error instead (`speed/*/sanity.json`).
 
 ## DDTree diagnostic (not part of the gated artifact)
@@ -117,4 +117,4 @@ The queue card lists artifact `343f4f59…` for the candidate; that is another h
 
 - `perf_summary.json` — every throughput arm with per-workload cells. `gates/` — `fast_gate.py` Tier-1/Tier-2 JSON, per-arm perf JSON, `parity_vs_af7153c7.json`, kernel test logs.
 - `speed/i8-*/` — receipts, server command lines, per-request rows, sanity answers. `trials/` — token IDs and engine command per parity cell. `raw-logs.tar.gz` — server, engine and wire logs.
-- `tier0/` — build scripts, ptxas summary, differential, CAS manifest summary. `harness/` — scripts and driver logs (the cell runner `cell67.py` and `run_speed_i4.sh` are the unchanged Item #4 files in `rtx5090-rebase1263-rowcost-20261204/harness/`).
+- `tier0/` — build scripts, ptxas summary, differential, CAS manifest summary. `harness/` — scripts and driver logs (the cell runner `cell67.py` and `run_speed_i4.sh` are the unchanged internal run files in `rtx5090-rebase1263-rowcost-20261204/harness/`).

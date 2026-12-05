@@ -1,4 +1,4 @@
-"""Item #233 (P1 Item #189) two-order ABBA+BAAB bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling,
+"""Internal run (P1 internal run) two-order ABBA+BAAB bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling,
 2K calibrated ctx + 128 new). A = baseline 54714cdb (CAS 4d9d937e), B = 20031013 (CAS 0b47770d). Orders per c: ABBA then BAAB.
 Every launch is a fresh process serving a cold H0 request and 3 warm-steady requests (measure233.py). Fails closed.
 Prefill is not measured (owner policy). Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
@@ -6,7 +6,7 @@ argv: [CONC=1,4,8] [ORDERS=aba,bab]
 """
 import csv, json, pathlib, statistics, subprocess, sys
 
-ROOT = pathlib.Path('<work>/qwen4-bench/item233')
+ROOT = pathlib.Path('<work>/qwen4-bench/run')
 LOGS = ROOT / 'logs'
 CONC = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1,4,8').split(',')]
 PREFIXES = (sys.argv[2] if len(sys.argv) > 2 else 'abba,baab').split(',')
@@ -20,7 +20,7 @@ def memavail_gib():
 
 
 def ram_guard(tag, need=12.0, limit=2400):
-    # Item #233: external host-RAM pressure (another tenant) contaminated baab-c8; wait (bounded) for >= need GiB MemAvailable.
+    # Internal run: external host-RAM pressure (another tenant) contaminated baab-c8; wait (bounded) for >= need GiB MemAvailable.
     t0 = time.time()
     while memavail_gib() < need:
         if time.time() - t0 > limit:

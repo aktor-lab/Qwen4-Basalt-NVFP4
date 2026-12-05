@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — Item #70 Tier-3 Cold ABBA: Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea459319`) vs `6bd4e41480` on Official `#1263` Pack, 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — internal run Tier-3 Cold ABBA: Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea459319`) vs `6bd4e41480` on Official `#1263` Pack, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -6,20 +6,20 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > **Verdict: KEEP (Parity-clean / speed-neutral rebase on RTX PRO 6000; NOT a >=+5% breakthrough over `6bd4e41480`).**
 > - **Tier-1 Exact Greedy Parity (`--deterministic-parity`)**: **100% PASS** across every tested mode (`--spec 0`, explicit `--dflash2`, `--drafter dflash2 --dflash2`, and `--drafter mtp`): **768/768** solo + consecutive pos-0 `zero_slot` (`conv/struct/prose` ×2, **384/384** `[3..5]` vs `[0..2]` repeat exact) and **512/512** `c=4` held batch (`conv/struct/prose/code`).
 > - **Cold Bracketed ABBA (8192 ctx, `a3b_down_stream_min=65, df2_max_t=8, q80p_2048=0`)**: Speed-neutral within ±0.8% noise across all 8 measured cells (`c=1,4,8` DFlash2, `c=1,4,8` MTP, and `c=32,64` DFlash2) with identical VRAM (`23,126 MiB` / `23,032 MiB` / `37,306 MiB`) and zero resource-limited cells or OOMs up to `c=64` (`2,114.45` agg decode tok/s, >60 GiB VRAM headroom).
-> - **PRO 6000 `df2_max_t=8` lane note**: Compared against Item #65's `df2_max_t=40` bracket on `6bd4e41480`, holding `df2_max_t=8` improves PRO 6000 `c=4` from `461.19 / 889.09` to **`485.78 / 957.52` tok/s (+5.3% E2E / +7.7% decode)** and `c=8` from `528.34 / 1144.43` to **`551.71 / 1215.40` tok/s (+4.4% E2E / +6.2% decode)** while saving ~532 MiB VRAM (`23,126` vs `23,658` MiB).
+> - **PRO 6000 `df2_max_t=8` lane note**: Compared against internal run's `df2_max_t=40` bracket on `6bd4e41480`, holding `df2_max_t=8` improves PRO 6000 `c=4` from `461.19 / 889.09` to **`485.78 / 957.52` tok/s (+5.3% E2E / +7.7% decode)** and `c=8` from `528.34 / 1144.43` to **`551.71 / 1215.40` tok/s (+4.4% E2E / +6.2% decode)** while saving ~532 MiB VRAM (`23,126` vs `23,658` MiB).
 
 ---
 
 ## Provenance
 
 - **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped), power limit locked at `600.00 W`.
-- **Queue Card:** `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json` (Item #70, `lease_epoch=9`, `worker=rtxpro6000-pro6000-wave8-champion-6fea4593`, `needs_build=false`; shared card left open for `RTX 5090 box`).
+- **Queue Card:** `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json` (internal run, `lease_epoch=9`, `worker=rtxpro6000-pro6000-wave8-champion-6fea4593`, `needs_build=false`; shared card left open for `RTX 5090 box`).
 - **Official Pack:** `jesdga/Qwen4-35B-A3B-Basalt` (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0)
   - **SHA-256 (verified):** `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`
   - **Note on `--drafter dflash2`:** The official `#1263` pack has MTP embedded and no embedded `dflash2` section (`--drafter dflash2` without `--dflash2` exits `rc=2`: `has no dflash2 section` on both baseline and candidate). External NVFP4-planed DFlash2 drafter path: `/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2` (`model.safetensors` SHA-256 `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`).
 - **Baseline (`A`, `6bd4e41480`):** `6bd4e4148035c62dc48501e44976f39dec952ab3` (`rtxpro6000:/scratch/work/optbot52/reference-portable/basalt`)
   - **SHA-256 (verified):** `41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463`
-- **Candidate (`B`, `6fea459319`):** `6fea45931921c69e71ea48935dcafc3044f28420` (`Maxrio9/basalt-lab`, `rebase/qwen4-main-9de6226b-wave8-champion`, `rtxpro6000:/scratch/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05/basalt`)
+- **Candidate (`B`, `6fea459319`):** `6fea45931921c69e71ea48935dcafc3044f28420` (`private lab engine`, `rebase/qwen4-main-9de6226b-wave8-champion`, `rtxpro6000:/scratch/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05/basalt`)
   - **SHA-256 (verified):** `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05`
 - **Fixed Lane Settings (all arms):** `--kv int8 --ple-io direct --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --ram-reserve-mib 4096 --vram-reserve-mib 6200 --pool-workers 4 --prefill-cpu-share 0 --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0`.
 

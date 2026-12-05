@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #204: Unified RC2 Champion Stack Exact Greedy + Item #129 Slot-0 Parity on RTX PRO 6000 (sm_120).
+"""Internal run: Unified RC2 Champion Stack Exact Greedy + internal run Slot-0 Parity on RTX PRO 6000 (sm_120).
 Candidate RC2: 6278d54247f615a6103b7b917b87d6d173cfa13d (CAS a47d58bb...)
 Baseline  RC1: 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc (CAS 72cc3331...)
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item204-rc2-unified-stack")
+ROOT = Path("/scratch/work/rc2-unified-stack")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -25,7 +25,7 @@ MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = "/scratch/src/basalt-rc2-unified/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = Path("/scratch/work/lane1-pro6000/fixtures")
-SLOT0_FIXTURES = Path("/scratch/work/item192-optbot176-54714cdb/fixtures")
+SLOT0_FIXTURES = Path("/scratch/work/optbot176-54714cdb/fixtures")
 
 ENV = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES="0")
 CTX = 8192
@@ -66,7 +66,7 @@ def make_8k_prompt(tag: str, slot: int, wl: str | None = None) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item204-parity:{tag}:{wl}:{slot}"
+    nonce = f"parity:{tag}:{wl}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)
@@ -243,7 +243,7 @@ def run_c1_fresh_oracle(tag: str, binary: str, spec_mode: str, prompts: list[str
 
 
 def run_slot0_session(tag: str, binary: str, spec_mode: str, fx: list[str]):
-    """Item #129 slot-0 parity: single process running w1 -> w8 -> w8perm."""
+    """Internal run slot-0 parity: single process running w1 -> w8 -> w8perm."""
     folder = OUT / "slot0" / f"{tag}_{spec_mode}"
     if (folder / "rounds.json").exists() and (folder / "meta.json").exists():
         print(f"  [reuse] slot0 {tag}_{spec_mode}", flush=True)
@@ -415,7 +415,7 @@ def main():
             write_json(OUT / "summary.json", results)
             sys.exit(1)
 
-    # --- PART 3: Item #129 Slot-0 Admission Parity (w1 -> w8 -> w8perm) in Plain and DF2 ---
+    # --- PART 3: Internal run Slot-0 Admission Parity (w1 -> w8 -> w8perm) in Plain and DF2 ---
     fx8 = [(SLOT0_FIXTURES / f"f{i:02d}.ids").read_text().strip() for i in range(8)]
     s0_res = {}
     cand_rounds_by_mode = {}

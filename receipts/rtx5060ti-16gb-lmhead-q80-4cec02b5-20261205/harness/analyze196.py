@@ -1,4 +1,4 @@
-"""Item #196 A/B/A analysis (A = base 4e74c440 RC1, B = cand 4cec02b5). Equal collaborators: Lasse (Maxrio9) and
+"""Internal run A/B/A analysis (A = base 4e74c440 RC1, B = cand 4cec02b5). Equal collaborators: Lasse (Maxrio9) and
 Niklas Lenz (Nipale-ai, @niklaslenz_ai). Usage: analyze196.py LOGDIR > aba196-analysis.json
 Metrics per launch: warm = mean of 3 warm-steady phases; H0 = cold first request.
   agg_decode = (generated - streams) / (last token - first token); e2e = generated / (submit -> last token);

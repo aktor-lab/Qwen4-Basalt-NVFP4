@@ -1,4 +1,4 @@
-"""Item #67 optbot61 Arms A and C: Tier-1 deterministic batch parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 7e145fe3.
+"""Internal run optbot61 Arms A and C: Tier-1 deterministic batch parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 7e145fe3.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: gate67.py PHASE SLOTS   PHASE in batchAA | batchspec
   batchAA  : Arm A - c=4 real BGEN --spec 0 --deterministic-parity (det=1), 2 cold launches H + 2 cold launches D
@@ -6,7 +6,7 @@ usage: gate67.py PHASE SLOTS   PHASE in batchAA | batchspec
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("<work>/runs/item106-rc1-unified-4e74c440")
+ROOT = pathlib.Path("<work>/runs/rc1-unified-4e74c440")
 LOGS = ROOT / "logs"
 import os
 ENGINE = os.environ.get("ENGINE", "/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt")
@@ -19,7 +19,7 @@ CRASH = ("SIGSEGV", "basalt crash", "Aborted", "core dumped", "out of memory", "
 
 
 def run(mode, sname, plan, rep):
-    det = 1  # Item #67 requires --deterministic-parity (det=1) on real BGEN batch runs
+    det = 1  # Internal run requires --deterministic-parity (det=1) on real BGEN batch runs
     spec, drafter = SPECS[sname]
     exp = ",".join([PLAN[plan], PIN] + ([DF2] if drafter == "df2" else []))
     tag = f"S{SLOTS}-{mode}-{sname}-{plan}-det{det}-{rep}"

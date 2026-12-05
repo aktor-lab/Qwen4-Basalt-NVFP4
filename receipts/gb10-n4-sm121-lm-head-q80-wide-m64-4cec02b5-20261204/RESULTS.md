@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #4, sm_121a): wide M=16/32/64 Q8_0 MMA LM head `4cec02b5` vs RC1 `4e74c440` (Item #153)
+# GB10 (DGX Spark #4, sm_121a): wide M=16/32/64 Q8_0 MMA LM head `4cec02b5` vs RC1 `4e74c440` (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -13,8 +13,8 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #4 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-B), `basalt-sm121`, Item #153, lease epoch 7 |
-| Candidate | `Maxrio9/basalt-lab` `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (basalt sha256 `643af94a6aff67f3799a5ae81a4180f4b0e5f31508e9d874675a961c4188f752`) |
+| Card / lane | DGX Spark #4 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-B), `basalt-sm121`, internal run, lease epoch 7 |
+| Candidate | `private lab engine` `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (basalt sha256 `643af94a6aff67f3799a5ae81a4180f4b0e5f31508e9d874675a961c4188f752`) |
 | Baseline | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (basalt sha256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a`) |
 | Build | Both binaries built on DGX Spark #4 with the same toolchain: CUDA 13.0.88, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `121a-real`, `-Xptxas=-v`. Source diff: `src/kernels/cuda/native_mmvq.cu` only (+105 lines), no edits made here. |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt`, sha256 `e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5` (copied from RTX 5090 box). DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2` (`model.safetensors` `50dd263e…`) |
@@ -31,7 +31,7 @@ The engine's own `tools/batch_identity.py` ran for each binary with the GB10 car
 | spec 0 | 107 | 13,696 / 13,696 | 0 | 97.9 → 96.7 / 144.7 → 150.2 / 113.7 → 148.0 |
 | DFlash2 (spec 8) | 107 | 13,696 / 13,696 | 0 | 152.0 → 150.7 / 201.6 → 201.9 / 176.7 → 229.7 |
 
-DFlash2 was actively drafting during the reference runs (77/214, 114/126 and 71/237 drafts accepted, identical on both binaries). Within each binary, alone vs together differs for the conv/prose slots on **both** base and candidate (`BATCH DIFFERS`). This is the GB10 batch non-invariance already recorded in Items #93/#107, not a candidate regression.
+DFlash2 was actively drafting during the reference runs (77/214, 114/126 and 71/237 drafts accepted, identical on both binaries). Within each binary, alone vs together differs for the conv/prose slots on **both** base and candidate (`BATCH DIFFERS`). This is the GB10 batch non-invariance already recorded in internal runs, not a candidate regression.
 
 ## 2. 8K decode + concurrency ABBA (`abba/`, `abba_summary.json`)
 
@@ -55,7 +55,7 @@ DFlash2 was actively drafting during the reference runs (77/214, 114/126 and 71/
 
 Metric caveat: `median_agg_decode_tok_s` (total decode tokens / decode span) is bimodal at c ≥ 4 with 8K prompts. The span depends on how the serialized prefills overlap the first decodes, so one plain c=16 base arm reads 76.5 (code) vs 197.7 (structured). Same-binary arms swing by up to 50%, so that metric is not used for the verdict (it is still in `abba_summary.json`).
 
-Cross-check with Item #116 (RTX PRO 4500, sm_120a): plain 8K c=32 aggregate decode +6.56%. On GB10 the per-stream gain at c=32 is larger (+13.4%). This fits GB10's lower memory bandwidth: re-reading the ~540 MB Q8_0 LM head `ceil(rows/8)` times per step costs proportionally more there.
+Cross-check with internal run (RTX PRO 4500, sm_120a): plain 8K c=32 aggregate decode +6.56%. On GB10 the per-stream gain at c=32 is larger (+13.4%). This fits GB10's lower memory bandwidth: re-reading the ~540 MB Q8_0 LM head `ceil(rows/8)` times per step costs proportionally more there.
 
 ## Reproduction
 

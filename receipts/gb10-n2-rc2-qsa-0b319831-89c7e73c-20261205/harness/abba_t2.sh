@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Item #281 cold A1 -> B1 -> B2 -> A2 8K iterate ABBA on DGX Spark #6 (GB10 sm_121a), --drafter dflash2-nvfp4,
+# Internal run cold A1 -> B1 -> B2 -> A2 8K iterate ABBA on DGX Spark #6 (GB10 sm_121a), --drafter dflash2-nvfp4,
 # prose/code/conv/structured x c=1/4/8, then fast_gate --tier 2 --quality-mode exact --parity-first.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai).
 set -uo pipefail
-I=$HOME/qwen4-work/item281; H=$I/h; OUT=$I/out; CAS=$HOME/qwen4-cas
-export PATH=$HOME/venv-fitq/bin:$PATH  # serve deps (jinja2), same venv as Item #257
+I=$HOME/qwen4-work/run; H=$I/h; OUT=$I/out; CAS=$HOME/qwen4-cas
+export PATH=$HOME/venv-fitq/bin:$PATH  # serve deps (jinja2), same venv as internal run
 A=$CAS/45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f/basalt
 B=$(cat $I/cand_bin.txt)
 ABA=$OUT/aba; rm -rf $ABA; mkdir -p $ABA; rm -f $I/cal-cache.json
@@ -22,4 +22,4 @@ python3 $I/q/tools/fast_gate.py --candidate 89c7e73cfc2722d800c53ccd7794b64933ae
   --perf-cmd "cat $OUT/perf_for_gate.json" --parent-binary $A --candidate-binary $B --cas-root $CAS --out $OUT/fast_gate_tier2.json
 echo "fast_gate tier2 rc=$?"
 python3 -c 'import json;d=json.load(open("'$OUT'/fast_gate_tier2.json"));print("TIER2",d["status"],json.dumps(d.get("stage1_perf")))'
-echo ITEM281_ABBA_COMPLETE
+echo ABBA_COMPLETE

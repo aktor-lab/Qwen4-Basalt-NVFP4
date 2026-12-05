@@ -1,4 +1,4 @@
-"""Item #62 Tier-1 exact greedy parity orchestrator on RTX 5060 Ti box (16 GB low-cache).
+"""Internal run Tier-1 exact greedy parity orchestrator on RTX 5060 Ti box (16 GB low-cache).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json

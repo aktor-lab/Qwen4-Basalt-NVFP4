@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Item #209 ABBA summary: per arm, median over workloads of each metric, mean of the two bracketed reps;
+"""Internal run ABBA summary: per arm, median over workloads of each metric, mean of the two bracketed reps;
 delta vs control A (A1/A2 bracket). Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import json, statistics, sys
 from pathlib import Path
 W = Path(sys.argv[1])
 ARMS = {"A": ["A1", "A2"], "B1": ["B1a", "B1b"], "B2": ["B2a", "B2b"], "B3": ["B3a", "B3b"]}
 METRICS = ["median_stream_tok_s", "median_agg_tok_s", "median_agg_decode_tok_s", "median_ttft_s"]
-out = {"schema": "item209-abba/1", "order": ["A1", "B1a", "B2a", "B3a", "B3b", "B2b", "B1b", "A2"], "ctx": {}}
+out = {"schema": "abba/1", "order": ["A1", "B1a", "B2a", "B3a", "B3b", "B2b", "B1b", "A2"], "ctx": {}}
 for ctx in ("8k", "short"):
     res = {}
     for c in (4, 8):

@@ -1,8 +1,8 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): RC2 `6278d542` + upstream `0b319831` QSA fixes `89c7e73c` vs Unified RC2 `6278d542`: cross-arch exact gate (Item #281)
+# GB10 (`DGX Spark #2`, `sm_121a`): RC2 `6278d542` + upstream `0b319831` QSA fixes `89c7e73c` vs Unified RC2 `6278d542`: cross-arch exact gate (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-Card: `queue/basalt-sm121/012-rc2-6278d542-plus-upstream-0b319831-qsa-fixes-16gb-sm121-cross.json` (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the `basalt-sm120` Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (Item #262).
+Card: `queue/basalt-sm121/012-rc2-6278d542-plus-upstream-0b319831-qsa-fixes-16gb-sm121-cross.json` (`tier_class=exact`, `kl_bracket=exact`). It was auto-promoted from the `basalt-sm120` Tier-2 PASS. The same commit is KEEP on `RTX 5060 Ti box` 16 GB (internal run).
 
 ## Summary
 
@@ -21,11 +21,11 @@ Card: `queue/basalt-sm121/012-rc2-6278d542-plus-upstream-0b319831-qsa-fixes-16gb
 
 | Arm | Commit | CAS SHA-256 (DGX Spark #2 `~/qwen4-cas`) | Toolchain |
 |---|---|---|---|
-| A (A1, A2) | `6278d54247f6` (Unified RC2) | `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` (existing, Item #257) | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` |
+| A (A1, A2) | `6278d54247f6` (Unified RC2) | `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f` (existing, internal run) | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` |
 | B (B1, B2) | `89c7e73cfc27` | `50a969032a8aa1bc0997e04fd7684df7c731b6425ee9ae4ed95ec9cdccf09d1a` (new) | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` |
 
 - B was built on DGX Spark #2 itself with `tools/basalt_build.sh --arch sm_121 --parent-commit 6278d542` (`harness/build.sh`). This used Makefiles with no ccache (none is installed on DGX Spark #2), the same as the parent build. No builds ran on CPU host or DGX Spark #1. There were zero kernel edits.
-- `basalt_build.sh` exits at the absolute Tier-0 gate because of spills that already exist in RC2 (`mkmid*`, `k_mid*` etc.); the parent CAS entry has `tier0_passed=false` for the same reason. B was therefore staged with `compile_stage.py stage`, and Tier-0 is judged as a delta against the parent: `out/tier0_delta_89c7e73c_vs_6278d542_sm121.json`, made by `harness/tier0_delta281.py`, which normalizes the anonymous-namespace hashes. The parent log is the full RC2 build log from Item #257 (4,052 entries, 8,201 parsed kernel records, the same counts as B).
+- `basalt_build.sh` exits at the absolute Tier-0 gate because of spills that already exist in RC2 (`mkmid*`, `k_mid*` etc.); the parent CAS entry has `tier0_passed=false` for the same reason. B was therefore staged with `compile_stage.py stage`, and Tier-0 is judged as a delta against the parent: `out/tier0_delta_89c7e73c_vs_6278d542_sm121.json`, made by `harness/tier0_delta281.py`, which normalizes the anonymous-namespace hashes. The parent log is the full RC2 build log from internal run (4,052 entries, 8,201 parsed kernel records, the same counts as B).
 - 4 QSA `append` kernel names differ only because their signature gained one parameter (`RopeTabE` → `RopeTabES7_`). Neither version spills.
 - Each arm used its own tree's `serve/` layer, because the candidate changes `serve/*.py`: `srcA` = `6278d542`, `src` = `89c7e73c`. The expert profile is byte-identical in both trees.
 
@@ -53,11 +53,11 @@ These are raw `basalt --serve` integer-ID runs with `temperature=0 seed=42`. Eac
 Notes:
 
 - On raw `--serve`, the "default" mode does not draft (its spec counters are 0). It therefore duplicates spec0 and was not counted toward the spec8 gate. The `fast_gate` spec8 parity input is `spec8` + `df2nvfp4` (9,728 tokens).
-- **Pre-existing RC2 behavior, reproduced identically in both arms:** under `--spec 8` and `dflash2-nvfp4`, the `bgen8:0:conv` row differs from `--spec 0` in both A and B. This is the Item #253 divergence, fixed by `d72817f5` (Item #257). `d72817f5` is not part of this candidate. Neither arm introduces or removes it.
+- **Pre-existing RC2 behavior, reproduced identically in both arms:** under `--spec 8` and `dflash2-nvfp4`, the `bgen8:0:conv` row differs from `--spec 0` in both A and B. This is the internal run divergence, fixed by `d72817f5` (internal run). `d72817f5` is not part of this candidate. Neither arm introduces or removes it.
 
 ## Step 2: Cold A1 → B1 → B2 → A2 8K iterate ABBA (`out/aba/`, `out/aba_summary.json`, `out/fast_gate_tier2.json`)
 
-The run used `gpu_run.py run --profile iterate --lease-epoch 11` (job `item281-abba-t2b`). Each arm used a fresh cold server with `--drafter dflash2-nvfp4`. Each arm ran `bench/speed_receipt.py --profile iterate --workloads prose,code,conv,structured --concurrency 1,4,8 --calibrate-prompts` with 200 tokens per request, 2 reps, T=0, and a shared nonce seed and calibration cache. Actual prompts were 8,183–8,261 tokens. Each arm took about 5.5 min.
+The run used `gpu_run.py run --profile iterate --lease-epoch 11` (job `abba-t2b`). Each arm used a fresh cold server with `--drafter dflash2-nvfp4`. Each arm ran `bench/speed_receipt.py --profile iterate --workloads prose,code,conv,structured --concurrency 1,4,8 --calibrate-prompts` with 200 tokens per request, 2 reps, T=0, and a shared nonce seed and calibration cache. Actual prompts were 8,183–8,261 tokens. Each arm took about 5.5 min.
 
 Each table cell shows the A mean → B mean and the Δ. A = mean(A1, A2) and B = mean(B1, B2). The Sep column marks B outside the A1/A2 bracket, or "no".
 
@@ -89,7 +89,7 @@ Primary (mean of prose/code/conv):
 
 ### Odd numbers flagged
 
-- **\* c=4 per-stream is bimodal.** Single arms land near about 45 tok/s or about 51 tok/s, independent of the binary: code A1 45.25 / A2 50.93 / B1 49.95 / B2 45.19, structured A1 44.83 / others about 52, conv B1 48.44. The A spread reaches 11.8% (code) and 13.7% (structured). This is the same 8K-prefill-stagger sensitivity that Item #259 saw at c=4. The structured c=4 +8.51% and conv c=4 -2.24% stream figures are therefore noise, not signal. E2E c=4 is stable (A spread ≤1.6%) and within ±1.1% for all workloads.
+- **\* c=4 per-stream is bimodal.** Single arms land near about 45 tok/s or about 51 tok/s, independent of the binary: code A1 45.25 / A2 50.93 / B1 49.95 / B2 45.19, structured A1 44.83 / others about 52, conv B1 48.44. The A spread reaches 11.8% (code) and 13.7% (structured). This is the same 8K-prefill-stagger sensitivity that internal run saw at c=4. The structured c=4 +8.51% and conv c=4 -2.24% stream figures are therefore noise, not signal. E2E c=4 is stable (A spread ≤1.6%) and within ±1.1% for all workloads.
 - **code c=1 drifts in both arms.** A1/A2 are 96.27/90.24 and B1/B2 are 95.39/90.22. This tracks draft length (code c=1 `dl` 2.25 vs 2.10 run-to-run in both arms) and is not caused by the binary.
 - **conv c=1 stream -0.60% is separated below**, but the A spread there is only 0.18%. It is well inside the 2% guard, and conv c=1 E2E is +0.02%.
 - On the parent, draft acceptance and `dl` per workload at c=1 match the candidate: prose 41.5% / 2.50, conv 40% / 2.65, structured 44.5% / 2.95.
@@ -103,7 +103,7 @@ Primary (mean of prose/code/conv):
 
 ## Verdict logic
 
-This card promotes correctness fixes: QSA rotary-offset commit and session-cache handling. The gate is therefore exact parity plus no silent per-workload regression vs RC2, not a speed threshold. This is the same criterion as the Item #262 `RTX 5060 Ti box` KEEP. The results meet it:
+This card promotes correctness fixes: QSA rotary-offset commit and session-cache handling. The gate is therefore exact parity plus no silent per-workload regression vs RC2, not a speed threshold. This is the same criterion as the internal run `RTX 5060 Ti box` KEEP. The results meet it:
 
 - Parity is exact in every mode.
 - Tier-0 shows 0 new spills.
@@ -117,4 +117,4 @@ This card promotes correctness fixes: QSA rotary-offset commit and session-cache
 - Parity: `out/parity/{A,B}_{spec0,spec8,default,df2nvfp4}/` (`rows.json` = raw integer IDs, `cmd.json`, `guard.log`), plus `parity_summary.json`, `spec0_parity.json`, `spec8_parity.json`, and `out/fast_gate_tier1.json`.
 - ABBA: `out/aba/{A1_parent,B1_cand,B2_cand,A2_parent}/` (`receipt.json`, `launch.json`, `bench_cmd.json`, `leg_summary.json`, `nvsmi.csv`, `guard.log`), plus `out/aba_summary.json`, `out/perf_for_gate.json`, and `out/fast_gate_tier2.json`.
   - The `drafter_lines` in `leg_summary.json` came from the head of the shared, append-only engine log at `~/.cache/basalt/<pack>/engine.log`, so they show an older run. Each arm's own engine-log tail confirms its drafter: DFlash 2 head + scratch 719.18 MiB, loaded at 09:29 / 09:35 / 09:41 / 09:46 CET.
-- `harness/`: `build.sh`, `tier0_delta281.py`, `parity281.py`, `parity_gate281.py`, `parity_t1-1bb03d.sh`, `run_arm281.py`, `aggregate281.py`, `abba_t2.sh` (adapted from Items #257/#259).
+- `harness/`: `build.sh`, `tier0_delta281.py`, `parity281.py`, `parity_gate281.py`, `parity_t1-1bb03d.sh`, `run_arm281.py`, `aggregate281.py`, `abba_t2.sh` (adapted from internal runs).

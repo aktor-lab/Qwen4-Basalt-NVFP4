@@ -4,7 +4,7 @@
 **Date:** 2026-12-04  
 **Hardware:** `DGX Spark #1` (`spark-c5ed`, NVIDIA GB10 DGX Spark, `sm_121`, 121.69 GiB unified memory, stock clocks, `memguard.sh` 2.5 GiB soft / 4s hold / 1.0 GiB hard)  
 **Model:** `Qwen4-35B-A3B-NVFP4.basalt` + external drafter `RadixArk/Qwen4-35B-A3B-Dflash2`  
-**Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-1263-dflash2-champions`, commit `40b560297b5a9730c86497d266a8801aacdb2d17` (binary SHA-256: `c49e264cf72664353b7ff67cfc2bfe872952ae316a96708971ae1e41554fe6ee`)  
+**Candidate:** `private lab engine` branch `rebase/qwen4-1263-dflash2-champions`, commit `40b560297b5a9730c86497d266a8801aacdb2d17` (binary SHA-256: `c49e264cf72664353b7ff67cfc2bfe872952ae316a96708971ae1e41554fe6ee`)  
 **Parent / Baseline:** Upstream `#1263` head `af7153c7a74427d1bcf4e1987166cdaafa551a76` (binary SHA-256: `c15f63c5a4f89f2073c8f46f3f7ad3aafb53f44f0cc0445aac4f02fa40b1e128`)  
 **Prior GB10 Champion:** `b10815003999117488029d7f9f5785df9ef976a9` (`sm121/gb10-champion`)
 

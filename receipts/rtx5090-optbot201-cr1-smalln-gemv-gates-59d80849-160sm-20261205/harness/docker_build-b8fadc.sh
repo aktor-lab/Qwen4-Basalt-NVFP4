@@ -1,5 +1,5 @@
 #!/bin/bash
-# Item #292 (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen): toolchain-matched sm_120a builds of
+# Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen): toolchain-matched sm_120a builds of
 # parent e9cbba9f + candidate CR-1 59d80849 inside nvidia/cuda:13.0.2-devel-ubuntu24.04 (CUDA 13.0, GCC 13.3, glibc 2.39)
 # so both run on RTX 5090 box (Debian 13, glibc 2.41). CAS 142cb9a6 (host CUDA 13.4/GCC 15) needs GLIBC_2.43 and cannot load there.
 # RTX PRO 4500 box CCD1 only (--cpuset-cpus=6-11,18-23, -j6). Zero source/kernel edits.
@@ -7,21 +7,21 @@
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 R=./qwen4-basalt/qwen4-basalt
-T=/tmp/item292
+T=/tmp/run
 P=e9cbba9f6632c4bcf2d9cfea40014f59b9d77333
 C=59d808499a9445b494770f6e61606cb74bc1219e
 mkdir -p $T/logs $T/ccache
 for arm in parent cand; do
   S=$T/src-$arm; X=$P; [[ $arm == cand ]] && X=$C
   if [[ ! -d $S/.git ]]; then
-    git clone -q --shared --no-checkout $R/src-item214 $S
+    git clone -q --shared --no-checkout $R/src $S
     git -C $S checkout -q --detach $X
   fi
   test "$(git -C $S rev-parse HEAD)" = $X
 done
 set +e
-docker run --rm --name item292-build --hostname item292-docker-ubuntu2404 --cpuset-cpus=6-11,18-23 \
-  -v $T:$T -v $R/src-item214:$R/src-item214:ro -v $HOME/qwen4:$HOME/qwen4:ro -v $HOME/.cache/qwen4-cas:$HOME/.cache/qwen4-cas \
+docker run --rm --name build --hostname docker-ubuntu2404 --cpuset-cpus=6-11,18-23 \
+  -v $T:$T -v $R/src:$R/src:ro -v $HOME/qwen4:$HOME/qwen4:ro -v $HOME/.cache/qwen4-cas:$HOME/.cache/qwen4-cas \
   -e HOME=$HOME -e CCACHE_DIR=$T/ccache -e CCACHE_MAXSIZE=2G \
   nvidia/cuda:13.0.2-devel-ubuntu24.04 bash -c '
 set -uo pipefail

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #171 (DGX Spark #2, sm_121a): Exact greedy token-ID parity for NVFP4 DFlash2 2-bit draft head screen.
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for NVFP4 DFlash2 2-bit draft head screen.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 Runs every GPU process under memguard.sh (2.5 GiB soft / 4s hold / 1.0 GiB hard):
@@ -32,7 +32,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item171-02399f7b"
+SRC = HOME / "qwen4-work/wt-02399f7b"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 
@@ -445,7 +445,7 @@ def main() -> int:
         and checks["c1_spec8_screen1_vs_spec0"]["exact"]
     )
     summary = {
-        "schema": "item171-parity/1",
+        "schema": "parity/1",
         "overall_pass": overall_pass,
         "checks": checks,
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #70 Step 3: Cold bracketed ABBA on RTX PRO 6000 Blackwell (RTX PRO 6000 box) using official #1263 pack.
+"""Internal run Step 3: Cold bracketed ABBA on RTX PRO 6000 Blackwell (RTX PRO 6000 box) using official #1263 pack.
 Candidate 6fea459319 vs Baseline 6bd4e41480.
 Three cold 4-arm brackets (A1 -> B1 -> B2 -> A2):
   1) DFlash2 c=1,4,8:   --dflash2 /data/hf/RadixArk--Qwen4-35B-A3B-Dflash2 --max-running 8 --max-context 131072
@@ -13,17 +13,17 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 import contextlib, json, os, pathlib, re, signal, statistics, subprocess as sp, time, urllib.request as http
 from datetime import datetime, timezone
 
-OUT = pathlib.Path("/scratch/work/item70-wave8-champion-pro6000/abba")
+OUT = pathlib.Path("/scratch/work/wave8-champion-pro6000/abba")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_BASE = "/scratch/work/optbot52/reference-portable/basalt"
 BIN_CAND = "/scratch/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05/basalt"
-REPO_DIR = "/scratch/work/item65-wave8-pro6000/src"
+REPO_DIR = "/scratch/work/wave8-pro6000/src"
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/item65-wave8-pro6000/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/wave8-pro6000/src/data/profiles/qwen4exp-40x256.prof"
 VENV_PY = "/scratch/ocr-6000-venv/bin/python"
-SPEED_RECEIPT = "/scratch/work/item65-wave8-pro6000/speed_receipt.py"
+SPEED_RECEIPT = "/scratch/work/wave8-pro6000/speed_receipt.py"
 
 EXP_FIXED = "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0"
 

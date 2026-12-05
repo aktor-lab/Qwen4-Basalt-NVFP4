@@ -9,12 +9,12 @@ CAND_FULL="87f04e88fb8f2d97805534b532bc513b105317c0"
 CAND_SHORT="87f04e88"
 RC1_CAS="481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d"
 
-SRC_PARENT="$HOME/qwen4-work/wt-item229-20031013"
-BLD_PARENT="$HOME/qwen4-work/build-item229-20031013-sm121"
-SRC_CAND="$HOME/qwen4-work/wt-item229-87f04e88"
-BLD_CAND="$HOME/qwen4-work/build-item229-87f04e88-sm121"
+SRC_PARENT="$HOME/qwen4-work/wt-20031013"
+BLD_PARENT="$HOME/qwen4-work/build-20031013-sm121"
+SRC_CAND="$HOME/qwen4-work/wt-87f04e88"
+BLD_CAND="$HOME/qwen4-work/build-87f04e88-sm121"
 CAS="$HOME/qwen4-cas"
-OUT="$HOME/qwen4-work/item229"
+OUT="$HOME/qwen4-work/run"
 MEMGUARD="$HOME/qwen4/fleet/memguard.sh"
 
 echo "=== 1. Direct nvcc -Xptxas=-v on touched TU native_qsa_indexer.cu (parent & cand) ==="
@@ -110,7 +110,7 @@ tier0_pass = (
 )
 
 report = {
-    "schema": "item229-tier0/1",
+    "schema": "tier0/1",
     "commit": c_cand,
     "parent_commit": parent_full,
     "sm_arch": "sm_121",
@@ -175,7 +175,7 @@ echo "--- CPU CTests ---"
 ctest --test-dir "$BLD_CAND" -R '^(core_header_tests|program_header_tests|version_flag_test|list_flags_test)$' --output-on-failure | tee "$OUT/ctest_cpu.log"
 
 echo "--- Python serve unit tests (test_parallel.py) ---"
-PYTHONPATH="$SRC_CAND" "$HOME/qwen4-work/item19/venv/bin/python" -m unittest -v "$SRC_CAND/serve/tests/test_parallel.py" 2>&1 | tee "$OUT/pytest_serve_parallel.log"
+PYTHONPATH="$SRC_CAND" "$HOME/qwen4-work/run/venv/bin/python" -m unittest -v "$SRC_CAND/serve/tests/test_parallel.py" 2>&1 | tee "$OUT/pytest_serve_parallel.log"
 
 echo "--- GPU bitwise kernel parity tests (under memguard) ---"
 run_gpu_test() {

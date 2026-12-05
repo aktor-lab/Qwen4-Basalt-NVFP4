@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): RC3 Unified Stack `5ca68ce9` vs Unified RC2 `6278d542` — 8K Decode c=1..64 (Item #259, card `item239-gb10-rc3-unified-sm121`)
+# GB10 (`DGX Spark #2`, `sm_121a`): RC3 Unified Stack `5ca68ce9` vs Unified RC2 `6278d542` — 8K Decode c=1..64 (internal run, card `gb10-rc3-unified-sm121`)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -8,7 +8,7 @@
 - **Exact greedy parity: PASS — 8,448 / 8,448 tokens bit-exact** (spec0 2,560, spec8+screen 2,560, spec8 screen-off 2,560, c=1 DF2-vs-spec0 768). `fast_gate` Tier-1 and Tier-2 (exact, parity-first) both **PASS**, `toolchain_check: match`.
 - **Not a breakthrough** (no cell >= +5%).
 - RC3 = RC2 `6278d542` + NVFP4 DF2 2-bit head screen with tail_lse fix (`02399f7b`+`4c32380d`, gated `--exp df2_nvfp4_head_screen=1`) + 8 upstream QSA rotary / session-cache commits (`20031013..87f04e88`). Branch `lab/optbot/rc3-gb10-unified` @ `5ca68ce9e1684cd159c28747287f95adb00d4ac7`.
-- RC3 does **not** contain Item #254's `736b4dec` sm_121 DF2 c=4 window-cap default (+5.46% c=4 short / +2.62% 8K c=4 vs RC2). The current GB10 champion line is therefore ahead of RC3 at c=4 without further rebase work.
+- RC3 does **not** contain internal run's `736b4dec` sm_121 DF2 c=4 window-cap default (+5.46% c=4 short / +2.62% 8K c=4 vs RC2). The current GB10 champion line is therefore ahead of RC3 at c=4 without further rebase work.
 
 ## Arms & Toolchain
 
@@ -18,15 +18,15 @@
 | B (B1) | `5ca68ce9e168` (RC3 unified) | `4cb5553f5e448d67bdc214e92fed6e5d2d6bc9096959cd7051645010126bc955` | CUDA `13.0.88` / GNU `13.3.0` / `sm_121` | `df2_nvfp4_head_screen=1` |
 
 - Both pre-built CAS binaries were used as-is (no rebuild, zero kernel edits). `cas_toolchain.check_ab_toolchains`: `status: "match"`, `diffs: []`.
-- **CAS repair note:** the B CAS directory on DGX Spark #2 held only `manifest.json` (the `basalt` blob was never copied in). The binary at `~/qwen4-work/wt-item239-rc3-5ca68ce9/bin/basalt` hashes to exactly `4cb5553f…bc955` and was copied into the CAS entry after `sha256sum -c` verification (`out/cas_sha256.txt`).
-- Each arm ran its own tree's Python serve layer (`wt-item251-6278d542` for A, `wt-item239-rc3-5ca68ce9` for B) since RC3 touches `serve/*.py`; expert profile and bench `.ids` fixtures are byte-identical across trees (md5 verified).
-- Screen activation verified in the shared engine log: B1 loaded "DFlash 2 2-bit head screen + scratch ready (total 594.88 MiB)"; A1/A2 loaded "DFlash 2 head + scratch ready (total 719.18 MiB)" (-124.30 MiB drafter VRAM, matching Item #217).
+- **CAS repair note:** the B CAS directory on DGX Spark #2 held only `manifest.json` (the `basalt` blob was never copied in). The binary at `~/qwen4-work/wt-rc3-5ca68ce9/bin/basalt` hashes to exactly `4cb5553f…bc955` and was copied into the CAS entry after `sha256sum -c` verification (`out/cas_sha256.txt`).
+- Each arm ran its own tree's Python serve layer (`wt-6278d542` for A, `wt-rc3-5ca68ce9` for B) since RC3 touches `serve/*.py`; expert profile and bench `.ids` fixtures are byte-identical across trees (md5 verified).
+- Screen activation verified in the shared engine log: B1 loaded "DFlash 2 2-bit head screen + scratch ready (total 594.88 MiB)"; A1/A2 loaded "DFlash 2 head + scratch ready (total 719.18 MiB)" (-124.30 MiB drafter VRAM, matching internal run).
 
 ## Environment & Launch Contract
 
 - **Host / GPU:** `DGX Spark #2` (`NVIDIA GB10`, 121 GiB unified, `sm_121a`), lease epoch `24`.
 - **Model / Drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (`--spec 8`).
-- **Server flags (RC2 GB10 champion set, Item #254 / #217; identical across arms except B's extra exp key):**
+- **Server flags (RC2 GB10 champion set, internal run / #217; identical across arms except B's extra exp key):**
   `serve.server --max-running 32 --max-context 8848 --expert-cache 10240 --expert-profile data/profiles/qwen4exp-40x256.prof --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --answer-room 0 --kv int8 --ple-io mapped --suffix-draft 0 --spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2 --exp a3b_down_stream_min=65,q80p_2048=1[,df2_nvfp4_head_screen=1]`
 - `--max-running 32` is the champion setting, so the c=64 cell queues half its requests server-side (same for both arms).
 - **Memory guard & swap:** `memguard.sh 2.5 GiB soft / 4s hold / 1.0 GiB hard` on all 3 ABA servers and all 5 parity engines; **0 kills**, **0 swap-out pages** (`pswpout` delta 0 for every arm). Peak RSS A1 51.32 / B1 51.06 / A2 51.30 GiB; min `MemAvailable` A1 64.93 / B1 65.21 / A2 64.81 GiB.
@@ -34,7 +34,7 @@
 
 ## Step 1: Exact Greedy Parity (`out/parity/`, `out/fast_gate_tier1.json`)
 
-`gpu_run.py run --job-id item259-parity-t1b --lease-epoch 24`. c=1 solo (`conv`/`struct`/`prose`, 256 tok each) + real overlapping `BGEN … more=1` rounds at c=2,4,8 (128 tok/slot; slot 0 = 8K prompt), `temperature=0 seed=42`, `--max-running 8`:
+`gpu_run.py run --job-id parity-t1b --lease-epoch 24`. c=1 solo (`conv`/`struct`/`prose`, 256 tok each) + real overlapping `BGEN … more=1` rounds at c=2,4,8 (128 tok/slot; slot 0 = 8K prompt), `temperature=0 seed=42`, `--max-running 8`:
 
 | Comparison | Tokens | Result |
 |---|---:|---|
@@ -47,7 +47,7 @@ Draft accounting over the parity spec8 suites is identical in all three engines 
 
 ## Step 2: Cold Matched `A1 -> B1 -> A2`, Calibrated 8K Iterate (`out/aba_summary.json`, `out/fast_gate_tier2.json`)
 
-`gpu_run.py run --job-id item259-aba-t2 --lease-epoch 24 --profile iterate` (4,023 s; arms 1,339 / 1,329 / 1,330 s). Each arm = fresh cold server, `speed_receipt.py --profile iterate --calibrate-prompts` (8,192-tok `code`/`structured` prompts, 200 tok, 2 reps, T=0), c=1,4,8,16,32,64, shared calibration cache.
+`gpu_run.py run --job-id aba-t2 --lease-epoch 24 --profile iterate` (4,023 s; arms 1,339 / 1,329 / 1,330 s). Each arm = fresh cold server, `speed_receipt.py --profile iterate --calibrate-prompts` (8,192-tok `code`/`structured` prompts, 200 tok, 2 reps, T=0), c=1,4,8,16,32,64, shared calibration cache.
 
 ### E2E aggregate tok/s (median over workloads)
 
@@ -75,11 +75,11 @@ c=1 per-workload stream: `code` A 106.91 / 106.78 → B 110.49 (+3.4%, separated
 
 ### Metric note (pre-declared primary metric unusable)
 
-The harness pre-declared `median_agg_decode_tok_s` as the primary metric. It turned out to be bimodal at c=4..16 on this workload (e.g. A1 c=4 `code` 183.4 vs B1 75.3 vs A2 132.2; A-spread 17.7% / 72.8% / 52.3% at c=4/8/16), because its decode window depends on how staggered 8K prefills overlap. It is reported in `out/aba_summary.json` (`*_dec` keys) but not used for the verdict; E2E aggregate and per-stream (the Item #254 metrics) are used instead. Neither metric meets a KEEP threshold, so the verdict is the same either way.
+The harness pre-declared `median_agg_decode_tok_s` as the primary metric. It turned out to be bimodal at c=4..16 on this workload (e.g. A1 c=4 `code` 183.4 vs B1 75.3 vs A2 132.2; A-spread 17.7% / 72.8% / 52.3% at c=4/8/16), because its decode window depends on how staggered 8K prefills overlap. It is reported in `out/aba_summary.json` (`*_dec` keys) but not used for the verdict; E2E aggregate and per-stream (the internal run metrics) are used instead. Neither metric meets a KEEP threshold, so the verdict is the same either way.
 
 - `fast_gate.py --tier 2 --quality-mode exact --parity-first --max-regression-pct 2.0`: **PASS** (no-regression gate on the decode metric; it is a pass/fail floor, not the KEEP criterion).
 
-### Per-workload `code` medians (Item #267 gating: decide on free-form workloads, `structured` informational)
+### Per-workload `code` medians (internal run gating: decide on free-form workloads, `structured` informational)
 
 The `iterate` profile's workloads are `code` + `structured`; `code` is the only primary (prose/code/conv) workload covered.
 
@@ -92,11 +92,11 @@ The `iterate` profile's workloads are `code` + `structured`; `code` is the only 
 | 32 | 77.75 / **78.20** / 78.14 | +0.33% | 11.53 / **11.56** / 11.54 | +0.22% |
 | 64 | 78.20 / **78.24** / 78.11 | +0.11% | 11.55 / **11.54** / 10.98 | +2.44% (A2 outlier) |
 
-`code` c=1 decode clears +2% (+3.41%, separated), consistent with Item #217's c=1 screen gain, but `code` c=4 regresses beyond both the 1% `code` guard and the -2% card guard (-3.97% stream, separated). This does not change the verdict.
+`code` c=1 decode clears +2% (+3.41%, separated), consistent with internal run's c=1 screen gain, but `code` c=4 regresses beyond both the 1% `code` guard and the -2% card guard (-3.97% stream, separated). This does not change the verdict.
 
 ## Verdict Logic
 
-KEEP requires exact parity AND (c=1 >= +2% OR c=4/c=8 >= +2%) with no other concurrency < -2%. Parity is exact, but c=1 is +0.96% stream / -0.14% E2E, c=4 is -0.64% E2E / -2.22% stream (separated below), and c=8 is +0.05% / -0.11%. Under Item #267 per-workload gating, `code` c=1 is +3.41% but `code` c=4 is -3.97% stream / -1.40% E2E (both separated below), violating the regression guards. **→ REJECT** for promotion of RC3 as-is. A Neon audit precedes any future promotion claim.
+KEEP requires exact parity AND (c=1 >= +2% OR c=4/c=8 >= +2%) with no other concurrency < -2%. Parity is exact, but c=1 is +0.96% stream / -0.14% E2E, c=4 is -0.64% E2E / -2.22% stream (separated below), and c=8 is +0.05% / -0.11%. Under internal run per-workload gating, `code` c=1 is +3.41% but `code` c=4 is -3.97% stream / -1.40% E2E (both separated below), violating the regression guards. **→ REJECT** for promotion of RC3 as-is. A Neon audit precedes any future promotion claim.
 
 ## Files
 

@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`sm_120a`, 188 SMs, 600 W): Unified RC2 Champion Stack (`6278d542` vs RC1 `4e74c440`) — Item #204
+# RTX PRO 6000 Blackwell 96 GB (`sm_120a`, 188 SMs, 600 W): Unified RC2 Champion Stack (`6278d542` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -7,11 +7,11 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 ## Summary
 
 - **Verdict (PRO 6000 96 GB):** **PASS / KEEP — SUPER-ADDITIVE CHAMPION STACK READY FOR RELEASE BOT PUBLIC PROMOTION.**
-  - Stacks all four verified KEEP lines cleanly (0 merge conflicts) atop RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` on private branch `Maxrio9/basalt-lab@release/qwen4-rc2-unified` (`6278d54247f615a6103b7b917b87d6d173cfa13d`):
+  - Stacks all four verified KEEP lines cleanly (0 merge conflicts) atop RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` on private branch `private lab engine@release/qwen4-rc2-unified` (`6278d54247f615a6103b7b917b87d6d173cfa13d`):
     1. `4cec02b5` — Wide `M=16/32/64` Q8_0 MMA LM head (`native_q80_mma_wide_kernel`)
     2. `11875920` (cherry-pick of `62efa29d`) — Neon-High Strike #1 (`c=1..64` FFN HC-read fusion, parallel shared expert, vectorized `combine4_pdl_kernel` + 39 PDL2 overlaps, async PLE staging, persistent `k_mid<8>`, fused DF2 commit+draft graph)
-    3. `2dcbcaf6` + `26320e2b` (cherry-pick of `d77c9e3c` + `54714cdb`) — Item #129 / #192 slot-0 deferred-commit admission & solo `ple_prev` leak fix + CPU CTest
-    4. `6278d542` (cherry-pick of `1f760013`) — Item #155 16 GB cold Linux `mmap` `MADV_RANDOM` / `advise_cpu` readahead-storm fix
+    3. `2dcbcaf6` + `26320e2b` (cherry-pick of `d77c9e3c` + `54714cdb`) — internal run / #192 slot-0 deferred-commit admission & solo `ple_prev` leak fix + CPU CTest
+    4. `6278d542` (cherry-pick of `1f760013`) — internal run 16 GB cold Linux `mmap` `MADV_RANDOM` / `advise_cpu` readahead-storm fix
   - **Super-additive speedups across EVERY SINGLE CELL `c=1..64` (11/11 cells positive, 10/11 cells >= `+3.9%`, 8/11 cells >= `+5.1%`, breaking `+10%` and `2,392 tok/s` at `c=64`):**
     - **Plain `c=1`:** **`331.47 -> 349.21 tok/s` (`+5.35%`**, CI95 `[+5.07%, +5.68%]`, `-0.153 ms/step`, `0 MiB` VRAM delta)
     - **DF2 `c=1`:** **`592.27 -> 606.84 tok/s` (`+2.46%` wire; `+4.64%` verify-window rate**, CI95 `[+3.16%, +5.58%]`, `5.320 -> 5.084 ms/win`, `-0.236 ms/win`)
@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
     - **Plain `c=32` / DF2 `c=32`:** **`1,926.67 -> 2,111.45 tok/s` (`+9.59%`)** / **`1,960.26 -> 2,130.23 tok/s` (`+8.67%`)**
     - **Plain `c=64` / DF2 `c=64`:** **`2,142.62 -> 2,361.02 tok/s` (`+10.19%`, `-2.767 ms/win`)** / **`2,173.53 -> 2,392.28 tok/s` (`+10.06%`, `-2.691 ms/win`, `0 MiB` VRAM delta, lower peak power `599.7 -> 593.0 W`)**
   - **100% Bit-Exact Greedy + Slot-0 + Fresh-vs-Post-Probe Parity (`35,872 / 35,872` token IDs, 0 diffs, `10,240/10,240` GPU-resident experts, `0` spills).**
-- **Candidate:** `Maxrio9/basalt-lab@6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), CAS SHA-256 `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f`, GCC 15.2.0 / CUDA 13.1.115 / `sm_120a`.
+- **Candidate:** `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), CAS SHA-256 `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f`, GCC 15.2.0 / CUDA 13.1.115 / `sm_120a`.
 - **Baseline RC1:** `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 
 ## 1. Tier-0 Static Resource Audit & CPU CTests (`sm_120a`)
@@ -35,7 +35,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
   - Baseline RC1 (`4e74c440`): `T1..T4 = 129`, `T5..T8 = 190` PDL launches.
   - Unified RC2 (`6278d542`): `T1..T4 = 168` (`+39` live PDL2 overlaps), `T5..T8 = 168` (persistent `k_mid<8>` live).
 
-## 2. Exact Greedy, Item #129 Slot-0 & Item #192 Fresh-vs-Post-Probe Parity (`8K int8`, `10,240/10,240` Resident)
+## 2. Exact Greedy, internal run Slot-0 & internal run Fresh-vs-Post-Probe Parity (`8K int8`, `10,240/10,240` Resident)
 
 Official #1263 pack `Qwen4-35B-A3B-NVFP4.basalt` (`1352133c...`) + `RadixArk--Qwen4-35B-A3B-Dflash2` (`50dd263e...`), `--exp a3b_down_stream_min=65,df2_max_t=8`. Every leg verified `spill_experts=0 spill_total=10240`.
 
@@ -56,7 +56,7 @@ Official #1263 pack `Qwen4-35B-A3B-NVFP4.basalt` (`1352133c...`) + `RadixArk--Qw
 | Plain (`--spec 0`) | `c=64` | `8,192 / 8,192` | Simultaneous `BGEN` | `0/0 -> 0/0` | **PASS** |
 | DFlash2 (`--spec 8`) | `c=64` | `8,192 / 8,192` | `8,192/8,192` vs Plain | `0/0 -> 0/0` | **PASS** |
 
-### B. Item #129 Slot-0 Admission Parity (`w1 -> w8 -> w8perm`, Single Native Process)
+### B. Internal run Slot-0 Admission Parity (`w1 -> w8 -> w8perm`, Single Native Process)
 
 | Mode | `4e74c440` `w8_s0 == w1` | RC2 `w8_s0 == w1` | RC2 `w8perm_s7 == w1` | RC2 `w8_s0 == w8perm_s7` | RC2 All-8 Reversed Match |
 |---|---:|---:|---:|---:|---|
@@ -64,7 +64,7 @@ Official #1263 pack `Qwen4-35B-A3B-NVFP4.basalt` (`1352133c...`) + `RadixArk--Qw
 | DFlash2 (`--spec 8`) | `1 / 128` *(bug reproduced)* | **`128 / 128`** | **`128 / 128`** | **`128 / 128`** | **PASS (`8/8`)** |
 | Cross-mode (`RC2 df2 == RC2 plain` all 17 slots) | — | **`2,176 / 2,176`** | — | — | **100% EXACT** |
 
-### C. Item #192 4-Leg Fresh-vs-Post-Probe Solo DFlash2 Proof (`--max-running 1`, `4 x 200 = 800` Greedy Tokens)
+### C. Internal run 4-Leg Fresh-vs-Post-Probe Solo DFlash2 Proof (`--max-running 1`, `4 x 200 = 800` Greedy Tokens)
 
 | Comparison (`parity_4leg/summary.json`) | Exact Token IDs | Drafts Acc/Off | Result |
 |---|---:|---:|---|
@@ -88,7 +88,7 @@ Every arm launched a fresh cold Basalt process (`10,240/10,240` GPU-resident exp
 | **DF2 `c=32`** (`--spec 8`, 128 tok) | 1,959.82 | 2,130.80 | 2,129.65 | 1,960.69 | **`1,960.26 -> 2,130.23`** | **`+8.67%`** `[+8.40%, +8.94%]` | `+8.65%` `[+8.38%, +8.91%]` | `16.352 -> 15.050` (`-1.301`, **`+8.64%`** `[+8.40%, +8.94%]`) | `2,606 -> 2,610 MHz` | `543/588 -> 543/584 W` | `27,752 -> 27,750` (`-2`) |
 | **DF2 `c=64`** (`--spec 8`, 128 tok) | 2,173.72 | 2,392.93 | 2,391.63 | 2,173.35 | **`2,173.53 -> 2,392.28`** | **`+10.06%`** `[+9.91%, +10.23%]` | `+10.05%` `[+9.91%, +10.23%]` | `29.465 -> 26.773` (`-2.691`, **`+10.05%`** `[+9.91%, +10.24%]`) | `2,602 -> 2,598 MHz` | `543/600 -> 543/594 W` | `34,406 -> 34,406` (`+0`) |
 
-> Note on `df2 c=1` drafts: Because baseline RC1 `4e74c440` leaks prior-request `ple_prev[0..1]` across sequential solo requests in a single process (Item #192), `A1/A2` generated corrupted tokens with slightly higher mean draft length (`dl=3.007`, `2,422/5,399`) than clean uncorrupted RC2 (`dl=2.920`, `2,391/5,470` identically on both `B1` and `B2`). Even against the corrupted higher-`dl` baseline, RC2 wins **`+2.46%`** on raw wire `tok/s` (`592.27 -> 606.84`) and **`+4.64%`** (`95% CI [+3.16%, +5.58%]`, `-0.236 ms/win`: `5.320 -> 5.084 ms/win`) on verify-window rate — faster per verify window than Strike #1 `62efa29d` alone (`5.110-5.159 ms/win`).
+> Note on `df2 c=1` drafts: Because baseline RC1 `4e74c440` leaks prior-request `ple_prev[0..1]` across sequential solo requests in a single process (internal run), `A1/A2` generated corrupted tokens with slightly higher mean draft length (`dl=3.007`, `2,422/5,399`) than clean uncorrupted RC2 (`dl=2.920`, `2,391/5,470` identically on both `B1` and `B2`). Even against the corrupted higher-`dl` baseline, RC2 wins **`+2.46%`** on raw wire `tok/s` (`592.27 -> 606.84`) and **`+4.64%`** (`95% CI [+3.16%, +5.58%]`, `-0.236 ms/win`: `5.320 -> 5.084 ms/win`) on verify-window rate — faster per verify window than Strike #1 `62efa29d` alone (`5.110-5.159 ms/win`).
 
 ### B. Plain (`--spec 0 --exp a3b_down_stream_min=65,df2_max_t=8`)
 
@@ -102,7 +102,7 @@ Every arm launched a fresh cold Basalt process (`10,240/10,240` GPU-resident exp
 
 ## 4. Super-Additive Stacking Verification vs Single-Lever Champions
 
-| Cell | RC1 `4e74c440` | `4cec02b5` Alone (Item #149) | `62efa29d` Alone (Item #185) | **Unified RC2 `6278d542` (Item #204)** | Stacking Gain vs RC1 |
+| Cell | RC1 `4e74c440` | `4cec02b5` Alone (internal run) | `62efa29d` Alone (internal run) | **Unified RC2 `6278d542` (internal run)** | Stacking Gain vs RC1 |
 |---|---:|---:|---:|---:|---:|
 | **Plain `c=1`** | `331.47` | — | `344.65` (`+4.14%`) | **`349.21 tok/s`** | **`+5.35%`** (`-0.153 ms/step`) |
 | **DF2 `c=1` `ms/win`** | `5.320 ms` | `~5.32 ms` (`+0.03%`) | `5.159 ms` (`+3.21%`) | **`5.084 ms/win`** (`606.84 tok/s`) | **`+4.64%` win-rate** (`-0.236 ms/win`) |

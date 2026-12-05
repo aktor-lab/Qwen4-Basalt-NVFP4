@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #167: Tier-3 8K exact greedy parity + c=16->c=1 decongestion on RTX PRO 6000
+"""Internal run: Tier-3 8K exact greedy parity + c=16->c=1 decongestion on RTX PRO 6000
 Candidate Strike #2 (9fcf99f297383bf884e5a7d90bccd8a699cfeae8) vs Baseline RC1 (4e74c440c1feafe52050b5a7c81c3d1e988e2bcc).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item167-neon-strike2-9fcf99f2")
+ROOT = Path("/scratch/work/neon-strike2-9fcf99f2")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -61,7 +61,7 @@ def make_8k_prompt(tag: str, slot: int) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item167-parity:{tag}:{slot}"
+    nonce = f"parity:{tag}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)

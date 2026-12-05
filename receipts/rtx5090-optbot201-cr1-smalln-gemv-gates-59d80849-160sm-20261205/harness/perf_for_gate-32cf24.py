@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map Item #292 ABBA into fast_gate Tier-2 perf slots for one lever and one mode (slot names are fixed by fast_gate):
+"""Map internal run ABBA into fast_gate Tier-2 perf slots for one lever and one mode (slot names are fixed by fast_gate):
   8k_c1_tok_s <- c=1 per-stream decode tok/s, worst-ratio workload of {prose, conv}
   8k_c8_tok_s <- c=8 E2E agg tok/s, worst-ratio workload of {prose, conv}
 base_* = the A-arm mean of the same cell. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""

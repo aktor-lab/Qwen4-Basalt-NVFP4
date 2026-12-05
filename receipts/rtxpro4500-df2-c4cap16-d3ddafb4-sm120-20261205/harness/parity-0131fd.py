@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Item #256 (RTX PRO 4500 box RTX PRO 4500, sm_120a): single-binary exact greedy token-ID parity of
-B = df2_c4_cap=16 vs A = RC2 d3ddafb4 default, spec_0 and spec_8 DFlash2, c=1/2/4/8 (Item #245 session drivers).
+"""Internal run (RTX PRO 4500 box RTX PRO 4500, sm_120a): single-binary exact greedy token-ID parity of
+B = df2_c4_cap=16 vs A = RC2 d3ddafb4 default, spec_0 and spec_8 DFlash2, c=1/2/4/8 (internal run session drivers).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/item245")
-import item245_parity as P  # noqa: E402
+sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
+import parity as P  # noqa: E402
 
 BASE_EXP = P.EXP_STR
 ARMS = {"A_default": "", "B_c4cap16": "df2_c4_cap=16"}
@@ -19,7 +19,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bin", required=True)
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--src", type=Path, default=Path("./qwen4-basalt/qwen4-basalt/src-item256"))
+    ap.add_argument("--src", type=Path, default=Path("./qwen4-basalt/qwen4-basalt/src"))
     a = ap.parse_args()
     out_root = a.out_dir
     out_root.mkdir(parents=True, exist_ok=True)
@@ -78,7 +78,7 @@ def main() -> int:
         overall = overall and ok
     s8s0 = {arm: {"exact": flat(arm, "spec8") == flat(arm, "spec0"), "diff": P.first_diff(flat(arm, "spec8"), flat(arm, "spec0")),
                   "per_c": {c: ids[arm]["spec8"][c] == ids[arm]["spec0"][c] for c in CS}} for arm in ARMS}
-    summary = {"schema": "item256-df2-c4cap-parity/1", "reference_arm": ref, "candidate_arm": cand, "overall_pass": overall,
+    summary = {"schema": "df2-c4cap-parity/1", "reference_arm": ref, "candidate_arm": cand, "overall_pass": overall,
                "tokens_per_arm_mode": N_EXPECT, "checks": checks, "spec8_vs_spec0": s8s0,
                "repeat_ok": {arm: {m: meta[arm][m]["repeat_ok"] for m in modes} for arm in ARMS}, "engine_meta": meta}
     (out_root / "parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

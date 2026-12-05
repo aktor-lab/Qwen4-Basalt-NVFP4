@@ -1,11 +1,11 @@
 #!/bin/bash
-# Item #78. Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai).
+# Internal run. Equal collaborators Lasse (Maxrio9) and Niklas Lenz (Nipale-ai).
 set -euo pipefail
 export CUDA_VISIBLE_DEVICES=0
-cd "$HOME/runs/item78-madv-willneed"
+cd "$HOME/runs/madv-willneed"
 script=$1 tag=$2
 shift 2
-name="brain0-item78-$tag"
+name="brain0-$tag"
 root_available() { df -B1 --output=avail / | tail -1; }
 record() {
     root=$(root_available)
@@ -29,7 +29,7 @@ job=$!
 trap cleanup EXIT
 while kill -0 "$job" 2>/dev/null; do
     if ! record; then
-        echo "Item #78 memory or root disk guard crossed" >> "logs/$tag.guard"
+        echo "Internal run memory or root disk guard crossed" >> "logs/$tag.guard"
         exit 75
     fi
     sleep 1

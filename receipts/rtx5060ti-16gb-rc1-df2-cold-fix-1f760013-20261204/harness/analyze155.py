@@ -1,4 +1,4 @@
-"""Item #155 Receipt Analyzer: Tier-1 parity + Two-Order Cold+Warm ABBA (c=4, c=8) + 7e145fe3 baseline check.
+"""Internal run Receipt Analyzer: Tier-1 parity + Two-Order Cold+Warm ABBA (c=4, c=8) + 7e145fe3 baseline check.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 from __future__ import annotations

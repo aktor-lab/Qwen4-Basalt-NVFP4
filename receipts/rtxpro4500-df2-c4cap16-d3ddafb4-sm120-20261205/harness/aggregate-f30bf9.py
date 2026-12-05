@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Item #256 ABBA aggregation: A = RC2 d3ddafb4 default DF2, B = +df2_c4_cap=16 (single binary).
+"""Internal run ABBA aggregation: A = RC2 d3ddafb4 default DF2, B = +df2_c4_cap=16 (single binary).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import json, statistics, sys
 from pathlib import Path
 W = Path(sys.argv[1])
-out = {"schema": "item256-df2-c4cap-abba/1", "sweeps": {}}
+out = {"schema": "df2-c4cap-abba/1", "sweeps": {}}
 for sw in ("short", "i8k"):
     runs = {}
     for d in sorted((W / "abba").iterdir()):

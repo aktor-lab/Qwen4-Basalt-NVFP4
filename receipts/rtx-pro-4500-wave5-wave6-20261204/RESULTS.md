@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 - **Workstation:** `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell (32 GB GDDR7, `sm_120`, 82 SMs, 896 GB/s spec / 745.3 GB/s measured, 64.0 MiB L2 / 40.0 MiB `maxPersistingL2`, 31.2 GiB host RAM).
 - **Serving & Guardrails:** `--kv int8 --ple-io direct --expert-cache 10240 --max-running 4`, wrapped in `experiment_guard.py --timeout 420`, hard NVML board VRAM cap `<= 27 GiB` (`27,648 MiB`), quiet CPU (`pgrep -x cmake|ninja|nvcc|cc1plus|ptxas`) enforced before every timed run, stock automatic P0/P1 clocks (no manual OC, clock locks, or power caps).
-- **Winning Combined Stack:** [`Maxrio9/basalt-lab`](https://github.com/Maxrio9/basalt-lab) branch `lane2/pro4500-dflash2-wave6-stack` (`3f500648`, combining `79862116` + `3075c5f2` + `ce4ef1ac` + `df24e4d2`, run with `--exp df2_solo_policy=0`).
+- **Winning Combined Stack:** `private lab engine` branch `lane2/pro4500-dflash2-wave6-stack` (`3f500648`, combining `79862116` + `3075c5f2` + `ce4ef1ac` + `df24e4d2`, run with `--exp df2_solo_policy=0`).
 
 ## 1. Unit Parity Gates (Prebuilt, Guarded)
 

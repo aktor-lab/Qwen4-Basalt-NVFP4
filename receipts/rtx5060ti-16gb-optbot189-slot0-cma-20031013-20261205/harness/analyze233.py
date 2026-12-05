@@ -1,4 +1,4 @@
-"""Item #233 two-order analysis (A = baseline 54714cdb, B = candidate 20031013), pooled over ABBA + BAAB.
+"""Internal run two-order analysis (A = baseline 54714cdb, B = candidate 20031013), pooled over ABBA + BAAB.
 Adds host-RAM telemetry per launch (MemAvailable min, engine VmHWM/VmLck/VmPin max, AnonHugePages, THP/compaction vmstat deltas).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Usage: analyze224.py LOGDIR [CONC] [PREFIXES=aba,bab] > bench224-analysis.json

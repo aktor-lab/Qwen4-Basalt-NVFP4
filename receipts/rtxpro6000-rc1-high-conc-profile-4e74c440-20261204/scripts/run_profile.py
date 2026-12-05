@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Item #102: nsys (--cuda-graph-trace=node) kernel profiling at c=1, 8, 16, 32, 64 on PRO 6000.
+"""Internal run: nsys (--cuda-graph-trace=node) kernel profiling at c=1, 8, 16, 32, 64 on PRO 6000.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import json, os, pathlib, re, sqlite3, subprocess as sp, time
 from collections import defaultdict
 from datetime import datetime, timezone
 
-OUT = pathlib.Path("/scratch/work/item102-pro6000-high-conc-profile/nsys")
+OUT = pathlib.Path("/scratch/work/pro6000-high-conc-profile/nsys")
 OUT.mkdir(parents=True, exist_ok=True)
 
 NSYS = "/opt/nvidia/nsight-systems/2025.5.2/bin/nsys"

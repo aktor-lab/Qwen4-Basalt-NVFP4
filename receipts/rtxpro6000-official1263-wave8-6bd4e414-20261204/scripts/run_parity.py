@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #65 Step 2: Exact 1024-ID greedy token-ID parity on official #1263 pack.
+"""Internal run Step 2: Exact 1024-ID greedy token-ID parity on official #1263 pack.
 Compares 6bd4e41480 (spec=0, --drafter mtp, --dflash2 df2_max_t=40) vs 40b560297b (spec=0).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import json, os, pathlib, subprocess as sp, sys, time
 
-OUT = pathlib.Path("/scratch/work/item65-wave8-pro6000/parity")
+OUT = pathlib.Path("/scratch/work/wave8-pro6000/parity")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_40B5 = "/scratch/work/basalt-1263-rebase/repo/bin/basalt"
@@ -13,7 +13,7 @@ BIN_6BD4 = "/scratch/cas/e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9
 
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/item65-wave8-pro6000/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/wave8-pro6000/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = pathlib.Path("/scratch/work/lane1-pro6000/fixtures")
 
 ENV = os.environ.copy()

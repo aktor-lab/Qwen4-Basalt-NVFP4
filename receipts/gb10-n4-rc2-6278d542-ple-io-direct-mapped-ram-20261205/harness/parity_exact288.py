@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Item #288 exact greedy parity across --ple-io direct (pread) / mapped / ram for
+"""Internal run exact greedy parity across --ple-io direct (pread) / mapped / ram for
 fast_gate.py --tier 1 --quality-mode exact --parity-first.
 
 Usage: parity_exact288.py <spec0|spec8>
 
-Single binary: Unified RC2 Maxrio9/basalt-lab@6278d542 (CAS 717907b3), zero code edits / compiles.
+Single binary: Unified RC2 private lab engine @ 6278d542 (CAS 717907b3), zero code edits / compiles.
 Reference = --ple-io direct (pread). Candidates = --ple-io mapped and --ple-io ram.
 token_ids = mapped ++ ram; reference_token_ids = direct ++ direct.
 
@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-I = Path.home() / "item288"
+I = Path.home() / "run"
 BIN = str((I / "bin/base/basalt").resolve())
 MODEL = str(Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DF2 = str(Path.home() / "models/RadixArk--Qwen4-35B-A3B-Dflash2")

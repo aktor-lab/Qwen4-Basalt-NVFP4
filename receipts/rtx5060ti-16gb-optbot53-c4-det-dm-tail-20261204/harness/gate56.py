@@ -1,4 +1,4 @@
-"""Item #56 optbot53 Arms B/C: Tier-1 greedy parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 9876d94a.
+"""Internal run optbot53 Arms B/C: Tier-1 greedy parity on RTX 5060 Ti box (16 GB, CPU-tier misses), candidate 9876d94a.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: gate56.py PHASE SLOTS   PHASE in batchAA | solo | batchspec
   batchAA  : c=4 real BGEN --spec 0, 2 launches host_moe_plan=1 + 2 launches host_moe_plan=0 -> H A/A, D A/A, D vs H (512 each)

@@ -1,4 +1,4 @@
-"""Item #107: c=4 spec-0 batched oracle. Base 1a4c7f07 c=4 arms (spec0, DF2, MTP) vs RC 4e74c440 c=4 arms from Item #93,
+"""Internal run: c=4 spec-0 batched oracle. Base 1a4c7f07 c=4 arms (spec0, DF2, MTP) vs RC 4e74c440 c=4 arms from internal run,
 and spec-8 c=4 vs c=4 spec-0 per binary."""
 import json, pathlib, sys
 sys.path.insert(0, "<lab>/rc1-tier1")

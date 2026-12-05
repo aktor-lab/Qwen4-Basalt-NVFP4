@@ -1,4 +1,4 @@
-# NVIDIA GB10 DGX Spark (`sm_121a`, 121 GiB): Process-Level Grace X925 Core Pinning (`taskset -c 5-9,15-19`) vs Unpinned — Item #216
+# NVIDIA GB10 DGX Spark (`sm_121a`, 121 GiB): Process-Level Grace X925 Core Pinning (`taskset -c 5-9,15-19`) vs Unpinned — internal run
 
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-05
@@ -38,7 +38,7 @@ The bench client (`speed_receipt.py`) was left unpinned in both arms.
 ## 2. Protocol
 
 - Cold matched **`A1 → B1 → B2 → A2`** for DFlash2 (`--spec 8 --dflash2`), then the same order for Plain (`--spec 0`). Each leg starts a fresh `serve.server`. A = unpinned, B = `taskset -c 5-9,15-19 python -m serve.server …` (the engine child inherits the mask).
-- `bench/speed_receipt.py --profile iterate`, calibrated 8K prompts (`--calibrate-prompts --cal-cache`; `code` 8,233 tok, `structured` 8,244 tok), `c = 1, 4, 8`, `reps = 2`, `max_tokens = 200`, `temperature = 0.0`, `--nonce-seed item216-x925-8k-v1`. Decode and concurrency only; prefill was skipped.
+- `bench/speed_receipt.py --profile iterate`, calibrated 8K prompts (`--calibrate-prompts --cal-cache`; `code` 8,233 tok, `structured` 8,244 tok), `c = 1, 4, 8`, `reps = 2`, `max_tokens = 200`, `temperature = 0.0`, `--nonce-seed x925-8k-v1`. Decode and concurrency only; prefill was skipped.
 - Serve flags: `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --suffix-draft 0 --max-running 8 --max-context 8848 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`.
 - Every leg ran under `memguard.sh` (`2.5 GiB` / `4 s` / `1.0 GiB` hard) with **`0` kills**. Before each leg the script checked for competing CPU builds (`nvcc|cc1plus|ninja|cmake|ptxas|cicc`) and foreign GPU compute apps and found **none** (load average 0.1–1.7, see `sysstate/legs.log`).
 - Results: **`48 / 48` cells `valid`**, and `52 / 52` timed server rows parsed in every leg.

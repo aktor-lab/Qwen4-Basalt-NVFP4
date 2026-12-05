@@ -1,6 +1,6 @@
 # RTX 5090 RC1 resident expert planner qualification
 
-**Item #129 · 2026-12-04 · Tier-2 HOLD.** Exact matched-build greedy parity passed. The required cross-width and slot check failed on both builds, so the trial stopped at parity.
+**Internal run · 2026-12-04 · Tier-2 HOLD.** Exact matched-build greedy parity passed. The required cross-width and slot check failed on both builds, so the trial stopped at parity.
 
 Equal collaborators are Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Item #46 optbot29. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
+# Internal run optbot29. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
 cd <work>/runs/basalt-16gb-optbot29
 base=<work>/runs/basalt5090

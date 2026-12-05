@@ -1,8 +1,8 @@
 """Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #26: per-cell token-ID parity of every trial dir vs the cached af7153c7 spec-0 oracle; exit 1 if any tag fails."""
+Internal run: per-cell token-ID parity of every trial dir vs the cached af7153c7 spec-0 oracle; exit 1 if any tag fails."""
 import json, sys
 from pathlib import Path
-H = Path.home() / "qwen4-work/item26-screen"; O = Path.home() / "qwen4-work/item4-screen/trials"
+H = Path.home() / "qwen4-work/screen"; O = Path.home() / "qwen4-work/screen/trials"
 N = ("conv", "struct", "prose", "code"); out = {}; bad = 0
 tags = sorted({d.name.rsplit("-", 1)[0] for d in (H / "trials").iterdir() if (d / "rows.json").exists() and d.name.rsplit("-", 1)[1] in ("short", "batch")})
 for tag in tags:

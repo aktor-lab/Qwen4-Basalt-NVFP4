@@ -1,10 +1,10 @@
-# GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Item #273 — Stack CallitaCrushes MIT Pair (`q80p_center_seed` + `batch_vhead_screen`) onto Unified RC2 `6278d542` (`23f161be`)
+# GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Internal run — Stack CallitaCrushes MIT Pair (`q80p_center_seed` + `batch_vhead_screen`) onto Unified RC2 `6278d542` (`23f161be`)
 
 **Equal collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 **Upstream credit:** [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88301bb80d5647bf70ea5fef34e450391a`).
 
-> Scope & Gating Note: **Decode and concurrency only** — prefill is excluded per owner directive. **Owner Per-Workload Gating (Item #267):** `prose`, `code`, `conv`, and `structured` are reported **separately** and never collapsed into a `structured`-heavy composite; primary decision metric is the unweighted mean of `prose`, `code`, and `conv` (`structured` is informational only), with hard regression guards on `prose`, `code`, and `conv`. Rejected `fp4_head_evict` (and `df2_reorder_sel`/`df2_graph_upload`) are **omitted** from this branch.
+> Scope & Gating Note: **Decode and concurrency only** — prefill is excluded per owner directive. **Owner Per-Workload Gating (internal run):** `prose`, `code`, `conv`, and `structured` are reported **separately** and never collapsed into a `structured`-heavy composite; primary decision metric is the unweighted mean of `prose`, `code`, and `conv` (`structured` is informational only), with hard regression guards on `prose`, `code`, and `conv`. Rejected `fp4_head_evict` (and `df2_reorder_sel`/`df2_graph_upload`) are **omitted** from this branch.
 
 ## Verdict: `KEEP` — Clean Lossless Stack onto GB10 Unified RC2 `6278d542`, New GB10 `sm_121a` DFlash2 Champion
 
@@ -28,10 +28,10 @@
 
 | Field | Value |
 |---|---|
-| Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, Item #273, `lease_epoch=15` |
+| Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=15` |
 | Queue Card | `queue/basalt-sm121/001-gb10-stack-callita-pair-on-rc2-6278d542-sm121.json` |
-| Candidate Branch & SHA | `Maxrio9/basalt-lab` `neon/rc2-6278d542-callita-pair` @ `23f161be6309adb93b10ecdedd867e9d7462713c` |
-| Parent Baseline (RC2) | `Maxrio9/basalt-lab` `release/qwen4-rc2-unified` @ `6278d54247f615a6103b7b917b87d6d173cfa13d` |
+| Candidate Branch & SHA | `private lab engine` `neon/rc2-6278d542-callita-pair` @ `23f161be6309adb93b10ecdedd867e9d7462713c` |
+| Parent Baseline (RC2) | `private lab engine` `release/qwen4-rc2-unified` @ `6278d54247f615a6103b7b917b87d6d173cfa13d` |
 | Candidate Binary (`sm_121a`) | CAS SHA-256 `9496a3a1a272ad9526e912d14b673f0bdc7bcc18abaedef148862a43bae64c79` (built on `DGX Spark #4` Grace cores 12–19 via `tools/basalt_build.sh`, CUDA 13.0.88, GCC 13.3.0, Ninja, `121a-real`, `-DBASALT_MODELS=qwen4exp`, `-Xptxas=-v`) |
 | Parent RC2 Binary (`sm_121a`) | CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` (identical toolchain: CUDA 13.0.88, GCC 13.3.0, `121a-real`, `-DBASALT_MODELS=qwen4exp`) |
 | Identical CLI `--exp` Flags (both arms) | `a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (`23f161be` defaults `q80p_center_seed=1` and `batch_vhead_screen` coupled to `q80p_center_seed`, with clean `--exp q80p_center_seed=0,batch_vhead_screen=0` opt-out) |
@@ -59,7 +59,7 @@
 
 ## 3. Exact Greedy Parity Gate (`fast_gate.py --tier 1 --quality-mode exact --parity-first`)
 
-All 22 parity sessions ran cold via `gpu_run.py` (`item273-parity-t1b`, `lease_epoch=15`) under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard, `0` kills) with `--deterministic-parity --kv int8 --ple-io mapped --prompt-cache 0 --max-context 8848 --expert-cache 10240 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0`:
+All 22 parity sessions ran cold via `gpu_run.py` (`parity-t1b`, `lease_epoch=15`) under `memguard.sh` (`2.5 GiB` soft / `4 s` hold / `1.0 GiB` hard, `0` kills) with `--deterministic-parity --kv int8 --ple-io mapped --prompt-cache 0 --max-context 8848 --expert-cache 10240 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0`:
 
 | Comparison (`128` greedy tok/stream) | Cell | Streams | `spec_0` Matched | `spec_8` (DF2) Matched | Result |
 |---|---|---:|---|---|---|
@@ -74,7 +74,7 @@ All 22 parity sessions ran cold via `gpu_run.py` (`item273-parity-t1b`, `lease_e
 
 ## 4. Cold 8K Calibrated Decode & Concurrency ABBA (`speed_receipt.py --profile iterate`, Per-Workload Gating, Prefill Excluded)
 
-- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` (`A = RC2 6278d542 CAS 717907b3`, `B = stacked 23f161be CAS 9496a3a1`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded 8K calibration cache for all 4 workloads (`cal-cache.json`, `probe_calls=0` on all 8 timed arms), `--workloads prose,code,conv,structured`, `2` reps, `200` output tokens, `--temperature 0.0`, `--nonce-seed item273-rc2-callita-8k-v1`, run via `gpu_run.py` (`item273-abba-df2b`, `item273-abba-plain`, `lease_epoch=15`).
+- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` (`A = RC2 6278d542 CAS 717907b3`, `B = stacked 23f161be CAS 9496a3a1`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded 8K calibration cache for all 4 workloads (`cal-cache.json`, `probe_calls=0` on all 8 timed arms), `--workloads prose,code,conv,structured`, `2` reps, `200` output tokens, `--temperature 0.0`, `--nonce-seed rc2-callita-8k-v1`, run via `gpu_run.py` (`abba-df2b`, `abba-plain`, `lease_epoch=15`).
 - **Identical Server Flags (both arms):** `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --max-context 8848 --max-running 8 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --vram-elastic --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`.
 
 ### 4a. DFlash2 (`--spec 8`) — Per-Workload Breakdown (`prose`, `code`, `conv`, `structured` Separate)

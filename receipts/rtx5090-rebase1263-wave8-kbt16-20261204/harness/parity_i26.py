@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #26 token-ID greedy parity cells: one cold engine session per kind (short = 4 solo GEN, batch = 4 held BGEN),
-128 greedy IDs each, vs the cached same-toolchain oracle item4-screen/trials/base-af7153c7-direct-int8-0-{short,batch}
-(af7153c7, spec 0). Unchanged cell runner item4-screen/cell67.py. Completed cells are reused, never re-run."""
+Internal run token-ID greedy parity cells: one cold engine session per kind (short = 4 solo GEN, batch = 4 held BGEN),
+128 greedy IDs each, vs the cached same-toolchain oracle screen/trials/base-af7153c7-direct-int8-0-{short,batch}
+(af7153c7, spec 0). Unchanged cell runner screen/cell67.py. Completed cells are reused, never re-run."""
 import argparse, json, os, subprocess, sys, time, fcntl
 from pathlib import Path
 L = Path.home() / "qwen4-work/lane3-dflash2"
-H = Path.home() / "qwen4-work/item26-screen"
-O = Path.home() / "qwen4-work/item4-screen"
+H = Path.home() / "qwen4-work/screen"
+O = Path.home() / "qwen4-work/screen"
 p = argparse.ArgumentParser()
 p.add_argument("--tag", required=True); p.add_argument("--binary", required=True)
 p.add_argument("--spec", type=int, required=True); p.add_argument("--width", type=int, required=True)

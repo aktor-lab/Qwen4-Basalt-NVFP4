@@ -1,4 +1,4 @@
-"""Item #210 matched iterate bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling, 2K ctx).
+"""Internal run matched iterate bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling, 2K ctx).
 Per concurrency c in (1, 4, 8) the launch order is R A B B A R:
   R = RC1 4e74c440, A = 55cecfda --exp df2_dcut=0, B = 55cecfda --exp df2_dcut=1.
 A/B form a balanced ABBA (positions 2-5), RC1 brackets both ends. Every launch is a fresh process that serves a
@@ -8,7 +8,7 @@ argv: [CONC=1,4,8] [ORDER=rabbar|baraab]
 """
 import csv, json, pathlib, statistics, subprocess, sys
 
-ROOT = pathlib.Path('<work>/qwen4-bench/item210')
+ROOT = pathlib.Path('<work>/qwen4-bench/run')
 LOGS = ROOT / 'logs'
 CONC = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1,4,8').split(',')]
 PREFIX = sys.argv[2] if len(sys.argv) > 2 else 'rabbar'

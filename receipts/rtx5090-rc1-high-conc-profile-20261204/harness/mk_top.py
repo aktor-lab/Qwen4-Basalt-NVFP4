@@ -1,5 +1,5 @@
 import json, csv
-P='<src>/qwen4-nvfp4-recipes/receipts/rtx5090-rc1-high-conc-profile-20261204/nsys/'
+P='<src>/private-recipe-repo/receipts/rtx5090-rc1-high-conc-profile-20261204/nsys/'
 w=json.load(open(P+'perwin_summary.json'))
 B={"1a_moe_nvfp4_gemm":"MoE","1b_router_hc_fused":"HC/router","2_gdn_linear_attn":"GDN","3_qsa_full_attn":"QSA","4_dense_proj_lm_head":"dense/head","5_dflash2_draft_verify":"DF2","6_norm_elem_copy_sync":"misc/sync"}
 for cell,lab in [("df2-8k/c1","DF2 8K c=1"),("df2-8k/c8","DF2 8K c=8"),("df2-8k/c16","DF2 8K c=16"),("df2-8k/c32","DF2 8K c=32"),("plain-8k-c32/c32","plain 8K c=32"),("df2-2k/c64","DF2 2K c=64 (fully resident)"),("df2-8k/c64","DF2 8K c=64 (partial residency)")]:

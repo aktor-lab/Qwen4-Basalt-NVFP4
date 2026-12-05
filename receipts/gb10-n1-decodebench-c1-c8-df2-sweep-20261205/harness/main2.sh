@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #228 phase 3 on DGX Spark #1 (CAS 8925618a, zero builds): confirm the screen winner B = df2_c4_cap=16 (busy_slots=8 default kept)
+# Internal run phase 3 on DGX Spark #1 (CAS 8925618a, zero builds): confirm the screen winner B = df2_c4_cap=16 (busy_slots=8 default kept)
 # vs A = default DF2 in cold A->B->B->A (short DecodeBench c=2,4,8 + 8K iterate c=2,4,8), side arms c4_cap=12/20,
 # then exact greedy parity (8K fixtures, c=1,2,4,8, 256 tok): Plain spec0, DF2 default, DF2+B; fail fast on engine error.
 set -u

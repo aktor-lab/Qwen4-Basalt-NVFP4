@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #103 cold ABBA leg on RTX PRO 4500 box (RTX PRO 4500 Blackwell 32 GB, sm_120).
+# Internal run cold ABBA leg on RTX PRO 4500 box (RTX PRO 4500 Blackwell 32 GB, sm_120).
 # kind=dec (8192 c=1,4,8 max-tokens 400) | pf (32768,131072 c=1 max-tokens 1)
 set -euo pipefail
 source ./qwen4-basalt/qwen4-basalt/env.sh
-W=./qwen4-basalt/qwen4-basalt/item103-rc1-4e74c440
+W=./qwen4-basalt/qwen4-basalt/rc1-4e74c440
 QB=./qwen4-basalt/qwen4-basalt
 arm=$1; bin_path=$2; engine_tag=$3; kind=$4; PORT=${5:-24989}
 EXP="a3b_down_stream_min=65,df2_max_t=8"
@@ -48,7 +48,7 @@ curl -s "http://127.0.0.1:$PORT/v1/chat/completions" -H "Content-Type: applicati
 "$PY" "$W/harness/speed_receipt.py" --base-url "http://127.0.0.1:$PORT/v1" --model RadixArk--Qwen4-35B-A3B-NVFP4 \
   --engine "$engine_tag" --quant nvfp4 --card rtxpro4500 --drafter spec8-dflash2-direct-int8 \
   --contexts "$contexts" --concurrency "$conc" --workloads "$wls" --reps "$reps" --max-tokens "$max_tokens" --temperature 0 \
-  --calibrate-prompts --nonce-seed item103-abba-v1 --out "$out/receipt.json.tmp" > "$out/harness.log" 2>&1
+  --calibrate-prompts --nonce-seed abba-v1 --out "$out/receipt.json.tmp" > "$out/harness.log" 2>&1
 mv "$out/receipt.json.tmp" "$out/receipt.json"
 nvidia-smi --query-gpu=memory.used,power.limit --format=csv,noheader,nounits > "$out/vram_end.txt"
 echo "LEG_DONE $arm $(date -u +%FT%TZ)"

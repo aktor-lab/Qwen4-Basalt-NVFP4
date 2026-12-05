@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #292 (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Single-binary per-lever cold ABBA (CR-1 59d80849 CAS), fresh server per leg, order A->B1->B2->B12->B12->B2->B1->A per mode
-(Item #247 order), 8K int8, decode + concurrency only (c=1,4,8), workloads prose,code,conv,structured, --spec 8 DFlash2 and --spec 0.
-Adapted from the Item #282 driver. Zero builds on RTX 5090 box. No sudo, stock clocks, power limit read-only.
+(internal run order), 8K int8, decode + concurrency only (c=1,4,8), workloads prose,code,conv,structured, --spec 8 DFlash2 and --spec 0.
+Adapted from the internal run driver. Zero builds on RTX 5090 box. No sudo, stock clocks, power limit read-only.
 """
 import argparse
 import fcntl
@@ -19,7 +19,7 @@ import threading
 from pathlib import Path
 
 
-ROOT = Path(os.environ.get("ITEM292_ROOT", "<work>/qwen4-work/item292-cr1-160sm-59d80849"))
+ROOT = Path(os.environ.get("ROOT", "<work>/qwen4-work/cr1-160sm-59d80849"))
 WORK = ROOT.parent
 MODELS = Path.home() / "models"
 SERVE_SRC = ROOT / "src-cand"
@@ -182,7 +182,7 @@ def run_leg(panel, leg, arm_name, spec, concurrency, *, reps=2, max_tokens=200, 
                 "--max-tokens", str(max_tokens),
                 "--calibrate-prompts", "--cal-cache", str(CAL_CACHE),
                 "--prompt-token-tolerance-pct", "1",
-                "--nonce-seed", f"item292-{panel}-v1",
+                "--nonce-seed", f"run-{panel}-v1",
                 "--out", str(out / "receipt.json"),
             ]
             (out / "bench-command.txt").write_text(shlex.join(bench) + "\n")

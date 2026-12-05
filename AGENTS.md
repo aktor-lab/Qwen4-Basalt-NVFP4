@@ -36,9 +36,18 @@ Recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_a
 
 ## 5. Verify
 
-- Run `aktor-verify` against the running server. Pass the engine commit from `ENGINE_PIN.json`
-  as `--engine-version` and the GPU index with `--gpu`. Keep the receipt directory it writes.
-- Check the receipt with `aktor-verify --check <receipt-dir>`. It must exit 0 with every sanity check passing.
+- Run `aktor-verify` while the server is still up. `./Qwen4-Basalt-NVFP4` is this repository's clone and
+  `./models/Qwen4-35B-A3B-NVFP4.basalt` the pack the server loaded; adjust both paths:
+
+  ```sh
+  uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.5 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --yes
+  ```
+
+  `aktor.json` accepts both official packs (bundled-DFlash2 `85d2c8607e` and legacy `4c3f4dbf3b`). It needs uv and Python 3.9+,
+  runs locally and uploads nothing (without uv: `pipx run --spec git+https://github.com/aktor-lab/aktor-verify@v0.1.5 aktor-verify ...`).
+- Exit `0`: report success and show the path to `receipt.png`. Exit `2` (sanity failed) or `3` (below the recipe's
+  expected range): do not report success; show the receipt and the failing check. Exit `1`: tool error; show it.
+- Never edit `receipt.json` afterwards; `aktor-verify --check <receipt-dir>` would report it as modified.
 - Compare your tok/s with the per-card tables in `README.md` and the receipts under `receipts/`.
   Measure at stock clocks, pass `--answer-room 0` for HTTP benchmarks, and do not run with
   profiling flags on timed runs.

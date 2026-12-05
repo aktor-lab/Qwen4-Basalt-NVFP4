@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #42 Step 1: Exact 1024-ID greedy token-ID parity on official jesdga/Qwen4-35B-A3B-Basalt #1263 pack.
+"""Internal run Step 1: Exact 1024-ID greedy token-ID parity on official jesdga/Qwen4-35B-A3B-Basalt #1263 pack.
 Compares 40b560297b and cafda9ea (spec=0, dflash2 hc_mean, dflash2 hc_block_input, mtp) vs upstream af7153c7 spec=0.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import json, os, pathlib, subprocess as sp, sys, time
 
-OUT = pathlib.Path("/scratch/work/item42-official1263-pack/parity")
+OUT = pathlib.Path("/scratch/work/official1263-pack/parity")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_AF71 = "/scratch/work/basalt-1263-rebase/base-af7153c7/bin/basalt"

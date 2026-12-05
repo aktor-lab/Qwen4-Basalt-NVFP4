@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Item #258 (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity of B = bc37bcf3 (Optbot #163, #849
+"""Internal run (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity of B = bc37bcf3 (Optbot #163, #849
 GDN solo/batch out-proj fix + #1333/#1328/test updates) vs A = RC1 4e74c440, identical toolchain, identical flags,
-spec_0 and spec_8 DFlash2, c=1/2/4/8 (Item #245 session drivers, --deterministic-parity card harness).
+spec_0 and spec_8 DFlash2, c=1/2/4/8 (internal run session drivers, --deterministic-parity card harness).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/item245")
-import item245_parity as P  # noqa: E402
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/item258")
+sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
+import parity as P  # noqa: E402
+sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
 import gpu_idle  # noqa: E402
 P.wait_gpu_idle = gpu_idle.wait_gpu_idle
 
@@ -79,7 +79,7 @@ def main() -> int:
         overall = overall and ok
     s8s0 = {arm: {"exact": flat(arm, "spec8") == flat(arm, "spec0"), "diff": P.first_diff(flat(arm, "spec8"), flat(arm, "spec0")),
                   "per_c": {c: ids[arm]["spec8"][c] == ids[arm]["spec0"][c] for c in CS}} for arm in arms}
-    summary = {"schema": "item258-optbot163-parity/1", "reference_arm": ref, "candidate_arm": cand, "overall_pass": overall,
+    summary = {"schema": "optbot163-parity/1", "reference_arm": ref, "candidate_arm": cand, "overall_pass": overall,
                "tokens_per_arm_mode": N_EXPECT, "checks": checks, "spec8_vs_spec0": s8s0,
                "repeat_ok": {arm: {m: meta[arm][m]["repeat_ok"] for m in modes} for arm in arms}, "engine_meta": meta}
     (out_root / "parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

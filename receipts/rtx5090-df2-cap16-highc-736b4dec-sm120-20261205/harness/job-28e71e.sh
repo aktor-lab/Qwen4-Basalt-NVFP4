@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Item #282 (card sm120-df2-c4-cap16-sm-gated-default-5090) on RTX 5090 box, lease_epoch 51.
-# Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Zero builds; Item #263 CAS binaries.
+# Internal run (card sm120-df2-c4-cap16-sm-gated-default-5090) on RTX 5090 box, lease_epoch 51.
+# Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Zero builds; internal run CAS binaries.
 set -euo pipefail
-W=<work>/qwen4-work/item282-cap16-highc-736b4dec
+W=<work>/qwen4-work/cap16-highc-736b4dec
 CAS=<cas>
 A=fbc8f92d0cf46e0af668d907bd7b0c99eba7a0d5e081ae82ac818ecc109032a7
 B=5f16aa02d7f8a9334c37998a970e7ad9fee2fe9b3af6fe3e504efb6d44e6b2c2
 cd "$W"
 mkdir -p parity speed
-[ -d fixtures ] || cp -r <work>/qwen4-work/item263-df2-window-cap-736b4dec/fixtures fixtures
+[ -d fixtures ] || cp -r <work>/qwen4-work/df2-window-cap-736b4dec/fixtures fixtures
 sha256sum "$CAS/$A/basalt" "$CAS/$B/basalt" | tee binaries.sha256
 grep -q "^$A " binaries.sha256 && grep -q "^$B " binaries.sha256
 nvidia-smi --query-gpu=name,driver_version,power.limit,power.default_limit,clocks.max.sm,persistence_mode --format=csv | tee host_env.txt
@@ -35,4 +35,4 @@ python3 -c "
 import json
 g=json.load(open('parity/gate_tier2.json')); a=json.load(open('speed/analysis.json'))
 print('tier2', g['status'], 'per-workload gate', a['gate']['verdict'], a['gate']['violations'])"
-echo ITEM282_DONE
+echo DONE

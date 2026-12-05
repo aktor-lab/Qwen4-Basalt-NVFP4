@@ -1,10 +1,10 @@
-"""Item #196 matched A/B/A iterate bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling).
+"""Internal run matched A/B/A iterate bracket on RTX 5060 Ti box (S128, DFlash2 t=16, device tail, production scheduling).
 A = base 4e74c440 RC1, B = cand 4cec02b5. c = 1, 4, 8. Fails closed. Equal collaborators: Lasse (Maxrio9) and
 Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import csv, json, pathlib, statistics, subprocess, sys
 
-ROOT = pathlib.Path('<work>/qwen4-bench/item196')
+ROOT = pathlib.Path('<work>/qwen4-bench/run')
 LOGS = ROOT / 'logs'
 CONC = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1,4,8').split(',')]
 ORDER = sys.argv[2] if len(sys.argv) > 2 else 'aba'  # 'aba' = base/cand/base, 'bab' = cand/base/cand (reverse confirmation)

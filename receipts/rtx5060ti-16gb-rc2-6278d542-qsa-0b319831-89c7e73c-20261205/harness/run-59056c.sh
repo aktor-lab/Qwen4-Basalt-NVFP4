@@ -1,15 +1,15 @@
 #!/bin/bash
-# Item #262: 16 GB low-cache (S128/S256) gate on RTX 5060 Ti box of 89c7e73c (RC2 6278d542 + upstream 0b319831 QSA + session-cache fixes, CAS 7f2b1242)
+# Internal run: 16 GB low-cache (S128/S256) gate on RTX 5060 Ti box of 89c7e73c (RC2 6278d542 + upstream 0b319831 QSA + session-cache fixes, CAS 7f2b1242)
 # vs toolchain-matched RC2 parent 6278d542 (CAS 58785f8d, CUDA 13.4.92 + g++-15).
-# Both CAS binaries run on the pre-built glibc 2.44 overlay from Item #196 (bind-mounted, matched).
+# Both CAS binaries run on the pre-built glibc 2.44 overlay from internal run (bind-mounted, matched).
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/qwen4-bench/item262
-export TMPDIR=<work>/qwen4-bench/item262/tmp
+cd <work>/qwen4-bench/run
+export TMPDIR=<work>/qwen4-bench/run/tmp
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/qwen4-bench/item262/cas
-glibc=<work>/qwen4-bench/item196/glibc244
+cas_dir=<work>/qwen4-bench/run/cas
+glibc=<work>/qwen4-bench/run/glibc244
 script=$1; tag=$2
 shift 2
 mkdir -p logs cache tmp
@@ -49,7 +49,7 @@ echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
 io_snap > "logs/$tag.io.before"
 : > "logs/$tag.ram"
-name="brain0-item262-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CTX -e NEW -e SLOTS \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

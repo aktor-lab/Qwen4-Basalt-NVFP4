@@ -1,4 +1,4 @@
-# Item #257: GB10 sm_121a NVFP4 DFlash2 c=8 Greedy Exactness + Auto-Default Re-Gate
+# Internal run: GB10 sm_121a NVFP4 DFlash2 c=8 Greedy Exactness + Auto-Default Re-Gate
 
 **Verdict: PASS (KEEP — promote to sm_120a)**  
 **Date:** 2026-12-05  
@@ -15,7 +15,7 @@
 - **Stacked auto-default commits (re-gated `d3ddafb4` on `d72817f5`):**
   - `801d80df2e87a244c7fc8dd747a9ddc435bb7ee5` (cherry-pick of `ce56ca55`)
   - `cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`cea5baa9`, cherry-pick of `d3ddafb4`)
-- **Private WIP branch:** `Maxrio9/basalt-lab` (`aktor-lab/basalt-lab`) `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9`
+- **Private WIP branch:** `private lab engine` (`private lab engine`) `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9`
 - **Matched-toolchain `sm_121a` CAS binaries** (`nvcc 13.0.88`, `GNU 13.3.0`, `cmake-cache` identical across all three):
   - Parent `6278d542`: `45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f`
   - Fix `d72817f5`: `e8ce07828d077044a492a54554098b0f258c73acf81191e95d67e809e9520ad0`
@@ -25,7 +25,7 @@
 
 ## 2. Root-Cause Localization (Three Interacting Pre-Existing RC2 Bugs)
 
-Graph-safe device-to-device layer taps (`SOLO` vs `BATCH`) localized three interacting bugs in RC2 `6278d542` behind the Item #253 `bgen8` slot 0 `conv` token-125 fork (`321` under `--drafter dflash2-nvfp4` vs `303` under `--spec 0` and BF16 drafter):
+Graph-safe device-to-device layer taps (`SOLO` vs `BATCH`) localized three interacting bugs in RC2 `6278d542` behind the internal run `bgen8` slot 0 `conv` token-125 fork (`321` under `--drafter dflash2-nvfp4` vs `303` under `--spec 0` and BF16 drafter):
 
 1. **`dense_tc.cu` vs `mid_chain.cu` SM-count-dependent FP32 reduction order mismatch (primary cause):**
    - In `Qwen4-35B-A3B-NVFP4.basalt`, all 30 GDN `ssm_out.weight` (`4096 x 2048`) and 10 QSA `attn_output.weight` (`4096 x 2048`) tensors are `Q8_0` (`type = 8`).
@@ -96,8 +96,8 @@ Cold ABBA (`A1 -> B1 -> B2 -> A2`, fresh `basalt` process per arm, 8K calibrated
 
 ### Odd-Number & Telemetry Notes
 - **`structured c=1` (`-2.97%` per-stream, `-2.66%` server `tg`):** Per-window latency actually **improved `-2.84%`** (`25.03 -> 24.32 ms/win`). The tok/s dip is 100% caused by deterministic greedy (`T=0`) taking a different continuation branch after aligning `attn_output` (`Q8_0, 4096x2048`) from `KS=1` to `KS=2`, shifting draft acceptance length `dl` from `2.75` to `2.60` (`-5.45%`). The exact same mechanism appears on `structured c=4` (`dl` `-2.53%`, `ms/win` `-1.85%`, stream tok/s `+0.07%`).
-- **`A1` calibration probes:** `A1` populated `<work>/qwen4-work/item253/cal-cache.json` (`misses: 2, probe_calls: 4`); `B1`, `B2`, and `A2` all hit the cache (`hits: 2, misses: 0`). `A1` also started thermally cooler (`47..70 C` vs `B1 59..72 C`, `B2 61..75 C`, `A2 63..75 C`).
-- **`bench_harness` `median_agg_decode_tok_s` at `c=4`/`c=8`:** Bimodal across reps (`77..140 tok/s` in both arms, same harness artifact noted in Item #259) because 8K serialized prefills overlap the first-token-to-last-token window; per-stream decode, E2E aggregate, and server `tg`/`ms/win` are all rock-solid (`<0.5%` arm-to-arm spread).
+- **`A1` calibration probes:** `A1` populated `<work>/qwen4-work/run/cal-cache.json` (`misses: 2, probe_calls: 4`); `B1`, `B2`, and `A2` all hit the cache (`hits: 2, misses: 0`). `A1` also started thermally cooler (`47..70 C` vs `B1 59..72 C`, `B2 61..75 C`, `A2 63..75 C`).
+- **`bench_harness` `median_agg_decode_tok_s` at `c=4`/`c=8`:** Bimodal across reps (`77..140 tok/s` in both arms, same harness artifact noted in internal run) because 8K serialized prefills overlap the first-token-to-last-token window; per-stream decode, E2E aggregate, and server `tg`/`ms/win` are all rock-solid (`<0.5%` arm-to-arm spread).
 - **Stacked `cea5baa9` runtime:** `801d80df` + `cea5baa9` (`ce56ca55` + `d3ddafb4`) are host-only CLI default selection with **0 kernel changes**, so `cea5baa9` default executes the identical binary path as `d72817f5 --drafter dflash2-nvfp4`.
 
 ---

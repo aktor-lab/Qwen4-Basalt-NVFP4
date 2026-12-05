@@ -1,11 +1,11 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Elastic-KV Full-Residency Expert Floor (`f17a3420` vs RC1 `4e74c440`) — Item #148
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Elastic-KV Full-Residency Expert Floor (`f17a3420` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
 
 - **Verdict:** **PASS / KEEP** (exact greedy parity, zero CUDA kernel edits, eliminates the 32 GB oversubscribed 8K `c=64` CPU-expert doorbell cliff).
-- **Candidate:** `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-32gb-kv-expert-floor` commit `f17a3420f4aafdd00a03ed52a05616f6c0d22eb2` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `78456927137e9fafe97a770c38d38c0c4320a034f69119c832343bcc78fc5436`.
+- **Candidate:** `private lab engine` branch `opt/qwen4-rc1-32gb-kv-expert-floor` commit `f17a3420f4aafdd00a03ed52a05616f6c0d22eb2` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `78456927137e9fafe97a770c38d38c0c4320a034f69119c832343bcc78fc5436`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Change:** Enforce an elastic-KV expert-cache residency floor (`elastic_kv_cache_floor` in `include/basalt/core/elastic_kv.hpp`, wired into `src/models/qwen4exp/serve/kv.cpp`, `src/models/qwen4exp/load/sessions.cpp`, `src/models/qwen4exp/load/cache_size.cpp`, and `src/models/qwen4exp/serve/verify.cpp`) and expose `--kv-expert-floor N|auto|full` (default `auto`: preserves all `n_layers * n_expert` resident slots when `--resident-experts` achieves full residency; `0` restores prompt-chunk floor only; partial-residency 16 GB setups remain untouched under `auto`). When VRAM cannot back another concurrent slot without evicting resident experts, `kv_fit` refuses with `Status::Refused` (`KV budget: ...`) so the server queues/preempts excess slots instead of flipping decode onto the host-doorbell CPU-expert path.
 

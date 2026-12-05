@@ -1,16 +1,16 @@
-# Item #130 (`optbot114`): RC1 DFlash2 Zero-Spare Decode ABBA & Re-Entry Parity on RTX PRO 6000 Blackwell
+# Internal run (`optbot114`): RC1 DFlash2 Zero-Spare Decode ABBA & Re-Entry Parity on RTX PRO 6000 Blackwell
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
 **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`)  
-**Queue Card:** `queue/basalt-sm120/000-optbot114-rc1-df2-skip-zero-spare.json` (P0 Item #114 / SM120 High-Concurrency Audit Ticket #2)  
+**Queue Card:** `queue/basalt-sm120/000-optbot114-rc1-df2-skip-zero-spare.json` (P0 internal run / SM120 High-Concurrency Audit Ticket #2)  
 **Verdict:** **REJECT** (does **not** cross the `>= +5%` breakthrough threshold; peak steady-state gain at saturated `c=64` is `+0.06%`, CI95 `[+0.06%, +0.12%]`)
 
 ## Provenance
 
 | Artifact | Value |
 |---|---|
-| Candidate commit | `610f2d7ac7502f3d4af810ffb48cbfab1b13a1b5` (`Maxrio9/basalt-lab` `opt/qwen4-rc1-df2-skip-zero-spare`) |
+| Candidate commit | `610f2d7ac7502f3d4af810ffb48cbfab1b13a1b5` (`private lab engine` `opt/qwen4-rc1-df2-skip-zero-spare`) |
 | Candidate binary SHA-256 | `a3a236670e47c6bfd4991a27a29e6f045b01cd3cf9b98a21b4cc1fc75e98dc85` |
 | Baseline RC1 commit | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` |
 | Baseline binary SHA-256 | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
@@ -44,7 +44,7 @@
 
 ## 2. Cold OFF/ON/ON/OFF ABBA Decode Results (8,192-Token Prompt, 128 Output Tokens/Slot)
 
-Measured strictly over full-overlap decode windows using the Item #102 direct BGEN simultaneous-decode fixture (`more=1` on every admission except the last; `GEN` at `c=1`). Prefill skipped.
+Measured strictly over full-overlap decode windows using the internal run direct BGEN simultaneous-decode fixture (`more=1` on every admission except the last; `GEN` at `c=1`). Prefill skipped.
 
 ### Steady-State & Cold Aggregate Throughput (`A1/B1/B2/A2`)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #79 cold ABBA summary: per-cell agg tok/s, TTFT, server.log dl and windows/s (tg/dl), min free VRAM.
+"""Internal run cold ABBA summary: per-cell agg tok/s, TTFT, server.log dl and windows/s (tg/dl), min free VRAM.
 Usage: summarize_abba.py <abba_root> <out.json>
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import csv, json, re, statistics as st, sys

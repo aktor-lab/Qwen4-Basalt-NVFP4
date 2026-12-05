@@ -1,7 +1,7 @@
 # `DGX Spark #1` (`sm_121` GB10) Tier-3 Qualification: `#1263` GB10 Champion `40b560297b`
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
-**Date:** 2026-12-04 · **Queue item:** `basalt-sm121/003 rebase-1263-40b560297b-gb10-tier3` (Item #24, lease epoch 7)
+**Date:** 2026-12-04 · **Queue item:** `basalt-sm121/003 rebase-1263-40b560297b-gb10-tier3` (internal run, lease epoch 7)
 **Hardware:** `DGX Spark #1` (NVIDIA GB10 DGX Spark, `sm_121`, 121 GiB unified memory, stock clocks), every arm under `memguard.sh` with a 2.5 GiB soft floor, 4 s hold and 1.0 GiB hard floor. No guard kills.
 **Model:** `Qwen4-35B-A3B-NVFP4.basalt`. Candidate drafter: `RadixArk/Qwen4-35B-A3B-Dflash2`.
 **Candidate (B/C/D/S):** `40b560297b5a9730c86497d266a8801aacdb2d17`, binary SHA-256 `c49e264cf72664353b7ff67cfc2bfe872952ae316a96708971ae1e41554fe6ee`, flags `--spec 8 --dflash2 <DF2> --ple-io mapped --exp q80p_2048=1[,df2_max_t=N]`

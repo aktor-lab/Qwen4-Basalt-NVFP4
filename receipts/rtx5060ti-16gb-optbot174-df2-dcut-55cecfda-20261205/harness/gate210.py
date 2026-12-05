@@ -1,6 +1,6 @@
-"""Item #210 Tier-1 exact parity gate on RTX 5060 Ti box (S128, --deterministic-parity, c=1 solo GEN + c=4 BGEN).
+"""Internal run Tier-1 exact parity gate on RTX 5060 Ti box (S128, --deterministic-parity, c=1 solo GEN + c=4 BGEN).
 Candidate 55cecfda (optbot174 D-cut adaptive verify) with --exp df2_dcut=1 vs df2_dcut=0 vs the RC1 4e74c440 oracle.
-c=4 oracle = Item #106 RC1 all-ids.jsonl (same binary, sha256 72cc3331..., as this item's baseline).
+c=4 oracle = internal run RC1 all-ids.jsonl (same binary, sha256 72cc3331..., as this item's baseline).
 c=1 oracle = RC1 4e74c440 spec 0 solo, re-run here (/cas/base/basalt).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
@@ -9,9 +9,9 @@ Fails closed (exit 1) on any crash, missing CPU misses, missing device tail, mis
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("<work>/qwen4-bench/item210")
+ROOT = pathlib.Path("<work>/qwen4-bench/run")
 LOGS = ROOT / "logs"
-REF = pathlib.Path("<work>/runs/item106-rc1-unified-4e74c440/logs/all-ids.jsonl")
+REF = pathlib.Path("<work>/runs/rc1-unified-4e74c440/logs/all-ids.jsonl")
 ENGINES = {"rc1": "/cas/base/basalt", "cand": "/cas/cand/basalt"}
 SLOTS = "128"
 PIN = "a3b_down_stream_min=65"
@@ -92,7 +92,7 @@ def main():
             (sname == "s0" or (r["drafts_offered"] > 0 and r["drafts_accepted"] > 0))
         out = r["output_ids"] or []
         if mode == "batch":
-            refs_tag = refs[f"S{SLOTS}-batch-{sname}-{plan}-det1-{rep}"]  # Item #106 RC1, same spec/plan/rep
+            refs_tag = refs[f"S{SLOTS}-batch-{sname}-{plan}-det1-{rep}"]  # Internal run RC1, same spec/plan/rep
             oracle = oracle_b
         else:
             jp = LOGS / f"{solo_oracle_tag}.json"

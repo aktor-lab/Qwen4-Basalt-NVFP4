@@ -5,7 +5,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 **Outcome**
 
 1. **`df2_row_cost` sweep on the champion `4849207c8c`: REJECT.** Every row-cost value is slower at c=1 than the champion's own setting `df2_solo_policy=0`; c=4 and c=8 do not move. Nothing promoted.
-2. **#1263 rebase `40b560297b` (`Maxrio9/basalt-lab`, `rebase/qwen4-1263-dflash2-champions`): Tier-2 PASS, promoted to Tier-3.** Against the same-session champion it measures **c=1 609.60 (+43.4%), c=4 474.61 (+18.2%), c=8 525.50 (+21.1%)** tok/s with greedy token IDs identical to the upstream #1263 baseline `af7153c7` (1024/1024 at spec 0 and at spec 8).
+2. **#1263 rebase `40b560297b` (`private lab engine`, `rebase/qwen4-1263-dflash2-champions`): Tier-2 PASS, promoted to Tier-3.** Against the same-session champion it measures **c=1 609.60 (+43.4%), c=4 474.61 (+18.2%), c=8 525.50 (+21.1%)** tok/s with greedy token IDs identical to the upstream #1263 baseline `af7153c7` (1024/1024 at spec 0 and at spec 8).
 
 **Caveat that Tier-3 must carry:** upstream #1263 itself (`af7153c7`) no longer reproduces the pinned `9e738488` oracle on the pack installed on `RTX 5090 box` (324/1024 prefix IDs; `conv` and `prose` differ at token 0). The rebase inherits this exactly. So the rebase is bit-identical to #1263, not to the old champion; the speed comparison uses the same prompts but the generated text differs. The cause (engine arithmetic in #1263, or a pack written by the pre-#1263 converter) was not investigated here.
 

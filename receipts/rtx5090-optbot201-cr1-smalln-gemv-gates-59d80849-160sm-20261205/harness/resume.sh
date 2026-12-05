@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item #292 (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090, 170 SMs), lease_epoch 52.
+# Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090, 170 SMs), lease_epoch 52.
 # CR-1 59d80849 per-lever exact iterate screen: Tier-1 parity -> per-lever ABBA (spec8, spec0) -> Tier-2 -> nsys proof.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Zero builds; container-built CAS binaries.
 set -euo pipefail
-W=<work>/qwen4-work/item292-cr1-160sm-59d80849
+W=<work>/qwen4-work/cr1-160sm-59d80849
 CAS=<cas>
 PD=${PARENT_DIGEST:?}
 CD=${CAND_DIGEST:?}
@@ -36,4 +36,4 @@ set +e
 python3 harness/nsys.py > nsys/nsys.log 2>&1; echo "NSYS_RC=$?"
 set -e
 tail -30 nsys/nsys.log
-echo ITEM292_DONE
+echo DONE

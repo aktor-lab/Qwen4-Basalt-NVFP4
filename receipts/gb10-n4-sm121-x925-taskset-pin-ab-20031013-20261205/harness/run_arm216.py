@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #216 one cold ABBA arm: fresh basalt serve.server (optionally taskset-pinned) + bench/speed_receipt.py --profile iterate.
+"""Internal run one cold ABBA arm: fresh basalt serve.server (optionally taskset-pinned) + bench/speed_receipt.py --profile iterate.
 
 Zero code edits / zero compiles: identical pre-built CAS binary 49680e7a (20031013, sm_121a) for both arms.
 """
@@ -17,10 +17,10 @@ import threading
 import time
 import urllib.request
 
-I = pathlib.Path.home() / "item216"
-SRC = pathlib.Path.home() / "item191/src"  # 20031013 tree, read-only
+I = pathlib.Path.home() / "run"
+SRC = pathlib.Path.home() / "run/src"  # 20031013 tree, read-only
 BIN = str(pathlib.Path.home() / "cas/49680e7aa98dc5d54abd0cd55dd566057b23d88b129c7abac931cd9796ba0ae8/basalt")
-PYTHON = str(pathlib.Path.home() / "item153/venv/bin/python")
+PYTHON = str(pathlib.Path.home() / "run/venv/bin/python")
 MODEL = str(pathlib.Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DF2 = str(pathlib.Path.home() / "models/RadixArk--Qwen4-35B-A3B-Dflash2")
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
@@ -155,7 +155,7 @@ def main() -> None:
     ap.add_argument("--max-running", default="8")
     ap.add_argument("--max-tokens", default="200")
     ap.add_argument("--workloads", default="code,structured")
-    ap.add_argument("--nonce-seed", default="item216-x925-8k-v1")
+    ap.add_argument("--nonce-seed", default="x925-8k-v1")
     a = ap.parse_args()
 
     out = pathlib.Path(a.out_dir)

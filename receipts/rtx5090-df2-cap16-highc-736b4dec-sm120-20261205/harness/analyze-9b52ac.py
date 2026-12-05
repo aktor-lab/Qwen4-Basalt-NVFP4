@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Item #282 per-workload ABBA analysis (Lasse/Maxrio9 & Niklas Lenz/Nipale-ai). Raw per-cell deltas, no projections.
+"""Internal run per-workload ABBA analysis (Lasse/Maxrio9 & Niklas Lenz/Nipale-ai). Raw per-cell deltas, no projections.
 Gate (card sm120-df2-c4-cap16-sm-gated-default-5090): REJECT if prose or conv regresses >1% at any c vs A
 on stream or E2E aggregate tok/s (mean of B1,B2 vs mean of A1,A2)."""
 import json, statistics, sys
 from pathlib import Path
-ROOT = Path("<work>/qwen4-work/item282-cap16-highc-736b4dec/speed")
+ROOT = Path("<work>/qwen4-work/cap16-highc-736b4dec/speed")
 METRICS = ["median_stream_tok_s", "median_agg_tok_s", "median_agg_decode_tok_s", "median_ttft_s"]
 GATED_WL = ("prose", "conv")
 GATED_METRICS = ("median_stream_tok_s", "median_agg_tok_s")

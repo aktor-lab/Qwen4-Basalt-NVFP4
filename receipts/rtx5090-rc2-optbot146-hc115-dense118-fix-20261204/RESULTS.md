@@ -1,4 +1,4 @@
-# RTX 5090 RC2 high-C fix (dense_tc one_ok SMEM + hc_fused wide lbar, T>=25 gate): cold decode A/B/A (Item #158)
+# RTX 5090 RC2 high-C fix (dense_tc one_ok SMEM + hc_fused wide lbar, T>=25 gate): cold decode A/B/A (internal run)
 
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -15,7 +15,7 @@ Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@nikla
 | spec 0 | 64 | 8,192/8,192 |
 | DFlash2 (spec 8) | 1 | 128/128 |
 
-Both builds also matched themselves across two launches: baseline A/A and candidate A/A were each 15,488/15,488 spec-0 IDs. Every round admitted all slots before the first completion, with zero slot waits. DFlash2 accepted 85 drafts on both builds. The baseline offered 141 drafts and the candidate 146. `tools/fast_gate.py --quality-mode exact --parity-first` returned PASS (`gate_pass.json`). The spec-0 cross-width check failed on both builds identically. This is the known slot-0 fixture divergence from Item #129, and it is outside this gate.
+Both builds also matched themselves across two launches: baseline A/A and candidate A/A were each 15,488/15,488 spec-0 IDs. Every round admitted all slots before the first completion, with zero slot waits. DFlash2 accepted 85 drafts on both builds. The baseline offered 141 drafts and the candidate 146. `tools/fast_gate.py --quality-mode exact --parity-first` returned PASS (`gate_pass.json`). The spec-0 cross-width check failed on both builds identically. This is the known slot-0 fixture divergence from internal run, and it is outside this gate.
 
 ## Cold decode A/B/A
 
@@ -49,8 +49,8 @@ The 8K plain arms gave up about 410 to 430 expert slots at the widest width and 
 ## Method
 
 - Host RTX 5090 box, RTX 5090 32 GB, sm_120, lease epoch 35. Parity and the sweep were launched with `tools/gpu_run.py run --profile iterate --lease-epoch 35`.
-- Binaries came from RTX PRO 6000 box CAS: baseline `72cc3331…` (GCC 13.3, CUDA 13.0.88, Ubuntu 24.04 container) and candidate `d632192c…` (GCC 15.2, CUDA 13.1, host build). Both digests matched before the run (`binaries.sha256`). The candidate needs glibc 2.43, which RTX 5090 box (Debian, glibc 2.41) does not provide. Both builds therefore ran under the same isolated glibc 2.43 loader that Item #135 used (`runtime.sha256`). As in Item #135, the binaries came from different compilers, and compiler-version effects are not separated out.
-- Parity used the Item #129/#135 8,192-token BGEN fixture panel (`fixtures.json`): 128 greedy IDs per stream, seed 42, `--kv int8 --ple-io direct --prompt-cache 0 --deterministic-parity`, 10,240 resident experts. The run order was baseline A/A, then candidate against baseline, then candidate A/A, then DFlash2 c=1 (`harness/parity.py`).
+- Binaries came from RTX PRO 6000 box CAS: baseline `72cc3331…` (GCC 13.3, CUDA 13.0.88, Ubuntu 24.04 container) and candidate `d632192c…` (GCC 15.2, CUDA 13.1, host build). Both digests matched before the run (`binaries.sha256`). The candidate needs glibc 2.43, which RTX 5090 box (Debian, glibc 2.41) does not provide. Both builds therefore ran under the same isolated glibc 2.43 loader that internal run used (`runtime.sha256`). As in internal run, the binaries came from different compilers, and compiler-version effects are not separated out.
+- Parity used the internal runs 8,192-token BGEN fixture panel (`fixtures.json`): 128 greedy IDs per stream, seed 42, `--kv int8 --ple-io direct --prompt-cache 0 --deterministic-parity`, 10,240 resident experts. The run order was baseline A/A, then candidate against baseline, then candidate A/A, then DFlash2 c=1 (`harness/parity.py`).
 - Every arm started a fresh Basalt process, in the order A1, B, A2 for each context and mode. Server flags were `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts`. Plain arms used `--spec 0`. DFlash2 arms used `--spec 8` with `df2_max_t=40`. The engine context caps were 8,704 and 2,560 tokens.
-- The bench was `bench/speed_receipt.py --profile iterate` (`harness/`): temperature 0, a 200-token cap, calibrated prompts within 1% of target and nonce seed `item158-hc115-dense118-v1`, shared across arms. The 2K panel used the clipped-padding variant.
+- The bench was `bench/speed_receipt.py --profile iterate` (`harness/`): temperature 0, a 200-token cap, calibrated prompts within 1% of target and nonce seed `hc115-dense118-v1`, shared across arms. The 2K panel used the clipped-padding variant.
 - Prefill was not measured, per the owner's policy.

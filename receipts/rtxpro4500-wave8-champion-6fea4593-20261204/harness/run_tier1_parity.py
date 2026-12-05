@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tier-1 exact greedy token-ID parity for Item #72 (6fea459319 vs 6bd4e41480) on RTX PRO 4500.
+"""Tier-1 exact greedy token-ID parity for internal run (6fea459319 vs 6bd4e41480) on RTX PRO 4500.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import json
@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-WORKDIR = Path("/work/qwen4-basalt/item72-6fea4593")
+WORKDIR = Path("/work/qwen4-basalt/6fea4593")
 MODEL = "/work/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = "/work/qwen4-basalt/qwen4exp-40x256.prof"
 DFLASH2 = "/work/qwen4-basalt/dflash2"

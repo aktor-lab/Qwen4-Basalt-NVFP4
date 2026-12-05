@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #218 (Optbot #174) cold bracketed A1 -> B -> A2 on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
+Internal run (Optbot #174) cold bracketed A1 -> B -> A2 on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a).
 Identical pre-built binary 55cecfda43f8a0f0d974c9a42e3cac5db20a7827, CAS sha256
 2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc (zero builds, zero kernel edits).
   A  --exp a3b_down_stream_min=65,df2_max_t=40,df2_dcut=0
@@ -22,10 +22,10 @@ import threading
 from pathlib import Path
 
 
-ROOT = Path("<work>/qwen4-work/item218-dcut-55cecfda")
+ROOT = Path("<work>/qwen4-work/dcut-55cecfda")
 WORK = ROOT.parent
 MODELS = Path.home() / "models"
-SERVE_SRC = WORK / "item4-screen/src-rebase1263"
+SERVE_SRC = WORK / "screen/src-rebase1263"
 SERVER_PYTHON = Path.home() / "runs/basalt5090/py/bin/python"
 MODEL = "RadixArk--Qwen4-35B-A3B-NVFP4"
 PORT = "24996"
@@ -265,7 +265,7 @@ def terminate(_signum, _frame):
 
 
 PANELS = {
-    "df2-8k": dict(spec=8, concurrency="1,4,8,16,32", nonce_seed="item218-df2-8k-v1", timeout_s=1800),
+    "df2-8k": dict(spec=8, concurrency="1,4,8,16,32", nonce_seed="df2-8k-v1", timeout_s=1800),
 }
 
 

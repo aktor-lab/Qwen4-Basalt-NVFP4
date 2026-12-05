@@ -1,4 +1,4 @@
-"""Item #234 greedy token-ID parity: pinned 4c3f4dbf3b + external DFlash2 vs bundled 85d2c860 pack.
+"""Internal run greedy token-ID parity: pinned 4c3f4dbf3b + external DFlash2 vs bundled 85d2c860 pack.
 
 Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
@@ -9,7 +9,7 @@ plus 8K-deep fixtures, then one 4-slot BGEN batch round. Token IDs are compared 
 import argparse, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
 
-W = Path.home() / "qwen4-work/item234-community1"
+W = Path.home() / "qwen4-work/community1"
 DOCKER = ["docker", "run", "--rm", "-i", "--device", "nvidia.com/gpu=all", "--network", "host",
           "-v", "/usr/local/cuda-13/targets/x86_64-linux/lib:/cudalib:ro", "-e", "LD_LIBRARY_PATH=/cudalib",
           "-v", f"{W}:/w", "-v", f"{Path.home()}/models:/models:ro", "-w", "/w", "ubuntu:26.04"]

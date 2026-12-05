@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #273 exact greedy parity for fast_gate.py --tier 1 --quality-mode exact --parity-first.
+"""Internal run exact greedy parity for fast_gate.py --tier 1 --quality-mode exact --parity-first.
 
 Usage: parity_exact273.py <spec0|spec8>
 
 Compares under identical canonical GB10 RC2 flags:
-  A (rc2):  Maxrio9/basalt-lab@6278d542 (CAS 717907b3)
-  B (cand): Maxrio9/basalt-lab@23f161be (RC2 + default-on q80p_center_seed + batch_vhead_screen)
+  A (rc2):  private lab engine @ 6278d542 (CAS 717907b3)
+  B (cand): private lab engine @ 23f161be (RC2 + default-on q80p_center_seed + batch_vhead_screen)
   Neutral:  23f161be with --exp ...,q80p_center_seed=0,batch_vhead_screen=0 vs RC2 6278d542 at c=8
 
 Cells (128 greedy tokens/stream, fresh process per cell under memguard 2.5/4s/1.0):
@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-I = Path.home() / "item273"
+I = Path.home() / "run"
 CAND_BIN = str((I / "bin/cand/basalt").resolve())
 BASE_BIN = str((I / "bin/base/basalt").resolve())
 MODEL = str(Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")

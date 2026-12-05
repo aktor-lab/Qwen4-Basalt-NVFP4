@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map Item #282 high-c ABBA into fast_gate Tier-2 perf slots (slot names are fixed by fast_gate):
+"""Map internal run high-c ABBA into fast_gate Tier-2 perf slots (slot names are fixed by fast_gate):
   8k_c1_tok_s slot <- DF2 c=16 E2E agg tok/s, min-ratio workload of {prose, conv}
   8k_c8_tok_s slot <- DF2 c=32 E2E agg tok/s, min-ratio workload of {prose, conv}
 Champion thresholds (base_*) are the A-arm means of the same workload/cell. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""

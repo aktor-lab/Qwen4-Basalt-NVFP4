@@ -1,11 +1,11 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): Default DFlash2 Batch-Window Cap (`kVerifyDmMaxRows = 16`) for `4 <= slots < df2_busy_slots` on Unified RC2 `6278d542` (Item #254)
+# GB10 (`DGX Spark #2`, `sm_121a`): Default DFlash2 Batch-Window Cap (`kVerifyDmMaxRows = 16`) for `4 <= slots < df2_busy_slots` on Unified RC2 `6278d542` (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 ## Summary
 
 - **Verdict: KEEP / PASS (Tier-1 & Tier-2 Exact Gate PASS; Breakthrough `>= +5%` clean `c=4` win).**
-- **Breakthrough at `c=4` (zero extra flags required):** Flipping Item #228's runtime flag (`df2_c4_cap=16`) into the default `sm_121` scheduler path on top of Unified RC2 `6278d542` delivers:
+- **Breakthrough at `c=4` (zero extra flags required):** Flipping internal run's runtime flag (`df2_c4_cap=16`) into the default `sm_121` scheduler path on top of Unified RC2 `6278d542` delivers:
   - **DecodeBench-matched short prompts (`code`/`prose`, ~80-tok prompt, 400 tok, T=0):** `c=4` E2E aggregate **161.21 -> 170.02 tok/s (+5.46%, cleanly separated above max A; A1 161.87 / A2 160.55, 0.82% spread)** and per-stream **45.27 -> 47.95 tok/s (+5.93%)**. `c=1` (+0.18%), `c=2` (+0.94%), and `c=8` (+0.05%) remain neutral.
   - **Calibrated 8K iterate (`code`/`structured`, 8192-tok prompt, 200 tok, T=0):** `c=4` E2E aggregate **63.10 -> 64.76 tok/s (+2.62%, cleanly separated; 0.13% A-spread)** and per-stream **45.30 -> 48.47 tok/s (+6.99%)**. `c=1` (+0.23%), `c=2` (-0.45%), and `c=8` (+0.40%) remain neutral.
 - **Exact Greedy Parity: PASS (`5,632 / 5,632` matched tokens, 100% bit-exact).**
@@ -13,7 +13,7 @@
   - Candidate `--spec 0` vs parent `6278d542 --spec 0`: **2,560 / 2,560 tokens bit-exact** across `c=1,2,4,8`.
   - Explicit opt-out override (`736b4dec + --exp df2_c4_cap=0`) vs parent `6278d542` default at `c=4`: **512 / 512 tokens bit-exact**.
   - Candidate `c=1` solo DFlash2 vs `--spec 0`: **768 / 768 tokens bit-exact**.
-- **Host-only scheduler change (0 `.cu`/`.cuh`/PTX edits):** Branch `neon/sm121-df2-window-cap-default-on-6278d542` in private `Maxrio9/basalt-lab`, commit `736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1` on parent Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`.
+- **Host-only scheduler change (0 `.cu`/`.cuh`/PTX edits):** Branch `neon/sm121-df2-window-cap-default-on-6278d542` in private `private lab engine`, commit `736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1` on parent Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`.
   - In `QfnSession::round_rows()` (via `src/models/qwen4exp/serve/qfn_round_rows.hpp`), on `BASALT_CUDA_CC == 121`, when `4 <= slots < df2_busy_slots_` and `df2_c4_cap_` is unset (`-1`), cap the DF2 batch window at `std::min(batch_rows(), std::max(slots, dm))` where `dm = ver.dm_rows() > 0 ? ver.dm_rows() : kVerifyDmMaxRows` (mirroring the non-DF2 path).
   - `--exp df2_c4_cap` remains an explicit override (`> 0` applies that cap, `0` disables the `sm_121` default cap, unset/`-1` uses the default). Non-`sm_121` (`sm_120`) default behavior is completely unchanged.
   - Covered by CPU unit tests `qwen4_df2_round_rows_test`, `qwen4_slot_reset_test`, and `model_layering` (**3/3 PASS**).
@@ -41,7 +41,7 @@ Both parent `6278d542` and candidate `736b4dec` were built with the **identical 
 
 ## Step 1: Exact Greedy Parity (`out/parity/parity_summary.json`, `out/fast_gate_tier1.json`)
 
-Driven via `gpu_run.py run --job-id item254-parity-t1 --lease-epoch 23` (262.9 s) using real overlapping `BGEN ... more=1` rounds at `c=2,4,8` (128 tok/slot) plus `c=1` solo (`conv`/`struct`/`prose`, 256 tok each) at `temperature=0, seed=42`:
+Driven via `gpu_run.py run --job-id parity-t1 --lease-epoch 23` (262.9 s) using real overlapping `BGEN ... more=1` rounds at `c=2,4,8` (128 tok/slot) plus `c=1` solo (`conv`/`struct`/`prose`, 256 tok each) at `temperature=0, seed=42`:
 
 | Comparison | Scope | Tokens | Result |
 |---|---|---:|---|
@@ -54,7 +54,7 @@ Driven via `gpu_run.py run --job-id item254-parity-t1 --lease-epoch 23` (262.9 s
 
 ## Step 2: Cold Matched `A -> B -> A` Benchmark (`out/aba_summary.json`, `out/fast_gate_tier2.json`)
 
-Driven via `gpu_run.py run --job-id item254-aba-t2 --lease-epoch 23 --profile iterate` (1,026.0 s). Each arm launched a fresh cold server running DecodeBench-matched short prompts (`code,prose`, `c=1,2,4,8`, 400 tok, 2 reps) and calibrated 8K prompts (`--profile iterate`, `code,structured`, `c=1,2,4,8`, 200 tok, 2 reps):
+Driven via `gpu_run.py run --job-id aba-t2 --lease-epoch 23 --profile iterate` (1,026.0 s). Each arm launched a fresh cold server running DecodeBench-matched short prompts (`code,prose`, `c=1,2,4,8`, 400 tok, 2 reps) and calibrated 8K prompts (`--profile iterate`, `code,structured`, `c=1,2,4,8`, 200 tok, 2 reps):
 
 ### DecodeBench-Matched Short Prompts (~80 tok prompt, 400 tok, `code`/`prose`, 2 reps)
 
@@ -74,7 +74,7 @@ Driven via `gpu_run.py run --job-id item254-aba-t2 --lease-epoch 23 --profile it
 | **4** | 63.06 | **64.76** | 63.15 | 63.10 | **+2.62%** | 0.13% | **yes** | 45.30 -> **48.47 (+6.99%)** |
 | 8 | 70.86 | 71.01 | 70.60 | 70.73 | +0.40% | 0.37% | yes (tiny) | 30.99 -> 31.26 (+0.86%) |
 
-\* At `c=2`, `round_rows(2)` takes the exact same uncapped path in A and B (verified bit-exact in parity); per-stream decode in the 8K `c=2` cell is sensitive to staggered 8K prefill TTFT (A1 64.74 vs A2 57.79, matching Item #228's observation), while E2E aggregate stays within the A1/A2 bracket (`56.75 / 56.24 / 56.23`).
+\* At `c=2`, `round_rows(2)` takes the exact same uncapped path in A and B (verified bit-exact in parity); per-stream decode in the 8K `c=2` cell is sensitive to staggered 8K prefill TTFT (A1 64.74 vs A2 57.79, matching internal run's observation), while E2E aggregate stays within the A1/A2 bracket (`56.75 / 56.24 / 56.23`).
 
 - `fast_gate.py --tier 2 --quality-mode exact --parity-first`: **PASS** (`8k_c1 +0.23%`, `8k_c8 +0.40%`, `spec_0 2,560`, `spec_8 3,072`, `unlocks_abba_sweep: true`, `toolchain_check: match`).
 

@@ -1,4 +1,4 @@
-"""Compare against Item #67's repeated pinned device-planner oracles."""
+"""Compare against internal run's repeated pinned device-planner oracles."""
 import json
 from pathlib import Path
 import re

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #252 (card neon-callita-per-flag-kernel-abba-sm120) Tier-1 exact greedy parity on RTX 5090 box
+Internal run (card neon-callita-per-flag-kernel-abba-sm120) Tier-1 exact greedy parity on RTX 5090 box
 (RTX 5090 32 GB, 96 MB L2, sm_120a). Zero builds: pre-built CAS binaries only.
   base  = 72cc3331 (untouched RC1 4e74c440)  + CTRL_EXP
   cand0 = abb5f468 (f8139c09, all flags OFF)  + CTRL_EXP          (binary identity check)
@@ -18,7 +18,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item252-callita-perflag-f8139c09")
+ROOT = Path("<work>/qwen4-work/callita-perflag-f8139c09")
 W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
@@ -44,7 +44,7 @@ CANDS = list(DELTAS)
 N_TOK = 128
 CTX = 8192
 SOLO_FIXTURES = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]   # 2 rounds x 5 8K prompts
-BATCH_WIDTHS = [4, 8, 8, 16, 32]                   # second w8 round reuses slots (Item #215 defect site)
+BATCH_WIDTHS = [4, 8, 8, 16, 32]                   # second w8 round reuses slots (internal run defect site)
 COMMON = [
     "--kv", "int8", "--ple-io", "direct", "--prompt-cache", "0", "--adapt-swaps", "0", "--peer-adapt-swaps", "0",
     "--suffix-draft", "0", "--expert-cache", "10240", "--expert-profile", PROFILE,
@@ -387,7 +387,7 @@ def main():
             if v["offered"] == 0:
                 raise RuntimeError(f"DFlash2 {k} offered 0 drafts")
         summary["drafts"] = drafts
-        # informational only (Item #219: baseline cross-mode identity is not an oracle under this base_exp)
+        # informational only (internal run: baseline cross-mode identity is not an oracle under this base_exp)
         s0 = sp / "base-solo-spec0" / "rows.json"
         if s0.exists():
             summary["info_base_solo_df2_vs_base_solo_spec0"] = summarize_pair(json.loads(s0.read_text()), solo["base"])

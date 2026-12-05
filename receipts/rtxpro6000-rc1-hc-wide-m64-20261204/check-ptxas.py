@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare installed RC1 ptxas records with Item #115, including unrebuilt CUDA objects."""
+"""Compare installed RC1 ptxas records with internal run, including unrebuilt CUDA objects."""
 import hashlib
 import json
 from pathlib import Path

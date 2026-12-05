@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Item #277 parity-first exact greedy gate on DGX Spark #1 (GB10 sm_121a).
+"""Internal run parity-first exact greedy gate on DGX Spark #1 (GB10 sm_121a).
 
 Candidate cea5baa9 (CAS c891d264: d72817f5 c=8 DF2-NVFP4 exactness fix + d3ddafb4 auto-DF2 default)
-vs Unified RC2 6278d542 (CAS 45dcccab, matched toolchain, same DGX Spark #6 build as Item #257).
+vs Unified RC2 6278d542 (CAS 45dcccab, matched toolchain, same DGX Spark #6 build as internal run).
 
 Modes (every session: --serve --deterministic-parity --exp EXP, 128 greedy tokens per stream):
   spec0    : bundled-DF2 pack (jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e), --spec 0 (Plain)          [reference]
-  nvfp4    : bundled-DF2 pack, --drafter dflash2-nvfp4 (Item #253/#257 bgen8 path)
+  nvfp4    : bundled-DF2 pack, --drafter dflash2-nvfp4 (internal runs bgen8 path)
   auto     : bundled-DF2 pack, no --spec/--drafter/--dflash2 (cea5baa9 auto-DF2 default)
   spec0rel : release-contract pack (ABBA pack), --spec 0
   df2rel   : release-contract pack, --spec 8 --dflash2 <RadixArk dir> (ABBA DFlash2 flags; graphed NVFP4 DF2 engine)
@@ -23,13 +23,13 @@ from __future__ import annotations
 import json, re, subprocess, sys
 from pathlib import Path
 
-I = Path.home() / "qwen4-work/item277"
+I = Path.home() / "qwen4-work/run"
 BASE_BIN = str((I / "bin/base/basalt").resolve())
 CAND_BIN = str((I / "bin/cand/basalt").resolve())
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"  # release-contract pack (no dflash2 section)
 PACK = str(I / "packs/85d2c8607e/Qwen4-35B-A3B-NVFP4.basalt")  # jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e, bundled dflash2 section
 DF2 = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
-SRC = Path.home() / "qwen4-work/item265/stage/src"
+SRC = Path.home() / "qwen4-work/run/stage/src"
 PROF = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 FIX_DIR = SRC / "data/bench"
 MEMGUARD = str(Path.home() / "qwen4-work/memguard.sh")

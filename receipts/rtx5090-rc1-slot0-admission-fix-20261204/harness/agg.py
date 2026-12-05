@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #164 A/B/A aggregation: per cell = median over workloads of median_sum_stream_decode_tok_s (decode only)."""
+Internal run A/B/A aggregation: per cell = median over workloads of median_sum_stream_decode_tok_s (decode only)."""
 import json, statistics, sys
 from pathlib import Path
 

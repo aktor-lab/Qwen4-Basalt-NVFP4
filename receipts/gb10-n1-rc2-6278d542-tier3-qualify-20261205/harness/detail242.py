@@ -1,5 +1,5 @@
 import json, statistics as st, pathlib
-R = pathlib.Path.home() / "qwen4-work/item242/abba"
+R = pathlib.Path.home() / "qwen4-work/run/abba"
 for leg in ("a1", "b1", "b2", "a2"):
     ls = json.load(open(R / f"df2_{leg}/leg_summary.json"))["telemetry"]["by_cell"]
     for x in json.load(open(R / f"df2_{leg}/receipt.json"))["cells"]:

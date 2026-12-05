@@ -1,4 +1,4 @@
-# Item #278: sm_120a cross-arch gate of the c=8 DF2-NVFP4 exactness fix + auto-DF2 default (`cea5baa9`) vs RC2 `6278d542` (RTX PRO 4500 32 GB)
+# Internal run: sm_120a cross-arch gate of the c=8 DF2-NVFP4 exactness fix + auto-DF2 default (`cea5baa9`) vs RC2 `6278d542` (RTX PRO 4500 32 GB)
 
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
@@ -9,10 +9,10 @@ different, exact greedy continuation of that prompt. A kernel-only `--spec 0` AB
 structured at c=1 (within ±0.8 %).
 
 - Host RTX PRO 4500 box (RTX PRO 4500 Blackwell, 82 SMs, `sm_120a`, driver 620.73.04, kernel 7.3.6-5-rtxpro4500), lease epoch 26.
-- Candidate: `Maxrio9/basalt-lab` `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9` (fix `d72817f5` + auto-DF2 default
+- Candidate: `private lab engine` `neon/gb10-df2-nvfp4-c8-exact-6278d542` @ `cea5baa9` (fix `d72817f5` + auto-DF2 default
   `801d80df`/`cea5baa9`). Parent: RC2 `6278d542`. Zero source/kernel edits.
 - Pack `Qwen4-35B-A3B-NVFP4.basalt` (sha256 `3e69f13e…`), external DFlash 2 drafter dir `qwen4-basalt/dflash2`.
-- Queue card: `queue/basalt-sm120/012-df2-nvfp4-c8-greedy-exactness-sm121-sm120-cross.json` (promoted from Item #257).
+- Queue card: `queue/basalt-sm120/012-df2-nvfp4-c8-greedy-exactness-sm121-sm120-cross.json` (promoted from internal run).
 
 ## Build and Tier 0
 
@@ -29,7 +29,7 @@ identical toolchain: overlay CUDA 13.4.92 `nvcc-gcc15`, g++ 15.3.0, `BASALT_CUDA
 
 - The absolute `compile_stage.py check-ptxas` gate (no `--allow-zero-kernels`) fails identically on both arms. Each
   arm has 8,201 kernels checked and the same RC2-wide totals: 35,536 B spill stores and 79,636 B spill loads, all
-  pre-existing in RC2. This matches Item #258.
+  pre-existing in RC2. This matches internal run.
 - Kernel-by-kernel delta (`harness/ptxas_diff-7237d7.py`, `ptxas_kernel_diff.json`) **PASS**: 4,052 records per arm,
   0 changed records and 0 new or increased spill/stack. Max SMEM is 48,128 B. There are 4 added and 4 removed kernels,
   and they are the same `ple_win_conv{,_seg}_kernel` instantiations with the new `advance_history` bool parameter.
@@ -50,7 +50,7 @@ identical toolchain: overlay CUDA 13.4.92 `nvcc-gcc15`, g++ 15.3.0, `BASALT_CUDA
 
 ## Tier 1 exact parity (19 rows / 4,864 tokens, incl. the 8-slot bgen8 round)
 
-The row set is Item #253/#257's. There are 7 solo rows: conv, struct, prose and code at 512 tokens, plus 8192-code,
+The row set is internal runs's. There are 7 solo rows: conv, struct, prose and code at 512 tokens, plus 8192-code,
 8192-prose and 8192-structured at 256 tokens. Then come a bgen4 round (conv, struct, prose, code; 256 tokens) and a
 bgen8 round (conv, struct, prose, code, 8192-code, 8192-prose, 8192-structured, conv; 128 tokens). All 8 bgen8 slots
 were admitted before the first finished.
@@ -83,7 +83,7 @@ Informational parent (A) results:
 shared disk 0.4 GB. So the no-flag legs above run the pack's plain default, and the NVFP4 DF2 engine that the auto
 default selects is exercised through `--dflash2 DIR`. The selection rule itself is covered by
 `qwen4exp_drafter_default_test`. A true bundled-pack auto-default leg on sm_120a still needs a host that has
-`85d2c8607e` (Item #244 ran it on RTX 5090 box's RTX 5090).
+`85d2c8607e` (internal run ran it on RTX 5090 box's RTX 5090).
 
 ## Cold ABBA, `gpu_run.py --profile iterate` (A1 -> B1 -> B2 -> A2)
 
@@ -111,7 +111,7 @@ stream decode tok/s; A and B are each the mean of their two arms.
 
 `fast_gate.py --tier 2` FAIL (stage1_perf). The 4-workload c=1 mean is 292.0 for B vs 300.2 for A (-2.74 %). The c=8
 aggregate is 219.7 vs 240.7 (-8.7 %), but c=8 aggregates are bimodal in both arms (A conv c=8 agg 463 vs 201) and
-cannot decide anything, as in Items #257, #259 and #276.
+cannot decide anything, as in internal runs.
 
 ### Kernel-only control: `--spec 0` (same order, same flags, no drafter)
 
@@ -135,7 +135,7 @@ B1 reps; the other rep of each matches A.
 - **The cause is acceptance, not kernels.** The conv c=1 verify step is unchanged (8.86 -> 8.87 ms) and `dl` drops
   2.85 -> 2.68. The `--spec 0` control is flat. Aligning `dense_tc` to `KS=2` changes the target's greedy text on this
   82-SM card (A spec0 != B spec0 on 15/19 rows), so each 8K prompt gets a different continuation that is easier or
-  harder to draft. The same effect appears in Item #257 on GB10 (structured c=1 -2.97 %, `dl` -5.45 %).
+  harder to draft. The same effect appears in internal run on GB10 (structured c=1 -2.97 %, `dl` -5.45 %).
 - Code and structured c=1 verify ms rise +4.6 % and +5.5 %, but most of that comes from one B rep (structured B2
   9.66 ms vs B1 9.05). The `--spec 0` control shows no matching step-time increase.
 - **Next step:** with 2 reps of one 8K prompt per workload, acceptance shifts from content cannot be told apart from
@@ -149,4 +149,4 @@ B1 reps; the other rep of each matches A.
 prompt and hit "needs a longer prompt"), `ctest-*.log`, `ptxas_kernel_diff.json`, `ptxas_gate-*.json.gz`,
 `abba/` and `abba_s0/` (per-arm `arm_stats.json`, `receipt_*.json`, `bench_*.log`, `engine.log.gz`),
 `abba_summary.json`, `abba_s0_summary.json`, `perf_for_gate*.json`, `job_*.log`, `harness/`, and `fixtures/` (the
-Item #253 fixture set; conv/prose/struct are md5-identical to `data/bench`).
+Internal run fixture set; conv/prose/struct are md5-identical to `data/bench`).

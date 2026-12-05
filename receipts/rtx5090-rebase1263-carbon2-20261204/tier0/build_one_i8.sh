@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #8: inside the debian:13 builder container (CCD1-pinned). Own build dir so the ninja log holds every object.
+# Internal run: inside the debian:13 builder container (CCD1-pinned). Own build dir so the ninja log holds every object.
 set -euo pipefail
 name=$1; sha=$2
 cd /work

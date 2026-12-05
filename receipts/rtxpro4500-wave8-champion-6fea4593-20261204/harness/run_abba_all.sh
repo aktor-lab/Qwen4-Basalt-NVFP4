@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-W=/work/qwen4-basalt/item72-6fea4593
+W=/work/qwen4-basalt/6fea4593
 C=$W/bin/basalt-cand-6fea4593
 R=$W/bin/basalt-ref-6bd4e414
 for MODE in dflash2 mtp spec0; do

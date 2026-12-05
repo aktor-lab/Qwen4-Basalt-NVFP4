@@ -9,7 +9,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 >   - Spec 0: **1536/1536** IDs match. This covers host A/A, device A/A and host vs device. The identical nonzero first-fit histograms read `1 groups x128`. CPU misses were observed: 624,751 of 653,760 decode lookups.
 >   - `dec_moe_parity --a3b`: **90/90** bitwise equal at T=1,3,8,9,12,16.
 >   - Spec 8 (MTP, and external DFlash2 at `df2_max_t=16,df2_solo_policy=0`): **4096/4096** IDs match the spec-0 oracle, plus A/A for host and device planners. Drafts were observed: 231/290 accepted for MTP and 321/489 for DFlash2. The histograms read x76 for MTP and x60 for DFlash2.
->   - All 12 Tier-1 runs reproduce the Item #67 `7e145fe3` IDs exactly.
+>   - All 12 Tier-1 runs reproduce the internal run `7e145fe3` IDs exactly.
 > - **Tier-2/3 RC vs `7e145fe3`** (8K prompt, DFlash2 t=16, device tail). The warm figures pool the 4+4 launches from two cold ABBA brackets in opposite order: `base/RC/RC/base` and `RC/base/base/RC`.
 >   - Warm-steady aggregate E2E: **c=4 +1.4%**, **c=8 −1.3%**.
 >   - Warm-steady ms/window: c=4 +1.7%, c=8 +2.7%.
@@ -22,7 +22,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 >   - `dm=device` was confirmed in every device arm. Host arms log `device-planned MoE tail is off: host planning requested`.
 > - **Resources:** minimum free VRAM was **9,985 MiB** overall; RC device arms stayed at ≥10,035 MiB. There was no OOM, no preemption, and no BWAIT/ERR. Root `/` kept ≥16.489 GB free. GPU 1 (Vault) was never probed.
 
-Queue item: Item #106 (`RTX 5060 Ti box`, worker `brain0-16gb-rc1-unified-4e74c440`, `lease_epoch=8`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+Queue item: Internal run (`RTX 5060 Ti box`, worker `brain0-16gb-rc1-unified-4e74c440`, `lease_epoch=8`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
 
 ## Binaries and fixed setup
 
@@ -32,15 +32,15 @@ Queue item: Item #106 (`RTX 5060 Ti box`, worker `brain0-16gb-rc1-unified-4e74c4
 | S128 baseline | `7e145fe3aa5707d58eb8101a3e5d321945d6995c` | `2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59` |
 | `dec_moe_parity` | RC test binary | `45ce062d72d5b4beeff8b885a75564fd5ddcadf3e9e907e65f306c38bf8abec3` |
 
-- No builds on RTX 5060 Ti box or CPU host. All three binaries are the pre-built `sm_120` CAS artifacts from RTX PRO 6000 box `/scratch/cas/…`, streamed over the jump host and SHA-256 verified on arrival (`tier1_parity/binaries.sha256`). The 2e96af baseline was byte-identical to the Item #67 staged copy.
-- Hardware: NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only (`CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, CDI `nvidia.com/gpu=0`; the container asserts `/dev/nvidia1` is absent). The power limit was 180 W on every arm. Runs used a read-only `python:3.12-slim` container with `--memory=15g` and the Item #61 runtime overlay (`basalt5090/lib` CUDA 13 runtime as `/data/lib`). All staging and logs went under `<work>/runs/item106-rc1-unified-4e74c440` on ZFS.
-- Model `Qwen4-35B-A3B-NVFP4.basalt` and expert profile `qwen4exp-40x256.prof` are unchanged. The external DFlash2 drafter is the pinned Item #61 directory: `model.safetensors` `50dd263e…dc9d`, `config.json` `62812584…801f`.
+- No builds on RTX 5060 Ti box or CPU host. All three binaries are the pre-built `sm_120` CAS artifacts from RTX PRO 6000 box `/scratch/cas/…`, streamed over the jump host and SHA-256 verified on arrival (`tier1_parity/binaries.sha256`). The 2e96af baseline was byte-identical to the internal run staged copy.
+- Hardware: NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only (`CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, CDI `nvidia.com/gpu=0`; the container asserts `/dev/nvidia1` is absent). The power limit was 180 W on every arm. Runs used a read-only `python:3.12-slim` container with `--memory=15g` and the internal run runtime overlay (`basalt5090/lib` CUDA 13 runtime as `/data/lib`). All staging and logs went under `<work>/runs/rc1-unified-4e74c440` on ZFS.
+- Model `Qwen4-35B-A3B-NVFP4.basalt` and expert profile `qwen4exp-40x256.prof` are unchanged. The external DFlash2 drafter is the pinned internal run directory: `model.safetensors` `50dd263e…dc9d`, `config.json` `62812584…801f`.
 - Pinned flags (all arms): `--kv int8 --prompt-cache 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --exp a3b_down_stream_min=65 --max-running {1,4,8} --expert-cache 128 --expert-profile qwen4exp-40x256.prof --kv-resident 0 --ple-io direct --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --max-context 8192`. Tier 1 adds `--deterministic-parity`; Tier 2/3 uses production scheduling. `--answer-room 0` is a serve-layer reserve. Neither engine binary accepts it, and the raw wire protocol used here applies none.
 - Expert placement: 128 VRAM slots (0.21 GiB). Of the experts' 16.9 GiB, about 99% stay file-backed through `--mmap-experts`. CPU-tier expert misses dominate decode (~95–98% of lookups miss), so these runs exercise the RC's A3B CPU-miss and device-tail paths.
 
 ## 1. Tier-1 exact greedy parity (S128, c=4 real BGEN)
 
-Harness: `harness/gate106.py` (Item #67 `gate67.py` with the RC engine) and `harness/identity.py`. The fixtures are Item #61 conv/struct/prose/code with 128 greedy tokens per slot. Slots 0–3 were submitted in order, with `more=1` on the first three. Every arm was a cold process.
+Harness: `harness/gate106.py` (internal run `gate67.py` with the RC engine) and `harness/identity.py`. The fixtures are internal run conv/struct/prose/code with 128 greedy tokens per slot. Slots 0–3 were submitted in order, with `more=1` on the first three. Every arm was a cold process.
 
 | Check | Result |
 |---|---|
@@ -52,7 +52,7 @@ Harness: `harness/gate106.py` (Item #67 `gate67.py` with the RC engine) and `har
 | MTP spec 8 host/device × (vs spec-0 oracle, A/A) | 4 × 512 = 2048/2048, drafts 231/290, histograms `[76,0,0,0]` |
 | DFlash2 t=16 spec 8 host/device × (vs oracle, A/A) | 4 × 512 = 2048/2048, drafts 321/488–489, histograms `[60,0,0,0]` |
 | **spec 8 total** | **4096/4096** |
-| RC vs Item #67 (`7e145fe3`) IDs, all 12 tags | 12/12 identical |
+| RC vs internal run (`7e145fe3`) IDs, all 12 tags | 12/12 identical |
 
 Summaries are in `tier1_parity/gate-*-S128-summary.json`, with IDs in `all-ids.jsonl`.
 

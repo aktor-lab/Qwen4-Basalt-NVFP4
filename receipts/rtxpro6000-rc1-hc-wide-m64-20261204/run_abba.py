@@ -42,7 +42,7 @@ def prompt_panel(mode, c):
             for slot in range(c):
                 prompt = list(raw)
                 # Change one context token while preserving exact length and the chat-template suffix.
-                nonce = f"item115-v1:{mode}:{c}:{rep}:{workload}:{slot}"
+                nonce = f"v1:{mode}:{c}:{rep}:{workload}:{slot}"
                 prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
                 prompt[21] = str(1000 + rep * 100 + slot)
                 prompts.append(",".join(prompt))

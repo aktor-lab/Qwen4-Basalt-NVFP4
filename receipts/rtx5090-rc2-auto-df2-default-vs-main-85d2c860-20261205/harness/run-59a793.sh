@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Item #244 - RTX 5090 (RTX 5090 box): RC2 + auto dflash2-nvfp4 default (basalt-lab d3ddafb4, parent RC2 6278d542)
+# Internal run - RTX 5090 (RTX 5090 box): RC2 + auto dflash2-nvfp4 default (private lab engine d3ddafb4, parent RC2 6278d542)
 # vs upstream main 9de6226b27 (CAS a083c6d9) on the bundled-DFlash2 pack jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e.
 # MODE=parity: exact greedy parity (new default vs explicit --drafter dflash2-nvfp4 vs --spec 0).
 # MODE=abba:   official community-1 preset, cold matched ABBA (A1 B1 B2 A2), engine defaults, no flags.
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 # Stock power limit and clocks: this script never changes them; it only records them.
 set -euo pipefail
-W=$HOME/qwen4-work/item244-auto-df2
-W234=$HOME/qwen4-work/item234-community1
+W=$HOME/qwen4-work/auto-df2
+W234=$HOME/qwen4-work/community1
 cd "$W"
 OUT=$W/out; mkdir -p "$OUT"
 DOCKER=(docker run --rm --device nvidia.com/gpu=all --network host

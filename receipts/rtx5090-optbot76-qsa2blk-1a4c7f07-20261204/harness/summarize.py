@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #77 summary of cold ABBA legs (receipt.json + server-log engine pp telemetry + board.csv)."""
+Internal run summary of cold ABBA legs (receipt.json + server-log engine pp telemetry + board.csv)."""
 import json, re, statistics as st, sys
 from pathlib import Path
-H = Path("<work>/qwen4-work/item77-screen/speed")
+H = Path("<work>/qwen4-work/screen/speed")
 PP = re.compile(r"done\s+pp=(\d+)/0c\s+([\d.]+)s\s+(\d+)t/s")
 def leg(arm):
     d = H / arm

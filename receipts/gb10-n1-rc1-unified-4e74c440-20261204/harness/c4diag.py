@@ -1,4 +1,4 @@
-"""Item #93 c=4 divergence localization (RC 4e74c440, spec 0, --deterministic-parity, 512 tokens).
+"""Internal run c=4 divergence localization (RC 4e74c440, spec 0, --deterministic-parity, 512 tokens).
  alone:    --max-running 4 engine, each prompt alone in slot 0 (BGEN, no more=1)  -> separates slot-pool layout from batching
  together: same engine, then slots 0-3 together (more=1 on first three)
  noq80p_*: same pair plus c=1 solo with q80p_2048 dropped from --exp"""

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #265 parity-first exact greedy gate on DGX Spark #1 (GB10 sm_121a).
+"""Internal run parity-first exact greedy gate on DGX Spark #1 (GB10 sm_121a).
 
 Candidate 736b4dec (CAS 1e374e56, sm_121 DF2 batch-window cap default-on) vs Unified RC2 6278d542 (CAS f9ed871f).
 
@@ -15,7 +15,7 @@ from __future__ import annotations
 import json, re, subprocess, sys
 from pathlib import Path
 
-I = Path.home() / "qwen4-work/item265"
+I = Path.home() / "qwen4-work/run"
 BASE_BIN = str((I / "bin/base/basalt").resolve())
 CAND_BIN = str((I / "bin/cand/basalt").resolve())
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"

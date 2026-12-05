@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Item #264 cold matched A1->B1->B2->A2 ABBA on DGX Spark #4 (GB10 sm_121a):
+# Internal run cold matched A1->B1->B2->A2 ABBA on DGX Spark #4 (GB10 sm_121a):
 #   Identical sm_121a f8139c09 binary:
 #     A = baseline (--exp ...df2_c4_cap=8,df2_busy_slots=8)
 #     B = promoted pair (--exp ...df2_c4_cap=8,df2_busy_slots=8,q80p_center_seed=1,batch_vhead_screen=1)
 #   Modes: df2 (c=1,4,8) and plain (c=1,4,8)
 set -u
 MODE_FILTER="${1:-all}"
-I="$HOME/item264"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 mkdir -p "$I/abba" "$I/sysstate"
 
-if [[ ! -f "$I/cal-cache.json" && -f "$HOME/item225/cal-cache.json" ]]; then
-  cp "$HOME/item225/cal-cache.json" "$I/cal-cache.json"
+if [[ ! -f "$I/cal-cache.json" && -f "$HOME/run/cal-cache.json" ]]; then
+  cp "$HOME/run/cal-cache.json" "$I/cal-cache.json"
 fi
 
 rc_all=0

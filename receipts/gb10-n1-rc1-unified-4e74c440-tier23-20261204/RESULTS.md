@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #1, sm_121a): Qwen4 RC1 Unified `4e74c440` Tier-2/3 decode + concurrency ABBA (Item #107)
+# GB10 (DGX Spark #1, sm_121a): Qwen4 RC1 Unified `4e74c440` Tier-2/3 decode + concurrency ABBA (internal run)
 
 **Equal collaborators:** Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 128 GB unified), `basalt-sm121`, Item #107, lease epoch 10 |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 128 GB unified), `basalt-sm121`, internal run, lease epoch 10 |
 | Candidate | `4e74c440` (basalt sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d`, pre-staged CAS, not rebuilt) |
 | Baseline | `1a4c7f07` (basalt sha256 `7db2b468216bb9279a8de46dd8135465fd10a4e78fb70b73dc11355e6c27b951`, pre-staged CAS) |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt`, DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2`, MTP = built-in head |
@@ -15,7 +15,7 @@
 
 ## 1. Batched parity: `c=4 spec-0` oracle
 
-Base `1a4c7f07` refuses keyword `BGEN` under `--deterministic-parity`: `ERR BGEN: no such free slot (--batch 0)`. Adding the serve-mode batched parity path is exactly what the RC commit does (see `raw/c4oracle_fail_nobatch/`, `raw/c4bi_fail_detparity/`). For a like-for-like comparison, both binaries therefore ran through the engine's own `tools/batch_identity.py` from the base tree, which is how Item #93 ran its base check: 4 slots, 512 tokens, card flags, no deterministic mode.
+Base `1a4c7f07` refuses keyword `BGEN` under `--deterministic-parity`: `ERR BGEN: no such free slot (--batch 0)`. Adding the serve-mode batched parity path is exactly what the RC commit does (see `raw/c4oracle_fail_nobatch/`, `raw/c4bi_fail_detparity/`). For a like-for-like comparison, both binaries therefore ran through the engine's own `tools/batch_identity.py` from the base tree, which is how internal run ran its base check: 4 slots, 512 tokens, card flags, no deterministic mode.
 
 | c=4 together output, RC vs base | spec-0 | DFlash2 | MTP |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Speculative c=4 vs `c=4 spec-0`, same binary. The pattern is identical on both b
 | DFlash2 vs spec-0 (base **and** RC) | 17 | = | 475 | = |
 | MTP vs spec-0 (base **and** RC) | 17 | = | = | = |
 
-Item #93's RC deterministic-parity BGEN runs show the same behaviour (`tier1/c4_report.json` in the Item #93 receipt). They are A/A-stable, and DFlash2/MTP match RC c=4 spec-0 on conv, struct and code, with prose diverging late (DFlash2 @481, MTP @507). Speculative verify windows change the batch row shape, and GB10's batched decode is not batch-invariant (Item #93). This is pre-existing variance, not an RC regression. Details: `c4_oracle.json`, `raw/c4bi/`.
+Internal run's RC deterministic-parity BGEN runs show the same behaviour (`tier1/c4_report.json` in the internal run receipt). They are A/A-stable, and DFlash2/MTP match RC c=4 spec-0 on conv, struct and code, with prose diverging late (DFlash2 @481, MTP @507). Speculative verify windows change the batch row shape, and GB10's batched decode is not batch-invariant (internal run). This is pre-existing variance, not an RC regression. Details: `c4_oracle.json`, `raw/c4bi/`.
 
 ## 2. Decode + concurrency ABBA (cold, bracketed base / RC / RC / base)
 
@@ -103,7 +103,7 @@ The "decode agg" at c=4 is noisy rep to rep (110–154 tok/s within one arm) bec
 
 - **DFlash2:** c=1 69.1 → 68.3, c=4 95.6 → 96.2, c=8 107.8 → 107.5
 - **MTP:** c=1 55.8 → 56.7, c=4 87.8 → 88.0, c=8 106.0 → 106.0
-- Parity: c=4 spec-0 oracle bit-exact RC == base (spec-0 / DFlash2 / MTP); c=1 exact (Item #93).
+- Parity: c=4 spec-0 oracle bit-exact RC == base (spec-0 / DFlash2 / MTP); c=1 exact (internal run).
 - Breakthrough: **no**. The RC is neutral (|Δ| ≤ 2.2%, no material change). It is release-safe on GB10 and is not a new champion.
 
 ## Files

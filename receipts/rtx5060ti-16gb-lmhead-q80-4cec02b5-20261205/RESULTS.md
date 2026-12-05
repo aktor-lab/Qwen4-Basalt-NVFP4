@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): wide M=16/32/64 Q8_0 MMA LM head `4cec02b5` vs RC1 `4e74c440` (Item #196)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): wide M=16/32/64 Q8_0 MMA LM head `4cec02b5` vs RC1 `4e74c440` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -16,12 +16,12 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - **c=1 (A/B/A only): 39.97 → 40.54 tok/s (+1.4%)**, E2E +1.2%.
 >   - The token IDs of every timed request are identical across all 15 launches.
 > - **Flag: the cold first batch (H0) at c=8 reads −7.6%** (25.83 → 23.87 tok/s). All 3 candidate launches fall below all 3 base launches. Those candidate launches also had more ZFS readahead stalls of ≥500 ms (12/6/10 vs 3/7/3). At c=4 the cold H0 reads +1.1%.
-> - **The A/B/A bracket alone was misleading.** At c=4 it read −5.4%; the reverse order read +16.4%. The slow launch is the one in the middle of the bracket, whichever binary it is. This is the known ZFS `MADV_WILLNEED` stall noise from Item #155, which both binaries still have because neither includes the `1f760013` fix.
+> - **The A/B/A bracket alone was misleading.** At c=4 it read −5.4%; the reverse order read +16.4%. The slow launch is the one in the middle of the bracket, whichever binary it is. This is the known ZFS `MADV_WILLNEED` stall noise from internal run, which both binaries still have because neither includes the `1f760013` fix.
 > - **Minimum free VRAM: 10,375 MiB** for the candidate vs 10,397 MiB for the base at c=8. At c=4 it was 11,031 vs 11,023 MiB, and at c=1 it was 11,501 MiB for both. There was no OOM, no crash and no ERR/BWAIT. The device tail ran in every launch. Root `/` kept ≥16.48 GB free. GPU 1 (Vault) was never touched.
 > - **Interpretation:** the wide LM head saves about one 540 MB weight pass per verify window with ≥9 rows. On this card that is about 1.2 ms out of a 300–600 ms window, which is dominated by CPU-tier expert misses (~98%). A gain of 0.2–0.4% is expected and is below the noise floor. The breakthrough measured on the RTX PRO 4500, RTX PRO 6000 and GB10 needs M>8 on a bandwidth-bound card. That does not apply to the 16 GB S128 recipe at c≤8.
 > - **Follow-up:** re-check cold c=8 H0 once the candidate is rebased onto the `1f760013` MADV fix, where the stalls disappear. If the −7.6% survives without stalls, treat it as a regression on this card.
 
-Queue item: Item #196, card `queue/basalt-sm120/015-lm-head-q80-mma-wide-m64-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=10`).
+Queue item: Internal run, card `queue/basalt-sm120/015-lm-head-q80-mma-wide-m64-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=10`).
 
 ## Binaries and setup
 
@@ -33,10 +33,10 @@ Queue item: Item #196, card `queue/basalt-sm120/015-lm-head-q80-mma-wide-m64-sm1
 - **No builds and no kernel edits.** Both binaries are the pre-built `sm_120` CAS artifacts from the RTX PRO 4500 box `qwen4-cas` cache. They were streamed to RTX 5060 Ti box and checked against their SHA-256 on arrival (`tier1_parity/binaries.sha256`).
 - **CAS packaging defect, worked around without a build.** The candidate CAS binary needs `sqrtf@GLIBC_2.43`. It was relinked on RTX PRO 4500 box (Arch, glibc 2.44), even though its manifest claims the RC1 Ubuntu 24.04 toolchain. The first launch in the `python:3.12-slim` container (Debian glibc 2.41) therefore failed with `GLIBC_2.43 not found`. That failed run is kept in `run-logs.tar.gz` under `failed-glibc/`.
   - **Workaround:** the pre-built glibc 2.44 `ld-linux-x86-64.so.2`, `libc.so.6` and `libm.so.6` from RTX PRO 4500 box are bind-mounted read-only into the container (`tier1_parity/glibc244.sha256`). **Both arms ran on this same glibc**, so the A/B is matched.
-  - The candidate matching the Item #106 oracle (recorded under glibc 2.41) also shows that the libc swap does not change token IDs.
+  - The candidate matching the internal run oracle (recorded under glibc 2.41) also shows that the libc swap does not change token IDs.
   - **Follow-up for the build host:** CAS relinks should target the RC1 glibc ≤2.39 baseline.
-- **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only. The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent. The container used `--memory=15g --memory-swap=15g` and the Item #61 CUDA 13 runtime overlay. All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/item196/` on ZFS `/home`. Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 10 --profile iterate`.
-- **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` (sha256 `ac2ea854…`), unchanged. The external DFlash2 drafter is the pinned Item #61 directory.
+- **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only. The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent. The container used `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay. All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 10 --profile iterate`.
+- **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` (sha256 `ac2ea854…`), unchanged. The external DFlash2 drafter is the pinned internal run directory.
 - **S128 recipe (all arms):**
   ```
   --kv int8 --kv-resident 0 --expert-cache 128 --ple-io direct --mmap-experts
@@ -53,7 +53,7 @@ Queue item: Item #196, card `queue/basalt-sm120/015-lm-head-q80-mma-wide-m64-sm1
 Harness: `harness/gate196.py`, driven by `fast_gate.py --candidate 4cec02b5… --track basalt --arch sm_120 --tier 1 --parity-first --quality-mode exact`.
 
 - **Workload:** S128, c=4 real BGEN (`more=1`). Fixtures are conv/struct/prose/code with 128 greedy tokens per slot. Every arm started as a cold process.
-- **Oracle:** Item #106 `all-ids.jsonl`. It was produced by the same RC1 binary `72cc3331…`, so it is the baseline's own output.
+- **Oracle:** Internal run `all-ids.jsonl`. It was produced by the same RC1 binary `72cc3331…`, so it is the baseline's own output.
 - **Fail-closed:** the gate aborts on the first mismatch.
 
 | Run | vs base, same tag | vs spec-0 oracle | CPU misses | Device tail | Round groups | Batch rows | Drafts | Min free MiB |
@@ -66,11 +66,11 @@ Harness: `harness/gate196.py`, driven by `fast_gate.py --candidate 4cec02b5… -
 | DFlash2 t=16 host | 512/512 | 512/512 | 719,408 / 751,360 | — | `[60,0,0,0]` | 2,4,6–16 | 321/489 | 10,815 |
 | **Total** | **3,072 / 3,072** | **3,072 / 3,072** | | | | | | |
 
-The `fast_gate.py` result was `PASS` (`unlocks_tier2: true`): spec_0 1,536 and spec_8 1,536 matched tokens. Each figure in the table is identical to the Item #106 RC1 values.
+The `fast_gate.py` result was `PASS` (`unlocks_tier2: true`): spec_0 1,536 and spec_8 1,536 matched tokens. Each figure in the table is identical to the internal run RC1 values.
 
 ## 2. Gate 2: matched A/B/A plus reverse B/A/B (`tier2_aba/`)
 
-Harness: `harness/measure196.py`, which is the Item #155 wire protocol with a shorter context per the owner directive to skip long prefill, plus `aba196.py`, `analyze196.py` and `pool196.py`.
+Harness: `harness/measure196.py`, which is the internal run wire protocol with a shorter context per the owner directive to skip long prefill, plus `aba196.py`, `analyze196.py` and `pool196.py`.
 
 - **Launches:** each launch is a new process and serves 4 requests: a cold H0 (chat) and 3 warm-steady requests (thinking, code, chat).
 - **Prompts:** 2,048 tokens per stream, with deterministic padding and zero prefix reuse, plus 128 greedy tokens. Every stream of a batch is submitted with BGEN `more=1`.
@@ -117,8 +117,8 @@ Notes:
 
 - **Single-order A/B/A was not trustworthy here.** At c=4 it read −5.41% (outside the A bracket), and the reverse B/A/B read +16.36%. In both orders the slowest launch was the middle one, and it had the most stalls. Pooling both orders gives +0.29%.
 - **c=1 is not a clean signal.** It has n=1 for the candidate, the first launch of the session ran against a cold ZFS ARC, and DFlash2 acceptance in the c=1 production path varies from launch to launch (60–82%) even though the IDs are identical. The parity verdict rests on Gate 1.
-- **Stalls ≥500 ms** are gaps in the batched decode tail. Item #155 traced these to `FileExpertSource::advise_cpu()` `MADV_WILLNEED` readahead storms on ZFS. Both binaries carry that code; the fix is `1f760013`, which is not in either binary.
-- **The only fallback line**, present in every launch of both binaries, is `fallback: glue off for the layer's experts (types 40 / 40)`. It also appears in Items #106 and #155.
+- **Stalls ≥500 ms** are gaps in the batched decode tail. Internal run traced these to `FileExpertSource::advise_cpu()` `MADV_WILLNEED` readahead storms on ZFS. Both binaries carry that code; the fix is `1f760013`, which is not in either binary.
+- **The only fallback line**, present in every launch of both binaries, is `fallback: glue off for the layer's experts (types 40 / 40)`. It also appears in internal runs.
 
 ## 3. Interpretation
 

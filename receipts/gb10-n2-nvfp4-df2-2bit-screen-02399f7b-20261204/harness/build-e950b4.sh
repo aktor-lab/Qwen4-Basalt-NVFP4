@@ -5,11 +5,11 @@ export PATH=/usr/local/cuda/bin:$PATH
 export CUDA_VISIBLE_DEVICES=""
 export BASALT_MODELS=qwen4exp
 
-SRC="$HOME/qwen4-work/wt-item171-02399f7b"
-BLD="$HOME/qwen4-work/build-item171-02399f7b-sm121"
+SRC="$HOME/qwen4-work/wt-02399f7b"
+BLD="$HOME/qwen4-work/build-02399f7b-sm121"
 CAS="$HOME/qwen4-cas"
 PARENT="4e74c440c1feafe52050b5a7c81c3d1e988e2bcc"
-OUT="$HOME/qwen4-work/item171"
+OUT="$HOME/qwen4-work/run"
 mkdir -p "$OUT" "$CAS"
 
 COMMIT="$(git -C "$SRC" rev-parse --short=8 HEAD)"

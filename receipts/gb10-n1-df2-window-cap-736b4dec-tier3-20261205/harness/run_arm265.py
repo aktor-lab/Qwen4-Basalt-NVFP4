@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #265 one cold ABBA arm on DGX Spark #1 (GB10 sm_121a): fresh basalt serve.server, two sweeps on the same server:
+"""Internal run one cold ABBA arm on DGX Spark #1 (GB10 sm_121a): fresh basalt serve.server, two sweeps on the same server:
   1. speed_receipt.py --profile qualify (8192 calibrated, code/prose/structured, 400 tok, 3 reps), DFlash2 c=1,4,8
   2. DecodeBench-matched short (--contexts 128, uncalibrated code/prose, 400 tok, 3 reps), DFlash2 c=4
 
@@ -24,7 +24,7 @@ import threading
 import time
 import urllib.request
 
-I = pathlib.Path.home() / "qwen4-work/item265"
+I = pathlib.Path.home() / "qwen4-work/run"
 SRC = I / "stage/src"
 PYTHON = "python"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
@@ -189,7 +189,7 @@ def main() -> None:
     ap.add_argument("--max-running", required=True)
     ap.add_argument("--max-tokens", default="400")
     ap.add_argument("--workloads", default="code,prose,structured")
-    ap.add_argument("--nonce-seed", default="item242-rc2-qualify-8k-v1")
+    ap.add_argument("--nonce-seed", default="rc2-qualify-8k-v1")
     a = ap.parse_args()
 
     out = pathlib.Path(a.out_dir)
@@ -310,7 +310,7 @@ def main() -> None:
             "--reps", str(a.reps),
             "--max-tokens", a.max_tokens,
             "--temperature", "0.0",
-            "--nonce-seed", "item265-short-decodebench-v1",
+            "--nonce-seed", "short-decodebench-v1",
             "--out", str(out / "receipt_short.json"),
         ]
         (out / "bench_short_cmd.json").write_text(json.dumps(short_cmd, indent=2) + "\n")

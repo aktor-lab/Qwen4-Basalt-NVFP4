@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Item #234 — RTX 5090 community-1 cold ABBA: RC2 6278d542 (CAS a47d58bb) vs upstream main 9de6226b27
+# Internal run — RTX 5090 community-1 cold ABBA: RC2 6278d542 (CAS a47d58bb) vs upstream main 9de6226b27
 # on the bundled-DFlash2 pack jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e, plus the pinned 4c3f4dbf3b +
 # external DFlash2 cross-check and exact greedy parity.
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 # Stock power limit and clocks: this script never changes them; it only records them.
 set -euo pipefail
-W=$HOME/qwen4-work/item234-community1
+W=$HOME/qwen4-work/community1
 cd "$W"
 OUT=$W/out; mkdir -p "$OUT"
 DOCKER=(docker run --rm --device nvidia.com/gpu=all --network host

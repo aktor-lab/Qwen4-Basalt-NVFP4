@@ -1,4 +1,4 @@
-"""Item #155 Arm B: dec_moe_parity --a3b on RTX 5060 Ti box (GPU 0 only).
+"""Internal run Arm B: dec_moe_parity --a3b on RTX 5060 Ti box (GPU 0 only).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json, re, subprocess, sys

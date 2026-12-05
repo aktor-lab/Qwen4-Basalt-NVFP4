@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): NVFP4 DFlash2 2-Bit Draft Head Screen Approximate Tile `tail_lse` Fix (`4c32380d`, `--exp df2_nvfp4_head_screen=1` vs `=0`, Item #217)
+# GB10 (`DGX Spark #2`, `sm_121a`): NVFP4 DFlash2 2-Bit Draft Head Screen Approximate Tile `tail_lse` Fix (`4c32380d`, `--exp df2_nvfp4_head_screen=1` vs `=0`, internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-- **Branch / commit:** `Maxrio9/basalt-lab` `opt/qwen4-df2-2bit-screen-tail-lse` (`4c32380d518044bd832900140fe5dbd625501ecc`) on top of `02399f7bb59b52c69e1feed5a869e640efb47bd9` (prior Item #171 receipt `Maxrio9/qwen4-nvfp4-recipes@3bd0294`, archive `basalt-gb10-gb10-n2-optbot159-nvfp4-df2-2bit-screen-02399f7b`).
+- **Branch / commit:** `private lab engine` `opt/qwen4-df2-2bit-screen-tail-lse` (`4c32380d518044bd832900140fe5dbd625501ecc`) on top of `02399f7bb59b52c69e1feed5a869e640efb47bd9` (prior internal run receipt `private recipe repo @ 3bd0294`, archive `basalt-gb10-gb10-n2-optbot159-nvfp4-df2-2bit-screen-02399f7b`).
 - **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), `basalt-sm121`, queue card `optbot171-nvfp4-df2-2bit-screen-tail-lse-sm121`, lease epoch 18.
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (production NVFP4 DFlash2 path in `dflash2_nvfp4.cpp` / `dflash2_q4.cu`).
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard, **0 kills** across all 20 parity + ABBA sessions). All builds completed on `DGX Spark #2` before timed brackets; zero builds on `CPU host` or `DGX Spark #1`.
@@ -52,7 +52,7 @@ All sessions ran under `memguard.sh` with `--kv int8 --ple-io mapped --prompt-ca
 
 ## 3. Cold ABBA Decode + Concurrency (`speed_receipt.py --profile iterate`, Skip Prefill)
 
-Cold bracketed ABBA (`A1_screen0 → B1_screen1 → B2_screen1 → A2_screen0`) plus same-session `C1_02399f7b_screen1` (`02399f7b` CAS `e1278a74` without `tail_lse`), fresh `serve.server` process per arm under `memguard.sh`, calibrated 8K prompts (`8,199` code / `8,210` structured, `--nonce-seed item171-sm121`, `--cal-cache`), `c=1,8`, 2 reps, 200 output tokens, DFlash2 (`--spec 8 --dflash2`), `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240`. Long prefill sweeps skipped per owner policy.
+Cold bracketed ABBA (`A1_screen0 → B1_screen1 → B2_screen1 → A2_screen0`) plus same-session `C1_02399f7b_screen1` (`02399f7b` CAS `e1278a74` without `tail_lse`), fresh `serve.server` process per arm under `memguard.sh`, calibrated 8K prompts (`8,199` code / `8,210` structured, `--nonce-seed sm121`, `--cal-cache`), `c=1,8`, 2 reps, 200 output tokens, DFlash2 (`--spec 8 --dflash2`), `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240`. Long prefill sweeps skipped per owner policy.
 
 ### Headline ABBA Comparison (`screen0 = mean(A1, A2)`, `screen1_tail_lse = mean(B1, B2)`, plus same-session `02399f7b screen=1`)
 

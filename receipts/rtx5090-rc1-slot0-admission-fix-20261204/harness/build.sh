@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Item #164 (RTX 5090 box, RTX 5090 sm_120): build candidate d77c9e3c and baseline 4e74c440 with the same toolchain,
+# Internal run (RTX 5090 box, RTX 5090 sm_120): build candidate d77c9e3c and baseline 4e74c440 with the same toolchain,
 # CPU CTest on the candidate, ptxas logs for Tier-0 comparison.
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 export CUDA_VISIBLE_DEVICES=""
-W=$HOME/qwen4-work/item164
+W=$HOME/qwen4-work/run
 CUDA=/usr/local/cuda-13.3
 export PATH=$CUDA/bin:$PATH
 cd "$W"
 for t in cand base; do
   if [[ ! -d src-$t/.git ]]; then
     git clone -q "$HOME/qwen4-work/basalt-qwen4" "src-$t"
-    git -C "src-$t" fetch -q "$W/tools/item164.bundle" "item164-$t:item164-$t"
-    git -C "src-$t" checkout -q "item164-$t"
+    git -C "src-$t" fetch -q "$W/tools/run.bundle" "run-$t:run-$t"
+    git -C "src-$t" checkout -q "run-$t"
   fi
 done
 test "$(git -C src-cand rev-parse HEAD)" = d77c9e3c4ada6f3f6efa464d5132da921ee582e6
@@ -45,7 +45,7 @@ B=$(find build-cand -maxdepth 3 -type f -name qwen4_slot_reset_test -executable 
 mkdir -p bins
 cp "$(find build-cand -maxdepth 3 -type f -name basalt -executable | head -1)" bins/basalt-cand-d77c9e3c
 cp "$(find build-base -maxdepth 3 -type f -name basalt -executable | head -1)" bins/basalt-localbase-4e74c440
-cp "$HOME/qwen4-work/item158-hc115-dense118/bins/basalt-base-4e74c440" bins/basalt-base-4e74c440
+cp "$HOME/qwen4-work/hc115-dense118/bins/basalt-base-4e74c440" bins/basalt-base-4e74c440
 (cd bins && sha256sum basalt-* | tee SHA256SUMS)
 echo "=== Tier-0 check-ptxas"
 python3 tools/compile_stage.py check-ptxas --log ptxas-d77c9e3c-sm_120.log > tier0-cand.json; cat tier0-cand.json

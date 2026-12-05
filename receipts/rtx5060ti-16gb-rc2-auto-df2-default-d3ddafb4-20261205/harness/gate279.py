@@ -1,4 +1,4 @@
-"""Item #279 Tier-1 exact parity on RTX 5060 Ti box (S128 + S256): d3ddafb4 (RC2 + auto dflash2-nvfp4 default, CAS 4e5d07d2)
+"""Internal run Tier-1 exact parity on RTX 5060 Ti box (S128 + S256): d3ddafb4 (RC2 + auto dflash2-nvfp4 default, CAS 4e5d07d2)
 vs toolchain-matched RC2 6278d542 (CAS 58785f8d), bundled-DF2 pack 85d2c8607e, --deterministic-parity.
 Required (per slots): B default == B --drafter dflash2-nvfp4 == B --spec 0 on every row incl. the 8-slot bgen8 round.
 Cross/attribution (always run): A --spec 0 == B --spec 0, A --drafter dflash2-nvfp4 == B default, A default recorded.
@@ -8,7 +8,7 @@ argv: [SLOTS=128,256]
 """
 import csv, hashlib, json, pathlib, subprocess, sys
 
-ROOT = pathlib.Path("<work>/qwen4-bench/item279")
+ROOT = pathlib.Path("<work>/qwen4-bench/run")
 LOGS = ROOT / "logs"
 SLOTS = (sys.argv[1] if len(sys.argv) > 1 else "128,256").split(",")
 LEGS = [("B-default", "cand", "default"), ("B-df2nvfp4", "cand", "df2nvfp4"), ("B-spec0", "cand", "spec0"),

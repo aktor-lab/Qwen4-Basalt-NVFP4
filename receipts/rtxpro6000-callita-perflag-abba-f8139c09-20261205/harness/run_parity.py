@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Item #237: matched-control exact greedy parity of CallitaCrushes arm5 (f8139c09, CAS abb5f468)
+"""Internal run: matched-control exact greedy parity of CallitaCrushes arm5 (f8139c09, CAS abb5f468)
 vs untouched RC1 4e74c440 (CAS 72cc3331) + identical df2_c4_cap=8,df2_busy_slots=8 on RTX PRO 6000 (sm_120).
-Derived from the Item #222 harness. Two BGEN rounds per batched cell (round 2 reuses slots with permuted
-workloads, which is where Item #215 saw the CAP-induced slot-0 flip).
+Derived from the internal run harness. Two BGEN rounds per batched cell (round 2 reuses slots with permuted
+workloads, which is where internal run saw the CAP-induced slot-0 flip).
 Upstream credit: CallitaCrushes/blackwell-builder-lab (MIT, 132aba88).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item237-callita-perflag-f8139c09")
+ROOT = Path("/scratch/work/callita-perflag-f8139c09")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -71,7 +71,7 @@ def make_8k_prompt(tag: str, slot: int, wl: str) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item237-parity:{tag}:{wl}:{slot}"
+    nonce = f"parity:{tag}:{wl}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)
@@ -253,7 +253,7 @@ def main():
             if mode == "plain":
                 plain_ref[c] = b_ids
             else:
-                # informational: DF2 vs plain (cross-mode identity is not gated; see Item #215/#219)
+                # informational: DF2 vs plain (cross-mode identity is not gated; see internal runs)
                 cell["cand_df2_vs_ctrl_plain_info"] = {k: v for k, v in compare_ids(plain_ref[c], k_ids).items()
                                                       if k in ("equal", "total", "all_match")}
                 cell["ctrl_df2_vs_ctrl_plain_info"] = {k: v for k, v in compare_ids(plain_ref[c], b_ids).items()

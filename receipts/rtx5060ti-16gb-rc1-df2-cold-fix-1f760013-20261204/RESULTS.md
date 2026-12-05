@@ -1,9 +1,9 @@
-# RTX 5060 Ti 16 GB (`sm_120a`) — RC1 S128 DFlash2 Device-Tail Cold Regression Root Cause & Fix (`1f760013` vs `4e74c440` / `7e145fe3`, Item #155)
+# RTX 5060 Ti 16 GB (`sm_120a`) — RC1 S128 DFlash2 Device-Tail Cold Regression Root Cause & Fix (`1f760013` vs `4e74c440` / `7e145fe3`, internal run)
 
 **Equal Collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**
 
 - **Date:** 2026-12-04
-- **Verdict:** **KEEP** (`Maxrio9/basalt-lab` branch `fix/rc1-16gb-df2-device-tail-cold`, commit `1f76001369a8286433ddb134be93c0a9c12991f4`, parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`)
+- **Verdict:** **KEEP** (`private lab engine` branch `fix/rc1-16gb-df2-device-tail-cold`, commit `1f76001369a8286433ddb134be93c0a9c12991f4`, parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`)
 - **Hardware:** NVIDIA GeForce RTX 5060 Ti 16 GB (`sm_120a`, GPU 0 only; second GPU never probed), 15 GiB container RAM cap (`--memory=15g --memory-swap=15g`), ZFS-backed `/home` (`recordsize=128K`, `compression=zstd`, `zfs_arc_max=10 GiB`)
 - **Model & Drafter:** `Qwen4-35B-A3B-NVFP4.basalt` (S128 pinned partial residency, `qwen4exp-40x256.prof`, ~98.2–98.3% CPU-tier decode misses) + external NVFP4 DFlash2 (`--dflash2`, `df2_max_t=16,df2_solo_policy=0`) + device-planned MoE tail (`host_moe_plan=0`)
 - **Pinned Binaries (SHA-256, `sm_120a`, Ubuntu 24.04 CUDA 13.0.88 / GCC 13.3.0 / glibc 2.39):**
@@ -16,11 +16,11 @@
 
 ## 1. Executive Summary
 
-Item #106 (`receipts/rtx5060ti-16gb-rc1-unified-4e74c440-20261204/RESULTS.md`) observed a cold first-batch H0 decode-tail slowdown on RC1 `4e74c440` vs `7e145fe3` under S128 partial residency with DFlash2 (`df2_max_t=16,df2_solo_policy=0`) and `host_moe_plan=0` (`c=4`: 13.9 s vs 10.0 s; `c=8`: 17.2 s vs 12.8 s).
+Internal run (`receipts/rtx5060ti-16gb-rc1-unified-4e74c440-20261204/RESULTS.md`) observed a cold first-batch H0 decode-tail slowdown on RC1 `4e74c440` vs `7e145fe3` under S128 partial residency with DFlash2 (`df2_max_t=16,df2_solo_policy=0`) and `host_moe_plan=0` (`c=4`: 13.9 s vs 10.0 s; `c=8`: 17.2 s vs 12.8 s).
 
 ### Root Cause
-Code diff audit (`7e145fe3..4e74c440`), Item #106 power/log forensics, and 4 diagnostic traces proved this was **not** a `4e74c440` kernel or CUDA-graph regression:
-1. Both `7e145fe3` and `4e74c440`, across both `host_moe_plan=0` and `host_moe_plan=1`, suffered identical 2.6–7.0 s mid-decode stalls whenever the ZFS ARC evicted working experts. Item #106's `cmp-c4-base-D0` and `plan-df2-c4-rc-H0` avoided H0 stalls only because both ran immediately after a `c=1` bracket that warmed `chat.ids` in ARC.
+Code diff audit (`7e145fe3..4e74c440`), internal run power/log forensics, and 4 diagnostic traces proved this was **not** a `4e74c440` kernel or CUDA-graph regression:
+1. Both `7e145fe3` and `4e74c440`, across both `host_moe_plan=0` and `host_moe_plan=1`, suffered identical 2.6–7.0 s mid-decode stalls whenever the ZFS ARC evicted working experts. Internal run's `cmp-c4-base-D0` and `plan-df2-c4-rc-H0` avoided H0 stalls only because both ran immediately after a `c=1` bracket that warmed `chat.ids` in ARC.
 2. During every 2–6 s stall, one `ExpertPool` CPU worker blocked in ZFS `zio_wait` (`D:__cv_timedwait_common`), another spun in `wait_ready`, the host spun in `wait_done`, and the GPU spun at 100% utilization (`39–42 W` under device tail / `33.6–34.2 W` under host tail) while NVMe drained **+15,000 to +42,000 queued ZFS prefetch reads**.
 3. The trigger was **`FileExpertSource::advise_cpu()` (`AdviseWorker`) issuing `madvise(MADV_WILLNEED)`** in 128 KiB steps across up to 512 queued experts (~906 MiB), amplified by Linux's default `MADV_NORMAL` VM readahead on `--mmap-experts`. On ZFS (`recordsize=128K`, `compression=zstd`), this forced `force_page_cache_readahead` -> `zpl_readahead` storms (~15× read amplification, >500k ZFS `prefetch_data_misses` and 91–127 GB NVMe reads per 4-phase launch), head-of-line blocking live demand faults from the 8-thread `ExpertPool`.
 
@@ -83,7 +83,7 @@ Executed via `fast_gate.py --candidate 1f760013 --track basalt --arch sm_120 --t
 - **Arm C (`batchspec`, S128 `c=4` BGEN `--spec 8 --deterministic-parity`):** **4096/4096 PASS**:
   - MTP H/D vs spec0 oracle & A/A: `2048/2048`, `rg=[76, 0, 0, 0]`, `drafts=231/290`, `662,517 / 692,800` CPU misses (`95.63%`), `dm=True` on D, `min_free_mib = 11,383–11,437 MiB`.
   - DFlash2 (`df2_max_t=16,df2_solo_policy=0`) H/D vs spec0 oracle & A/A: `2048/2048`, `rg=[60, 0, 0, 0]`, `drafts=321/488..489`, `719,090–719,408 / 751,040–751,360` CPU misses (`95.75%`), `dm=True` on D, `min_free_mib = 10,815–10,881 MiB`.
-- **External Reference Parity (`fast_gate.py` vs Item #106 `4e74c440` `all-ids.jsonl`):**
+- **External Reference Parity (`fast_gate.py` vs internal run `4e74c440` `all-ids.jsonl`):**
   - `spec_0`: **2048 / 2048** exact integer token-ID match (`PASS`).
   - `spec_8`: **4096 / 4096** exact integer token-ID match (`PASS`).
 
@@ -91,7 +91,7 @@ Executed via `fast_gate.py --candidate 1f760013 --track basalt --arch sm_120 --t
 
 ## 4. Two-Order Cold+Warm ABBA Results (Production Scheduling, 8K = 7936+128)
 
-Pinned flags (identical to Item #106):
+Pinned flags (identical to internal run):
 `--serve --gpu 0 --max-running {4,8} --max-context 8192 --spec 8 --expert-profile /work/qwen4exp-40x256.prof --expert-cache 128 --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --kv-resident 0 --ple-io direct --suffix-draft 0 --prompt-cache 0 --mmap-experts --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --prefill-cpu-share 0 --exp a3b_down_stream_min=65,host_moe_plan=0,df2_max_t=16,df2_solo_policy=0 --dflash2 /dflash2`
 
 ### 4.1 Per-Bracket Summary (`rc 4e74c440` vs `fix 1f760013` and `base 7e145fe3` vs `fix 1f760013`)

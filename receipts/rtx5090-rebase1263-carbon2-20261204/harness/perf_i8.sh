@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #8 warmed 8K perf (same protocol as Item #4): c=1,4,8 x code/prose/structured x reps 3 x 400 tok, exact 8192 prompt tokens.
+# Internal run warmed 8K perf (same protocol as internal run): c=1,4,8 x code/prose/structured x reps 3 x 400 tok, exact 8192 prompt tokens.
 # usage: perf_i8.sh <arm> <binary> <spec> <exp> <ple> <kv>   -> JSON {8k_c1_tok_s, 8k_c8_tok_s, 8k_c4_tok_s}
 set -eu
 arm=$1; bin=$2; spec=$3; exp=$4; ple=$5; kv=$6

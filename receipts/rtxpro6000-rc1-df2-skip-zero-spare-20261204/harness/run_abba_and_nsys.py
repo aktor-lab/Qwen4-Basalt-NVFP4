@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #130 (optbot114): Cold OFF/ON/ON/OFF ABBA (c=1,8,16,32,64 at 8K) + separate c=64 nsys trace.
+"""Internal run (optbot114): Cold OFF/ON/ON/OFF ABBA (c=1,8,16,32,64 at 8K) + separate c=64 nsys trace.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from collections import defaultdict
@@ -16,7 +16,7 @@ import subprocess
 import threading
 import time
 
-ROOT = Path("/scratch/work/item130-optbot114-df2-skip-zero-spare")
+ROOT = Path("/scratch/work/optbot114-df2-skip-zero-spare")
 ABBA_OUT = ROOT / "abba"
 NSYS_OUT = ROOT / "nsys"
 NSYS = "/opt/nvidia/nsight-systems/2025.5.2/bin/nsys"
@@ -70,7 +70,7 @@ def make_panel(c: int):
         prompts = []
         for slot in range(c):
             p = list(raw)
-            nonce = f"item130-abba:c{c}:s{idx}:{wl}:slot{slot}"
+            nonce = f"abba:c{c}:s{idx}:{wl}:slot{slot}"
             p[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
             p[21] = str(1000 + idx * 100 + slot)
             prompts.append(",".join(p))

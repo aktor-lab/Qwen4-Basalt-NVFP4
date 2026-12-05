@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #186 (DGX Spark #2, sm_121a): Exact greedy token-ID parity for D-cut uniform adaptive verify width
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for D-cut uniform adaptive verify width
 (55cecfda --exp df2_max_t=40,df2_busy_slots=0,df2_dcut=1 vs RC1 4e74c440 default df2_busy_slots=8).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
@@ -25,7 +25,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item186-55cecfda"
+SRC = HOME / "qwen4-work/wt-55cecfda"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 
@@ -444,7 +444,7 @@ def main() -> int:
         and checks["c16_spec8_vs_spec0"]["exact"]
     )
     summary = {
-        "schema": "item186-parity/1",
+        "schema": "parity/1",
         "overall_pass": overall_pass,
         "expected_tokens_per_mode": expected_toks,
         "checks": checks,

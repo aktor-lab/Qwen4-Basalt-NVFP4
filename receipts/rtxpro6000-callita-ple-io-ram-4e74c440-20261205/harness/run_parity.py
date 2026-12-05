@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item #250: exact greedy parity of --ple-io ram (B_ram) and --ple-io ram + df2_c4_cap=8,df2_busy_slots=8
+"""Internal run: exact greedy parity of --ple-io ram (B_ram) and --ple-io ram + df2_c4_cap=8,df2_busy_slots=8
 (C_ram_cap8_busy8) vs --ple-io direct (A_direct) on the untouched RC1 4e74c440 binary (CAS 72cc3331),
-RTX PRO 6000 (sm_120). Derived from the Item #237 harness. B vs A is gated (tokens + draft counts);
+RTX PRO 6000 (sm_120). Derived from the internal run harness. B vs A is gated (tokens + draft counts);
 C vs A tokens are gated, C draft counts are informational (CAP changes the DF2 draft budget at c=4).
 Upstream credit: CallitaCrushes/blackwell-builder-lab (MIT, 132aba88).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -17,7 +17,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item250-callita-ple-io-ram-4e74c440")
+ROOT = Path("/scratch/work/callita-ple-io-ram-4e74c440")
 OUT = ROOT / "parity"
 BIN = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BIN_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -71,7 +71,7 @@ def make_8k_prompt(tag: str, slot: int, wl: str) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item250-parity:{tag}:{wl}:{slot}"
+    nonce = f"parity:{tag}:{wl}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)

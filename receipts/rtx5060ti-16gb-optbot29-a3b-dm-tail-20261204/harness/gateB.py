@@ -1,4 +1,4 @@
-"""Item #46 optbot29 Arm B: Tier-1 greedy parity on RTX 5060 Ti box (16 GB, 128 expert slots, CPU-tier misses).
+"""Internal run optbot29 Arm B: Tier-1 greedy parity on RTX 5060 Ti box (16 GB, 128 expert slots, CPU-tier misses).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Oracle: same-candidate host-planned --spec 0 (host_moe_plan=1). Solo runs with --deterministic-parity; batch c=4 runs the
 real batched path (--deterministic-parity forces o.batch=0, so it cannot gate batching).

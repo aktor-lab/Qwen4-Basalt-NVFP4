@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #178: Neon Strike #1 62efa29d (B) vs RC1 4e74c440 (A) on DGX Spark #1 GB10 sm_121a.
+# Internal run: Neon Strike #1 62efa29d (B) vs RC1 4e74c440 (A) on DGX Spark #1 GB10 sm_121a.
 # Parity-first: DFlash2 (--spec 8) and Plain (--spec 0), A1/B1/A2 each, exact greedy token IDs at c=1,4,8 (256 tok/slot, 8192-token prompts);
 # fail fast on any A/B or A/A mismatch. nsys c=1 DF2 launch count A vs B. Then cold A->B->A decode + E2E at c=1,8 for DF2 and Plain.
 # Every engine/server under guard.py (memguard 2.5 GiB soft / 4 s / 1.0 GiB hard).

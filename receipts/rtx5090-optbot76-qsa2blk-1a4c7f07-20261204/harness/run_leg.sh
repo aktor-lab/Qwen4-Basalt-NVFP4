@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #77 cold ABBA leg. kind=pf (long prefill 32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
+# Internal run cold ABBA leg. kind=pf (long prefill 32768,131072 c=1 max-tokens 1) | dec (8192 c=1,4,8 max-tokens 400)
 arm=$1; bin_path=$2; engine_tag=$3; kind=$4
-H=<work>/qwen4-work/item77-screen
-SRC=<work>/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/screen
+SRC=<work>/qwen4-work/screen/src-rebase1263
 EXP="a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
 if [[ "$kind" == "pf" ]]; then
   max_ctx=135168; max_running=1; contexts=32768,131072; conc=1; max_tokens=1; reps=3
@@ -56,7 +56,7 @@ curl -s http://127.0.0.1:24982/v1/chat/completions -H "Content-Type: application
   -d '{"model":"RadixArk--Qwen4-35B-A3B-NVFP4","temperature":0,"max_tokens":48,"messages":[{"role":"user","content":"What is the capital of France? Answer in one short sentence."}]}' \
   > "$out/sanity.json" || true
 rc=0
-python3 <work>/qwen4-work/item59-screen/speed_receipt.py \
+python3 <work>/qwen4-work/screen/speed_receipt.py \
   --base-url http://127.0.0.1:24982/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
   --engine "$engine_tag" --quant nvfp4 --card rtx5090 --drafter "spec8-dflash2-direct-int8" \
   --contexts "$contexts" --concurrency "$conc" --workloads code,prose,structured \

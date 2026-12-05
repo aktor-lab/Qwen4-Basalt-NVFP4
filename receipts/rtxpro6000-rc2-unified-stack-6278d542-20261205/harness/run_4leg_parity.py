@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Item #192 (P0 Item #176) Arm B Part 1: 4-leg Fresh vs Post-Probe solo DFlash2 proof on RTX PRO 6000 (sm_120).
+"""Internal run (P0 internal run) Arm B Part 1: 4-leg Fresh vs Post-Probe solo DFlash2 proof on RTX PRO 6000 (sm_120).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
-Runs the EXACT Item #164 speed_st 8K code (8,232 tok) and structured (8,189 tok) prompts with
+Runs the EXACT internal run speed_st 8K code (8,232 tok) and structured (8,189 tok) prompts with
 --max-running 1 --spec 8 --dflash2 (temperature 0, 200 tokens) in 4 legs:
   1. 4e74c440-FRESH      : brand-new server per prompt (NO warmup, NO calibration probe)
-  2. 4e74c440-POST-PROBE : single server with exact Item #164 55-tok warmup + 1-tok calibration probes before prompts
+  2. 4e74c440-POST-PROBE : single server with exact internal run 55-tok warmup + 1-tok calibration probes before prompts
   3. rc2_6278d542-FRESH      : brand-new server per prompt (NO warmup, NO calibration probe)
-  4. rc2_6278d542-POST-PROBE : single server with exact Item #164 55-tok warmup + 1-tok calibration probes before prompts
+  4. rc2_6278d542-POST-PROBE : single server with exact internal run 55-tok warmup + 1-tok calibration probes before prompts
 
 Captures exact 200 integer token IDs per request via a non-intrusive ProcessEngine.generate trace hook
 (zero changes to basalt binary or serve source), plus engine-reported DFlash2 accepted/offered drafts
@@ -38,7 +38,7 @@ SERVE_SRC = "/scratch/src/basalt-rc2-unified"
 SERVER_PY = "/scratch/work/official1263-venv/bin/python"
 MODEL_ALIAS = "RadixArk--Qwen4-35B-A3B-NVFP4"
 EXP_STR = "a3b_down_stream_min=65,df2_max_t=8"
-NONCE_SEED = "item164-slot0-drain-st-v1"
+NONCE_SEED = "slot0-drain-st-v1"
 PORT = 24985
 BASE_URL = f"http://127.0.0.1:{PORT}/v1"
 
@@ -219,8 +219,8 @@ def read_traces(trace_file: Path) -> list[dict]:
     return [json.loads(line) for line in trace_file.read_text().splitlines() if line.strip()]
 
 
-def calibrate_exact_item164_prompts(binary: str, out_dir: Path, wrapper_path: Path) -> dict:
-    """Reproduce exact Item #164 speed_st calibration probes to obtain the exact 8232/8189 prompts."""
+def calibrate_exact_prompts(binary: str, out_dir: Path, wrapper_path: Path) -> dict:
+    """Reproduce exact internal run speed_st calibration probes to obtain the exact 8232/8189 prompts."""
     server, th, log_state, trace_file = start_server(binary, out_dir, wrapper_path)
     cal = {}
     try:
@@ -307,7 +307,7 @@ def run_fresh_leg(leg_name: str, binary: str, cal: dict, root: Path, wrapper_pat
 
 
 def run_post_probe_leg(leg_name: str, binary: str, cal: dict, root: Path, wrapper_path: Path) -> dict:
-    """Single server running exact Item #164 sequence: 55-tok warmup + cal probes + timed prompts."""
+    """Single server running exact internal run sequence: 55-tok warmup + cal probes + timed prompts."""
     leg_dir = root / leg_name
     server, th, log_state, trace_file = start_server(binary, leg_dir, wrapper_path)
     timed_order = []
@@ -316,7 +316,7 @@ def run_post_probe_leg(leg_name: str, binary: str, cal: dict, root: Path, wrappe
         # 1. Exact 55-tok warmup
         w = sr.chat_once(BASE_URL, MODEL_ALIAS, "Say OK.", 16, 0.0)
         print(f"  [{leg_name}] warmup: prompt={w['prompt_tokens']} gen={w['completion_tokens']}", flush=True)
-        # 2. Exact Item #164 interleaved cal probes -> timed reps per workload
+        # 2. Exact internal run interleaved cal probes -> timed reps per workload
         for wl in ("code", "structured"):
             for p_idx, probe in enumerate(cal[wl]["probes"]):
                 pr = sr.chat_once(BASE_URL, MODEL_ALIAS, probe["prompt"], 1, 0.0)
@@ -403,8 +403,8 @@ def main() -> int:
     wrapper_path = args.root / "traced_server.py"
     wrapper_path.write_text(SERVER_WRAPPER)
 
-    print("Step 0: Calibrating exact Item #164 speed_st prompts (code=8232, structured=8189)...", flush=True)
-    cal = calibrate_exact_item164_prompts(args.cand_bin, args.root / "cal_setup", wrapper_path)
+    print("Step 0: Calibrating exact internal run speed_st prompts (code=8232, structured=8189)...", flush=True)
+    cal = calibrate_exact_prompts(args.cand_bin, args.root / "cal_setup", wrapper_path)
 
     legs = {}
     print("Leg 1/4: 4e74c440-FRESH (no warmup/probe, clean server per prompt)...", flush=True)
@@ -441,7 +441,7 @@ def main() -> int:
     )
 
     summary = {
-        "schema": "item204-rc2-4leg-proof/1",
+        "schema": "rc2-4leg-proof/1",
         "hardware": "NVIDIA RTX PRO 6000 Blackwell 96 GB (sm_120)",
         "collaborators": [
             "Lasse (Maxrio9 / @lasse_ai)",

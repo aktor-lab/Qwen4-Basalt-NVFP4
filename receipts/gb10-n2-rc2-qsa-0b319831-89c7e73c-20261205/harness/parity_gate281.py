@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #281: emit fast_gate parity JSON (token_ids + reference_token_ids) for candidate B vs parent A,
+"""Internal run: emit fast_gate parity JSON (token_ids + reference_token_ids) for candidate B vs parent A,
 concatenating one or more cached modes (rows.json under <root>/<A|B>_<mode>/). No GPU work.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""
 import json, sys

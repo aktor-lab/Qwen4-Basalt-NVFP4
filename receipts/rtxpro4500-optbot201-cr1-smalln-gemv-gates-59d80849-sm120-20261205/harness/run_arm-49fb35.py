@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #247/201 CR-1 single-binary per-lever arm runner on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
+"""Internal runs CR-1 single-binary per-lever arm runner on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 One fresh server per arm, launched from the arm's own source tree (so serve/ Python changes are exercised),
 speed_receipt.py --profile iterate (8K calibrated, c=1,4,8, code+structured, 2 reps, 200 tok, DFlash2, skip prefill),
@@ -22,8 +22,8 @@ from pathlib import Path
 
 QB = Path("./qwen4-basalt/qwen4-basalt")
 SERVE_PY = "./qwen4-basalt/local-ai-experiments/models/raon-20261126-venv/bin/python"
-LAUNCH_CAPTURE = str(QB / "item103-rc1-4e74c440/launch_capture.py")
-SPEED_RECEIPT = str(QB / "item206-rc1-slot0-cma/harness/speed_receipt.py")
+LAUNCH_CAPTURE = str(QB / "rc1-4e74c440/launch_capture.py")
+SPEED_RECEIPT = str(QB / "rc1-slot0-cma/harness/speed_receipt.py")
 MODEL = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(QB / "qwen4exp-40x256.prof")
 DF2_DIR = str(QB / "dflash2")
@@ -104,7 +104,7 @@ def main() -> int:
     ap.add_argument("--engine-label", required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=25247)
-    ap.add_argument("--nonce-seed", default="item201-cr1-sm120")
+    ap.add_argument("--nonce-seed", default="cr1-sm120")
     ap.add_argument("--arm-exp", required=True)
     ap.add_argument("--spec", choices=["0", "8"], required=True)
     a = ap.parse_args()

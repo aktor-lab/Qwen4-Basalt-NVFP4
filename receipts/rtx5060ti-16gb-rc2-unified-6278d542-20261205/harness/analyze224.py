@@ -1,4 +1,4 @@
-"""Item #224 two-order analysis (A = RC1 4e74c440, B = Unified RC2 6278d542), pooled over ABA + BAB.
+"""Internal run two-order analysis (A = RC1 4e74c440, B = Unified RC2 6278d542), pooled over ABA + BAB.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Usage: analyze224.py LOGDIR [CONC] [PREFIXES=aba,bab] > bench224-analysis.json
 Per launch: warm = mean of the 3 warm-steady requests; H0 = the cold first request of a fresh process.

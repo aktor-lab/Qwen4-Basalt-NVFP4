@@ -5,7 +5,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 > [!TIP]
 > **Verdict: KEEP for 16 GB (`RTX 5060 Ti box` RTX 5060 Ti, `sm_120`). All Tier-1 parity gates (Arms A, B, and C) PASS 100%, and Arm D (pinned S128 cold ABBA across MTP and DFlash2 at `c=1,4,8`) completes 72/72 launches cleanly with device-planned MoE tail active, +34–54 MiB VRAM headroom, and +1.07% to +3.16% warm-steady (`D2` vs `H3`) / +18.28% raw ABBA median throughput.**
 >
-> - **Arm A (`batchAA`, S128, `c=4`, `--spec 0 --deterministic-parity`) — PASS (1536/1536):** `512/512` host A/A, `512/512` device A/A, `512/512` device vs host; identical round-group tuples `[128, 0, 0, 0]`, overlapping `T=4` decode, and identical CPU-tier misses (`624,751 / 653,760` = 95.56%) across all 4 cold launches. Resolves the batched partial-residency nondeterminism that rejected Items #36 (`354/512`), #46 (`392/512`), and #56 (`362/512`).
+> - **Arm A (`batchAA`, S128, `c=4`, `--spec 0 --deterministic-parity`) — PASS (1536/1536):** `512/512` host A/A, `512/512` device A/A, `512/512` device vs host; identical round-group tuples `[128, 0, 0, 0]`, overlapping `T=4` decode, and identical CPU-tier misses (`624,751 / 653,760` = 95.56%) across all 4 cold launches. Resolves the batched partial-residency nondeterminism that rejected internal runs (`354/512`), #46 (`392/512`), and #56 (`362/512`).
 > - **Arm B (`dec_moe_parity --a3b`) — PASS (90/90):** Bitwise equal to the independent host plan in 90/90 checks across `T = 1, 3, 8, 9, 12, 16`, including all 18 staged checks.
 > - **Arm C (`batchspec`, S128, `c=4`, `--spec 8 --deterministic-parity`) — PASS (4096/4096):** `512/512` exact match to the spec-0 oracle and `512/512` A/A self-parity with exact round-group histograms on both host and device planners for both MTP (`rg=[76, 0, 0, 0]`, drafts `231/290`, misses `662,517/692,800`) and DFlash2 (`rg=[60, 0, 0, 0]`, drafts `321/488`, misses `719,090/751,040`).
 > - **Arm D (`pinned_ABBA`, S128, CTX=2048, NEW=128, `c=1,4,8`, `chat/thinking/code`, cold `HDDH`) — PASS (72/72):** Device-planned MoE tail confirmed (`dm=device`) on all 36 device launches; DFlash2 achieves `ids_equal=True` in 9/9 cells and peaks at **122.86 tok/s** (`df2-c8-thinking`) and **113.03 tok/s** (`df2-c8-chat`) at 97.6–99.4% CPU-tier misses.
@@ -13,7 +13,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 ## Candidate & Provenance
 
 - **Item:** #67 (`queue/basalt-sm120/001-optbot61-16gb-bgen-det-dm-tail.json`), `lease_epoch=6`, worker `brain0-optbot61-16gb-bgen-det`
-- **Repository / Branch / Commit:** `Maxrio9/basalt-lab` `fix/qwen4-1263-16gb-bgen-round-group-det` `7e145fe3aa5707d58eb8101a3e5d321945d6995c` (parent `9876d94a979bcdd6813e82a9be7c7c91a5a21712`)
+- **Repository / Branch / Commit:** `private lab engine` `fix/qwen4-1263-16gb-bgen-round-group-det` `7e145fe3aa5707d58eb8101a3e5d321945d6995c` (parent `9876d94a979bcdd6813e82a9be7c7c91a5a21712`)
 - **Verified digests (`binaries.sha256`):**
   - `basalt`: `2e96af17a7af1efdc5549f0eb91113dbdc2f22e9ae50f526ab0f91fa9d2d4b59`
   - `dec_moe_parity`: `7cd52b4e31cba22a84d623362bb294b87dcf3923e31ac58cd7966c60213e6dc8`

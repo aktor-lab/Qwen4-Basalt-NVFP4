@@ -1,7 +1,7 @@
 #!/bin/bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #98: ncu hardware-counter permission probe (no sudo) on RC1 4e74c440, kernels hc_fused / native_gu_stream / native_down_stream.
-H=<work>/qwen4-work/item98-profile; out=$H/ncu; mkdir -p $out
+# Internal run: ncu hardware-counter permission probe (no sudo) on RC1 4e74c440, kernels hc_fused / native_gu_stream / native_down_stream.
+H=<work>/qwen4-work/profile; out=$H/ncu; mkdir -p $out
 NCU=/opt/nvidia/nsight-compute/2026.2.1/ncu; [ -x $NCU ] || NCU=/usr/local/cuda-13.3/bin/ncu
 exec 8><work>/qwen4-work/wave3/gpu.lock; flock -x 8
 $NCU --version > $out/ncu_version.txt 2>&1
@@ -10,8 +10,8 @@ PORT=24985
 setsid timeout 360 $NCU --target-processes all -k regex:"hc_fused_kernel|native_gu_stream_kernel|native_down_stream_kernel" --launch-count 3 \
   --metrics dram__bytes_read.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,sm__warps_active.avg.pct_of_peak_sustained_active,launch__occupancy_limit_registers,launch__occupancy_limit_shared_mem \
   -o $out/probe --force-overwrite \
-  env PYTHONPATH=<work>/qwen4-work/item4-screen/src-rebase1263 <work>/runs/basalt5090/py/bin/python -m serve.server \
-  --alias RadixArk--Qwen4-35B-A3B-NVFP4 --host 127.0.0.1 --port $PORT --gpu 0 --answer-room 0 --engine-bin <work>/qwen4-work/item91-screen/bins/basalt-rc-4e74c440 \
+  env PYTHONPATH=<work>/qwen4-work/screen/src-rebase1263 <work>/runs/basalt5090/py/bin/python -m serve.server \
+  --alias RadixArk--Qwen4-35B-A3B-NVFP4 --host 127.0.0.1 --port $PORT --gpu 0 --answer-room 0 --engine-bin <work>/qwen4-work/screen/bins/basalt-rc-4e74c440 \
   --model <models>/Qwen4-35B-A3B-NVFP4.basalt --max-context 4096 --expert-profile <work>/qwen4-work/qwen4exp-40x256.prof \
   --expert-cache 10240 --resident-experts --ple-io direct --kv int8 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 \
   --prefill-cpu-share 0 --max-running 8 --spec 0 --prompt-cache 0 > $out/ncu_probe.log 2>&1 & p=$!

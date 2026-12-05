@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #216 ABBA summary: unpinned (A1,A2) vs taskset X925 (B1,B2). usage: analyze216.py <abba_dir>"""
+"""Internal run ABBA summary: unpinned (A1,A2) vs taskset X925 (B1,B2). usage: analyze216.py <abba_dir>"""
 import json, pathlib, statistics as st, sys
 root = pathlib.Path(sys.argv[1])
 LEGS = ["a1", "b1", "b2", "a2"]

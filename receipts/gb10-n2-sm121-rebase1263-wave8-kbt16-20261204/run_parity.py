@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Item 19 Arm B: greedy token-ID parity, 512 tokens per request, five requests per process
+"""Internal run Arm B: greedy token-ID parity, 512 tokens per request, five requests per process
 (conv, struct, prose, conv, struct) so requests 4 and 5 exercise the solo zero_slot reset."""
 import json, pathlib, subprocess, sys
 W = pathlib.Path.home() / "qwen4-work"
 MODEL = str(W / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(pathlib.Path.home() / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-BASE = W / "wt-item19-base-40b56029"; CAND = W / "wt-item19-cand-6bd4e414"
+BASE = W / "wt-base-40b56029"; CAND = W / "wt-cand-6bd4e414"
 PROFILE = str(CAND / "data/profiles/qwen4exp-40x256.prof")
-OUT = W / "item19/arm_b_parity"; OUT.mkdir(parents=True, exist_ok=True)
+OUT = W / "run/arm_b_parity"; OUT.mkdir(parents=True, exist_ok=True)
 TOKENS = 512
 ORDER = ("conv", "struct", "prose", "conv", "struct")
 PROMPTS = {n: (CAND / f"data/bench/{n}.ids").read_text().strip() for n in set(ORDER)}

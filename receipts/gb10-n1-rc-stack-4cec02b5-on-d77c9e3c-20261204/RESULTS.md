@@ -1,21 +1,21 @@
-# GB10 (DGX Spark #1, sm_121a): stacked RC `817913cb` (4cec02b5 wide Q8_0 LM head on d77c9e3c4a slot-0 fix) vs `d77c9e3c4a` (Item #187)
+# GB10 (DGX Spark #1, sm_121a): stacked RC `817913cb` (4cec02b5 wide Q8_0 LM head on d77c9e3c4a slot-0 fix) vs `d77c9e3c4a` (internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: PASS / KEEP (Tier-3 qualify, exact).** The stacked release candidate keeps exact greedy parity with `d77c9e3c4a` at every width tested. It also keeps (and slightly exceeds) the Item #153 high-concurrency plain win.
+**Verdict: PASS / KEEP (Tier-3 qualify, exact).** The stacked release candidate keeps exact greedy parity with `d77c9e3c4a` at every width tested. It also keeps (and slightly exceeds) the internal run high-concurrency plain win.
 
-- **Plain c=32:** per-stream decode **10.61 → 12.10 tok/s (+14.07%)**. B1/B2 12.21 / 11.98 vs A1/A2 10.64 / 10.57, brackets separated. E2E aggregate +3.19%. (Item #153 on 4e74c440: +13.37%.)
-- **Plain c=16:** per-stream decode **18.12 → 20.00 tok/s (+10.40%)**. B1/B2 20.09 / 19.91 vs A1/A2 18.21 / 18.02, brackets separated. E2E aggregate +2.61%. (Item #153: +8.99%.)
+- **Plain c=32:** per-stream decode **10.61 → 12.10 tok/s (+14.07%)**. B1/B2 12.21 / 11.98 vs A1/A2 10.64 / 10.57, brackets separated. E2E aggregate +3.19%. (internal run on 4e74c440: +13.37%.)
+- **Plain c=16:** per-stream decode **18.12 → 20.00 tok/s (+10.40%)**. B1/B2 20.09 / 19.91 vs A1/A2 18.21 / 18.02, brackets separated. E2E aggregate +2.61%. (internal run: +8.99%.)
 - **Protected cells (qualify, c=1/4/8):** all within ±0.9%. Plain c=1 68.78 → 68.86. DFlash2 c=1 102.94 → 103.12 (+0.17%).
-- **DFlash2 c=16/32:** neutral (+0.16% / +0.07%). Above `df2_busy_slots=8` the drafter stands down, so engine logs show 0 drafts at c ≥ 16 and those cells run the wide head at M=16/32 without drafting. They still read neutral, the same as Item #153. DFlash2 acceptance over each whole arm is flat: A1/B1/B2/A2 = 47.84 / 47.67 / 47.51 / 47.36%.
+- **DFlash2 c=16/32:** neutral (+0.16% / +0.07%). Above `df2_busy_slots=8` the drafter stands down, so engine logs show 0 drafts at c ≥ 16 and those cells run the wide head at M=16/32 without drafting. They still read neutral, the same as internal run. DFlash2 acceptance over each whole arm is flat: A1/B1/B2/A2 = 47.84 / 47.67 / 47.51 / 47.36%.
 - **Exact greedy parity:** 15,180 / 15,180 token IDs in every comparison (A1/B1, A1/A2, B1/B2, A2/B2), for both DFlash2 (`--spec 8`) and Plain (`--spec 0`), at c = 1, 4, 8, 16, 32. Each comparison uses 61 slots of 8,192-token prompts with 256 new tokens per slot. 0 mismatched slots.
 - **Tier-0:** the only added ptxas record is `native_q80_mma_wide_kernel` (208 regs, 16,896 B static smem, 0 stack, 0 spill). There are 0 new or increased spill/stack records vs the matched `d77c9e3c4a` build, and max static smem stays at 48,128 B (≤ 99 KiB). CPU CTest (`-L cpu`) passed 101/101 on both binaries.
 - **Release-readiness:** ready for the Release Bot breakthrough/promotion handoff (≥ +5% high-C win holds on the stacked RC, exact parity, no regressions).
 
 | | |
 |---|---|
-| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A), `basalt-sm121`, Item #187, lease epoch 16 |
-| Candidate (B) | `Maxrio9/basalt-lab` `release/qwen4-gb10-rc-4cec02b5-on-d77c9e3c` = `817913cbee4736e5e64ea0e86ae0a529c504a163`: a clean `git cherry-pick -x 4cec02b51f78600f31088c925dfa4a4ed8fbbda9` onto `d77c9e3c4ada6f3f6efa464d5132da921ee582e6`, with a byte-identical patch (`src/kernels/cuda/native_mmvq.cu` +105, no conflicts, no edits). basalt sha256 `8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c` |
+| Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified, Site-A), `basalt-sm121`, internal run, lease epoch 16 |
+| Candidate (B) | `private lab engine` `release/qwen4-gb10-rc-4cec02b5-on-d77c9e3c` = `817913cbee4736e5e64ea0e86ae0a529c504a163`: a clean `git cherry-pick -x 4cec02b51f78600f31088c925dfa4a4ed8fbbda9` onto `d77c9e3c4ada6f3f6efa464d5132da921ee582e6`, with a byte-identical patch (`src/kernels/cuda/native_mmvq.cu` +105, no conflicts, no edits). basalt sha256 `8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c` |
 | Baseline (A) | `d77c9e3c4ada6f3f6efa464d5132da921ee582e6` (RC1 slot-0 deferred-commit drain parity fix). basalt sha256 `1115aa36a2d9d5d32cd918d257c336acee79988ace78fa05cc00782c47a5e07d` |
 | Build | Both built on DGX Spark #1 Grace cores 12-19 with `tools/basalt_build.sh`, CUDA 13.0, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `~/qwen4-ccache`. Binaries staged into `~/qwen4-cas/<sha256>/basalt` (`tier0/cas_paths`). |
 | Driver | 595.99.02 |
@@ -35,7 +35,7 @@
 
 - Each arm starts a fresh `serve.server` with `--max-running 32 --max-context 8848 --expert-cache 10240 --vram-elastic --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0` and the common flags above. DFlash2 arms ran 00:53–02:01 CET and Plain arms 02:01–03:10 CET. All 8 arms finished rc=0 with 0 invalid cells.
 - Sweep 1: `speed_receipt.py --profile qualify`, which is 8K calibrated prompts, c = 1, 4, 8, workloads code/prose/structured, 3 reps, 400 tokens.
-- Sweep 2 (same server): the high-C cell at c = 16, 32, 8K calibrated, code/structured, 2 reps, 200 tokens. These are the Item #153 settings. TTFT is ≈ 32 s at c=16 and ≈ 64 s at c=32.
+- Sweep 2 (same server): the high-C cell at c = 16, 32, 8K calibrated, code/structured, 2 reps, 200 tokens. These are the internal run settings. TTFT is ≈ 32 s at c=16 and ≈ 64 s at c=32.
 - Metric: per-stream decode tok/s is the median over workloads of `median_stream_tok_s`. Base = mean(A1, A2), cand = mean(B1, B2).
 
 | Mode | c | per-stream decode A1 / B1 / B2 / A2 | base → cand | Δ | brackets separate | E2E agg base → cand | Δ |
@@ -51,7 +51,7 @@
 | **Plain** | **16** | 18.21 / **20.09 / 19.91** / 18.02 | 18.12 → **20.00** | **+10.40%** | **yes** | 74.49 → 76.44 | +2.61% |
 | **Plain** | **32** | 10.64 / **12.21 / 11.98** / 10.57 | 10.61 → **12.10** | **+14.07%** | **yes** | 77.43 → 79.90 | +3.19% |
 
-DFlash2 c=8 reads −0.82% with separated brackets, but the whole spread is 0.37 tok/s (29.69–30.06). M ≤ 8 uses the unchanged narrow LM-head kernel, so this is not attributable to the candidate. The same cell in Item #153 was −0.55%, not separated.
+DFlash2 c=8 reads −0.82% with separated brackets, but the whole spread is 0.37 tok/s (29.69–30.06). M ≤ 8 uses the unchanged narrow LM-head kernel, so this is not attributable to the candidate. The same cell in internal run was −0.55%, not separated.
 
 ## Reproduction
 
@@ -60,6 +60,6 @@ DFlash2 c=8 reads −0.82% with separated brackets, but the whole spread is 0.37
 - `parity.py` and `cmp.py`: the parity check.
 - `main.sh`, `arm.sh` and `run_arm.py`: the parity-first driver and the ABBA arms.
 - `analyze.py`: regenerates the table.
-- `speed_receipt.py`: control-repo copy with `--profile`.
+- `speed_receipt.py`: private control repo copy with `--profile`.
 
 Every launch went through `qwen4/tools/gpu_run.py run/wait --gpu DGX Spark #1 --lease-epoch 16 --max-wait 600` (jobs `rc187-build`, `rc187-main`). `tier0/` holds the ptxas logs for both binaries, `tier0.json` (candidate vs matched base) and `tier0_base_vs_rc1.json` (d77c9e3c vs RC1 4e74c440).

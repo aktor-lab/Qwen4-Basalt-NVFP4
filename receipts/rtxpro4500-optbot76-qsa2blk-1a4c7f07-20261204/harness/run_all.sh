@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 set -uo pipefail
-W=./qwen4-basalt/item88-qsa2blk
+W=./qwen4-basalt/qsa2blk
 B=$W/bin/basalt-base-6fea4593; C=$W/bin/basalt-cand-1a4c7f07
 for kind in ${KINDS:-pf dec}; do
   for L in "B1 $B basalt-6fea4593" "C1 $C basalt-1a4c7f07" "C2 $C basalt-1a4c7f07" "B2 $B basalt-6fea4593"; do

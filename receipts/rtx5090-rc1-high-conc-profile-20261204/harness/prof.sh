@@ -1,13 +1,13 @@
 #!/bin/bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #98 nsys steady-state decode captures. usage: prof.sh <arm> <df2|plain> <max_ctx> <ctx> <cpt> <conc_csv> [graph_trace=node]
+# Internal run nsys steady-state decode captures. usage: prof.sh <arm> <df2|plain> <max_ctx> <ctx> <cpt> <conc_csv> [graph_trace=node]
 set -uo pipefail
 arm=$1; mode=$2; mctx=$3; ctx=$4; cpt=$5; conc=$6; gt=${7:-node}
-H=<work>/qwen4-work/item98-profile
-BIN=<work>/qwen4-work/item91-screen/bins/basalt-rc-4e74c440
-SRC=<work>/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/profile
+BIN=<work>/qwen4-work/screen/bins/basalt-rc-4e74c440
+SRC=<work>/qwen4-work/screen/src-rebase1263
 NSYS=/opt/nvidia/nsight-systems/2026.1.3/bin/nsys; [[ -x $NSYS ]] || NSYS=/usr/local/cuda-13.3/bin/nsys
-PORT=24984; SESS=item98-$arm
+PORT=24984; SESS=run-$arm
 out="$H/nsys/$arm"; mkdir -p "$out"
 exec 8><work>/qwen4-work/wave3/gpu.lock; flock -x 8
 test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" || { echo GPU_BUSY; exit 9; }

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Item #288 cold palindromic single-binary ABBA on DGX Spark #4 (GB10 sm_121a), RC2 6278d542 (CAS 717907b3):
+# Internal run cold palindromic single-binary ABBA on DGX Spark #4 (GB10 sm_121a), RC2 6278d542 (CAS 717907b3):
 #   order per mode: a1(direct) b1(mapped) c1(ram) c2(ram) b2(mapped) a2(direct)
 #   A = --ple-io direct (pread), B = --ple-io mapped, C = --ple-io ram
 #   Workloads: prose,code,conv,structured (per-workload gating; skip prefill); c=1,4,8; df2 + plain
 set -u
 MODE_FILTER="${1:-all}"
-I="$HOME/item288"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 WORKLOADS="prose,code,conv,structured"
 mkdir -p "$I/abba" "$I/sysstate"
 for wl in prose code conv structured; do

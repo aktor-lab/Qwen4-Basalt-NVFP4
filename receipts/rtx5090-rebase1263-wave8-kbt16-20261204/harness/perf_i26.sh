@@ -6,7 +6,7 @@ arm=$1
 cd ~/qwen4-work/lane3-dflash2
 if [[ ! -s speed/$arm/receipt.json ]]; then
   rm -rf "speed/$arm"
-  ~/qwen4-work/item26-screen/run_speed_i26.sh "$@" >/dev/null 2>"speed-$arm.err" || { tail -5 "speed-$arm.err" >&2; tail -20 "speed/$arm/server.log" >&2; tail -5 "speed/$arm/harness.log" >&2; exit 1; }
+  ~/qwen4-work/screen/run_speed_i26.sh "$@" >/dev/null 2>"speed-$arm.err" || { tail -5 "speed-$arm.err" >&2; tail -20 "speed/$arm/server.log" >&2; tail -5 "speed/$arm/harness.log" >&2; exit 1; }
 fi
 python3 - "speed/$arm/receipt.json" <<'PY'
 import json,sys,statistics as s

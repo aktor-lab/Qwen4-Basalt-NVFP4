@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item #35 post-processing: fill needle prefill/decode from server logs, build kv_eval_summary.json."""
+"""Internal run post-processing: fill needle prefill/decode from server logs, build kv_eval_summary.json."""
 import json, re, pathlib, statistics
-B = pathlib.Path("/scratch/work/item35-kv-quality")
+B = pathlib.Path("/scratch/work/kv-quality")
 s = json.loads((B / "serve_summary.json").read_text()); kl = json.loads((B / "kl/kl_summary.json").read_text())
 cal = json.loads((B / "needle_calibration.json").read_text())
 pat = re.compile(r"done  pp=(\d+)/\d+c ([\d.]+)s (\d+)t/s  tg=(\d+) ([\d.]+)t/s")

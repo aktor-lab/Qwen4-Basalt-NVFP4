@@ -1,4 +1,4 @@
-"""Item #106 Tier-2/3 cold ABBA driver on RTX 5060 Ti box (S128, production scheduling). Fails closed.
+"""Internal run Tier-2/3 cold ABBA driver on RTX 5060 Ti box (S128, production scheduling). Fails closed.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Brackets:
   cmp  : base(7e145fe3)/rc/rc/base, DFlash2 df2_max_t=16, device tail (host_moe_plan=0), c=1,4,8
@@ -6,7 +6,7 @@ Brackets:
 """
 import csv, json, pathlib, statistics, subprocess, sys
 
-ROOT = pathlib.Path('<work>/runs/item106-rc1-unified-4e74c440')
+ROOT = pathlib.Path('<work>/runs/rc1-unified-4e74c440')
 LOGS = ROOT / 'logs'
 BRACKETS = sys.argv[1].split(',') if len(sys.argv) > 1 else ['cmp', 'plan-df2', 'plan-mtp']
 CONC = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '1,4,8').split(',')]

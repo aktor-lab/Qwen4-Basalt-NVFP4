@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Unified RC2 Champion Stack `6278d542` vs RC1 `4e74c440` (Item #224)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): Unified RC2 Champion Stack `6278d542` vs RC1 `4e74c440` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -20,13 +20,13 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - **Both orders agree.** Warm decode read +27.2% (A/B/A) and +20.4% (B/A/B) at c=4, and +28.9% and +30.7% at c=8.
 >   - **The separation is clean.** At c=4 and c=8, the minimum RC2 launch is above the maximum RC1 launch for warm decode, warm E2E, cold H0 decode and cold H0 E2E.
 > - **Cold first request (H0), which measures the `1f760013` cold-mmap fix:** H0 decode improved by +22.9% at c=4 and +24.0% at c=8.
->   - Item #196 had flagged a −7.6% cold c=8 H0 for `4cec02b5` alone. In this stack that result is reversed.
+>   - internal run had flagged a −7.6% cold c=8 H0 for `4cec02b5` alone. In this stack that result is reversed.
 >   - Decode stalls of ≥500 ms fell from 1–5 per RC1 launch to **0 in all 9 RC2 launches**. The maximum tail gap fell from 2.9–6.7 s to ≤0.20 s.
 > - **Mechanism, from engine telemetry:**
 >   - At c=8, both arms process the same verify windows: 15.66 rows, 54.96 CPU experts per layer, and 68.05% acceptance.
 >   - However, CPU expert run time per window fell from **162–193 ms to about 65 ms**, and window time from 188–224 ms to 93–104 ms.
 >   - NVMe reads per launch fell from **99–107 GiB to 14–16 GiB**, and ZFS prefetch misses from 625k–687k to 5.7k–7.3k.
->   - This is the `1f760013` `MADV_WILLNEED` readahead fix removing the ZFS stall storms that Item #155 traced.
+>   - This is the `1f760013` `MADV_WILLNEED` readahead fix removing the ZFS stall storms that internal run traced.
 > - **Memory and safety:**
 >   - **Minimum free VRAM:** 10,375 MiB for both arms at c=8, 11,029 vs 11,023 MiB (RC2 vs RC1) at c=4, and 11,495 vs 11,501 MiB at c=1.
 >   - **Minimum free bytes on root `/`:** 16,480,645,120 B (16.48 GB).
@@ -34,32 +34,32 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Flag, c=1 only:** in production scheduling (no `--deterministic-parity`), RC2's IDs differ from RC1's in 3 of 4 c=1 requests.
 >   - Each arm is self-consistent across all 3 of its launches. RC2's c=1 acceptance is a stable 74.2–74.6%, while RC1's varies from 66.1% to 82.5%.
 >   - At c=4 and c=8, production IDs are **identical** to RC1 (0/16 and 0/32 streams diverge).
->   - The deterministic c=1 solo gate (spec 0 and DFlash2) is exact. This is therefore the known shape-dependent reduction effect of the wide LM head (Items #190 and #210), not a correctness failure.
+>   - The deterministic c=1 solo gate (spec 0 and DFlash2) is exact. This is therefore the known shape-dependent reduction effect of the wide LM head (internal runs), not a correctness failure.
 >   - The c=1 percentages compare different accepted-token mixes and should be read as indicative.
 > - **Startup cost:** RC2 takes about 1.1 s longer to start (4.9 s vs 3.8 s at c=8; 5.4 s vs 3.7 s at c=4). This is likely the cost of the cold-mmap fix doing its work up front instead of during decode. It is not counted in decode or E2E.
 
-Queue item: Item #224, card `queue/basalt-sm120/015-release-qwen4-rc2-unified-stack-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=12`).
+Queue item: Internal run, card `queue/basalt-sm120/015-release-qwen4-rc2-unified-stack-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=12`).
 
 ## Binaries and setup
 
 | Role | Commit | Binary SHA-256 (verified on RTX 5060 Ti box) |
 |---|---|---|
-| Candidate (Unified RC2) | `6278d54247f615a6103b7b917b87d6d173cfa13d` (`Maxrio9/basalt-lab` `release/qwen4-rc2-unified`: `4cec02b5` + `62efa29d` + `54714cdb` + `1f760013`) | `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f` |
+| Candidate (Unified RC2) | `6278d54247f615a6103b7b917b87d6d173cfa13d` (`private lab engine` `release/qwen4-rc2-unified`: `4cec02b5` + `62efa29d` + `54714cdb` + `1f760013`) | `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f` |
 | Baseline (RC1) | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 
 - **No builds and no kernel edits.**
   - The candidate is the pre-built `sm_120a` CAS artifact from `rtxpro6000:/scratch/cas/a47d58bb…`. Its manifest records `tier0_passed: true` and `cpu_tests_passed: true`. It was streamed to RTX 5060 Ti box and its SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`).
-  - RC1 is the same `72cc3331` binary used in Items #106, #196 and #210.
-- **glibc overlay, reused from Item #196.** The RC2 CAS needs `GLIBC_2.43`, and RTX 5060 Ti box's container runs Debian glibc 2.41.
-  - The pre-built glibc 2.44 `ld-linux-x86-64.so.2`, `libc.so.6` and `libm.so.6` already on RTX 5060 Ti box under `<work>/qwen4-bench/item196/glibc244/` were bind-mounted read-only (`tier1_parity/glibc244.sha256`).
+  - RC1 is the same `72cc3331` binary used in internal runs.
+- **glibc overlay, reused from internal run.** The RC2 CAS needs `GLIBC_2.43`, and RTX 5060 Ti box's container runs Debian glibc 2.41.
+  - The pre-built glibc 2.44 `ld-linux-x86-64.so.2`, `libc.so.6` and `libm.so.6` already on RTX 5060 Ti box under `<work>/qwen4-bench/run/glibc244/` were bind-mounted read-only (`tier1_parity/glibc244.sha256`).
   - **Both arms ran on this same glibc**, so the A/B is matched.
-  - The RC1 runs on glibc 2.44 reproduced the glibc 2.41 Item #106 oracle exactly, so the libc swap does not change token IDs.
+  - The RC1 runs on glibc 2.44 reproduced the glibc 2.41 internal run oracle exactly, so the libc swap does not change token IDs.
 - **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only.
   - The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent.
-  - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the Item #61 CUDA 13 runtime overlay.
-  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/item224/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free.
-  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 12 --profile iterate` (jobs `item224-gate`, 172 s, and `item224-bench`, 1,663 s).
-- **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` (sha256 `ac2ea854…`) and the pinned Item #61 DFlash2 drafter (`/dflash2`).
+  - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay.
+  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free.
+  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 12 --profile iterate` (jobs `gate`, 172 s, and `bench`, 1,663 s).
+- **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` (sha256 `ac2ea854…`) and the pinned internal run DFlash2 drafter (`/dflash2`).
 - **S128 recipe (both arms):**
   ```
   --kv int8 --kv-resident 0 --expert-cache 128 --ple-io direct --mmap-experts
@@ -77,7 +77,7 @@ Queue item: Item #224, card `queue/basalt-sm120/015-release-qwen4-rc2-unified-st
 Harness: `harness/gate224.py`, driven by `fast_gate.py --candidate 6278d542… --track basalt --arch sm_120 --tier 1 --parity-first --quality-mode exact`.
 
 - **Oracles:**
-  - c=4: the Item #106 RC1 `all-ids.jsonl`, produced by the same binary `72cc3331…`.
+  - c=4: the internal run RC1 `all-ids.jsonl`, produced by the same binary `72cc3331…`.
   - c=1: a fresh RC1 spec 0 solo run made here.
 - **Fail-closed:** the gate aborts on the first mismatch.
 
@@ -98,7 +98,7 @@ Harness: `harness/gate224.py`, driven by `fast_gate.py --candidate 6278d542… -
 
 ## 2. Gate 2: two-order A/B/A + B/A/B (`tier2_aba/`)
 
-Harness: `harness/bench224.py`, which drives `measure224.py` (the Item #155/#210 wire protocol), and `analyze224.py`.
+Harness: `harness/bench224.py`, which drives `measure224.py` (the internal runs wire protocol), and `analyze224.py`.
 
 - **Launches:** each launch is a new process. It serves a cold H0 request (chat) and then 3 warm-steady requests (thinking, code, chat).
 - **Prompts:** exactly 2,048 tokens per stream, with deterministic padding and zero prefix reuse, plus 128 greedy tokens. Every stream of a batch is submitted with BGEN `more=1`.
@@ -165,7 +165,7 @@ NVMe GiB is the NVMe data read during the launch, from `/sys/block/nvme0n1/stat`
 - **Production IDs:**
   - At c=4 and c=8, all 6 launches are token-identical (`ids_equal_all: true`) and drafts are identical: 1,159–1,160/2,070–2,071 at c=4 and 1,693/2,488 at c=8.
   - At c=1, each arm is internally identical, but RC2 differs from RC1 in 3 of 4 requests. See the flag in the verdict.
-- **The only fallback line**, present in every launch of both binaries, is `fallback: glue off for the layer's experts (types 40 / 40)`. It also appears in Items #106, #196 and #210.
+- **The only fallback line**, present in every launch of both binaries, is `fallback: glue off for the layer's experts (types 40 / 40)`. It also appears in internal runs.
 
 ## 3. Interpretation
 
@@ -173,9 +173,9 @@ NVMe GiB is the NVMe data read during the launch, from `/sys/block/nvme0n1/stat`
 - **Where the speed comes from on 16 GB:** the miss workload is unchanged. Both arms have the same rows, the same CPU experts per layer and the same acceptance.
   - What changed is the cost of serving those misses from the mmap'd expert file. RC1's `FileExpertSource::advise_cpu()` `MADV_WILLNEED` readahead drove 100+ GiB of NVMe reads per c=8 launch through the ZFS ARC. That produced ≥500 ms stalls and 160–190 ms CPU expert runs per window.
   - `1f760013` removes the readahead storm. NVMe traffic drops about 7×, stalls disappear, and CPU expert work per window falls about 3×.
-  - That fix alone explains most of the 25–29% gain. As measured on this card in Items #196 and #210, the wide LM head (`4cec02b5`) and the other stack members are neutral here.
-- **Item #196 follow-up resolved:** the cold c=8 H0 regression (−7.6%) that `4cec02b5` alone showed amid ZFS stalls does not reproduce on the `1f760013`-based stack. Cold c=8 H0 is +24.0%.
-- **Item #210 follow-up partly answered:** on this stack, RC2 c=8 is above RC1 with clean separation. The earlier −6.5% `55cecfda` c=8 offset is not inherent to rebuilt CAS binaries.
+  - That fix alone explains most of the 25–29% gain. As measured on this card in internal runs, the wide LM head (`4cec02b5`) and the other stack members are neutral here.
+- **Internal run follow-up resolved:** the cold c=8 H0 regression (−7.6%) that `4cec02b5` alone showed amid ZFS stalls does not reproduce on the `1f760013`-based stack. Cold c=8 H0 is +24.0%.
+- **Internal run follow-up partly answered:** on this stack, RC2 c=8 is above RC1 with clean separation. The earlier −6.5% `55cecfda` c=8 offset is not inherent to rebuilt CAS binaries.
 - **Recommendation:** promote Unified RC2 `6278d542` as the 16 GB S128 champion (CAS `a47d58bb`). Two caveats:
   1. The CAS needs glibc ≥2.43, either through the glibc 2.44 overlay or a relink against the RC1 glibc 2.39 baseline before public release.
   2. Startup takes about 1.1 s longer.

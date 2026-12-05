@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item #237: per-flag cold A1->B1->B2->A2 8K decode & concurrency ABBA of CallitaCrushes MIT flags on RTX PRO 6000 (sm_120).
+"""Internal run: per-flag cold A1->B1->B2->A2 8K decode & concurrency ABBA of CallitaCrushes MIT flags on RTX PRO 6000 (sm_120).
 Candidate f8139c0964d6ce33706b8f04aff020a3db16ae9d (CAS abb5f468) vs untouched RC1 4e74c440 (CAS 72cc3331), matched --exp per arm.
-Derived from the Item #204/#222 harness. Upstream credit: CallitaCrushes/blackwell-builder-lab (MIT, 132aba88).
+Derived from the internal runs harness. Upstream credit: CallitaCrushes/blackwell-builder-lab (MIT, 132aba88).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import argparse
@@ -17,7 +17,7 @@ import subprocess
 import threading
 import time
 
-ROOT = Path("/scratch/work/item237-callita-perflag-f8139c09")
+ROOT = Path("/scratch/work/callita-perflag-f8139c09")
 ABBA_OUT = ROOT / "abba"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -138,7 +138,7 @@ def make_panel(mode: str, c: int, reps: int):
         prompts = []
         for slot in range(c):
             p = list(raw)
-            nonce = f"item237-abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
+            nonce = f"abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
             p[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
             p[21] = str(1000 + idx * 100 + slot)
             prompts.append(",".join(p))

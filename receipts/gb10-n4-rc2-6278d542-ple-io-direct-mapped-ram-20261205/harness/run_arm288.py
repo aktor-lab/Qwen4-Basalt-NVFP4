@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item #288 one cold ABBA arm on DGX Spark #4 (GB10 sm_121a): fresh basalt serve.server + bench/speed_receipt.py --profile iterate.
+"""Internal run one cold ABBA arm on DGX Spark #4 (GB10 sm_121a): fresh basalt serve.server + bench/speed_receipt.py --profile iterate.
 
-Single binary: Unified RC2 Maxrio9/basalt-lab@6278d542 (CAS 717907b3), zero code edits, zero compiles.
+Single binary: Unified RC2 private lab engine @ 6278d542 (CAS 717907b3), zero code edits, zero compiles.
 Arms differ ONLY in --ple-io:
   A  = direct  (pread: 4 KiB SSD reads, table out of engine memory)
   B1 = mapped  (Q8_0 table in mapped host memory, GPU gathers directly; GB10 unified memory)
@@ -25,9 +25,9 @@ import threading
 import time
 import urllib.request
 
-I = pathlib.Path.home() / "item288"
+I = pathlib.Path.home() / "run"
 SRC = I / "src"
-PYTHON = str(pathlib.Path.home() / "item153/venv/bin/python")
+PYTHON = str(pathlib.Path.home() / "run/venv/bin/python")
 MODEL = str(pathlib.Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DF2 = str(pathlib.Path.home() / "models/RadixArk--Qwen4-35B-A3B-Dflash2")
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
@@ -172,7 +172,7 @@ def main() -> None:
     p.add_argument("--reps", type=int, default=2)
     p.add_argument("--max-tokens", default="200")
     p.add_argument("--max-running", default="8")
-    p.add_argument("--nonce-seed", default="item288-rc2-ple-io-8k-v1")
+    p.add_argument("--nonce-seed", default="rc2-ple-io-8k-v1")
     p.add_argument("--preseed-only", action="store_true")
     a = p.parse_args()
 

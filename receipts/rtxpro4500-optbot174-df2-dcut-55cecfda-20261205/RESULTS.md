@@ -1,4 +1,4 @@
-# Item #190 (Queue Card #174) — D-cut Uniform Adaptive Verify Width for DFlash2 (`55cecfda`) on RTX PRO 4500 Blackwell (32 GB, `sm_120a`)
+# Internal run (Queue Card #174) — D-cut Uniform Adaptive Verify Width for DFlash2 (`55cecfda`) on RTX PRO 4500 Blackwell (32 GB, `sm_120a`)
 
 **Equal Collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 
@@ -6,7 +6,7 @@
 
 ## Summary
 
-- **Candidate:** `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-dcut-adaptive-verify` @ `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (parent: RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`).
+- **Candidate:** `private lab engine` branch `opt/qwen4-rc1-dcut-adaptive-verify` @ `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (parent: RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`).
 - **CAS Binary (`sm_120a`):** `2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc` (187,829,416 B; Ubuntu 24.04 / GCC 13.3.0 / CUDA 13.0.2, matching RC1 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`).
 - **Hardware:** NVIDIA RTX PRO 4500 Blackwell (32 GB, `sm_120a`), 100% resident Qwen4-35B-A3B NVFP4 (`--expert-cache 10240 --resident-experts`), DFlash2 (`--spec 8 --dflash2`), `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --max-running 32 --max-context 8704`, `--exp a3b_down_stream_min=65,df2_max_t=40,df2_dcut=1` vs `df2_dcut=0` and RC1 `4e74c440`. Prefill skipped per owner policy.
 

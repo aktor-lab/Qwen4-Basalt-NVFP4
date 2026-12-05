@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #77 Tier-1 exact greedy parity on RTX 5090 box (RTX 5090, sm_120).
+Internal run Tier-1 exact greedy parity on RTX 5090 box (RTX 5090, sm_120).
 Candidate 1a4c7f07 (QSA int8 2-block prompt attention) vs baseline 6fea4593.
 Per mode: baseline A/A (ref-a, ref-b) then candidate. Sequence on one reused solo slot includes
 two calibrated 32768-token prompts that take the long int8 QSA prompt-attention path.
@@ -8,7 +8,7 @@ two calibrated 32768-token prompts that take the long int8 QSA prompt-attention 
 import fcntl, json, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item77-screen")
+ROOT = Path("<work>/qwen4-work/screen")
 FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
 LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"

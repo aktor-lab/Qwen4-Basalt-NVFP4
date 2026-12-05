@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120`, 96 MB L2): Item #252 — Per-Flag Cold ABBA of CallitaCrushes MIT Decode+Concurrency Flags (`f8139c09` vs RC1 `4e74c440`)
+# RTX 5090 32 GB (`sm_120`, 96 MB L2): Internal run — Per-Flag Cold ABBA of CallitaCrushes MIT Decode+Concurrency Flags (`f8139c09` vs RC1 `4e74c440`)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -12,7 +12,7 @@ Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/Cal
 | Flag | Arm tested | Verdict | Basis |
 |---|---|---|---|
 | `q80p_center_seed=1` | arm1 | **KEEP** | DF2 c=1 +6.65% (2/2 B > max A, server ms/win -2.6%, E2E +2.67%); Plain c=1 0.00%. A-spread 5.87% (DF2 draft acceptance drifts run to run) so the magnitude is uncertain, but the direction matches PRO 4500 (+4.15%) and PRO 6000 (+3.30%). No ≥2% regression anywhere. |
-| `batch_vhead_screen=1` | arm2b (paired with `q80p_center_seed=1`) | **KEEP (as pair only)** | DF2 c=4 +1.93% (2/2 > max A), c=8 +2.33% (2/2 > max A, A-spread 0.51%), c=16 +0.05%, c=32 +0.23%; DF2 c=1 **-1.59%** (2/2 < min A, below the 2% reject bar); Plain c=8 -0.18%. Never enable without the seed flag (Item #219). |
+| `batch_vhead_screen=1` | arm2b (paired with `q80p_center_seed=1`) | **KEEP (as pair only)** | DF2 c=4 +1.93% (2/2 > max A), c=8 +2.33% (2/2 > max A, A-spread 0.51%), c=16 +0.05%, c=32 +0.23%; DF2 c=1 **-1.59%** (2/2 < min A, below the 2% reject bar); Plain c=8 -0.18%. Never enable without the seed flag (internal run). |
 | `fp4_head_evict=1` | arm3 | **REJECT** | DF2 c=1 **-2.05%** (2/2 < min A, A-spread 0.55%) ≥ 2% regression; DF2 c=4 +0.42%. Same direction as PRO 6000 (REJECT); 96 MB L2 does not make it pay. |
 | `df2_reorder_sel=1` | arm4 (with `df2_graph_upload=1`) | **INCONCLUSIVE** | DF2 c=1 +1.17% with B legs split (B1 -0.6%, B2 +3.0% vs mean A; 1/2 above max A, 1/2 below min A). Neutral on PRO 6000 as well. |
 | `df2_graph_upload=1` | arm4 (with `df2_reorder_sel=1`) | **INCONCLUSIVE** | Same panel as above; the two flags were not isolated from each other. |
@@ -23,7 +23,7 @@ Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/Cal
 
 ## Setup
 
-- **Candidate:** `Maxrio9/basalt-lab` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d`, CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f`. **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. Both re-verified with `sha256sum -c binaries.sha256` on host before the resume. Zero builds, zero kernel edits.
+- **Candidate:** `private lab engine` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d`, CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f`. **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. Both re-verified with `sha256sum -c binaries.sha256` on host before the resume. Zero builds, zero kernel edits.
 - **Host:** RTX 5090 box (`forge`), RTX 5090 32 GB, driver 610.43.02 / CUDA UMD 13.3. Power limit read as **450 W** (default 600 W) in `host_env.txt` at the start of the run; it was not changed by this job. Active-leg medians ~425-450 W, SM 2,685-2,872 MHz, max 68 °C. Identical for A and B legs in each bracket.
 - **Serving:** `serve.server` front-end over the raw binary, `--max-context 8704 --max-running 32 --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --expert-profile qwen4exp-40x256.prof --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 --prefill-cpu-share 0`. Control exp (both sides): `a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8`; B adds the arm delta. DF2 = `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`, Plain = `--spec 0`. Exact commands per leg in `abba/<panel>/<leg>/command.txt` and `bench-command.txt`.
 - **Bench:** `harness/speed_receipt.py --profile iterate`, 8K context (8,236-8,249 prompt tokens, calibrated, ≤1% drift), 200 greedy tokens, code + structured workloads × 2 reps, fresh server per leg, order A1→B1→B2→A2. Decode and concurrency only; prefill not reported.

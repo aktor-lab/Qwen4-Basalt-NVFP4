@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #70 Step 2: Exact greedy token-ID parity on RTX PRO 6000 Blackwell (RTX PRO 6000 box).
+"""Internal run Step 2: Exact greedy token-ID parity on RTX PRO 6000 Blackwell (RTX PRO 6000 box).
 Compares candidate 6fea459319 vs baseline 6bd4e41480 on official #1263 pack with:
   - --deterministic-parity --kv int8 --prompt-cache 0
   - --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0
@@ -11,7 +11,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import json, os, pathlib, subprocess as sp, sys, time
 
-OUT = pathlib.Path("/scratch/work/item70-wave8-champion-pro6000/parity")
+OUT = pathlib.Path("/scratch/work/wave8-champion-pro6000/parity")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_BASE = "/scratch/work/optbot52/reference-portable/basalt"
@@ -19,7 +19,7 @@ BIN_CAND = "/scratch/cas/13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e9
 
 MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt"
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
-PROFILE = "/scratch/work/item65-wave8-pro6000/src/data/profiles/qwen4exp-40x256.prof"
+PROFILE = "/scratch/work/wave8-pro6000/src/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = pathlib.Path("/scratch/work/lane1-pro6000/fixtures")
 
 EXP_FIXED = "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0"

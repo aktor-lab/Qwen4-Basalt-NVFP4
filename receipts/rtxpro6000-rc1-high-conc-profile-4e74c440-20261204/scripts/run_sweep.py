@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #102: RTX PRO 6000 Blackwell (96 GB, sm_120) high-concurrency sweep c=1..64.
+"""Internal run: RTX PRO 6000 Blackwell (96 GB, sm_120) high-concurrency sweep c=1..64.
 RC1 4e74c440 (CAS 72cc3331...) + Official #1263 pack + RadixArk NVFP4 DFlash2 drafter.
 Full residency (10240/10240 experts), --kv int8, --prompt-cache 0, --answer-room 0,
 --exp a3b_down_stream_min=65,df2_max_t=8.
@@ -9,7 +9,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 import contextlib, json, os, pathlib, re, signal, statistics, subprocess as sp, time, urllib.request as http
 from datetime import datetime, timezone
 
-OUT = pathlib.Path("/scratch/work/item102-pro6000-high-conc-profile/sweep")
+OUT = pathlib.Path("/scratch/work/pro6000-high-conc-profile/sweep")
 OUT.mkdir(parents=True, exist_ok=True)
 
 BIN_RC1 = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
@@ -18,7 +18,7 @@ MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = "/scratch/work/optbot84/src/data/profiles/qwen4exp-40x256.prof"
 VENV_PY = "/scratch/ocr-6000-venv/bin/python"
-SPEED_RECEIPT = "/scratch/work/item94-rc1-pro6000/speed_receipt_rc1.py"
+SPEED_RECEIPT = "/scratch/work/rc1-pro6000/speed_receipt_rc1.py"
 
 EXP_FIXED = "a3b_down_stream_min=65,df2_max_t=8"
 PORT = 18502
@@ -216,7 +216,7 @@ def run_arm(arm_name, spec_mode, concs):
                         "--max-tokens", "256",
                         "--temperature", "0",
                         "--calibrate-prompts",
-                        "--nonce-seed", "item102-pro6000-v1",
+                        "--nonce-seed", "pro6000-v1",
                         "--out", str(out_json),
                     ]
                     sp.run(cmd, check=True, env=ENV)

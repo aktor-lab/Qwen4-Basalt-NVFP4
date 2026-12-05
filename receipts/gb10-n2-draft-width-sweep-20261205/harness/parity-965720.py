@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Item #286 (DGX Spark #2 GB10, sm_121a): exact greedy token-ID parity of every draft-width arm vs --spec 0 on
+"""Internal run (DGX Spark #2 GB10, sm_121a): exact greedy token-ID parity of every draft-width arm vs --spec 0 on
 Unified RC2 6278d542 (one binary, CAS f9ed871f). Modes: spec0 (reference), DF2 --spec 8/4/3/2, MTP (--drafter mtp --spec 8).
 Per mode one engine session: c=1 solo conv/struct/prose/conv/struct @256 tok (repeat check) + one overlapping
 BGEN c=4 round (4 slots x 128 tok). T=0, seed=42, EOS disabled. (--answer-room is a serve.server flag, not an engine flag.) Every engine runs under memguard.sh 2.5 GiB / 4 s / 1.0 GiB.
-Driver reuses run_engine_suite() from the Item #259 parity harness (parity_lib.py, unchanged).
+Driver reuses run_engine_suite() from the internal run parity harness (parity_lib.py, unchanged).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
@@ -15,10 +15,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import item259_parity_lib as P  # noqa: E402
+import parity_lib as P  # noqa: E402
 
 HOME = Path.home()
-SRC = HOME / "qwen4-work/wt-item251-6278d542"
+SRC = HOME / "qwen4-work/wt-6278d542"
 EXP = "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8"
 P.COMMON_NO_EXP = [
     "--model", P.MODEL, "--max-context", "8848", "--kv", "int8", "--ple-io", "mapped", "--prompt-cache", "0",
@@ -110,7 +110,7 @@ def main() -> int:
         print(f"{mode} vs spec0: exact={ok} {checks[mode]['matched_tokens']}/{len(flat)} "
               f"c1={checks[mode]['c1']['exact']} c4={checks[mode]['c4']['exact']} "
               f"overlap={checks[mode]['c4']['overlap']}", flush=True)
-    summary = {"schema": "item286-draft-width-parity/1", "reference": "spec0", "overall_pass": overall,
+    summary = {"schema": "draft-width-parity/1", "reference": "spec0", "overall_pass": overall,
                "tokens_per_mode": N_EXPECT, "exp": EXP, "modes": MODES, "checks": checks, "errors": errors,
                "spec0_repeat_ok": repeat_ok(res["spec0"]), "spec0_c4_overlap": res["spec0"]["rounds"]["c4"]["overlap"]}
     (root / "parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

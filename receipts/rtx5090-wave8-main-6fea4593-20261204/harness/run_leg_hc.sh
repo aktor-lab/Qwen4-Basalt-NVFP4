@@ -10,8 +10,8 @@ concurrency=${6:-1,4,8}
 reps=${7:-3}
 max_ctx=${8:-16384}
 
-H=<work>/qwen4-work/item64-screen
-SRC=<work>/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/screen
+SRC=<work>/qwen4-work/screen/src-rebase1263
 EXP="a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
 out="$H/speed/$arm"
 mkdir -p "$out" "$out/cache"
@@ -86,7 +86,7 @@ curl -s http://127.0.0.1:24982/v1/chat/completions -H "Content-Type: application
   > "$out/sanity.json" || true
 
 if [[ "$harness" == "sr" ]]; then
-  python3 <work>/qwen4-work/item59-screen/speed_receipt.py \
+  python3 <work>/qwen4-work/screen/speed_receipt.py \
     --base-url http://127.0.0.1:24982/v1 \
     --model RadixArk--Qwen4-35B-A3B-NVFP4 \
     --engine "$engine_tag" \

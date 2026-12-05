@@ -1,5 +1,5 @@
 #!/bin/bash
-# Item #62 RTX 5060 Ti box (RTX 5060 Ti 16 GB) sandboxed GPU-0-only runner.
+# Internal run RTX 5060 Ti box (RTX 5060 Ti 16 GB) sandboxed GPU-0-only runner.
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
 cd <work>/runs/basalt-16gb-wave8-champion-6fea4593
@@ -12,7 +12,7 @@ start=$(avail)
 test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 nvidia-smi -i 1 --query-compute-apps=pid,used_memory --format=csv > "logs/$tag.vault.before"
-name="brain0-item62-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

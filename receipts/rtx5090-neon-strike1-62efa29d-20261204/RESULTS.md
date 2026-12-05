@@ -1,11 +1,11 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion, Async PLE Staging, `k_mid T<=8` & Fused DF2 Commit+Draft Graph (`62efa29d` vs RC1 `4e74c440`) — Item #175
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion, Async PLE Staging, `k_mid T<=8` & Fused DF2 Commit+Draft Graph (`62efa29d` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
 
 - **Verdict:** **PASS / KEEP (Flagship RTX 5090 170-SM Tier-3 Cold ABBA — 100% bit-exact parity `18,048 / 18,048`, strictly positive across every single cell `c=1..64`, crosses `>= +5%` breakthrough on `c=8` plain `+5.54%` / `+5.42%` vs `max(A1, A2)`, strong clean wins on `c=1` plain `+3.91%` and `c=1` DFlash2 `+3.30%` window rate / `+3.10%` engine decode / `+2.67%` HTTP decode under the 450 W power limit).** Queue card remains `queued` so RTX PRO 6000 (188 SMs, 600 W) also completes flagship Tier-3 cold ABBA.
-- **Candidate:** `Maxrio9/basalt-lab` branch `neon/sm120-c1-decode-fusion`, commit `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) CAS binary SHA-256 `41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c`.
+- **Candidate:** `private lab engine` branch `neon/sm120-c1-decode-fusion`, commit `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) CAS binary SHA-256 `41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) CAS binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Same-toolchain verification (`binaries.sha256`):** Both binaries were staged from the identical Ubuntu 24.04 / glibc 2.39 / CUDA 13.0.88 CAS toolchain, verified natively on Debian glibc 2.41 (`ldd` clean, `--version` = `v0.6.2`, zero loader shim, zero compiler confound).
 - **All 4 Pillars Active on RTX 5090 (`170 SMs >= 160 SM`):**

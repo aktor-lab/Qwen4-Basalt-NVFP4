@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`): Enntity GPTQ NVFP4 → `.basalt` quality + speed vs the current Basalt pack — Item #221 (Optbot #203)
+# RTX 5090 32 GB (`sm_120a`): Enntity GPTQ NVFP4 → `.basalt` quality + speed vs the current Basalt pack — internal run (Optbot #203)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -7,7 +7,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - **Verdict: REJECT as a replacement for the current pack on `sm_120` (RTX 5090).** The Enntity GPTQ NVFP4 experts convert losslessly and decode at the same per-step speed. However, they do **not** measurably improve quality on our paired gate, and they **lose 8–22% DFlash2 throughput** because the RadixArk-trained DFlash2 drafter accepts fewer tokens on them (mean `dl` 2.98 → 2.35, accept 59% → 47%).
 - **The target "beat 0.0196 KLD vs BF16" was not measured directly.** No BF16 Qwen4-35B-A3B checkpoint or BF16 reference file exists on RTX 5090 box, so the BF16-reference quality suite could not run. What ran instead is a **paired** gate against the current pack, described in §2. A definitive BF16-reference KLD needs a reference build on a host with ≥96 GB (for example `RTX PRO 6000 box`).
 - **Baseline identity:** the current RTX 5090 box pack `~/models/Qwen4-35B-A3B-NVFP4.basalt` (sha256 `e8aa71d2…`) was converted from **RadixArk/Qwen4-35B-A3B-NVFP4** (calibrated experts, Q6_K dense). It is therefore the pack behind the published **0.0196 ± 0.0022** KLD row, not the jesdga RTN pack (0.0230).
-- **Zero builds and zero CUDA edits.** The engine is RC1 `4e74c440` CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. The converter and serve layer come from `Maxrio9/basalt-lab` `feat/qwen4-convert-enntity-gptq-nvfp4` @ `8ebdcf00d5b65cd3d94cbce68d035988e439d404`, which is 4e74c440 plus Python converter changes only. All GPU work ran through `tools/gpu_run.py` under lease epoch 43. Prefill was not benchmarked (owner policy). Clocks were stock, power limit 450 W.
+- **Zero builds and zero CUDA edits.** The engine is RC1 `4e74c440` CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. The converter and serve layer come from `private lab engine` `feat/qwen4-convert-enntity-gptq-nvfp4` @ `8ebdcf00d5b65cd3d94cbce68d035988e439d404`, which is 4e74c440 plus Python converter changes only. All GPU work ran through `tools/gpu_run.py` under lease epoch 43. Prefill was not benchmarked (owner policy). Clocks were stock, power limit 450 W.
 
 ## 1. Conversion (CPU, RTX 5090 box)
 

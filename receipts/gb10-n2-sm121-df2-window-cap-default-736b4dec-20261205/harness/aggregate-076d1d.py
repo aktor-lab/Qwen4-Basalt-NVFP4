@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate Item #254 A1->B1->A2 receipts (short DecodeBench-matched + 8K iterate, c=1,2,4,8)."""
+"""Aggregate internal run A1->B1->A2 receipts (short DecodeBench-matched + 8K iterate, c=1,2,4,8)."""
 from __future__ import annotations
 
 import json

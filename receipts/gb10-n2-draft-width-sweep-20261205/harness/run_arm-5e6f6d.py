@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item #286 draft-width arm runner on DGX Spark #2 (GB10 121 GiB, sm_121a), Unified RC2 6278d542 (CAS f9ed871f), zero code.
+"""Internal run draft-width arm runner on DGX Spark #2 (GB10 121 GiB, sm_121a), Unified RC2 6278d542 (CAS f9ed871f), zero code.
 
-One fresh cold basalt serve.server per arm (wt-item251-6278d542 serve tree) under memguard.sh 2.5 GiB / 4 s / 1.0 GiB,
+One fresh cold basalt serve.server per arm (wt-6278d542 serve tree) under memguard.sh 2.5 GiB / 4 s / 1.0 GiB,
 GB10 release contract: --max-running 8, --kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic,
 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8. Per workload (prose, code, conv) and concurrency (1, 4)
 one bench/speed_receipt.py --profile iterate call (qwen4@30a188b; 8K calibrated, 2 reps, 200 tok, cal-cache;
@@ -26,10 +26,10 @@ from pathlib import Path
 
 HOME = Path.home()
 HERE = Path(__file__).resolve().parent
-PYTHON = str(HOME / "qwen4-work/item19/venv/bin/python")
+PYTHON = str(HOME / "qwen4-work/run/venv/bin/python")
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item251-6278d542"
+SRC = HOME / "qwen4-work/wt-6278d542"
 SPEED_RECEIPT = str(HERE / "speed_receipt.py")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 EXP = "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8"
@@ -115,7 +115,7 @@ def main() -> int:
     ap.add_argument("--mode", choices=sorted(MODES), required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=18286)
-    ap.add_argument("--nonce-seed", default="item286-draft-width-sm121")
+    ap.add_argument("--nonce-seed", default="draft-width-sm121")
     ap.add_argument("--workloads", default="prose,code,conv")
     ap.add_argument("--concurrency", default="1,4")
     a = ap.parse_args()

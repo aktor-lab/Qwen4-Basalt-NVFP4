@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #254 (DGX Spark #2, sm_121a): Exact greedy token-ID parity for sm_121 DF2 window-cap default flip.
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy token-ID parity for sm_121 DF2 window-cap default flip.
 
 Verifies:
   1. spec_0 (--spec 0): cand default == parent 6278d542 across c=1,2,4,8 (100% bit-exact)
@@ -26,7 +26,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item254-736b4dec"
+SRC = HOME / "qwen4-work/wt-736b4dec"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 

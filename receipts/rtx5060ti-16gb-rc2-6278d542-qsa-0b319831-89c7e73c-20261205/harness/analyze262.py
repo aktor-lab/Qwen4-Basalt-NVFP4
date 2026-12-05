@@ -1,7 +1,7 @@
-"""Analyze Item #262 ABBA bracket on RTX 5060 Ti box and emit JSON + Markdown ABBA table."""
+"""Analyze internal run ABBA bracket on RTX 5060 Ti box and emit JSON + Markdown ABBA table."""
 import csv, json, pathlib, statistics, sys
 
-ROOT = pathlib.Path('<work>/qwen4-bench/item262')
+ROOT = pathlib.Path('<work>/qwen4-bench/run')
 LOGS = ROOT / 'logs'
 SLOTS = [128, 256]
 CONC = [1, 4, 8]
@@ -55,7 +55,7 @@ def pct(b, a):
 def main():
     cells = {}
     md_lines = [
-        "# Item #262 ABBA Table — RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`)",
+        "# Internal run ABBA Table — RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`)",
         "",
         "- **Arm A (Baseline)**: Unified RC2 `6278d54247f6` (CAS `58785f8d`, CUDA 13.4.92 + `g++-15`)",
         "- **Arm B (Candidate)**: `neon/rc2-6278d542-qsa-0b319831` `89c7e73cfc27` (CAS `7f2b1242`, CUDA 13.4.92 + `g++-15`)",

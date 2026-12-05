@@ -1,4 +1,4 @@
-"""Item #36 batched-verify crash check (candidate only, 8K cold code, 400 tok): the three arms that crashed 40b560297b in Item #12.
+"""Internal run batched-verify crash check (candidate only, 8K cold code, 400 tok): the three arms that crashed 40b560297b in internal run.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json, sys

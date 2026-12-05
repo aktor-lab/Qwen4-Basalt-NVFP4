@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Item #245 (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity for 87f04e88 vs parent 20031013
-(toolchain-matched rebuild = REF) plus cross-check vs CAS parent 0b47770d. Adapted from Item #229 harness.
+"""Internal run (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity for 87f04e88 vs parent 20031013
+(toolchain-matched rebuild = REF) plus cross-check vs CAS parent 0b47770d. Adapted from internal run harness.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 QB = Path("./qwen4-basalt/qwen4-basalt")
 MODEL = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(QB / "dflash2")
-SRC = QB / "src-item214"
+SRC = QB / "src"
 PROFILE = str(QB / "qwen4exp-40x256.prof")
 
 EXP_STR = "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40"
@@ -434,7 +434,7 @@ def main() -> int:
         ):
             xparent[name] = {"exact": a_ids == b_ids, "tokens": len(a_ids), "diff": first_diff(a_ids, b_ids)}
     summary = {
-        "schema": "item245-parity/1",
+        "schema": "parity/1",
         "xparent_informational": xparent,
         "overall_pass": overall_pass,
         "total_tokens_checked": len(cand_s0_ids) + len(cand_s8_ids),

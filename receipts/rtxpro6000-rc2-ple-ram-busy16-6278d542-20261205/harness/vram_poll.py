@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #260 NVML-free VRAM poller: cuMemGetInfo every 250 ms on CUDA device 0 (CUDA_VISIBLE_DEVICES=0, PCI order).
+"""Internal run NVML-free VRAM poller: cuMemGetInfo every 250 ms on CUDA device 0 (CUDA_VISIBLE_DEVICES=0, PCI order).
 Writes mono_ns,used_mib,free_mib,total_mib. Runs until SIGTERM. The first row is taken before the engine boots."""
 import ctypes, signal, sys, time
 out = open(sys.argv[1], "w", buffering=1)

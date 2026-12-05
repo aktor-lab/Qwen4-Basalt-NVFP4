@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #277 ABBA summarizer (A = RC2 6278d542, B = cea5baa9; A = mean(A1,A2), B = mean(B1,B2)).
+"""Internal run ABBA summarizer (A = RC2 6278d542, B = cea5baa9; A = mean(A1,A2), B = mean(B1,B2)).
 
 Metrics: per-stream decode (median_stream_tok_s), E2E aggregate (median_agg_tok_s), server ms/win; never the bimodal
 median_agg_decode_tok_s. Cells: 8K --profile qualify c=1,4,8 and DecodeBench-matched short c=4, for modes df2 and plain.

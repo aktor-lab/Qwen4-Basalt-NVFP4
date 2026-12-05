@@ -1,4 +1,4 @@
-"""Summarize matched process-cold and warm Item #78 measurements."""
+"""Summarize matched process-cold and warm internal run measurements."""
 import argparse
 import csv
 import json

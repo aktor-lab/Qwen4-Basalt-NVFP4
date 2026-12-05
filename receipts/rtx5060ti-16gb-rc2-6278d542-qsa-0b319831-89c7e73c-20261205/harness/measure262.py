@@ -1,6 +1,6 @@
-"""Item #262 S128/S256 (SLOTS env) production-scheduling benchmark on RTX 5060 Ti box (16 GB, GPU 0 only).
+"""Internal run S128/S256 (SLOTS env) production-scheduling benchmark on RTX 5060 Ti box (16 GB, GPU 0 only).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
-Item #106 wire protocol, short calibrated context (CTX env, default 2048; skip prefill tuning) + NEW tokens (default 128).
+Internal run wire protocol, short calibrated context (CTX env, default 2048; skip prefill tuning) + NEW tokens (default 128).
 argv: TAG ARM(base|cand) MODE(mtp|df2) STREAMS PLAN(H|D)
 """
 import hashlib

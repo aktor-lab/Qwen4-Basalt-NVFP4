@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item #253: sm_121a build of basalt-lab d3ddafb4 (parent RC2 6278d542) on DGX Spark #6 (nvcc 13.0.88, g++ 13.3.0,
+# Internal run: sm_121a build of private lab engine d3ddafb4 (parent RC2 6278d542) on DGX Spark #6 (nvcc 13.0.88, g++ 13.3.0,
 # cmake 3.28.3, Makefiles, no ccache: same toolchain as parent A CAS 717907b3 built on DGX Spark #4).
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -uo pipefail
-I=$HOME/qwen4-work/item253
+I=$HOME/qwen4-work/run
 export PATH=/usr/local/cuda/bin:$I/venv/bin:$PATH CUDACXX=/usr/local/cuda/bin/nvcc
 S=$I/src; B=$I/build-d3ddafb4-sm121
 mkdir -p $B $HOME/qwen4-cas

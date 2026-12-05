@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #225 exact greedy parity + live slot-0 repro for fast_gate.py --tier 1 --quality-mode exact --parity-first.
+"""Internal run exact greedy parity + live slot-0 repro for fast_gate.py --tier 1 --quality-mode exact --parity-first.
 
 Usage: parity_exact225.py <spec0|spec8>
 
@@ -26,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-I = Path.home() / "item225"
+I = Path.home() / "run"
 BASE_BIN = str(I / "bin/base/basalt")
 CAND_BIN = str(I / "bin/cand/basalt")
 MODEL = str(Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")

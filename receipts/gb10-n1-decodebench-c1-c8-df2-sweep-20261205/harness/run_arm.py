@@ -1,4 +1,4 @@
-"""Item #228 one arm on DGX Spark #1 GB10 (CAS 8925618a = RC 817913cb): fresh basalt serve.server, then named speed_receipt.py sweeps
+"""Internal run one arm on DGX Spark #1 GB10 (CAS 8925618a = RC 817913cb): fresh basalt serve.server, then named speed_receipt.py sweeps
 on the same server. Sweeps:
   db    DecodeBench-matched: short prompts (no padding, ~60 tok), code+prose, c=1,2,4,8, 3 reps, 400 tok, T=0
   db248 screen: short prompts, code+prose, c=2,4,8, 2 reps, 400 tok, T=0
@@ -73,7 +73,7 @@ def main():
     rc = 97
     common = [PYTHON, SPEED_RECEIPT, "--base-url", f"http://127.0.0.1:{a.port}/v1", "--model", "qwen4",
               "--engine", a.engine_label, "--quant", "nvfp4", "--card", "DGX Spark #1", "--drafter", a.drafter_label,
-              "--temperature", "0.0", "--nonce-seed", "item228"]
+              "--temperature", "0.0", "--nonce-seed", "run"]
     try:
         wait_ready(a.port, proc)
         rc = 0

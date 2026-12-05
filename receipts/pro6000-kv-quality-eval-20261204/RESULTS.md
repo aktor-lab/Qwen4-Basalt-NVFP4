@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`): KV cache quality and speed, `--kv fp16` vs `int8` vs `k8v5` vs `k8v4` (Item #35, queue `007-kv-int8-vs-fp16-quality-eval`), 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`): KV cache quality and speed, `--kv fp16` vs `int8` vs `k8v5` vs `k8v4` (internal run, queue `007-kv-int8-vs-fp16-quality-eval`), 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -29,7 +29,7 @@ Short (19 to 98 token) vs 8K prompts:
 | `k8v5` | 0.0099 / 0.0514 / 97.59% | 0.0214 / 0.1061 / 96.48% |
 | `k8v4` | 0.0130 / 0.0687 / 97.27% | 0.0222 / 0.1103 / 96.88% |
 
-Greedy prefix per prompt (`code`, `prose`, `structured`, `code_8k`, `prose_8k`, `structured_8k`): int8 66/6/512/17/0/0, k8v5 65/0/512/0/0/25, k8v4 4/6/512/17/0/25. Structured JSON stays identical for all 512 tokens in every mode. Prose diverges at token 0 to 6, the same as the Item #13 parity note.
+Greedy prefix per prompt (`code`, `prose`, `structured`, `code_8k`, `prose_8k`, `structured_8k`): int8 66/6/512/17/0/0, k8v5 65/0/512/0/0/25, k8v4 4/6/512/17/0/25. Structured JSON stays identical for all 512 tokens in every mode. Prose diverges at token 0 to 6, the same as the internal run parity note.
 
 Method (`scripts/kl_eval.py`):
 - Raw `basalt --serve` engine at spec 0, solo, `--max-context 9216`, EOS disabled.
@@ -92,11 +92,11 @@ The peak VRAM ranges mix runs with different slot counts (1 vs 8), and the elast
 
 - Hardware: `RTX PRO 6000 box`, NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`, stock clocks.
 - An unrelated CPU-only build (`basalt-1263-16gb-fix`, ninja `-j16`) was running on the host during part of this run. GPU 0 was dedicated to this run the whole time.
-- Binary: `40b560297b5a9730c86497d266a8801aacdb2d17`, the native `RTX PRO 6000 box` build at `/scratch/work/basalt-1263-rebase/build/bin/basalt` (repo HEAD verified), sha256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`. It is the same binary as the Item #13 Tier-3 KEEP. The sha256 `71268e7c…` named in the queue item is the hub deb13 build used on `RTX 5090 box` (RTX 5090), and it is not present on `RTX PRO 6000 box`. No compile was needed for this run.
+- Binary: `40b560297b5a9730c86497d266a8801aacdb2d17`, the native `RTX PRO 6000 box` build at `/scratch/work/basalt-1263-rebase/build/bin/basalt` (repo HEAD verified), sha256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`. It is the same binary as the internal run Tier-3 KEEP. The sha256 `71268e7c…` named in the queue item is the hub deb13 build used on `RTX 5090 box` (RTX 5090), and it is not present on `RTX PRO 6000 box`. No compile was needed for this run.
 - Model: `/scratch/models/Qwen4-35B-A3B-NVFP4.basalt`. DFlash2 drafter: `/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2`. Expert profile: `qwen4exp-40x256.prof`.
 - Files:
   - `kl/kl_summary.json` (sha256 `ebef5954…`) and the per-mode `kl/<mode>/{cmd.json,greedy.json,*.kl.npy,*.top1.npy,engine.log,wire.log}`
   - `serve_summary.json` (sha256 `b1efa90b…`) and `serve/*.{cmd.json,receipt.json,server.log,harness.log,gpu.csv}`
   - `kv_eval_summary.json`, with the bracketed means and the needle prefill/decode figures
   - `scripts/` (`kl_eval.py`, `run_kv_eval.py`, `post.py`, `speed_receipt.py`)
-- The full-vocabulary fp16 reference rows (2.9 GB of `.lp.npy`) are kept only on `rtxpro6000:/scratch/work/item35-kv-quality/kl/fp16/`.
+- The full-vocabulary fp16 reference rows (2.9 GB of `.lp.npy`) are kept only on `rtxpro6000:/scratch/work/kv-quality/kl/fp16/`.

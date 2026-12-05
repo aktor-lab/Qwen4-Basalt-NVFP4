@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Item 19 Arm C: one warm server + calibrated 8K speed receipt, server process group under memguard."""
+"""Internal run Arm C: one warm server + calibrated 8K speed receipt, server process group under memguard."""
 import argparse, json, os, pathlib, signal, subprocess, sys, time, urllib.request
-H = pathlib.Path.home(); W = H / "qwen4-work"; I = W / "item19"
+H = pathlib.Path.home(); W = H / "qwen4-work"; I = W / "run"
 PYTHON = str(I / "venv/bin/python")
 MODEL = str(W / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(H / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")

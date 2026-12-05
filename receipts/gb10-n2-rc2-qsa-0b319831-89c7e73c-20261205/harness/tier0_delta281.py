@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #281 Tier-0: per-kernel ptxas delta (spill stores/loads, stack, smem, regs) candidate vs parent on sm_121a,
+"""Internal run Tier-0: per-kernel ptxas delta (spill stores/loads, stack, smem, regs) candidate vs parent on sm_121a,
 via compile_stage.py check-ptxas JSON; anonymous-namespace hashes normalized. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai)."""
 import json, re, subprocess, sys
 from pathlib import Path

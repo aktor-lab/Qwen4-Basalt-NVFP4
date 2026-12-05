@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #98 sweep aggregation: client receipts + engine per-256-window telemetry (steady blocks with slots>=0.9c) + board VRAM."""
+Internal run sweep aggregation: client receipts + engine per-256-window telemetry (steady blocks with slots>=0.9c) + board VRAM."""
 import json, re, statistics as st, sys
 from datetime import datetime, timedelta
 from pathlib import Path
-H = Path("<work>/qwen4-work/item98-profile/speed")
+H = Path("<work>/qwen4-work/profile/speed")
 TZ = timedelta(hours=1)  # RTX 5090 box local CET
 W1 = re.compile(r"^(\d\d-\d\d \d\d:\d\d:\d\d) basalt batch: (\d+) windows, ([\d.]+) rows each: window ([\d.]+) ms \(commit ([\d.]+), draft ([\d.]+)\), between windows ([\d.]+) ms")
 W2 = re.compile(r"per window: ([\d.]+) slots, ([\d.]+) tokens kept, ([\d.]+) drafts offered, ([\d.]+) accepted")

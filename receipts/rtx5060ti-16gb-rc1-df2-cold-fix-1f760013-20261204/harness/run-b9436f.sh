@@ -1,12 +1,12 @@
 #!/bin/bash
-# Item #155 RC1 16GB DFlash2 device-tail cold fix (1f760013).
+# Internal run RC1 16GB DFlash2 device-tail cold fix (1f760013).
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/runs/item155-df2-cold-fix
+cd <work>/runs/df2-cold-fix
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/runs/item155-df2-cold-fix/cas
-cas106_dir=<work>/runs/item106-rc1-unified-4e74c440/cas
+cas_dir=<work>/runs/df2-cold-fix/cas
+cas106_dir=<work>/runs/rc1-unified-4e74c440/cas
 script=$1; tag=$2
 shift 2
 mkdir -p logs cache tmp
@@ -36,7 +36,7 @@ test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
 io_snap > "logs/$tag.io.before"
-name="brain0-item155-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

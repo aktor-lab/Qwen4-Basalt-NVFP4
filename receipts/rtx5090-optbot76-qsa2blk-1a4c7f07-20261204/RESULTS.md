@@ -9,14 +9,14 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA decode sanity (8K, `c=1,4,8`, DFlash2 `df2_max_t=40`)**: aggregate E2E is **+0.56% / +0.84% / +1.17%**. Acceptance (62.7% vs 62.7%) and `dl` (2.660 vs 2.664) are unchanged. Speed is neutral within noise.
 > - **Split-slot regression**: N/A on a single-GPU RTX 5090. No non-Vault layer-split configuration exists on this lane, and `--deterministic-parity` does not cover `--gpu-mode split`. That arm stays open for multi-GPU hosts.
 
-Queue item: Item #77 (`RTX 5090 box`, worker `rtx5090-5090-optbot76-qsa2blk`, `lease_epoch=26`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
+Queue item: Internal run (`RTX 5090 box`, worker `rtx5090-5090-optbot76-qsa2blk`, `lease_epoch=26`, card `queue/basalt-sm120/001-optbot76-qsa-int8-2blk-sm120.json`).
 
 ## Binaries and fixed setup
 
 | Role | Repo / branch / commit | Binary SHA-256 (verified on `RTX 5090 box`) |
 |---|---|---|
-| Candidate (`C`) | `Maxrio9/basalt-lab` `rebase/qwen4-main-9de6226b-wave8-qsa2blk` `1a4c7f073aabe5f684a9faf156c2b479f0999675` | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
-| Baseline (`B`) | `6fea45931921c69e71ea48935dcafc3044f28420` (Item #69 KEEP, cached on `RTX 5090 box`) | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
+| Candidate (`C`) | `private lab engine` `rebase/qwen4-main-9de6226b-wave8-qsa2blk` `1a4c7f073aabe5f684a9faf156c2b479f0999675` | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
+| Baseline (`B`) | `6fea45931921c69e71ea48935dcafc3044f28420` (internal run KEEP, cached on `RTX 5090 box`) | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 
 - **Binaries**: no rebuild. The candidate came from CAS `rtxpro6000:/scratch/cas/0c1c45f4…/basalt` over `RTX PRO 6000 box -> RTX PRO 4500 box -> RTX 5090 box`. Tier-0 from `tier0.json` shows QSA dynamic shared memory going from 76,304 B to 42,512 B, registers from 255 to 251, and no new spills or stack.
 - **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm, read from `board.csv`.
@@ -78,7 +78,7 @@ These legs used `speed_receipt.py --calibrate-prompts --contexts 8192 --concurre
 | All | Acceptance / `dl` (117 tg=400 requests per leg) | 62.77% / 2.659 | 62.80% / 2.664 | 62.58% / 2.664 | 62.68% / 2.662 | 62.73% / 2.660 | 62.69% / 2.664 | flat |
 | All | Peak VRAM (`board.csv`) / power limit | 23,212 MiB | 23,210 MiB | 23,208 MiB | 23,216 MiB | 450.0 W | 450.0 W | 0 |
 
-\* These are `speed_receipt.py` client-side `median_agg_decode_tok_s` artifacts, the same ones described in Item #69. When staggered TTFT shrinks `max(end)-max(ttft)`, individual runs spike: B2 structured reported 637.6 at `c=4` and 807.7 at `c=8`. Leaving out the spiking B2 leg, B1 vs mean C is +0.2% at `c=4` and +1.0% at `c=8`. The server-side live aggregate was about 1,150–1,290 tok/s at `c=8` on both arms. Aggregate E2E is the reliable throughput metric here, and it improves slightly at every concurrency.
+\* These are `speed_receipt.py` client-side `median_agg_decode_tok_s` artifacts, the same ones described in internal run. When staggered TTFT shrinks `max(end)-max(ttft)`, individual runs spike: B2 structured reported 637.6 at `c=4` and 807.7 at `c=8`. Leaving out the spiking B2 leg, B1 vs mean C is +0.2% at `c=4` and +1.0% at `c=8`. The server-side live aggregate was about 1,150–1,290 tok/s at `c=8` on both arms. Aggregate E2E is the reliable throughput metric here, and it improves slightly at every concurrency.
 
 ## 4. Split-slot regression
 

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Item #245 RTX PRO 4500 box (RTX PRO 4500, sm_120a): Tier-1/2 exact parity + cold A'->B->B->A' ABBA for 87f04e88 vs 20031013.
+# Internal run RTX PRO 4500 box (RTX PRO 4500, sm_120a): Tier-1/2 exact parity + cold A'->B->B->A' ABBA for 87f04e88 vs 20031013.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 QB=./qwen4-basalt/qwen4-basalt
-W=$QB/item245
+W=$QB/run
 CAS=$HOME/.cache/qwen4-cas
 CAND_BIN=$CAS/33f5f8bf50d6412b3fa4cb7667e1db90fc3dabd5c628f6f82b21a1754704332d/basalt
 XPARENT_BIN=$CAS/0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7/basalt
 PARENT_BIN=$CAS/$(cat $W/digest_parent.txt)/basalt
-SRC_CAND=$QB/src-item214
-SRC_PARENT=$QB/src-item245-parent
+SRC_CAND=$QB/src
+SRC_PARENT=$QB/src-parent
 PHASE=${1:-all}
 test -x "$CAND_BIN"; test -x "$PARENT_BIN"; test -x "$XPARENT_BIN"
 echo "PARENT_BIN=$PARENT_BIN CAND_BIN=$CAND_BIN XPARENT_BIN=$XPARENT_BIN"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #252 (card neon-callita-per-flag-kernel-abba-sm120) per-flag cold bracketed ABBA on RTX 5090 box
+Internal run (card neon-callita-per-flag-kernel-abba-sm120) per-flag cold bracketed ABBA on RTX 5090 box
 (RTX 5090 32 GB, 96 MB L2, sm_120a). Zero builds: pre-built CAS binaries only.
   A = 72cc3331 (untouched RC1 4e74c440) + CTRL_EXP (matched df2_c4_cap=8,df2_busy_slots=8)
   B = abb5f468 (f8139c09)               + CTRL_EXP + per-arm flag delta
@@ -21,10 +21,10 @@ import threading
 from pathlib import Path
 
 
-ROOT = Path("<work>/qwen4-work/item252-callita-perflag-f8139c09")
+ROOT = Path("<work>/qwen4-work/callita-perflag-f8139c09")
 WORK = ROOT.parent
 MODELS = Path.home() / "models"
-SERVE_SRC = WORK / "item4-screen/src-rebase1263"
+SERVE_SRC = WORK / "screen/src-rebase1263"
 SERVER_PYTHON = Path.home() / "runs/basalt5090/py/bin/python"
 MODEL = "RadixArk--Qwen4-35B-A3B-NVFP4"
 PORT = "24995"
@@ -198,7 +198,7 @@ def run_leg(panel, leg, arm_name, spec, concurrency, *, reps=2, max_tokens=200, 
                 "--max-tokens", str(max_tokens),
                 "--calibrate-prompts", "--cal-cache", str(CAL_CACHE),
                 "--prompt-token-tolerance-pct", "1",
-                "--nonce-seed", f"item252-{panel}-v1",
+                "--nonce-seed", f"run-{panel}-v1",
                 "--out", str(out / "receipt.json"),
             ]
             (out / "bench-command.txt").write_text(shlex.join(bench) + "\n")

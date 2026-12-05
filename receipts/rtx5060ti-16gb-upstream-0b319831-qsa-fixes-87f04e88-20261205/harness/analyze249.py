@@ -1,4 +1,4 @@
-"""Item #249 two-order analysis on RTX 5060 Ti box (16 GB): A = parent 20031013 (CAS 44a9f3cb, toolchain-matched), B = candidate 87f04e88
+"""Internal run two-order analysis on RTX 5060 Ti box (16 GB): A = parent 20031013 (CAS 44a9f3cb, toolchain-matched), B = candidate 87f04e88
 (CAS 33f5f8bf), R = 16 GB RC2 champion 6278d542 (CAS a47d58bb). Orders per (slots, c): o1 = A B R B A, o2 = R B A B R.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Usage: analyze249.py LOGDIR [SLOTS=128,256] [CONC=1,8] [ORDERS=o1,o2] > bench249-analysis.json

@@ -1,9 +1,9 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128/S256 low-cache): upstream `0b319831` QSA + session-cache fixes `87f04e88` vs toolchain-matched parent `20031013` and 16 GB RC2 champion `6278d542` (Item #249)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128/S256 low-cache): upstream `0b319831` QSA + session-cache fixes `87f04e88` vs toolchain-matched parent `20031013` and 16 GB RC2 champion `6278d542` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > [!IMPORTANT]
-> **Verdict for the RTX 5060 Ti 16 GB: KEEP against the parent (complete + promote). This is the third card to give an archive KEEP, after sm_121 (Item #229) and the PRO 4500 (Item #245). It is not a 16 GB champion.**
+> **Verdict for the RTX 5060 Ti 16 GB: KEEP against the parent (complete + promote). This is the third card to give an archive KEEP, after sm_121 (internal run) and the PRO 4500 (internal run). It is not a 16 GB champion.**
 >
 > - **Parity is exact.** Gate 1 is `fast_gate.py --tier 1 --parity-first --quality-mode exact`, run at both S128 and S256. It matched **10,496 / 10,496** candidate token IDs against the parent in the same config:
 >   - spec 0: 3,840.
@@ -12,34 +12,34 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Against the parent `20031013` (CAS `44a9f3cb`, same toolchain), the candidate is throughput-neutral.** No cell has a *separated* regression above 2% (every candidate launch below every parent launch). The c=8 warm agg decode is **+4.51%** at S128 and **−1.99%** at S256.
 > - **The weakest cell is S256 c=8 cold H0 decode at −3.33% on the mean.** This makes the 2%-bar `fast_gate --tier 2` S256 H0 variant FAIL, so it is flagged here. It is not order-consistent: o1 gives +0.23% and o2 gives −6.99%, and the median is −2.03%. The arms overlap, and both arms are in the pre-`1f760013` ZFS stall regime, with 4–10 stalls of ≥500 ms and 90–110 GiB of NVMe reads per c=8 launch.
 >   - The other three Tier-2 variants PASS: S128 warm, S128 H0 and S256 warm.
-> - **Against the 16 GB RC2 champion `6278d542` (Item #224 KEEP), the candidate is clearly slower:**
+> - **Against the 16 GB RC2 champion `6278d542` (internal run KEEP), the candidate is clearly slower:**
 >   - c=8 decode is **−17.5% to −21.8%**, with clean separation in every c=8 cell at both slot counts.
 >   - c=1 warm decode is −21.6% to −32.7%.
 >   - The candidate line does not contain `1f760013`, the cold-mmap `MADV_WILLNEED` readahead fix. The champion's NVMe reads are 16–18 GiB per c=8 launch with 0 stalls, against 97–110 GiB for the candidate and parent.
 >   - **For 16 GB:** carry the `0b319831` QSA and session-cache fixes onto RC2 `6278d542` rather than shipping `87f04e88` itself.
 > - **Production IDs match across all three arms** at every slot count and every c. Candidate vs parent diverges in 0 / 4 and 0 / 32 streams, and candidate vs champion also in 0 / 4 and 0 / 32.
 
-Queue item: Item #249. The card is `queue/basalt-sm120/015-item214-upstream-0b319831-qsa-fixes-sm121-sm120-cross-brain0-16gb.json` (`tier_class: exact`, `RTX 5060 Ti box`, `lease_epoch=14`).
+Queue item: Internal run. The card is `queue/basalt-sm120/015-upstream-0b319831-qsa-fixes-sm121-sm120-cross-brain0-16gb.json` (`tier_class: exact`, `RTX 5060 Ti box`, `lease_epoch=14`).
 
 ## Binaries and setup
 
 | Role | Commit | CAS / binary SHA-256 (verified on RTX 5060 Ti box) |
 |---|---|---|
-| Candidate (B) | `87f04e88fb8f2d97805534b532bc513b105317c0` (`Maxrio9/basalt-lab` `opt/qwen4-upstream-0b319831-qsa-fixes`) | `33f5f8bf50d6412b3fa4cb7667e1db90fc3dabd5c628f6f82b21a1754704332d` |
-| Parent (A) | `20031013d03097fde405d85559640d06bfeb8912`, toolchain-matched rebuild (CUDA 13.4.92 + g++-15, Item #245) | `44a9f3cb7aa12b181c00238e05274247c93f5b2f3a9a7bca72373a9ebc9cc293` |
-| Champion (R) | `6278d54247f615a6103b7b917b87d6d173cfa13d` (Unified RC2, 16 GB champion, Item #224) | `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f` |
+| Candidate (B) | `87f04e88fb8f2d97805534b532bc513b105317c0` (`private lab engine` `opt/qwen4-upstream-0b319831-qsa-fixes`) | `33f5f8bf50d6412b3fa4cb7667e1db90fc3dabd5c628f6f82b21a1754704332d` |
+| Parent (A) | `20031013d03097fde405d85559640d06bfeb8912`, toolchain-matched rebuild (CUDA 13.4.92 + g++-15, internal run) | `44a9f3cb7aa12b181c00238e05274247c93f5b2f3a9a7bca72373a9ebc9cc293` |
+| Champion (R) | `6278d54247f615a6103b7b917b87d6d173cfa13d` (Unified RC2, 16 GB champion, internal run) | `a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f` |
 
 - **No builds and no kernel edits.**
   - A and B are the pre-built `sm_120a` CAS artifacts from `rtxpro4500:~/.cache/qwen4-cas/`. They were streamed to RTX 5060 Ti box through the jump host and their SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`). Their manifests are in `tier1_parity/cas-manifest-*.json`.
-  - R is the same `a47d58bb` binary used in Item #224.
-- **Toolchain check:** the CAS manifests predate the Item #245 `toolchain` block, so `fast_gate` and `gpu_run` report the check as `status: unknown` (not refused). The match is established by Item #245, which built `44a9f3cb` with the candidate's exact toolchain.
+  - R is the same `a47d58bb` binary used in internal run.
+- **Toolchain check:** the CAS manifests predate the internal run `toolchain` block, so `fast_gate` and `gpu_run` report the check as `status: unknown` (not refused). The match is established by internal run, which built `44a9f3cb` with the candidate's exact toolchain.
   - The champion `a47d58bb` was built in a different (RTX PRO 6000 box) toolchain. The candidate-vs-champion comparison is therefore the champion as shipped, not a kernel-level A/B.
-- **glibc:** all three CAS need `GLIBC_2.43`. Every arm ran on the same pre-built glibc 2.44 overlay from Item #196 (`tier1_parity/glibc244.sha256`), so the comparison is matched.
+- **glibc:** all three CAS need `GLIBC_2.43`. Every arm ran on the same pre-built glibc 2.44 overlay from internal run (`tier1_parity/glibc244.sha256`), so the comparison is matched.
 - **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only.
   - The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`. The container asserts that `/dev/nvidia1` is absent, and GPU 1 (Vault) was never touched or probed.
   - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g`.
-  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/item249/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free. The minimum seen was 16,455,385,088 B.
-- **Low-cache 16 GB recipe (all arms), as in Items #224 and #233:**
+  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`. The runner aborts if `/` drops below 16 GB free. The minimum seen was 16,455,385,088 B.
+- **Low-cache 16 GB recipe (all arms), as in internal runs:**
   ```
   --kv int8 --kv-resident 0 --expert-cache {128|256} --ple-io direct --mmap-experts
   --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8
@@ -52,9 +52,9 @@ Queue item: Item #249. The card is `queue/basalt-sm120/015-item214-upstream-0b31
 
   | Job | Duration |
   |---|---:|
-  | `item249-gate1` | 1,303 s |
-  | `item249-bench` | 3,947 s (40 launches, all `OK`) |
-  | `item249-gate2` | 42 s (cached parity plus perf adapter) |
+  | `gate1` | 1,303 s |
+  | `bench` | 3,947 s (40 launches, all `OK`) |
+  | `gate2` | 42 s (cached parity plus perf adapter) |
 
   No manual polling was used.
 
@@ -78,12 +78,12 @@ Harness: `harness/gate249.py`, adapted from `gate233.py`. It loops over slots 12
 
 - All 35 gating runs, parent and candidate, match the spec-0 oracle: **17,920 / 17,920**.
 - CPU misses, round groups, verify rows (2–16) and drafts are identical between arms. Minimum free VRAM is identical to within 4 MiB.
-- **Champion, informational (S128, c=4 device):** spec 0 is 512/512 and DFlash2 t=16 is 512/512 against the parent oracle. It has 719,408 misses and 321/489 drafts, the same as Item #224.
+- **Champion, informational (S128, c=4 device):** spec 0 is 512/512 and DFlash2 t=16 is 512/512 against the parent oracle. It has 719,408 misses and 321/489 drafts, the same as internal run.
 - `fast_gate` returned `PASS` (`gate1_pass.json`).
 
 ## 2. Gate 2: three-arm two-order bracket (`tier2_aba/`)
 
-Harness: `harness/bench249.py` drives `measure249.py`, which uses the Item #155/#224 wire protocol. Analysis is done by `analyze249.py`, and `perf249.py` is the `fast_gate` adapter.
+Harness: `harness/bench249.py` drives `measure249.py`, which uses the internal runs wire protocol. Analysis is done by `analyze249.py`, and `perf249.py` is the `fast_gate` adapter.
 
 - **Launches:** each launch is a fresh process. It serves a cold H0 request, then 3 warm-steady requests.
 - **Prompts:** 2,048-token calibrated prompts with zero prefix reuse, plus 128 greedy tokens, at `--max-context 8192` (the "8K" profile). Prefill was not profiled.
@@ -132,13 +132,13 @@ C/P and C/R give the mean delta. "sep" means every candidate launch is below eve
 
 ## 3. Interpretation
 
-- **Correctness:** `87f04e88` is token-identical to its toolchain-matched parent on the 16 GB low-cache recipe at S128 and S256. That covers spec 0, MTP and DFlash2 t=16, c=1 solo and c=4 BGEN, device and host tails, deterministic scheduling, and production scheduling at c=1 and c=8. It matches the sm_121 (Item #229) and PRO 4500 (Item #245) results.
+- **Correctness:** `87f04e88` is token-identical to its toolchain-matched parent on the 16 GB low-cache recipe at S128 and S256. That covers spec 0, MTP and DFlash2 t=16, c=1 solo and c=4 BGEN, device and host tails, deterministic scheduling, and production scheduling at c=1 and c=8. It matches the sm_121 (internal run) and PRO 4500 (internal run) results.
 - **Speed vs parent:** throughput-neutral within this host's stall-regime noise, with per-launch σ of about 5–10%.
-  - The QSA-indexer kernel changes from Item #245 Tier 0 are not on the 16 GB decode critical path. Decode here is dominated by mmap'd CPU-expert misses, and the CPU-miss counts are identical between arms (Gate 1).
-  - Item #233's −5.73% c=8 cold-H0 REJECT was against `54714cdb`, so it does not carry over to this A/B.
-- **Speed vs 16 GB champion:** the candidate line sits on `20031013` and lacks RC2's `1f760013` cold-mmap fix. It therefore trails RC2 by about 20% at c=8, for the same reason RC1 did in Item #224.
+  - The QSA-indexer kernel changes from internal run Tier 0 are not on the 16 GB decode critical path. Decode here is dominated by mmap'd CPU-expert misses, and the CPU-miss counts are identical between arms (Gate 1).
+  - internal run's −5.73% c=8 cold-H0 REJECT was against `54714cdb`, so it does not carry over to this A/B.
+- **Speed vs 16 GB champion:** the candidate line sits on `20031013` and lacks RC2's `1f760013` cold-mmap fix. It therefore trails RC2 by about 20% at c=8, for the same reason RC1 did in internal run.
 - **Recommendation:**
-  1. Settle Item #249 as complete and promote, by the settle rule: exact parity and no separated >2% regression vs the parent.
+  1. Settle internal run as complete and promote, by the settle rule: exact parity and no separated >2% regression vs the parent.
   2. For the 16 GB release, cherry-pick `0b319831` onto RC2 `6278d542` and re-gate on RTX 5060 Ti box. The stall-free base makes 1% resolvable there.
   3. Re-check the S256 c=8 cold-H0 cell on that base.
 
@@ -162,4 +162,4 @@ C/P and C/R give the mean delta. "sep" means every candidate launch is below eve
   - The four `gate2-*.json` fast_gate results.
   - The `gpu_run` job receipts.
 - `results.json`: a machine-readable summary.
-- **Raw run logs** stay on RTX 5060 Ti box under `qwen4-bench/item249/logs/` and are not committed (`*.tar.gz` is gitignored). They hold every engine log, GPU 0 monitor CSV, root-disk samples, RAM samples, ZFS/NVMe I/O snapshots and per-launch JSON result.
+- **Raw run logs** stay on RTX 5060 Ti box under `qwen4-bench/run/logs/` and are not committed (`*.tar.gz` is gitignored). They hold every engine log, GPU 0 monitor CSV, root-disk samples, RAM samples, ZFS/NVMe I/O snapshots and per-launch JSON result.

@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`): Zero-Compile `--ple-io ram` (no sudo) + `df2_c4_cap=8,df2_busy_slots=8` on RC1 `4e74c440` — Item #211 (P1 #198)
+# RTX 5090 32 GB (`sm_120a`): Zero-Compile `--ple-io ram` (no sudo) + `df2_c4_cap=8,df2_busy_slots=8` on RC1 `4e74c440` — internal run (P1 #198)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 Upstream lever credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`), `recipe/launch_blackwell_5090_qwen4_nvfp4.sh` — run here **without** the upstream `sudo -n prlimit --memlock=unlimited` line.
@@ -82,4 +82,4 @@ Each leg is a fresh `serve.server` on the identical binary: `--max-context 8704 
   - `speed/{audit_summary.json,cal_cache.json}`
   - `speed/{plain,df2}-8k-{A1,B1,C1,C2,B2,A2}/{receipt.json,residency.json,leg_done.json,command.txt,bench-command.txt,ple_log.txt,free_m.txt}`
 
-*Credits: zero-compile `--ple-io ram` lever from `CallitaCrushes/blackwell-builder-lab` (MIT License, Copyright (c) 2026 CallitaCrushes), audited in Item #198. Qwen4 Track 1 equal collaborators: Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).*
+*Credits: zero-compile `--ple-io ram` lever from `CallitaCrushes/blackwell-builder-lab` (MIT License, Copyright (c) 2026 CallitaCrushes), audited in internal run. Qwen4 Track 1 equal collaborators: Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).*

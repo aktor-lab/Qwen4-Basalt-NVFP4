@@ -9,9 +9,9 @@ export LD_LIBRARY_PATH="./qwen4-basalt/qwen4-basalt/overlay/lib64${LD_LIBRARY_PA
 export BASALT_MODELS=qwen4exp
 
 QB="./qwen4-basalt/qwen4-basalt"
-OUT="$QB/item235-df2-screen-tail-lse"
+OUT="$QB/df2-screen-tail-lse"
 CAS="$HOME/.cache/qwen4-cas"
-TMPBASE="/tmp/item235-build"
+TMPBASE="/tmp/build"
 REPO="$TMPBASE/repo"
 mkdir -p "$OUT" "$CAS" "$TMPBASE"
 
@@ -25,11 +25,11 @@ REBASED_PARENT="165cd3cc33c25e105fe1ac1fcd2c7cb462b35a7f"
 echo "=== 1. Prepare /tmp shared clone from $QB/basalt-src ==="
 rm -rf "$REPO"
 git clone --local --shared --no-checkout "$QB/basalt-src" "$REPO"
-git -C "$REPO" fetch /tmp/item235.bundle \
+git -C "$REPO" fetch /tmp/run.bundle \
   "opt/qwen4-rc2-df2-2bit-screen-tail-lse:refs/heads/rc2-screen-tail-lse" \
   "release/qwen4-rc2-unified:refs/heads/rc2-unified" \
   "opt/qwen4-df2-2bit-screen-tail-lse:refs/heads/rc1-screen-tail-lse" || \
-  git -C "$REPO" fetch /tmp/item235.bundle HEAD
+  git -C "$REPO" fetch /tmp/run.bundle HEAD
 # Ensure all commits are present
 git -C "$REPO" rev-parse --verify "${RC2_FULL}^{commit}"
 git -C "$REPO" rev-parse --verify "${REBASED_FULL}^{commit}"
@@ -125,4 +125,4 @@ build_and_stage "rc2" "$RC2_FULL" "$RC2_SHORT" "$RC1_FULL"
 build_and_stage "rebased" "$REBASED_FULL" "$REBASED_SHORT" "$REBASED_PARENT"
 
 rm -rf "$TMPBASE"
-echo "ITEM235_BUILD_ALL_COMPLETE"
+echo "BUILD_ALL_COMPLETE"

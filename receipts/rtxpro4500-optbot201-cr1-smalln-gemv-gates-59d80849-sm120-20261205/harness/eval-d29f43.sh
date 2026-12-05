@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Item #247 / Item201 CR-1 on RTX PRO 4500 box (RTX PRO 4500, sm_120a): single-binary exact parity + per-lever ABBA, 59d80849.
+# Internal run / internal run CR-1 on RTX PRO 4500 box (RTX PRO 4500, sm_120a): single-binary exact parity + per-lever ABBA, 59d80849.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 QB=./qwen4-basalt/qwen4-basalt
-W=$QB/item201
-SRC=$QB/src-item201
+W=$QB/run
+SRC=$QB/src
 BIN=$(cat $W/cand_bin.txt)
 PHASE=${1:-all}
 test -x "$BIN"; echo "BIN=$BIN"
@@ -26,7 +26,7 @@ if [[ $PHASE == all || $PHASE == parity ]]; then
 fi
 if [[ $PHASE == all || $PHASE == abba ]]; then
   CAL=$W/cal_cache.json
-  [[ -f $CAL ]] || cp $QB/item245/cal_cache.json $CAL
+  [[ -f $CAL ]] || cp $QB/run/cal_cache.json $CAL
   for mode in 8 0; do
     echo "=== Phase 3: spec$mode per-lever ABBA A1->B1->B2->B12->B12->B2->B1->A2 ==="
     i=0

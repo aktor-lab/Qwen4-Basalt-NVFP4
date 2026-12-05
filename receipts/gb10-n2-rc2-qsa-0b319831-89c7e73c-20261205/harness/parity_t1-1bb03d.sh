@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Item #281 Tier-1 exact parity on DGX Spark #6 (GB10 sm_121a): 89c7e73c (B) vs RC2 6278d542 (A),
+# Internal run Tier-1 exact parity on DGX Spark #6 (GB10 sm_121a): 89c7e73c (B) vs RC2 6278d542 (A),
 # modes spec0 / spec8 (bundled BF16 DF2) / default (no flag: no drafting on raw --serve) / dflash2-nvfp4, 19 rows each (7 solo + bgen4 + bgen8 = 4864 tok).
 # Each engine under memguard.sh 2.5/4s/1.0 (inside parity281.py). Lasse (Maxrio9) & Niklas Lenz (Nipale-ai).
 set -uo pipefail
-I=$HOME/qwen4-work/item281; H=$I/h; OUT=$I/out/parity; CAS=$HOME/qwen4-cas
-export PATH=$HOME/qwen4-work/item253/venv/bin:$PATH
+I=$HOME/qwen4-work/run; H=$I/h; OUT=$I/out/parity; CAS=$HOME/qwen4-cas
+export PATH=$HOME/qwen4-work/run/venv/bin:$PATH
 A=$CAS/45dcccaba42342d14138757a5923579fa6587c9fee83f9a4b530e8e31a21560f/basalt
 B=$(cat $I/cand_bin.txt)
 mkdir -p $OUT
@@ -26,4 +26,4 @@ python3 $I/q/tools/fast_gate.py --candidate 89c7e73cfc2722d800c53ccd7794b64933ae
   --parent-binary $A --candidate-binary $B --cas-root $CAS --out $I/out/fast_gate_tier1.json
 echo "fast_gate tier1 rc=$?"
 python3 -c 'import json;d=json.load(open("'$I'/out/fast_gate_tier1.json"));print("TIER1",d["status"],d.get("toolchain_check",{}).get("status"))'
-echo ITEM281_T1_COMPLETE
+echo T1_COMPLETE

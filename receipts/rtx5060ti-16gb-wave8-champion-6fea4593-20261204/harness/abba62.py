@@ -1,4 +1,4 @@
-"""Item #62 cold 8K ABBA (ref/cand/cand/ref) at c=1,4,8 on RTX 5060 Ti box (16 GB low-cache).
+"""Internal run cold 8K ABBA (ref/cand/cand/ref) at c=1,4,8 on RTX 5060 Ti box (16 GB low-cache).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import csv

@@ -1,11 +1,11 @@
 """Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #26: multi-request reset cells against a SEQUENCE-MATCHED oracle: the same 10-request sequence run on the
+Internal run: multi-request reset cells against a SEQUENCE-MATCHED oracle: the same 10-request sequence run on the
 af7153c7 spec-0 engine in the same engine mode (max-running 8 / max-running 1).
 af7153c7 has no --deterministic-parity (exit 2, "unknown argument"), so det cells are compared with the max-running 1
 oracle for information and PASS on within-session determinism: every repeat of a prompt equals its first occurrence."""
 import json, sys
 from pathlib import Path
-T = Path.home() / "qwen4-work/item26-screen/trials"
+T = Path.home() / "qwen4-work/screen/trials"
 ORA = {"mr8": "base-spec0-mr8", "mr1": "base-spec0-mr1", "det": "base-spec0-mr1"}
 def rows(tag): return json.loads((T / f"{tag}-reset" / "rows.json").read_text())
 out = {}; bad = 0

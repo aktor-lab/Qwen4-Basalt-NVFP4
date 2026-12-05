@@ -1,11 +1,11 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion & Graph-Gap Elimination (`62efa29d` vs RC1 `4e74c440`) — Item #169
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon-High Strike #1 Single-Stream (`c=1`) Decode Fusion & Graph-Gap Elimination (`62efa29d` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
 
 - **Verdict:** **PASS / KEEP (Tier-1/2 Screen — crosses `>= +5%` breakthrough on `c=1` DFlash2 `structured`, strictly positive across all `c=1` and `c=8` cells, 100% bit-exact parity).** Kept queued/promoted for flagship Tier-3 cold ABBA on RTX PRO 6000 (`RTX PRO 6000 box`) and RTX 5090 (`RTX 5090 box`), where Pillar 3 (`k_mid` `T=5..8`) also activates.
-- **Candidate:** `Maxrio9/basalt-lab` branch `neon/sm120-c1-decode-fusion`, commit `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c`.
+- **Candidate:** `private lab engine` branch `neon/sm120-c1-decode-fusion`, commit `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `41e9be2326a904bf58dcdea1f31c8441d98c778098187072927a8b703e209c4c`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Active Pillars on RTX PRO 4500 (`82 SMs`, `745 GB/s`, 32 GB):**
   - **Pillar 1 (ACTIVE, `c=1` & `c=8`):** All-resident (`!dm`) FFN HC-read fusion (`ar_q8` + `sh_read`), parallel shared expert (`sh_stream` + `sh_hi2_`), float4-vectorized `combine4_pdl_kernel<8, true>` with unfused `mul.rn.f32` shared gate (`sh_mul_rn`), and 39 inter-layer + head PDL2 overlaps (`-160` launches/window).

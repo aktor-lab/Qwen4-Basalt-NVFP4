@@ -1,10 +1,10 @@
-# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Item #250 — Zero-Compile Cold ABBA of `--ple-io ram` (+ `df2_c4_cap=8,df2_busy_slots=8`) on RC1 `4e74c440`
+# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Internal run — Zero-Compile Cold ABBA of `--ple-io ram` (+ `df2_c4_cap=8,df2_busy_slots=8`) on RC1 `4e74c440`
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`) — `--ple-io ram` launch lever from `recipe/launch_blackwell_5090_qwen4_nvfp4.sh`, used **without** its `sudo -n prlimit --memlock=unlimited` line.
 
-RTX PRO 6000 box confirmation of queue card `001-neon-callita-ple-io-ram-zero-compile-sm120` (Item #198 lever); RTX 5090 box RTX 5090 half is Item #211 (`receipts/rtx5090-callita-ple-io-ram-20261205/`).
+RTX PRO 6000 box confirmation of queue card `001-neon-callita-ple-io-ram-zero-compile-sm120` (internal run lever); RTX 5090 box RTX 5090 half is internal run (`receipts/rtx5090-callita-ple-io-ram-20261205/`).
 
 ## Summary
 
@@ -103,5 +103,5 @@ Notes:
 - `ple_reader_log.txt` — PleReader / FileExpertSource startup lines for `B_ram` and `A_direct`.
 - `parity/summary.json`, `parity/**/meta.json` — per-cell token and draft comparison, load times, process RSS/AnonHugePages at READY.
 - `abba/{ab,abc}/summary-*.json`, `abba/**/summary.json`, `abba/**/<leg>/result.json` — per-leg samples and telemetry; `abba/job.log`, `parity/job.log` — driver logs.
-- `harness/` — `run_parity.py`, `run_abba.py`, `run_all_abba.sh` (derived from the Item #237 harness).
+- `harness/` — `run_parity.py`, `run_abba.py`, `run_all_abba.sh` (derived from the internal run harness).
 - `binaries.sha256`, `pack.sha256`.

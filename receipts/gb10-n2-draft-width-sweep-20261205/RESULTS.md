@@ -1,9 +1,9 @@
-# Item #286: GB10 draft-width sweep, prose/code/conv (DGX Spark #2 DGX Spark 121 GiB, sm_121a)
+# Internal run: GB10 draft-width sweep, prose/code/conv (DGX Spark #2 DGX Spark 121 GiB, sm_121a)
 
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 - Host DGX Spark #2, lease epoch 25. No code changes and no build: one binary for every arm, the Unified RC2 `6278d542` sm_121
-  CAS `f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368`. Serve tree `wt-item251-6278d542` (HEAD `6278d54247f6`).
+  CAS `f9ed871f93ab4a319907612132646487811bea4bf60b4ba9667e36bd7beb8368`. Serve tree `wt-6278d542` (HEAD `6278d54247f6`).
 - Server config is the GB10 release contract: `--max-running 8 --max-context 8848 --kv int8 --ple-io mapped --prompt-cache 0
   --answer-room 0 --vram-elastic --expert-cache 10240 --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8`.
   The pack is the legacy pack. DF2 arms use the external `RadixArk--Qwen4-35B-A3B-Dflash2` (`--dflash2`), and the MTP arm uses `--drafter mtp --spec 8`.
@@ -14,7 +14,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 - dl = generated / verify passes (passes = generated - accepted). Verify step ms = median over requests of decode ms / passes.
   Both come from the engine's per-request log lines in each call's byte slice (prompt >= 7000 tok).
 
-## Parity: RC2 6278d542 fails at c=4 (known Item #253 divergence); exact on cea5baa9. Draft width itself is parity-neutral.
+## Parity: RC2 6278d542 fails at c=4 (known internal run divergence); exact on cea5baa9. Draft width itself is parity-neutral.
 
 Per mode there is one engine session: c=1 solo conv/struct/prose/conv/struct at 256 tok (repeat OK), plus one overlapping
 BGEN c=4 round (4 slots x 128 tok, 4/4 overlap). That is 1,792 tokens per mode. Reference is `--spec 0` on the same binary.
@@ -31,7 +31,7 @@ BGEN c=4 round (4 slots x 128 tok, 4/4 overlap). That is 1,792 tokens per mode. 
 gives PASS on cea5baa9 for all 5 (`parity_cea5baa9/fast_gate_tier1_*.json`).
 
 On RC2, f0_8k token 18 is a three-way near-tie (220 / 18 / 197), and the plain and verify batch paths resolve it differently.
-This is the pre-existing RC2 divergence from Item #253. It is already present in the shipped DF2 `--spec 8` default, so the width sweep
+This is the pre-existing RC2 divergence from internal run. It is already present in the shipped DF2 `--spec 8` default, so the width sweep
 did not introduce it. `d72817f5` (*align dense_tc and mid_chain reduction order across SM counts*, stacked in `cea5baa9`)
 fixes it for every width and for MTP. That fix changes greedy outputs relative to RC2 (cea5baa9 spec0 != RC2 spec0 from c=1
 onward), as a reduction-order change should. cea5baa9 was used for parity only (CAS copied from DGX Spark #1 to DGX Spark #2, file only).

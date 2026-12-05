@@ -2,7 +2,7 @@
 set -euo pipefail
 source /work/qwen4-basalt/env.sh
 
-WORKDIR=/work/qwen4-basalt/item72-6fea4593
+WORKDIR=/work/qwen4-basalt/6fea4593
 BRACKET=$1   # e.g. dflash2_vs_40b56029
 LEG=$2       # e.g. B1_base_40b56029
 BIN=$3       # path to basalt binary
@@ -97,7 +97,7 @@ curl -sf "http://127.0.0.1:$PORT/v1/models" >/dev/null
   --max-tokens 400 \
   --temperature 0 \
   --calibrate-prompts \
-  --nonce-seed "item72-abba-v1" \
+  --nonce-seed "abba-v1" \
   --out "$OUT/receipt.json" > "$OUT/harness.log" 2>&1
 
 echo "[done] $BRACKET/$LEG"

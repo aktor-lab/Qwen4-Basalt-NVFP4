@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Item #153: matched sm_121a pair on DGX Spark #4 (base 4e74c440, cand 4cec02b5) + Tier-0 ptxas gate.
+# Internal run: matched sm_121a pair on DGX Spark #4 (base 4e74c440, cand 4cec02b5) + Tier-0 ptxas gate.
 set -uo pipefail
-export PATH=$HOME/item153/venv/bin:/usr/local/cuda/bin:$PATH
-I=$HOME/item153
+export PATH=$HOME/run/venv/bin:/usr/local/cuda/bin:$PATH
+I=$HOME/run
 cd $I
 if [ ! -x venv/bin/python ]; then
   python3 -m venv venv && venv/bin/pip install -q -r src/requirements.txt ninja aiohttp || exit 3

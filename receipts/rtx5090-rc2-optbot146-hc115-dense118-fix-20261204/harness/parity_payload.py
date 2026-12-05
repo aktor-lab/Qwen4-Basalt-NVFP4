@@ -1,4 +1,4 @@
-"""Item #158 matched-build parity over the Item #129 BGEN fixtures."""
+"""Internal run matched-build parity over the internal run BGEN fixtures."""
 import json
 from pathlib import Path
 import sys

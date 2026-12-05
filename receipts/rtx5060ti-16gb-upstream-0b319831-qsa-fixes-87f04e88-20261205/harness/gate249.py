@@ -1,5 +1,5 @@
-"""Item #249 Tier-1 exact parity gate on RTX 5060 Ti box (S128 + S256, --deterministic-parity, c=1 solo GEN + c=4 BGEN).
-Candidate 87f04e88 (basalt-lab opt/qwen4-upstream-0b319831-qsa-fixes, CAS 33f5f8bf) vs toolchain-matched parent 20031013
+"""Internal run Tier-1 exact parity gate on RTX 5060 Ti box (S128 + S256, --deterministic-parity, c=1 solo GEN + c=4 BGEN).
+Candidate 87f04e88 (private lab engine opt/qwen4-upstream-0b319831-qsa-fixes, CAS 33f5f8bf) vs toolchain-matched parent 20031013
 (CAS 44a9f3cb, "base" arm), both run here on the glibc 2.44 overlay. RC2 champion 6278d542 (CAS a47d58bb, "champ") is run
 informationally at S128 c=4 (not gating). Oracle = parent spec 0 (same mode and slots). Every candidate run must equal the baseline run of the same config AND the spec-0 oracle.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
@@ -9,7 +9,7 @@ Fails closed (exit 1) on any crash, missing CPU misses, missing device tail, mis
 """
 import json, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("<work>/qwen4-bench/item249")
+ROOT = pathlib.Path("<work>/qwen4-bench/run")
 LOGS = ROOT / "logs"
 ENGINES = {"base": "/cas/base/basalt", "cand": "/cas/cand/basalt", "champ": "/cas/champ/basalt"}
 SLOTS = "128"

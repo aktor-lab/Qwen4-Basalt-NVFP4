@@ -1,6 +1,6 @@
 import json, statistics as st, sys
 from pathlib import Path
-R = Path.home()/"qwen4-work/item221-enntity-8ebdcf00/speed"
+R = Path.home()/"qwen4-work/enntity-8ebdcf00/speed"
 out = {"cells": {}, "dl": {}, "legs": {}}
 for leg in sorted(p for p in R.iterdir() if p.is_dir()):
     rc = json.loads((leg/"receipt.json").read_text()); ld = json.loads((leg/"leg_done.json").read_text())

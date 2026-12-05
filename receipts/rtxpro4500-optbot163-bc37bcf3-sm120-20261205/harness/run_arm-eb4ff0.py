@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #258 Optbot #163 bc37bcf3 vs 4e74c440 two-binary arm runner (forked from Item #247/201) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
+"""Internal run Optbot #163 bc37bcf3 vs 4e74c440 two-binary arm runner (forked from internal runs) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 One fresh server per arm, launched from the arm's own source tree (so serve/ Python changes are exercised),
 sweeps: short = DecodeBench-matched (--contexts 128, no calibration, code+prose, c=1,2,4,8, 3 reps, 400 tok);
@@ -23,8 +23,8 @@ from pathlib import Path
 
 QB = Path("./qwen4-basalt/qwen4-basalt")
 SERVE_PY = "./qwen4-basalt/local-ai-experiments/models/raon-20261126-venv/bin/python"
-LAUNCH_CAPTURE = str(QB / "item103-rc1-4e74c440/launch_capture.py")
-SPEED_RECEIPT = str(QB / "item206-rc1-slot0-cma/harness/speed_receipt.py")
+LAUNCH_CAPTURE = str(QB / "rc1-4e74c440/launch_capture.py")
+SPEED_RECEIPT = str(QB / "rc1-slot0-cma/harness/speed_receipt.py")
 MODEL = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(QB / "qwen4exp-40x256.prof")
 DF2_DIR = str(QB / "dflash2")
@@ -105,7 +105,7 @@ def main() -> int:
     ap.add_argument("--engine-label", required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=25258)
-    ap.add_argument("--nonce-seed", default="item258-optbot163-sm120")
+    ap.add_argument("--nonce-seed", default="optbot163-sm120")
     ap.add_argument("--arm-exp", default="")
     ap.add_argument("--spec", choices=["0", "8"], required=True)
     ap.add_argument("--sweeps", default="short,i8k")
@@ -142,7 +142,7 @@ def main() -> int:
     env["CUDA_CACHE_PATH"] = f"{QB}/cache/cuda"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
 
-    import sys; sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/item258"); import gpu_idle; gpu_idle.wait_gpu_idle()
+    import sys; sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run"); import gpu_idle; gpu_idle.wait_gpu_idle()
     board = subprocess.Popen(
         ["nvidia-smi", "--id=0", "--query-gpu=timestamp,memory.used,clocks.sm,clocks.mem,pstate,power.draw,power.limit,temperature.gpu",
          "--format=csv,noheader,nounits", "-lms", "500"],

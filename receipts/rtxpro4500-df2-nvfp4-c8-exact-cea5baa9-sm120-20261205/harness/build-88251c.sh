@@ -1,10 +1,10 @@
 #!/bin/bash
-# Item #278 build on RTX PRO 4500 box CCD1: basalt-lab cea5baa9 (d72817f5 c=8 DF2-NVFP4 exactness fix + auto-DF2 default)
+# Internal run build on RTX PRO 4500 box CCD1: private lab engine cea5baa9 (d72817f5 c=8 DF2-NVFP4 exactness fix + auto-DF2 default)
 # + toolchain-matched parent RC2 6278d542, sm_120a (overlay CUDA nvcc-gcc15 + g++-15), BUILD_TESTING=ON, zero source edits.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 R=./qwen4-basalt/qwen4-basalt
-H=$HOME/q4b-item278
+H=$HOME/q4b
 W=$H/work
 mkdir -p $W $H/tmp
 export TMPDIR=$H/tmp LD_LIBRARY_PATH=$R/overlay/lib64 PATH=$R/overlay/bin:$PATH

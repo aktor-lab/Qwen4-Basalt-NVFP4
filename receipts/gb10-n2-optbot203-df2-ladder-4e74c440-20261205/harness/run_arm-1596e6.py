@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #209 (Optbot #203 T1) single-binary ABBA arm runner on DGX Spark #2 (sm_121a) under memguard.sh.
+"""Internal run (Optbot #203 T1) single-binary ABBA arm runner on DGX Spark #2 (sm_121a) under memguard.sh.
 One 4e74c440 CAS binary; arms differ only in --exp (df2_busy_window / df2_busy_slots / df2_c8_cap).
 c=4,8 at 8K calibrated + short-ctx 256p/256o (skip prefill).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -20,10 +20,10 @@ import urllib.request
 from pathlib import Path
 
 HOME = Path.home()
-PYTHON = str(HOME / "qwen4-work/item19/venv/bin/python")
+PYTHON = str(HOME / "qwen4-work/run/venv/bin/python")
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SERVE_DIR = HOME / "qwen4-work/wt-item186-55cecfda"
+SERVE_DIR = HOME / "qwen4-work/wt-55cecfda"
 PROFILE = str(SERVE_DIR / "data/profiles/qwen4exp-40x256.prof")
 SPEED_RECEIPT = str(HOME / "qwen4/bench/speed_receipt.py")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
@@ -169,7 +169,7 @@ def main() -> int:
     ap.add_argument("--arm-kind", choices=sorted(ARM_EXP), required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=18209)
-    ap.add_argument("--nonce-seed", default="item209-sm121")
+    ap.add_argument("--nonce-seed", default="sm121")
     a = ap.parse_args()
 
     out = a.out_dir

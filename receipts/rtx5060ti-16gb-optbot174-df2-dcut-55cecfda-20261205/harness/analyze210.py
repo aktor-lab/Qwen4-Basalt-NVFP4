@@ -1,4 +1,4 @@
-"""Item #210 R A B B A R analysis (R = RC1 4e74c440, A = 55cecfda df2_dcut=0, B = 55cecfda df2_dcut=1).
+"""Internal run R A B B A R analysis (R = RC1 4e74c440, A = 55cecfda df2_dcut=0, B = 55cecfda df2_dcut=1).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 Usage: analyze210.py LOGDIR [CONC] [PREFIXES=rabbar[,baraab]] > bench210-analysis.json
 Per launch: warm = mean of the 3 warm-steady requests; H0 = the cold first request.

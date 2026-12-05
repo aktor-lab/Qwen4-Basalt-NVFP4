@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT="$HOME/qwen4-work/item179"
+OUT="$HOME/qwen4-work/run"
 BASE_BIN="$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
 CAND_DIGEST="$(python3 -c 'import json; print(json.load(open("'"$OUT/tier0_62efa29d_sm121.json"'"))["binary_sha256"])')"
 CAND_BIN="$HOME/qwen4-cas/$CAND_DIGEST/basalt"
@@ -31,9 +31,9 @@ python3 "$HOME/qwen4/tools/fast_gate.py" \
 
 echo "=== Phase 3a: Seed prompt calibration cache so all timed ABBA arms have 0 calibration probes ==="
 CAL_CACHE="$OUT/cal_cache.json"
-if [[ -f "$HOME/qwen4-work/item171/cal_cache.json" ]]; then
-  cp -f "$HOME/qwen4-work/item171/cal_cache.json" "$CAL_CACHE"
-  echo "Seeded $CAL_CACHE from verified GB10 item171 cal_cache.json"
+if [[ -f "$HOME/qwen4-work/run/cal_cache.json" ]]; then
+  cp -f "$HOME/qwen4-work/run/cal_cache.json" "$CAL_CACHE"
+  echo "Seeded $CAL_CACHE from verified GB10 internal run cal_cache.json"
 else
   rm -f "$CAL_CACHE"
 fi

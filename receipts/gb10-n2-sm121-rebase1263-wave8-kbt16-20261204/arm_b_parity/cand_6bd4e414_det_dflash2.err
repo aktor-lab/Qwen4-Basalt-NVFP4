@@ -5,7 +5,7 @@ basalt: deterministic parity: solo, fixed MTP width, static decode residency, CP
 basalt generate: experts NVFP4/NVFP4, layers 0-39: decode grouped kernels, prefill MMQ, CPU tier dot
 basalt load: planning
 basalt generate: <models>/Qwen4-35B-A3B-NVFP4.basalt experts (largest blob 1.77 MB), token embedding Q8_0 in mapped host memory (515 MiB, 0.2 s), its first 8192 rows in VRAM (17.0 MiB)
-basalt generate: profile <work>/qwen4-work/wt-item19-cand-6bd4e414/data/profiles/qwen4exp-40x256.prof: 10240 ranked pairs, built for 10240 slots
+basalt generate: profile <work>/qwen4-work/wt-cand-6bd4e414/data/profiles/qwen4exp-40x256.prof: 10240 ranked pairs, built for 10240 slots
 basalt generate: 124 MiB of weights from <models>/Qwen4-35B-A3B-NVFP4.basalt laid out in 0.0 s (414 tensors skipped: served from the source tensors)
 basalt hc8: 162 hyper-connection matrices held only as 8-bit copies (347 MiB of copies) in 0.0 s
 basalt generate: 250 native projection matrices, 1099.22 MiB of weights, in 0.0 s

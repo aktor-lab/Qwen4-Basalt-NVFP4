@@ -1,4 +1,4 @@
-"""Item #234 summary. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai), equal collaborators."""
+"""Internal run summary. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai), equal collaborators."""
 import csv, glob, json, statistics, sys
 from pathlib import Path
 out = Path(sys.argv[1]); rows = []

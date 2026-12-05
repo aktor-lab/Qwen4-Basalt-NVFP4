@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128/S256 low-cache): Unified RC2 `6278d542` + upstream `0b319831` QSA & session-cache fixes (`89c7e73c`, Item #262)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128/S256 low-cache): Unified RC2 `6278d542` + upstream `0b319831` QSA & session-cache fixes (`89c7e73c`, internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -10,7 +10,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 >   - `spec_0`: **3,840 / 3,840**
 >   - `spec_8` (MTP + DFlash2 `t=16`, c=1 solo + c=4 BGEN, device & host tails, A/A): **6,656 / 6,656**
 > - **Production IDs**: 100% exact match across all 32 benchmark launches (6 cells × ABBA + BAAB confirmation on `S256 c=1,4`).
-> - **Stall-free RC2 `1f760013` preserved**: **0 stalls ≥500 ms** across all 32 launches (eliminating Item #249's `-17.5..-21.8%` c=8 gap and 2–10 stalls/launch).
+> - **Stall-free RC2 `1f760013` preserved**: **0 stalls ≥500 ms** across all 32 launches (eliminating internal run's `-17.5..-21.8%` c=8 gap and 2–10 stalls/launch).
 > - **Zero separated >2% regression at any `(slots, c)`**:
 >   - `S128`: `c=1` `64.51 → 74.06` (+14.81%, A1 cold ARC outlier `50.63`; warm `78.40 → 77.99`), `c=4` `34.49 → 34.87` (+1.10%), `c=8` `34.43 → 34.50` (+0.21%; H0 `-0.05%`).
 >   - `S256`: `c=1` `82.52 → 76.49` (−7.30% mean / −6.58% med, overlapping `65.17..85.23` vs `77.68..85.86`, H0 `75.54 → 75.50` −0.04%; single-stream short-phase ZFS jitter), `c=4` `34.14 → 35.06` (+2.67% mean / +1.57% med across counterbalanced ABBA+BAAB `n=4/arm`; ABBA −3.81% flipped to BAAB +9.76%), `c=8` `34.02 → 34.79` (+2.26%; H0 +0.49%).
@@ -21,7 +21,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 | Role | Branch / Commit | CAS SHA-256 (verified on RTX 5060 Ti box) | Toolchain |
 |---|---|---|---|
 | Baseline (A) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d` | `58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93` | CUDA 13.4.92 (`nvcc-gcc15`) + `g++-15` 15.3.0, `sm_120a` |
-| Candidate (B) | `Maxrio9/basalt-lab` `neon/rc2-6278d542-qsa-0b319831` `89c7e73cfc2722d800c53ccd7794b64933ae0e9d` | `7f2b1242a7edd38013708ac4a5d7a4991315cd2cd2ffdace43f93755c4b8ab8b` | CUDA 13.4.92 (`nvcc-gcc15`) + `g++-15` 15.3.0, `sm_120a` |
+| Candidate (B) | `private lab engine` `neon/rc2-6278d542-qsa-0b319831` `89c7e73cfc2722d800c53ccd7794b64933ae0e9d` | `7f2b1242a7edd38013708ac4a5d7a4991315cd2cd2ffdace43f93755c4b8ab8b` | CUDA 13.4.92 (`nvcc-gcc15`) + `g++-15` 15.3.0, `sm_120a` |
 
 - **Ported commits** (8 clean cherry-picks from `20031013..87f04e88`, excluding prefill GEMM commits `ed511041`/`789d6fac`):
   1. `f2db9f75` qwen4exp: disable lazy GDN commit under `--profile` (#1339)
@@ -50,4 +50,4 @@ Recipe: `--kv int8 --kv-resident 0 --expert-cache 128|256 --ple-io direct --mmap
 ## Files
 - `harness/`: `run-59056c.sh`, `gate262.py`, `measure262.py`, `bench262.py`, `analyze262.py`
 - `tier1_parity/`: `gate1_pass.json`, `gate-spec0-S128-256-summary.json`, `gate-spec8-S128-256-summary.json`, `binaries.sha256`, CAS manifests
-- `tier2_aba/`: `abba_table.md`, `bench262-analysis.json`, `gpu_run-item262-*.json`
+- `tier2_aba/`: `abba_table.md`, `bench262-analysis.json`, `gpu_run-*.json`

@@ -10,13 +10,13 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **8K Cold ABBA (`c=1,4,8`)**: Candidate `6fea4593` achieved `12/12` repeatable cells (`repB=True`), zero crashes, zero preemptions, and **127.65 tok/s** `c=1` DFlash2 `t=8` decode (**+35.4%** vs old 16 GB champion `6b8c080c` at 94.26 tok/s), **181.43 tok/s** `c=4` agg decode, and **218.82 tok/s** `c=8` agg decode (**+50.8%** vs old 16 GB champion at 145.15 tok/s).
 > - **Queue card**: `queue/basalt-sm120/000-rebase-main-9de6226b-wave8-champion-sm120.json` is NOT marked completed or rejected here because 32/96 GB full-residency target cards (`RTX 5090 box`, `RTX PRO 6000 box`, `RTX PRO 4500 box`) still require full ABBA.
 
-Queue item: Item #62 (`RTX 5060 Ti box`, `lease_epoch=5`, worker `brain0-p0-wave8-champion-6fea4593`).
+Queue item: Internal run (`RTX 5060 Ti box`, `lease_epoch=5`, worker `brain0-p0-wave8-champion-6fea4593`).
 
 ## Binaries & Setup
 
 | Role | Repo / Branch / Commit | Binary SHA-256 |
 |---|---|---|
-| Candidate (`B`) | `Maxrio9/basalt-lab` `rebase/qwen4-main-9de6226b-wave8-champion` `6fea45931921c69e71ea48935dcafc3044f28420` | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
+| Candidate (`B`) | `private lab engine` `rebase/qwen4-main-9de6226b-wave8-champion` `6fea45931921c69e71ea48935dcafc3044f28420` | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 | Reference (`A`) | `6bd4e4148035c62dc48501e44976f39dec952ab3` (`reference-portable/basalt`) | `41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463` |
 
 - **Hardware**: `RTX 5060 Ti box` NVIDIA GeForce RTX 5060 Ti 16 GB (`sm_120`), driver `595.71.05`, CUDA `13.2` / runtime `13.3`, power limit `180.00 W`.
@@ -45,7 +45,7 @@ Queue item: Item #62 (`RTX 5060 Ti box`, `lease_epoch=5`, worker `brain0-p0-wave
 | Check (Candidate `6fea4593`) | `S128` | `S5600` | Note |
 |---|---|---|---|
 | `dflash2_ext` A/A | **512/512** | **512/512** | 100% repeatable, zero crashes |
-| `spec0` A/A | 431/512 (`first_diff=[46,None,None,None]`) | 433/512 (`first_diff=[38,None,None,None]`) | Pre-existing 16 GB batch drift (same class as Item #36 `19f107de`) |
+| `spec0` A/A | 431/512 (`first_diff=[46,None,None,None]`) | 433/512 (`first_diff=[38,None,None,None]`) | Pre-existing 16 GB batch drift (same class as internal run `19f107de`) |
 | `dflash2_ext` vs `spec0` | 366/512 (`first_diff=[14,None,None,96]`) | 427/512 (`first_diff=[42,None,None,None]`) | Driven by `spec0` batch drift |
 
 ## 2. Cold 8K ABBA (`baseline / candidate / candidate / baseline`, 8192 input / 400 max new tokens)

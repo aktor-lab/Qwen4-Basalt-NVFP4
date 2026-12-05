@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Item #247/201 CR-1 per-lever ABBA aggregation (single binary 59d80849; A = levers off)."""
+"""Internal runs CR-1 per-lever ABBA aggregation (single binary 59d80849; A = levers off)."""
 import json, statistics, sys
 from pathlib import Path
 W = Path(sys.argv[1])
 ARMS = ["A", "B1", "B2", "B12"]
-out = {"schema": "item201-cr1-abba/1", "modes": {}}
+out = {"schema": "cr1-abba/1", "modes": {}}
 perf_gate = {}
 for mode in ("spec8", "spec0"):
     runs = {}

@@ -1,10 +1,10 @@
-# RTX 5090 RC1 O(n) resident planner: cold decode A/B/A (Item #151)
+# RTX 5090 RC1 O(n) resident planner: cold decode A/B/A (internal run)
 
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Tier 2 REJECT (neutral).** The candidate `849ba39e` resident planner was within the baseline's run-to-run noise in every decode and concurrency cell. No cell reached +3%, and the result is not a +5% breakthrough. The candidate was not added to the RTX PRO 6000 box promotion queue.
 
-Correctness was not re-run here. Item #129 already showed exact matched-build greedy parity for these same two binaries: 16,512/16,512 IDs for spec0 at c=1/8/16/32/64, and 2,176/2,176 IDs for DFlash2 at c=1/8. See `../rtx5090-rc1-resident-plan-o-n-20261204/`.
+Correctness was not re-run here. Internal run already showed exact matched-build greedy parity for these same two binaries: 16,512/16,512 IDs for spec0 at c=1/8/16/32/64, and 2,176/2,176 IDs for DFlash2 at c=1/8. See `../rtx5090-rc1-resident-plan-o-n-20261204/`.
 
 | Context | Mode | c | A1 (4e74c440) | B (849ba39e) | A2 (4e74c440) | B vs faster A | A1/A2 spread | Residency |
 |---:|---|---:|---:|---:|---:|---:|---:|---|
@@ -40,7 +40,7 @@ Accepted DFlash2 drafts were 560/885 (A1), 566/904 (B) and 566/902 (A2). These t
 ## Method
 
 - Host RTX 5090 box, RTX 5090 32 GB, sm_120, lease epoch 34. The sweep was launched with `tools/gpu_run.py run --profile iterate --lease-epoch 34`.
-- Binaries are the pre-staged CAS builds that Item #129 cached on RTX 5090 box. Their SHA-256 digests matched before the run (`binaries.sha256`). Both run natively; both were built with GCC 13.3 and CUDA 13.0.88 for sm_120a.
+- Binaries are the pre-staged CAS builds that internal run cached on RTX 5090 box. Their SHA-256 digests matched before the run (`binaries.sha256`). Both run natively; both were built with GCC 13.3 and CUDA 13.0.88 for sm_120a.
 - Each arm started a fresh Basalt process. Each context and mode ran in the order A1, B, A2. Server flags were `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts`. Plain arms used `--spec 0`, and the DFlash2 arms used `--spec 8` with `df2_max_t=40`. Engine context caps were 8,704 and 2,560 tokens (`server-command-A1-plain-8192.txt`).
-- The bench used the Item #135 copy of `bench/speed_receipt.py` (`harness/`): `--profile iterate`, temperature 0, a 200-token cap, calibrated prompts within 1% of target, and nonce seed `item151-resplan-abba-v1`, shared across arms. The 2K panel used the variant with clipped padding (`harness/speed_receipt_2k.py`).
+- The bench used the internal run copy of `bench/speed_receipt.py` (`harness/`): `--profile iterate`, temperature 0, a 200-token cap, calibrated prompts within 1% of target, and nonce seed `resplan-abba-v1`, shared across arms. The 2K panel used the variant with clipped padding (`harness/speed_receipt_2k.py`).
 - Prefill was not measured or evaluated, per the owner's policy.

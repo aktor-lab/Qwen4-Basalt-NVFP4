@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #103 Tier-1 full-residency exact greedy parity on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120).
+Internal run Tier-1 full-residency exact greedy parity on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120).
 RC 4e74c440 (release/qwen4-rc1-unified) vs baseline 1a4c7f07.
 
 c=1: per mode, RC cold A/A (rc-a, rc-b) then baseline. One reused solo slot (zero_slot reuse), sequence
@@ -13,7 +13,7 @@ Stops at the first failure.
 import fcntl, json, re, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("./qwen4-basalt/qwen4-basalt/item103-rc1-4e74c440")
+ROOT = Path("./qwen4-basalt/qwen4-basalt/rc1-4e74c440")
 QB = Path("./qwen4-basalt/qwen4-basalt")
 FIX = QB / "basalt-src/data/bench"
 LOCK = ROOT / "gpu.lock"

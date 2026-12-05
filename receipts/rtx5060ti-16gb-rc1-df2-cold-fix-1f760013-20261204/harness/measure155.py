@@ -1,6 +1,6 @@
-"""Item #155 S128 production-scheduling benchmark on RTX 5060 Ti box (16 GB, GPU 0 only).
+"""Internal run S128 production-scheduling benchmark on RTX 5060 Ti box (16 GB, GPU 0 only).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
-Exact Item #106 wire protocol (7936+128, 4 phases: chat H0 cold + thinking/code/chat warm-steady).
+Exact internal run wire protocol (7936+128, 4 phases: chat H0 cold + thinking/code/chat warm-steady).
 argv: TAG ARM(base|rc|fix) MODE(mtp|df2) STREAMS PLAN(H|D)
 """
 import hashlib

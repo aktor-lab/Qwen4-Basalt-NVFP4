@@ -3,15 +3,15 @@ set -euo pipefail
 
 export PATH=/usr/local/cuda/bin:$PATH
 
-OUT="$HOME/qwen4-work/item229"
+OUT="$HOME/qwen4-work/run"
 CAS="$HOME/qwen4-cas"
 PARENT_DIGEST="$(cat "$OUT/digest_parent.txt")"
 CAND_DIGEST="$(cat "$OUT/digest_cand.txt")"
 PARENT_BIN="$CAS/$PARENT_DIGEST/basalt"
 CAND_BIN="$CAS/$CAND_DIGEST/basalt"
-SRC_PARENT="$HOME/qwen4-work/wt-item229-20031013"
-SRC_CAND="$HOME/qwen4-work/wt-item229-87f04e88"
-BLD_CAND="$HOME/qwen4-work/build-item229-87f04e88-sm121"
+SRC_PARENT="$HOME/qwen4-work/wt-20031013"
+SRC_CAND="$HOME/qwen4-work/wt-87f04e88"
+BLD_CAND="$HOME/qwen4-work/build-87f04e88-sm121"
 MEMGUARD="$HOME/qwen4/fleet/memguard.sh"
 
 echo "PARENT_BIN=$PARENT_BIN"
@@ -27,7 +27,7 @@ echo "--- CPU CTests ---"
 ctest --test-dir "$BLD_CAND" -R '^(core_header_tests|program_header_tests|version_flag_test|list_flags_test)$' --output-on-failure | tee "$OUT/ctest_cpu.log"
 
 echo "--- Python serve unit tests (test_parallel.py) ---"
-(cd "$SRC_CAND" && PYTHONPATH="$SRC_CAND" "$HOME/qwen4-work/item19/venv/bin/python" -m unittest -v serve.tests.test_parallel) 2>&1 | tee "$OUT/pytest_serve_parallel.log"
+(cd "$SRC_CAND" && PYTHONPATH="$SRC_CAND" "$HOME/qwen4-work/run/venv/bin/python" -m unittest -v serve.tests.test_parallel) 2>&1 | tee "$OUT/pytest_serve_parallel.log"
 
 run_gpu_test() {
   local name="$1"

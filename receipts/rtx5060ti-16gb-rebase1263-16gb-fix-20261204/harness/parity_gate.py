@@ -31,7 +31,7 @@ def run_identity(tag, which, slots, sname, mode, det):
     crashed = any(w in txt for w in ('SIGSEGV', 'basalt crash', 'Aborted', 'core dumped', 'out of memory', 'CUDA_ERROR'))
     out = d.get('output_ids') if d else None
     n = 4 if mode == 'batch' else 3
-    complete = rc == 0 and not crashed and isinstance(out, list) and len(out) == n and all(0 < len(r) <= 128 for r in out)  # Item #36: EOS before 128 allowed; cmp checks lengths
+    complete = rc == 0 and not crashed and isinstance(out, list) and len(out) == n and all(0 < len(r) <= 128 for r in out)  # Internal run: EOS before 128 allowed; cmp checks lengths
     gp = LOGS / f'{tag}.gpu'
     frees = [int(float(l.split(',')[1])) for l in gp.read_text().splitlines() if l.count(',') >= 5] if gp.exists() else []
     rootend = (LOGS / f'{tag}.root.end').read_text().split() if (LOGS / f'{tag}.root.end').exists() else []

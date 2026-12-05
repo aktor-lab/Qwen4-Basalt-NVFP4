@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Item #153 one cold ABBA arm: fresh basalt server (serve.server) + bench/speed_receipt.py. Adapted from Item #107 (DGX Spark #1)."""
+"""Internal run one cold ABBA arm: fresh basalt server (serve.server) + bench/speed_receipt.py. Adapted from internal run (DGX Spark #1)."""
 import argparse, json, os, pathlib, re, shutil, signal, subprocess, sys, threading, time, urllib.request
 
-I = pathlib.Path.home() / "item153"
+I = pathlib.Path.home() / "run"
 PYTHON = str(I / "venv/bin/python")
 MODEL = str(pathlib.Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(I / "src/data/profiles/qwen4exp-40x256.prof")

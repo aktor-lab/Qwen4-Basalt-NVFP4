@@ -1,12 +1,12 @@
 #!/bin/bash
-# Item #210 optbot174 D-cut adaptive verify (55cecfda) vs RC1 4e74c440, 16 GB S128 gate.
+# Internal run optbot174 D-cut adaptive verify (55cecfda) vs RC1 4e74c440, 16 GB S128 gate.
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/qwen4-bench/item210
-export TMPDIR=<work>/qwen4-bench/item210/tmp
+cd <work>/qwen4-bench/run
+export TMPDIR=<work>/qwen4-bench/run/tmp
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/qwen4-bench/item210/cas
+cas_dir=<work>/qwen4-bench/run/cas
 script=$1; tag=$2
 shift 2
 mkdir -p logs cache tmp
@@ -36,7 +36,7 @@ test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
 io_snap > "logs/$tag.io.before"
-name="brain0-item210-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CTX -e NEW \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

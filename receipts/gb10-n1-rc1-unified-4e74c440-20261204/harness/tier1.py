@@ -1,4 +1,4 @@
-"""Item #93 Tier-1 exact greedy parity on DGX Spark #1 GB10: RC 4e74c440 vs base 1a4c7f07.
+"""Internal run Tier-1 exact greedy parity on DGX Spark #1 GB10: RC 4e74c440 vs base 1a4c7f07.
 
 Runs the engines directly on the stdin protocol (--serve) with --deterministic-parity, fixed positive residency
 (--expert-profile + --expert-cache 10240, adapt swaps 0), the card's common flags, --ple-io mapped and

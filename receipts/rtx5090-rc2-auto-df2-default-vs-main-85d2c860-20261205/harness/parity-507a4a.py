@@ -1,17 +1,17 @@
-"""Item #244 greedy token-ID parity on the bundled-DFlash2 pack 85d2c8607e.
+"""Internal run greedy token-ID parity on the bundled-DFlash2 pack 85d2c8607e.
 
 Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators.
 
 The new default (no --drafter: the build selects dflash2-nvfp4 itself) must be bit-exact against the same
 build with an explicit --drafter dflash2-nvfp4 and with --spec 0.  Each leg is one fresh `basalt --serve`
-(stdin wire) in the ubuntu:26.04 container (glibc 2.43) used for Item #234; rows and fixtures as in
-Item #234's parity-5d9b16.py: 7 greedy solo rows plus one 4-slot BGEN round, 3,840 tokens a leg.
+(stdin wire) in the ubuntu:26.04 container (glibc 2.43) used for internal run; rows and fixtures as in
+Internal run's parity-5d9b16.py: 7 greedy solo rows plus one 4-slot BGEN round, 3,840 tokens a leg.
 """
 import argparse, hashlib, json, subprocess, time
 from pathlib import Path
 
-W = Path.home() / "qwen4-work/item244-auto-df2"
-W234 = Path.home() / "qwen4-work/item234-community1"
+W = Path.home() / "qwen4-work/auto-df2"
+W234 = Path.home() / "qwen4-work/community1"
 DOCKER = ["docker", "run", "--rm", "-i", "--device", "nvidia.com/gpu=all", "--network", "host",
           "-v", "/usr/local/cuda-13/targets/x86_64-linux/lib:/cudalib:ro", "-e", "LD_LIBRARY_PATH=/cudalib",
           "-v", f"{W}:/w", "-v", f"{W234}:/w234:ro", "-w", "/w", "ubuntu:26.04"]

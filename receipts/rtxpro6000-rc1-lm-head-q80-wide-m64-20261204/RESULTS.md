@@ -1,4 +1,4 @@
-# Item #149 — Tier-3 Official #1263 Qualification: Wide M=16/32/64 Q8_0 MMA LM Head (`4cec02b5`) on RTX PRO 6000 Blackwell
+# Internal run — Tier-3 Official #1263 Qualification: Wide M=16/32/64 Q8_0 MMA LM Head (`4cec02b5`) on RTX PRO 6000 Blackwell
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)  
 **Date:** 2026-12-04  
@@ -8,7 +8,7 @@
 
 ## Headline Summary
 
-Candidate `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`Maxrio9/basalt-lab`, parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) batches `native_q80_mma_kernel` into `native_q80_mma_wide_kernel` for `M = 9..64` columns so the ~540 MB Q8_0 LM head is read once per wide decode step instead of `ceil(rows/8)` times.
+Candidate `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`private lab engine`, parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) batches `native_q80_mma_kernel` into `native_q80_mma_wide_kernel` for `M = 9..64` columns so the ~540 MB Q8_0 LM head is read once per wide decode step instead of `ceil(rows/8)` times.
 
 - **Crosses >= +5% breakthrough at BOTH `c=32` and `c=64` in BOTH Plain and DFlash2 at 8K context:**
   - **DFlash2 `c=64`:** **2,138.26 -> 2,299.87 tok/s (+7.56% vs mean, 95% CI `[+7.47%, +8.00%]`; +7.51% vs best)** (`29.93 -> 27.83 ms/window`, `-2.10 ms/win`)
@@ -25,7 +25,7 @@ Candidate `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`Maxrio9/basalt-lab`, pare
 
 | Artifact | Value |
 |---|---|
-| Candidate commit | `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`Maxrio9/basalt-lab`) |
+| Candidate commit | `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` (`private lab engine`) |
 | Candidate binary SHA-256 | `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e` (staged `sm_120` CAS artifact; glibc/CUDA ABI verified on `RTX PRO 6000 box`) |
 | Baseline RC1 commit | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` |
 | Baseline binary SHA-256 | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |

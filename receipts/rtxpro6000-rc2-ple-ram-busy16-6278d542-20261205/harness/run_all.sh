@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Item #260 driver: exact greedy parity (fail fast) -> cold bracketed ABBA (decode + concurrency only; prefill skipped).
+# Internal run driver: exact greedy parity (fail fast) -> cold bracketed ABBA (decode + concurrency only; prefill skipped).
 # Same Unified RC2 6278d542 CAS binary (a47d58bb) in every arm. No sudo, no prlimit, stock power/clocks.
 set -euo pipefail
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
-cd /scratch/work/item260-rc2-ple-ram-busy16-6278d542
+cd /scratch/work/rc2-ple-ram-busy16-6278d542
 { date -u +%FT%TZ; hostname; uname -r; echo "ulimit -l: $(ulimit -l)"; echo "ulimit -Hl: $(ulimit -Hl)";
   echo "THP enabled: $(cat /sys/kernel/mm/transparent_hugepage/enabled)"; free -m; grep -E 'MemAvailable|AnonHugePages' /proc/meminfo;
   cat /proc/driver/nvidia/version; ls -l /usr/lib/x86_64-linux-gnu/libcuda.so.1; nvidia-smi 2>&1 | head -2 || true;

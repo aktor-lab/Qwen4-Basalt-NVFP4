@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #288 per-workload palindromic ABBA analyzer: --ple-io direct (A) vs mapped (B) vs ram (C).
+"""Internal run per-workload palindromic ABBA analyzer: --ple-io direct (A) vs mapped (B) vs ram (C).
 
 prose, code, conv, structured reported separately; primary = unweighted prose+code+conv (never structured).
 Concurrency judged on per-stream decode, ms/win and E2E agg (never bimodal median_agg_decode_tok_s).
@@ -10,7 +10,7 @@ import json
 import statistics
 from pathlib import Path
 
-I = Path.home() / "item288"
+I = Path.home() / "run"
 WORKLOADS = ("prose", "code", "conv", "structured")
 PRIMARY = ("prose", "code", "conv")
 CONCS = (1, 4, 8)

@@ -12,7 +12,7 @@
 | | |
 |---|---|
 | Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), `basalt-sm121`, queue card `optbot113-rc1-resident-plan-o-n-sm121`, lease epoch 11 |
-| Candidate | `Maxrio9/basalt-lab` `opt/qwen4-rc1-resident-plan-o-n` @ `849ba39e`, "qwen4exp: plan resident expert groups in linear work". basalt sha256 `30d791a2cde963f43954e1f70e8c47a61455de7f44f65012ceca099087614a76`, built on DGX Spark #1 (Grace cores 12-19, ccache `~/qwen4-ccache`) and staged in CAS `~/qwen4-cas/30d791a2…/` |
+| Candidate | `private lab engine` `opt/qwen4-rc1-resident-plan-o-n` @ `849ba39e`, "qwen4exp: plan resident expert groups in linear work". basalt sha256 `30d791a2cde963f43954e1f70e8c47a61455de7f44f65012ceca099087614a76`, built on DGX Spark #1 (Grace cores 12-19, ccache `~/qwen4-ccache`) and staged in CAS `~/qwen4-cas/30d791a2…/` |
 | Baseline | RC1 `4e74c440`, basalt sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d` (pre-staged CAS, not rebuilt) |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt`; DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2` |
 | Prefill | **Skipped**, per the owner directive to run decode and high concurrency only. TTFT is still recorded at 8K. |
@@ -28,7 +28,7 @@ The commit replaces the single-block `resident_plan_kernel` with a version that 
 
 The old comparison scan is kept as `resident_plan_large_kernel` for `n_expert > 256`. The kernel runs only on the zero-doorbell graph, which needs every routed expert resident in VRAM. That is the GB10 card setting (`--expert-cache 10240` = 40 layers × 256 experts).
 
-Tier-0 is a ptxas diff against the `4e74c440` log, the same `ptxas-diff.py` used for Item #84 (`tier0/tier0_ptxas_diff_vs_4e74c440.json`). Result: **PASS**.
+Tier-0 is a ptxas diff against the `4e74c440` log, the same `ptxas-diff.py` used for internal run (`tier0/tier0_ptxas_diff_vs_4e74c440.json`). Result: **PASS**.
 - 114/114 CUDA units. Functions go from 4058 to 4059; the one added is `resident_plan_large_kernel`.
 - Spill stores, spill loads and stack bytes are identical (37036 / 83128 / 20472). No record is new or increased.
 - Max static smem is 48128 B, against a 101376 B (99 KiB) limit.

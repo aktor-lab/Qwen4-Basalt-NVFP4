@@ -1,4 +1,4 @@
-# Item #78 — `MADV_WILLNEED` on the RTX 5060 Ti 16 GB
+# Internal run — `MADV_WILLNEED` on the RTX 5060 Ti 16 GB
 
 **REJECT for deployment.** The opt-in startup advice did not deliver a clean ≥5% improvement on first-request latency. Across six cells, median H0 decode rose **3.37%** and warm decode rose **5.73%**. Startup took **15.93%** longer. From process launch, the first token took **3.15%** longer and the last token took **1.21%** longer. The descriptive 95% bootstrap interval for the median launch-to-completion change was **−7.47% to +2.90%** across cells. See the arm-level ranges below and in `abba-summary.json`.
 

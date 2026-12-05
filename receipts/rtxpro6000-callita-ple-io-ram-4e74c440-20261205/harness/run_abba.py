@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Item #250: cold bracketed 8K decode & concurrency ABBA of --ple-io ram (B_ram) and --ple-io ram +
+"""Internal run: cold bracketed 8K decode & concurrency ABBA of --ple-io ram (B_ram) and --ple-io ram +
 df2_c4_cap=8,df2_busy_slots=8 (C_ram_cap8_busy8) vs --ple-io direct (A_direct) on the untouched RC1 4e74c440
 binary (CAS 72cc3331), RTX PRO 6000 (sm_120). Zero builds, zero kernel edits; same binary in every arm.
 Brackets: "ab" = A1->B1->B2->A2; "abc" = A1->B1->C1->C2->B2->A2 (symmetric, gives B-vs-A, C-vs-A, C-vs-B).
-Derived from the Item #237 harness. Upstream credit: CallitaCrushes/blackwell-builder-lab (MIT, 132aba88).
+Derived from the internal run harness. Upstream credit: CallitaCrushes/blackwell-builder-lab (MIT, 132aba88).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import argparse
@@ -19,7 +19,7 @@ import subprocess
 import threading
 import time
 
-ROOT = Path("/scratch/work/item250-callita-ple-io-ram-4e74c440")
+ROOT = Path("/scratch/work/callita-ple-io-ram-4e74c440")
 ABBA_OUT = ROOT / "abba"
 BIN = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BIN_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -137,7 +137,7 @@ def make_panel(mode: str, c: int, reps: int):
         prompts = []
         for slot in range(c):
             p = list(raw)
-            nonce = f"item250-abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
+            nonce = f"abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
             p[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
             p[21] = str(1000 + idx * 100 + slot)
             prompts.append(",".join(p))

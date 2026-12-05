@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-OUT="$HOME/qwen4-work/item186"
+OUT="$HOME/qwen4-work/run"
 BASE_BIN="$HOME/qwen4-cas/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/basalt"
 CAND_DIGEST="$(python3 -c 'import json; print(json.load(open("'"$OUT/tier0_55cecfda_sm121.json"'"))["binary_sha256"])')"
 CAND_BIN="$HOME/qwen4-cas/$CAND_DIGEST/basalt"
@@ -11,8 +11,8 @@ echo "=== Step 4b-1: Exact parity spot-check for df2_busy_slots=8,df2_dcut=1 at 
 python3 - "$CAND_BIN" "$OUT/parity" <<'PY'
 import json, sys
 from pathlib import Path
-sys.path.insert(0, str(Path.home() / "qwen4-work/item186"))
-import item186_parity as p
+sys.path.insert(0, str(Path.home() / "qwen4-work/run"))
+import parity as p
 
 cand_bin = sys.argv[1]
 out_root = Path(sys.argv[2])
@@ -57,7 +57,7 @@ for n, tag in [(4, "c4"), (8, "c8"), (16, "c16")]:
         "engine_meta": cand["engine_meta"],
     }
 
-rep = {"schema": "item186-parity-busy8/1", "overall_pass": all_ok, "results": results}
+rep = {"schema": "parity-busy8/1", "overall_pass": all_ok, "results": results}
 (out_root / "parity_busy8_summary.json").write_text(json.dumps(rep, indent=2) + "\n")
 print(json.dumps(rep, indent=2), flush=True)
 if not all_ok:

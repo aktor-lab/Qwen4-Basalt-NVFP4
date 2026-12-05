@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Item #250 cold bracketed ABBA driver (decode + concurrency only; prefill skipped). Same CAS binary in every arm.
+# Internal run cold bracketed ABBA driver (decode + concurrency only; prefill skipped). Same CAS binary in every arm.
 set -euo pipefail
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
-cd /scratch/work/item250-callita-ple-io-ram-4e74c440
+cd /scratch/work/callita-ple-io-ram-4e74c440
 python3 -c 'import json,sys; d=json.load(open("parity/summary.json")); sys.exit(0 if d["all_pass"] and "fail" not in d else 1)' || { echo "PARITY NOT PASSED - refusing ABBA"; exit 3; }
 H="python3 -u harness/run_abba.py"
 # DF2 c=1 with extra reps (24 steady samples/leg) to resolve RTX 5090 box's 3.11% A-spread

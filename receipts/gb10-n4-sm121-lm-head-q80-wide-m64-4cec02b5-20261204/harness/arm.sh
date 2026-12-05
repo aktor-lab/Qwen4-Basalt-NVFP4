@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # arm.sh <name> <A|B> <dflash2|plain>   A = base 4e74c440, B = cand 4cec02b5 (both built on DGX Spark #4, sm_121a).
 set -u
-I=$HOME/item153; R=$I/abba; DF=$HOME/models/RadixArk--Qwen4-35B-A3B-Dflash2
+I=$HOME/run; R=$I/abba; DF=$HOME/models/RadixArk--Qwen4-35B-A3B-Dflash2
 name=$1; side=$2; dr=$3
 if [ "$side" = A ]; then wt=$I/base; bin=$I/bin/base/basalt; lab=basalt-4e74c440; else wt=$I/src; bin=$I/bin/src/basalt; lab=basalt-4cec02b5; fi
 EXP="a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40"

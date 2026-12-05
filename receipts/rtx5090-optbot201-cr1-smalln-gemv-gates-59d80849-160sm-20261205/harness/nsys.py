@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #292: nsys kernel-launch proof for CR-1 59d80849 on the 170-SM RTX 5090 (sm_120a).
+Internal run: nsys kernel-launch proof for CR-1 59d80849 on the 170-SM RTX 5090 (sm_120a).
 Per arm (A, B1, B2, B12) x mode (spec0, spec8 DFlash2): one raw --serve session under
 `nsys profile --trace=cuda --cuda-graph-trace=node` (graph-replayed kernels are traced per node), workload =
 solo 8K GEN 64 + BGEN width 4 + BGEN width 8 (64 tokens each), then QUIT. Kernel instance counts come from
@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import parity_item292 as P  # noqa: E402
+import parity as P  # noqa: E402
 
 NSYS = "/usr/local/bin/nsys"
 OUT = P.ROOT / "nsys"

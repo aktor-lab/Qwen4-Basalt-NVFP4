@@ -1,8 +1,8 @@
 #!/bin/bash
-# Item #263 RTX 5090 box job 1: exact greedy parity (spec0 + spec8 DF2) via fast_gate Tier 1 --parity-first.
+# Internal run RTX 5090 box job 1: exact greedy parity (spec0 + spec8 DF2) via fast_gate Tier 1 --parity-first.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Pre-built CAS binaries only; no builds.
 set -euo pipefail
-D=<work>/qwen4-work/item263-df2-window-cap-736b4dec
+D=<work>/qwen4-work/df2-window-cap-736b4dec
 H=$D/harness
 cd $D
 sha256sum -c binaries.sha256
@@ -17,7 +17,7 @@ RC=$?; echo "TIER1_RC=$RC"
 python3 - <<'PY'
 import json
 for m in ("spec0","spec8"):
-    s=json.load(open(f"<work>/qwen4-work/item263-df2-window-cap-736b4dec/parity/{m}-summary.json"))
+    s=json.load(open(f"<work>/qwen4-work/df2-window-cap-736b4dec/parity/{m}-summary.json"))
     print(m, "passed", s["passed"])
     for k,v in s["comparisons"].items():
         print(" ", k, {w:f'{e["matched_tokens"]}/{e["total_tokens"]}' for w,e in v["by_width"].items()}, "mism", len(v["mismatches"]))

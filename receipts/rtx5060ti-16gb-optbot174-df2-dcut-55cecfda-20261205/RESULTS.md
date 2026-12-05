@@ -1,4 +1,4 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): D-cut uniform adaptive DFlash2 verify `55cecfda` (`df2_dcut=1` vs `df2_dcut=0` vs RC1 `4e74c440`), Item #210
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120`, S128 partial residency): D-cut uniform adaptive DFlash2 verify `55cecfda` (`df2_dcut=1` vs `df2_dcut=0` vs RC1 `4e74c440`), internal run
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -21,28 +21,28 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 > - **Flag: production-scheduling token IDs diverge with `df2_dcut=1`.** This is without `--deterministic-parity`. 3 of 16 streams diverge at c=4 and 3 of 32 at c=8, and the divergence is repeatable launch to launch: identical in all 4 `dcut1` launches of both orders.
 >   - In one c=8 stream the divergence starts at token 0, and that stream stops early at 45 tokens.
 >   - RC1 and `dcut0` are identical across all launches.
->   - The cause is that D-cut changes the verify-window shapes (M rows), and batched-GEMM reductions are shape-dependent outside deterministic-parity mode. The same effect is the slot-reuse token-0 flip seen in Item #190.
+>   - The cause is that D-cut changes the verify-window shapes (M rows), and batched-GEMM reductions are shape-dependent outside deterministic-parity mode. The same effect is the slot-reuse token-0 flip seen in internal run.
 >   - It is not a correctness failure, since the deterministic gate is exact, but it means D-cut is **not production-ID-stable vs RC1**.
 > - **Memory and safety:** minimum free VRAM was **10,373 MiB** for `dcut1` at c=8, vs 10,375 MiB for RC1 and `dcut0`. Root `/` kept at least **16.48 GB** free (16,480,649,216 B minimum). There was no OOM, crash, ERR or BWAIT, and the device tail ran in every launch. GPU 1 (Vault) was never touched or probed.
 > - **≥+5% breakthrough on this card: NO.**
 
-Queue item: Item #210, card `queue/basalt-sm120/015-optbot174-df2-dcut-adaptive-verify-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=11`).
+Queue item: Internal run, card `queue/basalt-sm120/015-optbot174-df2-dcut-adaptive-verify-sm120-brain0-16gb.json` (`RTX 5060 Ti box`, `lease_epoch=11`).
 
 ## Binaries and setup
 
 | Role | Commit | Binary SHA-256 (verified on RTX 5060 Ti box) |
 |---|---|---|
-| Candidate | `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (`Maxrio9/basalt-lab` `opt/qwen4-rc1-dcut-adaptive-verify`) | `2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc` |
+| Candidate | `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (`private lab engine` `opt/qwen4-rc1-dcut-adaptive-verify`) | `2d8560c6657c8e750cb2899cfc27fa08767a7bdba001b26588bd912cc8fceefc` |
 | Baseline (RC1) | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
 
 - **No builds and no kernel edits.** The candidate is the pre-built `sm_120a` CAS artifact from RTX PRO 4500 box, built with Ubuntu 24.04, GCC 13.3.0 and CUDA 13.0.2, and Tier-0 passed with 0 `.cu` files touched. It was streamed to RTX 5060 Ti box and its SHA-256 was checked on arrival (`tier1_parity/binaries.sha256`).
-- **No glibc workaround was needed.** The highest symbol version this CAS needs is `GLIBC_2.38`, so it runs directly on the container's Debian glibc 2.41, as RC1 does. This is unlike Item #196.
+- **No glibc workaround was needed.** The highest symbol version this CAS needs is `GLIBC_2.38`, so it runs directly on the container's Debian glibc 2.41, as RC1 does. This is unlike internal run.
 - **Hardware and isolation:** NVIDIA GeForce RTX 5060 Ti 16 GB, GPU 0 only.
   - The env was `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` with CDI `nvidia.com/gpu=0`, and the container asserted that `/dev/nvidia1` is absent.
-  - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the Item #61 CUDA 13 runtime overlay.
-  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/item210/` on ZFS `/home`.
-  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 11 --profile iterate` (jobs `item210-gate`, `item210-bench` and `item210-bench-baraab`).
-- **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` and the pinned Item #61 DFlash2 drafter (`/dflash2`).
+  - The container ran `python:3.12-slim` with `--memory=15g --memory-swap=15g` and the internal run CUDA 13 runtime overlay.
+  - All staging, logs and `TMPDIR` lived under `<work>/qwen4-bench/run/` on ZFS `/home`.
+  - Every launch went through `qwen4/tools/gpu_run.py run --gpu RTX 5060 Ti box --lease-epoch 11 --profile iterate` (jobs `gate`, `bench` and `bench-baraab`).
+- **Model, profile and drafter:** `Qwen4-35B-A3B-NVFP4.basalt` with `qwen4exp-40x256.prof` and the pinned internal run DFlash2 drafter (`/dflash2`).
 - **S128 recipe (all arms):**
   ```
   --kv int8 --kv-resident 0 --expert-cache 128 --ple-io direct --mmap-experts
@@ -61,7 +61,7 @@ Queue item: Item #210, card `queue/basalt-sm120/015-optbot174-df2-dcut-adaptive-
 Harness: `harness/gate210.py`, driven by `fast_gate.py --candidate 55cecfda… --track basalt --arch sm_120 --tier 1 --parity-first --quality-mode exact`.
 
 - **Oracles:**
-  - c=4: the Item #106 RC1 `all-ids.jsonl`, produced by the same binary `72cc3331…`.
+  - c=4: the internal run RC1 `all-ids.jsonl`, produced by the same binary `72cc3331…`.
   - c=1: a fresh RC1 spec 0 solo run made here.
 - **Fail-closed:** the gate aborts on the first mismatch.
 
@@ -80,12 +80,12 @@ Harness: `harness/gate210.py`, driven by `fast_gate.py --candidate 55cecfda… -
 | **Total (candidate)** | **4,224 / 4,224** | **4,224 / 4,224** | | | | | |
 
 - `fast_gate.py` returned `PASS` (`unlocks_tier2: true`), with 1,408 matched tokens for spec_0 and 2,816 for spec_8.
-- The `df2_dcut=0` row is identical to the Item #106 RC1 values, which confirms the default-off path.
+- The `df2_dcut=0` row is identical to the internal run RC1 values, which confirms the default-off path.
 - At c=1, D-cut is inert by design (`min_bs=2`), so the solo drafts are identical.
 
 ## 2. Gate 2: matched iterate bracket (`tier2_bench/`)
 
-Harness: `harness/measure210.py` (the Item #155/#196 wire protocol), `bench210.py` (bracket driver) and `analyze210.py` (per-order and pooled analysis).
+Harness: `harness/measure210.py` (the internal runs wire protocol), `bench210.py` (bracket driver) and `analyze210.py` (per-order and pooled analysis).
 
 - **Launches:** each launch is a new process. It serves a cold H0 request (chat) and then 3 warm-steady requests (thinking, code, chat).
 - **Prompts:** 2,048 tokens per stream with deterministic padding and zero prefix reuse, plus 128 greedy tokens. All streams are submitted with BGEN `more=1`.
@@ -133,7 +133,7 @@ Metric definitions:
   - Each narrower window still pays almost the full miss cost, so the extra acceptance (68% → 78%) is spent on more, smaller windows.
   - At c=4 the trade is roughly break-even to slightly positive (pooled +6.4%, which is not robust). At c=8 it is neutral.
 - **Separate finding, c=8 vs RC1:** both `55cecfda` arms read −6.5% vs RC1 in warm decode, with clean 4-vs-4 separation in both orders, even though `dcut0` produces the same IDs, acceptance and windows as RC1. The diff is host-only (`batch_plan` and `session_engine`), so the likely cause is either code-layout or host-path overhead in the rebuilt CAS, or residual ZFS-stall order effects. **This needs a check before any 55cecfda-based stack ships on 16 GB.** A good test is an A/A of RC1 vs `55cecfda dcut0` at c=8 with the `1f760013` MADV fix.
-- **Recommendation:** do not enable `df2_dcut=1` in the 16 GB S128 recipe. Keep it as a resident-card lever: PRO 4500 Item #190 showed +16.2% at c=4 and +14.0% at c=8, and GB10 Item #186 showed +8.9% at c=4. If D-cut is to help on partial-residency cards, its cost model needs a CPU-miss term (`fixed` of about 150–300 ms per window), or it should be gated off when `--expert-cache` is below the resident set.
+- **Recommendation:** do not enable `df2_dcut=1` in the 16 GB S128 recipe. Keep it as a resident-card lever: PRO 4500 internal run showed +16.2% at c=4 and +14.0% at c=8, and GB10 internal run showed +8.9% at c=4. If D-cut is to help on partial-residency cards, its cost model needs a CPU-miss term (`fixed` of about 150–300 ms per window), or it should be gated off when `--expert-cache` is below the resident set.
 
 ## Files
 

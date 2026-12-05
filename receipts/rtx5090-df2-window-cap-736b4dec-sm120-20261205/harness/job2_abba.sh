@@ -1,9 +1,9 @@
 #!/bin/bash
-# Item #263 RTX 5090 box job 2: --profile iterate cold A1->B1->B2->A2 (DF2 c=1,4,8 + Plain c=8), analysis, fast_gate Tier 2.
+# Internal run RTX 5090 box job 2: --profile iterate cold A1->B1->B2->A2 (DF2 c=1,4,8 + Plain c=8), analysis, fast_gate Tier 2.
 # A = 32a97ea7 (RC2 6278d542) + BASE_EXP; B = 736b4dec sm_120 CAS + BASE_EXP + df2_c4_cap=16.
 # Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Pre-built CAS binaries only; no builds.
 set -euo pipefail
-D=<work>/qwen4-work/item263-df2-window-cap-736b4dec
+D=<work>/qwen4-work/df2-window-cap-736b4dec
 H=$D/harness
 cd $D
 sha256sum -c binaries.sha256
@@ -11,7 +11,7 @@ python3 -u $H/abba-bc6fe2.py
 python3 $H/analyze-86a4d3.py > $D/speed/analysis.json
 python3 - <<'PY'
 import json
-D="<work>/qwen4-work/item263-df2-window-cap-736b4dec"
+D="<work>/qwen4-work/df2-window-cap-736b4dec"
 a=json.load(open(f"{D}/speed/analysis.json"))
 df2=a["cap16-df2-c1c4c8"]["cells"]; pl=a["cap16-plain-c8"]["cells"]
 def m(c,leg,k): return c[k][leg]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #259 (card item239-gb10-rc3-unified-sm121, DGX Spark #2 sm_121a): exact greedy token-ID parity,
+"""Internal run (card gb10-rc3-unified-sm121, DGX Spark #2 sm_121a): exact greedy token-ID parity,
 RC3 5ca68ce9 (B) vs RC2 6278d542 (A), champion flag set.
 
 Verifies (c=1 solo x3 prompts @256 tok + overlapping BGEN rounds c=2,4,8 @128 tok/slot, T=0, seed=42):
@@ -26,7 +26,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item239-rc3-5ca68ce9"
+SRC = HOME / "qwen4-work/wt-rc3-5ca68ce9"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 

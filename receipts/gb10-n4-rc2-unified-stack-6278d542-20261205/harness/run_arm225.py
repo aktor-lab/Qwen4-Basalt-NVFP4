@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Item #225 one cold ABBA arm: fresh basalt serve.server + bench/speed_receipt.py --profile iterate.
+"""Internal run one cold ABBA arm: fresh basalt serve.server + bench/speed_receipt.py --profile iterate.
 
-A = RC1 4e74c440 (~/item225/bin/base/basalt)
-B = Unified RC2 6278d542 (~/item225/bin/cand/basalt)
+A = RC1 4e74c440 (~/run/bin/base/basalt)
+B = Unified RC2 6278d542 (~/run/bin/cand/basalt)
 """
 from __future__ import annotations
 
@@ -21,9 +21,9 @@ import threading
 import time
 import urllib.request
 
-I = pathlib.Path.home() / "item225"
+I = pathlib.Path.home() / "run"
 SRC = I / "src"
-PYTHON = str(pathlib.Path.home() / "item153/venv/bin/python")
+PYTHON = str(pathlib.Path.home() / "run/venv/bin/python")
 MODEL = str(pathlib.Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DF2 = str(pathlib.Path.home() / "models/RadixArk--Qwen4-35B-A3B-Dflash2")
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
@@ -181,7 +181,7 @@ def main() -> None:
     ap.add_argument("--max-running", required=True)
     ap.add_argument("--max-tokens", default="200")
     ap.add_argument("--workloads", default="code,structured")
-    ap.add_argument("--nonce-seed", default="item225-rc2-8k-v1")
+    ap.add_argument("--nonce-seed", default="rc2-8k-v1")
     a = ap.parse_args()
 
     out = pathlib.Path(a.out_dir)

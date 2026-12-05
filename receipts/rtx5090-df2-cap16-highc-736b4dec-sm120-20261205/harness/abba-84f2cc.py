@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #282 (card sm120-df2-c4-cap16-sm-gated-default-5090; high-c pre-gate, reuses Item #263 CAS binaries) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, 96 MB L2, sm_120a).
+Internal run (card sm120-df2-c4-cap16-sm-gated-default-5090; high-c pre-gate, reuses internal run CAS binaries) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, 96 MB L2, sm_120a).
 Cold ABBA A1->B1->B2->A2 per panel, fresh server per leg; 8K int8 decode+concurrency. Zero builds on RTX 5090 box: pre-built CAS binaries only (built on RTX PRO 4500 box in nvidia/cuda:13.0.2-devel-ubuntu24.04, CUDA 13.0.88 + GCC 13.3).
   base  = fbc8f92d (Unified RC2 6278d542)                     + BASE_EXP
   cand0 = 5f16aa02 (736b4dec, sm_120 default: cap is sm_121-guarded) + BASE_EXP   (binary identity check)
@@ -21,10 +21,10 @@ import threading
 from pathlib import Path
 
 
-ROOT = Path("<work>/qwen4-work/item282-cap16-highc-736b4dec")
+ROOT = Path("<work>/qwen4-work/cap16-highc-736b4dec")
 WORK = ROOT.parent
 MODELS = Path.home() / "models"
-SERVE_SRC = WORK / "item4-screen/src-rebase1263"
+SERVE_SRC = WORK / "screen/src-rebase1263"
 SERVER_PYTHON = Path.home() / "runs/basalt5090/py/bin/python"
 MODEL = "RadixArk--Qwen4-35B-A3B-NVFP4"
 PORT = "24995"
@@ -188,7 +188,7 @@ def run_leg(panel, leg, arm_name, spec, concurrency, *, reps=2, max_tokens=200, 
                 "--max-tokens", str(max_tokens),
                 "--calibrate-prompts", "--cal-cache", str(CAL_CACHE),
                 "--prompt-token-tolerance-pct", "1",
-                "--nonce-seed", f"item282-{panel}-v1",
+                "--nonce-seed", f"run-{panel}-v1",
                 "--out", str(out / "receipt.json"),
             ]
             (out / "bench-command.txt").write_text(shlex.join(bench) + "\n")

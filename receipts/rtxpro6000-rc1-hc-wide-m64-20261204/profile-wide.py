@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 from parity import BASE, ROOT, write_json
 
-ORIGINAL = Path("/scratch/work/item102-pro6000-high-conc-profile/run_profile.py")
-spec = importlib.util.spec_from_file_location("item102_profile", ORIGINAL)
+ORIGINAL = Path("/scratch/work/pro6000-high-conc-profile/run_profile.py")
+spec = importlib.util.spec_from_file_location("profile", ORIGINAL)
 profile = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(profile)
 profile.OUT = ROOT / "nsys"

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Item #273 one cold ABBA arm on DGX Spark #4 (GB10 sm_121a): fresh basalt serve.server + bench/speed_receipt.py --profile iterate.
+"""Internal run one cold ABBA arm on DGX Spark #4 (GB10 sm_121a): fresh basalt serve.server + bench/speed_receipt.py --profile iterate.
 
 Compares under identical canonical GB10 RC2 flags:
-  A (rc2):  Maxrio9/basalt-lab@6278d542 (CAS 717907b3)
-  B (cand): Maxrio9/basalt-lab@23f161be (RC2 + default-on q80p_center_seed + batch_vhead_screen)
+  A (rc2):  private lab engine @ 6278d542 (CAS 717907b3)
+  B (cand): private lab engine @ 23f161be (RC2 + default-on q80p_center_seed + batch_vhead_screen)
 Workloads: prose,code,conv,structured (per-workload gating; never collapse into struct-heavy composite).
 """
 from __future__ import annotations
@@ -23,9 +23,9 @@ import threading
 import time
 import urllib.request
 
-I = pathlib.Path.home() / "item273"
+I = pathlib.Path.home() / "run"
 SRC = I / "src"
-PYTHON = str(pathlib.Path.home() / "item153/venv/bin/python")
+PYTHON = str(pathlib.Path.home() / "run/venv/bin/python")
 MODEL = str(pathlib.Path.home() / "models/Qwen4-35B-A3B-NVFP4.basalt")
 DF2 = str(pathlib.Path.home() / "models/RadixArk--Qwen4-35B-A3B-Dflash2")
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
@@ -170,7 +170,7 @@ def main() -> None:
     p.add_argument("--reps", type=int, default=2)
     p.add_argument("--max-tokens", default="200")
     p.add_argument("--max-running", default="8")
-    p.add_argument("--nonce-seed", default="item273-rc2-callita-8k-v1")
+    p.add_argument("--nonce-seed", default="rc2-callita-8k-v1")
     p.add_argument("--preseed-only", action="store_true")
     a = p.parse_args()
 

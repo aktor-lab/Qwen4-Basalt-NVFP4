@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 
 ## Verdict: **PASS / COMPLETE** (+4.90% c=1, +1.92% c=4, +1.27% c=8 ABBA Pareto Win)
 
-- **Candidate:** `Maxrio9/basalt-lab` `wave8/ka3b-fp4-dense-kbt16-fix` @ `dc18297dd43ca91b4c003ceb2140b13c1ab0cb8a` (`sm_121a`, CAS SHA-256 `70b288d940373d5a9a2df55a09a6b0132bbd2d0eb78cfff32d5ca6e96fb2dbd9`)
+- **Candidate:** `private lab engine` `wave8/ka3b-fp4-dense-kbt16-fix` @ `dc18297dd43ca91b4c003ceb2140b13c1ab0cb8a` (`sm_121a`, CAS SHA-256 `70b288d940373d5a9a2df55a09a6b0132bbd2d0eb78cfff32d5ca6e96fb2dbd9`)
 - **Base:** `86e1b56dcbc184d3ed40f9cf67dc6c6f75a3c7af` (`sm_121a`, SHA-256 `a0698c2bf592966020bb5033b7ee4fd4db4a8ba56f01b237a99be3c4ab70e8ca`)
 - **Config:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (`--spec 8 --ple-io ram --answer-room 0 --prompt-cache 0`)
 

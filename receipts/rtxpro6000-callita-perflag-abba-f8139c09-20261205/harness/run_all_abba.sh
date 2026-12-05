@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Item #237 per-flag cold ABBA driver (decode + concurrency only; prefill skipped).
+# Internal run per-flag cold ABBA driver (decode + concurrency only; prefill skipped).
 set -euo pipefail
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0
-cd /scratch/work/item237-callita-perflag-f8139c09
+cd /scratch/work/callita-perflag-f8139c09
 H="python3 -u harness/run_abba.py"
 $H --arm arm1  --mode df2   --concurrencies 1
 $H --arm arm1  --mode plain --concurrencies 1

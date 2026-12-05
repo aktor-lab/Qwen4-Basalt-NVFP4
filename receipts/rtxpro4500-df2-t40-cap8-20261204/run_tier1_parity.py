@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tier-1 exact greedy token-ID parity for Item #79 (6fea459319: df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8,df2_solo_policy=0 vs --spec 0 oracle and vs df2_max_t=8 baseline) on RTX PRO 4500.
+"""Tier-1 exact greedy token-ID parity for internal run (6fea459319: df2_max_t=40,df2_c4_cap=8,df2_c8_cap=8,df2_solo_policy=0 vs --spec 0 oracle and vs df2_max_t=8 baseline) on RTX PRO 4500.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import json
@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-WORKDIR = Path("<WORK_DIR>/qwen4-basalt/item79-df2t40cap8")
+WORKDIR = Path("<WORK_DIR>/qwen4-basalt/df2t40cap8")
 MODEL = "<WORK_DIR>/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = "<WORK_DIR>/qwen4-basalt/qwen4exp-40x256.prof"
 DFLASH2 = "<WORK_DIR>/qwen4-basalt/dflash2"

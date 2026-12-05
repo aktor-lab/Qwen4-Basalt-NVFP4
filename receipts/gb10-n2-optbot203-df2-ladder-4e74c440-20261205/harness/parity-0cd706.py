@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #209 (Optbot #203 T1, DGX Spark #2 sm_121a): exact greedy token-ID parity for the zero-code graduated
+"""Internal run (Optbot #203 T1, DGX Spark #2 sm_121a): exact greedy token-ID parity for the zero-code graduated
 DFlash2 ladder on ONE 4e74c440 CAS binary. Arms differ only in --exp:
   A  : df2_busy_slots=8,df2_busy_window=1 (GB10 default)
   B1 : df2_busy_slots=8,df2_busy_window=3
@@ -7,7 +7,7 @@ DFlash2 ladder on ONE 4e74c440 CAS binary. Arms differ only in --exp:
   B3 : df2_busy_slots=16,df2_busy_window=1,df2_c8_cap=24
 Each arm: BGEN c=4 / c=8 / c=16 cold batches (128 tok/slot, 8K fixture in slot 0) at spec=0 and spec=8 --dflash2.
 Checks: arm spec0 == A spec0, arm spec8 == A spec0 (lossless) and arm spec8 == A spec8.
-Reuses item186_parity.run_bgen_session (memguard.sh 2.5 GiB soft / 4s hold / 1.0 GiB hard around every engine).
+Reuses parity.run_bgen_session (memguard.sh 2.5 GiB soft / 4s hold / 1.0 GiB hard around every engine).
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 from __future__ import annotations
@@ -17,11 +17,11 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "qwen4-work/item186"))
-import item186_parity as P  # noqa: E402
+sys.path.insert(0, str(Path.home() / "qwen4-work/run"))
+import parity as P  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from item209_run_arm import ARM_EXP  # noqa: E402
+from run_arm import ARM_EXP  # noqa: E402
 
 CONCS = (4, 8, 16)
 BGEN_NTOK = 128
@@ -65,7 +65,7 @@ def main() -> int:
         return [t for i in range(c) for t in d["rounds"][f"c{c}"]["slots"][str(i)]["ids"]]
 
     expected = sum(c * BGEN_NTOK for c in CONCS)
-    summary = {"schema": "item209-parity/1", "binary": args.bin, "arm_exp": ARM_EXP, "expected_tokens_per_mode": expected, "arms": {}}
+    summary = {"schema": "parity/1", "binary": args.bin, "arm_exp": ARM_EXP, "expected_tokens_per_mode": expected, "arms": {}}
     overall = True
     ref_s0 = [t for c in CONCS for t in flat("A", "spec0", c)]
     ref_s8 = [t for c in CONCS for t in flat("A", "spec8", c)]

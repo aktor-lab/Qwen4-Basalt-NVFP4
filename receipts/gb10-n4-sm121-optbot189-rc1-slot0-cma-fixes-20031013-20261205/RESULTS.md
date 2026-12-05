@@ -1,11 +1,11 @@
-# Item #191 (Optbot #189) — GB10 `sm_121a` Evaluation: RC1 Slot-0 + CMA/THP Pinned-RAM + Verify-Window M-RoPE + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
+# Internal run (Optbot #189) — GB10 `sm_121a` Evaluation: RC1 Slot-0 + CMA/THP Pinned-RAM + Verify-Window M-RoPE + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
 
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-05
 **Host / GPU:** NVIDIA GB10 DGX Spark (`121 GiB` unified LPDDR5x, `sm_121a`, 48 SMs, CUDA `13.0.88`)
 **Model:** `Qwen4-35B-A3B-NVFP4.basalt` (`45.36 GB`) + `RadixArk--Qwen4-35B-A3B-Dflash2`
-**Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
-**Parent / Control:** `Maxrio9/basalt-lab` branch `fix/qwen4-rc1-slot0-admission-parity` @ `54714cdb4437eb21bda3a18f9800921ac6688f35` (built on RC1 `4e74c440` + slot-0 `d77c9e3c`)
+**Candidate:** `private lab engine` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
+**Parent / Control:** `private lab engine` branch `fix/qwen4-rc1-slot0-admission-parity` @ `54714cdb4437eb21bda3a18f9800921ac6688f35` (built on RC1 `4e74c440` + slot-0 `d77c9e3c`)
 **Candidate CAS SHA-256 (`sm_121a`):** `49680e7aa98dc5d54abd0cd55dd566057b23d88b129c7abac931cd9796ba0ae8`
 **Parent Control Binary SHA-256 (`sm_121a`):** `cc62b9d69902757089108e375b5845e558be738d91d96b7bc11a7692b6eee1ed`
 
@@ -98,7 +98,7 @@ Exact `--ple-io ram` startup THP log comparison:
 
 | Build & Mode | Differing Runs | `alone` Slots 0–3 | Breakdown |
 |---|---:|---:|---|
-| Reference RC1 `4e74c440` (`spec 0`, Item #182) | `10 / 24` | `10 / 12` (`2/3` slot-0 fail) | `conv@0` (tok 0), `prose@0` (tok 7), `conv together` 4/4 (tok 46/118), `prose together` 4/4 (tok **0**) |
+| Reference RC1 `4e74c440` (`spec 0`, internal run) | `10 / 24` | `10 / 12` (`2/3` slot-0 fail) | `conv@0` (tok 0), `prose@0` (tok 7), `conv together` 4/4 (tok 46/118), `prose together` 4/4 (tok **0**) |
 | Parent `54714cdb` (`spec 0`, GB10 flags) | **`8 / 24`** | **`12 / 12 PASS`** | `0` alone diffs; `4/4` `struct together` PASS; `conv together` 4/4 (tok 46/118), `prose together` 4/4 (tok **61**) |
 | Parent `54714cdb` (`DFlash2 spec 8`, GB10 flags) | **`8 / 24`** | **`12 / 12 PASS`** | `0` alone diffs; `4/4` `struct together` PASS; `conv together` 4/4 (tok 37/118), `prose together` 4/4 (tok **61**) |
 | **Cand `20031013` (`spec 0`, GB10 flags)** | **`8 / 24`** | **`12 / 12 PASS`** | Identical to `54714cdb`: **`0` alone diffs**, **`0` token-0 diffs**, `4/4` `struct together` PASS |

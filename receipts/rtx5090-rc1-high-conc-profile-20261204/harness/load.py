@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #98 steady-state load: N concurrent streaming requests at ~ctx prompt tokens with long max_tokens.
+Internal run steady-state load: N concurrent streaming requests at ~ctx prompt tokens with long max_tokens.
 Writes <ready> once every stream has produced its first token (all slots decoding), then keeps streaming until killed."""
 import json, sys, threading, time, urllib.request
-sys.path.insert(0, "<work>/qwen4-work/item91-screen/harness")
+sys.path.insert(0, "<work>/qwen4-work/screen/harness")
 from speed_receipt import make_padded_prompt
 url, n, ctx, cpt, ready, max_tok = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), sys.argv[5], int(sys.argv[6])
 WL = ["code", "prose", "structured"]
 first = [None] * n
 def run(i):
-    p = make_padded_prompt(WL[i % 3], ctx, nonce=f"item98-prof-{n}-{i}", chars_per_token=cpt)
+    p = make_padded_prompt(WL[i % 3], ctx, nonce=f"prof-{n}-{i}", chars_per_token=cpt)
     body = json.dumps({"model": "RadixArk--Qwen4-35B-A3B-NVFP4", "messages": [{"role": "user", "content": p}],
                        "max_tokens": max_tok, "temperature": 0, "stream": True}).encode()
     req = urllib.request.Request(url + "/chat/completions", data=body, headers={"Content-Type": "application/json"})

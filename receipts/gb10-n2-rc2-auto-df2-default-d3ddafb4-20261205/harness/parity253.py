@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #253 exact greedy token-ID parity on DGX Spark #6 (GB10 sm_121a), bundled-DF2 pack 85d2c8607e.
+"""Internal run exact greedy token-ID parity on DGX Spark #6 (GB10 sm_121a), bundled-DF2 pack 85d2c8607e.
 
 Required (Tier-1 exact): B default (no drafter flag -> dflash2-nvfp4) == B --drafter dflash2-nvfp4 == B --spec 0.
 Cross-binary: A --spec 0 == B --spec 0 and A --drafter dflash2-nvfp4 == B default. A default (BF16 block drafter) is recorded.

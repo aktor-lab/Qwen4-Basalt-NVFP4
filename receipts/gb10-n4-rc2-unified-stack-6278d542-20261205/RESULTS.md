@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Unified RC2 Champion Stack (`6278d542` vs RC1 `4e74c440`, Item #225)
+# GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Unified RC2 Champion Stack (`6278d542` vs RC1 `4e74c440`, internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -7,8 +7,8 @@
 ## Verdict: `KEEP` — Breakthrough New GB10 (`sm_121a`) Champion Ready for Release Bot
 
 - **Super-additive stacking across `c=1..32` on GB10 (`sm_121a`, 48 SMs, 273 GB/s LPDDR5x), clearing the `>= +5%` breakthrough bar by nearly 3× at `c=32` (`+13.78%`) and `c=16` (`+9.65%`), beating both single-lever champions (`4cec02b5` alone and `62efa29d` alone) while cutting `ms/win` on 8/8 cells (`+0.29%` to `+4.20%` window rate):**
-  - **Plain `c=32`:** per-stream **`10.36 -> 11.79 tok/s` (`+13.78%`**, zero overlap: `A1/A2 10.39/10.33` vs `B1/B2 11.77/11.81`; E2E agg **`77.49 -> 79.20 tok/s`, `+2.21%`**, `sep=True`; window rate **`+4.20%`** `249.41 -> 239.36 ms/win`). Beats `4cec02b5` alone (`+13.37%`, Item #153).
-  - **Plain `c=16`:** per-stream **`17.67 -> 19.37 tok/s` (`+9.65%`**, zero overlap: `A1/A2 17.69/17.65` vs `B1/B2 19.36/19.39`; E2E agg **`74.45 -> 75.82 tok/s`, `+1.84%`**, `sep=True`; window rate **`+3.57%`** `130.62 -> 126.12 ms/win`). Beats `4cec02b5` alone (`+8.99%`, Item #153).
+  - **Plain `c=32`:** per-stream **`10.36 -> 11.79 tok/s` (`+13.78%`**, zero overlap: `A1/A2 10.39/10.33` vs `B1/B2 11.77/11.81`; E2E agg **`77.49 -> 79.20 tok/s`, `+2.21%`**, `sep=True`; window rate **`+4.20%`** `249.41 -> 239.36 ms/win`). Beats `4cec02b5` alone (`+13.37%`, internal run).
+  - **Plain `c=16`:** per-stream **`17.67 -> 19.37 tok/s` (`+9.65%`**, zero overlap: `A1/A2 17.69/17.65` vs `B1/B2 19.36/19.39`; E2E agg **`74.45 -> 75.82 tok/s`, `+1.84%`**, `sep=True`; window rate **`+3.57%`** `130.62 -> 126.12 ms/win`). Beats `4cec02b5` alone (`+8.99%`, internal run).
   - **Plain `c=8` / `c=4` / `c=1`:** per-stream **`+1.36%` (`sep=True`)** / **`+1.55%`** / **`+0.92%`** (`14.514 -> 14.387 ms/tok`, `-0.127 ms/tok`).
   - **DFlash2 `c=1`:** per-stream **`121.79 -> 125.35 tok/s` (`+2.92%`**, zero overlap: `A1/A2 121.45/122.14` vs `B1/B2 123.92/126.79`; E2E agg **`53.59 -> 54.15 tok/s`, `+1.05%`**; verify-window latency **`25.837 -> 25.439 ms/win`, `-0.398 ms/win`, `+1.56%` win-rate**).
   - **DFlash2 `c=8`:** per-stream **`28.88 -> 29.71 tok/s` (`+2.86%`**, zero overlap: `A1/A2 28.84/28.93` vs `B1/B2 29.73/29.68`; E2E agg **`69.10 -> 69.63 tok/s`, `+0.77%`**, `sep=True`; window rate **`+1.25%`** `69.898 -> 69.032 ms/win`).
@@ -24,9 +24,9 @@
 
 | Field | Value |
 |---|---|
-| Card / lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48` SMs, `273 GB/s`, `sm_121a`), `basalt-sm121`, Item #225, `lease_epoch=12` |
+| Card / lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48` SMs, `273 GB/s`, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=12` |
 | Queue card | `queue/basalt-sm121/012-release-qwen4-rc2-unified-stack-sm120-sm121-cross.json` |
-| Candidate | `Maxrio9/basalt-lab@6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
+| Candidate | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_121a` CAS SHA-256 `717907b3b6c5f14eed3bcf9179d9b8552a71f4529aaba38a4919016ee8730f54` |
 | Baseline | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, `sm_121a` SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` |
 | Stacked fixes (21 files, `+671 / -58` lines) | 1. `4cec02b5` wide M=16/32/64 Q8_0 MMA LM head (`native_q80_mma_wide_kernel`)<br>2. `11875920` (rebased `62efa29d`) Strike #1 decode fusion (FFN HC-read fusion `ar_q8`+`sh_read`, parallel shared expert, `combine4_pdl_kernel` + 39 PDL2 overlaps, `PleStageWorker` async PLE staging, fused DF2 `commit_and_draft_begin` graph)<br>3. `2dcbcaf6` + `26320e2b` (rebased `54714cdb`) slot-0 deferred-commit & solo `ple_prev` reset fix + `qwen4_slot_reset_test`<br>4. `6278d542` (rebased `1f760013`) Linux `FileExpertSource` `MADV_RANDOM` / `advise_cpu` fix |
 | Toolchain | Built on `DGX Spark #4` Grace cores 12–19 (`taskset -c 12-19`, CUDA 13.0.88, GCC 13.3.0, Ninja, `121a-real`, `-DBASALT_MODELS=qwen4exp`, `-Xptxas=-v`) |
@@ -79,7 +79,7 @@ Every session ran under `memguard.sh` with `--kv int8 --ple-io mapped --prompt-c
 
 ## 4. Cold 8K Calibrated Decode & Concurrency ABBA (`speed_receipt.py --profile iterate`, Prefill Excluded)
 
-- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` (`A = RC1 4e74c440`, `B = RC2 6278d542`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded calibrated 8K prompts (`cal-cache.json`, `probe_calls=0`), `--workloads code,structured`, `2` reps, `200` output tokens, `--nonce-seed item225-rc2-8k-v1`.
+- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` (`A = RC1 4e74c440`, `B = RC2 6278d542`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded calibrated 8K prompts (`cal-cache.json`, `probe_calls=0`), `--workloads code,structured`, `2` reps, `200` output tokens, `--nonce-seed rc2-8k-v1`.
 - **Flags:** `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --max-context 8848 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --vram-elastic --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40` (`--spec 8 --dflash2 ... --max-running 8` for DFlash2 `c=1,4,8`; `--spec 0 --max-running 32` for Plain `c=1,4,8,16,32`).
 
 | Mode | c | Per-Stream Decode `A1 / B1 / B2 / A2` (`tok/s`) | Base -> Cand (`tok/s`) | Δ Stream | Sep | E2E Agg Base -> Cand (`tok/s`) | Δ E2E | `ms/win` Base -> Cand (Win Rate Δ) |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #218 A1->B->A2 summary (equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai))."""
+"""Internal run A1->B->A2 summary (equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai))."""
 import json, statistics, sys
 from pathlib import Path
 sp = Path(sys.argv[1])

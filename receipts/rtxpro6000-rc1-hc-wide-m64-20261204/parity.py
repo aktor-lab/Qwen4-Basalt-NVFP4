@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare greedy wire token IDs for Item #115 on the exact RC1 pack."""
+"""Compare greedy wire token IDs for internal run on the exact RC1 pack."""
 import json
 import os
 from pathlib import Path

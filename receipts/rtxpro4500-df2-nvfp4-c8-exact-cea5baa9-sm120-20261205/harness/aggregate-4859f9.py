@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #278 ABBA aggregate: per workload x concurrency, A = mean(A1, A2) (6278d542), B = mean(B1, B2) (cea5baa9).
+"""Internal run ABBA aggregate: per workload x concurrency, A = mean(A1, A2) (6278d542), B = mean(B1, B2) (cea5baa9).
 Gate (default DF2 path): REJECT when B regresses prose or conv beyond max(1.0 %, the A1->A2 drift) at c=1 or c=4
 (c=8 reported; flagged if beyond max(2 %, drift)), regardless of structured/code gains.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
@@ -41,7 +41,7 @@ for tag in sorted(cells, key=lambda t: (t.split("_c")[0], int(t.split("_c")[1]))
 c1 = [r for r in rows if r["c"] == 1]; c8 = [r for r in rows if r["c"] == 8]
 perf = {"8k_c1_tok_s": mean([r["B_mean"] for r in c1]), "8k_c8_tok_s": mean([r["B_agg_mean"] for r in c8]),
         "base_8k_c1_tok_s": mean([r["A_mean"] for r in c1]), "base_8k_c8_tok_s": mean([r["A_agg_mean"] for r in c8])}
-out = {"schema": "item278-abba/1", "arm_order": [p.name for p in arms], "verdict": verdict, "flags": flags,
+out = {"schema": "abba/1", "arm_order": [p.name for p in arms], "verdict": verdict, "flags": flags,
        "rows": rows, "perf_for_gate": perf}
 (W / f"abba{SFX}_summary.json").write_text(json.dumps(out, indent=1) + "\n")
 (W / f"perf_for_gate{SFX}.json").write_text(json.dumps(perf) + "\n")

@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Item #292 (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090, 170 SMs), lease_epoch 52.
+# Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090, 170 SMs), lease_epoch 52.
 # CR-1 59d80849 per-lever exact iterate screen: Tier-1 parity -> per-lever ABBA (spec8, spec0) -> Tier-2 -> nsys proof.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai). Zero builds; container-built CAS binaries.
 set -euo pipefail
-W=<work>/qwen4-work/item292-cr1-160sm-59d80849
+W=<work>/qwen4-work/cr1-160sm-59d80849
 CAS=<cas>
 PD=${PARENT_DIGEST:?}
 CD=${CAND_DIGEST:?}
 cd "$W"
 mkdir -p parity speed nsys
-[ -d fixtures ] || cp -r <work>/qwen4-work/item263-df2-window-cap-736b4dec/fixtures fixtures
-[ -f speed/cal_cache.json ] || cp <work>/qwen4-work/item282-cap16-highc-736b4dec/speed/cal_cache.json speed/cal_cache.json
+[ -d fixtures ] || cp -r <work>/qwen4-work/df2-window-cap-736b4dec/fixtures fixtures
+[ -f speed/cal_cache.json ] || cp <work>/qwen4-work/cap16-highc-736b4dec/speed/cal_cache.json speed/cal_cache.json
 printf '{"parent": "%s", "cand": "%s"}\n' "$CAS/$PD/basalt" "$CAS/$CD/basalt" > bins.json
 sha256sum "$CAS/$PD/basalt" "$CAS/$CD/basalt" | tee binaries.sha256
 grep -q "^$PD " binaries.sha256 && grep -q "^$CD " binaries.sha256
@@ -67,4 +67,4 @@ set +e
 python3 harness/nsys.py > nsys/nsys.log 2>&1; echo "NSYS_RC=$?"
 set -e
 tail -30 nsys/nsys.log
-echo ITEM292_DONE
+echo DONE

@@ -7,7 +7,7 @@ index eebebba2..6448b5f7 100644
          }
          used_tree = true;
 -        *r.tree_accepted = tree_keep;
-+        *r.tree_accepted = tree_keep - 1;   // Item #8 diagnostic: accepted drafts, not kept rows
++        *r.tree_accepted = tree_keep - 1;   // internal run diagnostic: accepted drafts, not kept rows
          solo_T_ = tree_keep;
      } else {
          if (!ver.run(r.n_tokens, r.tokens, r.pos, win_pool_fn, win_pool_user, solo_out, e) || drive.d.failed) {

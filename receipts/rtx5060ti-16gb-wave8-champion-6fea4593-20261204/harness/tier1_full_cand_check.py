@@ -1,4 +1,4 @@
-"""Item #62 Tier-1 full parity check for candidate 6fea4593 (S6300 solo+zeroslot, S128/S5600 c=4 batch, ref S6300 comparison).
+"""Internal run Tier-1 full parity check for candidate 6fea4593 (S6300 solo+zeroslot, S128/S5600 c=4 batch, ref S6300 comparison).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 """
 import json

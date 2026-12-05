@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #245 ABBA aggregation (A = parent 20031013 toolchain-matched, B = cand 87f04e88)."""
+"""Internal run ABBA aggregation (A = parent 20031013 toolchain-matched, B = cand 87f04e88)."""
 import json
 import statistics
 import sys
@@ -36,7 +36,7 @@ for k in metrics:
               "A_arms": a, "B_arms": b,
               "separated": min(b) > max(a) or max(b) < min(a),
               "B_vs_higher_A_pct": round((mb - max(a)) / max(a) * 100, 3) if max(a) else None}
-summary = {"schema": "item245-abba/1", "arms": arms, "comparison_B_vs_A": cmp,
+summary = {"schema": "abba/1", "arms": arms, "comparison_B_vs_A": cmp,
            "all_valid": all(v["valid_all"] for v in arms.values())}
 (W / "abba_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 (W / "perf_for_gate.json").write_text(json.dumps({

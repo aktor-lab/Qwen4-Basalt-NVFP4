@@ -6,12 +6,12 @@ export CUDACXX=/usr/local/cuda/bin/nvcc
 export CUDA_VISIBLE_DEVICES=""
 export BASALT_MODELS=qwen4exp
 
-SRC="$HOME/qwen4-work/wt-item179-62efa29d"
-BLD="$HOME/qwen4-work/build-item179-62efa29d-sm121"
+SRC="$HOME/qwen4-work/wt-62efa29d"
+BLD="$HOME/qwen4-work/build-62efa29d-sm121"
 CAS="$HOME/qwen4-cas"
 PARENT="4e74c440c1feafe52050b5a7c81c3d1e988e2bcc"
 BASE_TIER0="$CAS/481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d/tier0.json"
-OUT="$HOME/qwen4-work/item179"
+OUT="$HOME/qwen4-work/run"
 mkdir -p "$OUT" "$CAS"
 
 COMMIT="$(git -C "$SRC" rev-parse --short=8 HEAD)"

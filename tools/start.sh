@@ -14,7 +14,7 @@
 #
 # PLE I/O (--ple-io auto, default): discrete sm_120 tiers use --ple-io ram when MemTotal >= 60 GiB
 # (a 64 GB+ host; stages the ~20.3 GiB PLE table in THP host RAM, 3-9 s startup, no sudo needed;
-# PRO 6000 Item #250 +1.85..+4.92% decode, 15,104/15,104 exact; RTX 5090 Item #211 11,264/11,264
+# PRO 6000 internal run +1.85..+4.92% decode, 15,104/15,104 exact; RTX 5090 internal run 11,264/11,264
 # exact), else --ple-io direct. spark (GB10 unified memory) always keeps --ple-io mapped.
 # Lever credit: CallitaCrushes/blackwell-builder-lab (MIT License).
 set -euo pipefail

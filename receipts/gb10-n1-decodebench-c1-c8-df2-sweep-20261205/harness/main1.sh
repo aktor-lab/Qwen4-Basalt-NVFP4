@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #228 phase 1+2 on DGX Spark #1 (CAS 8925618a, zero builds):
+# Internal run phase 1+2 on DGX Spark #1 (CAS 8925618a, zero builds):
 # 1) baseline: DF2 default (df2_busy_slots=8) and Plain, DecodeBench short prompts c=1,2,4,8 + standard 8K qualify cells c=1,2,4,8.
 # 2) DF2 batch-depth screen at c=2,4,8 (short prompts), bracketed by default-config arms at both ends.
 set -u

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #192 (P0 Item #176) Arm B Part 2: Cold bracketed ABBA via bench/speed_receipt.py --profile iterate.
+"""Internal run (P0 internal run) Arm B Part 2: Cold bracketed ABBA via bench/speed_receipt.py --profile iterate.
 Baseline RC1 (4e74c440) vs Candidate (54714cdb) on RTX PRO 6000 Blackwell (96 GB, sm_120).
 DECODE AND CONCURRENCY ONLY — prefill metrics omitted from summary.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -27,7 +27,7 @@ SERVER_PY = "/scratch/work/official1263-venv/bin/python"
 SPEED_RECEIPT = "<lab>/bench/speed_receipt.py"
 MODEL_ALIAS = "RadixArk--Qwen4-35B-A3B-NVFP4"
 EXP_STR = "df2_max_t=40,df2_solo_policy=0,a3b_down_stream_min=65"
-NONCE_SEED = "item192-slot0-iterate-v1"
+NONCE_SEED = "slot0-iterate-v1"
 PORT = 24986
 BASE_URL = f"http://127.0.0.1:{PORT}/v1"
 
@@ -251,7 +251,7 @@ def main() -> int:
     ]
 
     summary = {
-        "schema": "item192-arm-b-iterate-abba/1",
+        "schema": "arm-b-iterate-abba/1",
         "hardware": "NVIDIA RTX PRO 6000 Blackwell 96 GB (sm_120)",
         "collaborators": [
             "Lasse (Maxrio9 / @lasse_ai)",

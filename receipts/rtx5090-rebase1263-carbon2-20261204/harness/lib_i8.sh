@@ -1,8 +1,8 @@
 # Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #8 driver helpers. C = candidate 60b5cf6c73, P = same-session champion 40b560297b.
-H=~/qwen4-work/item8-screen; cd $H
+# Internal run driver helpers. C = candidate 60b5cf6c73, P = same-session champion 40b560297b.
+H=~/qwen4-work/screen; cd $H
 C=bins/i8/c2wd; P=bins/i4/rebase1263
-CSRC=$H/src-c2wd; PSRC=~/qwen4-work/item4-screen/src-rebase1263
+CSRC=$H/src-c2wd; PSRC=~/qwen4-work/screen/src-rebase1263
 par() {  # par <tag> <binary> <spec> <width> <extra-exp> <ple>   (cells only; verdict by cmp_i8.py / fast_gate)
   python3 $H/parity_i8.py --tag $1 --binary $2 --spec $3 --width $4 --extra-exp "$5" --ple ${6:-direct} > /dev/null 2> gates/$1.parity.err
   echo "PARITYCELLS $1 rc=$? $(date +%T)"

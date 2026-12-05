@@ -38,7 +38,7 @@ BASE = ["--spec", "7", "--max-context", "8192"]
 PINNED = ["--adapt-swaps", "0", "--peer-adapt-swaps", "0"]
 # --slots: drafting and the prompt and conversation caches off, so every run starts from the prompt alone
 SLOTS = 4
-BASE_SLOTS = ["--max-running", str(SLOTS),  # Item #258 shim: RC1 qwen4exp rejects --batch
+BASE_SLOTS = ["--max-running", str(SLOTS),  # Internal run shim: RC1 qwen4exp rejects --batch
               "--spec", "0", "--max-context", "8192", "--prompt-cache", "0",
               "--conversation-cache-mib", "0", "--short-read", "0"]
 

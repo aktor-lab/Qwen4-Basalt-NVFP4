@@ -1,6 +1,6 @@
-"""Item #106 RC1 4e74c440 S128 production-scheduling benchmark on RTX 5060 Ti box (16 GB, GPU 0 only).
+"""Internal run RC1 4e74c440 S128 production-scheduling benchmark on RTX 5060 Ti box (16 GB, GPU 0 only).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
-Derived from the Item #78 wire benchmark (no server-layer answer reserve).
+Derived from the internal run wire benchmark (no server-layer answer reserve).
 argv: TAG ARM(base|rc) MODE(mtp|df2) STREAMS PLAN(H|D)
 """
 import hashlib

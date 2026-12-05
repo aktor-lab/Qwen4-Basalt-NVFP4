@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #292 (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a):
+Internal run (card 003-optbot201-cr1-smalln-gemv-gates-160sm-screen) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, sm_120a):
 exact greedy token-ID parity of CR-1 59d80849 per-lever arms vs A_base on the same binary, spec_0 and spec_8 DFlash2.
 Zero builds on RTX 5090 box: pre-built CAS binaries (RTX PRO 4500 box CCD1, nvidia/cuda:13.0.2-devel-ubuntu24.04).
   A   = cand 59d80849 + EXP + dense_tc_one_splitk=0,gates_wide_grid=0   (reference)
   B1  = cand + dense_tc_one_splitk=1   B2 = cand + gates_wide_grid=1   B12 = both
   P   = parent e9cbba9f + EXP (control: candidate default-off == parent)
-Adapted from the Item #282 driver (raw --serve GEN/BGEN protocol, --deterministic-parity). No sudo, stock clocks.
+Adapted from the internal run driver (raw --serve GEN/BGEN protocol, --deterministic-parity). No sudo, stock clocks.
 """
 import fcntl
 import hashlib
@@ -18,14 +18,14 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(os.environ.get("ITEM292_ROOT", "<work>/qwen4-work/item292-cr1-160sm-59d80849"))
+ROOT = Path(os.environ.get("ROOT", "<work>/qwen4-work/cr1-160sm-59d80849"))
 W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
 PROFILE = str(W / "qwen4exp-40x256.prof")
 DF2_DIR = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 BINS = json.loads((ROOT / "bins.json").read_text())        # {"parent": path, "cand": path}
-BASE_EXP = "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40"   # Item #247 production exp
+BASE_EXP = "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40"   # Internal run production exp
 LEVERS = {
     "A": "dense_tc_one_splitk=0,gates_wide_grid=0",
     "B1": "dense_tc_one_splitk=1,gates_wide_grid=0",

@@ -1,4 +1,4 @@
-# Item #209 — Optbot #203 (T1) GB10 zero-code graduated DFlash2 ladder (4e74c440, DGX Spark #2 sm_121a)
+# Internal run — Optbot #203 (T1) GB10 zero-code graduated DFlash2 ladder (4e74c440, DGX Spark #2 sm_121a)
 
 **Verdict: REJECT (no breakthrough).** The predicted +25..38% c=8 decode gain does not reproduce on GB10 LPDDR5x.
 The best parity-clean arm is B3 (`df2_busy_slots=16,df2_c8_cap=24`). It gains +1.92% per-stream at 8K c=8 (brackets separated) but loses −0.59% E2E aggregate.
@@ -8,10 +8,10 @@ Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @nik
 
 ## Setup
 - Hardware: NVIDIA GB10 DGX Spark (DGX Spark #2, sm_121a, 121 GiB unified LPDDR5x).
-- Binary: pre-built verified 4e74c440 CAS binary `qwen4-cas/481a9b54…082d/basalt`. This is the same binary as the Item #186 control. Zero builds, zero code changes.
+- Binary: pre-built verified 4e74c440 CAS binary `qwen4-cas/481a9b54…082d/basalt`. This is the same binary as the internal run control. Zero builds, zero code changes.
 - Model: Qwen4-35B-A3B-NVFP4 (Basalt) + RadixArk DFlash2 drafter.
 - Serve flags: `--spec 8 --dflash2 <drafter> --kv int8 --prompt-cache 0 --answer-room 0 --ple-io mapped --suffix-draft 0 --max-running 16 --max-context 8848`.
-- Common `--exp`: `a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40` (identical to Item #186).
+- Common `--exp`: `a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40` (identical to internal run).
 - Arms (the only difference between arms is `--exp`):
 
 | Arm | --exp delta |
@@ -71,4 +71,4 @@ The run used `--contexts 256 --max-tokens 256`. The calibrated prompt floor of s
 - `abba/<arm>/receipt_{8k,short}.json` — the speed receipts.
 - `abba_summary.json` — the aggregation, produced by `harness/summarize-b6318f.py`.
 - `mem_stats.json` `engine_telemetry` is NOT valid: the serve engine log path is a shared appended file. Use the receipts.
-- `harness/` — `main-297d59.sh`, `parity-0cd706.py`, `run_arm-1596e6.py` and `summarize-b6318f.py`. These reuse Item #186 `parity-a9028f.py`.
+- `harness/` — `main-297d59.sh`, `parity-0cd706.py`, `run_arm-1596e6.py` and `summarize-b6318f.py`. These reuse internal run `parity-a9028f.py`.

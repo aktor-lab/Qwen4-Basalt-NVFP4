@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #187: matched sm_121a pair on DGX Spark #1 Grace cores 12-19: base d77c9e3c4a vs stacked RC 817913cb (4cec02b5 cherry-picked onto d77c9e3c).
+# Internal run: matched sm_121a pair on DGX Spark #1 Grace cores 12-19: base d77c9e3c4a vs stacked RC 817913cb (4cec02b5 cherry-picked onto d77c9e3c).
 # Baseline-relative Tier-0 ptxas diff (0 new spills, <=99 KiB static smem), CPU CTest (-L cpu), stage both into ~/qwen4-cas.
 set -u
 W=$HOME/qwen4/build/rc187
@@ -36,7 +36,7 @@ done
 for side in base src; do
   h=$(sha256sum $side/bin/basalt | cut -d" " -f1); mkdir -p $HOME/qwen4-cas/$h
   [ -f $HOME/qwen4-cas/$h/basalt ] || cp $side/bin/basalt $HOME/qwen4-cas/$h/basalt
-  printf '{"commit":"%s","sm_arch":"sm_121a","host":"DGX Spark #1","item":187,"sha256":"%s"}\n' $(git -C $side rev-parse HEAD) $h > $HOME/qwen4-cas/$h/item187.json
+  printf '{"commit":"%s","sm_arch":"sm_121a","host":"DGX Spark #1","item":187,"sha256":"%s"}\n' $(git -C $side rev-parse HEAD) $h > $HOME/qwen4-cas/$h/run.json
   echo "CAS_$side=$HOME/qwen4-cas/$h/basalt"; sha256sum $HOME/qwen4-cas/$h/basalt
 done | tee cas_paths
 cat build_status

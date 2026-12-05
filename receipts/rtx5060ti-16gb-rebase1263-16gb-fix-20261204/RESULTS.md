@@ -3,25 +3,25 @@
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**.
 
 > [!WARNING]
-> **Verdict: REJECT for 16 GB (batch parity). Speed A/B not run.** Porting `6b8c080c` fixes the solo path at partial residency. MTP and DFlash2 (`df2_max_t` 8, 16 and 40) now equal `--spec 0` on 384/384 IDs and repeat 384/384 from launch to launch at 128, 256 and 6300 expert slots. The three batched-verify crashes from Item #12 are gone. The batched path (`c=4`) is still not lossless, though. Batch MTP and DFlash2 differ from batch `--spec 0` at 128, 256 and 5600 slots, and at 128 and 256 slots batch `--spec 0` and batch MTP do not repeat between launches. The RTX 5060 Ti box champion passes all of these batch checks (512/512 on every one), so the candidate is a regression against it. Because the parity gate failed, the 8K speed A/B was not run.
+> **Verdict: REJECT for 16 GB (batch parity). Speed A/B not run.** Porting `6b8c080c` fixes the solo path at partial residency. MTP and DFlash2 (`df2_max_t` 8, 16 and 40) now equal `--spec 0` on 384/384 IDs and repeat 384/384 from launch to launch at 128, 256 and 6300 expert slots. The three batched-verify crashes from internal run are gone. The batched path (`c=4`) is still not lossless, though. Batch MTP and DFlash2 differ from batch `--spec 0` at 128, 256 and 5600 slots, and at 128 and 256 slots batch `--spec 0` and batch MTP do not repeat between launches. The RTX 5060 Ti box champion passes all of these batch checks (512/512 on every one), so the candidate is a regression against it. Because the parity gate failed, the 8K speed A/B was not run.
 
-Queue card: `queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json` (Item #36, `lease_epoch=2`). Follows Item #12, `receipts/rtx5060ti-16gb-rebase1263-gate-20261204/`.
+Queue card: `queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json` (internal run, `lease_epoch=2`). Follows internal run, `receipts/rtx5060ti-16gb-rebase1263-gate-20261204/`.
 
 ## Binaries
 
 | Role | Revision | Binary sha256 |
 |---|---|---|
-| Candidate | `Maxrio9/basalt-lab` `rebase/qwen4-1263-dflash2-16gb-fix` `19f107de15be41527ee2d235626d659bc42659ec` (= `40b560297b` + `e79eee781` partial-residency port of `6b8c080c` + `19f107de` port of upstream #1290) | `4ccd6691dd9db1e5ad59f6d1a883419e408c79a205576d83776397e7fc7e9760` |
+| Candidate | `private lab engine` `rebase/qwen4-1263-dflash2-16gb-fix` `19f107de15be41527ee2d235626d659bc42659ec` (= `40b560297b` + `e79eee781` partial-residency port of `6b8c080c` + `19f107de` port of upstream #1290) | `4ccd6691dd9db1e5ad59f6d1a883419e408c79a205576d83776397e7fc7e9760` |
 | Attribution: port only | `e79eee78115395dbb7b5f19942d50f267ca993df` | `fb57ed8a568fbdda73223645d69834a78d9e50b9984cf268fa0c2b8df043b909` |
 | Attribution: upstream + #1290 | `af7153c7` + the `19f107de` diff applied locally (uncommitted, `out/base-af7153c7-pr1290.diff` on the build host) | `04066aab2e8a995fa71196fb6afe0809aa7b88cb7aa901a041e2af22131ecaa1` |
-| Upstream baseline | `af7153c7a74427d1bcf4e1987166cdaafa551a76` (Item #12 binary) | `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a` |
+| Upstream baseline | `af7153c7a74427d1bcf4e1987166cdaafa551a76` (internal run binary) | `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a` |
 | RTX 5060 Ti box champion | `fix/16gb-partial-residency-dflash2` (`6b8c080c` on `388803c7`) | `8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1` |
 
-**Build.** The RTX PRO 6000 box CAS entry `1d3204a3…` that the queue card points to contains only `manifest.json` and no binary. It was also built on Ubuntu 26.04 (glibc 2.43), while the run containers are Debian 13 (glibc 2.41). For those two reasons the candidate was rebuilt with Item #12's `qwen4-deb13-builder` container on `RTX PRO 4500 box`, CPU-only and pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, `nice 15`). It was an incremental build in Item #12's `build-rebase1263` tree, with the same CUDA 13.3 and flags. The binary needs GLIBC_2.38 at most and runs in `python:3.12-slim`. The CAS manifest itself records `ptxas_gate.passed=false` and `tier0_passed=false`, which disagrees with the queue note. No build ran on `CPU host` or `RTX 5060 Ti box`, and the RTX PRO 6000 box GPU benchmark was not touched.
+**Build.** The RTX PRO 6000 box CAS entry `1d3204a3…` that the queue card points to contains only `manifest.json` and no binary. It was also built on Ubuntu 26.04 (glibc 2.43), while the run containers are Debian 13 (glibc 2.41). For those two reasons the candidate was rebuilt with internal run's `qwen4-deb13-builder` container on `RTX PRO 4500 box`, CPU-only and pinned to CCD1 (`--cpuset-cpus 6-11,18-23`, `nice 15`). It was an incremental build in internal run's `build-rebase1263` tree, with the same CUDA 13.3 and flags. The binary needs GLIBC_2.38 at most and runs in `python:3.12-slim`. The CAS manifest itself records `ptxas_gate.passed=false` and `tier0_passed=false`, which disagrees with the queue note. No build ran on `CPU host` or `RTX 5060 Ti box`, and the RTX PRO 6000 box GPU benchmark was not touched.
 
-**Settings** are Item #12's, unchanged: `--kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --expert-profile`, with the pre-#1263 pack `Qwen4-35B-A3B-NVFP4.basalt`. Containers run rootless docker with `--device nvidia.com/gpu=0`, `CUDA_VISIBLE_DEVICES=0` and `--read-only --network=none --memory=15g`, and each asserts that `/dev/nvidia0` is present and `/dev/nvidia1` is absent. Identity runs are 128-token greedy: solo is 3 prompts (384 IDs), batch is 4 concurrent streams (512 IDs). Upstream `af7153c7` runs were reused from Item #12's logs (same binary, settings and card) where they had completed.
+**Settings** are internal run's, unchanged: `--kv int8 --kv-resident 0 --prompt-cache 0 --mmap-experts --ple-io direct --ram-reserve-mib 6144 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --expert-profile`, with the pre-#1263 pack `Qwen4-35B-A3B-NVFP4.basalt`. Containers run rootless docker with `--device nvidia.com/gpu=0`, `CUDA_VISIBLE_DEVICES=0` and `--read-only --network=none --memory=15g`, and each asserts that `/dev/nvidia0` is present and `/dev/nvidia1` is absent. Identity runs are 128-token greedy: solo is 3 prompts (384 IDs), batch is 4 concurrent streams (512 IDs). Upstream `af7153c7` runs were reused from internal run's logs (same binary, settings and card) where they had completed.
 
-**Harness changes from Item #12.** `identity.py` and `parity_gate.py` now accept a stream that reaches EOS before 128 tokens, and the comparison counts a length mismatch as a divergence. In Item #12 this case aborted the harness: `af7153c7` batch `--spec 0` at 5600 slots stopped at 86 tokens. No candidate stream ended early.
+**Harness changes from internal run.** `identity.py` and `parity_gate.py` now accept a stream that reaches EOS before 128 tokens, and the comparison counts a length mismatch as a divergence. In internal run this case aborted the harness: `af7153c7` batch `--spec 0` at 5600 slots stopped at 86 tokens. No candidate stream ended early.
 
 ## 1. Solo gate: PASS on the candidate's own `--spec 0`
 
@@ -31,7 +31,7 @@ Queue card: `queue/basalt-sm120/002-rebase-1263-dflash2-16gb-fix.json` (Item #36
 | 256 | **384/384** | **384/384 / 384/384 / 384/384** | 384/384 on all five | 384/384 | 11,161 MiB |
 | 6300 | **384/384** | **384/384 / 384/384 / 384/384** | 384/384 on all five | 384/384 | 1,589 MiB |
 
-For comparison, Item #12's `40b560297b` scored 5–57/384 on speculation vs `--spec 0` and 22–153/384 on A/A in the same cells. With `--deterministic-parity`, MTP and DFlash2 t=8 equal the det-1 `--spec 0` 384/384 at 128 slots and DFlash2 t=8 also at 256. At 256 (MTP) and at 6300 they reach 258–289/384, diverging from token 29 in one prompt. That flag computes misses on the CPU and is informational here.
+For comparison, internal run's `40b560297b` scored 5–57/384 on speculation vs `--spec 0` and 22–153/384 on A/A in the same cells. With `--deterministic-parity`, MTP and DFlash2 t=8 equal the det-1 `--spec 0` 384/384 at 128 slots and DFlash2 t=8 also at 256. At 256 (MTP) and at 6300 they reach 258–289/384, diverging from token 29 in one prompt. That flag computes misses on the CPU and is informational here.
 
 ### Candidate `--spec 0` vs upstream `af7153c7`: 9/384, 7/384 and 4/384. The port causes this, on purpose.
 
@@ -63,7 +63,7 @@ Not yet tested: the cause of the remaining batch drift. The commit message says 
 
 ## 3. Batched-verify crash arms (8K cold `single-user-turn-v1`, code, 400 tokens, candidate only, 1 launch each)
 
-| Arm | Item #12 `40b560297b` | Candidate `19f107de` | Champion (Item #12, for reference) |
+| Arm | Internal run `40b560297b` | Candidate `19f107de` | Champion (internal run, for reference) |
 |---|---|---|---|
 | `c=4 df2_max_t=16`, 5600 slots | crash 2/2 | **OK**, 131.79 tok/s, min free 2,183 MiB | 127.46 |
 | `c=4 df2_max_t=16`, 4200 slots | crash 2/2 | **OK**, 101.94 tok/s, min free 4,545 MiB | 113.95 |

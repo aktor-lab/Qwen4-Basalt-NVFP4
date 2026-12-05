@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon-High Strike #2 High-Concurrency (`c=8..64`) Fusion Stack, Sync/Graph Collapse, DFlash2 `c>=8` Crossover & 32 GB Elastic-KV Expert-Residency Floor (`9fcf99f2` vs RC1 `4e74c440`) — Item #183
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): Neon-High Strike #2 High-Concurrency (`c=8..64`) Fusion Stack, Sync/Graph Collapse, DFlash2 `c>=8` Crossover & 32 GB Elastic-KV Expert-Residency Floor (`9fcf99f2` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -14,7 +14,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
     - **8K `c=16` DFlash2 / Plain:** **`+4.48%`** (`1,432.9 -> 1,497.1`, E2E `+1.92%`) and **`+2.41%`** (`1,477.7 -> 1,513.3`, E2E `+0.50%`).
     - **8K `c=4` DFlash2:** **`+1.98%`** (`934.1 -> 952.6`, E2E `+0.63%`, DFlash2 remains active below `df2_busy_slots=8`).
   - **Low-C neutral check:** `8K c=1` plain `-0.36%` (`333.1 -> 331.9`); `8K c=1` DFlash2 engine window latency **`5.126 -> 5.114 ms/win` (`-0.24%`, neutral/slightly faster)** while single-rep 200-tok `dl` variance on `B2 structured r0` (`dl=2.5` vs `3.4–3.5`) gave `-3.45%` headline tok/s; `8K c=8` plain `-0.54%`; `8K c=8` DFlash2 sits at the `df2_busy_slots=8` boundary (`+0.33%` E2E, `-2.11%` per-stream×8); `8K c=4` plain `-1.30%` stream / `-0.58%` E2E.
-- **Candidate:** `Maxrio9/basalt-lab` branch `neon/sm120-high-c-fusion-stack`, commit `9fcf99f297383bf884e5a7d90bccd8a699cfeae8` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) CAS binary SHA-256 `077d82a37156ccd911f968c0b8fa6e5352ee30a4244604f923d66273a278b5f3`.
+- **Candidate:** `private lab engine` branch `neon/sm120-high-c-fusion-stack`, commit `9fcf99f297383bf884e5a7d90bccd8a699cfeae8` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) CAS binary SHA-256 `077d82a37156ccd911f968c0b8fa6e5352ee30a4244604f923d66273a278b5f3`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, Ubuntu 24.04 (glibc 2.39, CUDA 13.0.88) CAS binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Same-toolchain verification (`binaries.sha256`):** Both binaries were staged from the identical Ubuntu 24.04 / glibc 2.39 / CUDA 13.0.88 CAS build, verified natively on Debian glibc 2.41 (`ldd` clean, `--version` = `v0.6.2`, zero loader shim, zero compiler confound).
 
@@ -22,7 +22,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 Evaluated on RTX 5090 32 GB (`--kv int8 --ple-io direct --prompt-cache 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --deterministic-parity --exp df2_max_t=40,df2_solo_policy=0,a3b_down_stream_min=65`, `parity/gate_pass.json`, `parity/spec0-summary.json`, `parity/spec8-summary.json`).
 
-Under `--deterministic-parity`, Basalt disables elastic KV (`static decode residency`) and allocates `max_context` KV upfront per slot, so 64-slot 8K DFlash2 exceeds 32 GB on baseline `4e74c440` (`out of VRAM for per-slot KV rings`). DFlash2 batch parity is therefore split cleanly into 8K `c=1,4,8,16,32` + `c=16->c=1` decongestion (`--max-running 32`) and 2K `c=64` + `c=64->c=1` decongestion (`--max-running 64`), with all multi-slot rounds ordered without preceding solo `c=1` rounds to avoid RC1 `4e74c440`'s pre-existing Item #129 solo-to-batch slot-0 deferred-commit bug.
+Under `--deterministic-parity`, Basalt disables elastic KV (`static decode residency`) and allocates `max_context` KV upfront per slot, so 64-slot 8K DFlash2 exceeds 32 GB on baseline `4e74c440` (`out of VRAM for per-slot KV rings`). DFlash2 batch parity is therefore split cleanly into 8K `c=1,4,8,16,32` + `c=16->c=1` decongestion (`--max-running 32`) and 2K `c=64` + `c=64->c=1` decongestion (`--max-running 64`), with all multi-slot rounds ordered without preceding solo `c=1` rounds to avoid RC1 `4e74c440`'s pre-existing internal run solo-to-batch slot-0 deferred-commit bug.
 
 | Mode | Path / Concurrency | Prompts (`128` greedy out; drain s1..15 = `32`) | Exact Token IDs vs `4e74c440` | Drafts Accepted / Offered (`Base -> Cand`) | Residency / Overlap | Status |
 |---|---|---|---:|---|---|---|

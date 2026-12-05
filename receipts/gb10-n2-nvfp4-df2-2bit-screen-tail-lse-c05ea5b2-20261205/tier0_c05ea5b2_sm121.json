@@ -1,5 +1,5 @@
 {
-  "schema": "item251-tier0/1",
+  "schema": "tier0/1",
   "commit": "c05ea5b2135af75e0ec627f1069c694255f229f9",
   "parent_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d",
   "sm_arch": "sm_121a",
@@ -102,7 +102,7 @@
       "spill_loads": 48
     }
   ],
-  "reference_4c32380d_item217": "q4df2_screen_top16_kernel<false> 61 regs / 0 stack / 0 spills (double-buffered Q80Row64), same nvcc 13.0.88",
+  "reference_4c32380d": "q4df2_screen_top16_kernel<false> 61 regs / 0 stack / 0 spills (double-buffered Q80Row64), same nvcc 13.0.88",
   "canonical_flag_repro": "standalone nvcc of dflash2_q4.cu with --threads 4 -gencode arch=compute_121a,code=sm_121a: identical 8 B stack / 8 B spill stores / 48 B spill loads / 39 regs for <false>",
   "verdict": "TIER0_FAIL_NEW_KERNEL_SPILL"
 }

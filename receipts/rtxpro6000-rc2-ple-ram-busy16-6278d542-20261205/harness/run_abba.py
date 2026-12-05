@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #260: cold bracketed 8K decode & concurrency ABBA on the untouched Unified RC2 6278d542 binary (CAS a47d58bb),
+"""Internal run: cold bracketed 8K decode & concurrency ABBA on the untouched Unified RC2 6278d542 binary (CAS a47d58bb),
 RTX PRO 6000 (sm_120): A_rc2_direct (--ple-io direct) vs B_rc2_ram (--ple-io ram) vs C_rc2_ram_busy16 (ram +
 df2_busy_slots=16), plus D_rc2_ram_t40_busy16 (ram + df2_max_t=40,df2_busy_slots=16) vs C. Zero builds, zero kernel
 edits; same binary in every arm. Brackets: "abc" = A1->B1->C1->C2->B2->A2 (B-vs-A, C-vs-A, C-vs-B); "cd" = C1->D1->D2->C2.
 NVML is unavailable on RTX PRO 6000 box during this run (driver userland 580.196 vs loaded kernel module 580.178 after an
 unattended upgrade; no sudo/reboot allowed), so VRAM comes from a cuMemGetInfo poller (vram_poll.py) and power/clock
-telemetry is not available. Derived from the Item #250 harness.
+telemetry is not available. Derived from the internal run harness.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import argparse
@@ -21,7 +21,7 @@ import subprocess
 import threading
 import time
 
-ROOT = Path("/scratch/work/item260-rc2-ple-ram-busy16-6278d542")
+ROOT = Path("/scratch/work/rc2-ple-ram-busy16-6278d542")
 ABBA_OUT = ROOT / "abba"
 BIN = "/scratch/cas/a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f/basalt"
 BIN_SHA = "a47d58bbc9809a7a7ae15f059e13b695d5f1ec0420c3652a3b64054925b97b0f"
@@ -140,7 +140,7 @@ def make_panel(mode: str, c: int, reps: int):
         prompts = []
         for slot in range(c):
             p = list(raw)
-            nonce = f"item260-abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
+            nonce = f"abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
             p[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
             p[21] = str(1000 + idx * 100 + slot)
             prompts.append(",".join(p))

@@ -1,12 +1,12 @@
 #!/bin/bash
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Item #98: RC1 4e74c440 high-concurrency sweep leg on RTX 5090.
+# Internal run: RC1 4e74c440 high-concurrency sweep leg on RTX 5090.
 # usage: leg.sh <arm> <df2|plain> <max_running> <max_ctx> <ctx> <conc_csv> <max_tokens> <reps>   (conc_csv=probe -> start/sanity/stop only)
 set -uo pipefail
 arm=$1; mode=$2; mr=$3; mctx=$4; ctx=$5; conc=$6; mt=$7; reps=$8
-H=<work>/qwen4-work/item98-profile
-BIN=<work>/qwen4-work/item91-screen/bins/basalt-rc-4e74c440
-SRC=<work>/qwen4-work/item4-screen/src-rebase1263
+H=<work>/qwen4-work/profile
+BIN=<work>/qwen4-work/screen/bins/basalt-rc-4e74c440
+SRC=<work>/qwen4-work/screen/src-rebase1263
 PORT=24983
 out="$H/speed/$arm"; mkdir -p "$out/cache"
 exec 8><work>/qwen4-work/wave3/gpu.lock; flock -x 8
@@ -38,10 +38,10 @@ nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits > "$out/vram_lo
 IFS=, read -ra CS <<< "$conc"
 for c in "${CS[@]}"; do
   echo "CELL_START c=$c $(date -u +%FT%T.%3NZ)" >> "$out/cells.txt"
-  python3 <work>/qwen4-work/item91-screen/harness/speed_receipt.py --base-url http://127.0.0.1:$PORT/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
+  python3 <work>/qwen4-work/screen/harness/speed_receipt.py --base-url http://127.0.0.1:$PORT/v1 --model RadixArk--Qwen4-35B-A3B-NVFP4 \
     --engine basalt-rc-4e74c440 --quant nvfp4 --card rtx5090 --drafter $drafter --temperature 0 \
     --contexts "$ctx" --concurrency "$c" --workloads code,prose,structured --reps "$reps" --max-tokens "$mt" \
-    --calibrate-prompts --nonce-seed item98-v1 --out "$out/receipt_c$c.json" >> "$out/harness.log" 2>&1
+    --calibrate-prompts --nonce-seed v1 --out "$out/receipt_c$c.json" >> "$out/harness.log" 2>&1
   echo "CELL_END c=$c rc=$? $(date -u +%FT%T.%3NZ)" >> "$out/cells.txt"
   kill -0 $srv 2>/dev/null || { echo "SERVER_DIED during c=$c"; tail -30 "$out/server.log"; break; }
 done

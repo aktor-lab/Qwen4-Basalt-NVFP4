@@ -1,14 +1,14 @@
 #!/bin/bash
-# Item #233 (P1 Item #189): basalt-lab 20031013 (slot-0 + verify-window M-RoPE + CMA/THP pinned-RAM + fp4_fused scratch fixes, CAS 0b47770d)
+# Internal run (P1 internal run): private lab engine 20031013 (slot-0 + verify-window M-RoPE + CMA/THP pinned-RAM + fp4_fused scratch fixes, CAS 0b47770d)
 # vs baseline 54714cdb (CAS 4d9d937e), 16 GB S128 gate on RTX 5060 Ti box. Both CAS need only GLIBC_2.38: no glibc overlay, matched A/B.
 # Adds host-RAM telemetry: /proc/meminfo every tick, /proc/vmstat THP/compaction/reclaim counters before/after, engine /proc/<pid>/status.
 # Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/qwen4-bench/item233
-export TMPDIR=<work>/qwen4-bench/item233/tmp
+cd <work>/qwen4-bench/run
+export TMPDIR=<work>/qwen4-bench/run/tmp
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/qwen4-bench/item233/cas
+cas_dir=<work>/qwen4-bench/run/cas
 script=$1; tag=$2
 shift 2
 mkdir -p logs cache tmp
@@ -48,7 +48,7 @@ echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
 io_snap > "logs/$tag.io.before"
 : > "logs/$tag.ram"
-name="brain0-item233-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CTX -e NEW \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

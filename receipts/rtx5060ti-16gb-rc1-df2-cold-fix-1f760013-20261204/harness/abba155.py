@@ -1,4 +1,4 @@
-"""Item #155 Two-Order Cold+Warm ABBA driver on RTX 5060 Ti box (S128, production scheduling). Fails closed.
+"""Internal run Two-Order Cold+Warm ABBA driver on RTX 5060 Ti box (S128, production scheduling). Fails closed.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
 Brackets:
@@ -8,7 +8,7 @@ Brackets:
 """
 import csv, json, pathlib, statistics, subprocess, sys
 
-ROOT = pathlib.Path('<work>/runs/item155-df2-cold-fix')
+ROOT = pathlib.Path('<work>/runs/df2-cold-fix')
 LOGS = ROOT / 'logs'
 BRACKETS = sys.argv[1].split(',') if len(sys.argv) > 1 else ['cmp', 'cmprev']
 CONC = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '4,8').split(',')]

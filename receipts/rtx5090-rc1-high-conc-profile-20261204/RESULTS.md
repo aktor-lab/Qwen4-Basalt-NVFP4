@@ -1,13 +1,13 @@
-# RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): RC1 `4e74c440` high-concurrency (`c=1..64`) sweep + `nsys` kernel profile — Item #98
+# RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): RC1 `4e74c440` high-concurrency (`c=1..64`) sweep + `nsys` kernel profile — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-Companion to the PRO 6000 profile (Item #102, `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
+Companion to the PRO 6000 profile (internal run, `receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
 
 
-**Item #98** · worker `rtx5090-5090-rc1-high-conc-profile` · `lease_epoch=30` · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
+**Internal run** · worker `rtx5090-5090-rc1-high-conc-profile` · `lease_epoch=30` · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 **Host / GPU:** `RTX 5090 box` (`forge`): NVIDIA GeForce RTX 5090 (170 SMs, 32,607 MiB, 1,792 GB/s). The power limit was 450 W on every cell. Driver 610.43.02 / CUDA 13.3.
-**Binary:** RC1 `4e74c440`, verified on arrival as SHA-256 `72cc3331…0c4a` (the Item #91 staged copy, not rebuilt). **Model:** `<models>/Qwen4-35B-A3B-NVFP4.basalt` with profile `qwen4exp-40x256.prof`. **Drafter:** `<models>/RadixArk--Qwen4-35B-A3B-Dflash2` (external NVFP4 DFlash2).
+**Binary:** RC1 `4e74c440`, verified on arrival as SHA-256 `72cc3331…0c4a` (the internal run staged copy, not rebuilt). **Model:** `<models>/Qwen4-35B-A3B-NVFP4.basalt` with profile `qwen4exp-40x256.prof`. **Drafter:** `<models>/RadixArk--Qwen4-35B-A3B-Dflash2` (external NVFP4 DFlash2).
 **Flags (all cells):** `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 64 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0`. DFlash2 cells add `--spec 8 --dflash2 <dir>`; plain cells use `--spec 0`. 8K cells use `--max-context 12288` (elastic KV backs only the cells in use) and 2K cells use `4096`.
 **Sweep method:** `speed_receipt.py --calibrate-prompts --contexts {8192|2048} --workloads code,prose,structured --reps 2 --max-tokens 1024 --temperature 0`. Prompts are 8,216–8,239 / 2,071–2,116 tokens. There is one server per (mode, context) leg, and concurrency steps 1→64 inside it.
 **`nsys` method:** Nsight Systems 2026.1.3 `launch --trace=cuda,nvtx,osrt --cuda-graph-trace=node`. Load comes from N streaming requests with long `max_tokens`. Each capture is a 3 s `nsys start/stop` window that opens 4 s after **every** stream has emitted a real content token, so it is steady decode with no prefill. Kernel buckets come from an explicit kernel→bucket map built from RC1 source (`harness/nsys_analyze.py`). "Exclusive" time is the part of a kernel's interval during which no other kernel runs. Windows are counted as `resident_plan` launches / 40, falling back to LM-head launches / 8 when the plan is not launched every layer.
@@ -16,7 +16,7 @@ Companion to the PRO 6000 profile (Item #102, `receipts/rtxpro6000-rc1-high-conc
 > **RTX 5090 bottom line**
 > 1. **DFlash2 crosses below plain between `c=4` and `c=8`.** On 8K aggregate E2E, DF2 vs plain is **+46.8% / +12.0% / −2.6% / −4.1% / −1.9% / −22.5%** at c=1/4/8/16/32/64. At 2K it is −6.3% / −2.9% / −0.6% at c=16/32/64. The drafter kernels are not the cost, since they run ≤1% exclusive on a side stream. The cost is the **target verifying ~63 rows at c≥16** (a 64-row allocation with `--max-running 64`) against 16/32 rows plain, and **verify-window cost is ~linear in rows**: about +0.45–0.5 ms per row.
 > 2. **32 GB VRAM cliff at 8K c=64.** c=32 at 8K is fully resident (peak 30.2 GB DF2 / 27.3 GB plain). At c=64 the elastic KV **evicts experts** (10,240 → 7,131 DF2 / 8,520 plain slots), and the verifier switches to the host-doorbell graph. `wait_flag_ge_kernel` becomes **62% of GPU kernel time** and aggregate decode falls to **597 / 771 tok/s**, below c=16. At 2K, c=64 stays fully resident and reaches **1,659 / 1,652 tok/s** (dl=1.00, zero spare draft rows).
-> 3. **The same top kernels as PRO 6000 Item #102 (8-row tiling).** These are `hc_fused_kernel` (#1 at every c, 81 → 648 launches per window, ~29% of the window at 64 rows), the Q8_0 LM head (ceil(rows/8) launches of ~0.5 ms, **100% exclusive**), `rec_split_seg_kernel` (166 µs at 64 rows, 96–98% exclusive) and `dense_tc_pair` (100% exclusive). MoE NVFP4 GEMM is 24–34% of kernel time but mostly overlapped (gate_up stream 20% exclusive). `resident_plan` is **≤1.5% of the window**.
+> 3. **The same top kernels as PRO 6000 internal run (8-row tiling).** These are `hc_fused_kernel` (#1 at every c, 81 → 648 launches per window, ~29% of the window at 64 rows), the Q8_0 LM head (ceil(rows/8) launches of ~0.5 ms, **100% exclusive**), `rec_split_seg_kernel` (166 µs at 64 rows, 96–98% exclusive) and `dense_tc_pair` (100% exclusive). MoE NVFP4 GEMM is 24–34% of kernel time but mostly overlapped (gate_up stream 20% exclusive). `resident_plan` is **≤1.5% of the window**.
 > 4. **`ncu` is blocked on `RTX 5090 box`.** It returns `ERR_NVGPUCTRPERM` (`RmProfilingAdminOnly: 1`, no sudo). Grid, block, register and SMEM data come from nsys and `cuobjdump --dump-resource-usage`.
 
 
@@ -47,7 +47,7 @@ Companion to the PRO 6000 profile (Item #102, `receipts/rtxpro6000-rc1-high-conc
 - **Agg E2E** is total completion tokens divided by wall time per cell (median of 2 reps, mean of 3 workloads). It is the robust throughput metric and includes serialized prefill: 64 × 8K prompts at about 18K tok/s gives a ~29 s TTFT.
 - **Steady agg decode** and **cycle** come from the engine's own 256-window telemetry blocks with `slots ≥ 0.9c`. They are reliable for plain. For DF2 at c=4–32 there are only 4–13 steady blocks, and "between windows" absorbs interleaved prefill, so treat those DF2 steady numbers as noisy.
 - **dl** is tokens kept per slot per window. **Acc** is accepted / offered drafts. **Expert slots (min)** is the smallest resident expert cache logged during the cell.
-- The c=1 DF2 decode (526.7 tok/s) sits about 9% below Item #91's 576 tok/s. Two settings differ: `--max-running 64` here (8 there) and 1,024-token generations here (400 there).
+- The c=1 DF2 decode (526.7 tok/s) sits about 9% below internal run's 576 tok/s. Two settings differ: `--max-running 64` here (8 there) and 1,024-token generations here (400 there).
 
 #### DFlash2 vs plain crossover
 
@@ -71,14 +71,14 @@ Traced cross-check from the nsys windows (tokens per window ÷ traced cycle) agr
 | 16 | 1.199 | 1.240 | −3.3% |
 | 32 | 1.497 | 1.490 | +0.5% |
 
-**Crossover: DF2 helps at c≤4 and is neutral-to-negative from c=8 up on the 5090.** At c=64 neither mode drafts usefully: at 2K, dl=1.00 with 0.006 drafts offered per window. DF2 still carries +2.7–3.0 GB of VRAM, which on 32 GB pulls the expert-eviction cliff earlier. This matches PRO 6000 Item #102, where plain was +7.7/+15.6/+10.0% at c=8/16/32 with `df2_max_t=8`.
+**Crossover: DF2 helps at c≤4 and is neutral-to-negative from c=8 up on the 5090.** At c=64 neither mode drafts usefully: at 2K, dl=1.00 with 0.006 drafts offered per window. DF2 still carries +2.7–3.0 GB of VRAM, which on 32 GB pulls the expert-eviction cliff earlier. This matches PRO 6000 internal run, where plain was +7.7/+15.6/+10.0% at c=8/16/32 with `df2_max_t=8`.
 
 ## B.2 VRAM boundary on 32 GB (8K)
 
 - **Fully resident through c=32 at 8K.** Peak VRAM is 30,226 MiB (DF2) / 27,332 MiB (plain) with all 10,240 expert slots resident and 0 CPU experts. KV and state cost about 210 MiB per 8K slot (DF2 c=16→32: +3,336 MiB for 16 slots), so the estimated fully resident ceiling is **~40 slots DF2 / ~48 slots plain at 8K**. c=48 was not measured.
 - **c=64 at 8K is VRAM-capped.** There was no OOM: the elastic KV backs 64 × ~8.3K cells by lending expert-cache slots. Peak reaches 31,056 / 31,046 MiB, and the expert cache drops to **7,131 (DF2) / 8,520 (plain)** slots. At startup the engine reported *"the other 3.25 GiB of KV are the expert cache's last 1972 slots until a request needs them"* (`speed/probe_mr64_9k_server.log`). Per layer per window the verifier then does 359 VRAM hits + **42 CPU experts** (DF2) or 429 + 23 (plain). It flipped between the doorbell and zero-doorbell graphs 6 times per leg. Window time is 98.9 / 70.7 ms against 33.7 ms fully resident at 2K c=64.
 - **Full c=64 fully-resident profiles were therefore taken at 2K** (peak 30.5 GB DF2 / 27.6 GB plain).
-- **PRO 6000 (96 GB) does not need a new c=32/64 8K run.** Item #102 already measured it fully resident at 37.6 GB.
+- **PRO 6000 (96 GB) does not need a new c=32/64 8K run.** Internal run already measured it fully resident at 37.6 GB.
 
 ## B.3 `nsys` bucket breakdown (% of summed GPU kernel time, steady 3 s decode windows)
 
@@ -324,14 +324,14 @@ The large SwiGLU "duration" at T≥20 (2.8–4.5 ms per window) is a PDL pre-lau
 | 5 | **DF2 live-slot crossover: plain rounds at ≥8 live slots, verify-row cap** | DF2 −2.6/−4.1/−1.9% E2E at c=8/16/32, 63 verify rows at c≥16, +2.9 GB VRAM | +2–6% at c=8–32, plus VRAM headroom | **new `006-sm120-df2-live-slot-crossover-plain` (P6)** |
 | — | Deprioritized | `resident_plan` ≤1.5%. SwiGLU PDL time is an overlap artifact (≤2% exclusive). Drafter wgemm/norm_pack ≤1% exclusive. QSA int8 attention 3–4% at 8K | — | no new card |
 
-The PRO 6000 (Item #102) and the 5090 agree on the top-three kernels, so cards 002–004 are cross-card. Cards 005 and 006 are new from the 5090.
+The PRO 6000 (internal run) and the 5090 agree on the top-three kernels, so cards 002–004 are cross-card. Cards 005 and 006 are new from the 5090.
 
 ## B.8 Receipts
 
-`Maxrio9/qwen4-nvfp4-recipes` → `receipts/rtx5090-rc1-high-conc-profile-20261204/`:
+`private recipe repo` → `receipts/rtx5090-rc1-high-conc-profile-20261204/`:
 - `speed/sweep_summary.json` plus `speed/<leg>/` (receipts, server and engine logs, `board.csv`, cells)
-- `nsys/perwin_summary.json` plus `nsys/<cell>/c*_summary.json` and `*_summary_kernels.csv` (all kernels), plus `nsys_rep.sha256` (raw `.nsys-rep`, 115 MB, kept at `rtx5090:~/qwen4-work/item98-profile/nsys/`)
+- `nsys/perwin_summary.json` plus `nsys/<cell>/c*_summary.json` and `*_summary_kernels.csv` (all kernels), plus `nsys_rep.sha256` (raw `.nsys-rep`, 115 MB, kept at `rtx5090:~/qwen4-work/profile/nsys/`)
 - `ncu/` (permission probe), `sass/` (resource usage), `harness/` (`leg.sh`, `prof.sh`, `load.py`, `nsys_analyze.py`, `perwin.py`, `sweep_agg.py`, `ncu_probe.sh`)
 - `binary.sha256`
 
-**Caveats:** `--cuda-graph-trace=node` timing and the engine's own window telemetry differ. For example, at DF2 c=8 the traced cycle is 24.3 ms against an 18.4 ms engine window, and the engine's "between windows" also absorbs interleaved prefill. So the nsys per-window ms are for ranking only, and throughput claims use the uninstrumented sweep. On plain, the nsys agent dropped the connection after the first capture of a session, so plain c=16/32/64 at 8K were captured one server per cell. Item #91's 8K c=1/4/8 ABBA remains the parity-qualified baseline.
+**Caveats:** `--cuda-graph-trace=node` timing and the engine's own window telemetry differ. For example, at DF2 c=8 the traced cycle is 24.3 ms against an 18.4 ms engine window, and the engine's "between windows" also absorbs interleaved prefill. So the nsys per-window ms are for ranking only, and throughput claims use the uninstrumented sweep. On plain, the nsys agent dropped the connection after the first capture of a session, so plain c=16/32/64 at 8K were captured one server per cell. Internal run's 8K c=1/4/8 ABBA remains the parity-qualified baseline.

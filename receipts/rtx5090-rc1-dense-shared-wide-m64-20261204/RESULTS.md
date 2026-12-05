@@ -44,7 +44,7 @@ Rates sum the decode tok/s of each stream, then take the median across code and 
 
 Baseline `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, candidate `5e7b1b1438057bb9fad0088d0aadbc05176e4e02`. Both CAS digests matched before testing. The candidate’s native launch required glibc 2.43. Both builds were rerun under the same isolated glibc 2.43 loader and shared libraries.
 
-Parity used the Item #129 8,192-token fixture panel with 128 greedy IDs per stream, static decode residency, int8 KV, direct PLE and zero prompt cache. Width and slot were held fixed within each build comparison. The previously documented cross-width slot-0 divergence was outside this gate.
+Parity used the internal run 8,192-token fixture panel with 128 greedy IDs per stream, static decode residency, int8 KV, direct PLE and zero prompt cache. Width and slot were held fixed within each build comparison. The previously documented cross-width slot-0 divergence was outside this gate.
 
 Timed arms started a fresh Basalt process for each configuration. They used `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0`, requested 10,240 resident experts, and ran at temperature zero with a 200-token cap. Plain decode used `--spec 0`. Solo DFlash2 used `--spec 8` and `df2_max_t=40`. Engine context caps were 8,704 and 2,560 tokens for the 8K and 2K panels. Prompt calibration required every stream to be within 1% of its target. The same per-stream nonces were used across builds.
 

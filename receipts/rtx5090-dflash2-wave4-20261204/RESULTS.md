@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9`, `@lasse_ai`)** and **Niklas Lenz (`Nipa
 
 ## Summary & Winning Recipe (`lane3/dflash2-wave6-full`, `4849207c8`)
 
-- **Winning branch / commit:** [`Maxrio9/basalt-lab`](https://github.com/Maxrio9/basalt-lab) branch `lane3/dflash2-wave6-full`, commit `4849207c8` (`bins/wave6full`, sha256 `f05ee80f1a484c2fb4dd09e8558cd34e1192af382046cc2d7406b31c595e13f9`)
+- **Winning branch / commit:** `private lab engine` branch `lane3/dflash2-wave6-full`, commit `4849207c8` (`bins/wave6full`, sha256 `f05ee80f1a484c2fb4dd09e8558cd34e1192af382046cc2d7406b31c595e13f9`)
 - **Stack lineage (all parity-clean on pinned control `9e738488`):**
   1. `lane1/dflash2-clean-control` (`86e1b56d`) — DFlash2 CUDA-graphed tap projection + KV commit
   2. `0e5978d0` + `944a95cb` (`wave4/opt2-gdn-qsa-parity-clean`) — A3B GDN & QSA optimizations keeping Q6_K z-gate on reference arithmetic

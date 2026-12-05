@@ -1,4 +1,4 @@
-"""Item #228 (from Item #187) exact greedy token-ID parity on DGX Spark #1 GB10, CAS 8925618a; PAR_EXP overrides the df2_* exp suffix, PAR_CONCS the widths.
+"""Internal run (from internal run) exact greedy token-ID parity on DGX Spark #1 GB10, CAS 8925618a; PAR_EXP overrides the df2_* exp suffix, PAR_CONCS the widths.
 
 Engine-direct stdin protocol (--serve --max-running 32), card flags, fixed full residency (--expert-cache 10240 = 40x256,
 the zero-doorbell graph that runs resident_plan_kernel). One engine process per (binary, arm); inside it the together runs

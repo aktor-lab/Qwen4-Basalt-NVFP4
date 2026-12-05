@@ -1,4 +1,4 @@
-"""Item #46 optbot29 greedy identity runner (Basalt NVFP4 A3B, RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
+"""Internal run optbot29 greedy identity runner (Basalt NVFP4 A3B, RTX 5060 Ti box 16 GB). Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 argv: tag engine slots spec drafter(none|mtp|df2) mode(solo|batch) det(0|1) exp_flags
 """
 import json
@@ -110,7 +110,7 @@ elif mode == 'batch':
         proc.stdin.write('QUIT\n')
         proc.stdin.flush()
         proc.wait(timeout=120)
-        assert overlap and len(admissions) == 4 and all(0 < len(o) <= 128 for o in outputs)  # Item #36: allow EOS before 128, (overlap, len(admissions), list(map(len, outputs)))
+        assert overlap and len(admissions) == 4 and all(0 < len(o) <= 128 for o in outputs)  # Internal run: allow EOS before 128, (overlap, len(admissions), list(map(len, outputs)))
     print(
         json.dumps(
             dict(

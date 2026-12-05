@@ -1,4 +1,4 @@
-"""Item #155 Tier-1 Exact Parity Gate on RTX 5060 Ti box (S128, CPU-tier misses, candidate 1f760013).
+"""Internal run Tier-1 Exact Parity Gate on RTX 5060 Ti box (S128, CPU-tier misses, candidate 1f760013).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
 Usage:
@@ -7,9 +7,9 @@ Usage:
 """
 import json, os, pathlib, re, subprocess, sys
 
-ROOT = pathlib.Path("<work>/runs/item155-df2-cold-fix")
+ROOT = pathlib.Path("<work>/runs/df2-cold-fix")
 LOGS = ROOT / "logs"
-REF_IDS_PATH = pathlib.Path("<work>/runs/item106-rc1-unified-4e74c440/logs/all-ids.jsonl")
+REF_IDS_PATH = pathlib.Path("<work>/runs/rc1-unified-4e74c440/logs/all-ids.jsonl")
 ENGINE = os.environ.get(
     "ENGINE",
     "/cas/7fa04e21851494c74280feb1d2c9d3b1030fdef40c055a0c158c831cbc91fddf/basalt",

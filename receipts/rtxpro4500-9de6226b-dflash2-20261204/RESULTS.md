@@ -1,10 +1,10 @@
-# Item #57: P0 DFlash 2 Next-Layer Inputs & Batched Context Projection on RTX PRO 4500 (RTX PRO 4500 box, sm_120)
+# Internal run: P0 DFlash 2 Next-Layer Inputs & Batched Context Projection on RTX PRO 4500 (RTX PRO 4500 box, sm_120)
 
 Collaborators (equal): Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: PASS (KEEP on PRO 4500; ready for `RTX 5090 box` 5090 `df2_max_t=40` and `RTX PRO 6000 box` PRO 6000 `c=32,64` validation).**
 
-- **Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-main-9de6226b-dflash2`, commit `65090c15cbb9e7a1bb040ea053377550512ad309`, sm_120 CAS binary SHA-256 `4c34a8ca15d56f32da23e9cf6fe52a35e740a5c21ef7dc7f70b3ab3941f4718a` (Tier-0 parent-relative ptxas gate PASSED on RTX PRO 6000 box).
+- **Candidate:** `private lab engine` branch `rebase/qwen4-main-9de6226b-dflash2`, commit `65090c15cbb9e7a1bb040ea053377550512ad309`, sm_120 CAS binary SHA-256 `4c34a8ca15d56f32da23e9cf6fe52a35e740a5c21ef7dc7f70b3ab3941f4718a` (Tier-0 parent-relative ptxas gate PASSED on RTX PRO 6000 box).
 - **Baselines:**
   - Parent `40b560297b5a9730c86497d266a8801aacdb2d17` (SHA-256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`)
   - Champion `cafda9ea56127a664ef0a5ce0e107d704d27fbea` (SHA-256 `6d05daaaea2678cffb1ac85007129c6f8f1bea103e5b27f7b0c736b3b17a47ff`)

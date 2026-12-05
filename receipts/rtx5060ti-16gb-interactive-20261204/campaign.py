@@ -1,4 +1,4 @@
-"""Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai). Item 38."""
+"""Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai). Internal run."""
 import json,subprocess,pathlib,itertools,statistics
 root=pathlib.Path('logs')
 engine='/data/control/basalt'

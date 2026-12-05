@@ -1,12 +1,12 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): Neon-High Strike #1 `c=1` Decode Kernel Fusion, Async PLE & Fused DF2 Graph (`62efa29d` vs RC1 `4e74c440`, Item #179)
+# GB10 (`DGX Spark #2`, `sm_121a`): Neon-High Strike #1 `c=1` Decode Kernel Fusion, Async PLE & Fused DF2 Graph (`62efa29d` vs RC1 `4e74c440`, internal run)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: KEEP (PASS across Tier-0 `sm_121a` `ptxas`/`cuobjdump`, CPU CTest `7/7`, `5,632/5,632` bit-exact greedy parity, and cold ABBA `c=1` + `c=8` decode; strictly positive on every non-stochastic metric with zero bracket overlap: Plain `c=1` `+1.53%` HTTP / `+1.54%` engine `-0.222 ms/tok`, DF2 `c=1` engine window rate `+1.66%` `-0.401 ms/win`, `c=8` per-stream decode `+1.92%` DF2 / `+2.20%` Plain, zero regressions. Confirms safe unified cross-arch release win alongside `sm_120` PRO 4500 Item #169 and RTX 5090 Item #175.)**
+**Verdict: KEEP (PASS across Tier-0 `sm_121a` `ptxas`/`cuobjdump`, CPU CTest `7/7`, `5,632/5,632` bit-exact greedy parity, and cold ABBA `c=1` + `c=8` decode; strictly positive on every non-stochastic metric with zero bracket overlap: Plain `c=1` `+1.53%` HTTP / `+1.54%` engine `-0.222 ms/tok`, DF2 `c=1` engine window rate `+1.66%` `-0.401 ms/win`, `c=8` per-stream decode `+1.92%` DF2 / `+2.20%` Plain, zero regressions. Confirms safe unified cross-arch release win alongside `sm_120` PRO 4500 internal run and RTX 5090 internal run.)**
 
 ## Summary
 
-- **Branch / commit:** `Maxrio9/basalt-lab` `neon/sm120-c1-decode-fusion` (`62efa29daa75f19cee7ca64c5e4896ee6bc0cf24`) vs RC1 baseline `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`.
+- **Branch / commit:** `private lab engine` `neon/sm120-c1-decode-fusion` (`62efa29daa75f19cee7ca64c5e4896ee6bc0cf24`) vs RC1 baseline `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`.
 - **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `48 SMs`, `273 GB/s`, `sm_121a`), `basalt-sm121`, queue card `001-neon-strike1-c1-decode-fusion-sm121`, lease epoch 15.
 - **Weights & drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2` (`--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240 --expert-profile qwen4exp-40x256.prof`).
 - **Guard:** Every GPU process wrapped in `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard, **0 kills**). Build completed on `DGX Spark #2` Grace cores 12–19 before timed brackets; zero concurrent builds during timing.
@@ -51,7 +51,7 @@ All 12 sessions ran under `memguard.sh` with `--kv int8 --ple-io mapped --prompt
 
 ## 3. Cold Bracketed ABBA Decode & Concurrency (`speed_receipt.py --profile iterate`, Skip Prefill)
 
-Fresh `serve.server` process per arm under `memguard.sh` (`0` kills across all 8 arms), pre-seeded `--cal-cache` (`probe_calls=0` on all 8 arms; calibrated `8,199` code / `8,210` structured prompt tokens, drift `0.085%–0.22%`, `32/32` cells valid), `--nonce-seed item179-sm121`, `c=1,8`, 2 reps, 200 output tokens, long prefill skipped per policy:
+Fresh `serve.server` process per arm under `memguard.sh` (`0` kills across all 8 arms), pre-seeded `--cal-cache` (`probe_calls=0` on all 8 arms; calibrated `8,199` code / `8,210` structured prompt tokens, drift `0.085%–0.22%`, `32/32` cells valid), `--nonce-seed sm121`, `c=1,8`, 2 reps, 200 output tokens, long prefill skipped per policy:
 - **DFlash2 (`--spec 8 --dflash2`):** `df2_A1_4e74 -> df2_B1_62ef -> df2_B2_62ef -> df2_A2_4e74`
 - **Plain (`--spec 0`):** `plain_A1_4e74 -> plain_B1_62ef -> plain_B2_62ef -> plain_A2_4e74`
 
@@ -91,8 +91,8 @@ Fresh `serve.server` process per arm under `memguard.sh` (`0` kills across all 8
 | GPU | SMs / BW | Active Pillars | Plain `c=1` Saving | DF2 `c=1` Window Saving | `c=8` Decode Delta |
 |---|---|---|---|---|---|
 | **GB10 (`DGX Spark #2`, `sm_121a`)** | 48 SM / 273 GB/s | Pillars 1, 2, 4 | **`-0.222 ms/tok` (`+1.54%`)** | **`-0.401 ms/win` (`+1.66%` win/s)** | **`+1.92%` DF2 / `+2.20%` Plain** |
-| PRO 4500 (`sm_120`, Item #169) | 82 SM / 745 GB/s | Pillars 1, 2, 4 | `-0.125 ms/tok` (`+2.53%`) | `-0.368 ms/win` (`+4.44%`) | `+2.95%` DF2 / `+1.08%` Plain |
-| RTX 5090 (`sm_120`, Item #175) | 170 SM / 1,800 GB/s | Pillars 1, 2, 3, 4 | `-0.111 ms/tok` (`+3.91%`) | `-0.156 ms/win` (`+3.30%`) | `+5.54%` Plain `c=8` |
+| PRO 4500 (`sm_120`, internal run) | 82 SM / 745 GB/s | Pillars 1, 2, 4 | `-0.125 ms/tok` (`+2.53%`) | `-0.368 ms/win` (`+4.44%`) | `+2.95%` DF2 / `+1.08%` Plain |
+| RTX 5090 (`sm_120`, internal run) | 170 SM / 1,800 GB/s | Pillars 1, 2, 3, 4 | `-0.111 ms/tok` (`+3.91%`) | `-0.156 ms/win` (`+3.30%`) | `+5.54%` Plain `c=8` |
 
 Absolute launch/fusion/graph savings on GB10 (`-0.222 ms/tok` Plain, `-0.32` to `-0.40 ms/win` DF2) are actually larger than on discrete `sm_120` cards because eliminating intermediate `q8_1`/shared-gate activation writes also trims LPDDR5x memory traffic. Because GB10's 273 GB/s unified memory makes MoE verify windows ~3× longer (`14.6 ms/tok` / `24.5 ms/win`), the relative percentage gain is `+1.5%–2.2%` across `c=1` and `c=8`—a clean, zero-regression unified release win.
 

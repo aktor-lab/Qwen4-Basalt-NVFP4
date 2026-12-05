@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #258 ABBA aggregation: A = RC1 4e74c440, B = Optbot #163 bc37bcf3 (toolchain-matched); argv[2] = abba subdir.
+"""Internal run ABBA aggregation: A = RC1 4e74c440, B = Optbot #163 bc37bcf3 (toolchain-matched); argv[2] = abba subdir.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import json, statistics, sys
 from pathlib import Path
 W = Path(sys.argv[1])
 SUB = sys.argv[2]
-out = {"schema": "item258-optbot163-abba/1", "sweeps": {}}
+out = {"schema": "optbot163-abba/1", "sweeps": {}}
 for sw in ("short", "i8k"):
     runs = {}
     for d in sorted((W / SUB).iterdir()):

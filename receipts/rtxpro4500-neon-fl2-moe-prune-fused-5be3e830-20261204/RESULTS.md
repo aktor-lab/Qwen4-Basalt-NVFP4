@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon Hardened FL-2 — Fused Adaptive MoE Route Pruning (`5be3e830` vs RC1 `4e74c440`) — Item #181
+# RTX PRO 4500 Blackwell 32 GB (`sm_120`): Neon Hardened FL-2 — Fused Adaptive MoE Route Pruning (`5be3e830` vs RC1 `4e74c440`) — internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -14,7 +14,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
     - **Diagnostic ceiling (`DIAG_k4_m40`: `ratio=0.90, min_k=4, max_mass=0.40`):** forcibly pruning up to 4 of 8 experts on `plain-c1` reaches only **`207.89 tok/s` (`+4.05%` vs `mean A` / `+3.81%` vs `best A`, `-0.194 ms/win`)**, proving both that the kernel mechanics work and that KL-safe `max_mass <= 0.05` prunes too few experts on Qwen4-35B-A3B top-8 softmax weights to overcome fixed pruning/combine overhead (`+0.07..+0.08 ms/win`).
   - **Production Server Startup Bug (`src/models/qwen4exp/flags.cpp:362`):** `basalt serve` / `serve.server` validates flags via `basalt --model ... <flags> --gpu-plan` (without `--serve`), which triggers `if (!o.serve || ...)` in `flags.cpp:362` and rejects HTTP server startup with **HTTP 503 (`no model passed its checks`)** for every `moe_prune_ratio > 0` (`serve_gpu_plan_bug.txt`). Fix requires `(!o.serve && !o.gpu_plan)`.
   - **Reusable Infrastructure Win:** The streaming FP64 full-vocab paired KL/PPL gate (`tools/quality_suite/direct_kl.py`, `basalt_score.py`, `score.py`) executed cleanly end-to-end on real Qwen4 `248,320`-vocab captures (`A_off == 0.000000 nats`) and should be retained for higher-EV `--fast` / `--turbo` levers (`FL-1v2` BF16/FP8 GDN state, `--relaxed-drafting`).
-- **Candidate:** `Maxrio9/basalt-lab` branch `exp/qwen4-fl2-moe-prune-fused`, commit `5be3e83035b76ba72229d5ec628580130f317997` (parent `30faace5`, base RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `1bda446be2ed0efd0e8a8930cfaf742e3a45ce89ef4acc5dd1022b881f9b7135`.
+- **Candidate:** `private lab engine` branch `exp/qwen4-fl2-moe-prune-fused`, commit `5be3e83035b76ba72229d5ec628580130f317997` (parent `30faace5`, base RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `1bda446be2ed0efd0e8a8930cfaf742e3a45ce89ef4acc5dd1022b881f9b7135`.
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 
 ---

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #277 one cold ABBA arm on DGX Spark #1 (GB10 sm_121a): fresh basalt serve.server, three sweeps on the same server:
+"""Internal run one cold ABBA arm on DGX Spark #1 (GB10 sm_121a): fresh basalt serve.server, three sweeps on the same server:
   0. symmetric warm-up/calibration pass (8192, prose/code/conv/structured, c=1, 1 rep, 16 tok; fills cal-cache, not timed)
   1. speed_receipt.py --profile qualify (8192 calibrated, code/prose/conv/structured, 400 tok, 3 reps), c=1,4,8
   2. DecodeBench-matched short (--contexts 128, uncalibrated prose/code/conv, 400 tok, 3 reps), c=4
 Mode df2 = --spec 8 --dflash2 <RadixArk dir>; mode plain = --spec 0.
 
-A = Unified RC2 6278d542 (CAS 45dcccab, DGX Spark #6 matched-toolchain build from Item #257)
+A = Unified RC2 6278d542 (CAS 45dcccab, DGX Spark #6 matched-toolchain build from internal run)
 B = cea5baa9 (CAS c891d264: d72817f5 dense_tc/mid_chain reduction-order + PLE history + slots_running fix, d3ddafb4 auto-DF2 default); identical flags.
 Prefill not benchmarked (owner directive): decode + concurrency only.
 """
@@ -26,13 +26,13 @@ import threading
 import time
 import urllib.request
 
-I = pathlib.Path.home() / "qwen4-work/item277"
-SRC = pathlib.Path.home() / "qwen4-work/item265/stage/src"
+I = pathlib.Path.home() / "qwen4-work/run"
+SRC = pathlib.Path.home() / "qwen4-work/run/stage/src"
 PYTHON = "python"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
 DF2 = "<models>/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
-SPEED_RECEIPT = str(I / "speed_receipt.py")  # control repo bench/speed_receipt.py @ Item #267 (prose/code/conv/structured)
+SPEED_RECEIPT = str(I / "speed_receipt.py")  # private control repo bench/speed_receipt.py (prose/code/conv/structured)
 EXP_BASE = "a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8"
 
 
@@ -191,7 +191,7 @@ def main() -> None:
     ap.add_argument("--max-running", required=True)
     ap.add_argument("--max-tokens", default="400")
     ap.add_argument("--workloads", default="prose,code,conv,structured")
-    ap.add_argument("--nonce-seed", default="item242-rc2-qualify-8k-v1")
+    ap.add_argument("--nonce-seed", default="rc2-qualify-8k-v1")
     a = ap.parse_args()
 
     out = pathlib.Path(a.out_dir)
@@ -275,7 +275,7 @@ def main() -> None:
             "--quant", "nvfp4", "--card", "DGX Spark #1", "--drafter", "dflash2" if a.mode == "df2" else "none",
             "--contexts", a.contexts, "--concurrency", "1", "--workloads", a.workloads, "--reps", "1",
             "--max-tokens", "16", "--temperature", "0.0", "--calibrate-prompts", "--cal-cache", str(I / "cal-cache.json"),
-            "--nonce-seed", "item277-warmup-v1", "--out", str(out / "receipt_warmup.json"),
+            "--nonce-seed", "warmup-v1", "--out", str(out / "receipt_warmup.json"),
         ]
         (out / "warm_cmd.json").write_text(json.dumps(warm_cmd, indent=2) + "\n")
         wrc = subprocess.run(warm_cmd, check=False, stdout=open(out / "warm.log", "w"), stderr=subprocess.STDOUT).returncode
@@ -324,7 +324,7 @@ def main() -> None:
             "--reps", str(a.reps),
             "--max-tokens", a.max_tokens,
             "--temperature", "0.0",
-            "--nonce-seed", "item277-short-decodebench-v1",
+            "--nonce-seed", "short-decodebench-v1",
             "--out", str(out / "receipt_short.json"),
         ]
         (out / "bench_short_cmd.json").write_text(json.dumps(short_cmd, indent=2) + "\n")

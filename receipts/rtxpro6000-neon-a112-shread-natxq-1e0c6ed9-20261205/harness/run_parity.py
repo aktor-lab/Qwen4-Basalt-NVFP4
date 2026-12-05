@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #222: Neon A112 reclaim resident sh_read + nat_xq exact greedy parity on RTX PRO 6000 (sm_120).
+"""Internal run: Neon A112 reclaim resident sh_read + nat_xq exact greedy parity on RTX PRO 6000 (sm_120).
 Candidate: 1e0c6ed9100f2d01fe9c7ff95981c249fabb184e (CAS 78711898...)
 Baseline  RC1: 4e74c440c1feafe52050b5a7c81c3d1e988e2bcc (CAS 72cc3331...)
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -15,7 +15,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item222-neon-a112-shread-natxq-1e0c6ed9")
+ROOT = Path("/scratch/work/neon-a112-shread-natxq-1e0c6ed9")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -25,7 +25,7 @@ MODEL = "/scratch/models/jesdga--Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt
 DFLASH2 = "/data/hf/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROFILE = "/scratch/src/basalt-rc2-unified/data/profiles/qwen4exp-40x256.prof"
 FIXTURES = Path("/scratch/work/lane1-pro6000/fixtures")
-SLOT0_FIXTURES = Path("/scratch/work/item192-optbot176-54714cdb/fixtures")
+SLOT0_FIXTURES = Path("/scratch/work/optbot176-54714cdb/fixtures")
 
 ENV = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES="0")
 CTX = 8192
@@ -67,7 +67,7 @@ def make_8k_prompt(tag: str, slot: int, wl: str | None = None) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item222-parity:{tag}:{wl}:{slot}"
+    nonce = f"parity:{tag}:{wl}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)
@@ -244,7 +244,7 @@ def run_c1_fresh_oracle(tag: str, binary: str, spec_mode: str, prompts: list[str
 
 
 def run_slot0_session(tag: str, binary: str, spec_mode: str, fx: list[str]):
-    """Item #129 slot-0 parity: single process running w1 -> w8 -> w8perm."""
+    """Internal run slot-0 parity: single process running w1 -> w8 -> w8perm."""
     folder = OUT / "slot0" / f"{tag}_{spec_mode}"
     if (folder / "rounds.json").exists() and (folder / "meta.json").exists():
         print(f"  [reuse] slot0 {tag}_{spec_mode}", flush=True)

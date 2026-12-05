@@ -1,4 +1,4 @@
-"""Item #258 GPU idle check: ignore desktop Chromium/Electron --type=gpu-process clients (Brave, Orca IDE),
+"""Internal run GPU idle check: ignore desktop Chromium/Electron --type=gpu-process clients (Brave, Orca IDE),
 which nvidia-smi lists as compute apps on this desktop card; any other compute app still blocks.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
 import subprocess, time

@@ -1,4 +1,4 @@
-# Item #116 — wide M=16/32/64 Q8_0 MMA LM Head on RTX PRO 4500
+# Internal run — wide M=16/32/64 Q8_0 MMA LM Head on RTX PRO 4500
 
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -60,7 +60,7 @@ Uses the faster-control rule (`max(A1, A2)` vs `mean(B1, B2)`) with 6 matched sa
 
 - **Hardware:** `RTX PRO 4500 box`, NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`), driver `620.73.04`, CUDA `13.0.88`, GCC `13.3.0`, lease epoch 10.
 - **Baseline:** `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (binary SHA-256 `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`).
-- **Candidate:** `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` on `Maxrio9/basalt-lab` (binary SHA-256 `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e`).
+- **Candidate:** `4cec02b51f78600f31088c925dfa4a4ed8fbbda9` on `private lab engine` (binary SHA-256 `73538289a77b04ed2a8d1257eac6fcf8137bae9cfb413b2ff6ce65f32390f84e`).
 - **Local pack digest:** `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` (`Qwen4-35B-A3B-NVFP4.basalt`, local RTX PRO 4500 box pack; reused without copying the 45 GB pack from RTX PRO 6000 box).
 - **DFlash2 drafter digest:** `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d`.
 - **Flags:** `--kv int8 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 --exp df2_max_t=8,a3b_down_stream_min=65`, plain `--spec 0`, DFlash2 `--spec 8 --dflash2 ...`.

@@ -15,7 +15,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 1. **Priority `000` (`40b56029` vs prior champion `3f500648`) — `KEEP`:**
    - `df2_max_t=8, df2_solo_policy=0, q80p_2048=1`: **`356.94 tok/s`** at `8k-c1` (`+29.09%`, `1.909` acc/rnd), **`517.58 tok/s`** aggregate (`108.45 tok/s` total) at `8k-c4` (`+22.26%`), and **`350.53 tok/s`** at `32k-c1` (`+18.88%`, `2.046` acc/rnd).
    - `df2_max_t=8, df2_solo_policy=0, q80p_2048=0`: **`477.92 tok/s`** aggregate (`35.54 tok/s` total) at `32k-c4` (`+19.14%`), decisively beating `df2_max_t=40` (`431.09 tok/s` at `32k-c4`, `475.16 tok/s` at `8k-c4`).
-2. **Priority `002` (`6bd4e414` Wave-8 kBT=16/64 + A3B `hc_fused` router + `zero_slot` vs `40b56029`) — `KEEP` (already promoted on RTX 5090 at `control/master@9e5f8d8` / `Maxrio9/qwen4-nvfp4-recipes@888445a`):**
+2. **Priority `002` (`6bd4e414` Wave-8 kBT=16/64 + A3B `hc_fused` router + `zero_slot` vs `40b56029`) — `KEEP` (already promoted on RTX 5090 at `private control repo @ 9e5f8d8` / `private recipe repo @ 888445a`):**
    - **Unit gates:** `3/3` PASS (`fp4_dense_tma_test`, `hc_fused_parity`, `hc_fused_parity --a3b`, `0 stuck reads`).
    - **CUDA Graph PDLs:** Cut `209 -> 129` (`-80` router kernel launches per verification step).
    - **Correctness / multi-request race fix:** Reproduces and eliminates `40b56029`'s `--deterministic-parity` multi-request `zero_slot` async-commit race on Request #2 (`struct`) via `QfnEngine::zero_slot` settle (`qfn_slots.cpp:35-39`).

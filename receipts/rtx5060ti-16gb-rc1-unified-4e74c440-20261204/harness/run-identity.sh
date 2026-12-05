@@ -1,10 +1,10 @@
 #!/bin/bash
-# Item #106 RC1 4e74c440. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
+# Internal run RC1 4e74c440. Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 set -eu
-cd <work>/runs/item106-rc1-unified-4e74c440
+cd <work>/runs/rc1-unified-4e74c440
 base=<work>/runs/basalt5090
 dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
-cas_dir=<work>/runs/item106-rc1-unified-4e74c440/cas
+cas_dir=<work>/runs/rc1-unified-4e74c440/cas
 script=$1; tag=$2
 shift 2
 avail(){ df -B1 --output=avail / | tail -1; }
@@ -12,7 +12,7 @@ start=$(avail)
 test "$start" -ge 16000000000
 echo "$start" > "logs/$tag.root"
 echo brain1-not-probed > "logs/$tag.vault.before"
-name="brain0-item106-$tag"
+name="brain0-$tag"
 docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
   -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID \
   --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \

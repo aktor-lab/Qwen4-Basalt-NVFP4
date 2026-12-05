@@ -1,4 +1,4 @@
-# Item #85 | RTX 5090 A3B HC fusion
+# Internal run | RTX 5090 A3B HC fusion
 
 Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`) are equal collaborators.
 
@@ -26,7 +26,7 @@ The full-build snapshot produced 262 violation messages. The `native_q6_k_staged
 
 The isolated HC object compiled successfully. The kernel requests 100,352 B of dynamic shared memory. Adding the translation unit's maximum 512 B static allocation gives a conservative upper bound of **100,864 B**, below the 101,376 B ceiling. The 102 resource rows include both function-property and register-use lines. The maximum register count was 252.
 
-| Evidence on RTX PRO 6000 box under `/scratch/work/item85-hcfused/` | SHA-256 |
+| Evidence on RTX PRO 6000 box under `/scratch/work/hcfused/` | SHA-256 |
 |---|---|
 | `candidate-basalt.early.ptxas.log` | `af736880b65ef28cd5aa1084f2174d67128cadd1d992512aa2ad14ea8f5eacad` |
 | `candidate-hc-only.log` | `f0a592cbfd495e1039efd40bd40dcd8544d94ba1d87d007ea541c962fb19299c` |

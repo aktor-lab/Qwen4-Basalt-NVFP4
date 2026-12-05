@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #273 per-workload ABBA analyzer (prose, code, conv, structured reported separately)."""
+"""Internal run per-workload ABBA analyzer (prose, code, conv, structured reported separately)."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ import statistics
 import sys
 from pathlib import Path
 
-I = Path.home() / "item273"
+I = Path.home() / "run"
 WORKLOADS = ("prose", "code", "conv", "structured")
 PRIMARY = ("prose", "code", "conv")
 CONCS = (1, 4, 8)

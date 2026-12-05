@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-W=<WORK_DIR>/qwen4-basalt/item79-df2t40cap8
+W=<WORK_DIR>/qwen4-basalt/df2t40cap8
 for BR in ctx8k ctx32k; do
   for L in "B1_t8 t8" "C1_t40cap8 t40cap8" "C2_t40cap8 t40cap8" "B2_t8 t8"; do
     set -- $L

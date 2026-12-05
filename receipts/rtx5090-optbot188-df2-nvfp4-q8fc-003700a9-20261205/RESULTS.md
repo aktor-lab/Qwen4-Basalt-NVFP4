@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`, 170 SMs): Q8_0 `fc`/`conv` Planes for NVFP4 DFlash2 Drafter (`--exp df2_nvfp4_q8_fc=1` vs `=0`, `003700a9`) — Item #202 (P1 Item #188)
+# RTX 5090 32 GB (`sm_120a`, 170 SMs): Q8_0 `fc`/`conv` Planes for NVFP4 DFlash2 Drafter (`--exp df2_nvfp4_q8_fc=1` vs `=0`, `003700a9`) — internal run (P1 internal run)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
     - **`c=1` HTTP Decode:** `590.00 -> 586.64 tok/s` (**`-0.57%`** vs `mean(A)` / **`-0.71%`** vs `max(A1, A2)`, `0.29%` A-spread; both B legs strictly below both A legs; `code` `-0.17%`, `structured` `-0.91%`; HTTP E2E `-0.27%`).
     - **`c=1` Engine Decomposition:** Raw verify window latency improves by **`-0.38%`** (`5.047 -> 5.027 ms/win`, `-0.020 ms/win` — matching the `28.125 MiB / 1,792 GB/s = 0.0157 ms/win` bandwidth roof-line), but Q8_0 quantization of `fc` + `conv_a/conv_f` causes a reproducible **`-0.85%`** drop in `c=1` accepted draft length `dl` (`2.925 -> 2.900`, `0.00%` A-spread, driven by `structured` rep 2 `dl 3.1 -> 3.0`), yielding net `-0.45%` engine decode (`578.43 -> 575.80 tok/s`) and `-0.57%` HTTP decode.
     - **`c=8` Summed Stream Decode:** `1,251.84 -> 1,251.08 tok/s` (**`-0.06%`** vs `mean(A)` / **`-0.19%`** vs `max(A1, A2)`, flat within `0.26%` A-spread; `code` `-0.30%`, `structured` `+0.14%`; HTTP E2E `+0.04%`; engine `ms/win` **`-0.40%`**, `40.458 -> 40.295 ms/win`, engine `tps` `+0.37%`, `acc` `70.64% -> 70.80%`, `dl` `2.845 -> 2.841`).
-- **Branch & Commit:** `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-df2-nvfp4-q8fc-swiglu`, commit `003700a9808bc6c4ab68de58b9018a15d87d3fd3` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `a5fa38dee49598a4565c3a5e3029cd6c36deb98be4b4659af80e0ef6dcda45fa` (Ubuntu 24.04 / GCC 13.3.0 / CUDA 13.0.88, `sm_120a`, native `GLIBC_2.38` execution). Both arm A (`df2_nvfp4_q8_fc=0`) and arm B (`df2_nvfp4_q8_fc=1`) ran on the **exact same binary** (`003700a9`), eliminating any compiler or layout confound.
+- **Branch & Commit:** `private lab engine` branch `opt/qwen4-rc1-df2-nvfp4-q8fc-swiglu`, commit `003700a9808bc6c4ab68de58b9018a15d87d3fd3` (parent RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`), binary SHA-256 `a5fa38dee49598a4565c3a5e3029cd6c36deb98be4b4659af80e0ef6dcda45fa` (Ubuntu 24.04 / GCC 13.3.0 / CUDA 13.0.88, `sm_120a`, native `GLIBC_2.38` execution). Both arm A (`df2_nvfp4_q8_fc=0`) and arm B (`df2_nvfp4_q8_fc=1`) ran on the **exact same binary** (`003700a9`), eliminating any compiler or layout confound.
 
 ## 1. Direct Neon C++ Diff & Tier-0 Static Audit (`4e74c440..003700a9`)
 

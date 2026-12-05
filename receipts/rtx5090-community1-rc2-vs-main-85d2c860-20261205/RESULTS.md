@@ -1,4 +1,4 @@
-# RTX 5090 32 GB (`sm_120a`): community-1 cold ABBA, Unified RC2 `6278d542` vs upstream `main` `9de6226b27` on the bundled-DFlash2 pack `85d2c860` (Item #234)
+# RTX 5090 32 GB (`sm_120a`): community-1 cold ABBA, Unified RC2 `6278d542` vs upstream `main` `9de6226b27` on the bundled-DFlash2 pack `85d2c860` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -83,10 +83,10 @@ The divergence on `main` itself is informational: upstream says its DF2 path mat
 
 ## Files
 
-- `out/summary_item234.{json,csv}`: every leg, including NVML power and clock statistics from `nvsmi.csv` (500 ms samples).
+- `out/summary.{json,csv}`: every leg, including NVML power and clock statistics from `nvsmi.csv` (500 ms samples).
 - `out/<leg>/community/runs/qwen4-35b-a3b/*.json`: the raw community-1 rows. `out/<leg>/stdout.txt`: the bench tables. `out/<leg>/logs/`: engine logs.
 - `out/<leg>/bench.json`: full per-leg detail for the decode-only legs.
 - `out/parity/<leg>/{rows.json,cmd.json,engine.log}`, `out/parity/parity_summary.json`, `out/parity/parity_pairs.json`.
 - `out/host_env.txt`, `out/binaries.sha256`, `out/packs.sha256`, `out/ext_df2.sha256check`.
 - `harness/run-2a16d9.sh`, `harness/parity-5d9b16.py`, `harness/summarize-39cc1e.py`.
-- GPU jobs (`tools/gpu_run.py`, lease epoch 44): `item234-community1-abba-r2` (COMPLETED, 613 s) and `item234-community1-y-legs-r2` (COMPLETED, 145 s). The first attempts, `item234-community1-abba` (missing expert profile) and `item234-community1-y-legs` (SIGPIPE in the host-record step), measured nothing and were discarded.
+- GPU jobs (`tools/gpu_run.py`, lease epoch 44): `community1-abba-r2` (COMPLETED, 613 s) and `community1-y-legs-r2` (COMPLETED, 145 s). The first attempts, `community1-abba` (missing expert profile) and `community1-y-legs` (SIGPIPE in the host-record step), measured nothing and were discarded.

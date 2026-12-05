@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #167: Cold A/B/B/A 8K simultaneous-decode ABBA on RTX PRO 6000
+"""Internal run: Cold A/B/B/A 8K simultaneous-decode ABBA on RTX PRO 6000
 Candidate Strike #2 (9fcf99f297383bf884e5a7d90bccd8a699cfeae8) vs Baseline RC1 (4e74c440c1feafe52050b5a7c81c3d1e988e2bcc).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
@@ -16,7 +16,7 @@ import subprocess
 import threading
 import time
 
-ROOT = Path("/scratch/work/item167-neon-strike2-9fcf99f2")
+ROOT = Path("/scratch/work/neon-strike2-9fcf99f2")
 ABBA_OUT = ROOT / "abba"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -136,7 +136,7 @@ def make_panel(mode: str, c: int, reps: int = 2):
         prompts = []
         for slot in range(c):
             p = list(raw)
-            nonce = f"item167-abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
+            nonce = f"abba:{mode}:c{c}:s{idx}:{wl}:slot{slot}"
             p[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
             p[21] = str(1000 + idx * 100 + slot)
             prompts.append(",".join(p))

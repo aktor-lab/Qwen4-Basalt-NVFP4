@@ -40,7 +40,7 @@ At c4 and c8 the rebuilt control reproduced all 512 and 1,024 expected greedy ID
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`)**.
 
-- **Champion branch / commit:** `Maxrio9/basalt-lab` `sm121/gb10-champion` (`b10815003999117488029d7f9f5785df9ef976a9`)
+- **Champion branch / commit:** `private lab engine` `sm121/gb10-champion` (`b10815003999117488029d7f9f5785df9ef976a9`)
 - **Champion binary SHA-256:** `eb3159b645aaf614123dbb55ab142cb47836ba088574ece4230caf753481d9c4`
 - **Pinned control commit / SHA-256:** `9e73848824f1dee1f1fdd4bbc0feed39036e488d` / `1ab69ab4cf6fb62e54e1504f0812ceed054e9a09bf9c94ef10f568c3e2e2738b`
 - **Model pack / profile SHA-256:** `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` / `2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a`

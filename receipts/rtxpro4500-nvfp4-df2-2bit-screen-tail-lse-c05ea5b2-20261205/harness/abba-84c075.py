@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #235 Cold Bracketed ABBA + RC2 Champion Cross-Check on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
+"""Internal run Cold Bracketed ABBA + RC2 Champion Cross-Check on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a).
 
 Arms: A1_screen0 -> B1_screen1 -> B2_screen1 -> A2_screen0 -> C1_rc2_champ
   - speed_receipt.py --profile iterate --contexts 8192 --concurrency 1,4,8 --workloads code,structured
@@ -24,12 +24,12 @@ import urllib.request
 from pathlib import Path
 
 QB = Path("./qwen4-basalt/qwen4-basalt")
-REF_ROOT = QB / "item103-rc1-4e74c440"
-WORK = QB / "item235-df2-screen-tail-lse"
+REF_ROOT = QB / "rc1-4e74c440"
+WORK = QB / "df2-screen-tail-lse"
 OUT_ROOT = WORK / "abba"
 CAS = Path.home() / ".cache/qwen4-cas"
 FAST_GATE = "<lab>/tools/fast_gate.py"
-SPEED_RECEIPT = QB / "item206-rc1-slot0-cma/harness/speed_receipt.py"
+SPEED_RECEIPT = QB / "rc1-slot0-cma/harness/speed_receipt.py"
 SERVE_PY = "./qwen4-basalt/local-ai-experiments/models/raon-20261126-venv/bin/python"
 LAUNCH_CAPTURE = str(REF_ROOT / "launch_capture.py")
 SERVE_SRC = str(REF_ROOT / "serve_src")
@@ -274,7 +274,7 @@ def run_arm(arm: str, binary: str, engine_tag: str, exp_str: str, expect_screen:
             "--workloads", "code,structured", "--reps", "2", "--max-tokens", "200",
             "--temperature", "0",
             "--calibrate-prompts", "--cal-cache", str(CAL_CACHE),
-            "--nonce-seed", "item235-sm120-tail-lse-v1",
+            "--nonce-seed", "sm120-tail-lse-v1",
             "--active-bytes-gb", "2.1", "--hw-bw-gbs", "745.0",
             "--out", str(out / "receipt.json.tmp"),
         ]
@@ -386,7 +386,7 @@ def main() -> int:
         }
 
     summary = {
-        "schema": "item235-abba-summary/1",
+        "schema": "abba-summary/1",
         "rebased_commit": "c05ea5b2135af75e0ec627f1069c694255f229f9",
         "rebased_pre_spill_fix_commit": "84a9e50b94474333d298c3d7287198cac8d9fd2a",
         "rebased_sha256": reb_sha,
@@ -403,7 +403,7 @@ def main() -> int:
     (OUT_ROOT / "abba_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     # Run formal fast_gate.py --tier 2 --quality-mode exact --parity-first
-    # Use c=1 decode and c=8 E2E (same canonical cells as Item #217 gate_pass.json)
+    # Use c=1 decode and c=8 E2E (same canonical cells as internal run gate_pass.json)
     perf_json = OUT_ROOT / "perf_for_gate.json"
     c1_cand = combined["c1"]["stream_x_c_tok_s"]["mean_B"]
     c1_s0 = combined["c1"]["stream_x_c_tok_s"]["mean_A"]
@@ -440,7 +440,7 @@ def main() -> int:
         print(f"=== FAST_GATE TIER 2 ({label}) rc={p.returncode} ===", flush=True)
         print(p.stdout, flush=True)
 
-    print("=== ITEM #235 COMBINED COLD ABBA SUMMARY (8K int8 DF2) ===", flush=True)
+    print("=== internal run COMBINED COLD ABBA SUMMARY (8K int8 DF2) ===", flush=True)
     for c in (1, 4, 8):
         sc = combined[f"c{c}"]["stream_x_c_tok_s"]
         e2 = combined[f"c{c}"]["agg_e2e_tok_s"]
@@ -450,7 +450,7 @@ def main() -> int:
             f"E2E A={e2['mean_A']} B={e2['mean_B']} RC2={e2['C1_rc2']} (vs_s0={e2['delta_vs_mean_A_pct']:+.2f}% vs_rc2={e2['delta_vs_rc2_pct']:+.2f}%)",
             flush=True,
         )
-    print("ITEM235_ABBA_COMPLETE", flush=True)
+    print("ABBA_COMPLETE", flush=True)
     return 0
 
 

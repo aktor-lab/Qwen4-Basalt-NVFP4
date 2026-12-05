@@ -1,4 +1,4 @@
-"""Item #279 one parity leg on RTX 5060 Ti box (RTX 5060 Ti 16 GB, sm_120a, GPU 0 only), inside the run-0fc3f1.sh container.
+"""Internal run one parity leg on RTX 5060 Ti box (RTX 5060 Ti 16 GB, sm_120a, GPU 0 only), inside the run-0fc3f1.sh container.
 One fresh `basalt --serve` (stdin wire) with --deterministic-parity on the bundled-DF2 pack 85d2c8607e, 16 GB low-cache
 recipe (--kv int8 --kv-resident 0 --mmap-experts --expert-cache SLOTS --prompt-cache 0 --max-running 8).
 Rows: 5 solo GEN @256 (conv, struct, prose, code, conv-repeat), one 4-slot BGEN @128, one 8-slot BGEN @128.

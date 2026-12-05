@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Item #253 driver on DGX Spark #6 (GB10 sm_121a). MODE=parity: Tier-1 exact parity legs. MODE=abba: cold A1 -> B1 -> A2
+# Internal run driver on DGX Spark #6 (GB10 sm_121a). MODE=parity: Tier-1 exact parity legs. MODE=abba: cold A1 -> B1 -> A2
 # --profile iterate (8K calibrated, code+structured, 200 tok, 2 reps) at c=1,4,8 on bundled-DF2 pack 85d2c8607e.
 # A = RC2 6278d542 (CAS 717907b3), B = d3ddafb4 (RC2 + auto dflash2-nvfp4 default). Resume-safe (skips finished legs).
 # Stock clocks/power: never changed, only recorded. Lasse (Maxrio9) & Niklas Lenz (Nipale-ai), equal collaborators.
 set -u
-I="$HOME/qwen4-work/item253"; H="$I/h"; OUT="$I/out"; MODE=${MODE:?MODE=parity|abba}
+I="$HOME/qwen4-work/run"; H="$I/h"; OUT="$I/out"; MODE=${MODE:?MODE=parity|abba}
 mkdir -p "$OUT/sysstate"
 idle() {
   local b; b=$(pgrep -a -f 'nvcc|cc1plus|cmake --build|ptxas|cicc' | grep -v pgrep || true)

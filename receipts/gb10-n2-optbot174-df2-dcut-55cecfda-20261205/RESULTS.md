@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #2, sm_121a): D-cut Uniform Adaptive Verify Width (`55cecfda`) vs RC1 `4e74c440` (Item #186 / Optbot #174)
+# GB10 (DGX Spark #2, sm_121a): D-cut Uniform Adaptive Verify Width (`55cecfda`) vs RC1 `4e74c440` (internal run / Optbot #174)
 
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -18,8 +18,8 @@ Keeping GB10's built-in default `df2_busy_slots=8` alongside `df2_dcut=1` gives 
 
 | | |
 |---|---|
-| Card / lane | `DGX Spark #2` (NVIDIA GB10 DGX Spark, `sm_121a`, 121 GiB unified, 273 GB/s), `basalt-sm121`, Item #186 (queue card `001-optbot174-df2-dcut-adaptive-verify-sm121.json`), `lease_epoch=16` |
-| Candidate | `Maxrio9/basalt-lab` branch `opt/qwen4-rc1-dcut-adaptive-verify` @ `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (sm_121a CAS sha256 `0deb1fc4db68ebb9b5f4f738522058dda5dd6134b8b045e64464c7bd12f5e18e`) |
+| Card / lane | `DGX Spark #2` (NVIDIA GB10 DGX Spark, `sm_121a`, 121 GiB unified, 273 GB/s), `basalt-sm121`, internal run (queue card `001-optbot174-df2-dcut-adaptive-verify-sm121.json`), `lease_epoch=16` |
+| Candidate | `private lab engine` branch `opt/qwen4-rc1-dcut-adaptive-verify` @ `55cecfda43f8a0f0d974c9a42e3cac5db20a7827` (sm_121a CAS sha256 `0deb1fc4db68ebb9b5f4f738522058dda5dd6134b8b045e64464c7bd12f5e18e`) |
 | Baseline | `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` (sm_121a CAS sha256 `481a9b54e5c0b06df821571249537d6879f5d4437a2417e2234757c5c209082d`) |
 | Diff audit | Host-only C++ across 5 files (`src/program/serve/{batch_plan.hpp,batch_round.cpp,session_engine.cpp,state.hpp}`, `tests/program/batch_plan_test.cpp`; +212/-4 lines). **0 `.cu` files touched.** Default off (`--exp df2_dcut=0`). |
 | Tier-0 ptxas | **PASS** (`tier0_55cecfda_sm121.json`): **0 B** SMEM delta (`48,128 B <= 101,376 B`), **0 B** new stack, **0 B** new spill stores/loads vs `4e74c440`. |
@@ -37,7 +37,7 @@ Every check ran under `--deterministic-parity` + `memguard.sh` against the exter
 
 ## 2. Primary Matched Cold ABBA (`df2_busy_slots=0,df2_dcut=1` vs `4e74c440` `df2_busy_slots=8`)
 
-Settings: `speed_receipt.py --profile iterate --concurrency 1,4,8,16,32 --calibrate-prompts` (pre-seeded `cal_cache.json`, `probe_calls=0`, 8K calibrated prompts, `code` + `structured`, 2 reps, 200 max tokens, `temperature=0`, `nonce-seed=item186-sm121`). Server flags: `--max-running 32 --max-context 8848 --expert-cache 10240 --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --suffix-draft 0 --spec 8 --dflash2`. All arms exited `rc=0` with 100% valid cells.
+Settings: `speed_receipt.py --profile iterate --concurrency 1,4,8,16,32 --calibrate-prompts` (pre-seeded `cal_cache.json`, `probe_calls=0`, 8K calibrated prompts, `code` + `structured`, 2 reps, 200 max tokens, `temperature=0`, `nonce-seed=sm121`). Server flags: `--max-running 32 --max-context 8848 --expert-cache 10240 --vram-elastic --adapt-swaps 0 --peer-adapt-swaps 0 --kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --suffix-draft 0 --spec 8 --dflash2`. All arms exited `rc=0` with 100% valid cells.
 
 | c | per-stream decode A1 / B1 / B2 / A2 (tok/s) | base → cand | Δ | brackets | E2E agg base → cand (tok/s) | Δ | engine ms/win (base → cand) | engine drafts acc/off (base → cand) |
 |---:|---|---:|---:|---|---:|---:|---:|---|

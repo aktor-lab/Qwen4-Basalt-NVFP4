@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CAS toolchain provenance: record nvcc / host C++ / SM arch per CAS entry and refuse mismatched A/B arms.
 
-Item #245 lesson: an sm_120a A/B of 87f04e88 vs parent 20031013 was only valid once the parent was
+Internal run lesson: an sm_120a A/B of 87f04e88 vs parent 20031013 was only valid once the parent was
 rebuilt with the candidate's exact toolchain (CUDA 13.4.92 + g++-15). CUDA 13.0/GCC 13 vs CUDA 13.4/GCC 15
 arms measure the compiler, not the commit. This module:
 

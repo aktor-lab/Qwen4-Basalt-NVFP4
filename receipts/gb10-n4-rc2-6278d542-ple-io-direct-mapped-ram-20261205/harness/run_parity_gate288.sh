@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-I="$HOME/item288"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 builds=$(pgrep -a -f 'nvcc|cc1plus|ninja|cmake|ptxas|cicc' | grep -v pgrep || true)
 if [[ -n "$builds" ]]; then echo "ABORT: competing CPU build before parity gate: $builds" >&2; exit 3; fi
-echo "=== fast_gate.py --tier 1 --quality-mode exact --parity-first (Item #288 --ple-io mapped/ram vs direct on RC2 6278d542) ==="
+echo "=== fast_gate.py --tier 1 --quality-mode exact --parity-first (internal run --ple-io mapped/ram vs direct on RC2 6278d542) ==="
 "$PY" "$I/qwen4/tools/fast_gate.py" \
   --candidate 6278d54247f615a6103b7b917b87d6d173cfa13d \
   --track basalt --arch sm_121 --tier 1 --quality-mode exact --parity-first --timeout 3600 \

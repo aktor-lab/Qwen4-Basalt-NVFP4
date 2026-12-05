@@ -11,14 +11,14 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 > - **Cold ABBA 8K decode (`base/RC/RC/base`, `c=1,4,8`, DFlash2 `df2_max_t=40,df2_solo_policy=0`)**: aggregate E2E is **−0.54% / −0.25% / −0.18%**. Acceptance and kept tokens per window are identical, and ms/window is within +0.1–0.4%. All of this is within run-to-run noise.
 > - **Cold ABBA long prefill (`c=1`, `--max-tokens 1`)**: engine prompt processing is **+0.05% at 32K** (18348 → 18358 tok/s) and **0.00% at 131K** (17771 → 17770 tok/s). TTFT is identical. **131072 fits** in 32 GB with a 22,820 MiB peak (9,787 MiB free).
 
-Queue item: Item #91 (`RTX 5090 box`, worker `rtx5090-5090-rc1-unified-4e74c440`, `lease_epoch=29`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+Queue item: Internal run (`RTX 5090 box`, worker `rtx5090-5090-rc1-unified-4e74c440`, `lease_epoch=29`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
 
 ## Binaries and fixed setup
 
 | Role | Repo / branch / commit | Binary SHA-256 (verified on `RTX 5090 box`) |
 |---|---|---|
-| RC (`C`) | `Maxrio9/basalt-lab` `release/qwen4-rc1-unified` `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
-| Baseline (`B`) | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (Item #77 KEEP; already cached on `RTX 5090 box`) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
+| RC (`C`) | `private lab engine` `release/qwen4-rc1-unified` `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
+| Baseline (`B`) | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (internal run KEEP; already cached on `RTX 5090 box`) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
 
 - **RC contents** (5 commits ahead of `1a4c7f07`, 0 behind):
   - `2d9a6600` ports the A3B expert width fixes and the device-planned tail.
@@ -26,11 +26,11 @@ Queue item: Item #91 (`RTX 5090 box`, worker `rtx5090-5090-rc1-unified-4e74c440`
   - `3dab9449` adds a test comparing the A3B tail with an independent host plan.
   - `1fc11cdf` keeps pinned A3B misses on the CPU across batch widths.
   - `4e74c440` fixes round grouping for batched parity runs.
-- **No builds on `RTX 5090 box`.** The RC came from CAS `rtxpro6000:/scratch/cas/72cc3331…/basalt` over `RTX PRO 6000 box → RTX PRO 4500 box → RTX 5090 box` and was SHA-256 verified on arrival. The baseline was the Item #77 copy, re-verified. Tier-0 (`tier0.json`, RTX PRO 6000 box) passed with byte-identical stack, spill and shared-memory records against the parent.
+- **No builds on `RTX 5090 box`.** The RC came from CAS `rtxpro6000:/scratch/cas/72cc3331…/basalt` over `RTX PRO 6000 box → RTX PRO 4500 box → RTX 5090 box` and was SHA-256 verified on arrival. The baseline was the internal run copy, re-verified. Tier-0 (`tier0.json`, RTX PRO 6000 box) passed with byte-identical stack, spill and shared-memory records against the parent.
 - **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm (`board.csv`).
 - **Pinned across arms**:
   - Model, drafter and profile: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, the external NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, and expert profile `qwen4exp-40x256.prof`.
-  - The same serve layer (`src-rebase1263`) and `speed_receipt.py`, with the same fixtures, fixture order, nonce seed (`item91-abba-v1`), seed 42 and token counts.
+  - The same serve layer (`src-rebase1263`) and `speed_receipt.py`, with the same fixtures, fixture order, nonce seed (`abba-v1`), seed 42 and token counts.
 - **Common flags**: `--kv int8 --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --ple-io direct --expert-cache 10240 --resident-experts --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0`.
 - **Expert placement**: all 10,240 slots resident (16.9 GiB, 100% VRAM, 0 GiB RAM, 0 GiB SSD) with 0 swaps. The engine logs `the device-planned MoE tail is off: every expert is resident`, so the RC's new A3B tail and CPU-miss paths are not active at full residency on this card.
 
@@ -38,7 +38,7 @@ Queue item: Item #91 (`RTX 5090 box`, worker `rtx5090-5090-rc1-unified-4e74c440`
 
 `harness/tier1_parity.py`, 128 greedy tokens per request.
 
-**c=1** (`--max-running 1 --max-context 34816`). There is one reused solo slot, and the sequence is `conv, struct, prose, code, 32k, conv, struct, prose, code, 32k` (10 × 128 = 1280 tokens). `32k` is exactly 32768 chat-templated tokens (`fixtures/32k.ids`, the same file as Item #77). Order per mode: RC `rc-a`, RC `rc-b` (cold A/A), then baseline.
+**c=1** (`--max-running 1 --max-context 34816`). There is one reused solo slot, and the sequence is `conv, struct, prose, code, 32k, conv, struct, prose, code, 32k` (10 × 128 = 1280 tokens). `32k` is exactly 32768 chat-templated tokens (`fixtures/32k.ids`, the same file as internal run). Order per mode: RC `rc-a`, RC `rc-b` (cold A/A), then baseline.
 
 | Mode | RC cold A/A | RC vs `1a4c7f07` | RC vs RC `spec0` oracle | `zero_slot` reuse | Drafts accepted / offered | Verdict |
 |---|---|---:|---|---|---:|---|
@@ -96,7 +96,7 @@ These legs used `speed_receipt.py --calibrate-prompts --contexts 8192 --concurre
 | 8 | ms/window / passes/s per stream | 25.87 / 38.7 | 26.00 / 38.5 | 25.99 / 38.5 | 25.91 / 38.6 | 25.89 / 38.6 | 26.00 / 38.5 | +0.4% / −0.4% |
 | all | Peak VRAM / min free VRAM / power limit | 23,218 / 9,389 MiB | 23,220 / 9,387 | 23,222 / 9,385 | 23,218 / 9,389 | 450 W | 450 W | 0 |
 
-\* The `c=4` TTFT delta comes from leg B2 alone: 1.693 s against 1.844–1.853 s on B1, C1 and C2. It is a staggered-admission timing artifact. B1 vs the mean of C is +0.3%. The client `median_agg_decode_tok_s` values (for example 520.6 / 723.4 / 518.4 / 596.5 at `c=4`) show the same spiky client-side artifact documented in Items #69 and #77. They are kept in `speed/summary-9b3db1.json` but are not used for the verdict. Aggregate E2E and server telemetry are the reliable throughput metrics.
+\* The `c=4` TTFT delta comes from leg B2 alone: 1.693 s against 1.844–1.853 s on B1, C1 and C2. It is a staggered-admission timing artifact. B1 vs the mean of C is +0.3%. The client `median_agg_decode_tok_s` values (for example 520.6 / 723.4 / 518.4 / 596.5 at `c=4`) show the same spiky client-side artifact documented in internal runs. They are kept in `speed/summary-9b3db1.json` but are not used for the verdict. Aggregate E2E and server telemetry are the reliable throughput metrics.
 
 **Fallbacks**: none. The only server warnings on all 8 legs were `the device-planned MoE tail is off: every expert is resident` (expected at full residency) and one `max tokens reached while thinking` for the warmup/sanity prompt.
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Item #278 GPU job on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a), lease epoch 26: cea5baa9 vs RC2 6278d542.
+# Internal run GPU job on RTX PRO 4500 box (RTX PRO 4500, 82 SMs, sm_120a), lease epoch 26: cea5baa9 vs RC2 6278d542.
 # Phases: unit (ctest mid_chain/dense_tc/ple_win parity + drafter_default), diag (--diag-batch-check --max-running 8),
 # parity (19-row exact greedy set incl. bgen8) + fast_gate tier 1, abba (cold A1->B1->B2->A2 iterate) + fast_gate tier 2.
 # Zero source/kernel edits. Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -uo pipefail
 QB=./qwen4-basalt/qwen4-basalt
-H=$HOME/q4b-item278
+H=$HOME/q4b
 W=$H/work
 PBIN=$(cat $W/bin-parent.txt); CBIN=$(cat $W/bin-cand.txt)
 PHASES=${1:-unit,diag,parity}
@@ -50,7 +50,7 @@ if has parity; then
 fi
 if has abba; then
   CAL=$W/cal_cache.json
-  [[ -f $CAL ]] || cp $QB/item256/cal_cache.json $CAL
+  [[ -f $CAL ]] || cp $QB/run/cal_cache.json $CAL
   echo "=== abba: cold A1->B1->B2->A2, DF2 default engine, prose/code/conv/structured x c=1,4,8 ==="
   i=0
   for arm in A B B A; do

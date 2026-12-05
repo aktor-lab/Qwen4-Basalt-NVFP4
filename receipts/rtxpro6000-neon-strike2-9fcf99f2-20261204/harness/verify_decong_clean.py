@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #167: Verify fresh-cold c=1 equivalence of post-decongestion phase2/phase3
+"""Internal run: Verify fresh-cold c=1 equivalence of post-decongestion phase2/phase3
 plus cand_plain vs base_plain on decongestion, and finalize parity/summary.json.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, "/scratch/work/item167-neon-strike2-9fcf99f2/harness")
+sys.path.insert(0, "/scratch/work/neon-strike2-9fcf99f2/harness")
 import run_parity as rp
 
 

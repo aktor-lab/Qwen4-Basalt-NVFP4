@@ -1,4 +1,4 @@
-# GB10 (DGX Spark #1, sm_121a): NVFP4 DFlash2 2-bit draft head screen `02399f7b`, `--exp df2_nvfp4_head_screen=1` vs `=0` (optbot159, Item #166 / Optbot #159)
+# GB10 (DGX Spark #1, sm_121a): NVFP4 DFlash2 2-bit draft head screen `02399f7b`, `--exp df2_nvfp4_head_screen=1` vs `=0` (optbot159, internal run / Optbot #159)
 
 **Equal collaborators:** Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
@@ -17,7 +17,7 @@
 | | |
 |---|---|
 | Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified), `basalt-sm121`, queue card `optbot159-nvfp4-df2-2bit-screen-sm121`, lease epoch 14 |
-| Candidate | `Maxrio9/basalt-lab` `opt/qwen4-rc1-nvfp4-df2-2bit-screen` @ `02399f7b` on RC1 `4e74c440`. basalt sha256 `dd5b2c91ca90fcafc70e72210e30b35aecafb6a9f825123f45f533dc91325ae8`, built on DGX Spark #1 (Grace cores 12-19, `~/qwen4-ccache`, `CUDACXX=/usr/local/cuda/bin/nvcc`, `BASALT_MODELS=qwen4exp`, `121a-real`). Staged in CAS `~/qwen4-cas/dd5b2c91…/` with its tier0 receipt and ptxas log. |
+| Candidate | `private lab engine` `opt/qwen4-rc1-nvfp4-df2-2bit-screen` @ `02399f7b` on RC1 `4e74c440`. basalt sha256 `dd5b2c91ca90fcafc70e72210e30b35aecafb6a9f825123f45f533dc91325ae8`, built on DGX Spark #1 (Grace cores 12-19, `~/qwen4-ccache`, `CUDACXX=/usr/local/cuda/bin/nvcc`, `BASALT_MODELS=qwen4exp`, `121a-real`). Staged in CAS `~/qwen4-cas/dd5b2c91…/` with its tier0 receipt and ptxas log. |
 | A / B | The same binary in every run. A = `--exp …,df2_nvfp4_head_screen=0` (the default NVFP4 head). B = `…,df2_nvfp4_head_screen=1`. |
 | Model | `Qwen4-35B-A3B-NVFP4.basalt` (Q8_0 head, n_embd 2048; `q80p_2048=1`). DFlash2 = `RadixArk--Qwen4-35B-A3B-Dflash2` (NVFP4 engine, `dflash2_nvfp4.cpp`). |
 | Flags | `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --suffix-draft 0 --spec 8 --dflash2 <dir> --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8[,df2_nvfp4_head_screen=0/1]`, `--expert-cache 10240` (40×256 profile, full residency), `--max-context 8848 --max-running 8` |

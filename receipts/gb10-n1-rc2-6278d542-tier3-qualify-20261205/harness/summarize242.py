@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #242 ABBA summarizer: per-stream decode, E2E agg, ms/win (A=mean(A1,A2), B=mean(B1,B2)); never bimodal median_agg_decode_tok_s."""
+"""Internal run ABBA summarizer: per-stream decode, E2E agg, ms/win (A=mean(A1,A2), B=mean(B1,B2)); never bimodal median_agg_decode_tok_s."""
 import json, statistics as st, sys
 from pathlib import Path
 root = Path(sys.argv[1]); abba = root / "abba"

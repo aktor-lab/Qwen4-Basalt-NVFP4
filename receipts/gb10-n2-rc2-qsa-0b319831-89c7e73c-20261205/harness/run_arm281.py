@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #281 one cold ABBA arm (adapted from Item #257; per-arm serve tree, prose/code/conv/structured, c=1/4/8) on DGX Spark #6 (GB10 sm_121a): fresh serve.server + speed_receipt.py --profile iterate.
+"""Internal run one cold ABBA arm (adapted from internal run; per-arm serve tree, prose/code/conv/structured, c=1/4/8) on DGX Spark #6 (GB10 sm_121a): fresh serve.server + speed_receipt.py --profile iterate.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai).
 """
 from __future__ import annotations
@@ -7,8 +7,8 @@ from __future__ import annotations
 import argparse, hashlib, json, os, re, shutil, signal, statistics, subprocess, sys, threading, time, urllib.request
 from pathlib import Path
 
-I253 = Path.home() / "qwen4-work/item253"
-I281 = Path.home() / "qwen4-work/item281"
+I253 = Path.home() / "qwen4-work/run"
+I281 = Path.home() / "qwen4-work/run"
 PACK = str(I253 / "packs/85d2c8607e/Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(I281 / "src/data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(Path.home() / ".local/bin/memguard.sh")
@@ -80,7 +80,7 @@ def main() -> None:
     ap.add_argument("--src", required=True, help="serve tree matching the binary commit")
     ap.add_argument("--port", type=int, default=18281)
     ap.add_argument("--concurrency", default="1,4,8")
-    ap.add_argument("--nonce-seed", default="item281-gb10-qsa-0b319831-89c7e73c-iterate-8k-v1")
+    ap.add_argument("--nonce-seed", default="gb10-qsa-0b319831-89c7e73c-iterate-8k-v1")
     a = ap.parse_args()
     SRC = Path(a.src)
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)

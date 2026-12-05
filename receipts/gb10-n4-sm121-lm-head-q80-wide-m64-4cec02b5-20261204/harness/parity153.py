@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Item #153 exact parity: base 4e74c440 vs cand 4cec02b5 (sm_121a, DGX Spark #4), via the engine's own tools/batch_identity.py.
+"""Internal run exact parity: base 4e74c440 vs cand 4cec02b5 (sm_121a, DGX Spark #4), via the engine's own tools/batch_identity.py.
 Usage: parity153.py <spec0|df2>  -> prints fast_gate JSON {token_ids, reference_token_ids, detail}.
 Cross-binary oracle: every 1-slot reference, every alone and every together token stream of the candidate must equal the base's
-at the same slot count (GB10 batched decode is not batch-invariant vs alone, Items #93/#107, so the in-binary check is informational)."""
+at the same slot count (GB10 batched decode is not batch-invariant vs alone, internal runs, so the in-binary check is informational)."""
 import json, os, subprocess, sys
 from pathlib import Path
-I = Path.home() / "item153"
+I = Path.home() / "run"
 mode = sys.argv[1]
 SLOTS = os.environ.get("P153_SLOTS", "4,16,32")
 TOK = os.environ.get("P153_TOKENS", "128")

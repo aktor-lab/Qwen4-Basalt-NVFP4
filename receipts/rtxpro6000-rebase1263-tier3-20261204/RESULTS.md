@@ -11,7 +11,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
    - Peak VRAM: `22,112 → 21,630 MiB` (`-482 MiB`).
    - Parity: **1024/1024** exact greedy token IDs (`--kv int8` spec=8 vs `--kv int8` spec=0); `399/1024` prefix IDs vs `--kv fp16` spec=0 due to INT8 KV quantization (`struct` 128/128 solo+batch, `code` 78/128 solo & 65/128 batch, `conv`/`prose` diverge at token 0).
 
-2. **Phase 2 — Queue `010-rebase-1263-dflash2-champions-pro6000-tier3`: KEEP (`basalt-pro6000-rebase-1263-dflash2-champions-tier3-keep`).** Cold nested ABBA (`A1 → B1 → C1(t40) → C2(t40) → B2 → A2`) comparing `Maxrio9/basalt-lab` `rebase/qwen4-1263-dflash2-champions` (`40b560297b`) against `4849207c8c` (both `--ple-io direct --kv int8 --spec 8 --dflash2 --exp df2_max_t=8,df2_solo_policy=0`, 8192 ctx):
+2. **Phase 2 — Queue `010-rebase-1263-dflash2-champions-pro6000-tier3`: KEEP (`basalt-pro6000-rebase-1263-dflash2-champions-tier3-keep`).** Cold nested ABBA (`A1 → B1 → C1(t40) → C2(t40) → B2 → A2`) comparing `private lab engine` `rebase/qwen4-1263-dflash2-champions` (`40b560297b`) against `4849207c8c` (both `--ple-io direct --kv int8 --spec 8 --dflash2 --exp df2_max_t=8,df2_solo_policy=0`, 8192 ctx):
    - **c=1:** E2E `256.85 → 301.52` (**+17.39%**) | pure decode `351.44 → 439.16` (**+24.96%**)
    - **c=4:** E2E `397.69 → 461.73` (**+16.10%**) | pure decode `680.71 → 874.67` (**+28.49%**)
    - **c=8:** E2E `452.97 → 534.46` (**+17.99%**) | pure decode `821.03 → 1155.15` (**+40.70%**)
@@ -49,4 +49,4 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
   - `4849207c8c87c6ea02cdc9becf9b659561848569`: sha256 `c7b85583a3128128969aeec9b222fa2599f533dcc484db9831c1fd22caa08aae`
   - `40b560297b5a9730c86497d266a8801aacdb2d17`: sha256 `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`
   - `af7153c7a74427d1bcf4e1987166cdaafa551a76`: sha256 `28390ebf66c49eefb7c48cf793abe362e797c6f1e9b1eeffcea7d6da34924fc1`
-- Receipts: `phase1/` and `phase2/` in this directory; full server/wire logs on `rtxpro6000:/scratch/work/item13-pro6000-rebase1263/`.
+- Receipts: `phase1/` and `phase2/` in this directory; full server/wire logs on `rtxpro6000:/scratch/work/pro6000-rebase1263/`.

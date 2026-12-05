@@ -1,8 +1,8 @@
-# Item 19: #1263 rebase + Wave-8 kBT=16/64, A3B hc_fused router, zero_slot drain on GB10 (DGX Spark #2, sm_121)
+# Internal run: #1263 rebase + Wave-8 kBT=16/64, A3B hc_fused router, zero_slot drain on GB10 (DGX Spark #2, sm_121)
 
 Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
-**Verdict: PASS (KEEP).** Candidate `Maxrio9/basalt-lab` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`), queue item `basalt-sm121/002-rebase-1263-wave8-kbt16-hc-a3b`, 2026-12-04.
+**Verdict: PASS (KEEP).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`), queue item `basalt-sm121/002-rebase-1263-wave8-kbt16-hc-a3b`, 2026-12-04.
 
 | Gate | Result |
 | --- | --- |
@@ -30,7 +30,7 @@ The three modified TUs were recompiled one at a time for both commits so that th
 | `src/models/qwen4exp/kernels/hc_fused.cu` | 21 -> 21 | 0 B | 0 B | 512 B |
 | `src/models/qwen4exp/kernels/hc_fused_a3b.cu` | 18 -> 18 | 0 B | 0 B | 512 B |
 
-Full tree (4 build targets): parent 4046 kernels, candidate 4059. Spill-bearing kernels, spill bytes, max stack (688 B) and max smem (48128 B) are equal in both. The pre-existing spills are the ones Item 17 measured on this toolchain.
+Full tree (4 build targets): parent 4046 kernels, candidate 4059. Spill-bearing kernels, spill bytes, max stack (688 B) and max smem (48128 B) are equal in both. The pre-existing spills are the ones internal run measured on this toolchain.
 
 ## Arm A (`arm_a/`)
 
@@ -79,6 +79,6 @@ Per workload (code / prose / structured):
 
 ## Limits
 
-- Each Arm C arm ran once (3 reps inside). A second ABBA pass and a `--deterministic-parity` 8K c=1 A/B were queued but not run, because the DGX Spark #2 lease was superseded on the fleet board during the screen (epoch 3 -> 4, Item 46). The c=4 and c=8 deltas are therefore single-pass and have not been separated from run-to-run noise.
+- Each Arm C arm ran once (3 reps inside). A second ABBA pass and a `--deterministic-parity` 8K c=1 A/B were queued but not run, because the DGX Spark #2 lease was superseded on the fleet board during the screen (epoch 3 -> 4, internal run). The c=4 and c=8 deltas are therefore single-pass and have not been separated from run-to-run noise.
 - The run without `--ple-io mapped` was not measured.
 - df2_max_t=40 gives no gain over df2_max_t=8 at c=4/c=8 on either commit here.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #282 (card sm120-df2-c4-cap16-sm-gated-default-5090; high-c pre-gate, reuses Item #263 CAS binaries) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, 96 MB L2, sm_120a).
+Internal run (card sm120-df2-c4-cap16-sm-gated-default-5090; high-c pre-gate, reuses internal run CAS binaries) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, 96 MB L2, sm_120a).
 Zero builds on RTX 5090 box: pre-built CAS binaries only (built on RTX PRO 4500 box in nvidia/cuda:13.0.2-devel-ubuntu24.04, CUDA 13.0.88 + GCC 13.3).
   base  = fbc8f92d (Unified RC2 6278d542)                     + BASE_EXP
   cand0 = 5f16aa02 (736b4dec, sm_120 default: cap is sm_121-guarded) + BASE_EXP   (binary identity check)
@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item282-cap16-highc-736b4dec")
+ROOT = Path("<work>/qwen4-work/cap16-highc-736b4dec")
 W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
@@ -36,7 +36,7 @@ CANDS = list(DELTAS)
 
 N_TOK = 128
 CTX = 8192
-SOLO_FIXTURES = [0, 1, 2]                          # short solo anchor (cap inactive <4 slots; full solo set PASSED in Item #263)
+SOLO_FIXTURES = [0, 1, 2]                          # short solo anchor (cap inactive <4 slots; full solo set PASSED in internal run)
 BATCH_WIDTHS = [16, 32, 16, 32]                    # high-c focus: c=16/c=32, repeated to exercise slot reuse
 COMMON = [
     "--kv", "int8", "--ple-io", "direct", "--prompt-cache", "0", "--adapt-swaps", "0", "--peer-adapt-swaps", "0",
@@ -379,9 +379,9 @@ def main():
         for k, v in drafts.items():
             if v["offered"] == 0 and k.endswith("_base"):
                 raise RuntimeError(f"DFlash2 {k} offered 0 drafts")
-        # Item #263 showed cap16 stops drafting at w16/w32 (0 accepted): record, do not fail (token-ID parity is the gate)
+        # Internal run showed cap16 stops drafting at w16/w32 (0 accepted): record, do not fail (token-ID parity is the gate)
         summary["drafts"] = drafts
-        # informational only (Item #219: baseline cross-mode identity is not an oracle under this base_exp)
+        # informational only (internal run: baseline cross-mode identity is not an oracle under this base_exp)
         s0 = sp / "base-solo-spec0" / "rows.json"
         if s0.exists():
             summary["info_base_solo_df2_vs_base_solo_spec0"] = summarize_pair(json.loads(s0.read_text()), solo["base"])

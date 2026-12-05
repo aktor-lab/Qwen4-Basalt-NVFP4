@@ -1,11 +1,11 @@
-# RTX PRO 4500 Blackwell (32 GB, sm_120a) — Item #206 / Optbot #189: RC1 Slot-0 + Verify-Window M-RoPE + CMA/THP Pinned-RAM + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
+# RTX PRO 4500 Blackwell (32 GB, sm_120a) — internal run / Optbot #189: RC1 Slot-0 + Verify-Window M-RoPE + CMA/THP Pinned-RAM + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
 
 - **Verdict:** **PASS / KEEP** (exact-lane Tier-1/2 PASS on RTX PRO 4500 32 GB; kept queued for remaining `sm_120` targets: `RTX 5060 Ti box`, `RTX 5090 box`, `RTX PRO 6000 box`)
 - **Equal Co-Authors & Collaborators:** Lasse ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`) & Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / `@niklaslenz_ai`)
 - **Date:** 2026-12-05
 - **Hardware:** NVIDIA RTX PRO 4500 Blackwell (32 GB GDDR7, `sm_120a`, 82 SMs, 745.3 GB/s measured) + AMD Ryzen 9 5900X + 32 GiB host RAM (`/sys/kernel/mm/transparent_hugepage/defrag` = `[madvise]`, `CmaTotal = 0`)
 - **Model / Quant / Drafter:** `Qwen4-35B-A3B-NVFP4` (`10,240/10,240` experts VRAM-resident) + DFlash2 (`--spec 8`, `--exp a3b_down_stream_min=65,df2_max_t=40`)
-- **Candidate:** `Maxrio9/basalt-lab` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
+- **Candidate:** `private lab engine` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
   - CAS (`sm_120a`, Ubuntu 24.04, GCC 13.3.0, CUDA 13.0.2): `0b47770d370fd64ca0b50e5d97fddecaaa4daa974c14925e2d3f1b1b5bbe51a7`
 - **Baseline:** `54714cdb4437eb21bda3a18f9800921ac6688f35`
   - CAS (`sm_120a`, identical toolchain): `4d9d937e4cb6c3a9adb2ae13a01dea3f5eb2bb1dea0dade54d752829efabe8eb`

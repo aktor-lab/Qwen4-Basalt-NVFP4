@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #149: Tier-3 8K exact greedy parity on RTX PRO 6000 (4cec02b5 vs 4e74c440).
+"""Internal run: Tier-3 8K exact greedy parity on RTX PRO 6000 (4cec02b5 vs 4e74c440).
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import hashlib
@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path("/scratch/work/item149-lm-head-q80-wide-m64-tier3")
+ROOT = Path("/scratch/work/lm-head-q80-wide-m64-tier3")
 OUT = ROOT / "parity"
 BASE = "/scratch/cas/72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a/basalt"
 BASE_SHA = "72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a"
@@ -56,7 +56,7 @@ def make_8k_prompt(tag: str, slot: int) -> str:
     raw = (FIXTURES / f"{CTX}-{wl}.ids").read_text().strip().split(",")
     assert len(raw) == CTX, f"Fixture {wl} length {len(raw)} != {CTX}"
     prompt = list(raw)
-    nonce = f"item149-parity:{tag}:{slot}"
+    nonce = f"parity:{tag}:{slot}"
     prompt[20] = str(1000 + int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16) % 50000)
     prompt[21] = str(1000 + slot)
     return ",".join(prompt)

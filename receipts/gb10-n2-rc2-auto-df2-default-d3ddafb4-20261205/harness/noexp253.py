@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #253 confound check: B default vs B --spec 0 with NO --exp knobs (engine defaults, as a user starts it).
+"""Internal run confound check: B default vs B --spec 0 with NO --exp knobs (engine defaults, as a user starts it).
 The GB10 --exp q80p_2048=1 knob applies only on the NVFP4 DF2 path, so it could explain the Tier-1 spec0 divergence.
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai), equal collaborators."""
 import json, sys, time

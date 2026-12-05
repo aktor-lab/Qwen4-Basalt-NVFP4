@@ -5,13 +5,13 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`, `@nik
 > [!WARNING]
 > **Verdict: REJECT for 16 GB as built.** `40b560297b` does not carry the 16 GB partial-residency fix `6b8c080c` (`fix/16gb-partial-residency-dflash2`). On this card its speculative decode (MTP and DFlash2) is not lossless against `--spec 0`, is not repeatable from launch to launch, and it crashes (`SIGSEGV in verify batch: the CPU experts of layer`) at `c=4 df2_max_t=16` and `c=8 df2_max_t=40`. The same-toolchain upstream baseline `af7153c7` shows the same parity failures, so the defect comes with #1263's base, not with our rebase commits. The plain `--spec 0` path is clean (384/384 vs `af7153c7`, repeatable) and 8.7% faster than the RTX 5060 Ti box champion. Forward-port `6b8c080c` onto the rebase and re-run this gate before any 16 GB use.
 
-Queue card: `queue/basalt-sm120/015-rebase-1263-dflash2-champions-brain0-16gb.json` (Item #12, `lease_epoch=1`).
+Queue card: `queue/basalt-sm120/015-rebase-1263-dflash2-champions-brain0-16gb.json` (internal run, `lease_epoch=1`).
 
 ## What was run
 
 | Role | Revision | Binary sha256 |
 |---|---|---|
-| Candidate | `Maxrio9/basalt-lab` `rebase/qwen4-1263-dflash2-champions` `40b560297b5a9730c86497d266a8801aacdb2d17` | `71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85` |
+| Candidate | `private lab engine` `rebase/qwen4-1263-dflash2-champions` `40b560297b5a9730c86497d266a8801aacdb2d17` | `71268e7c1699703c7a219037306ca3ef7fd82397d43a3535e3583e77e5f92a85` |
 | Parity baseline | upstream #1263 head `af7153c7a74427d1bcf4e1987166cdaafa551a76`, same deb13 toolchain | `af251082c4149c894c0deb313d417af01a8e1b8eeb06db2045e3654f396cc93a` |
 | RTX 5060 Ti box champion | `fix/16gb-partial-residency-dflash2` (`6b8c080c` on Wave-5 `388803c7`) | `8d66157a1e70cce87abaec6dc3b07269eb6622892d4d39a0155d5b7b0d74c3e1` |
 

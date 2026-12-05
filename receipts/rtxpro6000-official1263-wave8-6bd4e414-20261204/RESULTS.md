@@ -1,4 +1,4 @@
-# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — Item #65 Tier-3 Cold ABBA: Wave-8 `kBT=16/64` + A3B `hc_fused` (`6bd4e41480`) vs `40b560297b` on Official `#1263` Pack, 2026-12-04
+# RTX PRO 6000 Blackwell 96 GB (`RTX PRO 6000 box`) — internal run Tier-3 Cold ABBA: Wave-8 `kBT=16/64` + A3B `hc_fused` (`6bd4e41480`) vs `40b560297b` on Official `#1263` Pack, 2026-12-04
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -7,13 +7,13 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 ## Provenance
 
 - **Host / GPU:** `RTX PRO 6000 box` — NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB, `sm_120`), `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0` (T400 skipped).
-- **Queue Card:** `queue/basalt-sm120/010-rebase-1263-wave8-kbt16-hc-a3b-pro6000-tier3.json` (Item #65, `lease_epoch=8`, `worker=rtxpro6000-pro6000-wave8-6bd4e414-tier3`, auto-promoted from RTX 5090 Tier-2 PASS).
+- **Queue Card:** `queue/basalt-sm120/010-rebase-1263-wave8-kbt16-hc-a3b-pro6000-tier3.json` (internal run, `lease_epoch=8`, `worker=rtxpro6000-pro6000-wave8-6bd4e414-tier3`, auto-promoted from RTX 5090 Tier-2 PASS).
 - **Official Pack:** `jesdga/Qwen4-35B-A3B-Basalt` (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0)
   - **SHA-256 (verified):** `1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625`
-- **Baseline (`40b560297b`):** `40b560297b5a9730c86497d266a8801aacdb2d17` (`Maxrio9/basalt-lab`)
+- **Baseline (`40b560297b`):** `40b560297b5a9730c86497d266a8801aacdb2d17` (`private lab engine`)
   - **Binary:** `/scratch/work/basalt-1263-rebase/repo/bin/basalt`
   - **SHA-256:** `a05e43283d9bbb2b8fade0980a1afd7c3b6733772a627960f0f0f8932061802d`
-- **Candidate (`6bd4e41480`):** `6bd4e4148035c62dc48501e44976f39dec952ab3` (`Maxrio9/basalt-lab`, `rebase/qwen4-1263-wave8-kbt16-hc-a3b`)
+- **Candidate (`6bd4e41480`):** `6bd4e4148035c62dc48501e44976f39dec952ab3` (`private lab engine`, `rebase/qwen4-1263-wave8-kbt16-hc-a3b`)
   - **Built & CAS-staged on `RTX PRO 6000 box` (`sm_120`, `BASALT_MODELS=qwen4exp`):** `/scratch/cas/e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70/basalt`
   - **SHA-256:** `e06de49385398e9b8f1a09081efc64d97826fd1a9dace11088b39c9f6e654e70`
 
@@ -46,7 +46,7 @@ Two cold 4-arm brackets (`A1 → B1 → B2 → A2`) on `RTX PRO 6000 box`, `--kv
 | **c=8** | 548.25 / 1187.49 (code 551.36/1203.24, prose 547.42/1185.04, struct 545.97/1174.20) | 544.49 / 1185.57 (code 543.11/1198.00, prose 546.36/1184.28, struct 544.00/1174.44) | -0.69% / -0.16% |
 | **Peak VRAM** | 23,034 MiB | **23,032 MiB** | **-2 MiB** |
 
-*(Item #42 reference MTP baseline on `cafda9ea`: c=1 `320.61/471.76`, c=4 `437.83/784.43`, c=8 `547.29/1187.09`.)*
+*(internal run reference MTP baseline on `cafda9ea`: c=1 `320.61/471.76`, c=4 `437.83/784.43`, c=8 `547.29/1187.09`.)*
 
 ### Bracket 2: `--dflash2 /data/hf/RadixArk--Qwen4-35B-A3B-Dflash2 --exp df2_max_t=40` (`40b560297b` vs `6bd4e41480`)
 
@@ -57,7 +57,7 @@ Two cold 4-arm brackets (`A1 → B1 → B2 → A2`) on `RTX PRO 6000 box`, `--kv
 | **c=8** | 528.93 / 1153.65 (code 522.65/1121.44, prose 534.04/1196.04, struct 530.10/1143.48) | 528.34 / 1144.43 (code 522.12/1115.24, prose 533.06/1186.12, struct 529.84/1131.92) | -0.11% / -0.80% |
 | **Peak VRAM** | 23,672 MiB | **23,658 MiB** | **-14 MiB** |
 
-*(Item #42 reference DFlash2 `hc_block_input` c=4 baseline: `466.22 / 850.66`.)*
+*(internal run reference DFlash2 `hc_block_input` c=4 baseline: `466.22 / 850.66`.)*
 
 ---
 

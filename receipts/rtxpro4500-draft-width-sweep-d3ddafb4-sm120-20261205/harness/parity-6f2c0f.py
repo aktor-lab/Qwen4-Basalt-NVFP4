@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #276 (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity of every draft-width arm vs
+"""Internal run (RTX PRO 4500 box RTX PRO 4500, sm_120a): exact greedy token-ID parity of every draft-width arm vs
 --spec 0 on RC2 d3ddafb4 (one binary). Modes: spec0 (reference), DF2 --spec 8/4/3/2, MTP (--drafter mtp, --spec 8).
 c=1 session (conv/struct/prose/conv/struct, 256 tok, repeat check) + c=8 bgen (8 slots x 128 tok) per mode.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -8,8 +8,8 @@ from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
 QB = Path("./qwen4-basalt/qwen4-basalt")
-sys.path.insert(0, str(QB / "item245"))
-import item245_parity as P  # noqa: E402
+sys.path.insert(0, str(QB / "run"))
+import parity as P  # noqa: E402
 
 MODES = {
     "spec0": ["--spec", "0"],
@@ -27,7 +27,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bin", required=True)
     ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--src", type=Path, default=QB / "src-item256")
+    ap.add_argument("--src", type=Path, default=QB / "src")
     a = ap.parse_args()
     out_root = a.out_dir
     out_root.mkdir(parents=True, exist_ok=True)
@@ -90,7 +90,7 @@ def main() -> int:
             "mode": "spec_8", "arm": mode, "token_ids": cv, "reference_token_ids": rv,
             "total_tokens": len(cv), "matched_exact": ok, "first_diff": P.first_diff(cv, rv)}) + "\n")
         overall = overall and ok
-    summary = {"schema": "item276-draft-width-parity/1", "reference": ref, "overall_pass": overall,
+    summary = {"schema": "draft-width-parity/1", "reference": ref, "overall_pass": overall,
                "tokens_per_mode": N_EXPECT, "modes": {m: f for m, f in MODES.items()}, "checks": checks,
                "repeat_ok": {m: meta[m]["repeat_ok"] for m in meta}, "errors": errors, "engine_meta": meta}
     (out_root / "parity_summary.json").write_text(json.dumps(summary, indent=2) + "\n")

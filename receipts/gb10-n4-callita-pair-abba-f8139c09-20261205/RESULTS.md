@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Item #264 — Cold 8K ABBA of Promoted CallitaCrushes MIT Pair (`q80p_center_seed=1,batch_vhead_screen=1`) on `f8139c09`
+# GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Internal run — Cold 8K ABBA of Promoted CallitaCrushes MIT Pair (`q80p_center_seed=1,batch_vhead_screen=1`) on `f8139c09`
 
 **Equal collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
@@ -21,14 +21,14 @@
 
 | Field | Value |
 |---|---|
-| Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, Item #264, `lease_epoch=14` |
+| Card / Lane | `DGX Spark #4` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, 48 SMs, 273 GB/s, `sm_121a`), `basalt-sm121`, internal run, `lease_epoch=14` |
 | Queue Card | `queue/basalt-sm121/012-neon-callita-per-flag-kernel-abba-sm120-sm121-cross.json` |
-| Candidate Branch & SHA | `Maxrio9/basalt-lab` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d` (parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) |
+| Candidate Branch & SHA | `private lab engine` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d` (parent `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) |
 | Identical A/B Binary (`sm_121a`) | CAS SHA-256 `da892c503a3b8bce41ac151e1ef56b7f929d0b5c318c5a46a383554dfdbddc2c` (built on `DGX Spark #4` Grace cores 12–19 via `tools/basalt_build.sh`, CUDA 13.0.88, GCC 13.3.0, Ninja, `121a-real`, `-DBASALT_MODELS=qwen4exp`, `-Xptxas=-v`) |
 | Parent Reference Binary (`4e74c440`) | SHA-256 `8b3b98d061d3877885a8f3a81e4912bdaa20b820762ae2cb7a8ffa37fd6b9e4a` (used for Tier-0 `cuobjdump`/`ptxas` diff & `c=8` neutral-path parity) |
 | Baseline `--exp` (`A`) | `a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_busy_window=1,df2_c4_cap=8,df2_busy_slots=8` |
 | Promoted Pair `--exp` (`B`) | `a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,df2_busy_window=1,df2_c4_cap=8,df2_busy_slots=8,q80p_center_seed=1,batch_vhead_screen=1` |
-| Flags Explicitly Kept OFF | `fp4_head_evict=0` (rejected on RTX 5090 Item #252), `df2_reorder_sel=0`, `df2_graph_upload=0` |
+| Flags Explicitly Kept OFF | `fp4_head_evict=0` (rejected on RTX 5090 internal run), `df2_reorder_sel=0`, `df2_graph_upload=0` |
 | Model & Drafter | `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`, `--expert-cache 10240`, `qwen4exp-40x256.prof` |
 
 ## 2. Neon Audit Gate & Tier-0 `sm_121a` Resource Audit (`tier0_diff.json`)
@@ -64,7 +64,7 @@ All 22 parity sessions ran cold under `memguard.sh` (`2.5 GiB` soft / `4 s` hold
 
 ## 4. Cold 8K Calibrated Decode & Concurrency ABBA (`speed_receipt.py --profile iterate`, Prefill Excluded)
 
-- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` on the identical `sm_121a` `f8139c09` binary (`da892c50...`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded calibrated 8K prompts (`cal-cache.json`), `--workloads code,structured`, `2` reps, `200` output tokens, `--temperature 0.0`, `--nonce-seed item264-callita-8k-v1`.
+- **Protocol:** Cold bracketed `A1 -> B1 -> B2 -> A2` on the identical `sm_121a` `f8139c09` binary (`da892c50...`), fresh `serve.server` process per arm under `memguard.sh`, zero competing CPU builds, pre-seeded calibrated 8K prompts (`cal-cache.json`), `--workloads code,structured`, `2` reps, `200` output tokens, `--temperature 0.0`, `--nonce-seed callita-8k-v1`.
 - **Flags:** `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --max-context 8848 --max-running 8 --expert-cache 10240 --expert-profile qwen4exp-40x256.prof --vram-elastic`.
 
 | Mode | c | Per-Stream Decode `A1 / B1 / B2 / A2` (`tok/s`) | Base -> Pair (`tok/s`) | Δ Stream (vs best A) | A-Spr | Sep | E2E Agg Base -> Pair (`tok/s`, Δ) | `ms/win` Base -> Pair (Win-Rate Δ, Sep) |

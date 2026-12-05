@@ -1,35 +1,35 @@
-# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120a`, S128/S256 low-cache): RC2 + automatic `dflash2-nvfp4` default (`d3ddafb4`) vs RC2 `6278d542` (Item #279)
+# RTX 5060 Ti 16 GB (`RTX 5060 Ti box`, `sm_120a`, S128/S256 low-cache): RC2 + automatic `dflash2-nvfp4` default (`d3ddafb4`) vs RC2 `6278d542` (internal run)
 
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > [!IMPORTANT]
 > **Verdict for the RTX 5060 Ti 16 GB: REJECT at Tier-1 exact parity.**
-> The GB10 c=8 greedy inexactness from Item #253 **also shows on `sm_120a` 16 GB**.
+> The GB10 c=8 greedy inexactness from internal run **also shows on `sm_120a` 16 GB**.
 >
 > - d3ddafb4 does what it promises. With no flags, it runs the bundled pack's dflash2 section on the NVFP4 engine. Its output is bit-identical to an explicit `--drafter dflash2-nvfp4` on both builds: **5,396 / 5,396** tokens, 34/34 rows.
 > - **Default != `--spec 0`:** **5,012 / 5,396** tokens and 31/34 rows (`fast_gate.py` tier 1 exact: `spec_8` PASS, `spec_0` FAIL at flat index 1,656: ref 264, cand 279).
 >   - The **8-slot `bgen8` row fails at both S128 and S256**. Slot 0 (conv) diverges, so bgen8 matches only **1,556 / 1,812** tokens.
 >   - At S128, the 4-slot `bgen4` prose slot also diverges at token 120.
 > - **This inexactness is already in RC2 `6278d542`.** The A `--drafter dflash2-nvfp4` legs reproduce the same rows and tokens bit for bit. B `--spec 0` == A `--spec 0` on 5,396 / 5,396 tokens.
-> - **The default moves from exact to inexact.** On this pack the RC2 default drafts nothing, and A default == A `--spec 0` on 5,396 / 5,396 tokens. So the d3ddafb4 change would move the 16 GB one-card server default from an exact path to an inexact one, the same finding as GB10 Item #253.
+> - **The default moves from exact to inexact.** On this pack the RC2 default drafts nothing, and A default == A `--spec 0` on 5,396 / 5,396 tokens. So the d3ddafb4 change would move the 16 GB one-card server default from an exact path to an inexact one, the same finding as GB10 internal run.
 > - Per the card ("if exact"), **no A→B→A speed bracket ran**.
-> - **Next step:** gate the fix stack `cea5baa9` (d72817f5 c=8 exactness fix + auto-DF2 default) on RTX 5060 Ti box with this same harness. Item #278 got it exact on the RTX PRO 4500 (19/19 incl. bgen8), but it could not run the bundled-pack auto-default leg (no disk for 85d2c8607e). The bundled pack is now staged on RTX 5060 Ti box.
+> - **Next step:** gate the fix stack `cea5baa9` (d72817f5 c=8 exactness fix + auto-DF2 default) on RTX 5060 Ti box with this same harness. Internal run got it exact on the RTX PRO 4500 (19/19 incl. bgen8), but it could not run the bundled-pack auto-default leg (no disk for 85d2c8607e). The bundled pack is now staged on RTX 5060 Ti box.
 
 ## Binaries and pack
 
 | Role | Commit | CAS sha256 (verified on RTX 5060 Ti box) | Toolchain |
 |---|---|---|---|
-| A (parent) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d` | `58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93` (Item #262's parent) | CUDA 13.4.92 (`nvcc-gcc15`) + g++-15 15.3.0, `sm_120a`, Release, `qwen4exp` |
-| B (candidate) | `Maxrio9/basalt-lab` `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` | `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` (RTX PRO 4500 box build, Item #256/#276) | same, `toolchain_check: match` |
+| A (parent) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d` | `58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93` (internal run's parent) | CUDA 13.4.92 (`nvcc-gcc15`) + g++-15 15.3.0, `sm_120a`, Release, `qwen4exp` |
+| B (candidate) | `private lab engine` `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` | `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` (RTX PRO 4500 box build, internal runs) | same, `toolchain_check: match` |
 
-- The card's artifact `9bb44325…` (RTX 5090 box) no longer exists and Site-B cannot reach it (see Items #256 and #276). B is therefore the RTX PRO 4500 box CAS build `4e5d07d2` of the same commit.
-- Its CAS manifest had no `toolchain` block. The block in `tier1_parity/cas-manifest-cand-4e5d07d2.json` was filled in read-only from the build dir that produced it (`item256/build-sm120/CMakeCache.txt` and `CMake{CUDA,CXX}Compiler.cmake`): nvcc 13.4.92, host g++-15 15.3.0, `120a-real`. Both arms use the same `ccache_contract` CUDAFLAGS.
-- Zero compiles and zero source edits on RTX 5060 Ti box or CPU host. Both binaries were copied in, and both run on the Item #196 glibc 2.44 overlay.
+- The card's artifact `9bb44325…` (RTX 5090 box) no longer exists and Site-B cannot reach it (see internal runs). B is therefore the RTX PRO 4500 box CAS build `4e5d07d2` of the same commit.
+- Its CAS manifest had no `toolchain` block. The block in `tier1_parity/cas-manifest-cand-4e5d07d2.json` was filled in read-only from the build dir that produced it (`run/build-sm120/CMakeCache.txt` and `CMake{CUDA,CXX}Compiler.cmake`): nvcc 13.4.92, host g++-15 15.3.0, `120a-real`. Both arms use the same `ccache_contract` CUDAFLAGS.
+- Zero compiles and zero source edits on RTX 5060 Ti box or CPU host. Both binaries were copied in, and both run on the internal run glibc 2.44 overlay.
 - Pack: bundled-DF2 `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f`, sha256 `40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9`, 46,176,601,478 B. It was downloaded to RTX 5060 Ti box `/home` (ZFS) and verified there.
   - RTX 5060 Ti box's own `Qwen4-35B-A3B-NVFP4.basalt` (45,358,979,090 B) has no dflash2 section. d3ddafb4's auto-default would never fire on that pack, so testing it there would mean nothing.
 - Hardware: RTX 5060 Ti 16 GB, `RTX 5060 Ti box` only (`CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`; the container asserts `/dev/nvidia1` absent). RTX 5060 Ti box (GPU 1, off-limits) was never touched.
   - The root-disk floor of ≥16 GB was enforced on every 0.6 s tick (16.45 GB free before and after).
-  - Lease: RTX 5060 Ti box epoch 16, gpu_run `item279-gate1b` (2,972 s, 16 heartbeats, 0 SSH failures).
+  - Lease: RTX 5060 Ti box epoch 16, gpu_run `gate1b` (2,972 s, 16 heartbeats, 0 SSH failures).
 
 ## Tier-1 exact parity (`harness/gate279.py` + `harness/leg279.py`)
 
@@ -68,7 +68,7 @@ Diverged rows. Each one is identical in B default, B df2nvfp4 and A df2nvfp4:
   - `--spec 0` legs: slot 0 matches the batch-admitted conv slots 4 and 7 (1206).
 
   This is a near-tie at token 0 that resolves differently depending on the engine path. The difference is deterministic, not run-to-run noise: per-leg digests are identical across A and B, and identical across repeated variants.
-- On GB10 the fork came at token 125 (Item #253). The fix to check is d72817f5 in `cea5baa9`.
+- On GB10 the fork came at token 125 (internal run). The fix to check is d72817f5 in `cea5baa9`.
 - The raw wire lines were checked by hand (`T 5612` vs `T 1206` as the first admitted token), so this is not a harness attribution artifact.
 
 ## VRAM, fallbacks, stalls

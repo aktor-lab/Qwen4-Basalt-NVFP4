@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #64 Tier-1 exact greedy parity on RTX 5090 box (RTX 5090, sm_120).
+Internal run Tier-1 exact greedy parity on RTX 5090 box (RTX 5090, sm_120).
 Compares candidate 6fea45931921 against baseline 6bd4e4148035 across:
   - spec0 (--spec 0)
   - dflash2_ext (--spec 8 --dflash2 <models>/RadixArk--Qwen4-35B-A3B-Dflash2)
@@ -12,7 +12,7 @@ to exercise zero_slot reuse and verify exact token-ID parity.
 import fcntl, json, os, subprocess, sys, time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item64-screen")
+ROOT = Path("<work>/qwen4-work/screen")
 FIX = Path("<work>/qwen4-work/lane3-dflash2/fixtures")
 LOCK = Path("<work>/qwen4-work/wave3/gpu.lock")
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"

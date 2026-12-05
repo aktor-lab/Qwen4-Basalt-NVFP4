@@ -8,11 +8,11 @@
 > **RTX PRO 4500 32 GB verdict: KEEP (RC1 qualifies on this card). Zero regressions vs `1a4c7f07` on parity, 8K decode (`c=1,4,8`), and 32K/131K prefill. Not a `>=+5%` breakthrough and not a new card champion.**
 > - **Tier-1 full-residency exact greedy parity (`--deterministic-parity`, `--expert-cache 10240`, 0 CPU misses): PASS (zero RC1 regressions).**
 >   - `c=1`: RC cold A/A and RC vs `1a4c7f07` match **1280/1280** in `--spec 0`, `--spec 8 --drafter mtp`, and `--spec 8 --dflash2 <NVFP4 dir>` (3840/3840 total), including `zero_slot` reuse `5/5` per mode and 2× calibrated 32,768-token `int8` QSA prompts. Drafts observed on every spec-8 arm (`734/3808` MTP, `906/2786` DFlash2).
->   - `c=4` real BGEN (slots 0–3, `more=1` on first three, 2 rounds): RC cold A/A matches **1024/1024** across `spec0`, `mtp`, and `dflash2_ext`, with all 4 slots overlapping and identical nonzero first-fit round-group histograms (`1 groups x128`, `x78`, `x75`). Round 0 matches `512/512` across `c4-spec0 == c4-mtp == c4-dflash2_ext` (and `1024/1024` across both rounds for `c4-dflash2_ext == c4-spec0`). Note: on this 82-SM card, `c=4` differs from `c=1` on `conv` (@tok 29), `prose` (@tok 54), and `code` (@tok 9), and Round-2 slot-0 `conv` flips to token `2` — both were verified **pre-existing and identical on baseline `1a4c7f07`** (and previously documented in Item #72 on `6bd4e414`/`6fea4593`).
+>   - `c=4` real BGEN (slots 0–3, `more=1` on first three, 2 rounds): RC cold A/A matches **1024/1024** across `spec0`, `mtp`, and `dflash2_ext`, with all 4 slots overlapping and identical nonzero first-fit round-group histograms (`1 groups x128`, `x78`, `x75`). Round 0 matches `512/512` across `c4-spec0 == c4-mtp == c4-dflash2_ext` (and `1024/1024` across both rounds for `c4-dflash2_ext == c4-spec0`). Note: on this 82-SM card, `c=4` differs from `c=1` on `conv` (@tok 29), `prose` (@tok 54), and `code` (@tok 9), and Round-2 slot-0 `conv` flips to token `2` — both were verified **pre-existing and identical on baseline `1a4c7f07`** (and previously documented in internal run on `6bd4e414`/`6fea4593`).
 > - **Tier-3 Cold ABBA 8K decode (`B1/C1/C2/B2`, `c=1,4,8`, DFlash2 `df2_max_t=8,a3b_down_stream_min=65`)**: median aggregate E2E is **+1.04% / +0.70% / −0.07%** (cold: `+1.06% / −0.11% / +0.03%`; warm-steady: `+0.86% / +0.49% / +0.21%`). Acceptance and kept tokens/window are identical (`39.89% / 2.656` at `c=1`; `68.70% / 1.703` at `c=4`), `ms/window` is −0.82% / −0.33% / −0.26%.
 > - **Tier-3 Cold ABBA calibrated `int8` prefill (`c=1`, `--max-tokens 1`)**: engine prompt processing is **+2.25% at 32K** (`10060.8 → 10286.8 tok/s`, TTFT `3.258 → 3.204 s`, −1.66%) and **−0.74% at 131K** (`9671.5 → 9600.3 tok/s`, TTFT `13.544 → 13.632 s`, +0.65%). **131,072 tokens fits cleanly** in 32 GB (peak board VRAM `26,290–26,729 MiB`, min free VRAM `5,894 MiB`, including ~3.6 GiB live desktop).
 
-**Queue Item:** Item #103 (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-rc1-unified-4e74c440`, `lease_epoch=9`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
+**Queue Item:** Internal run (`RTX PRO 4500 box`, worker `rtxpro4500-pro4500-rc1-unified-4e74c440`, `lease_epoch=9`, card `queue/basalt-sm120/000-release-qwen4-rc1-unified-sm120.json`).
 
 ---
 
@@ -20,8 +20,8 @@
 
 | Artifact | Value / Path | SHA-256 (verified on `RTX PRO 4500 box`) |
 |---|---|---|
-| **Candidate RC1 (`C`)** | `Maxrio9/basalt-lab` `release/qwen4-rc1-unified` `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
-| **Baseline (`B`)** | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (Item #88 KEEP) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
+| **Candidate RC1 (`C`)** | `private lab engine` `release/qwen4-rc1-unified` `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc` | `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a` |
+| **Baseline (`B`)** | `1a4c7f073aabe5f684a9faf156c2b479f0999675` (internal run KEEP) | `0c1c45f422213eb240bf16b30626ac28389212b28d9f0ee223088031db42c2be` |
 | **Model Pack** | `./qwen4-basalt/qwen4-basalt/Qwen4-35B-A3B-NVFP4.basalt` | `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` |
 | **External NVFP4 DFlash2 Drafter** | `./qwen4-basalt/qwen4-basalt/dflash2/model.safetensors` | `50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d` |
 | **Expert Profile** | `./qwen4-basalt/qwen4-basalt/qwen4exp-40x256.prof` (`40 × 256 = 10240` slots) | `2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a` |
@@ -63,13 +63,13 @@ Sequence on one reused solo slot (10 × 128 = 1,280 tokens): `conv, struct, pros
 | `--spec 8 --dflash2 <NVFP4 dir>` | `1024 / 1024` | **`512 / 512`** (`1024/1024` R0+R1) | `[0,1,2,3]` | `1 groups x75` (nonzero, identical) | `6705 MiB` | `608 / 576` | **PASS** |
 
 - Baseline `1a4c7f07` refuses `--deterministic-parity` with `--max-running 4` (`ERR BGEN: no such free slot (--batch 0)`), which RC1 commit `4e74c440` fixes.
-- **Pre-existing `RTX PRO 4500 box` batch-mode observation (verified identical on baseline `1a4c7f07` without `--deterministic-parity` and previously documented in Item #72):** on this 82-SM card, `c=4` BGEN diverges from `c=1` solo on `conv` (@tok 29), `prose` (@tok 54), and `code` (@tok 9), and Round-2 slot-0 `conv` emits token `2` first in `spec0`/`dflash2_ext`. Baseline `1a4c7f07` `c=4` reproduces the exact same `prose`, `code`, and Round-2 slot-0 `token 2` sequences (`7/8` slots bit-identical, `r0_0_conv` identical through tok 65), confirming zero RC1 regression.
+- **Pre-existing `RTX PRO 4500 box` batch-mode observation (verified identical on baseline `1a4c7f07` without `--deterministic-parity` and previously documented in internal run):** on this 82-SM card, `c=4` BGEN diverges from `c=1` solo on `conv` (@tok 29), `prose` (@tok 54), and `code` (@tok 9), and Round-2 slot-0 `conv` emits token `2` first in `spec0`/`dflash2_ext`. Baseline `1a4c7f07` `c=4` reproduces the exact same `prose`, `code`, and Round-2 slot-0 `token 2` sequences (`7/8` slots bit-identical, `r0_0_conv` identical through tok 65), confirming zero RC1 regression.
 
 ---
 
 ## 3. Tier-3 Cold ABBA — 8K Decode (`B1/C1/C2/B2`, `c=1, 4, 8`)
 
-`speed_receipt.py --calibrate-prompts --contexts 8192 --concurrency 1,4,8 --workloads code,prose,structured --reps 3 --max-tokens 400 --temperature 0 --nonce-seed item103-abba-v1`. Server: `--max-context 16384 --max-running 8 --spec 8 --dflash2 <NVFP4 dir> --exp a3b_down_stream_min=65,df2_max_t=8`. **Cold** = rep 0; **Warm-Steady** = mean of reps 1–2.
+`speed_receipt.py --calibrate-prompts --contexts 8192 --concurrency 1,4,8 --workloads code,prose,structured --reps 3 --max-tokens 400 --temperature 0 --nonce-seed abba-v1`. Server: `--max-context 16384 --max-running 8 --spec 8 --dflash2 <NVFP4 dir> --exp a3b_down_stream_min=65,df2_max_t=8`. **Cold** = rep 0; **Warm-Steady** = mean of reps 1–2.
 
 | Conc. | Metric (mean of 3 workloads) | B1 | C1 | C2 | B2 | Base | RC1 | Δ |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|

@@ -1,11 +1,11 @@
-# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — Item #222 (Tier-3 flagship)
+# RTX PRO 6000 Blackwell 96 GB (`sm_120`): Neon A112 Reclamation — Decoupled Resident `sh_read` + `nat_xq` Fusion (`1e0c6ed9` vs RC1 `4e74c440`) — internal run (Tier-3 flagship)
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
 
-- **Verdict: PASS / KEEP.** 100% exact greedy token-ID parity (`14,464 / 14,464`, 10,240/10,240 resident experts, identical draft counts) and a strictly positive cold A1→B1→B2→A2 result in **all 12 cells** (Plain + DFlash2, `c=1..64`) with every 95% CI above zero. Gains range **+1.80% .. +4.50%** vs `mean(A)`. **No cell crosses the `>= +5%` breakthrough bar**, and it is not a new PRO 6000 champion: absolute throughput is below the Unified RC2 champion (`6278d542`, Item #204, separate session) in every cell with an RC2 reference except DF2 c=4 (1,073.54 vs 1,054.96 tok/s, cross-session, not a bracketed comparison).
-- **Candidate:** `Maxrio9/basalt-lab` `opt/qwen4-rc1-resident-shread-natxq` @ `1e0c6ed9100f2d01fe9c7ff95981c249fabb184e`, CAS `7871189817ceb1fd79fa075eeb4d11c7a268d680c522f995907a42964dc052db` (Tier-0 PASS, `sm_120a`, GCC 15.2.0 / CUDA 13.1.115).
+- **Verdict: PASS / KEEP.** 100% exact greedy token-ID parity (`14,464 / 14,464`, 10,240/10,240 resident experts, identical draft counts) and a strictly positive cold A1→B1→B2→A2 result in **all 12 cells** (Plain + DFlash2, `c=1..64`) with every 95% CI above zero. Gains range **+1.80% .. +4.50%** vs `mean(A)`. **No cell crosses the `>= +5%` breakthrough bar**, and it is not a new PRO 6000 champion: absolute throughput is below the Unified RC2 champion (`6278d542`, internal run, separate session) in every cell with an RC2 reference except DF2 c=4 (1,073.54 vs 1,054.96 tok/s, cross-session, not a bracketed comparison).
+- **Candidate:** `private lab engine` `opt/qwen4-rc1-resident-shread-natxq` @ `1e0c6ed9100f2d01fe9c7ff95981c249fabb184e`, CAS `7871189817ceb1fd79fa075eeb4d11c7a268d680c522f995907a42964dc052db` (Tier-0 PASS, `sm_120a`, GCC 15.2.0 / CUDA 13.1.115).
 - **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`.
 - **Host:** RTX PRO 6000 box, NVIDIA RTX PRO 6000 Blackwell Workstation Edition (96 GB), driver 580.178.04, stock clocks, 600 W limit, `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0`. Host glibc is 2.43, so both CAS binaries ran natively (no loader wrapper); both SHA-256 digests matched (`binaries.sha256`). Zero kernel edits, zero local builds.
 - **Pack:** official #1263 `Qwen4-35B-A3B-NVFP4.basalt` + RadixArk Qwen4-35B-A3B DFlash2 drafter (`pack.sha256`).
@@ -25,7 +25,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 | plain c=64 | 8,192 / 8,192 | — | PASS |
 | **Total** | **14,464 / 14,464** | 10,240/10,240 resident (0 spill) in every run | **PASS** |
 
-Batched DFlash2 `BGEN` at `c=16` logs `drafts accepted 0 of 0` on both binaries, the same as the Item #204 harness on this host, so that cell is checked for exact tokens against both the baseline DF2 run and the Plain run rather than draft acceptance. Draft acceptance is exercised and identical at c=1 (parity) and c=1/c=4 (ABBA).
+Batched DFlash2 `BGEN` at `c=16` logs `drafts accepted 0 of 0` on both binaries, the same as the internal run harness on this host, so that cell is checked for exact tokens against both the baseline DF2 run and the Plain run rather than draft acceptance. Draft acceptance is exercised and identical at c=1 (parity) and c=1/c=4 (ABBA).
 
 ## 2. Cold A1→B1→B2→A2 decode & concurrency (8K int8, 128 tok/request, 1 cold + 6 steady samples per arm over code/prose/structured)
 
@@ -67,6 +67,6 @@ DF2 c=1: the A1/A2 spread is 2.20% (556.76 vs 569.16), so the vs-mean CI is wide
 
 - `parity/summary.json`: per-cell parity, draft counts, timings.
 - `abba/summary-plain.json`, `abba/summary-df2.json`: per-arm means/medians, bootstrap CIs, VRAM, power, clocks.
-- `harness/run_parity.py`, `harness/run_abba.py`: exact harnesses (derived from Item #204).
+- `harness/run_parity.py`, `harness/run_abba.py`: exact harnesses (derived from internal run).
 - `binaries.sha256`, `pack.sha256`, `tier0.json`.
 

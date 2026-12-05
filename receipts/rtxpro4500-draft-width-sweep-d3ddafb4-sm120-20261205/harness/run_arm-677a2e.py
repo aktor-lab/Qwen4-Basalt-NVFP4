@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #276 draft-width arm runner (forked from Item #256) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a), RC2 d3ddafb4.
+"""Internal run draft-width arm runner (forked from internal run) on RTX PRO 4500 box (RTX PRO 4500 32 GB, sm_120a), RC2 d3ddafb4.
 
 One fresh server per arm; per workload (prose, code, conv) and concurrency (1, 8) one bench/speed_receipt.py
 --profile iterate call (8K calibrated, 2 reps, 200 tok; decode only, prefill not optimised). The engine log slice
@@ -23,7 +23,7 @@ from pathlib import Path
 QB = Path("./qwen4-basalt/qwen4-basalt")
 HERE = Path(__file__).resolve().parent
 SERVE_PY = str(QB.parent / "local-ai-experiments/models/raon-20261126-venv/bin/python")
-LAUNCH_CAPTURE = str(QB / "item103-rc1-4e74c440/launch_capture.py")
+LAUNCH_CAPTURE = str(QB / "rc1-4e74c440/launch_capture.py")
 SPEED_RECEIPT = str(HERE / "speed_receipt.py")
 MODEL = str(QB / "Qwen4-35B-A3B-NVFP4.basalt")
 PROFILE = str(QB / "qwen4exp-40x256.prof")
@@ -124,7 +124,7 @@ def main() -> int:
     ap.add_argument("--mode", choices=sorted(MODES), required=True)
     ap.add_argument("--cal-cache", type=Path, required=True)
     ap.add_argument("--port", type=int, default=25276)
-    ap.add_argument("--nonce-seed", default="item276-draft-width-sm120")
+    ap.add_argument("--nonce-seed", default="draft-width-sm120")
     ap.add_argument("--workloads", default="prose,code,conv")
     ap.add_argument("--concurrency", default="1,8")
     a = ap.parse_args()

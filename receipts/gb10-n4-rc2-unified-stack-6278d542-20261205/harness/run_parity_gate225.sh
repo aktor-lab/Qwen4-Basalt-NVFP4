@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-I="$HOME/item225"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 MODEL="$HOME/models/Qwen4-35B-A3B-NVFP4.basalt"
 DF2="$HOME/models/RadixArk--Qwen4-35B-A3B-Dflash2"
 PROF="$I/src/data/profiles/qwen4exp-40x256.prof"
@@ -38,8 +38,8 @@ PY
 
 echo "=== [3] greedy_identity.py --slots (slot-0 ple_prev leak elimination proof: 4e74c440 vs 6278d542) ==="
 SLOTS_TOOL="$I/h/greedy_identity_slots.py"
-sed 's/"--batch"/"--max-running"/g' "$HOME/item182/src/tools/greedy_identity.py" > "$SLOTS_TOOL"
-ln -sf "$HOME/item182/src/tools/model_file.py" "$I/h/model_file.py"
+sed 's/"--batch"/"--max-running"/g' "$HOME/run/src/tools/greedy_identity.py" > "$SLOTS_TOOL"
+ln -sf "$HOME/run/src/tools/model_file.py" "$I/h/model_file.py"
 COMMON=(
   --model "$MODEL"
   --fixtures "$I/src/data/bench"

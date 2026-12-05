@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-I="$HOME/item264"
-PY="$HOME/item153/venv/bin/python"
+I="$HOME/run"
+PY="$HOME/run/venv/bin/python"
 
 builds=$(pgrep -a -f 'nvcc|cc1plus|ninja|cmake|ptxas|cicc' | grep -v pgrep || true)
 if [[ -n "$builds" ]]; then
@@ -10,7 +10,7 @@ if [[ -n "$builds" ]]; then
   exit 3
 fi
 
-echo "=== fast_gate.py --tier 1 --quality-mode exact --parity-first (Item #264 f8139c09 pair vs baseline) ==="
+echo "=== fast_gate.py --tier 1 --quality-mode exact --parity-first (internal run f8139c09 pair vs baseline) ==="
 "$PY" "$I/qwen4/tools/fast_gate.py" \
   --candidate f8139c0964d6ce33706b8f04aff020a3db16ae9d \
   --track basalt \

@@ -1,4 +1,4 @@
-# Item #115 — wider A3B HC reads on RTX PRO 6000
+# Internal run — wider A3B HC reads on RTX PRO 6000
 
 Equal collaborators are Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 

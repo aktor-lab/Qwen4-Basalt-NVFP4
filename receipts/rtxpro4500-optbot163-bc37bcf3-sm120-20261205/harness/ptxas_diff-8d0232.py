@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #258 Tier-0 kernel-by-kernel ptxas diff: candidate bc37bcf3 vs parent 4e74c440 (sm_120a, same toolchain).
+"""Internal run Tier-0 kernel-by-kernel ptxas diff: candidate bc37bcf3 vs parent 4e74c440 (sm_120a, same toolchain).
 Per kernel (anonymous-namespace hash normalised): registers, static SMEM, stack frame, spill stores/loads.
 Flags any new or increased spill/stack record and any SMEM > 101376 B.
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)."""
@@ -41,7 +41,7 @@ for k in sorted(set(P) & set(C)):
         changed.append({"kernel": k, "parent": a, "cand": b})
 added = sorted(set(C) - set(P)); removed = sorted(set(P) - set(C))
 new_spill_added = [k for k in added if C[k]["spill_st"] or C[k]["spill_ld"] or C[k]["stack"]]
-out = {"schema": "item258-ptxas-kernel-diff/1",
+out = {"schema": "ptxas-kernel-diff/1",
        "parent": {"kernels": len(P), "max_smem": max(v["smem"] for v in P.values()), "stack": tot(P, "stack"),
                   "spill_st": tot(P, "spill_st"), "spill_ld": tot(P, "spill_ld")},
        "cand": {"kernels": len(C), "max_smem": max(v["smem"] for v in C.values()), "stack": tot(C, "stack"),

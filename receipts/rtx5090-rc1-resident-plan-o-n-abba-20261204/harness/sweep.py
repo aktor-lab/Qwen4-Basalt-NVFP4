@@ -1,4 +1,4 @@
-"""Cold A/B/A decode and concurrency on RTX 5090 box for Item #151 (849ba39e vs 4e74c440)."""
+"""Cold A/B/A decode and concurrency on RTX 5090 box for internal run (849ba39e vs 4e74c440)."""
 import fcntl
 import json
 import os
@@ -13,7 +13,7 @@ import threading
 ROOT = Path.cwd()
 WORK = ROOT.parent
 MODELS = Path.home() / "models"
-SERVE_SRC = WORK / "item4-screen/src-rebase1263"
+SERVE_SRC = WORK / "screen/src-rebase1263"
 SERVER_PYTHON = Path.home() / "runs/basalt5090/py/bin/python"
 MODEL = "RadixArk--Qwen4-35B-A3B-NVFP4"
 PORT = "24983"
@@ -68,7 +68,7 @@ def measure(arm, build, mode, context, widths):
                      "--engine", f"basalt-{build}", "--quant", "nvfp4", "--card", "rtx5090", "--profile", "iterate",
                      "--drafter", "none" if mode == "plain" else "dflash2", "--temperature", "0", "--contexts", str(context),
                      "--concurrency", ",".join(map(str, widths)), "--no-cal-cache", "--prompt-token-tolerance-pct", "1",
-                     "--nonce-seed", "item151-resplan-abba-v1", "--out", str(out / "receipt.json")]
+                     "--nonce-seed", "resplan-abba-v1", "--out", str(out / "receipt.json")]
             (out / "bench-command.txt").write_text(shlex.join(bench) + "\n")
             subprocess.run(bench, check=True, timeout=1100)
         finally:

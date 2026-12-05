@@ -1,4 +1,4 @@
-# RTX PRO 4500 Blackwell 32 GB (`sm_120a`): Cross-Arch Verification & RC2 Rebase of NVFP4 DFlash2 2-Bit Draft Head Screen + Tile `tail_lse` (`4c32380d` → `c05ea5b2`, Item #235)
+# RTX PRO 4500 Blackwell 32 GB (`sm_120a`): Cross-Arch Verification & RC2 Rebase of NVFP4 DFlash2 2-Bit Draft Head Screen + Tile `tail_lse` (`4c32380d` → `c05ea5b2`, internal run)
 
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -6,7 +6,7 @@
 
 > [!IMPORTANT]
 > **Verdict: PASS / CONDITIONAL KEEP (Default `df2_nvfp4_head_screen=0` on 32–96 GB discrete `sm_120`; Opt-in `screen=1` KEEP for VRAM reclamation `-236 MiB` Peak VRAM / `-124.30 MiB` drafter, `sm_121` GB10, and 16 GB `RTX 5060 Ti box` promotion).**
-> 1. **Clean RC2 Rebase + `sm_120a` Register Spill Trap Caught & Fixed:** Item #217's `4c32380d` (+ parent `02399f7b`) rebased onto RC2 champion `6278d542` with **0 merge conflicts** (`84a9e50b`), integrating cleanly with `11875920`'s fused `commit_and_draft_begin` CUDA graph. Tier-0 `ptxas` caught an `sm_120a` register spill in `q4df2_screen_top16_kernel<true>` (**16 B stack / 16 B spill stores / 12 B spill loads** at 63 regs; `<false>` at 83 regs). Commit **`c05ea5b2`** eliminates the spill cleanly by streaming a single `Q80Row64` per warp iteration: **`56` regs `<true>`, `64` regs `<false>`, 0 B stack / 0 spill stores / 0 spill loads** across all 18 `dflash2_q4.cu` kernels (`max_smem = 40,960 B <= 101,376 B`), **CTest 2/2 PASS**.
+> 1. **Clean RC2 Rebase + `sm_120a` Register Spill Trap Caught & Fixed:** Internal run's `4c32380d` (+ parent `02399f7b`) rebased onto RC2 champion `6278d542` with **0 merge conflicts** (`84a9e50b`), integrating cleanly with `11875920`'s fused `commit_and_draft_begin` CUDA graph. Tier-0 `ptxas` caught an `sm_120a` register spill in `q4df2_screen_top16_kernel<true>` (**16 B stack / 16 B spill stores / 12 B spill loads** at 63 regs; `<false>` at 83 regs). Commit **`c05ea5b2`** eliminates the spill cleanly by streaming a single `Q80Row64` per warp iteration: **`56` regs `<true>`, `64` regs `<false>`, 0 B stack / 0 spill stores / 0 spill loads** across all 18 `dflash2_q4.cu` kernels (`max_smem = 40,960 B <= 101,376 B`), **CTest 2/2 PASS**.
 > 2. **Exact Greedy Parity (`fast_gate.py --tier 1 --quality-mode exact --parity-first`): PASS (`3,840 / 3,840` `spec_0`, `3,840 / 3,840` `spec_8`, 26/26 checks):** 100% bit-exact vs untouched RC2 `6278d542` and vs `screen=0` across `c=1, 4, 8`, both `q80p_2048=1` (`<true>`) and `q80p_2048=0` (`<false>`), and all `c=1` zero-slot repeats.
 > 3. **Calibrated `tail_lse` & `-236 MiB` Peak VRAM Confirmed on `sm_120a`:** Drafter VRAM drops **`720.18 → 595.88 MiB` (`-124.30 MiB`, `-17.26%`)** and total GPU peak VRAM drops **`23,428 → 23,192 MiB` (`-236.0 MiB` vs `screen=0`, `-238.0 MiB` vs RC2 `23,430 MiB`)** with **zero over-drafting** (`c=1` drafts `502/1,240 = 40.48%`, `4.052 off/win` vs RC2 `503/1,244 = 40.43%`, `4.079 off/win`).
 > 4. **Cold ABBA (`c=1, 4, 8` DF2, 745 GB/s GDDR7, stock 200 W, `df2_busy_slots=0`) & Tier-2 `fast_gate`: PASS with `c=8` GDDR7 Caveat:**
@@ -21,11 +21,11 @@
 
 | Artifact | Value |
 |---|---|
-| **Queue Card** | `queue/basalt-sm120/012-optbot171-nvfp4-df2-2bit-screen-tail-lse-sm121-sm120-cross.json` (Item #235) |
-| **Original `sm_121` KEEP** | `Maxrio9/basalt-lab@4c32380d518044bd832900140fe5dbd625501ecc` (parent `02399f7bb59b52c69e1feed5a869e640efb47bd9`, archive `basalt-gb10-gb10-n2-item217-nvfp4-df2-2bit-screen-tail-lse-4c32380d`) |
-| **RC2 Champion Baseline** | `Maxrio9/basalt-lab@6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_120a` CAS SHA-256 `32a97ea77cef4625b103b74c56810e3a651e712e9c594b3ab321fa397fa1613b` |
+| **Queue Card** | `queue/basalt-sm120/012-optbot171-nvfp4-df2-2bit-screen-tail-lse-sm121-sm120-cross.json` (internal run) |
+| **Original `sm_121` KEEP** | `private lab engine @ 4c32380d518044bd832900140fe5dbd625501ecc` (parent `02399f7bb59b52c69e1feed5a869e640efb47bd9`, archive `basalt-gb10-gb10-n2-nvfp4-df2-2bit-screen-tail-lse-4c32380d`) |
+| **RC2 Champion Baseline** | `private lab engine @ 6278d54247f615a6103b7b917b87d6d173cfa13d` (`release/qwen4-rc2-unified`), `sm_120a` CAS SHA-256 `32a97ea77cef4625b103b74c56810e3a651e712e9c594b3ab321fa397fa1613b` |
 | **Rebased RC2 Stack (pre-spill fix)** | `84a9e50b94474333d298c3d7287198cac8d9fd2a` (parent `165cd3cc33c25e105fe1ac1fcd2c7cb462b35a7f`, 0 conflicts vs `6278d542`; caught 16 B spill on `sm_120a`) |
-| **Verified Zero-Spill Candidate** | `Maxrio9/basalt-lab@c05ea5b2135af75e0ec627f1069c694255f229f9` (`opt/qwen4-rc2-df2-2bit-screen-tail-lse`), `sm_120a` CAS SHA-256 `cf8ca3e9318eb65a3fce3ae5c65f27f328393cad138857b62fa92590f5443c22` |
+| **Verified Zero-Spill Candidate** | `private lab engine @ c05ea5b2135af75e0ec627f1069c694255f229f9` (`opt/qwen4-rc2-df2-2bit-screen-tail-lse`), `sm_120a` CAS SHA-256 `cf8ca3e9318eb65a3fce3ae5c65f27f328393cad138857b62fa92590f5443c22` |
 | **Toolchain & Host** | Built exclusively on RTX PRO 4500 host (zero builds on control plane), GCC 15.2.1 / CUDA 13.4 (`V13.4.92`), `-gencode arch=compute_120a,code=sm_120a`, `BASALT_MODELS=qwen4exp`, identical toolchain for baseline and candidate |
 | **Hardware & Weights** | NVIDIA RTX PRO 4500 Blackwell 32 GB (`sm_120a`, 82 SMs, 48 MB L2, 745 GB/s GDDR7, **stock 200.0 W power limit / 2,392 MHz median SM**), `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`, 100% resident (`10,240/10,240` experts, `0` spills) |
 
@@ -68,13 +68,13 @@ All 17 legs ran cold with `--kv int8 --ple-io direct --expert-cache 10240 --resi
 | `c=1, 4` (`q80p=0` raw Q8_0) | `1,792` | — | — | — | **BIT-EXACT** | **BIT-EXACT** | Identical to `q80p=1` (`529/1,729`, `642/991`) |
 | **Formal `fast_gate` Tier-1** | **`3,840 / mode`** | **PASS (`spec_0`)** | — | **BIT-EXACT** | **PASS (`spec_8`)** | **26/26 Checks PASS** | `parity/fast_gate_tier1.json`: **PASS** |
 
-> **Diagnostic note (`c=8` `r1 s6 prose@120`):** Untouched RC2 `6278d542` `--spec 8` differs from `--spec 0` at Round-1 Slot-6 `prose@120` (token idx `1912`, `6697` vs `4131`, 8 trailing tokens — the same pre-existing 82-SM batched DF2 drift previously documented in Item #219). Candidate `c05ea5b2 screen=1` matches untouched RC2 `6278d542` `--spec 8` **2,048 / 2,048 bit-exact** across both rounds.
+> **Diagnostic note (`c=8` `r1 s6 prose@120`):** Untouched RC2 `6278d542` `--spec 8` differs from `--spec 0` at Round-1 Slot-6 `prose@120` (token idx `1912`, `6697` vs `4131`, 8 trailing tokens — the same pre-existing 82-SM batched DF2 drift previously documented in internal run). Candidate `c05ea5b2 screen=1` matches untouched RC2 `6278d542` `--spec 8` **2,048 / 2,048 bit-exact** across both rounds.
 
 ---
 
 ## 4. Cold Bracketed ABBA + RC2 Champion Cross-Check (`speed_receipt.py --profile iterate`, Skip Prefill)
 
-Five cold server arms (`A1_screen0 → B1_screen1 → B2_screen1 → A2_screen0 → C1_rc2_champ`), fresh `serve.server` process per arm, 8K calibrated prompts (`code` + `structured`, `reps=2`, `max_tokens=200`, `temperature=0`, `--nonce-seed item235-sm120-tail-lse-v1`), `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --max-running 32 --max-context 8704 --spec 8 --dflash2 --exp a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,...`. All 30/30 HTTP cells valid (`prompt_tokens_ok=true`), `0 BWAIT`, stock `200.0 W` power limit and `2,392 MHz` median SM clock verified on every arm.
+Five cold server arms (`A1_screen0 → B1_screen1 → B2_screen1 → A2_screen0 → C1_rc2_champ`), fresh `serve.server` process per arm, 8K calibrated prompts (`code` + `structured`, `reps=2`, `max_tokens=200`, `temperature=0`, `--nonce-seed sm120-tail-lse-v1`), `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --max-running 32 --max-context 8704 --spec 8 --dflash2 --exp a3b_down_stream_min=65,q80p_2048=1,df2_max_t=40,...`. All 30/30 HTTP cells valid (`prompt_tokens_ok=true`), `0 BWAIT`, stock `200.0 W` power limit and `2,392 MHz` median SM clock verified on every arm.
 
 ### 4.1 Combined Concurrency Summary (`code + structured` Mean)
 

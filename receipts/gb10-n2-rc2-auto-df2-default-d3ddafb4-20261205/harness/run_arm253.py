@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #253 one cold ABBA arm on DGX Spark #6 (GB10 sm_121a): fresh serve.server over one build + speed_receipt.py --profile iterate.
+"""Internal run one cold ABBA arm on DGX Spark #6 (GB10 sm_121a): fresh serve.server over one build + speed_receipt.py --profile iterate.
 
 No drafter flags: each build serves the bundled-DF2 pack 85d2c8607e with its own default
 (A 6278d542: the pack's BF16 block drafter; B d3ddafb4: the pack's dflash2 section on the NVFP4 engine).
@@ -73,7 +73,7 @@ def main() -> None:
     ap.add_argument("--leg-name", required=True)
     ap.add_argument("--port", type=int, default=18253)
     ap.add_argument("--concurrency", default="1,4,8")
-    ap.add_argument("--nonce-seed", default="item253-rc2-auto-df2-iterate-8k-v1")
+    ap.add_argument("--nonce-seed", default="rc2-auto-df2-iterate-8k-v1")
     a = ap.parse_args()
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     binp = BINS[a.side].resolve()

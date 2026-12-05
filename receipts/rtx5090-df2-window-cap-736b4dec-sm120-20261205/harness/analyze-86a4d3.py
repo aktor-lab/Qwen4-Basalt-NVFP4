@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Item #263 ABBA analysis (Lasse/Maxrio9 & Niklas Lenz/Nipale-ai). Raw per-cell deltas, no projections."""
+"""Internal run ABBA analysis (Lasse/Maxrio9 & Niklas Lenz/Nipale-ai). Raw per-cell deltas, no projections."""
 import json, statistics, sys
 from pathlib import Path
-ROOT = Path("<work>/qwen4-work/item263-df2-window-cap-736b4dec/speed")
+ROOT = Path("<work>/qwen4-work/df2-window-cap-736b4dec/speed")
 METRICS = ["median_stream_tok_s", "median_agg_decode_tok_s", "median_agg_tok_s"]
 out = {}
 for panel in sorted(p.name for p in ROOT.iterdir() if p.is_dir()):

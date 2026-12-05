@@ -1,4 +1,4 @@
-# GB10 (`DGX Spark #2`, `sm_121a`): Upstream `22d2323f..0b319831` Selective QSA & Session-Cache Fixes (`87f04e88` on `20031013`, Item #229 / Item #214)
+# GB10 (`DGX Spark #2`, `sm_121a`): Upstream `22d2323f..0b319831` Selective QSA & Session-Cache Fixes (`87f04e88` on `20031013`, internal run / internal run)
 
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
@@ -6,9 +6,9 @@
 
 ## Summary
 
-- **Branch / commit:** `Maxrio9/basalt-lab` branch `opt/qwen4-upstream-0b319831-qsa-fixes` @ `87f04e88fb8f2d97805534b532bc513b105317c0`
-- **Parent / baseline:** `Maxrio9/basalt-lab` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
-- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), `basalt-sm121`, queue card `item214-upstream-0b319831-qsa-fixes-sm121`, lease epoch 19.
+- **Branch / commit:** `private lab engine` branch `opt/qwen4-upstream-0b319831-qsa-fixes` @ `87f04e88fb8f2d97805534b532bc513b105317c0`
+- **Parent / baseline:** `private lab engine` branch `rebase/qwen4-rc1-slot0-cma-fixes` @ `20031013d03097fde405d85559640d06bfeb8912`
+- **Card / lane:** `DGX Spark #2` (NVIDIA GB10 DGX Spark, 121 GiB unified LPDDR5x, `sm_121a`), `basalt-sm121`, queue card `upstream-0b319831-qsa-fixes-sm121`, lease epoch 19.
 - **Built binaries (CAS `sm_121a`):**
   - Parent `20031013`: `cdc2d3358bc0ef138f86f478f86dca1d090a71f4ad43d78d732915fc9aae9b65`
   - Candidate `87f04e88`: `562175930d41af9a909c2794eb7d9f859bd9c3afffee10aaccdf4fc70c838348`
@@ -72,7 +72,7 @@ All sessions ran under `memguard.sh` (`2.5/4s/1.0`) with `--kv int8 --ple-io map
 
 ## 4. Cold ABBA Decode + Concurrency (`speed_receipt.py --profile iterate`, Skip Prefill)
 
-Cold bracketed ABBA (`A1_parent_20031013 -> B1_cand_87f04e88 -> B2_cand_87f04e88 -> A2_parent_20031013`), fresh `serve.server` launched from each arm's own worktree (`wt-item229-20031013` for A, `wt-item229-87f04e88` for B, exercising both binary and `serve/` Python changes) under `memguard.sh`, calibrated 8K prompts (`8,199` code / `8,210` structured, `--nonce-seed item229-sm121`, `--cal-cache`), `c=1,8`, 2 reps, 200 output tokens, DFlash2 (`--spec 8 --dflash2`), `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240`. Long prefill sweeps skipped per policy. All **16 / 16 cells** finished `valid = true`.
+Cold bracketed ABBA (`A1_parent_20031013 -> B1_cand_87f04e88 -> B2_cand_87f04e88 -> A2_parent_20031013`), fresh `serve.server` launched from each arm's own worktree (`wt-20031013` for A, `wt-87f04e88` for B, exercising both binary and `serve/` Python changes) under `memguard.sh`, calibrated 8K prompts (`8,199` code / `8,210` structured, `--nonce-seed sm121`, `--cal-cache`), `c=1,8`, 2 reps, 200 output tokens, DFlash2 (`--spec 8 --dflash2`), `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --vram-elastic --expert-cache 10240`. Long prefill sweeps skipped per policy. All **16 / 16 cells** finished `valid = true`.
 
 ### Headline ABBA Comparison (`mean(A1, A2)` vs `mean(B1, B2)`)
 

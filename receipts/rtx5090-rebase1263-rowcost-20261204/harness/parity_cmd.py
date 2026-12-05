@@ -7,7 +7,7 @@ oracle ref-direct-int8-0-{short,batch} (bins/ref = 9e738488, spec 0). Prints
 import argparse, json, os, subprocess, sys, time
 from pathlib import Path
 L = Path.home() / "qwen4-work/lane3-dflash2"
-H = Path.home() / "qwen4-work/item4-screen"
+H = Path.home() / "qwen4-work/screen"
 p = argparse.ArgumentParser()
 p.add_argument("--tag", required=True); p.add_argument("--binary", required=True)
 p.add_argument("--spec", type=int, required=True); p.add_argument("--width", type=int, required=True)

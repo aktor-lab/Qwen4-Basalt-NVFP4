@@ -1,4 +1,4 @@
-"""Item #62 Tier-1 exact greedy parity worker (RTX 5060 Ti box 16 GB, RTX 5060 Ti).
+"""Internal run Tier-1 exact greedy parity worker (RTX 5060 Ti box 16 GB, RTX 5060 Ti).
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 argv: tag engine slots mode(solo|zeroslot) det(0|1) drafter(spec0|drafter_df2|dflash2_ext|drafter_df2_ext) exp_flags
 """

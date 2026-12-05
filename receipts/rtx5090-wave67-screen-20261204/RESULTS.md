@@ -4,7 +4,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 
 **Outcome: no candidate beats the champion `lane3/dflash2-wave6-full` (`4849207c8`). Nothing was promoted and no ABBA receipt was run.**
 
-| Candidate (`Maxrio9/basalt-lab`) | Tier-1 parity (IDs, spec 0 / spec 8) | Tier-2 vs `4849207c8` | Verdict |
+| Candidate (`private lab engine`) | Tier-1 parity (IDs, spec 0 / spec 8) | Tier-2 vs `4849207c8` | Verdict |
 |---|---|---|---|
 | `wave7/ka3b-hybrid-vram-tma-dispatch` `3075c5f2` | 1024/1024 / 1024/1024 | FAIL: c=1 396.89 (−6.9%), c=8 419.77 (−3.3%) | REJECT |
 | `wave6/ka3b-tma-nvfp4-experts` `92d60d8e` | 1024/1024 / 1024/1024 | FAIL: c=1 389.97 (−8.5%), c=8 431.62 (−0.6%) | REJECT as standalone (lever already inside the champion as `d44b314396`) |

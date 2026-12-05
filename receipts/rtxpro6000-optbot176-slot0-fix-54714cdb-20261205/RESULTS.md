@@ -1,14 +1,14 @@
-# RTX PRO 6000 Blackwell (96 GB, `sm_120`): RC1 Slot-0 Admission & Solo PLE Parity Fix (`54714cdb` vs `4e74c440`) — Item #192 / P0 Item #176
+# RTX PRO 6000 Blackwell (96 GB, `sm_120`): RC1 Slot-0 Admission & Solo PLE Parity Fix (`54714cdb` vs `4e74c440`) — internal run / P0 internal run
 
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-**Verdict: KEEP — Item #164 HOLD CLEARED.** Commit `54714cdb4437eb21bda3a18f9800921ac6688f35` (branch `fix/qwen4-rc1-slot0-admission-parity`, host-only diff vs RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) eliminates the Item #129 slot-0 deferred-commit admission corruption in both `--spec 0` and `--spec 8 --dflash2` (`128/128` exact match across `c=8 slot 0 == c=1 == c=8 reversed slot 7`), and our 4-leg Fresh vs Post-Probe solo DFlash2 experiment proves conclusively that Item #164's apparent `-10.89%` DFlash2 `c=1` delta was a **false alarm caused by baseline `4e74c440` PLE corruption** (`solo_leave()` leaking prior request trailing tokens into `ple_prev[0..1]` at pos 0..1 on every subsequent solo request). `54714cdb` is cleared to stack cleanly with **`4cec02b5`** (wide `M=16/32/64` Q8_0 LM head) and **`62efa29d`** (Neon Strike #1 `c=1..64` decode fusion).
+**Verdict: KEEP — internal run HOLD CLEARED.** Commit `54714cdb4437eb21bda3a18f9800921ac6688f35` (branch `fix/qwen4-rc1-slot0-admission-parity`, host-only diff vs RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`) eliminates the internal run slot-0 deferred-commit admission corruption in both `--spec 0` and `--spec 8 --dflash2` (`128/128` exact match across `c=8 slot 0 == c=1 == c=8 reversed slot 7`), and our 4-leg Fresh vs Post-Probe solo DFlash2 experiment proves conclusively that internal run's apparent `-10.89%` DFlash2 `c=1` delta was a **false alarm caused by baseline `4e74c440` PLE corruption** (`solo_leave()` leaking prior request trailing tokens into `ple_prev[0..1]` at pos 0..1 on every subsequent solo request). `54714cdb` is cleared to stack cleanly with **`4cec02b5`** (wide `M=16/32/64` Q8_0 LM head) and **`62efa29d`** (Neon Strike #1 `c=1..64` decode fusion).
 
 > Scope note: **Decode and concurrency only** — prefill speed is excluded from measurement and reporting.
 
 ## 1. Build, CPU CTest & Tier-0 Static Gate (`sm_120a`)
 
-- **Candidate:** `Maxrio9/basalt-lab@54714cdb4437eb21bda3a18f9800921ac6688f35` (`fix/qwen4-rc1-slot0-admission-parity`)
+- **Candidate:** `private lab engine @ 54714cdb4437eb21bda3a18f9800921ac6688f35` (`fix/qwen4-rc1-slot0-admission-parity`)
   - CAS SHA-256: `53c84d784e4a3e0a3b529fa79abe0ccb914f8141db963ef27668c0fe715eef75`
   - Toolchain: GCC 15.2.0 / CUDA 13.1.115 / Ninja / ccache, `-DBASALT_MODELS=qwen4exp -DCMAKE_CUDA_ARCHITECTURES=120a-real`
 - **Baseline RC1:** `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`
@@ -17,7 +17,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - **Tier-0 GPU kernel parity (`cuobjdump --dump-resource-usage`, same toolchain vs `4e74c440`):** **4,001 / 4,001** compiled kernel entries match with **0 diffs** (`0 B` CTA SMEM delta, `0` new spills, `0` register/stack delta; `tier0_cuobjdump_parity.json`).
 - **CPU CTest (`ctest -L cpu`):** **107 / 107 PASSED (100%)** (`ctest_cpu.log`), including direct execution of `qwen4_slot_reset_test` (`rc=0`, covering the already-drained `zero_slot -> solo_leave` empty PLE window invariant).
 
-## 2. Arm A — Item #129 Slot-0 Admission Parity (`8,192` Actual Prompt Tokens, `128` Greedy IDs)
+## 2. Arm A — internal run Slot-0 Admission Parity (`8,192` Actual Prompt Tokens, `128` Greedy IDs)
 
 Single native `basalt --serve --deterministic-parity` process per leg (`w1 -> w8 -> [w16 -> w32 -> w64] -> w8perm`, where `w1` runs fixture 0 solo in slot 0, `w8` runs fixtures `0..7` in slots `0..7`, and `w8perm` reverses slots so fixture 0 sits in slot 7). Common flags: `--kv int8 --ple-io direct --prompt-cache 0 --expert-cache 10240 --resident-experts --max-context 8704 --exp df2_max_t=40,df2_solo_policy=0,a3b_down_stream_min=65`.
 
@@ -38,11 +38,11 @@ Single native `basalt --serve --deterministic-parity` process per leg (`w1 -> w8
 
 ## 3. Arm B Part 1 — 4-Leg Fresh vs Post-Probe Solo DFlash2 Proof (`--max-running 1 --spec 8 --dflash2`, `200` Greedy Tokens)
 
-Four calibrated 8K prompts (`code_r0`, `code_r1` at `8,202` tokens; `structured_r0`, `structured_r1` at `8,213` tokens; `nonce_seed=item164-slot0-drain-st-v1`, `temperature=0`, `max_tokens=200`) run in 4 legs:
+Four calibrated 8K prompts (`code_r0`, `code_r1` at `8,202` tokens; `structured_r0`, `structured_r1` at `8,213` tokens; `nonce_seed=slot0-drain-st-v1`, `temperature=0`, `max_tokens=200`) run in 4 legs:
 1. **`4e74c440-FRESH`**: brand-new server per prompt (zero prior warmup/probe).
-2. **`4e74c440-POST-PROBE`**: single server running exact Item #164 sequence (`55`-tok `"Say OK."` warmup + 1-tok calibration probes + 4 timed prompts).
+2. **`4e74c440-POST-PROBE`**: single server running exact internal run sequence (`55`-tok `"Say OK."` warmup + 1-tok calibration probes + 4 timed prompts).
 3. **`54714cdb-FRESH`**: brand-new server per prompt (zero prior warmup/probe).
-4. **`54714cdb-POST-PROBE`**: single server running exact Item #164 sequence (`55`-tok warmup + 1-tok calibration probes + 4 timed prompts).
+4. **`54714cdb-POST-PROBE`**: single server running exact internal run sequence (`55`-tok warmup + 1-tok calibration probes + 4 timed prompts).
 
 ### Greedy Token-ID Identity Matrix (`4 prompts × 200 tokens = 800 tokens`)
 

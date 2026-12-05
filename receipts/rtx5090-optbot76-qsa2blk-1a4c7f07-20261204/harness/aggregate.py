@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #77 ABBA aggregation -> speed/summary-731792.json"""
+Internal run ABBA aggregation -> speed/summary-731792.json"""
 import json, re, statistics as st
 from pathlib import Path
-H = Path("<work>/qwen4-work/item77-screen/speed")
+H = Path("<work>/qwen4-work/screen/speed")
 raw = json.loads((H / "summary_raw.json").read_text())
 DONE = re.compile(r"done\s+pp=(\d+)/0c\s+[\d.]+s\s+\d+t/s\s+tg=400\s+([\d.]+)t/s\s+acc=(\d+)%\s+dl=([\d.]+)")
 def mean(x): return round(st.mean(x), 3)

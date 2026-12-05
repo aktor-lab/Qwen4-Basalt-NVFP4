@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Item #154 (DGX Spark #2, sm_121a): Exact greedy parity + slot-0 deferred-commit admission parity.
+"""Internal run (DGX Spark #2, sm_121a): Exact greedy parity + slot-0 deferred-commit admission parity.
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 Runs under memguard.sh (2.5 GiB soft / 4s hold / 1.0 GiB hard) for every GPU process:
@@ -29,7 +29,7 @@ from pathlib import Path
 HOME = Path.home()
 MODEL = str(HOME / "qwen4-work/models/Qwen4-35B-A3B-NVFP4.basalt")
 DRAFTER = str(HOME / "qwen4-fitq/models/RadixArk--Qwen4-35B-A3B-Dflash2")
-SRC = HOME / "qwen4-work/wt-item154-d77c9e3c"
+SRC = HOME / "qwen4-work/wt-d77c9e3c"
 PROFILE = str(SRC / "data/profiles/qwen4exp-40x256.prof")
 MEMGUARD = str(HOME / "qwen4/fleet/memguard.sh")
 
@@ -382,7 +382,7 @@ def main() -> int:
         and slot0_checks["spec_8"]["cand_rev_all8_eq_base_rev_all8"]
     )
     summary = {
-        "schema": "item154-parity/2",
+        "schema": "parity/2",
         "overall_pass": overall_pass,
         "c1_checks": c1_checks,
         "slot0_checks": slot0_checks,

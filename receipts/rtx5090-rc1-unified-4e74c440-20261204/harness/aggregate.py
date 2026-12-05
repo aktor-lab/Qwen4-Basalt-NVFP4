@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #91 cold ABBA aggregation (base 1a4c7f07 = B1/B2, RC 4e74c440 = C1/C2) -> speed/summary-9b3db1.json.
+Internal run cold ABBA aggregation (base 1a4c7f07 = B1/B2, RC 4e74c440 = C1/C2) -> speed/summary-9b3db1.json.
 cold = rep 0 of each cell, warm-steady = mean of reps 1..2; server telemetry gives acceptance, dl (kept tokens/window),
 ms/window and passes/s per concurrency block; board.csv gives peak VRAM / min free VRAM / power limit."""
 import json, re, statistics as st
 from pathlib import Path
 
-H = Path("<work>/qwen4-work/item91-screen/speed")
+H = Path("<work>/qwen4-work/screen/speed")
 TOTAL_MIB = 32607
 ARMS = ("B1", "C1", "C2", "B2")
 DONE = re.compile(r"done\s+pp=(\d+)/\d+c\s+([\d.]+)s\s+(\d+)t/s\s+tg=(\d+)\s+([\d.]+)t/s(?:\s+acc=(\d+)%\s+dl=([\d.]+))?")

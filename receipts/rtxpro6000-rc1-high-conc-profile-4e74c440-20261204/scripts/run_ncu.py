@@ -5,7 +5,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 """
 import csv, io, json, os, pathlib, subprocess as sp, time
 
-OUT = pathlib.Path("/scratch/work/item102-pro6000-high-conc-profile/ncu")
+OUT = pathlib.Path("/scratch/work/pro6000-high-conc-profile/ncu")
 OUT.mkdir(parents=True, exist_ok=True)
 
 NCU = "/opt/nvidia/nsight-compute/2025.4.1/ncu"

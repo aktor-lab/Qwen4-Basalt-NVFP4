@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
-Item #263 (card sm121-df2-window-cap-dmrows-default-sm120-cross) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, 96 MB L2, sm_120a).
+Internal run (card sm121-df2-window-cap-dmrows-default-sm120-cross) on RTX 5090 box (RTX 5090 32 GB, 170 SMs, 96 MB L2, sm_120a).
 Zero builds on RTX 5090 box: pre-built CAS binaries only (built on RTX PRO 4500 box in nvidia/cuda:13.0.2-devel-ubuntu24.04, CUDA 13.0.88 + GCC 13.3).
   base  = fbc8f92d (Unified RC2 6278d542)                     + BASE_EXP
   cand0 = 5f16aa02 (736b4dec, sm_120 default: cap is sm_121-guarded) + BASE_EXP   (binary identity check)
@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path("<work>/qwen4-work/item263-df2-window-cap-736b4dec")
+ROOT = Path("<work>/qwen4-work/df2-window-cap-736b4dec")
 W = Path("<work>/qwen4-work")
 LOCK = W / "wave3/gpu.lock"
 MODEL = "<models>/Qwen4-35B-A3B-NVFP4.basalt"
@@ -38,7 +38,7 @@ CANDS = list(DELTAS)
 N_TOK = 128
 CTX = 8192
 SOLO_FIXTURES = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]   # 2 rounds x 5 8K prompts
-BATCH_WIDTHS = [4, 8, 8, 16, 32]                   # second w8 round reuses slots (Item #215 defect site)
+BATCH_WIDTHS = [4, 8, 8, 16, 32]                   # second w8 round reuses slots (internal run defect site)
 COMMON = [
     "--kv", "int8", "--ple-io", "direct", "--prompt-cache", "0", "--adapt-swaps", "0", "--peer-adapt-swaps", "0",
     "--suffix-draft", "0", "--expert-cache", "10240", "--expert-profile", PROFILE,
@@ -381,7 +381,7 @@ def main():
             if v["offered"] == 0:
                 raise RuntimeError(f"DFlash2 {k} offered 0 drafts")
         summary["drafts"] = drafts
-        # informational only (Item #219: baseline cross-mode identity is not an oracle under this base_exp)
+        # informational only (internal run: baseline cross-mode identity is not an oracle under this base_exp)
         s0 = sp / "base-solo-spec0" / "rows.json"
         if s0.exists():
             summary["info_base_solo_df2_vs_base_solo_spec0"] = summarize_pair(json.loads(s0.read_text()), solo["base"])

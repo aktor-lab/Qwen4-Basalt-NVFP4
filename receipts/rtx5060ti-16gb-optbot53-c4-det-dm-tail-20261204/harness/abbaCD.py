@@ -1,4 +1,4 @@
-"""Item #56 optbot53 Arms C (MTP) and D (DFlash2 t=16): cold ABBA host (A) vs device (B) MoE planner on RTX 5060 Ti box, 128 slots.
+"""Internal run optbot53 Arms C (MTP) and D (DFlash2 t=16): cold ABBA host (A) vs device (B) MoE planner on RTX 5060 Ti box, 128 slots.
 Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 usage: abbaCD.py CTX NEW [drafters] [concurrencies] [workloads]
 """

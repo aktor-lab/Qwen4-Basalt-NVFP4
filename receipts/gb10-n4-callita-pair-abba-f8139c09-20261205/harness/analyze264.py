@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate Item #264 cold ABBA receipts on DGX Spark #4 (GB10 sm_121a).
+"""Aggregate internal run cold ABBA receipts on DGX Spark #4 (GB10 sm_121a).
 
 Judges GB10 concurrency on:
   - per-stream decode (median_stream_tok_s, mean of code+structured)
@@ -33,7 +33,7 @@ def pct(a: float | None, b: float | None) -> float | None:
 
 
 def main() -> None:
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "item264"
+    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "run"
     out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else root / "abba_summary.json"
     abba = root / "abba"
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # guarded273.sh <name> <cmd...>: run cmd in its own process group under memguard 2.5 GiB / 4 s / 1.0 GiB hard.
 set -u
-I="$HOME/item273"
+I="$HOME/run"
 name="$1"; shift
 mkdir -p "$I/guard"
 setsid "$@" &

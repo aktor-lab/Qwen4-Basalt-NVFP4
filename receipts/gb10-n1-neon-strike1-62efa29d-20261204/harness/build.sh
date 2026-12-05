@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Item #178 build: 62efa29d sm_121a on DGX Spark #1 Grace cores 12-19, relative Tier-0 ptxas diff vs 4e74c440, CPU CTest (-L cpu).
+# Internal run build: 62efa29d sm_121a on DGX Spark #1 Grace cores 12-19, relative Tier-0 ptxas diff vs 4e74c440, CPU CTest (-L cpu).
 set -u
 W=$HOME/qwen4/build/neon62-s1
 C=62efa29daa75f19cee7ca64c5e4896ee6bc0cf24
