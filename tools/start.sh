@@ -4,10 +4,14 @@
 # Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, RadixArk/Qwen4-35B-A3B-Dflash2,
 #                  Jesus Gulfo (jesdga) for the jesdga/Qwen4-35B-A3B-Basalt packs
 #
-# Pack handling (Unified RC2 d3ddafb4 on 32gb-5090/32gb-pro4500/96gb; 16gb pinned to 6278d542,
-# which has no dflash2 auto-default; GB10 on 8554b537):
+# Engine: this launcher runs whatever --basalt-bin points at; scripts/install.sh builds the pin
+# from ENGINE_PIN.json. RTX 5090 on 32gb-5090: RC3 96d5198d (qwen4-nvfp4-rtx5090, d3ddafb4 + RC3 +
+# d72817f5). Other cards on 32gb-5090/32gb-pro4500 (RTX PRO 4000/4500/5000) and 96gb: Unified RC2
+# d3ddafb4. 16gb pinned to 6278d542, which has no dflash2 auto-default; GB10 on 8554b537.
+# Pack handling:
 #   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2;
-#     d3ddafb4 auto-selects the pack's dflash2-nvfp4 section (bit-exact with the external drafter).
+#     d3ddafb4 and 96d5198d auto-select the pack's dflash2-nvfp4 section (bit-exact with the
+#     external drafter).
 #     16gb (6278d542) has no auto-default: --mode dflash2 requires --dflash2 <dir> (or QWEN4_DFLASH2).
 #   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
 #     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
@@ -60,9 +64,10 @@ usage() {
     cat <<'EOF'
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
-Tiers (32gb-5090/32gb-pro4500/96gb: Unified RC2 d3ddafb4; 16gb: 6278d542, no DFlash2 auto-default; spark: 8554b537):
+Tiers (32gb-5090 on RTX 5090: RC3 96d5198d; 32gb-pro4500, 96gb and non-5090 cards: Unified RC2 d3ddafb4;
+16gb: 6278d542, no DFlash2 auto-default; spark: 8554b537. scripts/install.sh builds the pinned engine):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: 6278d542 has no auto-default; 85d2c8607e + 6278d542 + RadixArk drafter, stock clocks, 8K prompts, prose/code/conv/structured decode: c=1 104.8/105.9/103.8/123.6, c=4 154.4/152.7/152.5/165.7, c=8 195.1/183.4/190.3/203.1 tok/s)
-  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0; 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 / 2,114.45 c=64 decode) or --mode mtp, direct PLE + INT8 KV (Qwen4 RC1 Unified 6278d542; speed-neutral vs 6fea4593, ~22K tok/s 32K/131K int8 QSA prefill)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
@@ -256,8 +261,9 @@ if [[ "$PLE_IO" == "auto" ]]; then
     esac
 fi
 
-# AUTO_DF2_TIER=1: the tier's pinned engine is d3ddafb4 (32gb-5090, 32gb-pro4500, 96gb), which
-# auto-selects dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
+# AUTO_DF2_TIER=1: the tier's pinned engine is d3ddafb4 (32gb-pro4500, 96gb, non-5090 cards on
+# 32gb-5090) or 96d5198d (RTX 5090 on 32gb-5090, built on d3ddafb4); both auto-select
+# dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
 # 16gb is pinned to 6278d542, which has no auto-default: there a bundled pack with no drafter flag
 # would start the pack's BF16 block drafter instead, so --mode dflash2 needs --dflash2 <dir>.
 # spark (8554b537) keeps the GB10 recipe: legacy pack + external --dflash2 directory.
@@ -439,7 +445,7 @@ case "$MODE" in
             echo "  Or use the default --mode mtp (8K-128K), which needs no drafter." >&2
             exit 2
         elif (( AUTO_DF2_TIER )) && [[ "$PACK_KIND" == "bundled" ]]; then
-            echo "[start] Bundled-DF2 pack $BUNDLED_PACK_REV detected: omitting --dflash2; d3ddafb4 auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
+            echo "[start] Bundled-DF2 pack $BUNDLED_PACK_REV detected: omitting --dflash2; the pinned engine (d3ddafb4, or 96d5198d on RTX 5090) auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
             ARGS+=(--spec 8)
         else
             DRAFTER="$(find_external_dflash2)"
@@ -468,8 +474,10 @@ case "$MODE" in
         fi
         case "$TIER" in
             32gb-5090)
-                # Wave-8 flags from 6bd4e414 + self-converted pack e8aa71d2 (not re-measured on d3ddafb4 + 85d2c8607e):
-                # +9-12% c=1 decode over 40b56029 + zero_slot race fix.
+                # Wave-8 flags from 6bd4e414 + self-converted pack e8aa71d2: +9-12% c=1 decode over 40b56029
+                # + zero_slot race fix. Internal run qualified these 8K flags on 96d5198d vs d3ddafb4 (pack
+                # 85d2c8607e, profile 2a49b086, power limit 450 W (default 600 W)): DF2 stream +2.0..+3.0%
+                # c=1 and +6.3..+8.7% per stream c=8 per workload, plain unchanged, greedy output identical.
                 # Best 8K flags: df2_max_t=40,df2_solo_policy=0,q80p_2048=1. 64K/512K receipts
                 # were measured with df2_max_t=8, so longer contexts keep it.
                 if (( CONTEXT <= 8704 )); then

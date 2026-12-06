@@ -1,0 +1,261 @@
+{
+ "test": "retrieval",
+ "tokens_per_word": 1.451,
+ "per_context_calibration": {
+  "16384": {
+   "probe_words": 10079,
+   "probe_tokens": 14671,
+   "words": 11250
+  },
+  "65536": {
+   "probe_words": 40566,
+   "probe_tokens": 60716,
+   "words": 43781
+  },
+  "130048": {
+   "probe_words": 80580,
+   "probe_tokens": 121880,
+   "words": 85974
+  }
+ },
+ "contexts": "16384,65536,130048",
+ "docs_per_context": 2,
+ "needles_per_doc": 3,
+ "needle_depths": [
+  0.1,
+  0.5,
+  0.9
+ ],
+ "needles_found": 18,
+ "needles_total": 18,
+ "rows": [
+  {
+   "context": 16384,
+   "doc": 0,
+   "needles": [
+    {
+     "place": "the harbor shed",
+     "code": "KZBRU4PX",
+     "depth": 0.1
+    },
+    {
+     "place": "the cedar loft",
+     "code": "3X9TD1AE",
+     "depth": 0.5
+    },
+    {
+     "place": "the river annex",
+     "code": "V5DHF8YN",
+     "depth": 0.9
+    }
+   ],
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "pass": true,
+   "prompt_tokens": 16379,
+   "ctx_in_tol": true,
+   "ttft_s": 0.741,
+   "prefill_tok_s": 22111.1,
+   "decode_tok_s": 576.89,
+   "completion_tokens": 44,
+   "looping": false,
+   "reply_head": "Here are the inventory codes found in the log:\n\nharbor shed: KZBRU4PX\ncedar loft: 3X9TD1AE\nriver annex: V5DHF8YN"
+  },
+  {
+   "context": 16384,
+   "doc": 1,
+   "needles": [
+    {
+     "place": "the blue warehouse",
+     "code": "S65XBXUW",
+     "depth": 0.1
+    },
+    {
+     "place": "the old mill store",
+     "code": "AT0STY81",
+     "depth": 0.5
+    },
+    {
+     "place": "the east hangar",
+     "code": "IC4JNYG1",
+     "depth": 0.9
+    }
+   ],
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "pass": true,
+   "prompt_tokens": 16416,
+   "ctx_in_tol": true,
+   "ttft_s": 0.745,
+   "prefill_tok_s": 22039.3,
+   "decode_tok_s": 582.67,
+   "completion_tokens": 47,
+   "looping": false,
+   "reply_head": "Based on the warehouse log provided, here are the inventory codes:\n\nblue warehouse: S65XBXUW\neast hangar: IC4JNYG1\nold mill store: AT0STY81"
+  },
+  {
+   "context": 65536,
+   "doc": 0,
+   "needles": [
+    {
+     "place": "the river annex",
+     "code": "35GNOANT",
+     "depth": 0.1
+    },
+    {
+     "place": "the south yard",
+     "code": "82GR9MZ5",
+     "depth": 0.5
+    },
+    {
+     "place": "the glass pavilion",
+     "code": "DMDEUBFH",
+     "depth": 0.9
+    }
+   ],
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "pass": true,
+   "prompt_tokens": 65606,
+   "ctx_in_tol": true,
+   "ttft_s": 2.975,
+   "prefill_tok_s": 22052.4,
+   "decode_tok_s": 415.17,
+   "completion_tokens": 30,
+   "looping": false,
+   "reply_head": "glass pavilion: DMDEUBFH\nriver annex: 35GNOANT\nsouth yard: 82GR9MZ5"
+  },
+  {
+   "context": 65536,
+   "doc": 1,
+   "needles": [
+    {
+     "place": "the river annex",
+     "code": "UI55CUHS",
+     "depth": 0.1
+    },
+    {
+     "place": "the blue warehouse",
+     "code": "CLY7P342",
+     "depth": 0.5
+    },
+    {
+     "place": "the east hangar",
+     "code": "TB0P3LE1",
+     "depth": 0.9
+    }
+   ],
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "pass": true,
+   "prompt_tokens": 65740,
+   "ctx_in_tol": true,
+   "ttft_s": 2.953,
+   "prefill_tok_s": 22258.9,
+   "decode_tok_s": 492.72,
+   "completion_tokens": 31,
+   "looping": false,
+   "reply_head": "blue warehouse: CLY7P342\neast hangar: TB0P3LE1\nriver annex: UI55CUHS"
+  },
+  {
+   "context": 130048,
+   "doc": 0,
+   "needles": [
+    {
+     "place": "the blue warehouse",
+     "code": "8KP7J4WT",
+     "depth": 0.1
+    },
+    {
+     "place": "the hill granary",
+     "code": "NOHRO1EL",
+     "depth": 0.5
+    },
+    {
+     "place": "the cedar loft",
+     "code": "1X1NRYF5",
+     "depth": 0.9
+    }
+   ],
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "pass": true,
+   "prompt_tokens": 130100,
+   "ctx_in_tol": true,
+   "ttft_s": 6.005,
+   "prefill_tok_s": 21666.0,
+   "decode_tok_s": 265.22,
+   "completion_tokens": 44,
+   "looping": false,
+   "reply_head": "Based on the notes embedded in the log:\n\nblue warehouse: 8KP7J4WT\ncedar loft: 1X1NRYF5\nhill granary: NOHRO1EL"
+  },
+  {
+   "context": 130048,
+   "doc": 1,
+   "needles": [
+    {
+     "place": "the blue warehouse",
+     "code": "QI28YAL9",
+     "depth": 0.1
+    },
+    {
+     "place": "the cedar loft",
+     "code": "MP4H0ONR",
+     "depth": 0.5
+    },
+    {
+     "place": "the old mill store",
+     "code": "7KYMQY9V",
+     "depth": 0.9
+    }
+   ],
+   "hits": [
+    true,
+    true,
+    true
+   ],
+   "pass": true,
+   "prompt_tokens": 130179,
+   "ctx_in_tol": true,
+   "ttft_s": 6.021,
+   "prefill_tok_s": 21622.2,
+   "decode_tok_s": 525.62,
+   "completion_tokens": 48,
+   "looping": false,
+   "reply_head": "Based on the warehouse log provided, here are the inventory codes:\n\nblue warehouse: QI28YAL9\ncedar loft: MP4H0ONR\nold mill store: 7KYMQY9V"
+  }
+ ],
+ "pass": true,
+ "schema": "qwen4-longctx-soak/1",
+ "args": {
+  "test": "retrieval",
+  "base_url": "http://127.0.0.1:18359/v1",
+  "model": "qwen4",
+  "seed": "qwen4-longctx-soak-v1",
+  "contexts": "16384,65536,130048",
+  "docs": 2,
+  "needles": 3,
+  "max_tokens": 160,
+  "ctx_tol_pct": 3.0,
+  "concurrency": 8,
+  "duration_s": 900,
+  "soak_ctx": 32768,
+  "soak_max_tokens": 400,
+  "max_drift_pct": 10.0
+ }
+}

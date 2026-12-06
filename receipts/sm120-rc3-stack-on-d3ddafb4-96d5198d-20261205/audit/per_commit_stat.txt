@@ -1,0 +1,67 @@
+== 3e617cbf qwen4exp: stack KEEP CallitaCrushes MIT q80p center-seed + batch vhead screen onto RC2
+ .../qwen4exp/decode/verify/batch_execution.cpp     | 24 +++++-
+ src/models/qwen4exp/kernels/q80_vhead.cu           | 87 +++++++++++++++++++---
+ 2 files changed, 101 insertions(+), 10 deletions(-)
+== 56f48522 qwen4exp: default sm_121 DF2 batch-window cap to dm_rows/kVerifyDmMaxRows for 4<=slots<df2_busy_slots
+ CMakeLists.txt                                |  3 +
+ src/models/qwen4exp/serve/qfn_engine.hpp      |  2 +-
+ src/models/qwen4exp/serve/qfn_round_rows.hpp  | 36 +++++++++++
+ src/models/qwen4exp/serve/qfn_serve.cpp       |  2 +-
+ src/models/qwen4exp/serve/qfn_session.cpp     | 17 +++--
+ tests/models/qwen4exp/df2_round_rows_test.cpp | 89 +++++++++++++++++++++++++++
+ 6 files changed, 143 insertions(+), 6 deletions(-)
+== 15d0d90f qwen4exp: disable lazy GDN commit under --profile (#1339)
+ src/models/qwen4exp/decode/verify/commit.cpp        | 4 +++-
+ src/models/qwen4exp/decode/verify/record_inputs.cpp | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+== 253f83c5 serve: match byte-less turn markers by id in meet_held (#1340)
+ src/program/serve/prefix_anchor.hpp  | 40 ++++++++++++++++++++++++------------
+ tests/program/prefix_anchor_test.cpp | 12 +++++++++++
+ 2 files changed, 39 insertions(+), 13 deletions(-)
+== 3d4c72f0 qwen4exp: override disk_row_cells() with QSA idx_block (#1311)
+ src/models/qwen4exp/serve/qfn_session.hpp | 1 +
+ 1 file changed, 1 insertion(+)
+== 0569551c qwen4exp: the indexer commit rotates the kept rows by the window's rotary offset
+ .../models/qwen4exp/kernels/native_qsa_indexer.hpp | 10 ++++--
+ include/basalt/models/qwen4exp/kernels/qsa_seg.hpp |  2 ++
+ .../qwen4exp/decode/verify/batch_capture.cpp       |  1 +
+ src/models/qwen4exp/decode/verify/commit.cpp       |  2 ++
+ src/models/qwen4exp/decode/verify/record_qsa.cpp   |  2 +-
+ src/models/qwen4exp/kernels/native_qsa_indexer.cu  |  8 ++---
+ .../qwen4exp/kernels/native_qsa_indexer_body.inc   | 27 ++++++++-------
+ .../models/qwen4exp/kernels/dec_commit_parity.cpp  | 38 +++++++++++++++++++---
+ .../qwen4exp/kernels/qsa_dec_fused_parity.cpp      | 11 ++++---
+ tests/models/qwen4exp/kernels/qsa_seg_parity.cpp   | 13 +++++---
+ 10 files changed, 81 insertions(+), 33 deletions(-)
+== c3727867 core, serve: honor conversation-cache budget in put_slot and support configurable session headers
+ include/basalt/core/conversation_cache.hpp | 15 ++++++++++-----
+ serve/config.py                            |  2 ++
+ serve/handler.py                           |  8 +++++---
+ serve/server.py                            |  1 +
+ serve/startup.py                           |  1 +
+ serve/tests/test_parallel.py               | 24 +++++++++++++++++++-----
+ tests/core/conversation_cache_test.cpp     | 13 +++++++++++++
+ 7 files changed, 51 insertions(+), 13 deletions(-)
+== 002dc187 serve: also recognize x-opencode-session ahead of x-session-id
+ serve/handler.py             | 4 ++--
+ serve/tests/test_parallel.py | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+== 5ca0517d serve: support per-request x-session-conversations: 1 slot pin
+ serve/api/anthropic.py       |  3 ++-
+ serve/api/openai.py          |  3 ++-
+ serve/engine/process.py      | 30 ++++++++++++++++++++----------
+ serve/handler.py             | 13 ++++++++++---
+ serve/service.py             |  6 +++++-
+ serve/tests/test_parallel.py | 10 ++++++++++
+ 6 files changed, 49 insertions(+), 16 deletions(-)
+== ff933b09 serve: drop the pin_session hunk run_raw never defines
+ serve/service.py             | 2 --
+ serve/tests/test_parallel.py | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+== 250fdaa9 qwen4exp: default the DF2 c=4 cap to 16 rows on sm_120 cards of >= 160 SMs
+ src/models/qwen4exp/serve/qfn_engine.hpp      |  1 +
+ src/models/qwen4exp/serve/qfn_round_rows.hpp  |  9 ++++++
+ src/models/qwen4exp/serve/qfn_serve.cpp       |  4 +++
+ src/models/qwen4exp/serve/qfn_session.cpp     |  1 +
+ tests/models/qwen4exp/df2_round_rows_test.cpp | 40 +++++++++++++++++++++++++++
+ 5 files changed, 55 insertions(+)

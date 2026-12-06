@@ -1,0 +1,40 @@
+{
+ "parent": {
+  "passed": false,
+  "kernels_checked": 8201,
+  "max_registers": 255,
+  "max_smem_bytes": 48128,
+  "total_spill_stores": 37008,
+  "total_spill_loads": 83104,
+  "total_stack_bytes": 20456
+ },
+ "candidate": {
+  "passed": false,
+  "kernels_checked": 8201,
+  "max_registers": 255,
+  "max_smem_bytes": 48128,
+  "total_spill_stores": 37008,
+  "total_spill_loads": 83104,
+  "total_stack_bytes": 20456
+ },
+ "unique_kernels_parent": 4052,
+ "unique_kernels_candidate": 4052,
+ "kernels_only_in_candidate": [
+  "_ZN6basalt7kernels8ple_204854_GLOBAL__N__native_ple_postops_cuple_win_conv_kernelEPfPKfS5_PKtS3_S3_ib",
+  "_ZN6basalt7kernels8ple_204854_GLOBAL__N__native_ple_postops_cuple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowEb",
+  "_ZN6basalt7kernels8ple_256054_GLOBAL__N__native_ple_postops_cuple_win_conv_kernelEPfPKfS5_PKtS3_S3_ib",
+  "_ZN6basalt7kernels8ple_256054_GLOBAL__N__native_ple_postops_cuple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowEb"
+ ],
+ "kernels_only_in_parent": [
+  "_ZN6basalt7kernels8ple_204854_GLOBAL__N__native_ple_postops_cuple_win_conv_kernelEPfPKfS5_PKtS3_S3_i",
+  "_ZN6basalt7kernels8ple_204854_GLOBAL__N__native_ple_postops_cuple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowE",
+  "_ZN6basalt7kernels8ple_256054_GLOBAL__N__native_ple_postops_cuple_win_conv_kernelEPfPKfS5_PKtS3_S3_i",
+  "_ZN6basalt7kernels8ple_256054_GLOBAL__N__native_ple_postops_cuple_win_conv_seg_kernelEPfPKfS5_PKtS3_S3_PKNS0_6SegRowE"
+ ],
+ "new_spilling_kernels": [],
+ "kernels_with_more_spill_or_stack": [],
+ "resource_changed_kernels": [],
+ "max_smem_ok": true,
+ "tier0_delta_pass": true,
+ "method": "compile_stage.py check-ptxas on both full sm_120a build logs (nvcc 13.0.88); per-kernel max over entries; anon-namespace hashes normalized"
+}

@@ -1,7 +1,7 @@
 {
   "schema": "qwen4-release-gate/1",
   "status": "PASS",
-  "updated_at": "2026-12-05T10:19:11Z",
+  "updated_at": "2026-12-05T22:44:45Z",
   "collaborators": [
     "Lasse (Maxrio9 / @lasse_ai)",
     "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"
@@ -20,8 +20,22 @@
   "checker_passed": true,
   "verified_cards": {
     "rtx_5090_32gb": {
-      "public_branch": "qwen4-nvfp4",
-      "public_commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+      "public_branch": "qwen4-nvfp4-rtx5090",
+      "public_commit": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
+      "previous_public_branch": "qwen4-nvfp4",
+      "previous_public_commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
+      "fields_measured_on": "rc3 on 96d5198d vs d3ddafb4; every other speed field below on 6bd4e414 (or the engine its receipt names), not re-measured on 96d5198d",
+      "rc3": {
+        "control_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+        "setup": "tools/start.sh --tier 32gb-5090 flags, pack 85d2c8607e, expert profile 2a49b086, 8K, cold ABBA, power limit 450 W (default 600 W)",
+        "dflash2_c1_stream_gain_pct": {"prose": 3.01, "code": 2.64, "conv": 2.01, "structured": 2.81},
+        "dflash2_c8_per_stream_gain_pct": {"prose": 6.82, "code": 8.68, "conv": 8.11, "structured": 6.25},
+        "plain": "unchanged (stream within +-0.6%, E2E within +-0.35%)",
+        "owner_gate": "PASS",
+        "fast_gate_tier2": "PASS",
+        "greedy_parity": "896/896 per mode vs d3ddafb4 + d72817f5 and vs --spec 0 at c=1/4/8; 896/896 vs plain d3ddafb4 in every mode",
+        "receipt": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md"
+      },
       "mode": "dflash2_direct_int8_kv_df2_max_t40_q80p_2048",
       "c1_8k_tok_s": 607.83,
       "c1_8k_direct_int8_tok_s": 607.83,
@@ -85,6 +99,7 @@
       "c32_8k_decode_tok_s": 2130.23
     },
     "rtx_pro_4500_32gb": {
+      "engine_pin_note": "RTX PRO 4000 / 4500 / 5000 stay on d3ddafb4 (qwen4-nvfp4); their output on 96d5198d is not gated yet.",
       "public_branch": "qwen4-nvfp4",
       "public_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
       "mode": "dflash2_direct_int8_kv_df2_max_t8_solo_policy0_q80p_2048",

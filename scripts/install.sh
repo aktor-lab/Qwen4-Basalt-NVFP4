@@ -32,7 +32,8 @@ With --download-weights, the default fast-path is the official prebuilt pack
 
 Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
   Fresh sm_120 install -> bundled-DF2 pack 85d2c8607e ONLY. On qwen4-nvfp4 / qwen4-nvfp4-pro6000
-                          (d3ddafb4) DFlash2 is auto-selected from the pack, so
+                          (d3ddafb4) and qwen4-nvfp4-rtx5090 (96d5198d, RC3 on d3ddafb4)
+                          DFlash2 is auto-selected from the pack, so
                           RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
                           (6278d542) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
@@ -43,10 +44,14 @@ Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
                           external DFlash2 dir wired via --dflash2 (bit-exact, zero 46 GB re-download).
 
 Tier-to-branch mapping (ENGINE_PIN.json):
-  sm_121 (DGX Spark GB10)          -> qwen4-nvfp4-gb10
-  sm_120 >= 80 GB (RTX PRO 6000)   -> qwen4-nvfp4-pro6000
-  sm_120 24-48 GB (5090/PRO 4500)  -> qwen4-nvfp4
-  sm_120 16 GB (5060 Ti/5070 Ti)   -> qwen4-nvfp4-opt-candidates
+  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10
+  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000
+  sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (RC3 96d5198d)
+  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (d3ddafb4)
+  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates
+  The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
+  --tier 32gb-5090 is passed on another card, the d3ddafb4 pin is used. Dry runs read the
+  name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
 
 Options:
   --pin PATH           Path to ENGINE_PIN.json (default: ./ENGINE_PIN.json)
@@ -172,6 +177,26 @@ detect_gpu_vram_mib() {
   echo ""
 }
 
+# GPU name for the RTX 5090 engine split. QWEN4_GPU_NAME overrides (also used by dry runs,
+# which never call nvidia-smi); empty if unknown.
+detect_gpu_name() {
+  if [[ -n "${QWEN4_GPU_NAME:-}" ]]; then
+    echo "$QWEN4_GPU_NAME"
+    return 0
+  fi
+  if [[ "$DRY_RUN" -eq 0 ]] && command -v nvidia-smi >/dev/null 2>&1; then
+    nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n 1
+    return 0
+  fi
+  echo ""
+}
+
+# Desktop RTX 5090 (170 SMs) only; the RTX 5090 Laptop GPU is a narrower chip.
+is_rtx5090_name() {
+  local n="$1"
+  [[ "$n" == *"RTX 5090"* && "$n" != *"Laptop"* ]]
+}
+
 case "$ARCH" in
   auto)
     RESOLVED_ARCH="$(detect_cuda_arch)"
@@ -204,8 +229,21 @@ resolve_tier_and_branch() {
       PIN_KEY="qwen4-nvfp4-pro6000"
       RESOLVED_ARCH="120"
       ;;
-    32gb-5090|32gb-pro4500)
-      RESOLVED_TIER="$tier_in"
+    32gb-5090)
+      RESOLVED_TIER="32gb-5090"
+      RESOLVED_ARCH="120"
+      local gpu_name
+      gpu_name="$(detect_gpu_name)"
+      if [[ -z "$gpu_name" ]] || is_rtx5090_name "$gpu_name"; then
+        PIN_KEY="qwen4-nvfp4-rtx5090"
+      else
+        # RC3 96d5198d is gated on the RTX 5090 only; other 32 GB-class cards stay on d3ddafb4.
+        PIN_KEY="qwen4-nvfp4"
+        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the d3ddafb4 pin (qwen4-nvfp4)." >&2
+      fi
+      ;;
+    32gb-pro4500)
+      RESOLVED_TIER="32gb-pro4500"
       PIN_KEY="qwen4-nvfp4"
       RESOLVED_ARCH="120"
       ;;
@@ -229,14 +267,22 @@ resolve_tier_and_branch() {
             PIN_KEY="qwen4-nvfp4-pro6000"
           elif (( vram_mib >= 24000 )); then
             RESOLVED_TIER="32gb-5090"
-            PIN_KEY="qwen4-nvfp4"
+            if is_rtx5090_name "$(detect_gpu_name)"; then
+              PIN_KEY="qwen4-nvfp4-rtx5090"
+            else
+              PIN_KEY="qwen4-nvfp4"
+            fi
           else
             RESOLVED_TIER="16gb"
             PIN_KEY="qwen4-nvfp4-opt-candidates"
           fi
         else
           RESOLVED_TIER="32gb-5090"
-          PIN_KEY="qwen4-nvfp4"
+          if is_rtx5090_name "$(detect_gpu_name)"; then
+            PIN_KEY="qwen4-nvfp4-rtx5090"
+          else
+            PIN_KEY="qwen4-nvfp4"
+          fi
         fi
       fi
       ;;

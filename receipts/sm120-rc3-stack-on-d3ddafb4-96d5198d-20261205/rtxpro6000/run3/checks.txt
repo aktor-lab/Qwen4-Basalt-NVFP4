@@ -1,0 +1,9 @@
+Binary / pack / profile checks. The same set was checked before launch (all matched); this copy is the output re-run after the jobs, 2026-12-05T23:03:28Z.
+Harness files: all 17 *.py/*.sh in the run-1 work dir matched the copies committed at c852720a by sha256 before launch (cfg359.py then changed for run3 as in harness/cfg359.py).
+inst/P/serve and inst/H/serve matched their source tarballs before launch (only __pycache__ extra).
+d0be1bfa35c3fc02dc077d714ccb75a20479a64887f6a9d7a4fbc57a0bd24c9f  CAS A basalt (= inst/P/bin/basalt)  OK
+ba7e897946282e99ce8fa844d730fda6a06b48ab8a2dfdcd7c545ed4a36d83c9  CAS B basalt (= inst/H/bin/basalt)  OK
+494a3a8df0fd37d813e981a1c0aabcc7ed34504774c666d7197deb279e95d33c  CAS C (parity control, Tier-2 parent)  OK
+2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a  qwen4exp-40x256.prof  OK
+40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9  pack 85d2c8607e Qwen4-35B-A3B-NVFP4.basalt (46,176,601,478 B)  OK
+RTX PRO 6000, driver 580.196.07, power.limit 600 W = default 600 W, max SM 3090 MHz

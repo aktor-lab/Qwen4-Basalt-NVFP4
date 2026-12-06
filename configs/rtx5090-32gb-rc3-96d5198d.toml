@@ -1,0 +1,47 @@
+title = "Qwen4-35B-A3B RTX 5090 32 GB — RC3 sm_120 stack 96d5198d (d3ddafb4 + RC3 + d72817f5), bundled-DF2 pack 85d2c8607e, tools/start.sh --tier 32gb-5090"
+authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
+upstream_credit = ["CallitaCrushes/blackwell-builder-lab (MIT License) for the q80p_center_seed + batch_vhead_screen pair (3e617cbf)"]
+engine = "https://github.com/Maxrio9/basalt"
+branch = "qwen4-nvfp4-rtx5090"
+revision = "96d5198dce32ed8c315bca29c5dfb467d818a5bc"
+base_revision = "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c"
+# RTX 5090 only. RTX PRO 4000 / 4500 / 5000 and RTX PRO 6000 stay on d3ddafb4.
+cards = ["RTX 5090 32 GB"]
+model = "Qwen4-35B-A3B-NVFP4.basalt"
+model_hf_repo = "jesdga/Qwen4-35B-A3B-Basalt"
+model_revision = "85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f"
+model_sha256 = "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9"
+model_size_bytes = 46176601478
+model_bundles_dflash2 = true
+legacy_model_revision = "4c3f4dbf3b"
+legacy_model_sha256 = "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625"
+legacy_extra_args = ["--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>"]
+expert_profile = "profiles/qwen4exp-40x256.prof"
+profile_sha256 = "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"
+launcher = "tools/start.sh --tier 32gb-5090 --model <pack>"
+# What the launcher resolves to (8K default; --ple-io auto picked ram on the 64 GB+ test host):
+engine_args = ["--gpu", "0", "--kv", "int8", "--ple-io", "ram", "--resident-experts", "--prompt-cache", "0", "--max-context", "8704", "--max-running", "8", "--expert-profile", "qwen4exp-40x256.prof", "--spec", "8", "--exp", "df2_max_t=40,df2_solo_policy=0,q80p_2048=1"]
+stock_p0_clock_offsets_mhz = [0, 0]
+measured_power_limit_w = 450
+# Driver default power limit: 600 W (measured_power_limit_w above is the configured 450 W).
+peak_vram_mib_8k_df2 = 21484
+greedy_parity = "896/896 per mode vs d3ddafb4 + d72817f5 and vs its own --spec 0 at c=1/4/8 incl. bgen8; 896/896 vs plain d3ddafb4 in every mode"
+receipt = "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md"
+
+[results.qualify_vs_d3ddafb4]
+# speed_receipt.py --profile qualify, cold ABBA (A = d3ddafb4, B = 96d5198d), 8K prompts, 400 tok, 3 reps,
+# temperature 0. Stream decode tok/s per workload, [d3ddafb4, 96d5198d]. Per workload only, no composite.
+dflash2_c1_prose = [567.82, 584.92]
+dflash2_c1_code = [570.66, 585.74]
+dflash2_c1_conv = [584.19, 595.9]
+dflash2_c1_structured = [523.61, 538.31]
+dflash2_c1_gain_pct = { prose = 3.01, code = 2.64, conv = 2.01, structured = 2.81 }
+# c=8: per-stream decode tok/s (one of eight concurrent requests).
+dflash2_c8_prose = [149.79, 160.01]
+dflash2_c8_code = [142.29, 154.63]
+dflash2_c8_conv = [142.9, 154.49]
+dflash2_c8_structured = [142.7, 151.62]
+dflash2_c8_gain_pct = { prose = 6.82, code = 8.68, conv = 8.11, structured = 6.25 }
+# Plain (--spec 0): unchanged, stream within +-0.6%, E2E within +-0.35% at c=1/4/8.
+plain_c1_gain_pct = { prose = 0.02, code = 0.01, conv = 0.04, structured = -0.01 }
+plain_c8_gain_pct = { prose = 0.05, code = -0.04, conv = 0.08, structured = -0.19 }

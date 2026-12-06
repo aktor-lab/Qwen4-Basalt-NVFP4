@@ -1,0 +1,1677 @@
+{
+  "commits": {
+    "P": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+    "C": "d2d4f1ffca298ffbb9ecb0f4a0faa905fce0193f",
+    "H": "96d5198dce32ed8c315bca29c5dfb467d818a5bc"
+  },
+  "bins": {
+    "P": "<work>/qwen4-work/rc3-sm120-on-d3ddafb4-5090/inst/P/bin/basalt",
+    "C": "<work>/qwen4-work/rc3-sm120-on-d3ddafb4-5090/inst/C/bin/basalt",
+    "H": "<work>/qwen4-work/rc3-sm120-on-d3ddafb4-5090/inst/H/bin/basalt"
+  },
+  "parity_exp": "df2_max_t=40,df2_solo_policy=0,q80p_2048=1",
+  "common_flags": [
+    "--gpu",
+    "0",
+    "--kv",
+    "int8",
+    "--ple-io",
+    "ram",
+    "--resident-experts",
+    "--prompt-cache",
+    "0",
+    "--max-context",
+    "8704",
+    "--max-running",
+    "8",
+    "--expert-profile",
+    "<work>/qwen4-work/rc3-sm120-on-d3ddafb4-5090/qwen4exp-40x256.prof",
+    "--eos-ids",
+    "2147483647",
+    "--exp",
+    "df2_max_t=40,df2_solo_policy=0,q80p_2048=1"
+  ],
+  "n_tok": 64,
+  "tokens_per_arm": 896,
+  "deterministic_parity": false,
+  "G1_exact_H_vs_C": {
+    "spec0": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "spec8": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2rel": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2nvfp4": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "default": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    }
+  },
+  "G2_self_H_vs_H_spec0": {
+    "spec8": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2rel": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2nvfp4": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "default": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    }
+  },
+  "info_self_C": {
+    "spec8": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2rel": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2nvfp4": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "default": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    }
+  },
+  "info_self_P": {
+    "spec8": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2rel": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2nvfp4": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "default": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    }
+  },
+  "info_H_vs_plain_d3ddafb4": {
+    "spec0": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "spec8": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2rel": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2nvfp4": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "default": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    }
+  },
+  "info_C_vs_plain_d3ddafb4": {
+    "spec0": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "spec8": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2rel": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "df2nvfp4": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    },
+    "default": {
+      "by_width": {
+        "1": {
+          "rows": 2,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 128,
+          "total_tokens": 128,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "128/128"
+        },
+        "4": {
+          "rows": 4,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 256,
+          "total_tokens": 256,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "256/256"
+        },
+        "8": {
+          "rows": 8,
+          "rows_diverged": 0,
+          "matched_prefix_tokens": 512,
+          "total_tokens": 512,
+          "first_div_pos": [],
+          "first_divergence_rate": 0.0,
+          "match": "512/512"
+        }
+      },
+      "total": {
+        "rows": 14,
+        "rows_diverged": 0,
+        "matched_prefix_tokens": 896,
+        "total_tokens": 896,
+        "first_div_pos": [],
+        "first_divergence_rate": 0.0,
+        "match": "896/896"
+      },
+      "exact": true
+    }
+  },
+  "drafts": {
+    "H_spec0_c1": {
+      "produced": 128,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 128,
+      "tokens_per_window": 1.0
+    },
+    "H_spec0_c4": {
+      "produced": 256,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 255,
+      "tokens_per_window": 1.0039
+    },
+    "H_spec0_c8": {
+      "produced": 512,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 511,
+      "tokens_per_window": 1.002
+    },
+    "H_spec8_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "H_spec8_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 302,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "H_spec8_c8": {
+      "produced": 512,
+      "accepted": 199,
+      "offered": 336,
+      "windows": 317,
+      "tokens_per_window": 1.6151
+    },
+    "H_df2rel_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 132,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "H_df2rel_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 302,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "H_df2rel_c8": {
+      "produced": 512,
+      "accepted": 199,
+      "offered": 336,
+      "windows": 317,
+      "tokens_per_window": 1.6151
+    },
+    "H_df2nvfp4_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "H_df2nvfp4_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 302,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "H_df2nvfp4_c8": {
+      "produced": 512,
+      "accepted": 199,
+      "offered": 336,
+      "windows": 317,
+      "tokens_per_window": 1.6151
+    },
+    "H_default_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "H_default_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 302,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "H_default_c8": {
+      "produced": 512,
+      "accepted": 199,
+      "offered": 336,
+      "windows": 317,
+      "tokens_per_window": 1.6151
+    },
+    "C_spec0_c1": {
+      "produced": 128,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 128,
+      "tokens_per_window": 1.0
+    },
+    "C_spec0_c4": {
+      "produced": 256,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 255,
+      "tokens_per_window": 1.0039
+    },
+    "C_spec0_c8": {
+      "produced": 512,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 511,
+      "tokens_per_window": 1.002
+    },
+    "C_spec8_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 140,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "C_spec8_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "C_spec8_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "C_df2rel_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "C_df2rel_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "C_df2rel_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "C_df2nvfp4_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 141,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "C_df2nvfp4_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "C_df2nvfp4_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "C_default_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 139,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "C_default_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "C_default_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "P_spec0_c1": {
+      "produced": 128,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 128,
+      "tokens_per_window": 1.0
+    },
+    "P_spec0_c4": {
+      "produced": 256,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 255,
+      "tokens_per_window": 1.0039
+    },
+    "P_spec0_c8": {
+      "produced": 512,
+      "accepted": 0,
+      "offered": 0,
+      "windows": 511,
+      "tokens_per_window": 1.002
+    },
+    "P_spec8_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "P_spec8_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "P_spec8_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "P_df2rel_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 140,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "P_df2rel_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "P_df2rel_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "P_df2nvfp4_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "P_df2nvfp4_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "P_df2nvfp4_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    },
+    "P_default_c1": {
+      "produced": 128,
+      "accepted": 59,
+      "offered": 138,
+      "windows": 69,
+      "tokens_per_window": 1.8551
+    },
+    "P_default_c4": {
+      "produced": 256,
+      "accepted": 139,
+      "offered": 305,
+      "windows": 120,
+      "tokens_per_window": 2.1333
+    },
+    "P_default_c8": {
+      "produced": 512,
+      "accepted": 273,
+      "offered": 538,
+      "windows": 243,
+      "tokens_per_window": 2.107
+    }
+  },
+  "engine_info": {
+    "H_spec0": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt: warning: --exp q80p_2048=1 ignored: the BF16 DFlash 2 drafter reads the head's Q8_0 rows"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 12.5 s"
+      ]
+    },
+    "H_spec8": {
+      "min_slots": 10240,
+      "auto_df2_default_line": true,
+      "drafter_lines": [
+        "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.2 s"
+      ]
+    },
+    "H_df2rel": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "H_df2nvfp4": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "H_default": {
+      "min_slots": 10240,
+      "auto_df2_default_line": true,
+      "drafter_lines": [
+        "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "C_spec0": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt: warning: --exp q80p_2048=1 ignored: the BF16 DFlash 2 drafter reads the head's Q8_0 rows"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.0 s"
+      ]
+    },
+    "C_spec8": {
+      "min_slots": 10240,
+      "auto_df2_default_line": true,
+      "drafter_lines": [
+        "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.0 s"
+      ]
+    },
+    "C_df2rel": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "C_df2nvfp4": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "C_default": {
+      "min_slots": 10240,
+      "auto_df2_default_line": true,
+      "drafter_lines": [
+        "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "P_spec0": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt: warning: --exp q80p_2048=1 ignored: the BF16 DFlash 2 drafter reads the head's Q8_0 rows"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "P_spec8": {
+      "min_slots": 10240,
+      "auto_df2_default_line": true,
+      "drafter_lines": [
+        "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "P_df2rel": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "P_df2nvfp4": {
+      "min_slots": 10240,
+      "auto_df2_default_line": false,
+      "drafter_lines": [
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.1 s"
+      ]
+    },
+    "P_default": {
+      "min_slots": 10240,
+      "auto_df2_default_line": true,
+      "drafter_lines": [
+        "basalt: drafter: the pack's dflash2 section on the NVFP4 engine (default; --drafter or --spec 0 overrides)",
+        "basalt generate: drafter: DFlash 2, 5 causal sliding-window layers (window 2048, causal=1) reading target layers [20,24,28,32,36], 430.48 MiB weights loaded",
+        "basalt generate: drafter: DFlash 2 head + scratch ready (total 721.68 MiB)"
+      ],
+      "ple_lines": [
+        "basalt: PLE table 20.27 GiB staged in anonymous RAM (MAP_HUGETLB unavailable (needed 10377 2 MiB pages, vm.nr_hugepages=0); transparent huge pages requested (MADV_HUGEPAGE), unbuffered)",
+        "basalt: warning: PLE table lock incomplete (mlock failed (raise ulimit -l)): anonymous pages remain resident but unlocked",
+        "basalt generate: PLE table loaded (not locked) (--ple-io ram) in 3.0 s"
+      ]
+    }
+  },
+  "problems": [],
+  "G1_pass": true,
+  "G2_pass": true,
+  "passed": true
+}

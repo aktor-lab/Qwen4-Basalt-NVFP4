@@ -1,0 +1,98 @@
+{
+  "schema": "qwen4-fast-gate/1",
+  "timestamp_utc": "2026-12-05T21:51:29.381662+00:00",
+  "candidate": "96d5198d-rc3-sm120-on-d3ddafb4",
+  "track": "basalt",
+  "arch": "sm_120",
+  "tier": 2,
+  "quality_mode": "exact",
+  "parity_first": true,
+  "dry_run": false,
+  "status": "PASS",
+  "failed_stage": null,
+  "unlocks_abba_sweep": true,
+  "elapsed_s": 0.0037,
+  "stage1_perf": {
+    "passed": true,
+    "max_regression_pct": 1.0,
+    "cells": {
+      "8k_c1_tok_s": {
+        "champion": 574.22,
+        "candidate": 588.85,
+        "min_allowed": 568.4778,
+        "delta_pct": 2.548,
+        "passed": true
+      },
+      "8k_c8_tok_s": {
+        "champion": 489.27,
+        "candidate": 510.04,
+        "min_allowed": 484.3773,
+        "delta_pct": 4.245,
+        "passed": true
+      }
+    }
+  },
+  "stage2_parity": {
+    "passed": true,
+    "required_modes": [
+      "spec_0",
+      "spec_8"
+    ],
+    "checks": {
+      "spec_0": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 896
+      },
+      "spec_8": {
+        "passed": true,
+        "mode_type": "token_ids",
+        "matched_tokens": 3584
+      }
+    }
+  },
+  "toolchain_check": {
+    "parent_ref": "<cas>/494a3a8df0fd37d813e981a1c0aabcc7ed34504774c666d7197deb279e95d33c",
+    "candidate_ref": "<cas>/ba7e897946282e99ce8fa844d730fda6a06b48ab8a2dfdcd7c545ed4a36d83c9",
+    "allow_mismatch": false,
+    "parent_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/c++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_120",
+      "manifest_path": "<cas>/494a3a8df0fd37d813e981a1c0aabcc7ed34504774c666d7197deb279e95d33c/manifest.json"
+    },
+    "candidate_toolchain": {
+      "schema": "qwen4-cas-toolchain/1",
+      "source": "cmake-cache",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "cuda_release": "13.0",
+      "cuda_version": "13.0.88",
+      "cxx": "/usr/bin/c++",
+      "cxx_id": "GNU",
+      "cxx_version": "13.3.0",
+      "cxx_major": "13",
+      "sm_arch": "sm_120",
+      "manifest_path": "<cas>/ba7e897946282e99ce8fa844d730fda6a06b48ab8a2dfdcd7c545ed4a36d83c9/manifest.json"
+    },
+    "diffs": [],
+    "ok": true,
+    "status": "match"
+  },
+  "parity_budget": {
+    "parity_tokens": 3584,
+    "tier": 2,
+    "is_rc_stack": true,
+    "cap_tokens": 4096,
+    "recommended_tokens": 640,
+    "allow_bloated_parity": false,
+    "blocked": false,
+    "status": "ok"
+  }
+}
