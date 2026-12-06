@@ -113,7 +113,6 @@ def main():
                   f"h0_dec {h['a_mean']:.2f}->{h['b_mean']:.2f} ({h['delta_pct']:+.2f}%) | ids={ids_equal} | stalls={cell['stalls']}")
 
     out = {
-        'item': 262,
         'baseline': '6278d54247f615a6103b7b917b87d6d173cfa13d',
         'candidate': '89c7e73cfc2722d800c53ccd7794b64933ae0e9d',
         'any_warm_reg_gt_2pct': any_reg_gt_2,

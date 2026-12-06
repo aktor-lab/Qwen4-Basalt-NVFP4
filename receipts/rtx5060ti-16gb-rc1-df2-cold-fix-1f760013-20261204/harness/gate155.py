@@ -205,7 +205,6 @@ def run_phase(phase: str) -> tuple[dict, dict[str, dict]]:
     draft_ok = all((r["spec"] == "s0") or (r["drafts_offered"] > 0 and r["drafts_accepted"] > 0) for r in runs if r["complete"])
     summary = dict(
         authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
-        item=155,
         candidate="1f76001369a8286433ddb134be93c0a9c12991f4",
         engine=ENGINE,
         phase=phase,

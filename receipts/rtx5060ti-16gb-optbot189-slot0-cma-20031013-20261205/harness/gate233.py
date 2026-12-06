@@ -119,7 +119,7 @@ def main():
             ok = False
             break  # abort on first mismatch
     cc = [c for c in checks if c["engine"] == "cand"]
-    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=233, queue_item=189,
+    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], 
                 candidate="20031013d03097fde405d85559640d06bfeb8912", baseline="54714cdb4437eb21bda3a18f9800921ac6688f35",
                 phase=phase, checks=checks, gate_pass=ok,
                 matched=sum(int(c["vs_base_same_cfg"].split("/")[0]) for c in cc),

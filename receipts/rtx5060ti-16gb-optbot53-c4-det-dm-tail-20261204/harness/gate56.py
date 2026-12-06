@@ -128,7 +128,7 @@ def main():
                 gate(f'batch_{s}_{"host" if p == "H" else "device"}_vs_s0_host', ha, x)
     runs = list(R.values())
     miss_ok = bool(runs) and all(r['decode_misses'] > 0 for r in runs if r['complete'])
-    summary = dict(authors=['Lasse (Maxrio9)', 'Niklas Lenz (Nipale-ai, @niklaslenz_ai)'], item=56, engine=ENGINE, phase=PHASE, slots=int(SLOTS),
+    summary = dict(authors=['Lasse (Maxrio9)', 'Niklas Lenz (Nipale-ai, @niklaslenz_ai)'], engine=ENGINE, phase=PHASE, slots=int(SLOTS),
                    runs={r['tag']: {k: v for k, v in r.items() if k != 'output_ids'} for r in runs}, comparisons=comps,
                    cpu_tier_misses_all_runs=miss_ok,
                    gate_matched=sum(c.get('matched', 0) for c in comps), gate_total=sum(c.get('total', 0) for c in comps),

@@ -1,0 +1,27 @@
+{
+  "schema": "qwen4-receipt-provenance/1",
+  "requested_by": "Niklas Lenz",
+  "authors": ["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"],
+  "date": "2026-12-05",
+  "gpu": "RTX 5060 Ti box NVIDIA GeForce RTX 5060 Ti 16 GB (sm_120), GPU 0 only (container sees /dev/nvidia0 only; RTX 5060 Ti box (GPU 1, off-limits) never queried or touched)",
+  "driver": "595.71.05",
+  "clocks": "stock: no locks, no offsets; power limit 180.00 W = default (min 150, max 180); max SM 3090 MHz; Applications Clocks Setting not active (logs/clocks-*.txt); scoring peaks: SM 2752 MHz, board power 98 / 123 W",
+  "root_disk": "floor >= 16,000,000,000 B free on / checked every second; min observed 16,421,724,160 B",
+  "lease": {"board": "fleet_board.py", "gpu": "RTX 5060 Ti box", "dispatch_id": "ctx_0b9282f765fc", "taken_over_from": "an earlier quality run (done 20:43)"},
+  "pack": {"name": "Qwen4-35B-A3B-NVFP4.basalt", "revision": "85d2c8607e", "bytes": 46176601478, "sha256": "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9", "verified": "full sha256 on RTX 5060 Ti box before the runs (logs/pack.sha256.verify)"},
+  "engine": {"commit": "6278d542", "full_commit": "6278d54247f615a6103b7b917b87d6d173cfa13d", "binary_sha256": "5ff94f81129f430f66fc1c5dcabb586f1bf0ceb068ec767ceeec31ecc8c74221", "binary_bytes": 187317000, "toolchain": "CUDA 13.4.92 + g++-15, sm_120 (internal runs CAS build)"},
+  "profiles": {
+    "2a49b086_pinned": {"path": "configs/profiles/qwen4exp-40x256.prof", "bytes": 40980, "sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"},
+    "ac2ea854_candidate": {"bytes": 81940, "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b", "source": "RC2 unified data/profiles/qwen4exp-40x256.prof (same file as internal run profile B)"}
+  },
+  "drafter": {"name": "RadixArk/Qwen4-35B-A3B-Dflash2", "flag": "--dflash2 <dir> (explicit on every DF2 leg)", "model_safetensors_bytes": 790326352, "model_safetensors_sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d", "config_json_sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"},
+  "parity_fixtures_sha256": {
+    "prose": "364f1e9f53cfdffce4d2ff488c157ee8772d2bc0d78211e93246357b6b0e522b", "code": "5af26308ff95151eb7436a4ea297ed5a7ac651dce60c5ca2a3536865a481bce1",
+    "conv": "d11820f93433545689cb29d964b924bb8dccae38ce3513ae07c8e33352705ca0", "structured": "4b9cf35d03d35a6db430ffbc48909cca3cbfd6817329a378ffd320c68ab65cfe",
+    "padding": "8930957bb7c341174ac4c2dff041e0bb39c29b69fbc61e7866cec8a292612489", "separator": "7771068c0f1b5998d2c8677c4f7c88c262e3e316bbc5292f2b2e4189dad6319b"
+  },
+  "kl_reference": {"file": "bf16-ref-sparse-top1024.tar", "sha256": "f1fd77ef3ee0e512c7733ecb3db1ad9c147dc68a09c34e6d2119ec5e04e407f9", "source": "NVFP4 Quality Showdown #1 direct BF16 reference (internal run), sparse copy built in internal run", "transfer": "DGX Spark #4 -> RTX 5060 Ti box directly (scp from DGX Spark #4 after DGX Spark #4 was released on the board at 21:04; nothing routed through CPU host), sha verified on arrival", "rows": 34884, "conversations": 96},
+  "compare_py_sha256": "68496d5bceaaa92eda4b1bbb0605eb121e3a759cb9bc788960588f1a3975deb7",
+  "receipt": "private recipe repo @ 683a4d0 receipts/rtxpro6000-fitq-vs-nvfp4-shared-ref-dd2cfe0a-20261205",
+  "receipt": "private recipe repo @ 69946b7 receipts/rtx5060ti-16gb-shipped-config-requalify-20261205"
+}

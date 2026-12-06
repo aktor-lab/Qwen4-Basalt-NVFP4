@@ -113,7 +113,7 @@ def main():
         if not eq:
             ok = False
             break  # abort on first mismatch
-    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=224,
+    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], 
                 candidate="6278d54247f615a6103b7b917b87d6d173cfa13d", baseline="4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
                 phase=phase, checks=checks, gate_pass=ok,
                 matched=sum(int(c["vs_rc1_same_tag"].split("/")[0]) for c in checks if c["tag"] != solo_oracle_tag),

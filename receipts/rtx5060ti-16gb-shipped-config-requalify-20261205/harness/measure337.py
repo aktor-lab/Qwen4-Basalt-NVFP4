@@ -187,7 +187,7 @@ prefill = [dict(tokens=int(a), reused=int(b), read=int(c), ms=int(d)) for a, b, 
            re.findall(r"prompt (\d+) tokens = (\d+) reused \+ (\d+) read in (\d+) ms", txt)]
 hits = [tuple(map(int, m)) for m in re.findall(r"decode expert cache hit rate: [\d.]+% \((\d+) hits / (\d+) lookups\)", txt)]
 print(json.dumps(dict(
-    authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=337, tag=TAG, plan=PLAN, profile=PROF,
+    authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], tag=TAG, plan=PLAN, profile=PROF,
     profile_path=PROFILES[PROF], mode=MODE, c=C, slots=int(SLOTS), det=DET == "1", reps=REPS, new=NEW, ctx=CTX, args=ARGS,
     ready_s=ready_s, wall_s=round(time.monotonic() - t_launch, 2), error=err, crash=crash,
     preempted="preempted at" in txt,

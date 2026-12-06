@@ -68,7 +68,7 @@ def flat(r):
 
 
 def main():
-    res, summ, ok = {}, dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=279,
+    res, summ, ok = {}, dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], 
                              candidate="d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c", candidate_cas="4e5d07d2",
                              baseline="6278d54247f615a6103b7b917b87d6d173cfa13d", baseline_cas="58785f8d",
                              pack="jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e (sha256 40f7b2c0...dee9)", slots=SLOTS,

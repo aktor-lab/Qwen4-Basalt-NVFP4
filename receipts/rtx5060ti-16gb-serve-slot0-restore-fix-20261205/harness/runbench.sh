@@ -1,0 +1,42 @@
+#!/bin/bash
+# Internal run on RTX 5060 Ti box (RTX 5060 Ti 16 GB, GPU 0 ONLY; RTX 5060 Ti box (GPU 1, off-limits) never touched). One sandboxed launch of measure360.py.
+# argv: TAG CFG PLAN [CASDIR]   (CASDIR: dir holding the basalt binary; default the shipped 6278d542 CAS 5ff94f81)
+# Pack 85d2c8607e, RadixArk DFlash2 drafter 50dd263e, glibc 2.44 overlay + CUDA 13 libs as internal runs.
+# Equal collaborators: Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
+set -eu
+cd <work>/qwen4-bench/run
+export TMPDIR=<work>/qwen4-bench/run/tmp
+base=<work>/runs/basalt5090
+dflash2_dir=<work>/runs/basalt-16gb-dflash2/dflash2
+pack_dir=<work>/runs/basalt-bundled-85d2c8607e
+glibc=<work>/qwen4-bench/run/glibc244
+tag=$1; cas_dir=$2; shift 2; ARGS="$*"
+mkdir -p logs cache tmp
+avail(){ df -B1 --output=avail / | tail -1; }
+test "$(avail)" -ge 16000000000
+name="brain0-$tag"
+docker run --name "$name" --rm --pull=never --read-only --network=none --device nvidia.com/gpu=0 \
+  -e CUDA_VISIBLE_DEVICES=0 -e CUDA_DEVICE_ORDER=PCI_BUS_ID \
+  --tmpfs /tmp:size=256m --shm-size=128m --memory=15g --memory-swap=15g --log-driver=none \
+  -e TMPDIR=/work/tmp -e HOME=/work -e XDG_CACHE_HOME=/work/cache -e CUDA_CACHE_PATH=/work/cache/cuda \
+  -e LD_LIBRARY_PATH=/data/lib -e BASALT_DBG360="${DBG360:-0}" \
+  -v "$glibc/ld-linux-x86-64.so.2:/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2:ro" -v "$glibc/libc.so.6:/usr/lib/x86_64-linux-gnu/libc.so.6:ro" -v "$glibc/libm.so.6:/usr/lib/x86_64-linux-gnu/libm.so.6:ro" \
+  -v "$base:/data:ro" -v "$dflash2_dir:/dflash2:ro" -v "$pack_dir:/pack:ro" -v "$cas_dir:/cas:ro" -v "$PWD:/work" -w /work \
+  python:3.12-slim sh -ec 'ulimit -c 0; test -c /dev/nvidia0 && test ! -e /dev/nvidia1; exec timeout -k 5 ${TMO:-1200} python3 -B -u /work/measure_bench.py "$@"' sh "$tag" $ARGS \
+  > "logs/$tag.json" 2>"logs/$tag.error" &
+job=$!
+while kill -0 "$job" 2>/dev/null; do
+  free=$(avail)
+  row=$(nvidia-smi -i 0 --query-gpu=timestamp,memory.free,memory.used,utilization.gpu,power.draw,clocks.sm,clocks.mem,pstate --format=csv,noheader,nounits)
+  echo "$row" >> "logs/$tag.gpu"
+  if ((free < 16000000000)) || (( $(cut -d, -f2 <<< "$row") < 512 )); then
+    echo "GUARD STOP free_root=$free row=$row" >> "logs/$tag.error"
+    docker stop -t 2 "$name" || true
+    break
+  fi
+  sleep 1
+done
+rc=0
+wait "$job" || rc=$?
+test "$(avail)" -ge 16000000000 || { echo "ROOT DISK FLOOR BREACHED!" >&2; exit 98; }
+exit "$rc"

@@ -75,7 +75,7 @@ def cmp_rows(ref_rows, cand_rows):
     return dict(tokens_matched=match, tokens_total=total, streams_exact=rows_exact, streams=rows, diffs=diffs[:24])
 
 
-res = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=337, launches={}, bench={}, abba={},
+res = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], launches={}, bench={}, abba={},
            parity={}, bundled={}, spec0={}, prefill={}, guard={})
 tags = sorted(p.stem for p in LOGS.glob("*.json") if not p.stem.startswith("smoke") and "summary" not in p.stem)
 all_prefill = []

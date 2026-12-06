@@ -36,7 +36,7 @@ done
 for side in base src; do
   h=$(sha256sum $side/bin/basalt | cut -d" " -f1); mkdir -p <cas>/$h
   [ -f <cas>/$h/basalt ] || cp $side/bin/basalt <cas>/$h/basalt
-  printf '{"commit":"%s","sm_arch":"sm_121a","host":"DGX Spark #1","item":187,"sha256":"%s"}\n' $(git -C $side rev-parse HEAD) $h > <cas>/$h/run.json
+  printf '{"commit":"%s","sm_arch":"sm_121a","host":"DGX Spark #1","sha256":"%s"}\n' $(git -C $side rev-parse HEAD) $h > <cas>/$h/run.json
   echo "CAS_$side=<cas>/$h/basalt"; sha256sum <cas>/$h/basalt
 done | tee cas_paths
 cat build_status

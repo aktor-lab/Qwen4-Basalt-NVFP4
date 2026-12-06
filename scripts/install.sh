@@ -35,7 +35,7 @@ Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
                           (d3ddafb4) and qwen4-nvfp4-rtx5090 (96d5198d, RC3 on d3ddafb4)
                           DFlash2 is auto-selected from the pack, so
                           RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
-                          (6278d542) has no auto-default: its default MTP recipe needs no drafter;
+                          (ea100a1e) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
   Fresh GB10 install   -> legacy pack 4c3f4dbf3b + external RadixArk DFlash2 (the GB10 recipe on
                           8554b537 is qualified on the legacy pack + external drafter).
@@ -765,7 +765,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   # Does this pack + pin need the external RadixArk DFlash2 directory?
   #   bundled + auto_dflash2_default pin (d3ddafb4) -> no: dflash2-nvfp4 is auto-selected from the pack.
   #   dflash2 pins otherwise (legacy / custom pack, or GB10) -> yes: wire --dflash2 <dir>.
-  #   16 GB (6278d542, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
+  #   16 GB (ea100a1e, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
   NEED_EXT_DF2=0
   if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then

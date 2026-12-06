@@ -90,7 +90,7 @@ def main():
         if not eq:
             ok = False
             break  # abort on first mismatch
-    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=196,
+    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], 
                 candidate="4cec02b51f78600f31088c925dfa4a4ed8fbbda9", baseline="4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
                 phase=phase, checks=checks, gate_pass=ok,
                 matched=sum(int(c["vs_base_same_tag"].split("/")[0]) for c in checks),

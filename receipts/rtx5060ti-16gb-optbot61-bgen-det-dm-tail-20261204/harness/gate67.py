@@ -138,7 +138,7 @@ def main():
     miss_ok = bool(runs) and all(r["decode_misses"] > 0 for r in runs if r["complete"])
     rg_all_ok = bool(runs) and all(r["round_groups_ok"] and r["t4_overlap"] for r in runs if r["complete"])
     draft_ok = all((r["spec"] == "s0") or (r["drafts_offered"] > 0 and r["drafts_accepted"] > 0) for r in runs if r["complete"])
-    summary = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=67, engine=ENGINE, phase=PHASE, slots=int(SLOTS),
+    summary = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], engine=ENGINE, phase=PHASE, slots=int(SLOTS),
                    runs={r["tag"]: {k: v for k, v in r.items() if k != "output_ids"} for r in runs}, comparisons=comps,
                    cpu_tier_misses_all_runs=miss_ok,
                    round_groups_and_t4_all_runs=rg_all_ok,

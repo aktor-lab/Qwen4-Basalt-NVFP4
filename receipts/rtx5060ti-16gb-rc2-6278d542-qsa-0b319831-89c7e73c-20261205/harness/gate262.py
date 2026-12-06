@@ -124,7 +124,7 @@ def main():
         if not p:
             ok = False
     cc = [c for c in checks if c["engine"] == "cand"]
-    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], item=262,
+    summ = dict(authors=["Lasse (Maxrio9)", "Niklas Lenz (Nipale-ai, @niklaslenz_ai)"], 
                 candidate="89c7e73cfc2722d800c53ccd7794b64933ae0e9d", baseline="6278d54247f615a6103b7b917b87d6d173cfa13d",
                 slots=slots_list, phase=phase, checks=checks, gate_pass=ok,
                 matched=sum(int(c["vs_base_same_cfg"].split("/")[0]) for c in cc),

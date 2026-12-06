@@ -17,7 +17,7 @@ def cmp(vals):
             "b_spread_pct": round(100 * abs(b[0] - b[1]) / mb, 2) if mb else None,
             "separated": sep, "direction": ("up" if mb > ma else "down") if sep else "overlap"}
 
-out = {"item": 216, "card_id": "sm121-spark-x925-taskset-pin-ab", "commit": "20031013",
+out = {"card_id": "sm121-spark-x925-taskset-pin-ab", "commit": "20031013",
        "binary_sha256": "49680e7aa98dc5d54abd0cd55dd566057b23d88b129c7abac931cd9796ba0ae8",
        "comparison": "taskset -c 5-9,15-19 (B1,B2) vs unpinned (A1,A2), identical binary",
        "modes": {}, "invalid_cells": [], "legs": {}}

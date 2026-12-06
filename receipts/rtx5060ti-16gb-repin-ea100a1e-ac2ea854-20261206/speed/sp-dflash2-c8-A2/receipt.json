@@ -1,0 +1,169 @@
+{
+  "timestamp": "2026-12-06T00:00:58.358669+00:00",
+  "host": "3a14d210f968",
+  "engine": "basalt-sp-dflash2-c8-A2",
+  "model": "RadixArk--Qwen4-35B-A3B-NVFP4",
+  "quant": "nvfp4",
+  "card": "rtx5060ti",
+  "drafter": "dflash2",
+  "profile": "iterate",
+  "sweep": {
+    "contexts": [
+      8192
+    ],
+    "concurrency": [
+      8
+    ],
+    "workloads": [
+      "prose",
+      "code",
+      "conv",
+      "structured"
+    ],
+    "reps": 2,
+    "max_tokens": 160,
+    "calibrate_prompts": true
+  },
+  "clocks": "stock",
+  "temperature": 0.0,
+  "peak_vram_mib": 13076,
+  "theoretical_plain_ceiling_tok_s": null,
+  "cells": [
+    {
+      "ctx": 8192,
+      "workload": "prose",
+      "concurrency": 8,
+      "median_prompt_tokens": 8242,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.61,
+      "median_stream_tok_s": 4.96,
+      "median_agg_tok_s": 21.6,
+      "median_agg_decode_tok_s": 22.77,
+      "median_ttft_s": 27.162,
+      "median_prefill_tok_s": 303.5,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 8192,
+      "workload": "code",
+      "concurrency": 8,
+      "median_prompt_tokens": 8252,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.732,
+      "median_stream_tok_s": 4.9,
+      "median_agg_tok_s": 21.49,
+      "median_agg_decode_tok_s": 22.64,
+      "median_ttft_s": 27.093,
+      "median_prefill_tok_s": 304.6,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    },
+    {
+      "ctx": 8192,
+      "workload": "conv",
+      "concurrency": 8,
+      "median_prompt_tokens": 8287,
+      "prompt_tokens_ok": false,
+      "prompt_token_drift_pct": 1.16,
+      "median_stream_tok_s": 4.96,
+      "median_agg_tok_s": 21.71,
+      "median_agg_decode_tok_s": 23.62,
+      "median_ttft_s": 26.869,
+      "median_prefill_tok_s": 308.4,
+      "valid": false,
+      "ceiling_pct": null,
+      "cpt_source": "probe",
+      "prompt_tokens_error": "prompt_tokens 8287 drifted +1.16% from target 8192 (limit +/-1.00%)"
+    },
+    {
+      "ctx": 8192,
+      "workload": "structured",
+      "concurrency": 8,
+      "median_prompt_tokens": 8209,
+      "prompt_tokens_ok": true,
+      "prompt_token_drift_pct": 0.208,
+      "median_stream_tok_s": 4.95,
+      "median_agg_tok_s": 21.71,
+      "median_agg_decode_tok_s": 29.29,
+      "median_ttft_s": 26.814,
+      "median_prefill_tok_s": 306.1,
+      "valid": true,
+      "ceiling_pct": null,
+      "cpt_source": "probe"
+    }
+  ],
+  "calibration_cache": {
+    "enabled": false,
+    "path": null,
+    "hits": 0,
+    "misses": 0,
+    "invalidated": 0,
+    "probe_calls": 8
+  },
+  "workload_summary": {
+    "metric": "median_stream_tok_s@c1",
+    "per_workload": {
+      "code": {
+        "stream_tok_s": {
+          "c8": 4.9
+        },
+        "agg_decode_tok_s": {
+          "c8": 22.64
+        }
+      },
+      "prose": {
+        "stream_tok_s": {
+          "c8": 4.96
+        },
+        "agg_decode_tok_s": {
+          "c8": 22.77
+        }
+      },
+      "structured": {
+        "stream_tok_s": {
+          "c8": 4.95
+        },
+        "agg_decode_tok_s": {
+          "c8": 29.29
+        }
+      }
+    },
+    "primary_medians": {
+      "prose": null,
+      "code": null,
+      "conv": null
+    },
+    "primary": {
+      "workloads": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "present": [],
+      "missing": [
+        "prose",
+        "code",
+        "conv"
+      ],
+      "complete": false,
+      "mean_tok_s": null
+    },
+    "informational_medians": {}
+  },
+  "wall_time_budget": {
+    "gpu": "RTX 5060 Ti box",
+    "track": "basalt",
+    "profile": "iterate",
+    "arms": 3,
+    "estimated_s": 586.5,
+    "est_total_minutes": 9.78,
+    "max_est_minutes": 20.0,
+    "within_budget": true,
+    "allow_long_run": false,
+    "status": "ok",
+    "refuse": false
+  }
+}
