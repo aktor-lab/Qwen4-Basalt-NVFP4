@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for `cea5baa9` (DF2-NVFP4 `c=8` exactness fix + auto-DF2 default) vs Unified RC2 `6278d542` (internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 > [!NOTE]
 > **Provenance note (2026-12-05, added after the run; measured data below unchanged):** the ABBA speed rows (including the 8K `c=1` DF2 `106.64` per-stream mean; per workload prose `109.56` / code `106.19` / conv `108.28` / structured `102.53`) were measured on `cea5baa9` with an unidentified `45,361,087,898 B` release-contract pack with no dflash2 section — neither the legacy `4c3f4dbf3b` (`45,373,384,493 B`) nor the bundled `85d2c8607e` — + external RadixArk drafter and expert profile `ac2ea854…`. They have **not** been re-measured on the pinned GB10 setup (legacy `4c3f4dbf3b` + `cea5baa9` + profile `2a49b086…`).
 
@@ -27,7 +29,7 @@
 
   The Plain arms (no drafting, so no acceptance effects) are **faster in every cell and every workload**: 8K stream c1 `+0.76%`, c4 `+2.20%`, c8 `+1.22%`, short c4 `+1.31%`, all separated, with ms/win better everywhere. The candidate kernels have no latency regression. Both DF2 dips (structured c1 and code short c4) come from different greedy continuations accepting fewer draft tokens, the same mechanism internal run reported on DGX Spark #6 (structured c1 dl `-5.45%`, ms/win `-2.84%`). This is not a kernel slowdown.
 - **Release implication:** promote `cea5baa9` (it fixes the RC2 batch-variance bug and keeps every prose/conv cell green). **Do not reuse the RC2 DF2 `structured` `c=1` figure.** Republish it from this receipt (`102.5 tok/s` per-stream at 8K).
-- **Hygiene:** `120 / 120` timed cells valid (`156/156` 8K and `36/36` short rows per run). Stock clocks (median busy SM `2184` MHz DF2 / `2190` MHz Plain). **`0` memguard triggers** across `31` parity sessions + `8` ABBA servers (2.5 GiB / 4 s / 1.0 GiB hard). Min MemAvailable `>= 67.8 GiB`, `pswpout` delta `<= 19` pages. **No builds on DGX Spark #1, no kernel edits, nothing on `CPU host`.**
+- **Hygiene:** `120 / 120` timed cells valid (`156/156` 8K and `36/36` short rows per run). 2,200 MHz GPU clock limit (`nvidia-smi -lgc`; median busy SM `2184` MHz DF2 / `2190` MHz Plain). **`0` memguard triggers** across `31` parity sessions + `8` ABBA servers (2.5 GiB / 4 s / 1.0 GiB hard). Min MemAvailable `>= 67.8 GiB`, `pswpout` delta `<= 19` pages. **No builds on DGX Spark #1, no kernel edits, nothing on `CPU host`.**
 
 ## 1. Metadata
 
@@ -70,7 +72,7 @@ Zero-slot repeats are exact on both packs. The release pack and the bundled pack
 
 ## 3. Cold `A1 -> B1 -> B2 -> A2` ABBA (`abba/`, `abba_summary.json`)
 
-Each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (stock clocks and telemetry), with a pre-run check that no CPU build is running. On the same server it then runs three sweeps:
+Each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (clocks and telemetry; 2,200 MHz GPU clock limit via `nvidia-smi -lgc`), with a pre-run check that no CPU build is running. On the same server it then runs three sweeps:
 
 1. A symmetric warm-up/calibration pass (not timed).
 2. `bench/speed_receipt.py --profile qualify` (private control repo): 8192 tokens calibrated, `prose,code,conv,structured`, 3 reps, 400 tokens, `T=0`, `c=1,4,8`.

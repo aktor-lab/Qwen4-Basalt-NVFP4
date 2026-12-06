@@ -1,12 +1,14 @@
 # DGX Spark #1 Opt2 screening
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 
 Retain the existing full-residency control at `d7bb18fa`. All three isolated cherry-picks failed at least one protected timing cell in the stock harness. All three also failed the 256-slot pre-Opt1 parity check. No candidate advanced to a full server ABBA sweep or a combination build.
 
 ## Code timing at exactly 8,192 input tokens
 
-One stock-clock run per mode, 192 output tokens, c1 before c4. The table gives c1 stream decode and c4 aggregate output over batch wall time in tok/s. GPU power limit readback was N/A. These single observations cannot resolve sub-percent effects.
+One run per mode (2,200 MHz GPU clock limit, `nvidia-smi -lgc`), 192 output tokens, c1 before c4. The table gives c1 stream decode and c4 aggregate output over batch wall time in tok/s. GPU power limit readback was N/A. These single observations cannot resolve sub-percent effects.
 
 | Arm | Tested commit | Plain c1 | Plain c4 | MTP c1 | MTP c4 |
 |---|---|---:|---:|---:|---:|

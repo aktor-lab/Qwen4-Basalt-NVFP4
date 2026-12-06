@@ -4,7 +4,7 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 - Host RTX PRO 4500 box. No code changes: one binary for every arm, private lab engine RC2 auto-DF2
   `d3ddafb4`, CAS `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` (rebuilt on RTX PRO 4500 box; the card's
-  RTX 5090 box CAS `9bb44325…` no longer exists on RTX 5090 box and Site A cannot reach it, same as internal run).
+  RTX 5090 box CAS `9bb44325…` no longer exists on RTX 5090 box and one site cannot reach it, same as internal run).
 - Server config is the internal run config: `--kv int8 --ple-io direct --resident-experts --expert-cache 10240 --prompt-cache 0
   --max-running 8 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8,df2_busy_window=1,df2_max_t=40`. DF2 arms use
   `--dflash2 <ext dir>` (this pack has no bundled DF2). The MTP arm uses `--drafter mtp --spec 8`; the engine ignores

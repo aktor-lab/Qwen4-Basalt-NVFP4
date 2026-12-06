@@ -62,7 +62,7 @@ Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt>
 
 Tiers (32gb-5090/32gb-pro4500/96gb: Unified RC2 d3ddafb4; 16gb: 6278d542, no DFlash2 auto-default; spark: 8554b537):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: 6278d542 has no auto-default; 85d2c8607e + 6278d542 + RadixArk drafter, stock clocks, 8K prompts, prose/code/conv/structured decode: c=1 104.8/105.9/103.8/123.6, c=4 154.4/152.7/152.5/165.7, c=8 195.1/183.4/190.3/203.1 tok/s)
-  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; d3ddafb4 community-1: 877.4 tok/s default flags / 901.5 decode-only vs main 791.3 / 789.2)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (Wave-8 4e74c440; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0; 493.03 c=1 / 957.52 c=4 / 1,215.40 c=8 / 2,114.45 c=64 decode) or --mode mtp, direct PLE + INT8 KV (Qwen4 RC1 Unified 6278d542; speed-neutral vs 6fea4593, ~22K tok/s 32K/131K int8 QSA prefill)
   spark         DGX Spark GB10 121 GiB (sm_121) — mapped unified-memory PLE + full-graph DFlash2 (--exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000 for 100.77 tok/s solo)
@@ -468,7 +468,8 @@ case "$MODE" in
         fi
         case "$TIER" in
             32gb-5090)
-                # Wave-8 champion (6bd4e414), 8K: +9-12% c=1 decode over 40b56029 + zero_slot race fix.
+                # Wave-8 flags from 6bd4e414 + self-converted pack e8aa71d2 (not re-measured on d3ddafb4 + 85d2c8607e):
+                # +9-12% c=1 decode over 40b56029 + zero_slot race fix.
                 # Best 8K flags: df2_max_t=40,df2_solo_policy=0,q80p_2048=1. 64K/512K receipts
                 # were measured with df2_max_t=8, so longer contexts keep it.
                 if (( CONTEXT <= 8704 )); then

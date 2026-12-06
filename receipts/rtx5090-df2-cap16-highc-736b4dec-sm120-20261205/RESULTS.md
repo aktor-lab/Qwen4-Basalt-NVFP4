@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120`, 170 SMs, 96 MB L2): Internal run — High-Concurrency Pre-Gate for `--exp df2_c4_cap=16` on `736b4dec` vs Unified RC2 `6278d542` (c=4..64, per workload)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
@@ -49,7 +51,7 @@ Per-leg values (A1/B1/B2/A2), TTFT and `median_agg_decode_tok_s` are in `abba/an
 ## Setup
 
 - **Candidate (B):** `736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1`, sm_120a CAS `5f16aa02d7f8a9334c37998a970e7ad9fee2fe9b3af6fe3e504efb6d44e6b2c2`, plus `--exp ...,df2_c4_cap=16`. **Parent (A):** Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, CAS `fbc8f92d0cf46e0af668d907bd7b0c99eba7a0d5e081ae82ac818ecc109032a7`. Both are the exact internal run container builds (`nvidia/cuda:13.0.2-devel-ubuntu24.04`, CUDA 13.0.88, GCC 13.3), re-verified by sha256 (`binaries.sha256`). `gpu_run.py` toolchain check: `match`. Zero builds and zero source or kernel edits.
-- **Host:** RTX 5090 box (`forge`), RTX 5090 32 GB, driver 610.43.02. Power limit read 450 W (default 600 W), not modified. Active-leg medians 447 W and 2,707–2,715 MHz on every leg, max 67 °C.
+- **Host:** RTX 5090 box, RTX 5090 32 GB, driver 610.43.02. Power limit read 450 W (default 600 W), not modified. Active-leg medians 447 W and 2,707–2,715 MHz on every leg, max 67 °C.
 - **Serving:** same as internal run except `--max-running 64`, so that c=64 is not queued: `--max-context 8704 --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 --prefill-cpu-share 0`. Base exp on both sides: `a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`. Exact commands are in `abba/cap16-df2-c4-c64/<leg>/command.txt`.
 - **Residency:** with 64 slots, elastic KV gives back expert-cache slots under load. The minimum was 8,420 / 10,240 slots and up to ~18.9 CPU experts per layer, identical on all four legs (A and B equally affected). Peak VRAM was 31,056 MiB on every leg, with 0 BWAIT. On the same code+structured mix, the c=4/8 A anchors sit about 2–3% below the earlier run's absolute numbers (c=4 stream 237.6 vs 242.4, c=8 155.1 vs 159.1), which used `--max-running 32` with full residency. The deltas agree in direction: c=4 stream +7.8% to +14.5% here vs +10.32% in #263.
 - **Bench:** `harness/speed_receipt.py` (private control repo `bench/speed_receipt.py`, sha256 `f841ae55…`, which adds the `conv` workload), `--profile iterate`, 8K `--calibrate-prompts`, 200 greedy tokens, workloads prose, code, conv, structured, c=4,8,16,32,64, 2 reps, fresh server per leg. Driver script: `harness/job-28e71e.sh`, launched by `gpu_run.py run --profile iterate`. Harness paths write to `speed/`; the receipt stores it as `abba/`.

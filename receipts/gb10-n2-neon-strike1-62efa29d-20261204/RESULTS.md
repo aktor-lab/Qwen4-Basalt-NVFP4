@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #2`, `sm_121a`): Strike #1 `c=1` Decode Kernel Fusion, Async PLE & Fused DF2 Graph (`62efa29d` vs RC1 `4e74c440`, internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: KEEP (PASS across Tier-0 `sm_121a` `ptxas`/`cuobjdump`, CPU CTest `7/7`, `5,632/5,632` bit-exact greedy parity, and cold ABBA `c=1` + `c=8` decode; strictly positive on every non-stochastic metric with zero bracket overlap: Plain `c=1` `+1.53%` HTTP / `+1.54%` engine `-0.222 ms/tok`, DF2 `c=1` engine window rate `+1.66%` `-0.401 ms/win`, `c=8` per-stream decode `+1.92%` DF2 / `+2.20%` Plain, zero regressions. Confirms safe unified cross-arch release win alongside `sm_120` PRO 4500 internal run and RTX 5090 internal run.)**

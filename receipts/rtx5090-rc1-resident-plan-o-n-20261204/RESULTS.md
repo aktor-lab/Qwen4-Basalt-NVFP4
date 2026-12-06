@@ -1,5 +1,7 @@
 # RTX 5090 RC1 resident expert planner qualification
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 **Internal run · 2026-12-04 · Tier-2 HOLD.** Exact matched-build greedy parity passed. The required cross-width and slot check failed on both builds, so the trial stopped at parity.
 
 Equal collaborators are Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).

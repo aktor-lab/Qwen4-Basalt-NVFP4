@@ -1,5 +1,7 @@
 # Internal run: GB10 draft-width sweep, prose/code/conv (DGX Spark #2 DGX Spark 121 GiB, sm_121a)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 - Host DGX Spark #2. No code changes and no build: one binary for every arm, the Unified RC2 `6278d542` sm_121

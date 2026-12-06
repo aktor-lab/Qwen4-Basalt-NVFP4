@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B NVFP4 on DGX Spark #1 GB10
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai).
 
 At 10,240 expert slots, pinned Basalt 9e738488 reproduced all 384 greedy fixture tokens across two cold plain launches and two cold MTP launches. Plain and MTP also matched each other. The fixtures each produced 128 tokens at temperature zero.
@@ -13,7 +15,7 @@ The inherited c8c7d063 binary diverged from that reference on token zero of both
 | c8c7d063 plain | 54.987 | 208–2190 | 27.98 |
 | c8c7d063 DFlash2 spec 8 | 53.698 | 2190 | 32.06 |
 
-All four runs used stock clocks, RAM PLE, zero adaptive swaps and the 2.5/4s/1.0 GiB memory watchdog. Per-run raw token arrays and sampled telemetry accompany [the parity receipt](parity.json).
+All four runs used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), RAM PLE, zero adaptive swaps and the 2.5/4s/1.0 GiB memory watchdog. Per-run raw token arrays and sampled telemetry accompany [the parity receipt](parity.json).
 
 ## Pinned control speed and context fit
 
@@ -44,7 +46,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai`)**.
 - **Champion binary SHA-256:** `eb3159b645aaf614123dbb55ab142cb47836ba088574ece4230caf753481d9c4`
 - **Pinned control commit / SHA-256:** `9e73848824f1dee1f1fdd4bbc0feed39036e488d` / `1ab69ab4cf6fb62e54e1504f0812ceed054e9a09bf9c94ef10f568c3e2e2738b`
 - **Model pack / profile SHA-256:** `3e69f13e7853647f0cd6b7a2cda55ea4b106762eb58b506a038472568197af11` / `2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a`
-- **Compiler & clocks:** CUDA `13.0.88` (`/usr/local/cuda/bin/nvcc`), `-DCMAKE_CUDA_ARCHITECTURES=121`, stock GB10 clocks (`208–2197 MHz` SM, `44.29 W` max across all runs), `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard), zero competing CPU builds during all quiet screens and qualification legs.
+- **Compiler & clocks:** CUDA `13.0.88` (`/usr/local/cuda/bin/nvcc`), `-DCMAKE_CUDA_ARCHITECTURES=121`, a 2,200 MHz GB10 GPU clock limit via `nvidia-smi -lgc` (`208–2197 MHz` SM, `44.29 W` max across all runs), `memguard.sh` (`2.5 GiB` soft / `4s` hold / `1.0 GiB` hard), zero competing CPU builds during all quiet screens and qualification legs.
 
 ### Stack components (all lossless, bit-exact greedy parity)
 

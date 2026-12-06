@@ -1,8 +1,10 @@
 # Internal run: GB10 sm_121a cross-arch gate, RC2 + automatic `dflash2-nvfp4` default (`d3ddafb4`) vs RC2 `6278d542`: REJECT at Tier-1 exact parity
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
-- Host: DGX Spark #6 (NVIDIA GB10 DGX Spark, 121 GiB unified memory, `sm_121a`), Site-B. Internal run.
+- Host: DGX Spark #6 (NVIDIA GB10 DGX Spark, 121 GiB unified memory, `sm_121a`), one site. Internal run.
 - Candidate B: `private lab engine @ d3ddafb4` (`opt/qwen4-rc2-auto-df2-default`). It is the RTX 5090 internal run KEEP, auto-promoted from internal run.
 - Parent A: RC2 `6278d542`.
 - Pack: bundled-DF2 `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607e`, sha256 `40f7b2c0…dee9`, 46,176,601,478 B. The sha256 was verified on DGX Spark #6, see `pack.sha256`.

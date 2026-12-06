@@ -1,5 +1,7 @@
 # RTX 5090 RC1 slot-0 deferred-commit drain fix (`d77c9e3c` vs `4e74c440`): Internal run
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: HOLD. Not promoted to RTX PRO 6000 box.** The fix removes the internal run slot-0 corruption on sm_120. Fixture 0 now gives 128/128 identical IDs at c=8 slot 0, at c=1 and at c=8 reversed slot 7, in both spec 0 and DFlash2. On RC1 the same check matched only 3/128 positions, so 125 of 128 differed. Plain decode does not regress at c=1/8/16/32. However, the same-toolchain cold ABBA shows **DFlash2 c=1 at 8K down 10.89%** (spreads 0.82% / 1.01%). Draft acceptance falls on every 8K request that follows a slot reset. The greedy output stays exact, so this is a speed regression in DFlash2 serving, not a quality change.

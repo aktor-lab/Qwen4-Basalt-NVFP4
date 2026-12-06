@@ -5,8 +5,8 @@
   ],
   "protocol": "Native GEN protocol at temperature 0 on conv, struct and prose, maximum 128 generated IDs. First mismatch offsets are zero-based.",
   "raw": {
-    "low-forge-0.json": {
-      "arm": "forge",
+    "low-rtx5090-0.json": {
+      "arm": "RTX 5090 box",
       "spec": 0,
       "flags": [
         "--model",
@@ -421,8 +421,8 @@
         ]
       }
     },
-    "low-forge-8.json": {
-      "arm": "forge",
+    "low-rtx5090-8.json": {
+      "arm": "RTX 5090 box",
       "spec": 8,
       "flags": [
         "--model",
@@ -837,8 +837,8 @@
         ]
       }
     },
-    "low-forge-repeat-0.json": {
-      "arm": "forge-repeat",
+    "low-rtx5090-repeat-0.json": {
+      "arm": "rtx5090-repeat",
       "spec": 0,
       "flags": [
         "--model",
@@ -1253,8 +1253,8 @@
         ]
       }
     },
-    "low-forge-repeat-8.json": {
-      "arm": "forge-repeat",
+    "low-rtx5090-repeat-8.json": {
+      "arm": "rtx5090-repeat",
       "spec": 8,
       "flags": [
         "--model",
@@ -12351,7 +12351,7 @@
     }
   },
   "comparisons": {
-    "low/forge/forge-repeat/0": {
+    "low/rtx5090/rtx5090-repeat/0": {
       "conv": {
         "equal": true,
         "reference_length": 128,
@@ -12377,59 +12377,7 @@
         "candidate_id": null
       }
     },
-    "low/forge/forge-repeat/8": {
-      "conv": {
-        "equal": false,
-        "reference_length": 128,
-        "candidate_length": 128,
-        "first_mismatch": 19,
-        "reference_id": 332,
-        "candidate_id": 550
-      },
-      "struct": {
-        "equal": false,
-        "reference_length": 128,
-        "candidate_length": 52,
-        "first_mismatch": 1,
-        "reference_id": 198,
-        "candidate_id": 4754
-      },
-      "prose": {
-        "equal": false,
-        "reference_length": 128,
-        "candidate_length": 128,
-        "first_mismatch": 0,
-        "reference_id": 2,
-        "candidate_id": 332
-      }
-    },
-    "low/forge/ref/0": {
-      "conv": {
-        "equal": true,
-        "reference_length": 128,
-        "candidate_length": 128,
-        "first_mismatch": null,
-        "reference_id": null,
-        "candidate_id": null
-      },
-      "struct": {
-        "equal": true,
-        "reference_length": 128,
-        "candidate_length": 128,
-        "first_mismatch": null,
-        "reference_id": null,
-        "candidate_id": null
-      },
-      "prose": {
-        "equal": true,
-        "reference_length": 128,
-        "candidate_length": 128,
-        "first_mismatch": null,
-        "reference_id": null,
-        "candidate_id": null
-      }
-    },
-    "low/forge/ref/8": {
+    "low/rtx5090/rtx5090-repeat/8": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12455,7 +12403,59 @@
         "candidate_id": 332
       }
     },
-    "low/forge/opt1/0": {
+    "low/rtx5090/ref/0": {
+      "conv": {
+        "equal": true,
+        "reference_length": 128,
+        "candidate_length": 128,
+        "first_mismatch": null,
+        "reference_id": null,
+        "candidate_id": null
+      },
+      "struct": {
+        "equal": true,
+        "reference_length": 128,
+        "candidate_length": 128,
+        "first_mismatch": null,
+        "reference_id": null,
+        "candidate_id": null
+      },
+      "prose": {
+        "equal": true,
+        "reference_length": 128,
+        "candidate_length": 128,
+        "first_mismatch": null,
+        "reference_id": null,
+        "candidate_id": null
+      }
+    },
+    "low/rtx5090/ref/8": {
+      "conv": {
+        "equal": false,
+        "reference_length": 128,
+        "candidate_length": 128,
+        "first_mismatch": 19,
+        "reference_id": 332,
+        "candidate_id": 550
+      },
+      "struct": {
+        "equal": false,
+        "reference_length": 128,
+        "candidate_length": 52,
+        "first_mismatch": 1,
+        "reference_id": 198,
+        "candidate_id": 4754
+      },
+      "prose": {
+        "equal": false,
+        "reference_length": 128,
+        "candidate_length": 128,
+        "first_mismatch": 0,
+        "reference_id": 2,
+        "candidate_id": 332
+      }
+    },
+    "low/rtx5090/opt1/0": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12481,7 +12481,7 @@
         "candidate_id": 3839
       }
     },
-    "low/forge/opt1/8": {
+    "low/rtx5090/opt1/8": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12507,7 +12507,7 @@
         "candidate_id": 623
       }
     },
-    "low/forge/champ/0": {
+    "low/rtx5090/champ/0": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12533,7 +12533,7 @@
         "candidate_id": 3723
       }
     },
-    "low/forge/champ/8": {
+    "low/rtx5090/champ/8": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12559,7 +12559,7 @@
         "candidate_id": 63562
       }
     },
-    "low/forge/a/0": {
+    "low/rtx5090/a/0": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12585,7 +12585,7 @@
         "candidate_id": 3723
       }
     },
-    "low/forge/a/8": {
+    "low/rtx5090/a/8": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12611,7 +12611,7 @@
         "candidate_id": 63562
       }
     },
-    "low/forge/b/0": {
+    "low/rtx5090/b/0": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12637,7 +12637,7 @@
         "candidate_id": 3723
       }
     },
-    "low/forge/b/8": {
+    "low/rtx5090/b/8": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12663,7 +12663,7 @@
         "candidate_id": 332
       }
     },
-    "low/forge/c/0": {
+    "low/rtx5090/c/0": {
       "conv": {
         "equal": false,
         "reference_length": 128,
@@ -12689,7 +12689,7 @@
         "candidate_id": 3723
       }
     },
-    "low/forge/c/8": {
+    "low/rtx5090/c/8": {
       "conv": {
         "equal": false,
         "reference_length": 128,

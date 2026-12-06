@@ -1,5 +1,7 @@
 # RTX 5090 Wave 2 MTP screening
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai, @niklaslenz_ai).
 
 All three candidates are held. At full residency A already diverges from the pre-Opt1 reference in conversation at token 9 (33 → 550) and in prose at token 0 (332 → 2) in both spec modes. The structured fixture matches. A contains Opt1 and subsequent changes, so this comparison alone does not isolate a particular commit.

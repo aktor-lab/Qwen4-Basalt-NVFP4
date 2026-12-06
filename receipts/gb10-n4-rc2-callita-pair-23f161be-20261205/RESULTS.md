@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #4`, `sm_121a`, 121 GiB Unified): Internal run — Stack CallitaCrushes MIT Pair (`q80p_center_seed` + `batch_vhead_screen`) onto Unified RC2 `6278d542` (`23f161be`)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 **Upstream credit:** [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88301bb80d5647bf70ea5fef34e450391a`).

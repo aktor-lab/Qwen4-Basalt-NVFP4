@@ -37,7 +37,7 @@ The flag does what it should here:
 | Prefill | Not benchmarked (decode + concurrency only) |
 
 **About the binary:**
-- The RTX 5090 box CAS entry `9bb44325` for `d3ddafb4` was not reachable from Site A, so `d3ddafb4` was rebuilt on `RTX PRO 4500 box` CCD1. The build used `taskset 6-11,18-23` and `-j6`, the overlay CUDA `nvcc` with `g++-15`, `BASALT_MODELS=qwen4exp`, and `120a`. See `harness/build-176d8f.sh`.
+- The RTX 5090 box CAS entry `9bb44325` for `d3ddafb4` was not reachable from one site, so `d3ddafb4` was rebuilt on `RTX PRO 4500 box` CCD1. The build used `taskset 6-11,18-23` and `-j6`, the overlay CUDA `nvcc` with `g++-15`, `BASALT_MODELS=qwen4exp`, and `120a`. See `harness/build-176d8f.sh`.
 - Tier-0 `check-ptxas` fails with 858 violations across 8,201 kernels (`tier0/ptxas_gate.json.gz`). Internal run recorded 769 violations it judged pre-existing on this same commit (`d3ddafb4`). This build changes no code, so these are taken to be the same pre-existing violations; they were not compared kernel by kernel. Both arms run the identical binary, so the A/B comparison is unaffected.
 
 ## Tier 1/2 — exact greedy token-ID parity (`harness/parity-0131fd.py`, internal run session drivers)

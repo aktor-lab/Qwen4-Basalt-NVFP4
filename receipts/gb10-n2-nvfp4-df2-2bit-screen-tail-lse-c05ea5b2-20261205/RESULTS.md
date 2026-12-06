@@ -1,5 +1,7 @@
 # Internal run: GB10 sm_121a cross-arch gate, c05ea5b2 (RC2-rebased DF2 2-bit screen + tile tail_lse) — REJECT at Tier-0
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 Equal collaborators: Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 - Host: DGX Spark #2 (NVIDIA GB10 DGX Spark, 121 GiB unified, sm_121a)

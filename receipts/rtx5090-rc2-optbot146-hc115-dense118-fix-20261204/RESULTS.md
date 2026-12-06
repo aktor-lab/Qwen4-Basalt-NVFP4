@@ -1,5 +1,7 @@
 # RTX 5090 RC2 high-C fix (dense_tc one_ok SMEM + hc_fused wide lbar, T>=25 gate): cold decode A/B/A (internal run)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Tier 2 REJECT (regressed).** Candidate `bded1f50` (internal run) passed exact matched-launch greedy parity against RC1 `4e74c440`. Decode regressed at width 32 in both the 8K panel (-3.94%) and the fully resident 2K panel (-3.16%), with baseline A1/A2 spreads under 0.8%. No cell reached +3%, so this is not a +5% breakthrough. The candidate was not promoted to RTX PRO 6000 box.

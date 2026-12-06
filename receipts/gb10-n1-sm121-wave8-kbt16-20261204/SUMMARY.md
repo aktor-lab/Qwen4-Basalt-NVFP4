@@ -1,5 +1,7 @@
 # DGX Spark #1 (GB10, sm_121a) — `wave8/ka3b-fp4-dense-kbt16-fix` (`dc18297dd4`, Queue 012)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Verdict: **PASS / COMPLETE** (+4.90% c=1, +1.92% c=4, +1.27% c=8 ABBA Pareto Win)

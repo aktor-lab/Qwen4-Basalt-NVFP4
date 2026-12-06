@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #2`, `sm_121a`): Upstream `22d2323f..0b319831` Selective QSA & Session-Cache Fixes (`87f04e88` on `20031013`, internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators & co-authors:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: `KEEP` (PASS across independent diff audit, Tier-0 `sm_121a` `ptxas`/`cuobjdump`, CPU CTest 4/4, Python `serve/tests/test_parallel.py` 78/78, GPU QSA rotary-offset bitwise tests 5/5, Tier-1/2 `fast_gate` `5,632/5,632` exact greedy token-ID parity, and cold 8K `c=1,8` ABBA with zero regressions: `c=1` decode `107.52 -> 107.33 tok/s` `-0.172%`, `c=8` E2E `70.32 -> 70.41 tok/s` `+0.128%`, `c=8` stream `30.15 -> 30.20 tok/s` `+0.166%`, identical `719.18 MiB` drafter VRAM, `0` memguard kills, `0` compaction stalls).**

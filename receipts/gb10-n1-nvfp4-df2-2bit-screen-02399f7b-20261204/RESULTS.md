@@ -1,5 +1,7 @@
 # GB10 (DGX Spark #1, sm_121a): NVFP4 DFlash2 2-bit draft head screen `02399f7b`, `--exp df2_nvfp4_head_screen=1` vs `=0` (internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 **Verdict: PASS (CONDITIONAL). The screen is exact and runs on the card path, and it saves 124.7 MiB of drafter memory. Throughput is neutral. Not a breakthrough.**

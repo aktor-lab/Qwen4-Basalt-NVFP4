@@ -25,12 +25,15 @@ engine_args = ["--gpu", "0", "--max-context", "66661", "--kv", "int8"]
 decode_only_args = ["--gpu", "0", "--max-context", "66661", "--kv", "int8", "--drafter", "dflash2-nvfp4"]
 stock_p0_clock_offsets_mhz = [0, 0]
 measured_power_limit_w = 450
+# Driver default power limit: 600 W (measured_power_limit_w above is the configured 450 W).
 greedy_parity = "default == --drafter dflash2-nvfp4 == --spec 0: 11/11 rows, 3,840/3,840 tokens bit-exact"
 receipt = "receipts/rtx5090-rc2-auto-df2-default-vs-main-85d2c860-20261205/RESULTS.md"
 decode_only_receipt = "receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md"
 
 [results.community1_default_flags]
 # Cold matched ABBA (A1 B1 B2 A2), tok/s: [d3ddafb4, main 9de6226b27]
+# Tool: basalt-bench --community with engine_args above. overall = the tool's struct-weighted
+# composite (~75% greedy struct tokens); lead with prose/conv/struct, not overall.
 overall = [877.4, 791.3]
 struct = [1190.9, 1035.4]
 conv = [531.2, 502.1]

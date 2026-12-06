@@ -1,5 +1,7 @@
 # Internal run: GB10 `--ple-io` direct (pread) vs mapped vs ram on RC2 6278d542 (DGX Spark #4, sm_121a)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: KEEP `--ple-io mapped` as the GB10 (>=96 GiB unified) PLE default.** `ram` is equivalent to within noise.

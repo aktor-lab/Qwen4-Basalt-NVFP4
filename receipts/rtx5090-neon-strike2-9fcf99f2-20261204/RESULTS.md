@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120a`, 170 SMs): Strike #2 High-Concurrency (`c=8..64`) Fusion Stack, Sync/Graph Collapse, DFlash2 `c>=8` Crossover & 32 GB Elastic-KV Expert-Residency Floor (`9fcf99f2` vs RC1 `4e74c440`) — internal run
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
@@ -118,7 +120,7 @@ All 4 legs stayed **100% resident (`10,240/10,240` experts, `0.0` CPU experts, `
 
 ## 4. Reproduction
 
-- **Hardware:** NVIDIA GeForce RTX 5090 32 GB (`sm_120a`, 170 SMs, 1,792 GB/s, 450 W TDP), CUDA driver `610.43.02` / runtime `13.3`, Debian glibc `2.41`, stock clocks.
+- **Hardware:** NVIDIA GeForce RTX 5090 32 GB (`sm_120a`, 170 SMs, 1,792 GB/s, power limit 450 W (default 600 W)), CUDA driver `610.43.02` / runtime `13.3`, Debian glibc `2.41`, stock clocks.
 - **Model & Drafter:** `Qwen4-35B-A3B-NVFP4.basalt`, expert profile `qwen4exp-40x256.prof`, external NVFP4 DFlash2 drafter (`RadixArk--Qwen4-35B-A3B-Dflash2`).
 - **Common Engine Flags:** `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 64 --exp df2_max_t=40,df2_solo_policy=0,a3b_down_stream_min=65` (8K legs: `--max-context 8704`; 2K `c=64` legs: `--max-context 4096`; DFlash2 legs: `--spec 8 --dflash2 <dir>`; Plain legs: `--spec 0`). Both `df2_busy_slots=8` and `kv_expert_floor=-1` (auto) are defaults in `9fcf99f2`.
 - **Files in this receipt:** `RESULTS.md`, `binaries.sha256`, `tier0.json`, `parity/{gate_pass.json,spec0-summary.json,spec8-summary.json}`, `speed/{audit_summary.json,cal_cache.json}`, `speed/*/{receipt.json,residency.json,command.txt,bench-command.txt}`.

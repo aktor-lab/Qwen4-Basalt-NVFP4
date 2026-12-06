@@ -1,6 +1,6 @@
 #!/bin/bash
 # Internal run build on RTX PRO 4500 box CCD1: private lab engine RC2 d3ddafb4 (auto-DF2 default) sm_120a, Tier-0 ptxas.
-# d3ddafb4 CAS 9bb44325 exists only on RTX 5090 box (unreachable from Site A); rebuild here, zero source/kernel edits.
+# d3ddafb4 CAS 9bb44325 exists only on RTX 5090 box (unreachable from one site); rebuild here, zero source/kernel edits.
 # Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 set -euo pipefail
 R=./qwen4-basalt/qwen4-basalt

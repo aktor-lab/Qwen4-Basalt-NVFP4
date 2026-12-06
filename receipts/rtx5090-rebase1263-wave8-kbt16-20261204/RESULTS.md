@@ -1,5 +1,7 @@
 # Internal run: #1263 rebase + Wave-8 kBT=16/64, A3B hc_fused router, zero_slot drain on RTX 5090 (RTX 5090 box, sm_120)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: PASS (PROMOTE).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent, the #1263 champion `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`). Internal run, 2026-12-04.
@@ -14,7 +16,7 @@ Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklas
 
 ## Setup
 
-- Host RTX 5090 box (`forge`), NVIDIA GeForce RTX 5090 32 GB, driver 610.43.02, Debian 13 (glibc 2.41).
+- Host RTX 5090 box, NVIDIA GeForce RTX 5090 32 GB, driver 610.43.02, Debian 13 (glibc 2.41).
 - Candidate binary: `6bd4e414` built CPU-only for sm_120 in the Debian 13 container (`basalt_build.sh`), sha256 `eba7ac4d5ee0...` (`cas-manifest-eba7ac4d.json`). It was rebuilt for the RTX 5090 box glibc instead of using the queue's pre-staged `e240953e...` artifact; the commit is the same. Unit-test binaries from the same build: `fp4_dense_tma_test` `73dbc196...`, `hc_fused_parity` `06267f3b...`.
 - Control `40b560297b` sha256 `71268e7c...`; spec-0 oracle `af7153c7` sha256 `af251082...`. Both are the RTX 5090 box builds staged for internal run (`screen` bins) and were run in the same session as the candidate.
 - Tier-0: the queue's ptxas gate on the three modified TUs (`fp4_dense.cu`, `hc_fused.cu`, `hc_fused_a3b.cu`) is 0 B stack / 0 B spills. The CAS manifest's full-tree check lists `passed: false`; every violation in it is in TUs the commit does not touch (`dequant_bf16.cu`, `native_mmvq.cu`, ...), and none in the three modified TUs. DGX Spark #2 (internal run) measured the full tree as identical to the parent.

@@ -1,5 +1,7 @@
 # RTX 5090 32 GB — DFlash2 + Clean Wave-4/5/6 Stack (`Qwen4-35B-A3B-NVFP4`)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9`, `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai`, `@niklaslenz_ai`)**
 
 ## Summary & Winning Recipe (`lane3/dflash2-wave6-full`, `4849207c8`)
@@ -21,7 +23,7 @@ Equal collaborators: **Lasse (`Maxrio9`, `@lasse_ai`)** and **Niklas Lenz (`Nipa
 
 ## Hardware, Stock Clocks & Measurement Hygiene
 
-- **Machine:** `forge` (`RTX 5090 box`), `NVIDIA GeForce RTX 5090` (`sm_120`, 170 SMs, `32,607 MiB` GDDR7, `1,792 GB/s` spec), driver `610.43.02`, VBIOS `98.02.2E.40.7F`, `/usr/local/cuda-13/bin/nvcc`, PCIe `Gen5 x16` max (`Gen1 x16` idle), CPU `AMD Ryzen 9 9950X` (`16c / 32t`), `94,191 MiB` host RAM, `529 GiB` free on `/`.
+- **Machine:** `RTX 5090 box`, `NVIDIA GeForce RTX 5090` (`sm_120`, 170 SMs, `32,607 MiB` GDDR7, `1,792 GB/s` spec), driver `610.43.02`, VBIOS `98.02.2E.40.7F`, `/usr/local/cuda-13/bin/nvcc`, PCIe `Gen5 x16` max (`Gen1 x16` idle), CPU `AMD Ryzen 9 9950X` (`16c / 32t`), `94,191 MiB` host RAM, `529 GiB` free on `/`.
 - **Stock Clocks & Power Disclosure:** `0 MHz` graphics/memory OC offsets; automatic factory dynamic switching (`P0`/`P1`/`P3`/`P8`, SM clock up to `2887–2895 MHz` during 8K burst and `~2542–2580 MHz` sustained during 64K/512K prefill/decode; memory clock `13801–14001 MHz`). Host GPU power limit is configured at **`450.00 W`** (NVIDIA driver default / max `600.00 W`, observed median `404–450 W`, transient peak `468.2 W`).
 - **HTTP `--answer-room 0` Hygiene:** `serve.server` defaults to `--answer-room auto`, which triggers a `200`-token thinking cutoff mid-stream on 400-token reasoning completions with `--prompt-cache 0` and re-prefills `~8,392` tokens per request. Passing `--answer-room 0` to `serve.server` disables that mid-stream re-prefill. No `--decode-timing` or `--profile` instrumentation was active on any timed arm.
 

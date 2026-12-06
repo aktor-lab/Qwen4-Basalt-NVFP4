@@ -7,9 +7,9 @@ Equal collaborators: Lasse (Maxrio9) & Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
+sys.path.insert(0, "<work>")
 import parity as P  # noqa: E402
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
+sys.path.insert(0, "<work>")
 import gpu_idle  # noqa: E402
 P.wait_gpu_idle = gpu_idle.wait_gpu_idle
 

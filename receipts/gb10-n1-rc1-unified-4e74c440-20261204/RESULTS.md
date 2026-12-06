@@ -1,5 +1,7 @@
 # Qwen4 RC1 unified `4e74c440` vs `1a4c7f07` on DGX Spark #1 GB10 (sm_121a): REJECT (Tier-1 c=4 BGEN parity)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 Equal collaborators: **Lasse (Maxrio9 / @lasse_ai)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
 
 Internal run, `DGX Spark #1`, 2026-12-04.

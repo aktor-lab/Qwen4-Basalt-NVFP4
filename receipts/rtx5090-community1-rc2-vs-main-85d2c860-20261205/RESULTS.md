@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120a`): community-1 cold ABBA, Unified RC2 `6278d542` vs upstream `main` `9de6226b27` on the bundled-DFlash2 pack `85d2c860` (internal run)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary

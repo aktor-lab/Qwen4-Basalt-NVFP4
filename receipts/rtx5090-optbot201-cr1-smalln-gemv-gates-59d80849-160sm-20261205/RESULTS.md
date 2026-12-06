@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`RTX 5090 box`, `sm_120a`, 170 SMs): CR-1 small-N `dense_tc_one` Split-K/NW=16 + wide `gates_kernel<8>`, per-lever exact screen on a ≥160-SM card (`59d80849`, internal run)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 **Equal collaborators & co-authors:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 Follow-up to internal run (RTX PRO 4500, 82 SMs, receipt `43755f1`). The Split-K half was gated to ≥160 SMs and could not fire there. Internal run, `tier_class: exact`.

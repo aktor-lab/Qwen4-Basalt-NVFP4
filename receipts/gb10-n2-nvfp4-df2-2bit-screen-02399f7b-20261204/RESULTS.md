@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #2`, `sm_121a`): NVFP4 DFlash2 2-Bit Draft Head Screen (`02399f7b`, `--exp df2_nvfp4_head_screen=1` vs `=0`, internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: CONDITIONAL (PASS for correctness, Tier-0/1/2 exact parity, and `-124.71 MiB` drafter / `-209.4 MiB` Peak RSS VRAM savings; throughput is neutral `+0.82%` `c=1` decode / `+0.15%` `c=8` E2E because `tail_lse = nullptr` inflates `conf_out`, causing `+10.4%` over-drafting that absorbs the ~0.45 ms/step draft-head bandwidth savings. Keep default-off as an opt-in VRAM saver until approximate `tail_lse` is wired into `q4df2_select`).**

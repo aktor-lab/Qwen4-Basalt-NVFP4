@@ -1,5 +1,7 @@
 # Internal run — internal run (T1) GB10 zero-code graduated DFlash2 ladder (4e74c440, DGX Spark #2 sm_121a)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Verdict: REJECT (no breakthrough).** The predicted +25..38% c=8 decode gain does not reproduce on GB10 LPDDR5x.
 The best parity-clean arm is B3 (`df2_busy_slots=16,df2_c8_cap=24`). It gains +1.92% per-stream at 8K c=8 (brackets separated) but loses −0.59% E2E aggregate.
 B1 (`df2_busy_window=3`) and B2 (`df2_busy_window=4`) **fail exact greedy parity at c=16**.

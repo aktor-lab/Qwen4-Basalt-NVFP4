@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`RTX 5090 box`, `sm_120`) — Wave-8 + `basalt main` (`9de6226b`) DFlash2 Champion (`6fea4593`)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > [!IMPORTANT]
@@ -30,7 +32,7 @@ Internal run (`RTX 5090 box`).
 | Candidate (`C`) | `private lab engine` `rebase/qwen4-main-9de6226b-wave8-champion` `6fea45931921c69e71ea48935dcafc3044f28420` | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 | Baseline (`B`) | `6bd4e4148035c62dc48501e44976f39dec952ab3` (`reference-portable/basalt`) | `41cbbf612d23d31cf74cf8554e93e2f29f8704e6e760b1330a333db4ff81c463` |
 
-- **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`), driver `610.43.02`, CUDA runtime `13.3`, power limit locked at **`450.0 W`** on every arm.
+- **Hardware**: `RTX 5090 box`, NVIDIA GeForce RTX 5090 32 GB (`sm_120`), driver `610.43.02`, CUDA runtime `13.3`, power limit locked at **`450.0 W`** on every arm.
 - **Model / Drafter / Profile**: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, external NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, expert profile `<work>/qwen4-work/qwen4exp-40x256.prof`.
 - **Fixed flags across all arms**: `--kv int8 --prompt-cache 0 --answer-room 0 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`.
 

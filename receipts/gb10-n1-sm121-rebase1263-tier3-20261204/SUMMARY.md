@@ -1,8 +1,10 @@
 # `DGX Spark #1` (`sm_121` GB10) Tier-3 Qualification: `#1263` GB10 Champion `40b560297b`
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-04
-**Hardware:** `DGX Spark #1` (NVIDIA GB10 DGX Spark, `sm_121`, 121 GiB unified memory, stock clocks), every arm under `memguard.sh` with a 2.5 GiB soft floor, 4 s hold and 1.0 GiB hard floor. No guard kills.
+**Hardware:** `DGX Spark #1` (NVIDIA GB10 DGX Spark, `sm_121`, 121 GiB unified memory, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`)), every arm under `memguard.sh` with a 2.5 GiB soft floor, 4 s hold and 1.0 GiB hard floor. No guard kills.
 **Model:** `Qwen4-35B-A3B-NVFP4.basalt`. Candidate drafter: `RadixArk/Qwen4-35B-A3B-Dflash2`.
 **Candidate (B/C/D/S):** `40b560297b5a9730c86497d266a8801aacdb2d17`, binary SHA-256 `c49e264cf72664353b7ff67cfc2bfe872952ae316a96708971ae1e41554fe6ee`, flags `--spec 8 --dflash2 <DF2> --ple-io mapped --exp q80p_2048=1[,df2_max_t=N]`
 **Baseline (A):** upstream `#1263` `af7153c7a74427d1bcf4e1987166cdaafa551a76`, binary SHA-256 `c15f63c5a4f89f2073c8f46f3f7ad3aafb53f44f0cc0445aac4f02fa40b1e128`, flags `--spec 8 --ple-io ram` (MTP)

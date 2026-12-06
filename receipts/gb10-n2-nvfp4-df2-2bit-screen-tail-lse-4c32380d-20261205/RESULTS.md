@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #2`, `sm_121a`): NVFP4 DFlash2 2-Bit Draft Head Screen Approximate Tile `tail_lse` Fix (`4c32380d`, `--exp df2_nvfp4_head_screen=1` vs `=0`, internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: KEEP (PASS across Tier-0 `ptxas`, CTest, Tier-1/2 `fast_gate` `5,632/5,632` exact greedy token-ID parity, and cold 8K `c=1,8` ABBA. Computing approximate per-tile `part_lse` inside `q4df2_screen_score_cols_kernel` and exact-runner-up-swapped `tail_lse` in `q4df2_screen_top16_kernel` completely eliminated the `+10.4%` over-drafting from `02399f7b` (`1,401 → 1,267.5` drafts offered, matching `screen=0`'s `1,270`; accept rate `33.83% → 37.20%` vs `screen=0` `37.12%`), unlocking a clean `+3.02%` `c=1` decode win (`98.54 → 101.52 tok/s`, engine `97.95 → 100.97 tok/s`, `-0.757 ms/win`) alongside `-124.30 MiB` drafter VRAM / `-138.8 MiB` Peak RSS / `+213.0 MiB` Min `MemAvailable` and flat `c=8` E2E `-0.16%`).**

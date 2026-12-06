@@ -1,5 +1,7 @@
 # Internal run — GB10 `sm_121a` Evaluation: RC1 Slot-0 + CMA/THP Pinned-RAM + Verify-Window M-RoPE + `fp4_fused` Scratch Fixes (`20031013` vs `54714cdb`)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-05
 **Host / GPU:** NVIDIA GB10 DGX Spark (`121 GiB` unified LPDDR5x, `sm_121a`, 48 SMs, CUDA `13.0.88`)

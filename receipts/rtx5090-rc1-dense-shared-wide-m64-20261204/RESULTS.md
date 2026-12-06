@@ -1,5 +1,7 @@
 # RTX 5090 RC1 dense/shared wide-M decode gate
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Tier 2 REJECT.** Wide concurrency fell at 8K, and the resident 2K bracket did not recover a gain. The supplied binaries did not establish a +5% breakthrough. The candidate stayed off the RTX PRO 6000 box promotion queue.

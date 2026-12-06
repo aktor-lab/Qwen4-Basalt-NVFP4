@@ -1,5 +1,7 @@
 # Internal run — GB10 RC3 stack rebased on public cea5baa9 (829a9755): Tier-0 + exact gate + Tier-3 qualify + long-context retrieval + concurrent soak
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Verdict: KEEP** (exact; no separated regression >2%; prose/conv owner gate PASS; long-context retrieval and c=8 soak PASS on stack and control).
 
 Equal collaborators: **Lasse (Maxrio9)** and **Niklas Lenz (Nipale-ai / @niklaslenz_ai)**.
@@ -46,7 +48,7 @@ in CMakeLists.txt. Toolchain: nvcc 13.0.88, GNU 13.3.0, `-gencode arch=compute_1
 
 **24,320/24,320 exact.** `fast_gate.py --tier 1 --quality-mode exact --parity-first`: **PASS**, toolchain match.
 
-## Tier-3 --profile qualify (DGX Spark #2 GB10, stock clocks, cold A1 → B1 → B2 → A2)
+## Tier-3 --profile qualify (DGX Spark #2 GB10, 2,200 MHz GPU clock limit, cold A1 → B1 → B2 → A2)
 
 8K context, 400 tok, 3 reps, prose/code/conv/structured reported separately (no composite), no prefill sweep. Flags on all arms:
 `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --max-context 8848 --expert-cache 10240 --vram-elastic

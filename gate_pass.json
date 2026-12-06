@@ -16,6 +16,7 @@
   "parity_passed": true,
   "abba_verified": true,
   "stock_clocks": true,
+  "stock_clocks_note": "stock_clocks predates the clock audit and is wrong for DGX Spark and RTX 5090. All DGX Spark runs used a 2,200 MHz GPU clock limit (nvidia-smi -lgc). RTX 5090 runs used a 450 W power limit (default 600 W). The other RTX cards had no clock or power limit configured.",
   "checker_passed": true,
   "verified_cards": {
     "rtx_5090_32gb": {

@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): Qwen4 RC1 unified (`4e74c440`) vs `1a4c7f07`
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > [!IMPORTANT]
@@ -27,7 +29,7 @@ Internal run (`RTX 5090 box`).
   - `1fc11cdf` keeps pinned A3B misses on the CPU across batch widths.
   - `4e74c440` fixes round grouping for batched parity runs.
 - **No builds on `RTX 5090 box`.** The RC came from CAS `rtxpro6000:/scratch/cas/72cc3331…/basalt` over `RTX PRO 6000 box → RTX PRO 4500 box → RTX 5090 box` and was SHA-256 verified on arrival. The baseline was the internal run copy, re-verified. Tier-0 (`tier0.json`, RTX PRO 6000 box) passed with byte-identical stack, spill and shared-memory records against the parent.
-- **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm (`board.csv`).
+- **Hardware**: `RTX 5090 box`, NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm (`board.csv`).
 - **Pinned across arms**:
   - Model, drafter and profile: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, the external NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, and expert profile `qwen4exp-40x256.prof`.
   - The same serve layer (`src-rebase1263`) and `speed_receipt.py`, with the same fixtures, fixture order, nonce seed (`abba-v1`), seed 42 and token counts.

@@ -1,11 +1,13 @@
 # NVIDIA GB10 DGX Spark (`sm_121a`, 121 GiB): Process-Level Grace X925 Core Pinning (`taskset -c 5-9,15-19`) vs Unpinned — internal run
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal Collaborators & Co-Authors:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 **Date:** 2026-12-05
 **Hardware:** DGX Spark #4, NVIDIA GB10 DGX Spark (`121 GiB` unified LPDDR5x, `sm_121a`), 20-core Grace (10× Cortex-X925 + 10× Cortex-A725)
 **Model & Drafter:** `Qwen4-35B-A3B-NVFP4.basalt` + `RadixArk--Qwen4-35B-A3B-Dflash2`
 **Binary:** pre-built CAS artifact `basalt` @ `20031013` (`sm_121a`), SHA-256 `49680e7aa98dc5d54abd0cd55dd566057b23d88b129c7abac931cd9796ba0ae8`. The **same file** served all 8 legs. **Zero code edits, zero compiles, zero sysctl/governor/system changes.**
-**Origin:** Niklas Site-B outside survey (2026-12-04). The card targeted DGX Spark #1; it was run on DGX Spark #4, the Track 1 GB10 lane that held the lease (epoch 11).
+**Origin:** Niklas one site outside survey (2026-12-04). The card targeted DGX Spark #1; it was run on DGX Spark #4, the Track 1 GB10 lane that held the lease (epoch 11).
 
 ---
 

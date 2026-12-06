@@ -1,8 +1,10 @@
 # Internal run: GB10 sm_121a NVFP4 DFlash2 c=8 Greedy Exactness + Auto-Default Re-Gate
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 **Verdict: PASS (KEEP — promote to sm_120a)**  
 **Date:** 2026-12-05  
-**Host / GPU:** `DGX Spark #6` (NVIDIA GB10 DGX Spark, 121 GiB unified memory, `sm_121a`, 48 SMs, stock clocks max 2184–2190 MHz, `memguard.sh 2.5 GiB / 4 s / 1.0 GiB`, 0 kills, `min_memavail >= 69,539 MiB`)  
+**Host / GPU:** `DGX Spark #6` (NVIDIA GB10 DGX Spark, 121 GiB unified memory, `sm_121a`, 48 SMs, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), observed max 2184–2190 MHz, `memguard.sh 2.5 GiB / 4 s / 1.0 GiB`, 0 kills, `min_memavail >= 69,539 MiB`)  
 **Collaborators (equal credit):** Lasse (`Maxrio9`) & Niklas Lenz (`Nipale-ai`)  
 **Pack:** `Qwen4-35B-A3B-NVFP4.basalt` (bundled-DF2 `85d2c8607e`)  
 
@@ -109,4 +111,4 @@ Cold ABBA (`A1 -> B1 -> B2 -> A2`, fresh `basalt` process per arm, 8K calibrated
 - `parity_summary.json` (all 8 parity legs, SHA-256 `2b20fd96...`, `drafter_lines`)
 - `abba_summary.json` (full A1/B1/B2/A2 ABBA metrics & telemetry)
 - `dossier.md` (`kernel_dossier.py prepare`, 14,156 B)
-- `host_env.txt` (`DGX Spark #6` kernel, driver, CUDA 13.0.88, g++ 13.3.0, stock clocks)
+- `host_env.txt` (`DGX Spark #6` kernel, driver, CUDA 13.0.88, g++ 13.3.0, clock state; 2,200 MHz GPU clock limit via `nvidia-smi -lgc`)

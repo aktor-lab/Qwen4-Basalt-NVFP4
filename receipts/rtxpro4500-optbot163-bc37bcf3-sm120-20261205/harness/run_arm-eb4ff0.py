@@ -142,7 +142,7 @@ def main() -> int:
     env["CUDA_CACHE_PATH"] = f"{QB}/cache/cuda"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
 
-    import sys; sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run"); import gpu_idle; gpu_idle.wait_gpu_idle()
+    import sys; sys.path.insert(0, "<work>"); import gpu_idle; gpu_idle.wait_gpu_idle()
     board = subprocess.Popen(
         ["nvidia-smi", "--id=0", "--query-gpu=timestamp,memory.used,clocks.sm,clocks.mem,pstate,power.draw,power.limit,temperature.gpu",
          "--format=csv,noheader,nounits", "-lms", "500"],

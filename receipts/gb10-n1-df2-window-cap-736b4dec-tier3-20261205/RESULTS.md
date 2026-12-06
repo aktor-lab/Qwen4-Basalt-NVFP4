@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for the default `sm_121` DFlash2 batch-window cap `736b4dec` vs Unified RC2 `6278d542` (internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 > Scope: **decode and concurrency only.** Prefill is not benchmarked (owner directive). GB10 concurrency is judged on per-stream decode (`median_stream_tok_s`), verify-window latency (`ms/win`) and E2E aggregate (`median_agg_tok_s`), never on the bimodal `median_agg_decode_tok_s`. Following the internal run owner directive, the decision uses the unweighted mean of the free-form workloads `prose` and `code` with a 1% regression guard on each; `structured` is informational. `conv` is not part of the `qualify` workload set.
@@ -23,7 +25,7 @@
 
   No cell is worse, and the prose/code 1% guard holds in every cell.
 - **Comparison with DGX Spark #2 internal run (`+5.46%` short `c=4` E2E, `+6.99%` 8K `c=4` stream):** DGX Spark #1 reproduces the direction but not the size: `+1.91%` short `c=4` E2E and `+0.28%` (free-form `+1.16%`) 8K `c=4` stream. In absolute terms, the DGX Spark #1 candidate is faster than the DGX Spark #2 candidate (short `c=4` E2E `179.0` vs `170.0` tok/s). The smaller relative gain comes from a much stronger RC2 baseline under this contract (`175.7` vs `161.2` tok/s). Internal run served with `--max-running 32` and the default `df2_busy_slots`. The Tier-3 contract serves with `--max-running 8` and `df2_busy_slots=8`. **Hypothesis (not measured here):** the uncapped RC2 DFlash2 window grows with `batch_rows()` (driven by `--max-running`), so the cap recovers most where the server is provisioned for 32 slots. Under the `--max-running 8` release contract RC2 already wastes little at `c=4`. Measuring a DGX Spark #1 `--max-running 32` ABBA would settle this.
-- **Hygiene:** `44 / 44` timed cells valid (`117/117` 8K and `24/24` short rows per run), stock clocks on every run (median busy SM clock `2184 MHz`, max `2197 MHz`), `0` `memguard.sh` triggers across `32` guarded sessions (28 parity + 4 ABBA; 2.5 GiB soft / 4 s / 1.0 GiB hard), min MemAvailable `>= 67.6 GiB` and `pswpout` delta `0` on every ABBA run. No builds ran on DGX Spark #1 and no kernels were edited.
+- **Hygiene:** `44 / 44` timed cells valid (`117/117` 8K and `24/24` short rows per run), 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) on every run (median busy SM clock `2184 MHz`, max `2197 MHz`), `0` `memguard.sh` triggers across `32` guarded sessions (28 parity + 4 ABBA; 2.5 GiB soft / 4 s / 1.0 GiB hard), min MemAvailable `>= 67.6 GiB` and `pswpout` delta `0` on every ABBA run. No builds ran on DGX Spark #1 and no kernels were edited.
 
 ## 1. Metadata
 
@@ -51,7 +53,7 @@ At `c=8`, `df2_busy_slots=8` turns drafting off by design, so drafts are `0/0`. 
 
 ## 3. Cold `A1 -> B1 -> B2 -> A2` ABBA (`abba/`, `abba_summary.json`)
 
-- **Protocol:** each run starts a fresh `serve.server` under `guard.py -> memguard.sh`, which also records stock clocks and telemetry. Before every run, the driver checks that no CPU build is running. Each server runs two sweeps:
+- **Protocol:** each run starts a fresh `serve.server` under `guard.py -> memguard.sh`, which also records clocks and telemetry (2,200 MHz GPU clock limit via `nvidia-smi -lgc`). Before every run, the driver checks that no CPU build is running. Each server runs two sweeps:
   1. `speed_receipt.py --profile qualify`: `8192` ctx calibrated (`cal-cache.json`, same nonce as internal run, `rc2-qualify-8k-v1`), `code,prose,structured`, `3` reps, `400` tokens, `T=0`, `c=1,4,8`.
   2. DecodeBench-matched short: `--contexts 128 --no-calibrate-prompts --no-verify-prompt-tokens`, `code,prose`, `3` reps, `400` tokens, `T=0`, `c=4`.
 - A = mean(A1, A2) and B = mean(B1, B2). "Sep" means min(B) > max(A), or the reverse for ms/win.

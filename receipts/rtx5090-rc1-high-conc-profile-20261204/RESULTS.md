@@ -1,12 +1,14 @@
 # RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): RC1 `4e74c440` high-concurrency (`c=1..64`) sweep + `nsys` kernel profile — internal run
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 Companion to the PRO 6000 profile (`receipts/rtxpro6000-rc1-high-conc-profile-4e74c440-20261204/`). Fleet report: `<control-repo>:fleet/BASALT_SM120_HIGH_CONCURRENCY_PROFILE.md` Section B (identical content below).
 
 
 **Internal run** · · · equal credit **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
-**Host / GPU:** `RTX 5090 box` (`forge`): NVIDIA GeForce RTX 5090 (170 SMs, 32,607 MiB, 1,792 GB/s). The power limit was 450 W on every cell. Driver 610.43.02 / CUDA 13.3.
+**Host / GPU:** `RTX 5090 box`: NVIDIA GeForce RTX 5090 (170 SMs, 32,607 MiB, 1,792 GB/s). The power limit was 450 W on every cell. Driver 610.43.02 / CUDA 13.3.
 **Binary:** RC1 `4e74c440`, verified on arrival as SHA-256 `72cc3331…0c4a` (the internal run staged copy, not rebuilt). **Model:** `<models>/Qwen4-35B-A3B-NVFP4.basalt` with profile `qwen4exp-40x256.prof`. **Drafter:** `<models>/RadixArk--Qwen4-35B-A3B-Dflash2` (external NVFP4 DFlash2).
 **Flags (all cells):** `--kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --suffix-draft 0 --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --max-running 64 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0`. DFlash2 cells add `--spec 8 --dflash2 <dir>`; plain cells use `--spec 0`. 8K cells use `--max-context 12288` (elastic KV backs only the cells in use) and 2K cells use `4096`.
 **Sweep method:** `speed_receipt.py --calibrate-prompts --contexts {8192|2048} --workloads code,prose,structured --reps 2 --max-tokens 1024 --temperature 0`. Prompts are 8,216–8,239 / 2,071–2,116 tokens. There is one server per (mode, context) leg, and concurrency steps 1→64 inside it.

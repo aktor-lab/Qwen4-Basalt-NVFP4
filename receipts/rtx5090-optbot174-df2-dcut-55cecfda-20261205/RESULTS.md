@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120a`): D-cut Uniform Adaptive Verify Width for DFlash2 (`--exp df2_dcut=1`, `55cecfda`): Internal run
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary

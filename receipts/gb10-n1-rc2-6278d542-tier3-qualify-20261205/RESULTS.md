@@ -1,5 +1,7 @@
 # GB10 (`DGX Spark #1`, `sm_121a`): Tier-3 `--profile qualify` for Unified RC2 `6278d542` vs RC1 `4e74c440` (internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 > Scope: **decode and concurrency only.** Prefill is not benchmarked (owner directive); TTFT exists only as a side effect of the calibrated 8K prompts. GB10 concurrency is judged on per-stream decode (`median_stream_tok_s`), verify-window latency (`ms/win`) and E2E aggregate (`median_agg_tok_s`), never on the bimodal `median_agg_decode_tok_s`.
@@ -12,7 +14,7 @@
   - `c=16`: per-stream **`17.88 -> 19.55 tok/s` (`+9.34%`)**, E2E **`+2.98%`**, ms/win **`+4.90%`**
   - `c=8` / `c=4` / `c=1`: per-stream **`+1.99%` / `+1.65%` / `+1.67%`**, E2E `+0.27%` / `+0.38%` / `+0.93%`
 - **DFlash2:** `c=8` per-stream **`+1.63%`** and `c=4` **`+0.68%`**, both separated, with ms/win better in every cell. At `c=1` the mean per-stream rate is `-1.43%`. That cell is not separated and RC2 is not worse beyond the A1/A2 range. The whole shortfall comes from one workload in one run (`B2 prose`, see §3). RC2 has lower ms/win (`24.84 -> 24.36`, `+2.00%` win-rate) in all 6 per-workload `c=1` comparisons.
-- **Hygiene:** `96 / 96` timed cells valid (`36` DF2 + `60` Plain), stock clocks on every run (median busy SM clock `2184 MHz`, max `2197 MHz`), `0` `memguard.sh` triggers across `32` guarded sessions (2.5 GiB soft / 4 s / 1.0 GiB hard), min MemAvailable `>= 64.8 GiB`, `pswpout <= 1` page per run.
+- **Hygiene:** `96 / 96` timed cells valid (`36` DF2 + `60` Plain), 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) on every run (median busy SM clock `2184 MHz`, max `2197 MHz`), `0` `memguard.sh` triggers across `32` guarded sessions (2.5 GiB soft / 4 s / 1.0 GiB hard), min MemAvailable `>= 64.8 GiB`, `pswpout <= 1` page per run.
 
 ## 1. Metadata
 
@@ -42,7 +44,7 @@
 
 ## 3. Cold `A1 -> B1 -> B2 -> A2` ABBA, `--profile qualify` (`abba/`, `abba_summary.json`)
 
-- **Protocol:** each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (which also records stock clocks and telemetry), with no competing CPU builds (checked before every run). Prompts come from the pre-calibrated 8K cache (`cal-cache.json`). `speed_receipt.py --profile qualify`: `8192` ctx, `code,prose,structured`, `3` reps, `400` tokens, `T=0`, `--nonce-seed rc2-qualify-8k-v1`.
+- **Protocol:** each run starts a fresh `serve.server` under `guard.py -> memguard.sh` (which also records clocks and telemetry; 2,200 MHz GPU clock limit via `nvidia-smi -lgc`), with no competing CPU builds (checked before every run). Prompts come from the pre-calibrated 8K cache (`cal-cache.json`). `speed_receipt.py --profile qualify`: `8192` ctx, `code,prose,structured`, `3` reps, `400` tokens, `T=0`, `--nonce-seed rc2-qualify-8k-v1`.
 - A = mean(A1, A2) and B = mean(B1, B2); each run's value is the mean across the 3 workloads. "Sep" means min(B) > max(A).
 
 | Mode | c | Per-stream `A1 / B1 / B2 / A2` (tok/s) | A -> B | Δ stream | Sep | E2E agg A -> B | Δ E2E | ms/win A -> B (win-rate Δ) |
@@ -80,7 +82,7 @@ When acceptance matches, RC2 is faster in **5 of 5** workload cells (`+1.3%..+1.
 | `plain_b2` | `6278d542` | 15/15 | 549/549 | 50,530.5 | 66,678.8 | 0 |
 | `plain_a2` | `4e74c440` | 15/15 | 549/549 | 50,586.6 | 66,436.1 | 0 |
 
-- Stock clocks: `sysstate/clock_summary.json`. Every run has a median busy SM clock of `2184 MHz`.
+- Clocks (2,200 MHz GPU clock limit, `nvidia-smi -lgc`): `sysstate/clock_summary.json`. Every run has a median busy SM clock of `2184 MHz`.
 - Note: the `pdl_counts` field in `leg_summary.json` is unreliable on DGX Spark #1. The engine log copied into each run is a shared cumulative log, so the PDL counts cannot be attributed to a single run and this receipt makes no PDL claim (internal run on DGX Spark #4 measured PDL2 `129 -> 168`).
 
 ### Run integrity note

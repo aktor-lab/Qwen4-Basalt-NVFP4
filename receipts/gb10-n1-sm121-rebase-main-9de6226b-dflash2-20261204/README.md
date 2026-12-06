@@ -1,5 +1,7 @@
 # DGX Spark #1 (NVIDIA GB10, `sm_121`) — P0 DFlash 2 Next-Layer Inputs & Batched Context Projection (`65090c15`)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 **Equal Collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)
 
 - **Repo / Branch:** `private lab engine` (`rebase/qwen4-main-9de6226b-dflash2`)
@@ -40,7 +42,7 @@
 ## Tier-2/3 Cold ABBA Brackets (`abba_summary.json`)
 
 - **Protocol:** 4 cold interleaved `A1 -> B1 -> B2 -> A2` brackets (16 cold server arms total), 8192-token calibrated prompts (`--calibrate-prompts`), `conv`/`structured`/`prose`, `c=1, 4, 8`, 3 reps × 256 tokens, `--kv int8 --prompt-cache 0 --answer-room 0 --ple-io mapped --exp a3b_down_stream_min=65 --exp q80p_2048=1 --exp df2_busy_slots=8`.
-- **Validity & Telemetry:** All 16/16 arms `rc=0`, `all_valid=true`, `guard_kill=false`, median GPU power `37.94–38.67 W` (GB10 stock `[N/A]` limit), `min_avail_gib` `49.54–68.97 GiB`.
+- **Validity & Telemetry:** All 16/16 arms `rc=0`, `all_valid=true`, `guard_kill=false`, median GPU power `37.94–38.67 W` (GB10 power limit `[N/A]`; 2,200 MHz GPU clock limit via `nvidia-smi -lgc`), `min_avail_gib` `49.54–68.97 GiB`.
 
 ### Bracket 1 — `dflash2` vs `40b560297b`
 

@@ -1,5 +1,7 @@
 # DGX Spark #1 GB10 Wave-3 warmed gates and greedy identity
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 Both candidates passed the 30-second fast gate with zero timed elastic-KV resizes. Neither qualified for a cold ABBA sweep or promotion. The 256-slot MTP control diverged on the first conversation ID in two launches of the identical REF binary.
 
 Equal collaborators are Lasse (Maxrio9) and Niklas Lenz (Nipale-ai).
@@ -23,7 +25,7 @@ Entries with differing IDs give the zero-based offset and the REF → candidate 
 
 The existing Opt1 A3B kernel ctest passed in 0.70 s on this GB10. Cold A1/B1/B2/A2 medians for c1 and c8 at spec 0 and spec 8 remain unavailable for both candidates. The warmed throughput samples do not establish a replicated win.
 
-Minimum sampled MemAvailable was 48.421806 GiB over all thirteen guarded jobs. The watchdog used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor. Stock clocks were unchanged. Telemetry sampled 208–2197 MHz SM and 40.91 W peak. The driver reports N/A for the power cap and memory clock.
+Minimum sampled MemAvailable was 48.421806 GiB over all thirteen guarded jobs. The watchdog used a 2.5 GiB soft floor for four seconds and a 1.0 GiB hard floor. The 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) was unchanged. Telemetry sampled 208–2197 MHz SM and 40.91 W peak. The driver reports N/A for the power cap and memory clock.
 
 [Structured receipt](receipt.json) · [Pinned screen config](../../configs/gb10-n1-wave3-warmed.toml) · The raw logs are not published; they record machine-specific paths.
 

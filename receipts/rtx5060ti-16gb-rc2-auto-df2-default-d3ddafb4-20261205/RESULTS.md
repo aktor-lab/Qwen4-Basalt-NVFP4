@@ -22,7 +22,7 @@ Equal collaborators: **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@ni
 | A (parent) | Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d` | `58785f8d5df4eae359174850493f436988c6ebc7511913b6ba03f0dd1fe83b93` (the earlier run's parent) | CUDA 13.4.92 (`nvcc-gcc15`) + g++-15 15.3.0, `sm_120a`, Release, `qwen4exp` |
 | B (candidate) | `private lab engine` `d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c` | `4e5d07d279ef23c2a8c079514bc0b25360e5ee708647a26203a26d5eb59d0223` (RTX PRO 4500 box build, internal runs) | same, `toolchain_check: match` |
 
-- The card's artifact `9bb44325…` (RTX 5090 box) no longer exists and Site-B cannot reach it (see internal runs). B is therefore the RTX PRO 4500 box CAS build `4e5d07d2` of the same commit.
+- The card's artifact `9bb44325…` (RTX 5090 box) no longer exists and one site cannot reach it (see internal runs). B is therefore the RTX PRO 4500 box CAS build `4e5d07d2` of the same commit.
 - Its CAS manifest had no `toolchain` block. The block in `tier1_parity/cas-manifest-cand-4e5d07d2.json` was filled in read-only from the build dir that produced it (`run/build-sm120/CMakeCache.txt` and `CMake{CUDA,CXX}Compiler.cmake`): nvcc 13.4.92, host g++-15 15.3.0, `120a-real`. Both arms use the same `ccache_contract` CUDAFLAGS.
 - Zero compiles and zero source edits on RTX 5060 Ti box or CPU host. Both binaries were copied in, and both run on the internal run glibc 2.44 overlay.
 - Pack: bundled-DF2 `jesdga/Qwen4-35B-A3B-Basalt@85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f`, sha256 `40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9`, 46,176,601,478 B. It was downloaded to RTX 5060 Ti box `/home` (ZFS) and verified there.

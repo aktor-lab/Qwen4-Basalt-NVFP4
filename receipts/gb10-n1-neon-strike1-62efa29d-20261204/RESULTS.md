@@ -1,5 +1,7 @@
 # Internal run — Strike #1 (62efa29d) cross-arch on GB10 DGX Spark #1 (sm_121a)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Verdict: PASS / KEEP-compatible on sm_121 (exact, no regression) — not a ≥+5% breakthrough on GB10.**
 
 Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
@@ -8,7 +10,7 @@ Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @n
 |---|---|
 | Candidate (B) | `private lab engine` `neon/sm120-c1-decode-fusion` @ `62efa29daa75f19cee7ca64c5e4896ee6bc0cf24`, sm_121a CAS `af003978a01a1fc3…` |
 | Baseline (A) | RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, sm_121a CAS `481a9b54e5c0b06d…` |
-| Hardware | NVIDIA GB10 DGX Spark (DGX Spark #1), 48 SM, 121 GiB unified, stock clocks |
+| Hardware | NVIDIA GB10 DGX Spark (DGX Spark #1), 48 SM, 121 GiB unified, 2,200 MHz GPU clock limit (`nvidia-smi -lgc`) |
 | Model | Qwen4-35B-A3B NVFP4 (.basalt), full residency `--expert-cache 10240` (40×256) |
 | Flags (both) | `--kv int8 --ple-io mapped --prompt-cache 0 --answer-room 0 --suffix-draft 0 --exp a3b_down_stream_min=65,q80p_2048=1,df2_busy_slots=8`; DF2 arms `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`; Plain arms `--spec 0` |
 | Workload | 8192-token calibrated prompts (8198–8219 actual), code/prose/structured, 400 max tokens, temp 0, 3 reps; prefill skipped per owner directive |

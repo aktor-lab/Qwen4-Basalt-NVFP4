@@ -1,5 +1,7 @@
 # Internal run — DGX Spark GB10, public README setup, Basalt `cea5baa9` (2026-12-05)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 **Authors:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
 
 One Basalt run on a DGX Spark with exactly the public README GB10 row (`qwen4-nvfp4-gb10` @ `cea5baa9`, `--tier spark`, legacy pack `4c3f4dbf3b`, external RadixArk DFlash2, pinned expert profile), measured with public aktor-verify 0.1.5, 1 request, 8K, using the README Step 6 command with `--weights`. Nothing was tuned.
@@ -41,7 +43,7 @@ Also: `basalt serve` needs the basalt source tree around the binary (it runs `py
 |---|---|
 | Host | DGX Spark GB10, 121 GiB unified, Ubuntu 24.04.5, kernel 7.0.0-1019-nvidia, driver 595.99.02, CUDA 13.0.88 |
 | GPU state | nothing else on the GPU (`nvidia-smi --query-compute-apps` empty before start and after stop) |
-| Clocks | stock: no application/locked clocks (`Applications Clocks Setting: Not Active`); power limit `N/A` (not exposed on GB10); max graphics clock 3,003 MHz; observed 2,177–2,190 MHz during the run (P0) |
+| Clocks | 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), set by a systemd unit (the earlier wording "stock: no application/locked clocks" predates the lock check and is wrong; `Applications Clocks Setting: Not Active`); power limit `N/A` (not exposed on GB10); max graphics clock 3,003 MHz; observed 2,177–2,190 MHz during the run (P0) |
 | Engine | `Maxrio9/basalt` `qwen4-nvfp4-gb10` @ `cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72` (`git rev-parse HEAD` checked), `bin/basalt` = sm_121a CAS build of that commit, `basalt v0.6.2` |
 | Engine binary sha256 | `c891d264a27ab19a57ef451edd23341827ecb7f21333f5dcb55ad239adcb77c4` (182,624,192 B; nvcc 13.0.88, `-gencode arch=compute_121a,code=sm_121a`) |
 | Python deps | fresh venv, `pip install -r requirements.txt huggingface_hub` (Python 3.12.3) |

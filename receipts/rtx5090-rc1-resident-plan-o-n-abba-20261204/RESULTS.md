@@ -1,5 +1,7 @@
 # RTX 5090 RC1 O(n) resident planner: cold decode A/B/A (internal run)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators are Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Tier 2 REJECT (neutral).** The candidate `849ba39e` resident planner was within the baseline's run-to-run noise in every decode and concurrency cell. No cell reached +3%, and the result is not a +5% breakthrough. The candidate was not added to the RTX PRO 6000 box promotion queue.

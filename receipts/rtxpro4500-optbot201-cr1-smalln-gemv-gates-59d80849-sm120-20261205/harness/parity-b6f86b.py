@@ -6,7 +6,7 @@ Reuses the internal run session drivers.  Equal collaborators: Lasse (Maxrio9) &
 from __future__ import annotations
 import argparse, json, sys
 from pathlib import Path
-sys.path.insert(0, "./qwen4-basalt/qwen4-basalt/run")
+sys.path.insert(0, "<work>")
 import parity as P  # noqa: E402
 
 BASE_EXP = P.EXP_STR

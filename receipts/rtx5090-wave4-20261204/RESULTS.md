@@ -1,5 +1,7 @@
 # RTX 5090 Wave-4
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Lasse (Maxrio9, @lasse_ai) and Niklas Lenz (Nipale-ai, @niklaslenz_ai)
 
 ## Greedy token identity

@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`RTX 5090 box`, `sm_120`): Internal run QSA int8 two-block prompt attention + split-slot fix (`1a4c7f07`) vs `6fea4593`
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 > [!IMPORTANT]
@@ -19,7 +21,7 @@ Internal run (`RTX 5090 box`).
 | Baseline (`B`) | `6fea45931921c69e71ea48935dcafc3044f28420` (internal run KEEP, cached on `RTX 5090 box`) | `13f8953d4567cf2d4e748eb0620976f518775012a0b51b1bc6229e92e18d9e05` |
 
 - **Binaries**: no rebuild. The candidate came from CAS `rtxpro6000:/scratch/cas/0c1c45f4…/basalt` over `RTX PRO 6000 box -> RTX PRO 4500 box -> RTX 5090 box`. Tier-0 from `tier0.json` shows QSA dynamic shared memory going from 76,304 B to 42,512 B, registers from 255 to 251, and no new spills or stack.
-- **Hardware**: `RTX 5090 box` (`forge`), NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm, read from `board.csv`.
+- **Hardware**: `RTX 5090 box`, NVIDIA GeForce RTX 5090 32 GB (`sm_120`). The power limit was **450.0 W** on every arm, read from `board.csv`.
 - **Model, drafter and profile**: `<models>/Qwen4-35B-A3B-NVFP4.basalt`, NVFP4 DFlash2 drafter `<models>/RadixArk--Qwen4-35B-A3B-Dflash2`, expert profile `<work>/qwen4-work/qwen4exp-40x256.prof`.
 - **Fixed flags on all arms**: `--kv int8 --prompt-cache 0 --answer-room 0 --ple-io direct --expert-cache 10240 --resident-experts --adapt-swaps 0 --peer-adapt-swaps 0 --pool-workers 4 --prefill-cpu-share 0 --ram-reserve-mib 4096 --vram-reserve-mib 1024 --checkpoint-pool-mib 0 --exp a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`.
 - **Expert placement**: all 10,240 slots are resident and pre-filled from the profile, with 0 swaps on every arm.

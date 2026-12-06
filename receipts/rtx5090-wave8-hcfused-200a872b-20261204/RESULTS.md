@@ -1,5 +1,7 @@
 # Internal run | RTX 5090 A3B HC fusion
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Lasse (`Maxrio9` / `@lasse_ai`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`) are equal collaborators.
 
 **REJECT at Tier 0.** The full-engine `sm_120a` compiler log violated the required zero-stack and zero-spill gate. The isolated changed HC CUDA translation unit passed the same resource thresholds. No parity or throughput result was measured on the RTX 5090.

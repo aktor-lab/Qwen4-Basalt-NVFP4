@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120a`): Zero-Compile `--ple-io ram` (no sudo) + `df2_c4_cap=8,df2_busy_slots=8` on RC1 `4e74c440` — internal run
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 Upstream lever credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`), `recipe/launch_blackwell_5090_qwen4_nvfp4.sh` — run here **without** the upstream `sudo -n prlimit --memlock=unlimited` line.
 

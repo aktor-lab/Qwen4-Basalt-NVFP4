@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120`, 170 SMs, 96 MB L2): Internal run — DF2 Batch-Window Cap = `kVerifyDmMaxRows` (`736b4dec`) Cross-Arch from GB10, vs Unified RC2 `6278d542`
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 ## Summary
@@ -26,7 +28,7 @@ Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nip
 - **Candidate:** `private lab engine` `736b4dec48bc79e4ab8f7af3b73dd498aadd1dc1` (`neon/sm121-df2-window-cap-default-on-6278d542`). sm_120a CAS `5f16aa02d7f8a9334c37998a970e7ad9fee2fe9b3af6fe3e504efb6d44e6b2c2`. **Parent:** Unified RC2 `6278d54247f615a6103b7b917b87d6d173cfa13d`, toolchain-matched rebuild, CAS `fbc8f92d0cf46e0af668d907bd7b0c99eba7a0d5e081ae82ac818ecc109032a7`.
 - **Build:** RTX PRO 4500 box CCD1 (`--cpuset-cpus=6-11,18-23`) inside `nvidia/cuda:13.0.2-devel-ubuntu24.04` (CUDA 13.0.88, GCC 13.3, glibc 2.39) via `tools/basalt_build.sh --force` (`build/docker_build-3f9a40.sh`). Zero builds on CPU host or RTX 5090 box, zero source/kernel edits. The existing host-toolchain RC2 CAS `32a97ea7` (Arch, GCC 15 / CUDA 13.4.92) needs `GLIBC_2.43` and does not load on RTX 5090 box (Debian 13, glibc 2.41), so both arms were rebuilt with the internal run container toolchain. `gpu_run.py` toolchain check: `match`.
 - **Tier 0:** whole-binary `check-ptxas` fails for both arms on the same 762 pre-existing violations (sampler, ggml `mul_mat_q`, vision, dequant). Parent vs candidate: 8,201 / 8,201 kernels identical in registers, smem, stack and spills after normalizing anonymous-namespace hashes. 0 new violations. The diff is host-only (`qfn_round_rows.hpp`, `qfn_session.cpp`, `qfn_serve.cpp`, `qfn_engine.hpp`). CPU test `qwen4_df2_round_rows_test` passes (`build/tier0_summary.json`, `build/dctest-cand.log`).
-- **Host:** RTX 5090 box (`forge`), RTX 5090 32 GB, driver 610.43.02. Power limit read **450 W** (default 600 W), not modified (`host_env.txt`). Active-leg medians 446–451 W, SM 2,692–2,737 MHz, max 66 °C, the same on A and B legs.
+- **Host:** RTX 5090 box, RTX 5090 32 GB, driver 610.43.02. Power limit read **450 W** (default 600 W), not modified (`host_env.txt`). Active-leg medians 446–451 W, SM 2,692–2,737 MHz, max 66 °C, the same on A and B legs.
 - **Serving:** `serve.server` over the raw binary: `--max-context 8704 --max-running 32 --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --expert-profile qwen4exp-40x256.prof --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 --prefill-cpu-share 0`. Base exp (both sides): `a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1`. B adds `df2_c4_cap=16`. DF2 = `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`. Per-leg commands are in `abba/<panel>/<leg>/command.txt` and `bench-command.txt`.
 - **Bench:** `harness/speed_receipt.py --profile iterate`, 8K (`--calibrate-prompts`, cached calibration, ≤1% drift), 200 greedy tokens, code + structured × 2 reps, fresh server per leg. Decode and concurrency only.
 - **Residency:** 10,240 / 10,240 expert slots on every leg, 0 CPU experts, 0 BWAIT. Peak VRAM for DF2 c≤8: A 23,690 MiB, B 23,573 MiB (-117 MiB). Plain is identical.

@@ -1,5 +1,7 @@
 # RTX 5090 32 GB (`sm_120`, 96 MB L2): Internal run — Per-Flag Cold ABBA of CallitaCrushes MIT Decode+Concurrency Flags (`f8139c09` vs RC1 `4e74c440`)
 
+> **Power note (added after the clock audit):** This RTX 5090 run used stock clocks with a power limit 450 W (default 600 W).
+
 Equal collaborators: **Lasse (`Maxrio9` / `@lasse_ai`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
 Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/CallitaCrushes/blackwell-builder-lab) (MIT License, commit `132aba88`).
@@ -24,7 +26,7 @@ Upstream credit: [`CallitaCrushes/blackwell-builder-lab`](https://github.com/Cal
 ## Setup
 
 - **Candidate:** `private lab engine` `neon/callita-5090-flags-on-4e74c440` @ `f8139c0964d6ce33706b8f04aff020a3db16ae9d`, CAS `abb5f468783a45e25acec0225c209794f67b99c998827eadadda7babca903f1f`. **Baseline:** RC1 `4e74c440c1feafe52050b5a7c81c3d1e988e2bcc`, CAS `72cc333106b321b033640ef2b374ae24c30524cd51b8c43453c5b80ab8870c4a`. Both re-verified with `sha256sum -c binaries.sha256` on host before the resume. Zero builds, zero kernel edits.
-- **Host:** RTX 5090 box (`forge`), RTX 5090 32 GB, driver 610.43.02 / CUDA UMD 13.3. Power limit read as **450 W** (default 600 W) in `host_env.txt` at the start of the run; it was not changed by this job. Active-leg medians ~425-450 W, SM 2,685-2,872 MHz, max 68 °C. Identical for A and B legs in each bracket.
+- **Host:** RTX 5090 box, RTX 5090 32 GB, driver 610.43.02 / CUDA UMD 13.3. Power limit read as **450 W** (default 600 W) in `host_env.txt` at the start of the run; it was not changed by this job. Active-leg medians ~425-450 W, SM 2,685-2,872 MHz, max 68 °C. Identical for A and B legs in each bracket.
 - **Serving:** `serve.server` front-end over the raw binary, `--max-context 8704 --max-running 32 --kv int8 --ple-io direct --prompt-cache 0 --answer-room 0 --expert-cache 10240 --resident-experts --expert-profile qwen4exp-40x256.prof --adapt-swaps 0 --peer-adapt-swaps 0 --suffix-draft 0 --pool-workers 4 --prefill-cpu-share 0`. Control exp (both sides): `a3b_down_stream_min=65,df2_max_t=40,df2_solo_policy=0,q80p_2048=1,df2_c4_cap=8,df2_busy_slots=8`; B adds the arm delta. DF2 = `--spec 8 --dflash2 RadixArk--Qwen4-35B-A3B-Dflash2`, Plain = `--spec 0`. Exact commands per leg in `abba/<panel>/<leg>/command.txt` and `bench-command.txt`.
 - **Bench:** `harness/speed_receipt.py --profile iterate`, 8K context (8,236-8,249 prompt tokens, calibrated, ≤1% drift), 200 greedy tokens, code + structured workloads × 2 reps, fresh server per leg, order A1→B1→B2→A2. Decode and concurrency only; prefill not reported.
 - **Residency:** 10,240/10,240 expert slots on every leg, 0 CPU experts, 0 BWAIT. Peak VRAM identical A vs B within 10 MiB (22.3 GB c=1 DF2, 27.7 GB DF2 c=32, 25.9 GB Plain c=32).

@@ -1,5 +1,7 @@
 # Internal run: #1263 rebase + Wave-8 kBT=16/64, A3B hc_fused router, zero_slot drain on GB10 (DGX Spark #2, sm_121)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: PASS (KEEP).** Candidate `private lab engine` `rebase/qwen4-1263-wave8-kbt16-hc-a3b` `6bd4e4148035` against its parent `40b560297b5a` (`rebase/qwen4-1263-dflash2-champions`), 2026-12-04.
@@ -15,7 +17,7 @@ Collaborators (equal): Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklas
 
 ## Setup
 
-- Host DGX Spark #2 (`spark-edf7`), NVIDIA GB10 121 GiB unified memory, driver 595.99.02, kernel 7.0.0-1019-nvidia, CUDA 13.0.88.
+- Host DGX Spark #2, NVIDIA GB10 121 GiB unified memory, driver 595.99.02, kernel 7.0.0-1019-nvidia, CUDA 13.0.88.
 - Both commits built on DGX Spark #2 with the same configuration: `-DBASALT_CUDA_CC=121 -DBASALT_MODELS=qwen4exp -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_FLAGS=-Xptxas=-v`, `-j12`, ccache launcher (`build.sh`). FP4 targets compile for `121a-real` through the tree's own `BASALT_CUDA_ARCH_A`. Binary and input hashes are in `SHA256SUMS.txt`.
 - Model `Qwen4-35B-A3B-NVFP4.basalt` (sha256 `3e69f13e...`, copied from DGX Spark #1 and hash-verified), drafter `RadixArk--Qwen4-35B-A3B-Dflash2` (byte-identical to DGX Spark #1's copy).
 - Every GPU process ran under `memguard.sh` (2.5 GiB soft / 4 s hold / 1.0 GiB hard). No breach was logged; MemAvailable was 116 GiB before each load.

@@ -1,5 +1,7 @@
 # Internal run, Spark 2 Carbon #2 WHILE and DDTree
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 Lasse (Maxrio9) and Niklas Lenz (Nipale-ai / @niklaslenz_ai) are equal collaborators.
 
 **REJECT at Tier 0.** The candidate compiled on Spark 2 (GB10) with CUDA 13.0.88, `sm_121a`, `BASALT_MODELS=qwen4exp`, and the repository build wrapper. The wrapper required an initial CMake cache that set the model list. ccache was unavailable. The wrapper searched the build directory for the linked executable. CMake placed it under the source tree, and the static checker was run directly on the captured compiler log.

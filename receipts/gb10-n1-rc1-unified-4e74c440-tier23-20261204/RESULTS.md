@@ -1,5 +1,7 @@
 # GB10 (DGX Spark #1, sm_121a): Qwen4 RC1 Unified `4e74c440` Tier-2/3 decode + concurrency ABBA (internal run)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
 
 **Verdict: PASS, parity-clean and perf-neutral.** Under the redefined GB10 batched oracle (`c=4 spec-0`), RC `4e74c440` is bit-identical to base `1a4c7f07` at c=4 in spec-0, DFlash2 and MTP. Decode and concurrency throughput sits within ±2.2% of base at c=1/4/8 for both drafters. At c=4 and c=8 every delta is inside the same-binary bracket spread. At c=1 the small deltas are consistent in direction but opposite per drafter (DFlash2 −1.2%, MTP +1.6% E2E), well below the ±5% materiality bar. This is not a breakthrough (no cell reaches ≥ +5%) and not a new GB10 champion. The RC's value on GB10 is the serve-mode batched parity path itself, which the base binary lacks.

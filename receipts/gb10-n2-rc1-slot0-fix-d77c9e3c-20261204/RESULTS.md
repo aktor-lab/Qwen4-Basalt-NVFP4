@@ -1,5 +1,7 @@
 # GB10 (DGX Spark, `sm_121a`): RC1 Slot-0 Deferred-Commit Drain Fix (`d77c9e3c4a` vs `4e74c440`)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong. The `"clocks": "stock"` / `stock_clocks` / `clock_policy` fields in this folder's JSON also predate the lock check and are wrong; the raw files are left unedited.
+
 **Equal collaborators:** Lasse (`Maxrio9`) and Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`).
 
 **Verdict: KEEP (P0 correctness fix verified live on GB10 `sm_121a`; perf-neutral / zero serving regression).**

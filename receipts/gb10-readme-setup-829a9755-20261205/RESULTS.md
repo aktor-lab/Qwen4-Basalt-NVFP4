@@ -1,5 +1,7 @@
 # Internal run — DGX Spark GB10, public README setup, RC3 GB10 stack `829a9755` (2026-12-05)
 
+> **Clock note (added after the clock audit):** This DGX Spark run used a 2,200 MHz GPU clock limit (`nvidia-smi -lgc`, set by a systemd unit). Any "stock clocks" wording in this folder predates the lock check and is wrong.
+
 **Authors:** Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`), equal co-authors.
 
 A repeat of the internal run README-setup run (`receipts/gb10-readme-setup-cea5baa9-20261205/`) with one intended change: the engine is the RC3 GB10 stack `829a9755` (KEEP) instead of public `cea5baa9`. Same box (DGX Spark #2), same legacy pack file, same external RadixArk DFlash2 drafter files, same pinned expert profile, identical `basalt serve` argv, stock clocks, nothing else on the GPU. Measured with public aktor-verify **0.1.6** (internal run used 0.1.5), 1 request, 8K, README Step 6 command with `--weights`. Nothing was tuned.
@@ -39,9 +41,9 @@ Against the old reference/floors that internal run was scored on (111.8 tok/s; 8
 
 | Item | Value |
 |---|---|
-| Host | DGX Spark GB10 (`DGX Spark #2`, Site A), 121 GiB unified, Ubuntu 24.04.5, kernel 7.0.0-1019-nvidia, driver 595.99.02, CUDA 13.0.88 |
+| Host | DGX Spark GB10 (`DGX Spark #2`), 121 GiB unified, Ubuntu 24.04.5, kernel 7.0.0-1019-nvidia, driver 595.99.02, CUDA 13.0.88 |
 | GPU state | nothing else on the GPU (`nvidia-smi --query-compute-apps` empty before start and after stop: `gpu_apps_pre.txt`, `gpu_apps_post.txt`) |
-| Clocks | stock: no application/locked clocks (`Applications Clocks Setting: Not Active`); power limit `N/A` (not exposed on GB10); max graphics clock 3,003 MHz; observed **2,184–2,190 MHz** (P0) across all 111 one-second samples covering the whole aktor run (`gpu_samples.csv`) |
+| Clocks | 2,200 MHz GPU clock limit (`nvidia-smi -lgc`), set by a systemd unit (the earlier wording "stock: no application/locked clocks" predates the lock check and is wrong; `Applications Clocks Setting: Not Active`); power limit `N/A` (not exposed on GB10); max graphics clock 3,003 MHz; observed **2,184–2,190 MHz** (P0) across all 111 one-second samples covering the whole aktor run (`gpu_samples.csv`) |
 | Engine | `private lab engine` `release/qwen4-rc3-gb10-stack-on-cea5baa9` @ `829a9755c1dc63b5d10a69054839212c72e9118a` (= `cea5baa9` + `cherry-pick -x 23f161be` + `cherry-pick -x 736b4dec`; `git rev-parse HEAD` checked, clean tree), `basalt v0.6.2` |
 | Engine binary sha256 | **`4635b5a5e0dbac0d381c322b749b928b958874d9cfcc1952b6c2ecab8cbab43a`** (183,700,624 B; sm_121a, nvcc 13.0.88, GNU 13.3.0, `BASALT_MODELS=qwen4exp`, Release; built on DGX Spark #2 with `tools/basalt_build.sh`) |
 | Python deps | the #338 README Step 3 venv (Python 3.12.3); `requirements.txt` and `serve/` are unchanged between `cea5baa9` and `829a9755` |
