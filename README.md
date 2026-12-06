@@ -31,7 +31,7 @@ RTX PRO 4000, 4500 and 5000 stay on `d3ddafb4`: their output on the new engine `
 ## Quick start (clone, install, run)
 
 ```bash
-git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt-NVFP4
+git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt-NVFP4
 ./scripts/install.sh --download-weights     # builds the pinned engine, creates basalt/.venv, downloads the ~46 GB pack
 ./tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt   # serves on 127.0.0.1:8080
 ```
@@ -43,7 +43,7 @@ git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt-N
 Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch (RC3 `96d5198d` on RTX 5090, Unified RC2 `d3ddafb4` on PRO 4000–5000 and PRO 6000, `ea100a1e` (`6278d542` + two serve fixes) on 16 GB cards, `8554b537` on DGX Spark GB10), reuses local weights (an existing pack is **never** re-downloaded) or downloads the ready-to-run official bundled-DFlash2 `.basalt` pack `85d2c8607e` (no conversion, no separate drafter download), launches the server, and runs a live smoke test:
 
 ```text
-Set up and run Qwen4-35B-A3B NVFP4 on Basalt locally using https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.
+Set up and run Qwen4-35B-A3B NVFP4 on Basalt locally using https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.
 Follow every step in order and stop immediately with the exact error if any preflight or check fails — do NOT guess or improvise workarounds.
 
 Safety guardrails (strict):
@@ -105,7 +105,7 @@ Step 4 — Discover existing local weights FIRST, then download ONLY what is mis
 - Verify the resolved `.basalt` pack exists and is ~42-43 GiB. (`scripts/install.sh --download-weights` in the recipes repo applies all of these rules automatically.)
 
 Step 5 — Clone recipes, dry-run, launch & smoke test:
-- git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
+- git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git
 - Run dry-run first and inspect the resolved command:
   ./Qwen4-Basalt-NVFP4/tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt [--dflash2 "$PWD/models/RadixArk--Qwen4-35B-A3B-Dflash2"  # only if need_external_dflash2=yes; use an absolute path (start.sh also makes it absolute) because basalt serve changes into its install root] --host 127.0.0.1 --port 8080 --dry-run
   (start.sh detects the pack by size: bundled 85d2c8607e -> no --dflash2 on sm_120; legacy 4c3f4dbf3b -> auto-discovers ./models/RadixArk--Qwen4-35B-A3B-Dflash2 and prints a zero-redownload notice.)
@@ -204,7 +204,7 @@ python3 tools/convert/convert.py \
 ### 4. Launch & Smoke Test
 
 ```bash
-git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git
+git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git
 
 # Preview the exact command first (--dry-run), then remove --dry-run to serve on 127.0.0.1:8080:
 ./Qwen4-Basalt-NVFP4/tools/start.sh \

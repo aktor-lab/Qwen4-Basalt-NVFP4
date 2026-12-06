@@ -445,6 +445,11 @@ ensure_venv() {
   printf '%s\n' "$want" > "$stamp"
 }
 
+# Interpreter for engine tools that need requirements.txt (convert.py): the venv's python when it exists.
+basalt_python() {
+  if [[ -x "$VENV_DIR/bin/python" ]]; then echo "$VENV_DIR/bin/python"; else echo python3; fi
+}
+
 require_hf_cli() {
   HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
   if [[ -z "$HF_CLI" ]]; then
@@ -596,7 +601,7 @@ download_and_convert_safetensors() {
   [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
   check_free_space "$WEIGHTS_DIR" "$(( ${PREBUILT_SIZE:-0} * 2 ))" 0 "safetensors checkpoint + converted pack (approx.)"
   run_cmd "${HF_CLI:-hf}" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
-  run_cmd python3 "$TARGET_DIR/tools/convert/convert.py" \
+  run_cmd "$(basalt_python)" "$TARGET_DIR/tools/convert/convert.py" \
     --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
     --out "$RESOLVED_PACK" \
     --workers "$JOBS" --force
@@ -811,7 +816,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   elif [[ -n "$DISCOVERED_NVFP4" ]]; then
     echo "[install] Reusing existing local NVFP4 checkpoint (skipping download): $DISCOVERED_NVFP4"
     RESOLVED_PACK="$WEIGHTS_DIR/$PACK_NAME"
-    run_cmd python3 "$TARGET_DIR/tools/convert/convert.py" \
+    run_cmd "$(basalt_python)" "$TARGET_DIR/tools/convert/convert.py" \
       --checkpoint "$DISCOVERED_NVFP4" \
       --out "$RESOLVED_PACK" \
       --workers "$JOBS" --force
@@ -833,7 +838,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
     echo "  echo \"$FRESH_SHA256  $WEIGHTS_DIR/$FRESH_FILENAME\" | sha256sum -c -"
     echo "[install] Fallback (download safetensors & convert):"
     echo "  hf download $HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
-    echo "  python3 $TARGET_DIR/tools/convert/convert.py --checkpoint $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 --out $WEIGHTS_DIR/$PACK_NAME --workers $JOBS --force"
+    echo "  $(basalt_python) $TARGET_DIR/tools/convert/convert.py --checkpoint $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4 --out $WEIGHTS_DIR/$PACK_NAME --workers $JOBS --force"
     RESOLVED_PACK_KIND="$FRESH_KIND"
   fi
 
