@@ -28,6 +28,16 @@ RTX PRO 4000, 4500 and 5000 stay on `d3ddafb4`: their output on the new engine `
 
 ---
 
+## Quick start (clone, install, run)
+
+```bash
+git clone https://github.com/Maxrio9/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt-NVFP4
+./scripts/install.sh --download-weights     # builds the pinned engine, creates basalt/.venv, downloads the ~46 GB pack
+./tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt   # serves on 127.0.0.1:8080
+```
+
+`install.sh` ends by printing the exact `tools/start.sh` command for your GPU (`<tier>` and any `--dflash2` flag), so copy that line. It needs `git`, `cmake`, the CUDA toolkit and `python3` with `python3-venv` (`sudo apt install python3-venv`), and checks for free disk space (pack size plus 5 GiB) before it downloads. Re-running it is safe.
+
 ## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
 
 Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch (RC3 `96d5198d` on RTX 5090, Unified RC2 `d3ddafb4` on PRO 4000–5000 and PRO 6000, `ea100a1e` (`6278d542` + two serve fixes) on 16 GB cards, `8554b537` on DGX Spark GB10), reuses local weights (an existing pack is **never** re-downloaded) or downloads the ready-to-run official bundled-DFlash2 `.basalt` pack `85d2c8607e` (no conversion, no separate drafter download), launches the server, and runs a live smoke test:
@@ -141,6 +151,8 @@ cmake -S . -B build -G Ninja \
   -DBASALT_MODELS=qwen4exp
 cmake --build build --target basalt -j "$(nproc --ignore=2)"
 # Output binary: bin/basalt
+# The server needs the Python packages in requirements.txt (scripts/install.sh does this for you):
+#   python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt   # run inside the basalt checkout
 ```
 
 ### 2. Download the Prebuilt `.basalt` Pack (Recommended Fast-Path)

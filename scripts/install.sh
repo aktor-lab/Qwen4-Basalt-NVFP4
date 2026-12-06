@@ -395,12 +395,95 @@ if command -v g++ >/dev/null 2>&1; then
   fi
 fi
 
+# Python environment for the engine. basalt/tools/tokenizer.py (spawned by `basalt serve`) needs the
+# packages in basalt/requirements.txt, and the engine prefers <install root>/.venv/bin/python when it
+# exists, so a venv there is all the server needs. huggingface_hub goes in the same venv so a fresh
+# machine without `hf` can still download. Safe to re-run: an existing venv is reused and the pip step
+# is skipped when requirements.txt and the package list below have not changed.
+VENV_DIR="$TARGET_DIR/.venv"
+VENV_EXTRA_PKGS=(huggingface_hub)
+
+ensure_venv() {
+  local req="$TARGET_DIR/requirements.txt" py="$VENV_DIR/bin/python" stamp="$VENV_DIR/.install-stamp" want
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] python3 -m venv $VENV_DIR  # reused if it already exists"
+    echo "[dry-run] $VENV_DIR/bin/python -m pip install -r $req ${VENV_EXTRA_PKGS[*]}"
+    return 0
+  fi
+  if [[ ! -x "$py" ]]; then
+    if ! command -v python3 >/dev/null 2>&1; then
+      echo "Error: python3 is missing: sudo apt install python3 python3-venv" >&2
+      exit 1
+    fi
+    echo "[install] Creating Python venv $VENV_DIR ..."
+    if ! python3 -m venv "$VENV_DIR" >/dev/null 2>&1 || [[ ! -x "$py" ]]; then
+      rm -rf "$VENV_DIR"
+      echo "Error: python3-venv is missing: sudo apt install python3-venv  (then re-run this script)" >&2
+      exit 1
+    fi
+  else
+    echo "[install] Reusing Python venv $VENV_DIR"
+  fi
+  if [[ ! -f "$req" ]]; then
+    echo "[install] Warning: $req not found at this engine pin; installing only ${VENV_EXTRA_PKGS[*]}." >&2
+    want="norequirements ${VENV_EXTRA_PKGS[*]}"
+  else
+    want="$(cat "$req") ${VENV_EXTRA_PKGS[*]}"
+  fi
+  want="$(printf '%s' "$want" | cksum)"
+  if [[ -f "$stamp" && "$(cat "$stamp")" == "$want" ]] && "$py" -c 'import huggingface_hub' >/dev/null 2>&1; then
+    echo "[install] Python packages already installed in $VENV_DIR"
+    return 0
+  fi
+  echo "[install] Installing Python packages into $VENV_DIR ..."
+  local -a pip_args=(install --disable-pip-version-check)
+  [[ -f "$req" ]] && pip_args+=(-r "$req")
+  if ! "$py" -m pip "${pip_args[@]}" "${VENV_EXTRA_PKGS[@]}"; then
+    echo "Error: pip install failed in $VENV_DIR (see output above). Fix the network/proxy and re-run." >&2
+    exit 1
+  fi
+  printf '%s\n' "$want" > "$stamp"
+}
+
 require_hf_cli() {
   HF_CLI="$(command -v hf || command -v huggingface-cli || true)"
   if [[ -z "$HF_CLI" ]]; then
-    echo "Error: --download-weights requires 'hf' or 'huggingface-cli' on PATH." >&2
+    local c
+    for c in "$VENV_DIR/bin/hf" "$VENV_DIR/bin/huggingface-cli"; do
+      if [[ -x "$c" ]]; then HF_CLI="$c"; break; fi
+    done
+  fi
+  if [[ -z "$HF_CLI" ]]; then
+    echo "Error: no 'hf' on PATH or in $VENV_DIR. Run: $VENV_DIR/bin/pip install huggingface_hub." >&2
     exit 1
   fi
+}
+
+# Stop before a download if the target filesystem has less free space than need_bytes + 5 GiB.
+# hf only warns about low disk and then fills it. Args: dir need_bytes [bytes_already_on_disk] [label]
+check_free_space() {
+  local dir="$1" need="$2" have="${3:-0}" label="${4:-pack}" probe free_kib free margin=$((5 * 1024 * 1024 * 1024))
+  if [[ ! "$need" =~ ^[0-9]+$ || "$need" -eq 0 ]]; then
+    echo "[install] Warning: $label size unknown; skipping the free-disk check." >&2
+    return 0
+  fi
+  probe="$dir"
+  while [[ ! -d "$probe" && "$probe" != "/" ]]; do probe="$(dirname -- "$probe")"; done
+  free_kib="$(df -Pk "$probe" 2>/dev/null | awk 'NR==2 {print $4}')"
+  if [[ ! "$free_kib" =~ ^[0-9]+$ ]]; then
+    echo "[install] Warning: cannot read free disk space for $dir; skipping the check." >&2
+    return 0
+  fi
+  free=$((free_kib * 1024))
+  need=$((need - have))
+  (( need < 0 )) && need=0
+  if (( free < need + margin )); then
+    echo "Error: not enough free disk space for the $label download in $dir: $((free / 1048576)) MiB free, need about $(((need + margin) / 1048576)) MiB ($((need / 1048576)) MiB + 5 GiB margin)." >&2
+    echo "       Free up space or pass --weights-dir <dir on a bigger disk>." >&2
+    if [[ "$DRY_RUN" -eq 1 ]]; then echo "[dry-run] (a real run would stop here)" >&2; return 0; fi
+    exit 1
+  fi
+  echo "[install] Free disk OK in $dir: $((free / 1048576)) MiB free, need about $((need / 1048576)) MiB + 5 GiB margin."
 }
 
 verify_sha256() {
@@ -475,12 +558,14 @@ select_fresh_pack() {
     FRESH_REVISION="$PREBUILT_REVISION"
     FRESH_FILENAME="$PREBUILT_FILENAME"
     FRESH_SHA256="$PREBUILT_SHA256"
+    FRESH_SIZE="$PREBUILT_SIZE"
   else
     FRESH_KIND="legacy"
     FRESH_HF_REPO="$LEGACY_HF_REPO"
     FRESH_REVISION="$LEGACY_REVISION"
     FRESH_FILENAME="$LEGACY_FILENAME"
     FRESH_SHA256="$LEGACY_SHA256"
+    FRESH_SIZE="$LEGACY_SIZE"
   fi
 }
 
@@ -489,6 +574,7 @@ download_prebuilt_pack() {
   [[ -n "$FRESH_HF_REPO" && -n "$FRESH_SHA256" ]] || return 1
   [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
   local dest="$WEIGHTS_DIR/$FRESH_FILENAME"
+  check_free_space "$WEIGHTS_DIR" "$FRESH_SIZE" "$(file_size_bytes "$dest" 2>/dev/null || echo 0)" "prebuilt pack"
   echo "[install] Downloading prebuilt pack $FRESH_HF_REPO@$FRESH_REVISION ($FRESH_FILENAME, $FRESH_KIND, Apache-2.0, credit: Jesus Gulfo / jesdga)"
   run_cmd "${HF_CLI:-hf}" download "$FRESH_HF_REPO" "$FRESH_FILENAME" \
     ${FRESH_REVISION:+--revision "$FRESH_REVISION"} --local-dir "$WEIGHTS_DIR" || return 1
@@ -508,6 +594,7 @@ download_prebuilt_pack() {
 
 download_and_convert_safetensors() {
   [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
+  check_free_space "$WEIGHTS_DIR" "$(( ${PREBUILT_SIZE:-0} * 2 ))" 0 "safetensors checkpoint + converted pack (approx.)"
   run_cmd "${HF_CLI:-hf}" download "$HF_REPO" --local-dir "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4"
   run_cmd python3 "$TARGET_DIR/tools/convert/convert.py" \
     --checkpoint "$WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-NVFP4" \
@@ -704,6 +791,8 @@ else
   cmake --build "$TARGET_DIR/build" --target basalt basalt-probe basalt-plan -j "$JOBS"
   mkdir -p "$WEIGHTS_DIR"
 fi
+
+ensure_venv
 
 select_fresh_pack
 RESOLVED_PACK="$WEIGHTS_DIR/$FRESH_FILENAME"
