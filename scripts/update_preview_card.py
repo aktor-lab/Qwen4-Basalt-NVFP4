@@ -43,7 +43,7 @@ PANGO_ALIGN_LEFT = 0
 _PRIVATE_PATTERNS = (
     re.compile(r"\b100\.(?:\d{1,3})\.(?:\d{1,3})\.(?:\d{1,3})\b"),
     re.compile(r"\b192\.168\.(?:\d{1,3})\.(?:\d{1,3})\b"),
-    re.compile(r"(?:<work><data>/|<data>/|/Users/)"),
+    re.compile(r"/(?:home|mnt|Users)/"),
     re.compile(r"\bMaxrio9\b"),
 )
 
@@ -163,11 +163,17 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
             subline="16 GB · prose/code greedy",
         )
 
-    # Card 3: DGX Spark GB10 pinned RC4 7847797f0 (measured on 099555817, identical kernels) +
-    # Pack B-Q6K bundled DF2 c=1 8K greedy T=0 (prose / code, 2,200 MHz clock limit, exact parity).
+    # Card 3: DGX Spark GB10 pinned RC5 48f559942 + Pack B-Q6K bundled DF2 c=1 8K greedy T=0
+    # (prose / code, 2,200 MHz GPU clock limit, 576/576 exact parity); fallback to RC4 / B-Q6K verify.
+    spark_rc5 = (rspark.get("rc5_48f559942_qualify") or {}).get("c1_stream_tok_s") or {}
     spark_rc4 = (rspark.get("rc4_7847797f0_qualify") or {}).get("c1_stream_tok_s") or {}
     spark_bq6k = (rspark.get("bq6k_bundled_df2_verify") or {}).get("c1_stream_tok_s") or {}
-    spark_c1 = spark_rc4 if (spark_rc4.get("prose") is not None and spark_rc4.get("code") is not None) else spark_bq6k
+    if spark_rc5.get("prose") is not None and spark_rc5.get("code") is not None:
+        spark_c1 = spark_rc5
+    elif spark_rc4.get("prose") is not None and spark_rc4.get("code") is not None:
+        spark_c1 = spark_rc4
+    else:
+        spark_c1 = spark_bq6k
     if spark_c1.get("prose") is not None and spark_c1.get("code") is not None:
         card3 = StatCard(
             key="dgx_spark_gb10",

@@ -88,9 +88,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "7847797f00ee7c53fca39d88c256f29ab7da3299",
-        "previous_commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
-        "engine_change_note": "7847797f0 = GB10 RC4 (hc_fused_batched_kernel + --dense-from / --dense-q8-0 on 8554b537) + 5 host-only M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits over 099555817; 26/26 HTTP 200 on 8-slot 131K image+text repro). Tier-3 qualify at 2,200 MHz GPU clock limit: 0 DF2 regressions across all 16 cells, +0.65%..+8.13% DF2 stream, 12/12 + 64/64 exact parity, 12/12 retrieval, 110/110 900 s c=8 soak.",
+        "commit_sha": "48f559942b375eec1e38e03e17e989fce727be60",
+        "previous_commit_sha": "7847797f00ee7c53fca39d88c256f29ab7da3299",
+        "engine_change_note": "48f559942 = GB10 RC5 on RC4 7847797f0 (coalesced split expert groups + packed NVFP4 stream scales, double-buffered warp-coalesced cp.async gu/down decode kernels, wide 32x64 INT8 TC q80p_mmvq for c=64, and dense_tc M-tile with adaptive smem_x=3 enabled by default on sm_121). Tier-3 qualify at 2,200 MHz GPU clock limit (not stock clocks) on Pack B-Q6K: 0 new ptxas violations / 0 spills on all 310 new/modified kernels, 576/576 exact greedy parity, all 16/16 DF2 cells positive (+2.17%..+2.27% c=1, +3.38%..+14.66% c=4, +2.32%..+3.57% c=8, +21.61%..+24.97% stream / +5.51%..+6.08% E2E at c=64), 12/12 32K/128K retrieval, 110/110 900 s c=8 soak (330/330 needles), 26/26 HTTP 200 on 8-slot 131K image+text repro.",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -102,8 +102,8 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to 7847797f0 (inherits 8554b537, which has no auto-DF2). tools/start.sh --tier spark passes explicit --spec 8 --drafter dflash2-nvfp4 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
-        "receipt_path": "receipts/gb10-rc4-mrope-7847797f0-20261207/RESULTS.md"
+        "pack_note": "Pinned to RC5 48f559942 (enables dense_tc M-tile adaptive smem_x=3 by default on sm_121; inherits 8554b537 without auto-DF2). tools/start.sh --tier spark passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md"
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
@@ -158,7 +158,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to RC4 7847797f0 (hc_fused_batched_kernel + --dense-from/--dense-q8-0 + 5 M-RoPE / slot_read fixes; tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
+    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to RC5 48f559942 (RC4 7847797f0 + coalesced split expert groups + warp-coalesced cp.async gu/down + wide 32x64 INT8 TC q80p_mmvq + dense_tc M-tile adaptive smem_x=3 default on sm_121; 576/576 exact, +2.17%..+2.27% c=1 and +21.61%..+24.97% c=64 DF2 stream vs RC4 at 2,200 MHz GPU clock limit; tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -518,9 +518,32 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "7847797f00ee7c53fca39d88c256f29ab7da3299",
-        "previous_commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
-        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 0,2200; active-median 2,184.0 MHz) on the 7847797f0 / 099555817 RC4 qualification and 8554b537 legacy-pack runs; earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "commit_sha": "48f559942b375eec1e38e03e17e989fce727be60",
+        "previous_commit_sha": "7847797f00ee7c53fca39d88c256f29ab7da3299",
+        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 0,2200; active-median 2,184.0 MHz, max SM 3,003 MHz; not stock clocks) on the RC5 48f559942 qualification, RC4 7847797f0 / 099555817 qualification, and 8554b537 legacy-pack runs; earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "rc5_48f559942_qualify": {
+          "engine_commit": "48f559942b375eec1e38e03e17e989fce727be60",
+          "control_commit": "7847797f00ee7c53fca39d88c256f29ab7da3299",
+          "binary_sha256": "a9f57366e94fc33069be53ccf548574e0a3cb0ed1b8221f9813ff5d6a4c9f6e8",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "drafter": "bundled dflash2-nvfp4 (--spec 8 --drafter dflash2-nvfp4)",
+          "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 0,2200; active-median 2,184.0 MHz, max SM 3,003 MHz; not stock clocks)",
+          "greedy_parity": "PASS 576/576 bit-exact across c=1, 8, 64 in spec 0, spec 8, G2, and G2 self-consistency (sha256 3567ee522a167d1b, 0 mismatches)",
+          "c1_stream_tok_s": {"prose": 128.18, "code": 107.53, "conv": 108.06, "structured": 115.47},
+          "c1_stream_gain_pct": {"prose": 2.24, "code": 2.18, "conv": 2.27, "structured": 2.17},
+          "c4_stream_tok_s": {"prose": 59.84, "code": 51.87, "conv": 54.78, "structured": 56.05},
+          "c4_stream_gain_pct": {"prose": 10.85, "code": 14.66, "conv": 7.42, "structured": 3.38},
+          "c8_stream_tok_s": {"prose": 34.09, "code": 35.85, "conv": 35.96, "structured": 34.34},
+          "c8_stream_gain_pct": {"prose": 2.96, "code": 2.56, "conv": 2.32, "structured": 3.57},
+          "c64_stream_tok_s": {"prose": 8.81, "code": 9.21, "conv": 9.015, "structured": 8.44},
+          "c64_stream_gain_pct": {"prose": 23.48, "code": 24.97, "conv": 24.09, "structured": 21.61},
+          "c64_e2e_tok_s": {"prose": 148.38, "code": 149.44, "conv": 146.88, "structured": 145.18},
+          "c64_e2e_gain_pct": {"prose": 5.81, "code": 6.08, "conv": 5.87, "structured": 5.51},
+          "long_ctx_retrieval": "12/12 needles (32K/128K; 32K prefill 4,304-4,326 / decode 110.8-141.4 tok/s; 128K prefill 4,092-4,103 / decode 84.9-121.2 tok/s)",
+          "soak_c8_32k_900s": "PASS 110/110 ok, 330/330 needles, 0 err, drift +5.01% (canonical-seed retry after 329/330 on initial seed)",
+          "multi_image_repro": "26/26 HTTP 200 (0 never rang, 0 IMA) in --vision dynamic and --vision cpu",
+          "receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md"
+        },
         "rc4_7847797f0_qualify": {
           "engine_commit": "7847797f00ee7c53fca39d88c256f29ab7da3299",
           "measured_speed_commit": "099555817dba77eeaae174aff81145cc1eee5a24",

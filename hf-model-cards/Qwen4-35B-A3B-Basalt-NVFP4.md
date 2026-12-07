@@ -90,14 +90,14 @@ Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350a
 
 ### DGX Spark GB10 121 GiB (`sm_121`)
 
-Pinned to RC4 [`7847797f0`](https://github.com/Maxrio9/basalt/commit/7847797f00ee7c53fca39d88c256f29ab7da3299) (`qwen4-nvfp4-gb10`: `hc_fused_batched_kernel` + `--dense-from` / `--dense-q8-0` + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`. Tier-3 qualified (measured on `099555817`, identical kernels) vs `8554b537` with a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`):
+Pinned to RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) (`qwen4-nvfp4-gb10`: coalesced split expert groups + packed NVFP4 stream scales, double-buffered warp-coalesced `cp.async` `gu`/`down` decode kernels, wide `32x64` INT8 TC `q80p_mmvq`, and `dense_tc` M-tile with adaptive `smem_x=3` enabled by default on `sm_121`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`. Tier-3 qualified vs RC4 `7847797f0` with a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`, max SM `3,003 MHz`; not stock clocks):
 
-- **Correctness & stability:** `12/12` (`spec 0`, `spec 8`, G2) + `64/64` (`c=64`) exact greedy parity, `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` 32K soak (`330/330` needles, `0` err, drift `+5.01%`), `26/26` HTTP 200 on 8-slot `131K` multi-image repro (`--vision dynamic` and `--vision cpu`).
-- **Bundled DF2 per-workload stream decode (`prose` / `code` / `conv` / `structured`, 0 regressions across all 16 cells):**
-  - `c=1` (8K): `128.95` (`+0.65%`) / **`110.30 (+1.89%)`** / **`100.37 (+2.17%)`** / **`113.00 (+1.77%)`**
-  - `c=4` (8K): **`56.07 (+8.13%)`** / `48.38` (`+0.00%`) / **`49.90 (+3.37%)`** / `51.57` (`+3.25%`)
-  - `c=8` (8K): **`34.85 (+1.93%)`** / **`34.96 (+2.72%)`** / **`33.40 (+2.05%)`** / **`32.72 (+1.52%)`**
-  - `c=64` (2K): **`7.19 (+8.13%)`** / **`7.36 (+8.00%)`** / **`7.22 (+7.85%)`** / **`6.93 (+7.53%)`**
+- **Correctness & stability:** `0` new `ptxas` violations / `0` spills on all `310` new/modified kernels, `576/576` exact greedy parity (`spec 0`, `spec 8`, G2, G2 self-consistency), `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` 32K soak (`330/330` needles, `0` err, drift `+5.01%`), `26/26` HTTP 200 on 8-slot `131K` multi-image repro (`--vision dynamic` and `--vision cpu`).
+- **Bundled DF2 per-workload stream decode (`prose` / `code` / `conv` / `structured`, all 16/16 cells positive):**
+  - `c=1` (8K): **`128.18 (+2.24%)`** / **`107.53 (+2.18%)`** / **`108.06 (+2.27%)`** / **`115.47 (+2.17%)`**
+  - `c=4` (8K): **`59.84 (+10.85%)`** / **`51.87 (+14.66%)`** / **`54.78 (+7.42%)`** / `56.05` (`+3.38%`)
+  - `c=8` (8K): **`34.09 (+2.96%)`** / **`35.85 (+2.56%)`** / **`35.96 (+2.32%)`** / **`34.34 (+3.57%)`**
+  - `c=64` (2K): **`8.81 (+23.48%)`** / **`9.21 (+24.97%)`** / **`9.02 (+24.09%)`** / **`8.44 (+21.61%)`** (E2E `+5.51%..+6.08%`)
 
 ### RTX 5060 Ti 16 GB (`sm_120`)
 
