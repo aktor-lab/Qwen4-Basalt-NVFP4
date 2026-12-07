@@ -7,13 +7,14 @@
 # Engine: this launcher runs whatever --basalt-bin points at; scripts/install.sh builds the pin
 # from ENGINE_PIN.json. RTX 5090 on 32gb-5090: RC3 63b439c9 (qwen4-nvfp4-rtx5090, 96d5198d + 5 host-only
 # multi-image fixes). Other cards on 32gb-5090/32gb-pro4500 (RTX PRO 4000/4500/5000): 27d7d9038 (d3ddafb4 +
-# 5 host-only multi-image fixes). 96gb (RTX PRO 6000): RC4 5cb0ac3f (hc_fused_batched=1 +
-# dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + 5 multi-image fixes). 16gb: ea100a1e (6278d542 +
+# 5 host-only multi-image fixes). 96gb (RTX PRO 6000): RC5 a012d6df (hc_fused_batched=1 +
+# dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 +
+# native_q80_unmasked_mma=1 + 5 multi-image fixes). 16gb: ea100a1e (6278d542 +
 # two serve slot fixes, no dflash2 auto-default). GB10 (spark): RC4 7847797f0 (hc_fused_batched_kernel +
 # --dense-from/--dense-q8-0 + 5 multi-image fixes; passes explicit --drafter dflash2-nvfp4).
 # Pack handling:
 #   - Bundled-DF2 packs — default Pack B-Q6K (46,176,596,756 B) and alternative 85d2c8607e
-#     (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2 (27d7d9038, 5cb0ac3f, and 63b439c9
+#     (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2 (27d7d9038, a012d6df, and 63b439c9
 #     auto-select dflash2-nvfp4); spark (7847797f0) passes --spec 8 --drafter dflash2-nvfp4
 #     (explicit --dflash2 <dir> override still works).
 #     16gb (ea100a1e) has no auto-default: --mode dflash2 requires --dflash2 <dir> (or QWEN4_DFLASH2).
@@ -70,11 +71,11 @@ usage() {
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
 Tiers (32gb-5090 on RTX 5090: RC3 63b439c9; 32gb-pro4500 and non-5090 cards: 27d7d9038;
-96gb: RC4 5cb0ac3f; 16gb: ea100a1e, no DFlash2 auto-default; spark: RC4 7847797f0. scripts/install.sh builds the pinned engine):
+96gb: RC5 a012d6df; 16gb: ea100a1e, no DFlash2 auto-default; spark: RC4 7847797f0. scripts/install.sh builds the pinned engine):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: ea100a1e has no auto-default; 85d2c8607e + ea100a1e + profile ac2ea854 + RadixArk drafter, stock clocks, 8K prompts, this launcher over HTTP, prose/code/structured: median_agg_decode_tok_s, c=1 per-stream decode 41.6/38.8/41.0, c=4 aggregate 30.7/27.2/27.9, c=8 aggregate 25.9/28.6/30.2 tok/s (aggregate over a window that includes the later streams' serialized 8K prefills, so below c=1); server-side c=1 generation 155.2/124.2/147.6; no conv figure: harness-invalid, prompt drift 1.16% > 1%)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (27d7d9038; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
-  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 RC4 5cb0ac3f (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32; +11.19%..+21.97% DF2 stream at c=8..64, zero c=1 regression) or --mode plain (hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32) or --mode mtp, direct PLE + INT8 KV
+  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 RC5 a012d6df (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1; prose c=1 618.8 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f) or --mode plain (hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1) or --mode mtp, direct PLE + INT8 KV
   spark         DGX Spark GB10 121 GiB (sm_121) — RC4 7847797f0, mapped unified-memory PLE + bundled dflash2-nvfp4 (--spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000)
 
 Options:
@@ -269,7 +270,7 @@ if [[ "$PLE_IO" == "auto" ]]; then
 fi
 
 # AUTO_DF2_TIER=1: the tier's pinned engine is 27d7d9038 (32gb-pro4500, non-5090 cards on
-# 32gb-5090), RC4 5cb0ac3f (96gb), or 63b439c9 (RTX 5090 on 32gb-5090); all auto-select
+# 32gb-5090), RC5 a012d6df (96gb), or 63b439c9 (RTX 5090 on 32gb-5090); all auto-select
 # dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
 # 16gb is pinned to ea100a1e (6278d542 + serve fixes), which has no auto-default: there a bundled pack with no drafter flag
 # would start the pack's BF16 block drafter instead, so --mode dflash2 needs --dflash2 <dir>.
@@ -429,14 +430,14 @@ case "$MODE" in
     plain)
         ARGS+=(--spec 0)
         if [[ "$TIER" == "96gb" ]]; then
-            # PRO 6000 RC4 (5cb0ac3f) verified plain flags: +12.67%..+17.49% at c=32..64, neutral at c=1/8.
-            ARGS+=(--exp "hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32")
+            # PRO 6000 RC5 (a012d6df) verified plain flags: +6.14%..+10.18% at c=64 vs RC4 5cb0ac3f, neutral at c=1/8.
+            ARGS+=(--exp "hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1")
         fi
         ;;
     mtp)
         ARGS+=(--spec 8)
         if [[ "$TIER" != "spark" ]]; then
-            # Explicit --drafter mtp: with a bundled-DF2 pack on one card, 27d7d9038 / 5cb0ac3f / 63b439c9
+            # Explicit --drafter mtp: with a bundled-DF2 pack on one card, 27d7d9038 / a012d6df / 63b439c9
             # would otherwise auto-select dflash2-nvfp4 and ea100a1e (16gb) the pack's BF16 block drafter.
             ARGS+=(--drafter mtp)
         fi
@@ -470,7 +471,7 @@ case "$MODE" in
                 echo "[start] Bundled-DF2 pack (Pack B-Q6K or $BUNDLED_PACK_REV) detected: omitting --dflash2; using the pack's dflash2-nvfp4 drafter on RC4 7847797f0." >&2
                 ARGS+=(--spec 8 --drafter dflash2-nvfp4)
             else
-                echo "[start] Bundled-DF2 pack (Pack B-Q6K or $BUNDLED_PACK_REV) detected: omitting --dflash2; the pinned engine (27d7d9038, RC4 5cb0ac3f on PRO 6000, or 63b439c9 on RTX 5090) auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
+                echo "[start] Bundled-DF2 pack (Pack B-Q6K or $BUNDLED_PACK_REV) detected: omitting --dflash2; the pinned engine (27d7d9038, RC5 a012d6df on PRO 6000, or 63b439c9 on RTX 5090) auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
                 ARGS+=(--spec 8)
             fi
         else
@@ -513,9 +514,9 @@ case "$MODE" in
                 fi
                 ;;
             96gb)
-                # PRO 6000 RC4 (5cb0ac3f) verified DF2 flags vs d3ddafb4 on Pack B-Q6K (stock 600 W):
-                #   zero c=1 regression, +11.19%..+21.97% DF2 stream at c=8..64, 704/704 exact parity.
-                ARGS+=(--exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32")
+                # PRO 6000 RC5 (a012d6df) verified DF2 flags vs RC4 5cb0ac3f on Pack B-Q6K (stock 600 W):
+                #   prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64, 704/704 exact parity.
+                ARGS+=(--exp "a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1")
                 ;;
             16gb)
                 # 16 GB 8K partial residency (pinned engine ea100a1e = 6278d542 + a9a12277 + ea100a1e, pack 85d2c8607e,

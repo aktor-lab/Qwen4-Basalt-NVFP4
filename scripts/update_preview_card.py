@@ -110,9 +110,13 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     r5060 = verified["rtx5060ti_16gb"]
 
     # Hero: latest verified lossless greedy (T=0) c=1 8K bundled DF2 prose rate
-    # on RTX PRO 6000 (Pack B-Q6K abb82cb5, stock 600 W, 896/896 exact, RC3 96d5198d).
+    # on RTX PRO 6000 (pinned RC5 a012d6df + Pack B-Q6K abb82cb5, stock 600 W, 704/704 exact).
+    r6000_rc5 = (r6000.get("rc5_a012d6df_qualify") or {}).get("df2_c1_stream_tok_s") or {}
     r6000_bq6k = (r6000.get("bq6k_default_pack_qualify") or {}).get("c1_df2_stream_tok_s") or {}
-    if r6000_bq6k.get("prose") is not None:
+    if r6000_rc5.get("prose") is not None:
+        hero_val = float(r6000_rc5["prose"])
+        hero_pill_label = "PRO 6000 · prose greedy 8K"
+    elif r6000_bq6k.get("prose") is not None:
         hero_val = float(r6000_bq6k["prose"])
         hero_pill_label = "PRO 6000 · prose greedy 8K"
     else:

@@ -36,7 +36,7 @@ see NOTICE for bundled RadixArk DFlash2 terms).
 Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.legacy_pack):
   Fresh sm_120 install -> bundled-DF2 Pack B-Q6K ONLY (aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 @
                           9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (27d7d9038),
-                          qwen4-nvfp4-pro6000 (RC4 5cb0ac3f), and qwen4-nvfp4-rtx5090 (63b439c9,
+                          qwen4-nvfp4-pro6000 (RC5 a012d6df), and qwen4-nvfp4-rtx5090 (63b439c9,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
                           (ea100a1e) has no auto-default: its default MTP recipe needs no drafter;
@@ -56,7 +56,7 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
 
 Tier-to-branch mapping (ENGINE_PIN.json):
   sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (RC4 7847797f0)
-  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (RC4 5cb0ac3f)
+  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (RC5 a012d6df)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (RC3 63b439c9)
   sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (27d7d9038)
   sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (ea100a1e)
@@ -952,7 +952,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + auto_dflash2_default pin (27d7d9038, 5cb0ac3f, 63b439c9, 7847797f0) -> no: dflash2-nvfp4 is used from the pack.
+  #   bundled + auto_dflash2_default pin (27d7d9038, a012d6df, 63b439c9, 7847797f0) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
   #   16 GB (ea100a1e, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.

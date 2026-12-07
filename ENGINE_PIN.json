@@ -68,8 +68,8 @@
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
-        "previous_commit_sha": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+        "commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
+        "previous_commit_sha": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -80,11 +80,11 @@
         ],
         "speculative_mode": "dflash2",
         "upstream_base": "jesdga95/basalt main (9de6226b)",
-        "release_branch": "release/qwen4-rc4-pro6000",
+        "release_branch": "release/qwen4-rc5-pro6000",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "engine_note": "5cb0ac3f = PRO 6000 RC4 on 27d7d9038 (d3ddafb4 + 5 host-only M-RoPE / slot_read fixes + hc_fused_batched=1 + dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32). Stock 600 W Tier-3 qualify vs d3ddafb4 on Pack B-Q6K: 704/704 bit-exact greedy parity, zero c=1 regression, +11.19%..+21.97% DF2 stream at c=8..64, +12.67%..+17.49% plain at c=32..64, 18/18 retrieval, 221/221 32K c=8 soak, 26/26 8-slot 131K multi-image repro.",
-        "receipt_path": "receipts/rtxpro6000-rc4-5cb0ac3f-qualify-20261207/RESULTS.md"
+        "engine_note": "a012d6df = PRO 6000 RC5 on RC4 5cb0ac3f (hc_fused_batched=1 + dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 host-only M-RoPE / slot_read fixes). Stock 600 W Tier-3 qualify vs RC4 5cb0ac3f on Pack B-Q6K: 0 ptxas spills, 704/704 bit-exact greedy parity, prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 (+6.13%..+7.23% at c=64), +6.14%..+10.18% plain at c=64 (n=4 plain c=8 ABBA overlap across all 4 workloads), 18/18 retrieval, 218/218 32K c=8 soak.",
+        "receipt_path": "receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md"
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
@@ -158,7 +158,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC4 5cb0ac3f (hc_fused_batched=1 + dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + 5 M-RoPE / slot_read fixes; +11.19%..+21.97% DF2 stream at c=8..64, zero c=1 regression). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to RC4 7847797f0 (hc_fused_batched_kernel + --dense-from/--dense-q8-0 + 5 M-RoPE / slot_read fixes; tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
+    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to RC4 7847797f0 (hc_fused_batched_kernel + --dense-from/--dense-q8-0 + 5 M-RoPE / slot_read fixes; tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -318,11 +318,35 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
-        "previous_commit_sha": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+        "commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
+        "previous_commit_sha": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
         "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
         "power_limit_w": 600,
+        "rc5_a012d6df_qualify": {
+          "engine_commit": "a012d6dfaec1a16a9a575a8881839817410976f0",
+          "control_commit": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "clocks": "stock 600 W / 3,090 MHz max",
+          "flags_df2": "--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1",
+          "flags_plain": "--spec 0 --exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1",
+          "greedy_parity": "704/704 exact (36/36 rows) across spec 0, spec 8, and G2 self-consistency (c=1 + c=32)",
+          "df2_c1_stream_tok_s": {"prose": 618.81, "code": 465.16, "conv": 455.32, "structured": 554.06},
+          "df2_c8_stream_tok_s": {"prose": 156.80, "code": 167.19, "conv": 170.50, "structured": 177.67},
+          "df2_c8_stream_gain_pct": {"prose": 7.05, "code": 5.06, "conv": 5.76, "structured": 5.72},
+          "df2_c16_stream_tok_s": {"prose": 105.34, "code": 111.63, "conv": 114.16, "structured": 118.50},
+          "df2_c16_stream_gain_pct": {"prose": 3.13, "code": 5.56, "conv": 5.92, "structured": 5.72},
+          "df2_c32_stream_tok_s": {"prose": 75.17, "code": 74.56, "conv": 74.58, "structured": 74.31},
+          "df2_c32_stream_gain_pct": {"prose": 4.88, "code": 5.06, "conv": 6.24, "structured": 8.01},
+          "df2_c64_stream_tok_s": {"prose": 45.73, "code": 46.45, "conv": 46.41, "structured": 45.39},
+          "df2_c64_stream_gain_pct": {"prose": 6.13, "code": 6.15, "conv": 6.40, "structured": 7.23},
+          "plain_c32_stream_gain_pct": {"prose": 1.15, "code": 4.14, "conv": 4.46, "structured": 3.92},
+          "plain_c64_stream_gain_pct": {"prose": 6.14, "code": 10.18, "conv": 7.18, "structured": 6.38},
+          "plain_c8_followup": "n=4 cold single-binary ABBA clears initial single-sample dip: sep=overlap across all 4 workloads on both stream and E2E",
+          "long_ctx_retrieval": "18/18 needles (16K/64K/127K), 6/6 exact reply parity A==B",
+          "soak_c8_32k_360s": "PASS 218 ok / 0 err, 654/654 needles, 0 loops, drift -2.86%",
+          "receipt_path": "receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md"
+        },
         "rc4_5cb0ac3f_qualify": {
           "engine_commit": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
           "control_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
@@ -376,8 +400,8 @@
         "peak_vram_mib_c64": 37306,
         "peak_vram_gib_8k": 22.6,
         "peak_vram_gib_c64": 36.4,
-        "flags": "--kv int8 --ple-io direct --spec 8 --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32",
-        "flags_plain": "--kv int8 --ple-io direct --spec 0 --exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32",
+        "flags": "--kv int8 --ple-io direct --spec 8 --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1",
+        "flags_plain": "--kv int8 --ple-io direct --spec 0 --exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1",
         "flags_mtp": "--kv int8 --ple-io direct --spec 8 --drafter mtp --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
         "flags_high_concurrency": "--max-running 64 --max-context 16384 (same --exp)",
         "greedy_parity": "35,872/35,872 bit-exact greedy token IDs across c=1..64 Plain & DFlash2 (Unified RC2 official #1263 pack)",

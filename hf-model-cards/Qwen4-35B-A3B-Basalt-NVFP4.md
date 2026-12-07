@@ -63,16 +63,16 @@ We report per-workload (`prose` / `code` / `conv` / `structured`) results and di
 
 ### RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
-**Pinned RC4 [`5cb0ac3f`](https://github.com/Maxrio9/basalt/commit/5cb0ac3ffa3de52cf4789dd73120efe8b4443792) (`qwen4-nvfp4-pro6000`) vs `d3ddafb4`** on Pack B-Q6K, stock `600 W` clocks, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32`):
+**Pinned RC5 [`a012d6df`](https://github.com/Maxrio9/basalt/commit/a012d6dfaec1a16a9a575a8881839817410976f0) (`qwen4-nvfp4-pro6000`) vs RC4 `5cb0ac3f`** on Pack B-Q6K, **stock `600 W` clocks (`3,090 MHz` max SM)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1`):
 
-- **Correctness & stability:** `704/704` bit-exact greedy parity (`spec 0`, `spec 8`, self-consistency), `18/18` long-context retrieval (`16K` / `64K` / `127K`, `6/6` exact parity), `221/221` 32K `c=8` 360 s soak (`663/663` needles, `0` err, drift `-0.93%`), plus 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes (`26/26` HTTP 200 on 8-slot `131K` image+text repro).
+- **Correctness & stability:** `0` ptxas spills, `704/704` (`36/36` rows) bit-exact greedy parity (`spec 0`, `spec 8`, `G2`), `18/18` long-context retrieval (`16K` / `64K` / `127K`, `6/6` exact parity), `218/218` 32K `c=8` 360 s soak (`654/654` needles, `0` err, drift `-2.86%`), plus inherited 8-slot `131K` multi-image fixes (`26/26` HTTP 200).
 - **Bundled DFlash2 per-workload stream decode (`prose` / `code` / `conv` / `structured`):**
-  - `c=1`: `477.52` (`-0.89%`) / `480.30` (`-0.03%`) / `462.62` (`-0.24%`) / `534.68` (`+0.21%`) — zero regression outside spread
-  - `c=8`: **`160.42 (+18.00%)`** / **`158.45 (+11.19%)`** / **`163.87 (+12.63%)`** / **`177.80 (+16.70%)`**
-  - `c=16`: **`108.22 (+21.97%)`** / **`106.50 (+17.85%)`** / **`108.70 (+20.34%)`** / **`112.28 (+18.48%)`**
-  - `c=32`: **`72.11 (+15.75%)`** / **`70.63 (+17.29%)`** / **`69.52 (+14.80%)`** / **`68.84 (+17.68%)`**
-  - `c=64`: **`43.48 (+16.91%)`** / **`43.85 (+17.25%)`** / **`44.08 (+17.45%)`** / **`43.07 (+15.78%)`**
-- **Plain (`--spec 0`):** neutral at `c=1/8`, `+1.37%..+2.50%` at `c=16`, `+12.67%..+13.09%` at `c=32`, `+12.70%..+17.49%` at `c=64`.
+  - `c=1`: **`618.81`** (`+0.23%`) / `465.16` (`-0.10%`) / `455.32` (`-4.42%`, overlap) / **`554.06 (+0.39%)`**
+  - `c=8`: **`156.80 (+7.05%)`** / **`167.19 (+5.06%)`** / `170.50 (+5.76%)` / **`177.67 (+5.72%)`**
+  - `c=16`: `105.34 (+3.13%)` / **`111.63 (+5.56%)`** / **`114.16 (+5.92%)`** / **`118.50 (+5.72%)`**
+  - `c=32`: **`75.17 (+4.88%)`** / **`74.56 (+5.06%)`** / **`74.58 (+6.24%)`** / **`74.31 (+8.01%)`**
+  - `c=64`: **`45.73 (+6.13%)`** / **`46.45 (+6.15%)`** / **`46.41 (+6.40%)`** / **`45.39 (+7.23%)`**
+- **Plain (`--spec 0`):** `+0.15%..+0.82%` (`c=1`), `+0.70%..+1.08%` (`c=16`), `+1.15%..+4.46%` (`c=32`), **`+6.14%..+10.18%`** (`c=64`); `n=4` cold `c=8` ABBA follow-up cleared the initial single-sample dip (`sep=overlap` across all 4 workloads).
 
 Earlier Pack B-Q6K vs `85d2c8607e` comparison on RC3 `96d5198d` (stock `600 W` clocks, 8K prompts, 400 tokens):
 
