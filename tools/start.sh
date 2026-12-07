@@ -5,13 +5,13 @@
 #                  Jesus Gulfo (jesdga) for the jesdga/Qwen4-35B-A3B-Basalt packs
 #
 # Engine: this launcher runs whatever --basalt-bin points at; scripts/install.sh builds the pin
-# from ENGINE_PIN.json. RTX 5090 on 32gb-5090: RC3 96d5198d (qwen4-nvfp4-rtx5090, d3ddafb4 + RC3 +
-# d72817f5). Other cards on 32gb-5090/32gb-pro4500 (RTX PRO 4000/4500/5000) and 96gb: Unified RC2
+# from ENGINE_PIN.json. RTX 5090 on 32gb-5090: RC3 63b439c9 (qwen4-nvfp4-rtx5090, 96d5198d + 5 host-only
+# multi-image fixes). Other cards on 32gb-5090/32gb-pro4500 (RTX PRO 4000/4500/5000) and 96gb: Unified RC2
 # d3ddafb4. 16gb pinned to ea100a1e
 # (6278d542 + two serve slot fixes), which has no dflash2 auto-default; GB10 on 8554b537.
 # Pack handling:
 #   - Bundled-DF2 pack 85d2c8607e (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2;
-#     d3ddafb4 and 96d5198d auto-select the pack's dflash2-nvfp4 section (bit-exact with the
+#     d3ddafb4 and 63b439c9 auto-select the pack's dflash2-nvfp4 section (bit-exact with the
 #     external drafter).
 #     16gb (ea100a1e) has no auto-default: --mode dflash2 requires --dflash2 <dir> (or QWEN4_DFLASH2).
 #   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
@@ -65,7 +65,7 @@ usage() {
     cat <<'EOF'
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
-Tiers (32gb-5090 on RTX 5090: RC3 96d5198d; 32gb-pro4500, 96gb and non-5090 cards: Unified RC2 d3ddafb4;
+Tiers (32gb-5090 on RTX 5090: RC3 63b439c9; 32gb-pro4500, 96gb and non-5090 cards: Unified RC2 d3ddafb4;
 16gb: ea100a1e, no DFlash2 auto-default; spark: 8554b537. scripts/install.sh builds the pinned engine):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: ea100a1e has no auto-default; 85d2c8607e + ea100a1e + profile ac2ea854 + RadixArk drafter, stock clocks, 8K prompts, this launcher over HTTP, prose/code/structured: median_agg_decode_tok_s, c=1 per-stream decode 41.6/38.8/41.0, c=4 aggregate 30.7/27.2/27.9, c=8 aggregate 25.9/28.6/30.2 tok/s (aggregate over a window that includes the later streams' serialized 8K prefills, so below c=1); server-side c=1 generation 155.2/124.2/147.6; no conv figure: harness-invalid, prompt drift 1.16% > 1%)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
@@ -264,7 +264,7 @@ if [[ "$PLE_IO" == "auto" ]]; then
 fi
 
 # AUTO_DF2_TIER=1: the tier's pinned engine is d3ddafb4 (32gb-pro4500, 96gb, non-5090 cards on
-# 32gb-5090) or 96d5198d (RTX 5090 on 32gb-5090, built on d3ddafb4); both auto-select
+# 32gb-5090) or 63b439c9 (RTX 5090 on 32gb-5090, built on 96d5198d / d3ddafb4); both auto-select
 # dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
 # 16gb is pinned to ea100a1e (6278d542 + serve fixes), which has no auto-default: there a bundled pack with no drafter flag
 # would start the pack's BF16 block drafter instead, so --mode dflash2 needs --dflash2 <dir>.
@@ -457,7 +457,7 @@ case "$MODE" in
             echo "  Or use the default --mode mtp (8K-128K), which needs no drafter." >&2
             exit 2
         elif (( AUTO_DF2_TIER )) && [[ "$PACK_KIND" == "bundled" ]]; then
-            echo "[start] Bundled-DF2 pack $BUNDLED_PACK_REV detected: omitting --dflash2; the pinned engine (d3ddafb4, or 96d5198d on RTX 5090) auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
+            echo "[start] Bundled-DF2 pack $BUNDLED_PACK_REV detected: omitting --dflash2; the pinned engine (d3ddafb4, or 63b439c9 on RTX 5090) auto-selects dflash2-nvfp4 (multi-GPU: add -- --drafter dflash2-nvfp4)." >&2
             ARGS+=(--spec 8)
         else
             DRAFTER="$(find_external_dflash2)"

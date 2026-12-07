@@ -21,10 +21,10 @@
   "verified_cards": {
     "rtx_5090_32gb": {
       "public_branch": "qwen4-nvfp4-rtx5090",
-      "public_commit": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
-      "previous_public_branch": "qwen4-nvfp4",
-      "previous_public_commit": "6bd4e4148035c62dc48501e44976f39dec952ab3",
-      "fields_measured_on": "rc3 on 96d5198d vs d3ddafb4; every other speed field below on 6bd4e414 (or the engine its receipt names), not re-measured on 96d5198d",
+      "public_commit": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
+      "previous_public_branch": "qwen4-nvfp4-rtx5090",
+      "previous_public_commit": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
+      "fields_measured_on": "rc3 measured on 96d5198d vs d3ddafb4 (63b439c9 is a host-only multi-image M-RoPE / slot_read fix on 96d5198d: zero kernel edits, bit-exact text output, speed-neutral); every other speed field below on 6bd4e414 (or the engine its receipt names), not re-measured on 96d5198d or 63b439c9",
       "rc3": {
         "control_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
         "setup": "tools/start.sh --tier 32gb-5090 flags, pack 85d2c8607e, expert profile 2a49b086, 8K, cold ABBA, power limit 450 W (default 600 W)",
@@ -99,7 +99,7 @@
       "c32_8k_decode_tok_s": 2130.23
     },
     "rtx_pro_4500_32gb": {
-      "engine_pin_note": "RTX PRO 4000 / 4500 / 5000 stay on d3ddafb4 (qwen4-nvfp4); their output on 96d5198d is not gated yet.",
+      "engine_pin_note": "RTX PRO 4000 / 4500 / 5000 stay on d3ddafb4 (qwen4-nvfp4); their output on 96d5198d / 63b439c9 is not gated yet.",
       "public_branch": "qwen4-nvfp4",
       "public_commit": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
       "mode": "dflash2_direct_int8_kv_df2_max_t8_solo_policy0_q80p_2048",

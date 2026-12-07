@@ -32,7 +32,7 @@ With --download-weights, the default fast-path is the official prebuilt pack
 
 Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
   Fresh sm_120 install -> bundled-DF2 pack 85d2c8607e ONLY. On qwen4-nvfp4 / qwen4-nvfp4-pro6000
-                          (d3ddafb4) and qwen4-nvfp4-rtx5090 (96d5198d, RC3 on d3ddafb4)
+                          (d3ddafb4) and qwen4-nvfp4-rtx5090 (63b439c9, RC3 96d5198d + multi-image fix)
                           DFlash2 is auto-selected from the pack, so
                           RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
                           (ea100a1e) has no auto-default: its default MTP recipe needs no drafter;
@@ -46,7 +46,7 @@ Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
 Tier-to-branch mapping (ENGINE_PIN.json):
   sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10
   sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000
-  sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (RC3 96d5198d)
+  sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (RC3 63b439c9)
   sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (d3ddafb4)
   sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
@@ -237,7 +237,7 @@ resolve_tier_and_branch() {
       if [[ -z "$gpu_name" ]] || is_rtx5090_name "$gpu_name"; then
         PIN_KEY="qwen4-nvfp4-rtx5090"
       else
-        # RC3 96d5198d is gated on the RTX 5090 only; other 32 GB-class cards stay on d3ddafb4.
+        # RC3 63b439c9 (on 96d5198d) is gated on the RTX 5090 only; other 32 GB-class cards stay on d3ddafb4.
         PIN_KEY="qwen4-nvfp4"
         echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the d3ddafb4 pin (qwen4-nvfp4)." >&2
       fi

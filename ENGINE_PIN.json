@@ -37,7 +37,7 @@
         "cards": [
           "RTX PRO 4000 / 4500 / 5000 Blackwell"
         ],
-        "card_note": "The RTX 5090 moved to qwen4-nvfp4-rtx5090 (96d5198d). scripts/install.sh keeps every other card on this pin, including --tier 32gb-5090 on a card whose name is not an RTX 5090. Output of these cards on 96d5198d is not gated yet.",
+        "card_note": "The RTX 5090 moved to qwen4-nvfp4-rtx5090 (63b439c9, RC3 96d5198d + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests). scripts/install.sh keeps every other card on this pin, including --tier 32gb-5090 on a card whose name is not an RTX 5090. Output of these cards on 96d5198d / 63b439c9 is not gated yet.",
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
@@ -45,7 +45,8 @@
       },
       "qwen4-nvfp4-rtx5090": {
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
+        "commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
+        "previous_commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
         "cuda_cc": "120",
         "vram_tier": "32gb",
         "launcher_tiers": [
@@ -59,7 +60,7 @@
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
         "base_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
-        "engine_note": "RC3 sm_120 stack = d3ddafb4 + 11 RC3 commits + d72817f5. Greedy output on the RTX 5090 is identical to d3ddafb4 (896/896 tokens in each of 5 modes). Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
+        "engine_note": "63b439c9 = RC3 sm_120 stack 96d5198d (d3ddafb4 + 11 RC3 commits + d72817f5) + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact text output, speed-neutral). Greedy output on the RTX 5090 (measured on 96d5198d) is identical to d3ddafb4 (896/896 tokens in each of 5 modes). Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
         "receipt_path": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md",
         "release_branch": "release/rc3-rtx5090"
       },
@@ -153,7 +154,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "d3ddafb4 = Unified RC2 (6278d542: wide M=16/32/64 Q8_0 LM head 4cec02b5 + Strike #1 c=1 decode fusion + slot-0/solo ple_prev fix 54714cdb + Linux MADV_RANDOM 16 GB fix 1f760013) + auto-default dflash2-nvfp4 on one-card servers loading a pack with a bundled DFlash2 section (--drafter, --dflash2 <dir> or --spec 0/1 override). Host-only change, zero kernel edits. The RTX 5090 is pinned to 96d5198d (qwen4-nvfp4-rtx5090: RC3 sm_120 stack on d3ddafb4 + d72817f5, internal run); every other sm_120 card stays on d3ddafb4."
+    "engine_note": "d3ddafb4 = Unified RC2 (6278d542: wide M=16/32/64 Q8_0 LM head 4cec02b5 + Strike #1 c=1 decode fusion + slot-0/solo ple_prev fix 54714cdb + Linux MADV_RANDOM 16 GB fix 1f760013) + auto-default dflash2-nvfp4 on one-card servers loading a pack with a bundled DFlash2 section (--drafter, --dflash2 <dir> or --spec 0/1 override). Host-only change, zero kernel edits. The RTX 5090 is pinned to 63b439c9 (qwen4-nvfp4-rtx5090: RC3 sm_120 stack 96d5198d on d3ddafb4 + d72817f5, plus 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests; zero kernel edits, bit-exact text output, speed-neutral); every other sm_120 card stays on d3ddafb4."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -204,12 +205,12 @@
       "rtx5090_32gb": {
         "card": "RTX 5090 32 GB",
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
-        "previous_commit_sha": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+        "commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
+        "previous_commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
         "clocks": "stock",
         "power_limit": "450 W (default 600 W)",
         "rc3_vs_d3ddafb4": {"tool": "speed_receipt.py --profile qualify (cold ABBA, A = d3ddafb4, B = 96d5198d)", "setup": "tools/start.sh --tier 32gb-5090 flags, pack 85d2c8607e, expert profile 2a49b086, 8K prompts, 400 tok, temperature 0, power limit 450 W (default 600 W)", "dflash2_c1_stream_tok_s": {"prose": [567.82, 584.92], "code": [570.66, 585.74], "conv": [584.19, 595.9], "structured": [523.61, 538.31]}, "dflash2_c1_stream_gain_pct": {"prose": 3.01, "code": 2.64, "conv": 2.01, "structured": 2.81}, "dflash2_c8_per_stream_tok_s": {"prose": [149.79, 160.01], "code": [142.29, 154.63], "conv": [142.9, 154.49], "structured": [142.7, 151.62]}, "dflash2_c8_per_stream_gain_pct": {"prose": 6.82, "code": 8.68, "conv": 8.11, "structured": 6.25}, "dflash2_c8_e2e_gain_pct": {"prose": 4.6, "code": 4.34, "conv": 3.8, "structured": 2.75}, "plain_stream_gain_pct_c1": {"prose": 0.02, "code": 0.01, "conv": 0.04, "structured": -0.01}, "plain_stream_gain_pct_c8": {"prose": 0.05, "code": -0.04, "conv": 0.08, "structured": -0.19}, "plain_note": "plain (--spec 0) unchanged: stream within +-0.6%, E2E within +-0.35% at c=1/4/8", "c4_note": "DF2 c=4 stream +0.3..+5.3% is not separated from A; not quoted as a gain", "owner_gate": "PASS (DF2 and plain)", "greedy_parity": "head == d3ddafb4 + d72817f5 and head == its own --spec 0: 896/896 per mode at c=1/4/8 incl. bgen8; head vs plain d3ddafb4 896/896 in every mode", "credit": "Lasse (Maxrio9) & Niklas Lenz (Nipale-ai); Callita pair: CallitaCrushes/blackwell-builder-lab (MIT License)", "receipt_path": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md"},
-        "measurement_provenance": "rc3_vs_d3ddafb4 was measured on this block's commit_sha 96d5198d against d3ddafb4. Every other measured field predates it: the community1_* fields were measured on d3ddafb4 with the official pack 85d2c8607e (basalt-bench --community, engine args --gpu 0 --max-context 66661 --kv int8; not the --tier 32gb-5090 launch). c1_8k_dflash2_direct_int8_tok_s / c4_8k_agg_tok_s / c8_8k_agg_tok_s: engine 40b56029. wave8_* and peak_vram_*_8k: engine 6bd4e414 with a self-converted pack (sha256 e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5). df2_max_t8_*: rowcost receipt engine. c1_64k_tok_s / c1_512k_tok_s / peak_vram_gib_512k: private lab engine 4849207c8 (Wave-4). None of these non-community fields has been re-measured on d3ddafb4 or 96d5198d + 85d2c8607e.",
+        "measurement_provenance": "rc3_vs_d3ddafb4 was measured on 96d5198d against d3ddafb4; the current pin 63b439c9 adds 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests on 96d5198d (zero kernel edits, bit-exact text output, speed-neutral). Every other measured field predates it: the community1_* fields were measured on d3ddafb4 with the official pack 85d2c8607e (basalt-bench --community, engine args --gpu 0 --max-context 66661 --kv int8; not the --tier 32gb-5090 launch). c1_8k_dflash2_direct_int8_tok_s / c4_8k_agg_tok_s / c8_8k_agg_tok_s: engine 40b56029. wave8_* and peak_vram_*_8k: engine 6bd4e414 with a self-converted pack (sha256 e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5). df2_max_t8_*: rowcost receipt engine. c1_64k_tok_s / c1_512k_tok_s / peak_vram_gib_512k: private lab engine 4849207c8 (Wave-4). None of these non-community fields has been re-measured on d3ddafb4, 96d5198d, or 63b439c9 + 85d2c8607e.",
         "c1_8k_dflash2_direct_int8_tok_s": 607.83,
         "c4_8k_agg_tok_s": 485.12,
         "c8_8k_agg_tok_s": 546.78,
