@@ -84,10 +84,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "8554b537fb1510ceefce948373e3e0274e33bddb",
-        "previous_commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
-        "source_tree_sha": "2e427e48c291eb23c39774bb3e991959a6d867d6",
-        "engine_change_note": "8554b537 = cea5baa9 + q80p centre-seed head screen with batched value-head screen (CallitaCrushes/blackwell-builder-lab, MIT) + sm_121 DFlash2 batch-window cap for 4 <= busy slots < df2_busy_slots. One commit on cea5baa9; same source tree (2e427e48) as the measured lab build 829a9755. Greedy output identical to cea5baa9 (24,320/24,320 tokens, five decode modes, bundled pack 85d2c8607e).",
+        "commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+        "previous_commit_sha": "8554b537fb1510ceefce948373e3e0274e33bddb",
+        "engine_change_note": "Re-pinned from 8554b537 back to RC3 cea5baa9 so the DGX Spark runs the bundled dflash2-nvfp4 drafter of Pack B-Q6K (or 85d2c8607e) instead of falling back to the external BF16 drafter.",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -97,9 +96,9 @@
           "NVIDIA DGX Spark GB10 121 GiB"
         ],
         "speculative_mode": "dflash2",
-        "auto_dflash2_default": false,
-        "bundled_dflash2_pack_ok": false,
-        "pack_note": "Pinned to 8554b537. The GB10 recipe runs the legacy 4c3f4dbf3b pack + external RadixArk DFlash2 via --dflash2 <dir>. 8554b537 (like cea5baa9) does contain the auto-default commit 801d80df, but it never fires on the legacy pack (no dflash2 section) and tools/start.sh always passes --dflash2 on spark, so auto_dflash2_default stays false here: it describes the launcher/installer recipe, not the engine's capability."
+        "auto_dflash2_default": true,
+        "bundled_dflash2_pack_ok": true,
+        "pack_note": "Pinned to cea5baa9. tools/start.sh --tier spark launches a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with --spec 8 --drafter dflash2-nvfp4 and no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter."
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
@@ -158,11 +157,44 @@
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
-    "hf_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "hf_repo": "Enntity/Qwen4-35B-A3B-NVFP4",
     "base_hf_repo": "Qwen/Qwen4-35B-A3B",
     "pack_filename": "Qwen4-35B-A3B-NVFP4.basalt",
     "dflash2_hf_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "default_pack": {
+      "role": "default (fresh installs); jesdga/Qwen4-35B-A3B-Basalt @ 85d2c8607e (prebuilt_pack) is the documented alternative",
+      "name": "Pack B-Q6K",
+      "hf_repo": "aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4",
+      "revision": "9425d7907248e95455ed4d54334e140411709d3d",
+      "filename": "Qwen4-35B-A3B-NVFP4.basalt",
+      "sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+      "size_bytes": 46176596756,
+      "size_bytes_approx": "46.2 GB (43.0 GiB)",
+      "bundles_dflash2": true,
+      "dflash2_source": "RadixArk/Qwen4-35B-A3B-Dflash2 (publisher states no licence; checked 2026-12-06), attached in place with convert.py --drafter --into",
+      "source_checkpoint": {
+        "hf_repo": "Enntity/Qwen4-35B-A3B-NVFP4",
+        "revision": "1b897f6298f069b4c738eed6fb00499cdb82ea90",
+        "license": "Apache-2.0",
+        "note": "Enntity GPTQ NVFP4 routed experts (lossless type-40), converted with --dense-from official Qwen/Qwen4-35B-A3B BF16 spine at Q6_K."
+      },
+      "download": {
+        "hf_repo": "aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4",
+        "revision": "9425d7907248e95455ed4d54334e140411709d3d"
+      },
+      "kld_vs_bf16_pooled": 0.0686,
+      "kld_vs_bf16_baseline_85d2c8607e_pooled": 0.0879,
+      "top1_agreement_pct_pooled": 93.51,
+      "top1_agreement_pct_baseline_85d2c8607e_pooled": 92.66,
+      "kl_note": "Pooled KL over 34,884 rows (96 conversations, RC2 9bb44325, fp16 KV, spec 0, max_context 1024); pooled KL only, no per-workload KL breakdown.",
+      "receipts": {
+        "rtxpro6000_96gb": "receipts/rtxpro6000-bq6k-default-pack-qualify-20261206/RESULTS.md",
+        "rtxpro4500_32gb": "receipts/rtxpro4500-bq6k-default-pack-abba-20261206/RESULTS.md",
+        "dgx_spark_gb10": "receipts/gb10-bq6k-bundled-df2-verify-20261206/RESULTS.md"
+      }
+    },
     "prebuilt_pack": {
+      "role": "documented alternative pack (existing installs reuse it without re-downloading 46 GB)",
       "hf_repo": "jesdga/Qwen4-35B-A3B-Basalt",
       "revision": "85d2c8607e",
       "revision_full": "85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f",
@@ -178,7 +210,7 @@
       "top1_agreement_pct": 95.19,
       "ppl_ratio_vs_bf16": 1.0015,
       "dflash2_parity": "Bundled DFlash2 section is bit-exact with legacy 4c3f4dbf3b + external RadixArk/Qwen4-35B-A3B-Dflash2: 11/11 rows, 3,840/3,840 tokens, both == --spec 0 (internal run); model body identical (main --spec 0 pinned vs bundled 11/11).",
-      "notes": "Official upstream single-file pack with RadixArk DFlash2 bundled as a pack section (one download less than 4c3f4dbf3b + external DF2): NVFP4 routed experts, Q6_K+int8 attention/GDN/shared-expert, Q8_0 embeddings/PLE/head, BF16 vision tower, native MTP drafter + DFlash2. On sm_120 d3ddafb4 auto-selects dflash2-nvfp4 with no flags. The pack's HF README at 85d2c860 is stale (old SHA, says DFlash2 not included); the file carries the DFlash2 section. Use instead of downloading RadixArk/Qwen4-35B-A3B-NVFP4 + convert.py (fallback)."
+      "notes": "Documented alternative single-file pack with RadixArk DFlash2 bundled as a pack section: NVFP4 routed experts, Q6_K+int8 attention/GDN/shared-expert, Q8_0 embeddings/PLE/head, BF16 vision tower, native MTP drafter + DFlash2. Existing installs holding 85d2c8607e reuse it without re-downloading 46 GB. On sm_120 d3ddafb4 auto-selects dflash2-nvfp4 with no flags. The pack's HF README at 85d2c860 is stale (old SHA, says DFlash2 not included); the file carries the DFlash2 section."
     },
     "expert_profile": {
       "path": "configs/profiles/qwen4exp-40x256.prof",
@@ -196,8 +228,8 @@
       "bundles_dflash2": false,
       "external_dflash2_hf_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
       "external_dflash2_dirname": "RadixArk--Qwen4-35B-A3B-Dflash2",
-      "use": "Zero-redownload upgrade path: an existing 4c3f4dbf3b pack is kept as-is (no 46 GB re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>; scripts/install.sh and tools/start.sh detect it by exact size and wire --dflash2 automatically. Also the GB10 (817913cb) fresh-install pack.",
-      "notes": "Official upstream single-file pack built for PR #1263: NVFP4 routed experts, Q6_K+int8 attention/GDN/shared-expert, Q8_0 embeddings/PLE/head, BF16 vision tower, native MTP drafter. Omits RadixArk DFlash2: load it via --dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2 or attach via convert.py --drafter. Use instead of downloading RadixArk/Qwen4-35B-A3B-NVFP4 + convert.py (fallback)."
+      "use": "Zero-redownload upgrade path: an existing 4c3f4dbf3b pack is kept as-is (no 46 GB re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>; scripts/install.sh and tools/start.sh detect it by exact size and wire --dflash2 automatically.",
+      "notes": "Legacy upstream single-file pack built for PR #1263: NVFP4 routed experts, Q6_K+int8 attention/GDN/shared-expert, Q8_0 embeddings/PLE/head, BF16 vision tower, native MTP drafter. Omits RadixArk DFlash2: load it via --dflash2 ./models/RadixArk--Qwen4-35B-A3B-Dflash2 or attach via convert.py --drafter."
     }
   },
   "receipts": {
@@ -275,7 +307,8 @@
         "community1_decode_only_legacy_pack_ext_df2_overall_tok_s": 889.6,
         "community1_decode_only_parity": "RC2 pinned 4c3f4dbf3b + --dflash2 ext == RC2 bundled --drafter dflash2-nvfp4 == --spec 0: 11/11 rows, 3,840/3,840 tokens bit-exact (upstream main's own DF2 differed from its --spec 0 on 3/11 rows)",
         "community1_decode_only_receipt_path": "receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md",
-        "community1_upstream_main_commit": "9de6226b27"
+        "community1_upstream_main_commit": "9de6226b27",
+        "bq6k_status": "Pack B-Q6K has not yet been re-measured on RTX 5090; rc3_vs_d3ddafb4 and community1_* fields above were measured on pack 85d2c8607e."
       },
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
@@ -353,7 +386,45 @@
         "c8_8k_decode_tok_s": 1300.05,
         "c4_8k_decode_tok_s": 1054.96,
         "measured_commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
-        "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha."
+        "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha.",
+        "bq6k_default_pack_qualify": {
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "baseline_pack": "85d2c8607e (sha256 40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9)",
+          "comparison_engine": "RC3 96d5198dce32ed8c315bca29c5dfb467d818a5bc (qwen4-nvfp4-pro6000 remains pinned at d3ddafb4)",
+          "clocks": "stock 600 W / 3090 MHz max",
+          "greedy_parity": "PASS 896/896 div=0 across all modes (G0 determinism, G2 spec8/df2rel/df2nvfp4/auto-default vs spec0)",
+          "coding_tasks": "12/12",
+          "long_ctx_retrieval": "18/18 needles (16K/64K/130K, auto-DF2)",
+          "soak_c8_32k_600s": "PASS 363 ok / 0 err, 1089/1089 needles, 0 loops, drift +0.51%",
+          "kld_vs_bf16_pooled": {"bq6k": 0.0686, "baseline_85d2c8607e": 0.0879, "top1_bq6k_pct": 93.51, "top1_baseline_pct": 92.66, "note": "Pooled KL only over 34,884 rows (no per-workload KL breakdown)"},
+          "plain_owner_gate": "PASS (all 12 cells within +-1.6%)",
+          "c1_df2_stream_tok_s": {
+            "prose": 610.53,
+            "code": 551.09,
+            "conv": 490.37,
+            "structured": 495.29
+          },
+          "df2_slower_cells_vs_85d2c8607e": {
+            "structured_c1_stream_pct": -7.06,
+            "structured_c1_e2e_pct": -4.38,
+            "structured_c4_stream_pct": -1.01,
+            "structured_c4_e2e_pct": -0.64,
+            "code_c8_stream_pct": -0.68,
+            "code_c8_e2e_pct": -0.90,
+            "prose_c8_stream_pct": -1.08,
+            "prose_c8_e2e_pct": -2.20,
+            "conv_c1_stream_pct": -1.90,
+            "conv_c4_stream_pct": -2.01
+          },
+          "df2_faster_cells_vs_85d2c8607e": {
+            "prose_c1_stream_pct": 12.46,
+            "prose_c4_stream_pct": 2.10,
+            "code_c1_stream_pct": 5.94,
+            "code_c1_e2e_pct": 3.55,
+            "conv_c1_e2e_pct": 3.05
+          },
+          "receipt_path": "receipts/rtxpro6000-bq6k-default-pack-qualify-20261206/RESULTS.md"
+        }
       },
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",
@@ -376,14 +447,42 @@
         "receipt_path": "receipts/rtxpro4500-rc1-unified-4e74c440-20261204/RESULTS.md",
         "previous_receipt_path": "receipts/rtx-pro-4500-rebase1263-wave8-20261204/RESULTS.md",
         "measured_commit_sha": "4e74c440c1feafe52050b5a7c81c3d1e988e2bcc",
-        "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha."
+        "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha.",
+        "bq6k_default_pack_abba": {
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "baseline_pack": "85d2c8607e (sha256 40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9)",
+          "comparison_engine": "RC3 96d5198d (binary sha256 1f38a7b0c7e7bba4836c97383ffbedcaaecfef36fcc87c89894d7d2bd02cf6ca); qwen4-nvfp4 remains pinned at d3ddafb4",
+          "setup_caveat": "One-session ABBA speed runs used --max-running 8 --context 8704 (tier default is 4 / 33,024), stock clocks (200 W)",
+          "cells_ge_baseline": "45/48 (24 DF2 + 24 plain, stream and E2E)",
+          "slower_cell": "plain prose c=4: -1.37% stream / -0.89% E2E (not on default DF2 path, where prose c=4 is +7.53% stream / +3.52% E2E)",
+          "receipt_path": "receipts/rtxpro4500-bq6k-default-pack-abba-20261206/RESULTS.md"
+        }
       },
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "8554b537fb1510ceefce948373e3e0274e33bddb",
-        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc, systemd unit); applies to every DGX Spark run",
-        "readme_setup_aktor_verify": {"engine_commit": "8554b537fb1510ceefce948373e3e0274e33bddb", "measured_build": "829a9755 (tree-identical to 8554b537, source tree 2e427e48)", "binary_sha256": "4635b5a5e0dbac0d381c322b749b928b958874d9cfcc1952b6c2ecab8cbab43a", "binary_arch": "sm_121a", "tool": "aktor-verify 0.1.6", "pack": "4c3f4dbf3b (sha256 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625, 45,373,384,493 B)", "drafter": "external RadixArk/Qwen4-35B-A3B-Dflash2", "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a", "launcher": "tools/start.sh --tier spark", "decode_code_tok_s": 99.72, "decode_prose_tok_s": 119.8, "prefill_8k_tok_s": 3963.3, "ttft_8k_s": 2.067, "peak_memory_gib": 54.26, "sanity": "8/8", "weights": "verified", "exit_code": 0, "receipt_path": "receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md", "previous": {"engine_commit": "cea5baa9", "tool": "aktor-verify 0.1.5", "decode_code_tok_s": 93.66, "decode_prose_tok_s": 113.97, "prefill_8k_tok_s": 3953.3, "ttft_8k_s": 2.072, "receipt_path": "receipts/gb10-readme-setup-cea5baa9-20261205/RESULTS.md"}},
+        "commit_sha": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+        "previous_commit_sha": "8554b537fb1510ceefce948373e3e0274e33bddb",
+        "clocks": "No 2,200 MHz GPU clock limit configured on the cea5baa9 bundled-drafter B-Q6K verification run (board.csv peak 2,190 MHz, --profile iterate); earlier 8554b537 legacy-pack and prior runs used a 2,200 MHz GPU clock limit (nvidia-smi -lgc).",
+        "bq6k_bundled_df2_verify": {
+          "engine_commit": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "baseline_pack": "85d2c8607e (sha256 40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9)",
+          "drafter": "bundled dflash2-nvfp4 (--spec 8 --drafter dflash2-nvfp4)",
+          "profile": "speed_receipt.py --profile iterate (ABBA + reversed retry)",
+          "clocks": "No 2,200 MHz GPU clock limit configured (board.csv peak 2,190 MHz)",
+          "greedy_parity": "PASS 560/560 div=0/14 (G0 determinism and G2 df2nvfp4 vs spec0)",
+          "c1_stream_tok_s": {
+            "prose": 124.60,
+            "code": 98.85,
+            "conv": 103.06
+          },
+          "c1_stream_delta_vs_85d2c8607e_pct": {"prose": 11.30, "code": 2.21, "conv": -16.38},
+          "c1_e2e_delta_vs_85d2c8607e_pct": {"prose": 4.31, "code": 0.69, "conv": -6.53},
+          "c4_caveat": "c=4 cells were order-unstable / low-confidence across ABBA and reversed retry.",
+          "receipt_path": "receipts/gb10-bq6k-bundled-df2-verify-20261206/RESULTS.md"
+        },
+        "readme_setup_aktor_verify": {"engine_commit": "8554b537fb1510ceefce948373e3e0274e33bddb", "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc)", "measured_build": "829a9755 (tree-identical to 8554b537, source tree 2e427e48)", "binary_sha256": "4635b5a5e0dbac0d381c322b749b928b958874d9cfcc1952b6c2ecab8cbab43a", "binary_arch": "sm_121a", "tool": "aktor-verify 0.1.6", "pack": "4c3f4dbf3b (sha256 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625, 45,373,384,493 B)", "drafter": "external RadixArk/Qwen4-35B-A3B-Dflash2", "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a", "launcher": "tools/start.sh --tier spark", "decode_code_tok_s": 99.72, "decode_prose_tok_s": 119.8, "prefill_8k_tok_s": 3963.3, "ttft_8k_s": 2.067, "peak_memory_gib": 54.26, "sanity": "8/8", "weights": "verified", "exit_code": 0, "receipt_path": "receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md", "previous": {"engine_commit": "cea5baa9", "tool": "aktor-verify 0.1.5", "decode_code_tok_s": 93.66, "decode_prose_tok_s": 113.97, "prefill_8k_tok_s": 3953.3, "ttft_8k_s": 2.072, "receipt_path": "receipts/gb10-readme-setup-cea5baa9-20261205/RESULTS.md"}},
         "tier3_vs_previous_pin": {"setup": "both arms bundled pack 85d2c8607e + expert profile ac2ea854 (81,940 B), --spec 8 --dflash2 RadixArk BF16, 8K, stock clocks; relative gains only, not the README setup", "control_commit": "cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72", "c1_8k_dflash2_stream_gain_pct": {"prose": 5.55, "code": 6.29, "conv": 4.0, "structured": 3.39}, "c8_8k_dflash2_stream_gain_pct": {"prose": 3.34, "code": 4.12, "conv": 4.11, "structured": 4.61}, "c4_8k_dflash2_stream_gain_pct": {"prose": 9.0, "code": 1.21, "conv": 0.51, "structured": 2.54}, "c4_note": "c=4 prose +9.0% stream is an outlier leg; its E2E gain is +1.73%. Do not cite it.", "plain_note": "--spec 0 stream decode flat (+-0.4%); E2E 0.2-0.9% lower because prefill is about 1% slower.", "greedy_parity": "24,320/24,320 exact vs cea5baa9", "receipt_path": "receipts/gb10-n2-rc3-stack-on-cea5baa9-829a9755-tier3-20261205/RESULTS.md"},
         "legacy_fields_note": "The scalar speed fields below were measured before this pin (engines 40b560297b / cea5baa9 with other packs/profiles) and were not re-measured on 8554b537; quote readme_setup_aktor_verify for the pinned setup.",
         "c1_8k_dflash2_solo_tok_s": 106.64,
@@ -425,6 +524,11 @@
         "previous_commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
         "fields_measured_on": "rows measured before the re-pin: speed and parity fields here were measured on 6278d542 + profile 2a49b086 (MTP fields on the engine named in mtp_*commit*), not re-measured on ea100a1e + ac2ea854; current-pin per-workload speeds are in the re-pin receipt",
         "repin_receipt_path": "receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md",
+        "repin_ea100a1e_c1_server_gen_tok_s": {
+          "prose": 155.2,
+          "code": 124.2,
+          "structured": 147.6
+        },
         "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
         "power_limit_w": 180,
@@ -475,7 +579,16 @@
         "mtp_receipt_path": "receipts/rtx5060ti-16gb-interactive-20261204/RESULTS.md",
         "previous_receipt_path": "receipts/rtx5060ti-16gb-rc1-df2-cold-fix-1f760013-20261204/RESULTS.md",
         "measured_commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
-        "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha."
+        "rc2_auto_df2_note": "d3ddafb4 = measured build + host-only dflash2-nvfp4 default (zero kernel edits); calibrated fields carry over from measured_commit_sha.",
+        "bq6k_fit_check": {
+          "engine_commit": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "vram_used_mib": 14018,
+          "vram_total_mib": 16311,
+          "vram_free_mib": 1833,
+          "smoke_request": "1 short greedy MTP request (--spec 8 --drafter mtp), HTTP 200, 64 tokens at 31.1 tok/s",
+          "scope_note": "Fit check only; no ABBA, soak, or qualify run was performed on Pack B-Q6K on 16 GB."
+        }
       }
     },
     "ple_io_ram": {

@@ -25,6 +25,7 @@ import re
 import sys
 import tempfile
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
@@ -76,6 +77,10 @@ def _max_num(value: Any) -> float:
     return float(value)
 
 
+def _fmt_1dp(value: Any) -> str:
+    return str(Decimal(str(value)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
 def _fmt_tok_s(value: float) -> str:
     # 4+ digit rates drop the decimal and use a thousands separator ("1,155") so the
     # card headline keeps the same glyph count, and Space Grotesk size, as "712.3".
@@ -104,86 +109,79 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
     rspark = verified["dgx_spark_gb10"]
     r5060 = verified["rtx5060ti_16gb"]
 
-    # Hero is the balanced multi-workload calibrated c=1 8K DFlash2 HTTP figure.
-    # The community-1 overall rates (877.4 / 901.5 tok/s) are ~75% struct-weighted
-    # (greedy T=0) and are never used as a bare headline; README reports them
-    # only with the explicit per-workload (prose / code / conv / struct) breakdown.
-    hero_val = float(
-        r5090.get("c1_8k_dflash2_direct_int8_tok_s")
-        or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
-        or r5090["c1_8k_dflash2_tok_s"]
-    )
-    hero_pill_label = MASTER_PILL_LABEL
+    # Hero: latest verified lossless greedy (T=0) c=1 8K bundled DF2 prose rate
+    # on RTX PRO 6000 (Pack B-Q6K abb82cb5, stock 600 W, 896/896 exact, RC3 96d5198d).
+    r6000_bq6k = (r6000.get("bq6k_default_pack_qualify") or {}).get("c1_df2_stream_tok_s") or {}
+    if r6000_bq6k.get("prose") is not None:
+        hero_val = float(r6000_bq6k["prose"])
+        hero_pill_label = "PRO 6000 · prose greedy 8K"
+    else:
+        hero_val = float(
+            r5090.get("c1_8k_dflash2_direct_int8_tok_s")
+            or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
+            or r5090["c1_8k_dflash2_tok_s"]
+        )
+        hero_pill_label = MASTER_PILL_LABEL
     hero_speed = f"{hero_val:.1f}"
 
-    # Card 1 prefers the verified c=64 decode aggregate; falls back to c=8 decode.
-    r6000_c64 = next(
-        (
-            r6000[k]
-            for k in (
-                "c64_8k_decode_tok_s",
-                "c64_8k_decode_agg_tok_s",
-                "c64_16k_dflash2_decode_agg_tok_s",
-            )
-            if r6000.get(k) is not None
-        ),
-        None,
-    )
-    if r6000_c64 is not None:
-        r6000_headline = f"{_fmt_tok_s(float(r6000_c64))} tok/s"
-        r6000_subline = "PRO 6000 · c=64 decode"
-    elif r6000.get("c8_8k_decode_agg_tok_s") is not None:
-        r6000_headline = f"{_fmt_tok_s(float(r6000['c8_8k_decode_agg_tok_s']))} tok/s"
-        r6000_subline = "PRO 6000 · c=8 decode"
+    # Card 1: RTX 5090 RC3 96d5198d on 85d2c8607e, 450 W, greedy T=0, 896/896 exact (conv c=1).
+    r5090_rc3 = (r5090.get("rc3_vs_d3ddafb4") or {}).get("dflash2_c1_stream_tok_s") or {}
+    if r5090_rc3.get("conv") is not None:
+        conv_val = r5090_rc3["conv"]
+        r5090_conv = float(conv_val[-1] if isinstance(conv_val, (list, tuple)) else conv_val)
+        card1 = StatCard(
+            key="rtx5090_32gb",
+            headline=f"{r5090_conv:.1f} tok/s",
+            subline="5090 · conv greedy 8K",
+        )
     else:
-        r6000_headline = f"{_max_num(r6000['c8_8k_agg_tok_s']):.1f} tok/s"
-        r6000_subline = "PRO 6000 · c=8 agg"
+        r6000_c64 = float(r6000["c64_8k_decode_tok_s"])
+        card1 = StatCard(
+            key="rtxpro6000_96gb",
+            headline=f"{_fmt_tok_s(r6000_c64)} tok/s",
+            subline="PRO 6000 · c=64 decode",
+        )
 
-    # 16 GB card: per-workload c=1 8K DFlash2 decode (prose / code) from the shipped-setup
-    # receipt, never a composite. Falls back to the legacy MTP peak if the pin has no
-    # per-workload field.
-    r5060_wl = r5060.get("c1_8k_dflash2_decode_by_workload_tok_s")
-    if r5060_wl:
+    # Card 2: 16 GB pinned ea100a1e + ac2ea854 repin server-side c=1 8K DF2 generation
+    # rate (prose / code, greedy T=0, 180 W, 48/48 identical).
+    r5060_repin = r5060.get("repin_ea100a1e_c1_server_gen_tok_s") or {}
+    if r5060_repin.get("prose") is not None and r5060_repin.get("code") is not None:
+        card2 = StatCard(
+            key="rtx5060ti_16gb",
+            headline=f"{float(r5060_repin['prose']):.1f} / {float(r5060_repin['code']):.1f}",
+            subline="16 GB · prose/code greedy",
+        )
+    else:
+        r5060_wl = r5060.get("c1_8k_dflash2_decode_by_workload_tok_s") or {}
         card2 = StatCard(
             key="rtx5060ti_16gb",
             headline=f"{float(r5060_wl['prose']):.1f} / {float(r5060_wl['code']):.1f}",
-            subline="16 GB · prose / code tok/s",
-        )
-    else:
-        r5060_peak = _max_num(r5060["c1_8k_mtp_tok_s"])
-        r5060_vram = float(r5060["peak_vram_gib"])
-        card2 = StatCard(
-            key="rtx5060ti_16gb",
-            headline="16 GB · 128K",
-            subline=f"{r5060_peak:.1f} tok/s · <={r5060_vram:.1f} GB",
+            subline="16 GB · prose/code greedy",
         )
 
-    spark_solo = float(rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"])
-    spark_128k = rspark.get("c1_128k_dflash2_tok_s")
-    if spark_128k is not None:
-        spark_sub = f"DGX Spark · {float(spark_128k):.1f} @ 128K"
+    # Card 3: DGX Spark GB10 pinned cea5baa9 + Pack B-Q6K bundled DF2 c=1 8K greedy T=0
+    # (prose / code, 560/560 exact).
+    spark_bq6k = (rspark.get("bq6k_bundled_df2_verify") or {}).get("c1_stream_tok_s") or {}
+    if spark_bq6k.get("prose") is not None and spark_bq6k.get("code") is not None:
+        card3 = StatCard(
+            key="dgx_spark_gb10",
+            headline=f"{_fmt_1dp(spark_bq6k['prose'])} / {_fmt_1dp(spark_bq6k['code'])}",
+            subline="Spark · prose/code greedy",
+        )
     else:
-        spark_sub = f"DGX Spark · {float(rspark['c1_8k_dflash2_tok_s']):.1f} bal"
-    card3 = StatCard(
-        key="dgx_spark_gb10",
-        headline=f"{spark_solo:.1f} tok/s",
-        subline=spark_sub,
-    )
+        spark_solo = float(rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"])
+        card3 = StatCard(
+            key="dgx_spark_gb10",
+            headline=f"{spark_solo:.1f} tok/s",
+            subline="Spark · greedy 8K",
+        )
 
     model = BannerModel(
         model_title=model_title,
         hero_speed=hero_speed,
         hero_unit="tok/s",
         hero_pill_label=hero_pill_label,
-        cards=(
-            StatCard(
-                key="rtxpro6000_96gb",
-                headline=r6000_headline,
-                subline=r6000_subline,
-            ),
-            card2,
-            card3,
-        ),
+        cards=(card1, card2, card3),
     )
     _validate_public_clean(model)
     return model

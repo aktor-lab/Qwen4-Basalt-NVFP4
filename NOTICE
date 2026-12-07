@@ -1,0 +1,26 @@
+Qwen4 NVFP4 Recipes (Basalt)
+
+Authors (equal collaborators): Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @niklaslenz_ai).
+
+This repository's recipes, scripts, receipts, and model cards are licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Third-party components referenced or bundled by the default pack (Pack B-Q6K,
+aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 @ 9425d7907248e95455ed4d54334e140411709d3d):
+
+- Enntity/Qwen4-35B-A3B-NVFP4, https://huggingface.co/Enntity/Qwen4-35B-A3B-NVFP4
+  Revision 1b897f6298f069b4c738eed6fb00499cdb82ea90. Licensed under the Apache License, Version 2.0
+  (https://www.apache.org/licenses/LICENSE-2.0). Its GPTQ NVFP4 routed-expert tensors are
+  repackaged into a .basalt pack together with a dense spine converted from the official BF16
+  checkpoint. Changes: format conversion and requantisation of the dense spine to Q6_K.
+- Qwen/Qwen4-35B-A3B, https://huggingface.co/Qwen/Qwen4-35B-A3B
+  Base model architecture, tokenizer, and BF16 dense spine. Licensed under the Apache License,
+  Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+- RadixArk/Qwen4-35B-A3B-Dflash2, https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2
+  DFlash2 speculative drafter, bundled as the dflash2-nvfp4 pack section. That repository omits a
+  licence tag and LICENSE file (checked 2026-12-06). We do not claim it is Apache-2.0 and grant no
+  licence to the drafter weights beyond what RadixArk grants.
+
+Documented alternative pack:
+- jesdga/Qwen4-35B-A3B-Basalt @ 85d2c8607e (Jesus Gulfo / jesdga; base pack Apache-2.0; also
+  bundles RadixArk/Qwen4-35B-A3B-Dflash2 as a pack section).

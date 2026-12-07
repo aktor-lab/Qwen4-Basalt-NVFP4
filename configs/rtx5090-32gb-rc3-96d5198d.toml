@@ -1,4 +1,4 @@
-title = "Qwen4-35B-A3B RTX 5090 32 GB — RC3 sm_120 stack 96d5198d (d3ddafb4 + RC3 + d72817f5), bundled-DF2 pack 85d2c8607e, tools/start.sh --tier 32gb-5090"
+title = "Qwen4-35B-A3B RTX 5090 32 GB — RC3 sm_120 stack 96d5198d (d3ddafb4 + RC3 + d72817f5), default Pack B-Q6K (receipt measured on 85d2c8607e), tools/start.sh --tier 32gb-5090"
 authors = ["Lasse (Maxrio9 / @lasse_ai)", "Niklas Lenz (Nipale-ai / @niklaslenz_ai)"]
 upstream_credit = ["CallitaCrushes/blackwell-builder-lab (MIT License) for the q80p_center_seed + batch_vhead_screen pair (3e617cbf)"]
 engine = "https://github.com/Maxrio9/basalt"
@@ -8,11 +8,16 @@ base_revision = "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c"
 # RTX 5090 only. RTX PRO 4000 / 4500 / 5000 and RTX PRO 6000 stay on d3ddafb4.
 cards = ["RTX 5090 32 GB"]
 model = "Qwen4-35B-A3B-NVFP4.basalt"
-model_hf_repo = "jesdga/Qwen4-35B-A3B-Basalt"
-model_revision = "85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f"
-model_sha256 = "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9"
-model_size_bytes = 46176601478
+model_hf_repo = "aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4"
+model_revision = "9425d7907248e95455ed4d54334e140411709d3d"
+model_sha256 = "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48"
+model_size_bytes = 46176596756
 model_bundles_dflash2 = true
+# Historical receipt pack used for [results.qualify_vs_d3ddafb4] below (reused without re-download if already on disk):
+receipt_model_hf_repo = "jesdga/Qwen4-35B-A3B-Basalt"
+receipt_model_revision = "85d2c8607ef80f00d4f6e3a49c6d37ea695e0b1f"
+receipt_model_sha256 = "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9"
+receipt_model_size_bytes = 46176601478
 legacy_model_revision = "4c3f4dbf3b"
 legacy_model_sha256 = "1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625"
 legacy_extra_args = ["--dflash2", "<path-to-RadixArk--Qwen4-35B-A3B-Dflash2>"]

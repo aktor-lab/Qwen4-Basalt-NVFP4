@@ -27,21 +27,28 @@ Usage: ./scripts/install.sh [options]
 Clones and builds Maxrio9/basalt pinned strictly to the matching Blackwell tier
 and 40-char commit SHA recorded in ENGINE_PIN.json, then discovers existing local
 weights, DFlash2 drafters, or .basalt packs before downloading anything new.
-With --download-weights, the default fast-path is the official prebuilt pack
-(jesdga/Qwen4-35B-A3B-Basalt, Apache-2.0, SHA-256 verified; no convert.py step).
+With --download-weights, the default fast-path is the prebuilt Pack B-Q6K
+(aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4, SHA-256 verified; no convert.py step;
+Enntity/Qwen4-35B-A3B-NVFP4 experts & Qwen/Qwen4-35B-A3B BF16 dense spine Apache-2.0;
+see NOTICE for bundled RadixArk DFlash2 terms).
 
-Packs (ENGINE_PIN.json weights.prebuilt_pack / weights.legacy_pack):
-  Fresh sm_120 install -> bundled-DF2 pack 85d2c8607e ONLY. On qwen4-nvfp4 / qwen4-nvfp4-pro6000
-                          (d3ddafb4) and qwen4-nvfp4-rtx5090 (63b439c9, RC3 96d5198d + multi-image fix)
-                          DFlash2 is auto-selected from the pack, so
-                          RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
+Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.legacy_pack):
+  Fresh sm_120 install -> bundled-DF2 Pack B-Q6K ONLY (aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 @
+                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 /
+                          qwen4-nvfp4-pro6000 (d3ddafb4) and qwen4-nvfp4-rtx5090 (63b439c9,
+                          RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
+                          so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
                           (ea100a1e) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
-  Fresh GB10 install   -> legacy pack 4c3f4dbf3b + external RadixArk DFlash2 (the GB10 recipe on
-                          8554b537 is qualified on the legacy pack + external drafter).
+  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is RC3 cea5baa9
+                          and tools/start.sh --tier spark uses the pack's dflash2-nvfp4 drafter
+                          (no external drafter). An existing legacy 4c3f4dbf3b pack still works
+                          with --dflash2.
   Existing pack        -> NEVER re-downloaded. Identified by exact size (instant; --verify-pack
-                          adds a cached SHA-256). A legacy 4c3f4dbf3b pack is reused with the
-                          external DFlash2 dir wired via --dflash2 (bit-exact, zero 46 GB re-download).
+                          adds a cached SHA-256). Existing 85d2c8607e (documented alternative)
+                          and legacy 4c3f4dbf3b packs are reused without re-downloading 46 GB;
+                          a legacy 4c3f4dbf3b pack is wired with the external DFlash2 dir via
+                          --dflash2 (bit-exact, zero 46 GB re-download).
 
 Tier-to-branch mapping (ENGINE_PIN.json):
   sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10
@@ -62,8 +69,8 @@ Options:
   --cuda-root PATH     CUDA toolkit root if nvcc is not on PATH
   --jobs N             Parallel build jobs (default: nproc)
   --download-weights   Download missing HuggingFace weights into --weights-dir (only if not found locally);
-                       fetches the prebuilt jesdga/Qwen4-35B-A3B-Basalt .basalt pack (SHA-256 verified)
-  --from-safetensors   With --download-weights: download RadixArk NVFP4 safetensors + convert.py
+                       fetches the default prebuilt Pack B-Q6K .basalt pack (SHA-256 verified)
+  --from-safetensors   With --download-weights: download Enntity/Qwen4-35B-A3B-NVFP4 safetensors + convert.py
                        instead of the prebuilt pack (fallback path)
   --skip-weights       Skip local-weight discovery and conversion/download checks
   --verify-pack        Also SHA-256-verify an existing pack (cached in <weights-dir>/.pack-sha256-cache)
@@ -352,6 +359,13 @@ print(f"PREBUILT_REVISION={shlex.quote(str(prebuilt.get('revision', '')))}")
 print(f"PREBUILT_FILENAME={shlex.quote(str(prebuilt.get('filename', weights['pack_filename'])))}")
 print(f"PREBUILT_SHA256={shlex.quote(str(prebuilt.get('sha256', '')))}")
 print(f"PREBUILT_SIZE={shlex.quote(str(prebuilt.get('size_bytes', '')))}")
+default = weights.get("default_pack") or {}
+default_dl = default.get("download") or {}
+print(f"DEFAULT_HF_REPO={shlex.quote(str(default_dl.get('hf_repo') or default.get('hf_repo', '')))}")
+print(f"DEFAULT_REVISION={shlex.quote(str(default_dl.get('revision') or default.get('revision', '')))}")
+print(f"DEFAULT_FILENAME={shlex.quote(str(default.get('filename', weights['pack_filename'])))}")
+print(f"DEFAULT_SHA256={shlex.quote(str(default.get('sha256', '')))}")
+print(f"DEFAULT_SIZE={shlex.quote(str(default.get('size_bytes', '')))}")
 legacy = weights.get("legacy_pack") or {}
 print(f"LEGACY_HF_REPO={shlex.quote(str(legacy.get('hf_repo', '')))}")
 print(f"LEGACY_REVISION={shlex.quote(str(legacy.get('revision', '')))}")
@@ -518,7 +532,7 @@ file_size_bytes() {
 classify_pack() {
   local size
   size="$(file_size_bytes "$1")"
-  if [[ -n "$PREBUILT_SIZE" && "$size" == "$PREBUILT_SIZE" ]]; then
+  if [[ -n "$DEFAULT_SIZE" && "$size" == "$DEFAULT_SIZE" ]] || [[ -n "$PREBUILT_SIZE" && "$size" == "$PREBUILT_SIZE" ]]; then
     echo "bundled"
   elif [[ -n "$LEGACY_SIZE" && "$size" == "$LEGACY_SIZE" ]]; then
     echo "legacy"
@@ -554,10 +568,18 @@ verify_sha256() {
   [[ "$(cached_sha256 "$1")" == "$2" ]]
 }
 
-# Fresh-install pack for this pin: bundled-DF2 85d2c8607e where bundled_dflash2_pack_ok (all
-# sm_120 pins), legacy 4c3f4dbf3b otherwise (GB10 8554b537 recipe: legacy pack + external drafter).
+# Fresh-install pack for this pin: bundled-DF2 Pack B-Q6K (weights.default_pack) where
+# bundled_dflash2_pack_ok (all sm_120 pins and GB10 cea5baa9), falling back to alternative
+# 85d2c8607e (weights.prebuilt_pack) or legacy 4c3f4dbf3b.
 select_fresh_pack() {
-  if [[ "$PIN_BUNDLED_OK" == "1" || -z "$LEGACY_HF_REPO" ]]; then
+  if [[ "$PIN_BUNDLED_OK" == "1" && -n "$DEFAULT_HF_REPO" && -n "$DEFAULT_SHA256" ]]; then
+    FRESH_KIND="bundled"
+    FRESH_HF_REPO="$DEFAULT_HF_REPO"
+    FRESH_REVISION="$DEFAULT_REVISION"
+    FRESH_FILENAME="$DEFAULT_FILENAME"
+    FRESH_SHA256="$DEFAULT_SHA256"
+    FRESH_SIZE="$DEFAULT_SIZE"
+  elif [[ "$PIN_BUNDLED_OK" == "1" || -z "$LEGACY_HF_REPO" ]]; then
     FRESH_KIND="bundled"
     FRESH_HF_REPO="$PREBUILT_HF_REPO"
     FRESH_REVISION="$PREBUILT_REVISION"
@@ -574,13 +596,13 @@ select_fresh_pack() {
   fi
 }
 
-# Official upstream prebuilt pack (no convert.py step). Returns non-zero if unavailable.
+# Prebuilt pack download (no convert.py step). Returns non-zero if unavailable.
 download_prebuilt_pack() {
   [[ -n "$FRESH_HF_REPO" && -n "$FRESH_SHA256" ]] || return 1
   [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
   local dest="$WEIGHTS_DIR/$FRESH_FILENAME"
   check_free_space "$WEIGHTS_DIR" "$FRESH_SIZE" "$(file_size_bytes "$dest" 2>/dev/null || echo 0)" "prebuilt pack"
-  echo "[install] Downloading prebuilt pack $FRESH_HF_REPO@$FRESH_REVISION ($FRESH_FILENAME, $FRESH_KIND, Apache-2.0, credit: Jesus Gulfo / jesdga)"
+  echo "[install] Downloading prebuilt pack $FRESH_HF_REPO@$FRESH_REVISION ($FRESH_FILENAME, $FRESH_KIND; see NOTICE for component licences)"
   run_cmd "${HF_CLI:-hf}" download "$FRESH_HF_REPO" "$FRESH_FILENAME" \
     ${FRESH_REVISION:+--revision "$FRESH_REVISION"} --local-dir "$WEIGHTS_DIR" || return 1
   if [[ "$DRY_RUN" -eq 1 ]]; then
@@ -692,6 +714,10 @@ def find_hf_dir(patterns: list[str], require_safetensors: bool = False) -> str:
 found_pack = find_pack()
 found_nvfp4 = find_hf_dir(
     [
+        "models--Enntity--Qwen4-35B-A3B-NVFP4",
+        "Enntity--Qwen4-35B-A3B-NVFP4",
+        "Enntity/Qwen4-35B-A3B-NVFP4",
+        "*/Enntity--Qwen4-35B-A3B-NVFP4",
         "models--RadixArk--Qwen4-35B-A3B-NVFP4",
         "RadixArk--Qwen4-35B-A3B-NVFP4",
         "RadixArk/Qwen4-35B-A3B-NVFP4",
@@ -844,7 +870,12 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
 
   if [[ "$VERIFY_PACK" -eq 1 && -f "$RESOLVED_PACK" && ( "$RESOLVED_PACK_KIND" == "bundled" || "$RESOLVED_PACK_KIND" == "legacy" ) ]]; then
     if [[ "$RESOLVED_PACK_KIND" == "bundled" ]]; then
-      EXPECTED_SHA="$PREBUILT_SHA256"
+      # Two bundled-DF2 packs exist: pick the expected sha by exact size.
+      if [[ -n "$DEFAULT_SIZE" && "$(file_size_bytes "$RESOLVED_PACK")" == "$DEFAULT_SIZE" ]]; then
+        EXPECTED_SHA="$DEFAULT_SHA256"
+      else
+        EXPECTED_SHA="$PREBUILT_SHA256"
+      fi
     else
       EXPECTED_SHA="$LEGACY_SHA256"
     fi
@@ -857,14 +888,14 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + auto_dflash2_default pin (d3ddafb4) -> no: dflash2-nvfp4 is auto-selected from the pack.
-  #   dflash2 pins otherwise (legacy / custom pack, or GB10) -> yes: wire --dflash2 <dir>.
+  #   bundled + auto_dflash2_default pin (d3ddafb4, 63b439c9, cea5baa9) -> no: dflash2-nvfp4 is used from the pack.
+  #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
   #   16 GB (ea100a1e, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
   NEED_EXT_DF2=0
   if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then
     if [[ "$PACK_PRESENT" -eq 1 ]]; then
-      echo "[install] Bundled-DF2 pack $PREBUILT_REVISION detected: no external DFlash2 needed; $PIN_COMMIT auto-selects dflash2-nvfp4 (omit --dflash2)."
+      echo "[install] Bundled-DF2 pack detected: no external DFlash2 needed; $PIN_COMMIT uses the pack's dflash2-nvfp4 drafter (omit --dflash2)."
     fi
   elif [[ "$PIN_SPEC_MODE" == "dflash2" ]]; then
     NEED_EXT_DF2=1

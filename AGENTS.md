@@ -25,7 +25,7 @@ Recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_a
 
 ## 3. Get the weights
 
-- Prefer the prebuilt pack named in `ENGINE_PIN.json` (`weights.prebuilt_pack`), and check its size and SHA-256.
+- Prefer the default prebuilt pack named in `ENGINE_PIN.json` (`weights.default_pack`, Pack B-Q6K; documented alternative `weights.prebuilt_pack` `85d2c8607e`), and check its size and SHA-256.
 - A legacy pack (`weights.legacy_pack`) still works: run it with the external DFlash2 drafter as `README.md` describes.
 
 ## 4. Run
@@ -43,7 +43,7 @@ Recipes by **Lasse (`Maxrio9`)** and **Niklas Lenz (`Nipale-ai` / `@niklaslenz_a
   uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
   ```
 
-  `./basalt` is the Basalt checkout you built; `--engine-version` passes its commit because the server reports only `basalt 0.6.2`. `aktor.json` accepts both official packs (bundled-DFlash2 `85d2c8607e` and legacy `4c3f4dbf3b`). It needs uv and Python 3.9+,
+  `./basalt` is the Basalt checkout you built; `--engine-version` passes its commit because the server reports only `basalt 0.6.2`. `aktor.json` accepts all three official packs (default Pack B-Q6K `abb82cb5`, alternative bundled-DFlash2 `85d2c8607e`, and legacy `4c3f4dbf3b`). It needs uv and Python 3.9+,
   runs locally and uploads nothing (without uv: `pipx run --spec git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify ...`).
 - Exit `0`: report success and show the path to `receipt.png`. Exit `2` (sanity failed) or `3` (below the recipe's
   expected range): do not report success; show the receipt and the failing check. Exit `1`: tool error; show it.
