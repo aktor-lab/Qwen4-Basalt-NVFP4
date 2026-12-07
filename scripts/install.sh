@@ -19,6 +19,7 @@ SKIP_WEIGHTS=0
 UNSAFE_DEV_REF=""
 DRY_RUN=0
 VERIFY_PACK=0
+UPGRADE_PACK=0
 
 usage() {
   cat <<'EOF'
@@ -34,30 +35,33 @@ see NOTICE for bundled RadixArk DFlash2 terms).
 
 Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.legacy_pack):
   Fresh sm_120 install -> bundled-DF2 Pack B-Q6K ONLY (aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 @
-                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 /
-                          qwen4-nvfp4-pro6000 (d3ddafb4) and qwen4-nvfp4-rtx5090 (63b439c9,
+                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (27d7d9038),
+                          qwen4-nvfp4-pro6000 (RC4 5cb0ac3f), and qwen4-nvfp4-rtx5090 (63b439c9,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
                           (ea100a1e) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
-  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is RC3 cea5baa9
-                          and tools/start.sh --tier spark uses the pack's dflash2-nvfp4 drafter
-                          (no external drafter). An existing legacy 4c3f4dbf3b pack still works
-                          with --dflash2.
-  Existing pack        -> NEVER re-downloaded. Identified by exact size (instant; --verify-pack
-                          adds a cached SHA-256). Existing 85d2c8607e (documented alternative)
-                          and legacy 4c3f4dbf3b packs are reused without re-downloading 46 GB;
-                          a legacy 4c3f4dbf3b pack is wired with the external DFlash2 dir via
-                          --dflash2 (bit-exact, zero 46 GB re-download).
+  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is RC4 7847797f0
+                          and tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4
+                          for the pack's bundled drafter (no external drafter). An existing legacy
+                          4c3f4dbf3b pack still works with --dflash2.
+  Existing pack        -> Identified by exact size (instant; --verify-pack adds a cached SHA-256).
+                          An existing Pack B-Q6K (46,176,596,756 B) is reused silently. Older packs
+                          (85d2c8607e, legacy 4c3f4dbf3b, or custom) continue working with these
+                          updated engines if kept, though upgrading to the newer, more accurate
+                          Pack B-Q6K (pooled KLD 0.0686 vs 0.0879) is advised: interactive runs
+                          prompt whether to download Pack B-Q6K or keep the existing pack; non-
+                          interactive runs keep the existing pack untouched unless --upgrade-pack
+                          is passed.
 
 Tier-to-branch mapping (ENGINE_PIN.json):
-  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10
-  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000
+  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (RC4 7847797f0)
+  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (RC4 5cb0ac3f)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (RC3 63b439c9)
-  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (d3ddafb4)
-  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates
+  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (27d7d9038)
+  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (ea100a1e)
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
-  --tier 32gb-5090 is passed on another card, the d3ddafb4 pin is used. Dry runs read the
+  --tier 32gb-5090 is passed on another card, the 27d7d9038 pin is used. Dry runs read the
   name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
 
 Options:
@@ -74,6 +78,8 @@ Options:
                        instead of the prebuilt pack (fallback path)
   --skip-weights       Skip local-weight discovery and conversion/download checks
   --verify-pack        Also SHA-256-verify an existing pack (cached in <weights-dir>/.pack-sha256-cache)
+  --upgrade-pack       If an older local .basalt pack is found, back it up (if at the default path)
+                       and download the newer, more accurate Pack B-Q6K (SHA-256 verified)
   --unsafe-dev REF     Bypass pin lock and checkout an unpinned branch/ref (NOT FOR RELEASE)
   --dry-run            Print exact commands without cloning, building, or calling nvidia-smi (with --arch 120|121)
   -h, --help           Show this help text
@@ -132,6 +138,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --verify-pack)
       VERIFY_PACK=1
+      shift
+      ;;
+    --upgrade-pack)
+      UPGRADE_PACK=1
       shift
       ;;
     -h|--help)
@@ -244,9 +254,9 @@ resolve_tier_and_branch() {
       if [[ -z "$gpu_name" ]] || is_rtx5090_name "$gpu_name"; then
         PIN_KEY="qwen4-nvfp4-rtx5090"
       else
-        # RC3 63b439c9 (on 96d5198d) is gated on the RTX 5090 only; other 32 GB-class cards stay on d3ddafb4.
+        # RC3 63b439c9 (on 96d5198d) is gated on the RTX 5090 only; other 32 GB-class cards stay on 27d7d9038.
         PIN_KEY="qwen4-nvfp4"
-        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the d3ddafb4 pin (qwen4-nvfp4)." >&2
+        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the 27d7d9038 pin (qwen4-nvfp4)." >&2
       fi
       ;;
     32gb-pro4500)
@@ -569,7 +579,7 @@ verify_sha256() {
 }
 
 # Fresh-install pack for this pin: bundled-DF2 Pack B-Q6K (weights.default_pack) where
-# bundled_dflash2_pack_ok (all sm_120 pins and GB10 cea5baa9), falling back to alternative
+# bundled_dflash2_pack_ok (all sm_120 pins and GB10 7847797f0), falling back to alternative
 # 85d2c8607e (weights.prebuilt_pack) or legacy 4c3f4dbf3b.
 select_fresh_pack() {
   if [[ "$PIN_BUNDLED_OK" == "1" && -n "$DEFAULT_HF_REPO" && -n "$DEFAULT_SHA256" ]]; then
@@ -638,6 +648,27 @@ download_missing_pack() {
     echo "[install] Prebuilt pack unavailable; falling back to $HF_REPO + convert.py."
   fi
   download_and_convert_safetensors
+}
+
+# Upgrade an older local .basalt pack to the default Pack B-Q6K without clobbering it.
+upgrade_to_default_pack() {
+  local dest="$WEIGHTS_DIR/$FRESH_FILENAME"
+  local backup=""
+  if [[ -e "$dest" ]]; then
+    check_free_space "$WEIGHTS_DIR" "$FRESH_SIZE" 0 "Pack B-Q6K upgrade"
+    backup="${dest}.prev"
+    echo "[install] Moving existing pack at $dest to $backup before downloading Pack B-Q6K ..."
+    run_cmd mv -f "$dest" "$backup"
+  fi
+  if ! download_prebuilt_pack; then
+    if [[ -n "$backup" ]]; then
+      echo "Error: Pack B-Q6K download failed. Your previous pack is preserved at $backup." >&2
+    fi
+    exit 1
+  fi
+  if [[ -n "$backup" ]]; then
+    echo "[install] Pack B-Q6K installed at $dest (previous pack preserved at $backup)."
+  fi
 }
 
 discover_local_assets() {
@@ -835,10 +866,43 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   eval "$(discover_local_assets)"
 
   if [[ -n "$DISCOVERED_PACK" ]]; then
-    RESOLVED_PACK="$DISCOVERED_PACK"
-    RESOLVED_PACK_KIND="$(classify_pack "$RESOLVED_PACK")"
-    PACK_PRESENT=1
-    echo "[install] Reusing existing local .basalt pack (never re-downloaded): $RESOLVED_PACK"
+    DISCOVERED_SIZE="$(file_size_bytes "$DISCOVERED_PACK")"
+    if [[ -n "$DEFAULT_SIZE" && "$DISCOVERED_SIZE" == "$DEFAULT_SIZE" ]]; then
+      RESOLVED_PACK="$DISCOVERED_PACK"
+      RESOLVED_PACK_KIND="$(classify_pack "$RESOLVED_PACK")"
+      PACK_PRESENT=1
+      echo "[install] Reusing existing local Pack B-Q6K .basalt pack: $RESOLVED_PACK"
+    else
+      echo "[install] Notice: Existing local pack found ($DISCOVERED_PACK), which is older than the new default Pack B-Q6K."
+      echo "[install] These updated recipes default to a newer, more accurate NVFP4 pack: Pack B-Q6K"
+      echo "[install] ($DEFAULT_HF_REPO, pooled KLD 0.0686 vs 0.0879 baseline)."
+      echo "[install] Your existing pack continues working with these updated engine commits if you prefer to keep it,"
+      echo "[install] though upgrading to Pack B-Q6K is advised for higher accuracy."
+      DO_UPGRADE=0
+      if [[ "$UPGRADE_PACK" -eq 1 ]]; then
+        DO_UPGRADE=1
+      elif [[ -t 0 ]] && [[ "$DRY_RUN" -eq 0 ]]; then
+        REPLY=""
+        read -r -p "Download the newer, more accurate Pack B-Q6K (46.2 GB) now, or keep your existing pack? [y/N]: " REPLY || true
+        if [[ "$REPLY" =~ ^[Yy]$ ]]; then
+          DO_UPGRADE=1
+        fi
+      fi
+      if [[ "$DO_UPGRADE" -eq 1 ]]; then
+        upgrade_to_default_pack
+        PACK_PRESENT=1
+      else
+        RESOLVED_PACK="$DISCOVERED_PACK"
+        RESOLVED_PACK_KIND="$(classify_pack "$RESOLVED_PACK")"
+        PACK_PRESENT=1
+        echo "[install] Reusing existing local .basalt pack: $RESOLVED_PACK"
+        echo "[install] To upgrade to the newer, more accurate Pack B-Q6K later, run:"
+        echo "  ./scripts/install.sh --upgrade-pack"
+        echo "  # or download manually:"
+        echo "  hf download $DEFAULT_HF_REPO $DEFAULT_FILENAME --revision $DEFAULT_REVISION --local-dir $WEIGHTS_DIR"
+        echo "  echo \"$DEFAULT_SHA256  $WEIGHTS_DIR/$DEFAULT_FILENAME\" | sha256sum -c -"
+      fi
+    fi
   elif [[ -n "$DISCOVERED_NVFP4" ]]; then
     echo "[install] Reusing existing local NVFP4 checkpoint (skipping download): $DISCOVERED_NVFP4"
     RESOLVED_PACK="$WEIGHTS_DIR/$PACK_NAME"
@@ -888,7 +952,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + auto_dflash2_default pin (d3ddafb4, 63b439c9, cea5baa9) -> no: dflash2-nvfp4 is used from the pack.
+  #   bundled + auto_dflash2_default pin (27d7d9038, 5cb0ac3f, 63b439c9, 7847797f0) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
   #   16 GB (ea100a1e, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.

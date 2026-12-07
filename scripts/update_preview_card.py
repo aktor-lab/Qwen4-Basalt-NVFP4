@@ -159,13 +159,15 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
             subline="16 GB · prose/code greedy",
         )
 
-    # Card 3: DGX Spark GB10 pinned cea5baa9 + Pack B-Q6K bundled DF2 c=1 8K greedy T=0
-    # (prose / code, 560/560 exact).
+    # Card 3: DGX Spark GB10 pinned RC4 7847797f0 (measured on 099555817, identical kernels) +
+    # Pack B-Q6K bundled DF2 c=1 8K greedy T=0 (prose / code, 2,200 MHz clock limit, exact parity).
+    spark_rc4 = (rspark.get("rc4_7847797f0_qualify") or {}).get("c1_stream_tok_s") or {}
     spark_bq6k = (rspark.get("bq6k_bundled_df2_verify") or {}).get("c1_stream_tok_s") or {}
-    if spark_bq6k.get("prose") is not None and spark_bq6k.get("code") is not None:
+    spark_c1 = spark_rc4 if (spark_rc4.get("prose") is not None and spark_rc4.get("code") is not None) else spark_bq6k
+    if spark_c1.get("prose") is not None and spark_c1.get("code") is not None:
         card3 = StatCard(
             key="dgx_spark_gb10",
-            headline=f"{_fmt_1dp(spark_bq6k['prose'])} / {_fmt_1dp(spark_bq6k['code'])}",
+            headline=f"{_fmt_1dp(spark_c1['prose'])} / {_fmt_1dp(spark_c1['code'])}",
             subline="Spark · prose/code greedy",
         )
     else:

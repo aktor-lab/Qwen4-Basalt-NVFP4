@@ -63,7 +63,18 @@ We report per-workload (`prose` / `code` / `conv` / `structured`) results and di
 
 ### RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
-Compared against `85d2c8607e` on RC3 `96d5198d` (note: the `qwen4-nvfp4-pro6000` release pin remains on `d3ddafb4`), stock `600 W` clocks, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, 400 tokens, 3 reps):
+**Pinned RC4 [`5cb0ac3f`](https://github.com/Maxrio9/basalt/commit/5cb0ac3ffa3de52cf4789dd73120efe8b4443792) (`qwen4-nvfp4-pro6000`) vs `d3ddafb4`** on Pack B-Q6K, stock `600 W` clocks, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32`):
+
+- **Correctness & stability:** `704/704` bit-exact greedy parity (`spec 0`, `spec 8`, self-consistency), `18/18` long-context retrieval (`16K` / `64K` / `127K`, `6/6` exact parity), `221/221` 32K `c=8` 360 s soak (`663/663` needles, `0` err, drift `-0.93%`), plus 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes (`26/26` HTTP 200 on 8-slot `131K` image+text repro).
+- **Bundled DFlash2 per-workload stream decode (`prose` / `code` / `conv` / `structured`):**
+  - `c=1`: `477.52` (`-0.89%`) / `480.30` (`-0.03%`) / `462.62` (`-0.24%`) / `534.68` (`+0.21%`) — zero regression outside spread
+  - `c=8`: **`160.42 (+18.00%)`** / **`158.45 (+11.19%)`** / **`163.87 (+12.63%)`** / **`177.80 (+16.70%)`**
+  - `c=16`: **`108.22 (+21.97%)`** / **`106.50 (+17.85%)`** / **`108.70 (+20.34%)`** / **`112.28 (+18.48%)`**
+  - `c=32`: **`72.11 (+15.75%)`** / **`70.63 (+17.29%)`** / **`69.52 (+14.80%)`** / **`68.84 (+17.68%)`**
+  - `c=64`: **`43.48 (+16.91%)`** / **`43.85 (+17.25%)`** / **`44.08 (+17.45%)`** / **`43.07 (+15.78%)`**
+- **Plain (`--spec 0`):** neutral at `c=1/8`, `+1.37%..+2.50%` at `c=16`, `+12.67%..+13.09%` at `c=32`, `+12.70%..+17.49%` at `c=64`.
+
+Earlier Pack B-Q6K vs `85d2c8607e` comparison on RC3 `96d5198d` (stock `600 W` clocks, 8K prompts, 400 tokens):
 
 - **Correctness & stability:** exact greedy parity **896/896 `div=0`** across all modes (`G0` determinism + `G2` `spec 8` / `df2rel` / `df2nvfp4` / auto-default vs `spec 0`), coding **12/12**, long-context retrieval (`16K` / `64K` / `130K`) **18/18** needles, `c=8` 32K 600 s soak **PASS** (`363` ok / `0` err, `1,089/1,089` needles, `0` loops, drift `+0.51%`), plain (`--spec 0`) decode **PASS** (all 12 cells within `±1.6%`, pack-neutral).
 - **Bundled DF2 gains:** `prose c=1` **+12.46%** stream (`610.53` vs `542.88` tok/s), `prose c=4` **+2.10%** stream, `code c=1` **+5.94%** stream / **+3.55%** E2E, `conv c=1` **+3.05%** E2E.
@@ -71,7 +82,7 @@ Compared against `85d2c8607e` on RC3 `96d5198d` (note: the `qwen4-nvfp4-pro6000`
 
 ### RTX PRO 4500 Blackwell 32 GB (`sm_120`)
 
-One-session cold ABBA against `85d2c8607e` on RC3 `96d5198d` (binary `1f38a7b0`; `qwen4-nvfp4` remains pinned at `d3ddafb4`), stock `200 W` clocks, speed runs at `--max-running 8 --context 8704`:
+Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350ab598746ae51d5883fa499289a) (`qwen4-nvfp4`: Unified RC2 `d3ddafb4` + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes; `26/26` HTTP 200 on 8-slot `131K` image+text repro, `640/640` exact parity, speed-neutral). Earlier one-session cold ABBA against `85d2c8607e` on RC3 `96d5198d` (binary `1f38a7b0`), stock `200 W` clocks, speed runs at `--max-running 8 --context 8704`:
 
 - **Pack B-Q6K `>=` baseline in 45/48 cells** (all 24 DF2 cells between `-0.24%` and `+15.17%`; e.g., `c=1` DF2 stream `prose +9.00%`, `code +7.82%`, `conv +2.86%`, `structured +10.76%`).
 - **Slower cell disclosed:** `plain prose c=4` **-1.37%** stream / **-0.89%** E2E (not on the default DF2 path, where `prose c=4` is `+7.53%` stream / `+3.52%` E2E).
@@ -79,11 +90,14 @@ One-session cold ABBA against `85d2c8607e` on RC3 `96d5198d` (binary `1f38a7b0`;
 
 ### DGX Spark GB10 121 GiB (`sm_121`)
 
-Verified on `qwen4-nvfp4-gb10` pinned RC3 `cea5baa9` with bundled `dflash2-nvfp4` (`--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`), `speed_receipt.py --profile iterate` (ABBA + reversed retry), **no `2,200 MHz` GPU clock limit configured** (`board.csv` peak `2,190 MHz`):
+Pinned to RC4 [`7847797f0`](https://github.com/Maxrio9/basalt/commit/7847797f00ee7c53fca39d88c256f29ab7da3299) (`qwen4-nvfp4-gb10`: `hc_fused_batched_kernel` + `--dense-from` / `--dense-q8-0` + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`. Tier-3 qualified (measured on `099555817`, identical kernels) vs `8554b537` with a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`):
 
-- **Exact greedy parity:** **560/560 `div=0/14`** (`G0` determinism and `G2` `df2nvfp4` vs `spec 0`).
-- **`c=1` stream vs `85d2c8607e`:** `prose` **+11.3%** (`124.60` vs `111.95` tok/s), `code` **+2.21%** (`98.85` vs `96.72` tok/s).
-- **`c=4` caveat:** `c=4` cells were order-unstable / low-confidence across ABBA and reversed retry.
+- **Correctness & stability:** `12/12` (`spec 0`, `spec 8`, G2) + `64/64` (`c=64`) exact greedy parity, `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` 32K soak (`330/330` needles, `0` err, drift `+5.01%`), `26/26` HTTP 200 on 8-slot `131K` multi-image repro (`--vision dynamic` and `--vision cpu`).
+- **Bundled DF2 per-workload stream decode (`prose` / `code` / `conv` / `structured`, 0 regressions across all 16 cells):**
+  - `c=1` (8K): `128.95` (`+0.65%`) / **`110.30 (+1.89%)`** / **`100.37 (+2.17%)`** / **`113.00 (+1.77%)`**
+  - `c=4` (8K): **`56.07 (+8.13%)`** / `48.38` (`+0.00%`) / **`49.90 (+3.37%)`** / `51.57` (`+3.25%`)
+  - `c=8` (8K): **`34.85 (+1.93%)`** / **`34.96 (+2.72%)`** / **`33.40 (+2.05%)`** / **`32.72 (+1.52%)`**
+  - `c=64` (2K): **`7.19 (+8.13%)`** / **`7.36 (+8.00%)`** / **`7.22 (+7.85%)`** / **`6.93 (+7.53%)`**
 
 ### RTX 5060 Ti 16 GB (`sm_120`)
 
