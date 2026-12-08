@@ -65,6 +65,7 @@ HOST="127.0.0.1"
 PORT="8080"
 GPU_INDEX="0"
 DRY_RUN=0
+BENCH=0
 EXTRA_ARGS=()
 
 usage() {
@@ -74,10 +75,10 @@ Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt>
 Tiers (32gb-5090 on RTX 5090: RC3 63b439c9; 32gb-pro4500 and non-5090 cards: 27d7d9038;
 96gb: RC5 a012d6df; 16gb: ea100a1e, no DFlash2 auto-default; spark: 95ece74e7. scripts/install.sh builds the pinned engine):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: ea100a1e has no auto-default; 85d2c8607e + ea100a1e + profile ac2ea854 + RadixArk drafter, stock clocks, 8K prompts, this launcher over HTTP, prose/code/structured: median_agg_decode_tok_s, c=1 per-stream decode 41.6/38.8/41.0, c=4 aggregate 30.7/27.2/27.9, c=8 aggregate 25.9/28.6/30.2 tok/s (aggregate over a window that includes the later streams' serialized 8K prefills, so below c=1); server-side c=1 generation 155.2/124.2/147.6; no conv figure: harness-invalid, prompt drift 1.16% > 1%)
-  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (df2_max_t=40,df2_solo_policy=0,q80p_2048=1 at <=8704 ctx; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
+  32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (default ctx 32768 with df2_max_t=8,df2_solo_policy=0; --bench or --context 8704 uses peak 8K tuning df2_max_t=40,df2_solo_policy=0,q80p_2048=1; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (27d7d9038; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
-  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 RC5 a012d6df (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1; prose c=1 618.8 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f) or --mode plain (hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1) or --mode mtp, direct PLE + INT8 KV
-  spark         DGX Spark GB10 121 GiB (sm_121) — 95ece74e7 (RC5 exact FP32 default), mapped unified-memory PLE + bundled dflash2-nvfp4 (--spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1; --max-running 1 adds a3b_down_stream_min=1000000). For c>=8 batched serving only, opt in to B2 scaled-FP16 GDN state (measured KL 0.0160 / upper95 0.0212; not for c=1) by appending: -- --exp gdn_state_dtype=fp16_scaled
+  96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 RC5 a012d6df (a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1; prose c=1 618.8 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f) or --mode plain (hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1) or --mode mtp, direct PLE + INT8 KV, default ctx 131072 (--bench uses 8704)
+  spark         DGX Spark GB10 121 GiB (sm_121) — 95ece74e7 (RC5 exact FP32 default), mapped unified-memory PLE + INT8 KV + Elastic KV + bundled dflash2-nvfp4 (--spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1; default ctx 131072, --bench uses 8704; --max-running 1 adds a3b_down_stream_min=1000000; opt in to manual HTTP VRAM resize via -- --vram-elastic). For c>=8 batched serving only, opt in to B2 scaled-FP16 GDN state (measured KL 0.0160 / upper95 0.0212; not for c=1) by appending: -- --exp gdn_state_dtype=fp16_scaled
 
 Options:
   --tier <name>          Hardware tier (required)
@@ -102,6 +103,10 @@ Options:
   --gpu <index>          GPU index (default: 0; sets CUDA_DEVICE_ORDER=PCI_BUS_ID)
   --host <addr>          Bind host when using HTTP serve wrapper (default: 127.0.0.1)
   --port <port>          Bind port when using HTTP serve wrapper (default: 8080)
+  --bench                Cold benchmark mode: appends --prompt-cache 0 --answer-room 0
+                         (and --checkpoint-pool-mib 0 on 16gb) and defaults --context to the
+                         receipt depth (8704 on 16gb/32gb-5090/96gb/spark, 33024 on
+                         32gb-pro4500) unless --context is explicitly passed
   --dry-run              Print the exact resolved command and exit 0
   -h, --help             Show this help message
 EOF
@@ -123,6 +128,7 @@ while (( $# > 0 )); do
         --gpu)          GPU_INDEX="${2:?missing value for --gpu}"; shift 2 ;;
         --host)         HOST="${2:?missing value for --host}"; shift 2 ;;
         --port)         PORT="${2:?missing value for --port}"; shift 2 ;;
+        --bench)        BENCH=1; shift ;;
         --dry-run)      DRY_RUN=1; shift ;;
         -h|--help)      usage; exit 0 ;;
         --)             shift; EXTRA_ARGS+=("$@"); break ;;
@@ -322,6 +328,10 @@ case "$TIER" in
         elif (( MAX_RUNNING >= 4 )); then
             EXPERT_CACHE=5600
         fi
+        CHECKPOINT_POOL_MIB=1024
+        if (( BENCH )); then
+            CHECKPOINT_POOL_MIB=0
+        fi
         ARGS+=(
             --gpu "$GPU_INDEX"
             --kv "$KV_FMT"
@@ -334,15 +344,18 @@ case "$TIER" in
             --prefill-cpu-share 0
             --vram-reserve-mib 1024
             --ram-reserve-mib 6144
-            --checkpoint-pool-mib 0
-            --prompt-cache 0
+            --checkpoint-pool-mib "$CHECKPOINT_POOL_MIB"
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
         )
         ;;
     32gb-5090)
         : "${MODE:=dflash2}"
-        : "${CONTEXT:=8704}"
+        if (( BENCH )); then
+            : "${CONTEXT:=8704}"
+        else
+            : "${CONTEXT:=32768}"
+        fi
         : "${MAX_RUNNING:=8}"
         : "${PLE_IO:=direct}"
         : "${KV_FMT:=int8}"
@@ -351,7 +364,6 @@ case "$TIER" in
             --kv "$KV_FMT"
             --ple-io "$PLE_IO"
             --resident-experts
-            --prompt-cache 0
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
         )
@@ -373,14 +385,17 @@ case "$TIER" in
             --expert-cache 10240
             --vram-reserve-mib 6200
             --ram-reserve-mib 4096
-            --prompt-cache 0
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
         )
         ;;
     96gb)
         : "${MODE:=dflash2}"
-        : "${CONTEXT:=8704}"
+        if (( BENCH )); then
+            : "${CONTEXT:=8704}"
+        else
+            : "${CONTEXT:=131072}"
+        fi
         : "${MAX_RUNNING:=8}"
         : "${PLE_IO:=direct}"
         : "${KV_FMT:=int8}"
@@ -392,36 +407,40 @@ case "$TIER" in
             --expert-cache 10240
             --adapt-swaps 0
             --peer-adapt-swaps 0
-            --prompt-cache 0
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
         )
         ;;
     spark)
         : "${MODE:=dflash2}"
-        : "${CONTEXT:=8704}"
+        if (( BENCH )); then
+            : "${CONTEXT:=8704}"
+        else
+            : "${CONTEXT:=131072}"
+        fi
         : "${MAX_RUNNING:=8}"
         : "${PLE_IO:=mapped}"
+        : "${KV_FMT:=int8}"
         ARGS+=(
             --gpu "$GPU_INDEX"
+            --kv "$KV_FMT"
             --ple-io "$PLE_IO"
             --expert-cache 10240
-            --vram-elastic
             --adapt-swaps 0
             --peer-adapt-swaps 0
-            --prompt-cache 0
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
         )
-        if [[ -n "$KV_FMT" ]]; then
-            ARGS+=(--kv "$KV_FMT")
-        fi
         ;;
     *)
         echo "Error: unknown --tier '$TIER'. Expected one of: 16gb, 32gb-5090, 32gb-pro4500, 96gb, spark." >&2
         exit 2
         ;;
 esac
+
+if (( BENCH )); then
+    ARGS+=(--prompt-cache 0 --answer-room 0)
+fi
 
 if [[ -f "$PROFILE" ]]; then
     ARGS+=(--expert-profile "$PROFILE")

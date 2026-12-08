@@ -249,6 +249,8 @@ git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git
 # Legacy 4c3f4dbf3b pack: start.sh auto-finds ./models/RadixArk--Qwen4-35B-A3B-Dflash2 (or pass --dflash2 <dir>).
 ```
 
+**Serving defaults vs. `--bench`:** By default, `tools/start.sh` enables prefix caching (Basalt's default `--prompt-cache 6`, with `--checkpoint-pool-mib 1024` pinned host RAM on `16gb`), shared Elastic KV, and 8-bit KV (`--kv int8`) across all 5 tiers, with production context defaults (`131072` on `96gb` / `spark`, `32768` on `32gb-5090`, `33024` on `32gb-pro4500`, `8704` on `16gb`). Pass **`--bench`** for cold reproducible benchmarks: it appends `--prompt-cache 0 --answer-room 0` (and `--checkpoint-pool-mib 0` on `16gb`) and uses the benchmark-receipt context (`8704` on `16gb` / `32gb-5090` / `96gb` / `spark`, `33024` on `32gb-pro4500`, including the peak 8K `df2_max_t=40,df2_solo_policy=0,q80p_2048=1` tuning on `32gb-5090`) unless `--context` is set explicitly.
+
 Verify the running OpenAI-compatible server:
 
 ```bash
@@ -426,10 +428,10 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
   --resident-experts --kv int8 --ple-io direct \
   --spec 8 \
-  --exp df2_max_t=40,df2_solo_policy=0,q80p_2048=1 \
-  --max-context 8704 --max-running 8 --prompt-cache 0
+  --exp df2_max_t=8,df2_solo_policy=0 \
+  --max-context 32768 --max-running 8
 ```
-*(Bundled pack `85d2c8607e` on `63b439c9` or `d3ddafb4`: DFlash2 is auto-selected. Legacy `4c3f4dbf3b` pack: add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2`. For **64K** / **512K** the receipts were measured with `df2_max_t=8,df2_solo_policy=0`; `tools/start.sh` switches to it above 8,704 context. For **512K** context on 32 GB (`335.41 tok/s` / `26.5 GiB` peak, measured on engine `private lab engine` `4849207c8`, not `d3ddafb4`), set `--max-context 524288 --max-running 1 --kv-resident 0`.)*
+*(Default serving uses `--max-context 32768` with `df2_max_t=8,df2_solo_policy=0` and prefix caching enabled. For the peak 8K tuning (`df2_max_t=40,df2_solo_policy=0,q80p_2048=1`), pass `--bench` or `--context 8704` in `tools/start.sh --tier 32gb-5090` (for cold HTTP benchmarks, `--bench` adds `--prompt-cache 0 --answer-room 0`). Bundled pack `85d2c8607e` on `63b439c9` or `d3ddafb4`: DFlash2 is auto-selected. Legacy `4c3f4dbf3b` pack: add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2`. For **512K** context on 32 GB (`335.41 tok/s` / `26.5 GiB` peak, measured on engine `private lab engine` `4849207c8`, not `d3ddafb4`), set `--max-context 524288 --max-running 1 --kv-resident 0`.)*
 
 ### 2. RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
@@ -444,9 +446,9 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --kv int8 --ple-io direct \
   --spec 8 \
   --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1 \
-  --max-context 8704 --max-running 8 --prompt-cache 0
+  --max-context 131072 --max-running 8
 ```
-*(Plain `--spec 0` uses `--exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1`; `tools/start.sh --tier 96gb` wires both DF2 and Plain `--exp` automatically. Legacy `4c3f4dbf3b` pack: add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2`.)*
+*(Plain `--spec 0` uses `--exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1`; `tools/start.sh --tier 96gb` wires both DF2 and Plain `--exp` automatically, with Elastic KV + prefix caching at `--max-context 131072` by default, or pass `--bench` for cold 8K benchmarks. Legacy `4c3f4dbf3b` pack: add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2`.)*
 
 ### 3. RTX PRO 4500 Blackwell 32 GB Workstation (`sm_120`)
 
@@ -460,7 +462,7 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --vram-reserve-mib 6200 --ram-reserve-mib 4096 \
   --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 \
   --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=1 \
-  --max-context 33024 --max-running 4 --prompt-cache 0
+  --max-context 33024 --max-running 4
 ```
 *(For **32K `c=4`** at `491.33 tok/s` agg, switch to `--exp df2_max_t=8,df2_solo_policy=0,q80p_2048=0 --vram-reserve-mib 5600`.)*
 
@@ -474,13 +476,13 @@ Pinned to [`95ece74e7`](https://github.com/Maxrio9/basalt/commit/95ece74e7a1b173
 bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256.prof \
-  --ple-io mapped --expert-cache 10240 --vram-elastic \
-  --adapt-swaps 0 --peer-adapt-swaps 0 --prompt-cache 0 \
+  --kv int8 --ple-io mapped --expert-cache 10240 \
+  --adapt-swaps 0 --peer-adapt-swaps 0 \
   --spec 8 --drafter dflash2-nvfp4 \
   --exp q80p_2048=1 \
-  --max-context 8704 --max-running 8
+  --max-context 131072 --max-running 8
 ```
-*(For an existing legacy `4c3f4dbf3b` pack or an explicit external-drafter override, replace `--drafter dflash2-nvfp4` with `--dflash2 /absolute/path/to/RadixArk--Qwen4-35B-A3B-Dflash2`; `tools/start.sh --tier spark` handles this automatically. Solo `c=1` setting: `--exp q80p_2048=1,a3b_down_stream_min=1000000` — or `--tier spark --max-running 1` in `tools/start.sh`. **Optional `c>=8` batched serving only (B2 measured KL, never default):** append `-- --exp gdn_state_dtype=fp16_scaled` to `tools/start.sh --tier spark` for `+5.27%..+11.43%` at `c=8` 8K and `+21.76%..+23.90%` at `c=64` 2K [`151.7–155.7 tok/s` E2E], primary `mean KL 0.0160 / up95 0.0212`; do not use at `c=1`, where DF2 `code` regresses `-5.96%` — [opt-in receipt](receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md).)*
+*(Shared Elastic KV and prefix caching are enabled by default at `--max-context 131072` with `--kv int8` — pass `--bench` in `tools/start.sh --tier spark` for cold 8K benchmarks, or opt in to manual HTTP `VRAM` resize via `-- --vram-elastic`. For an existing legacy `4c3f4dbf3b` pack or an explicit external-drafter override, replace `--drafter dflash2-nvfp4` with `--dflash2 /absolute/path/to/RadixArk--Qwen4-35B-A3B-Dflash2`; `tools/start.sh --tier spark` handles this automatically. Solo `c=1` setting: `--exp q80p_2048=1,a3b_down_stream_min=1000000` — or `--tier spark --max-running 1` in `tools/start.sh`. **Optional `c>=8` batched serving only (B2 measured KL, never default):** append `-- --exp gdn_state_dtype=fp16_scaled` to `tools/start.sh --tier spark` for `+5.27%..+11.43%` at `c=8` 8K and `+21.76%..+23.90%` at `c=64` 2K [`151.7–155.7 tok/s` E2E], primary `mean KL 0.0160 / up95 0.0212`; do not use at `c=1`, where DF2 `code` regresses `-5.96%` — [opt-in receipt](receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md).)*
 
 ### 5. RTX 5060 Ti 16 GB (`sm_120`)
 
@@ -502,8 +504,8 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --expert-profile configs/profiles/qwen4exp-40x256-16gb.prof \
   --mmap-experts --kv int8 --kv-resident 0 --ple-io direct \
   --expert-cache 6300 --pool-workers 8 --adapt-swaps 0 --peer-adapt-swaps 0 --prefill-cpu-share 0 \
-  --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 \
-  --prompt-cache 0 --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 --suffix-draft 0 \
+  --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 1024 \
+  --spec 8 --dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2 --suffix-draft 0 \
   --exp df2_max_t=8,a3b_down_stream_min=65 \
   --max-context 8704 --max-running 1
 ```
@@ -517,8 +519,8 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --expert-profile configs/profiles/qwen4exp-40x256-16gb.prof \
   --mmap-experts --kv int8 --kv-resident 0 --ple-io direct \
   --expert-cache 6400 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 \
-  --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 \
-  --prompt-cache 0 --spec 8 --drafter mtp --max-context 8704 --max-running 1
+  --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 1024 \
+  --spec 8 --drafter mtp --max-context 8704 --max-running 1
 ```
 *(`--drafter mtp` keeps MTP on the bundled-DF2 pack, where `ea100a1e` would otherwise auto-select DFlash2. For 32K `c=1` MTP use `--expert-cache 6000 --max-context 33280`; for 128K `c=1` MTP use `--expert-cache 5700 --max-context 131072`; for `c=4` MTP use `--expert-cache 5600 --max-running 4`.)*
 
@@ -528,7 +530,7 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
 
 ### HTTP `--answer-room 0` Hygiene
 
-Basalt's OpenAI-compatible HTTP server (`bin/basalt serve` / `serve.server`) defaults to `--answer-room auto`. On 400-token reasoning completions with `--prompt-cache 0`, `--answer-room auto` triggers a `200`-token thinking cutoff mid-stream and forces a full `~8,392`-token re-prefill per request, distorting both TTFT and decode tok/s. Always pass **`--answer-room 0`** when running HTTP benchmarks, and verify no `--decode-timing` or `--profile` instrumentation is active on timed arms.
+Basalt's OpenAI-compatible HTTP server (`bin/basalt serve` / `serve.server`) defaults to `--answer-room auto`. On 400-token reasoning completions with `--prompt-cache 0`, `--answer-room auto` triggers a `200`-token thinking cutoff mid-stream and forces a full `~8,392`-token re-prefill per request, distorting both TTFT and decode tok/s. Always pass **`--answer-room 0`** (or use `tools/start.sh --bench`, which sets `--prompt-cache 0 --answer-room 0` automatically) when running HTTP benchmarks, and verify no `--decode-timing` or `--profile` instrumentation is active on timed arms.
 
 ### Clocks, Power & Bit-Exact Greedy Parity Rules
 
