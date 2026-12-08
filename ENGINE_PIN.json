@@ -88,9 +88,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "95ece74e7a1b17334ee373559fd5447961a04a38",
-        "previous_commit_sha": "48f559942b375eec1e38e03e17e989fce727be60",
-        "engine_change_note": "95ece74e7 = GB10 RC5 48f559942 + 6-line host-only Windows fseek64 loader fix (a230e1794) + opt-in B2 scaled-FP16 GDN recurrent state (--exp gdn_state_dtype=fp16_scaled, strictly opt-in for c>=8 batched serving, NEVER default). Default FP32 path is 638/638 (100%) bit-exact identical to RC5 48f559942 across c=1, 8, 64 in spec0, spec8, and G2. Tested binary c3ed1cc4 (built from 300769e80; exact source tree of 95ece74e7 minus Windows-only a230e1794) qualified at 2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, active-median 2,177.0 MHz, not stock clocks): c=8 8K +5.27%..+11.43% stream (+1.97% E2E), c=64 2K +21.76%..+23.90% stream (+4.77% E2E, 151.7-155.7 tok/s), B2 KL mean 0.0160 / upper95 0.0212 <= 0.03, PPL 1.0110 / upper95 1.0204 <= 1.05, 12/12 32K/128K retrieval, 111/111 900 s c=8 soak (333/333 needles, +2.42% drift); c=1 DF2 code regresses -5.96% (use only at c>=8).",
+        "commit_sha": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
+        "previous_commit_sha": "95ece74e7a1b17334ee373559fd5447961a04a38",
+        "engine_change_note": "a771a29d0 = 95ece74e7 (GB10 RC5 48f559942 + 6-line host-only Windows fseek64 loader fix a230e1794 + opt-in B2 scaled-FP16 GDN state --exp gdn_state_dtype=fp16_scaled for c>=8) + opt-in B2_EXT scaled-FP8 GDN recurrent state (--exp gdn_state_dtype=fp8_scaled, strictly opt-in for high-concurrency c>=64 fast-lossy serving, NEVER default). Default FP32 path is 638/638 (100%) bit-exact identical to 95ece74e7 / 300769e80 across c=1, 8, 64 in spec0, spec8, and G2, and existing opt-in fp16_scaled kernels/paths are unchanged. Tested binary c6cabb3f (built from 8c42955e4; exact source tree of a771a29d0 atop 95ece74e7) qualified at 2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, active-median 2,171.0-2,177.0 MHz, stock: false, not stock clocks): c=64 2K +32.88% stream (+31.73%..+33.71%) / +7.60% E2E (153.8-157.9 vs 142.6-146.7 tok/s; +7.91% stream / +2.39% E2E / -900 MiB vs fp16_scaled), c=32 2K +26.58% stream / +7.30% E2E, B2_EXT primary KL mean 0.026234 / upper95 0.036774 <= 0.05, PPL 1.030196 / upper95 1.045043 <= 1.05 (prose_long PPL 1.0580 disclosed), 12/12 32K/128K retrieval, 384/384 300 s c=64 2K soak (1,152/1,152 needles, +1.54% drift); strictly c>=64 (c=8 -0.84% vs fp16_scaled; c=1 prose -20.84% vs fp32).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -102,9 +102,10 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to 95ece74e7 (RC5 48f559942 + Windows fseek64 fix a230e1794 + opt-in --exp gdn_state_dtype=fp16_scaled). Default tools/start.sh --tier spark stays 100% exact FP32 (does NOT pass gdn_state_dtype=fp16_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "pack_note": "Pinned to a771a29d0 (95ece74e7 + opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for c>=64, preserving RC5 48f559942 + Windows fseek64 fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled for c>=8). Default tools/start.sh --tier spark stays 100% exact FP32 (does NOT pass gdn_state_dtype=fp16_scaled or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
         "receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md",
-        "optin_fp16s_receipt_path": "receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md"
+        "optin_fp16s_receipt_path": "receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md",
+        "optin_fp8s_receipt_path": "receipts/gb10-fp8-scaled-gdn-optin-20261208/RESULTS.md"
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
@@ -159,7 +160,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to 95ece74e7 (RC5 48f559942 + Windows fseek64 loader fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled for c>=8 batched serving only; default FP32 path is 638/638 bit-exact identical to RC5 48f559942; tools/start.sh --tier spark stays exact FP32 and passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
+    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to a771a29d0 (95ece74e7 + opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for high-concurrency c>=64 only, preserving RC5 48f559942 + Windows fseek64 loader fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled for c>=8; default FP32 path is 638/638 bit-exact identical to 95ece74e7 / RC5 48f559942; tools/start.sh --tier spark stays exact FP32 and passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -519,9 +520,9 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "95ece74e7a1b17334ee373559fd5447961a04a38",
-        "previous_commit_sha": "48f559942b375eec1e38e03e17e989fce727be60",
-        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, active-median 2,177.0 MHz on opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; max SM 3,003 MHz; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "commit_sha": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
+        "previous_commit_sha": "95ece74e7a1b17334ee373559fd5447961a04a38",
+        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, active-median 2,171.0-2,177.0 MHz on opt-in fp8_scaled and 2,177.0 MHz on opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; max SM 3,003 MHz; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
         "rc5_48f559942_qualify": {
           "engine_commit": "48f559942b375eec1e38e03e17e989fce727be60",
           "control_commit": "7847797f00ee7c53fca39d88c256f29ab7da3299",
@@ -544,6 +545,46 @@
           "soak_c8_32k_900s": "PASS 110/110 ok, 330/330 needles, 0 err, drift +5.01% (canonical-seed retry after 329/330 on initial seed)",
           "multi_image_repro": "26/26 HTTP 200 (0 never rang, 0 IMA) in --vision dynamic and --vision cpu",
           "receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md"
+        },
+        "optin_b2_ext_gdn_fp8_scaled_a771a29d0": {
+          "status": "opt-in B2_EXT (measured KL), high-concurrency c>=64 fast-lossy serving only, NEVER default, NEVER on preview banner",
+          "flag": "--exp gdn_state_dtype=fp8_scaled",
+          "engine_commit": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
+          "tested_commit": "8c42955e498f9355d75c310573d492d761845820",
+          "tested_binary_sha256": "c6cabb3fe7a4a0ed8d5ac15bf5229d4b264ae434fcab78d7aba5844f7909d51a",
+          "tested_binary_size_bytes": 188280328,
+          "provenance_note": "Public a771a29d0 is the exact source tree of tested 8c42955e4 atop 95ece74e7 (which already carries fp16_scaled and the 6-line host-only Windows fseek64 loader fix a230e1794; zero kernel edits on Linux).",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200; active-median 2,171.0-2,177.0 MHz, max SM 3,003 MHz, stock: false; not stock clocks)",
+          "flag_off_greedy_parity": "PASS 638/638 bit-exact vs 95ece74e7 / 300769e80 across c=1 (256/256), c=8 (127/127), c=64 (255/255) in spec0, spec8, and G2 (sha256_16 52e0289f541201ab, 0 mismatches); existing fp16_scaled paths unchanged",
+          "scope_caveat": "strictly c>=64 fast-lossy serving only: c=8 is -0.84% vs fp16_scaled and c=1 prose is -20.84% vs fp32; prose_long PPL is 1.0580 (upper95 PPL 1.057969 > 1.05)",
+          "c64_2k_stream_tok_s": {"prose": 11.21, "code": 11.86, "conv": 11.255, "structured": 10.79},
+          "c64_2k_stream_gain_pct": {"prose": 31.73, "code": 33.71, "conv": 33.20, "structured": 31.83, "pcc_mean": 32.88},
+          "c64_2k_e2e_tok_s": {"prose": 156.84, "code": 157.87, "conv": 154.31, "structured": 153.77},
+          "c64_2k_e2e_gain_pct": {"prose": 7.41, "code": 7.60, "conv": 7.80, "structured": 7.83, "pcc_mean": 7.60},
+          "c64_2k_vs_fp16_scaled": "+7.91% stream / +2.39% E2E / -900 MiB",
+          "c32_2k_stream_tok_s": {"prose": 18.04, "code": 19.52, "conv": 18.41, "structured": 17.135},
+          "c32_2k_stream_gain_pct": {"prose": 26.15, "code": 28.34, "conv": 25.24, "structured": 24.98, "pcc_mean": 26.58},
+          "c32_2k_e2e_tok_s": {"prose": 149.665, "code": 151.725, "conv": 148.05, "structured": 145.89},
+          "c32_2k_e2e_gain_pct": {"prose": 7.46, "code": 7.48, "conv": 6.97, "structured": 7.09, "pcc_mean": 7.30},
+          "kl_b2_ext_full_panel": {
+            "primary_mean_kl": 0.026234,
+            "primary_upper95_kl": 0.036774,
+            "primary_ppl_ratio": 1.030196,
+            "primary_upper95_ppl": 1.045043,
+            "primary_top1_pct": 95.70,
+            "conv_slice": "mean KL 0.035561, upper95 KL 0.037386 <= 0.05, upper95 PPL 1.049255 <= 1.05 (PASS)",
+            "code_slice": "mean KL 0.008607, upper95 KL 0.008980 <= 0.05, upper95 PPL 1.005653 <= 1.05 (PASS)",
+            "prose_slice_caveat": "mean KL 0.034532, upper95 KL 0.048313 <= 0.05, mean PPL 1.042365 <= 1.05 (top-1 93.75%), prose_long stream PPL 1.0580 (upper95 PPL 1.057969 > 1.05)",
+            "structured_mean_kl": 0.000093,
+            "structured_upper95_kl": 0.000180,
+            "structured_upper95_ppl": 1.000772,
+            "structured_top1_pct": 100.0
+          },
+          "long_ctx_retrieval": "12/12 needles (32K/128K, 0 loops; 32K prefill 4,388.6-4,394.1 tok/s; 128K prefill 4,159.1-4,164.3 tok/s)",
+          "soak_c64_2k_300s": "PASS 384/384 ok, 1,152/1,152 needles, 0 err, 0 loops, drift +1.54%, min_memavail_mib 64,872.4",
+          "receipt_path": "receipts/gb10-fp8-scaled-gdn-optin-20261208/RESULTS.md"
         },
         "optin_b2_gdn_fp16_scaled_95ece74e7": {
           "status": "opt-in B2 (measured KL), c>=8 batched serving only, NEVER default, NEVER on preview banner",

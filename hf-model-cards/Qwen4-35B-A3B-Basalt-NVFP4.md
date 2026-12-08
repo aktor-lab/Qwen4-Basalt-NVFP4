@@ -90,28 +90,33 @@ Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350a
 
 ### DGX Spark GB10 121 GiB (`sm_121`)
 
-Pinned to [`95ece74e7`](https://github.com/Maxrio9/basalt/commit/95ece74e7a1b17334ee373559fd5447961a04a38) (`qwen4-nvfp4-gb10`: RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8` batched serving only; default FP32 path is `638/638` bit-exact identical to RC5 `48f559942`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
+Pinned to [`a771a29d0`](https://github.com/Maxrio9/basalt/commit/a771a29d018bdb3bd4368e6fc43c1803eabe05c6) (`qwen4-nvfp4-gb10`: [`95ece74e7`](https://github.com/Maxrio9/basalt/commit/95ece74e7a1b17334ee373559fd5447961a04a38) + opt-in B2_EXT `--exp gdn_state_dtype=fp8_scaled` for `c>=64` only, preserving RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8`; default FP32 path is `638/638` bit-exact identical to `95ece74e7` / RC5 `48f559942`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
 
-#### Default (Exact Parity — RC5 `48f559942` / `95ece74e7` Flag-Off)
+#### Default (Exact Parity — RC5 `48f559942` / `a771a29d0` Flag-Off)
 
 Tier-3 qualified vs RC4 `7847797f0` with a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`, max SM `3,003 MHz`; not stock clocks):
 
-- **Correctness & stability:** `0` new `ptxas` violations / `0` spills on all `310` new/modified kernels, `576/576` exact greedy parity (`638/638` flag-off exact parity on `95ece74e7` vs `48f559942`), `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` 32K soak (`330/330` needles, `0` err, drift `+5.01%`), `26/26` HTTP 200 on 8-slot `131K` multi-image repro (`--vision dynamic` and `--vision cpu`).
+- **Correctness & stability:** `0` new `ptxas` violations / `0` spills on all `310` new/modified kernels, `576/576` exact greedy parity (`638/638` flag-off exact parity on `a771a29d0` vs `95ece74e7` / `48f559942`), `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` 32K soak (`330/330` needles, `0` err, drift `+5.01%`), `26/26` HTTP 200 on 8-slot `131K` multi-image repro (`--vision dynamic` and `--vision cpu`).
 - **Bundled DF2 per-workload stream decode (`prose` / `code` / `conv` / `structured`, all 16/16 cells positive):**
   - `c=1` (8K): **`128.18 (+2.24%)`** / **`107.53 (+2.18%)`** / **`108.06 (+2.27%)`** / **`115.47 (+2.17%)`**
   - `c=4` (8K): **`59.84 (+10.85%)`** / **`51.87 (+14.66%)`** / **`54.78 (+7.42%)`** / `56.05` (`+3.38%`)
   - `c=8` (8K): **`34.09 (+2.96%)`** / **`35.85 (+2.56%)`** / **`35.96 (+2.32%)`** / **`34.34 (+3.57%)`**
   - `c=64` (2K): **`8.81 (+23.48%)`** / **`9.21 (+24.97%)`** / **`9.02 (+24.09%)`** / **`8.44 (+21.61%)`** (E2E `+5.51%..+6.08%`)
 
-#### Optional Flagged Fast (Measured KL — `--exp gdn_state_dtype=fp16_scaled`, `c>=8` Only, Never Default)
+#### Optional Flagged Fast (Measured KL — Never Default)
 
-Strictly opt-in for `c>=8` batched serving (`tools/start.sh --tier spark ... -- --exp gdn_state_dtype=fp16_scaled`). Qualified at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, active-median `2,177.0 MHz`, max SM `3,003 MHz`; **not stock clocks**; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md)):
+Both opt-in GDN state modes were qualified at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, max SM `3,003 MHz`; **not stock clocks**). Neither is enabled by default in `tools/start.sh --tier spark`:
 
-- **`c=8` 8K stream vs exact FP32 default:** `prose +5.27%` (`34.74`), `code +8.17%` (`36.80`), `conv +11.43%` (`36.51`), `structured +10.29%` (`34.52`); E2E `+1.97%` (`pcc` mean).
-- **`c=64` 2K stream vs exact FP32 default:** `prose +21.76%` (`10.30`), `code +23.66%` (`10.87`), `conv +23.90%` (`10.66`), `structured +21.94%` (`9.98`); E2E `+4.77%` (`151.7–155.7 tok/s`).
-- **Measured B2 KL (full panel, 2,000-draw bootstrap):** primary `mean KL 0.0160 / upper95 0.0212 <= 0.03`, `PPL 1.0110 / upper95 1.0204 <= 1.05`, worst slice `prose KL up95 0.0279` / `conv PPL up95 1.0316`, `structured 0.00007` B1 (`100%` top-1).
-- **Long-context & soak:** `12/12` 32K/128K retrieval and `111/111` 900 s `c=8` 32K soak (`333/333` needles, `+2.42%` drift).
-- **`c=1` caveat:** regresses `c=1` DF2 `code` by **`-5.96%`** — use for `c>=8` batched serving only; never enabled by default.
+- **`--exp gdn_state_dtype=fp16_scaled` (B2, `c>=8` batched serving only; active-median `2,177.0 MHz`, [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md)):**
+  - `c=8` 8K stream vs exact FP32 default: `prose +5.27%` (`34.74`), `code +8.17%` (`36.80`), `conv +11.43%` (`36.51`), `structured +10.29%` (`34.52`); E2E `+1.97%` (`pcc` mean).
+  - `c=64` 2K stream vs exact FP32 default: `prose +21.76%` (`10.30`), `code +23.66%` (`10.87`), `conv +23.90%` (`10.66`), `structured +21.94%` (`9.98`); E2E `+4.77%` (`151.7–155.7 tok/s`).
+  - Measured B2 KL (full panel, 2,000-draw bootstrap): primary `mean KL 0.0160 / upper95 0.0212 <= 0.03`, `PPL 1.0110 / upper95 1.0204 <= 1.05`, worst slice `prose KL up95 0.0279` / `conv PPL up95 1.0316`, `structured 0.00007` B1 (`100%` top-1); `12/12` 32K/128K retrieval and `111/111` 900 s `c=8` 32K soak (`333/333` needles, `+2.42%` drift).
+  - `c=1` caveat: regresses `c=1` DF2 `code` by **`-5.96%`** — use for `c>=8` batched serving only.
+- **`--exp gdn_state_dtype=fp8_scaled` (B2_EXT, high-concurrency `c>=64` fast-lossy only; active-median `2,171.0–2,177.0 MHz`, [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-fp8-scaled-gdn-optin-20261208/RESULTS.md)):**
+  - `c=64` 2K stream vs exact FP32 default (target regime): `prose +31.73%` (`11.21`), `code +33.71%` (`11.86`), `conv +33.20%` (`11.26`), `structured +31.83%` (`10.79`); `pcc` mean **`+32.88%`** stream / **`+7.60%`** E2E (`153.8–157.9` vs `142.6–146.7 tok/s`; vs `fp16_scaled`: `+7.91%` stream / `+2.39%` E2E / `-900 MiB`). Context `c=32` 2K: `+26.58%` stream / `+7.30%` E2E.
+  - Measured B2_EXT KL (full panel, 2,000-draw bootstrap): primary `mean KL 0.026234 / upper95 0.036774 <= 0.05`, `PPL 1.030196 / upper95 1.045043 <= 1.05` (`95.70%` top-1); `conv` (`upper95 PPL 1.049255`), `code` (`upper95 PPL 1.005653`), and `structured` (`100.00%` top-1) PASS; **`prose_long` caveat: `prose_long` stream PPL is `1.0580` (`upper95 PPL 1.057969 > 1.05`)**.
+  - Long-context & soak: `12/12` 32K/128K retrieval (`0` loops) and `384/384` 300 s `c=64` 2K soak (`1,152/1,152` needles, `+1.54%` drift).
+  - `c>=64` scope caveat: trails `fp16_scaled` at `c=8` (`-0.84%`) and regresses `c=1` `prose` by **`-20.84%`** vs `fp32` — use for high-concurrency `c>=64` only; never enabled by default.
 
 ### RTX 5060 Ti 16 GB (`sm_120`)
 
