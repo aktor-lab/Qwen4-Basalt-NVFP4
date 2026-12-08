@@ -125,7 +125,15 @@ Both opt-in GDN state modes were qualified at a **`2,200 MHz` GPU clock limit** 
 
 ### RTX 5090 32 GB (`sm_120`)
 
-- Pack B-Q6K has **not yet been re-measured** on RTX 5090; published RTX 5090 RC3 `96d5198d` speed rows in the recipes repo were measured on `85d2c8607e`.
+Pinned [`63b439c9`](https://github.com/Maxrio9/basalt/commit/63b439c998e2352d31b1dd4d4dc399c2fe787dc2) (`qwen4-nvfp4-rtx5090`, RC3 `96d5198d` + 5 host-only M-RoPE / `slot_read` fixes) on Pack B-Q6K (`abb82cb5`) vs `85d2c8607e`, **`450.00 W` power limit (stock default `600.00 W`)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `32gb-5090` flags; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md)):
+
+- **Exact greedy parity:** **`896/896` wire (`0/14` diverged)** (`--spec 8 --drafter dflash2-nvfp4` vs `--spec 0`, plus `896/896` repeatability) and **`12/12` HTTP exact** across `prose` / `code` / `conv` / `structured` at `c=1, 4, 8`.
+- **Bundled DFlash2 per-workload stream decode (`prose` / `code` / `conv` / `structured`, Pack B-Q6K vs `85d2c8607e`):**
+  - `c=1`: **`585.25 (+8.21%)`** / **`505.45 (+3.69%)`** / `493.63 (-4.24%)` / `566.07 (-1.62%)`
+  - `c=4`: `238.94 (-2.42%)` / `216.97 (-0.39%)` / `226.12 (-3.71%)` / **`233.09 (+1.57%)`**
+  - `c=8`: **`159.81 (+2.53%)`** / **`154.83 (+0.46%)`** / **`157.64 (+0.71%)`** / **`154.59 (+1.62%)`**
+- **Faster cells:** `prose c=1` `+8.21%` stream, `prose c=8` `+2.53%` stream, `code c=1` `+3.69%` stream / `+1.44%` E2E, `code c=8` `+0.46%` stream / `+0.47%` E2E, `conv c=8` `+0.71%` stream, `structured c=4` `+1.57%` stream / `+0.70%` E2E, `structured c=8` `+1.62%` stream.
+- **Slower cells disclosed:** `conv c=1` **`-4.24%`** stream / **`-2.34%`** E2E (`493.63` / `259.78`), `conv c=4` **`-3.71%`** stream (`226.12`, E2E `-0.43%`), `prose c=4` **`-2.42%`** stream (`238.94`, E2E `+0.01%`), `prose c=1` E2E **`-1.53%`** (`270.56` despite `+8.21%` stream), and `structured c=1` **`-1.62%`** stream (`566.07`, E2E `-0.95%`).
 
 ## Component Licences
 

@@ -64,6 +64,7 @@
         "base_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
         "engine_note": "63b439c9 = RC3 sm_120 stack 96d5198d (d3ddafb4 + 11 RC3 commits + d72817f5) + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact text output, speed-neutral). Greedy output on the RTX 5090 (measured on 96d5198d) is identical to d3ddafb4 (896/896 tokens in each of 5 modes). Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
         "receipt_path": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md",
+        "bq6k_receipt_path": "receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md",
         "release_branch": "release/rc3-rtx5090"
       },
       "qwen4-nvfp4-pro6000": {
@@ -195,6 +196,7 @@
       "top1_agreement_pct_baseline_85d2c8607e_pooled": 92.66,
       "kl_note": "Pooled KL over 34,884 rows (96 conversations, RC2 9bb44325, fp16 KV, spec 0, max_context 1024); pooled KL only, no per-workload KL breakdown.",
       "receipts": {
+        "rtx5090_32gb": "receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md",
         "rtxpro6000_96gb": "receipts/rtxpro6000-bq6k-default-pack-qualify-20261206/RESULTS.md",
         "rtxpro4500_32gb": "receipts/rtxpro4500-bq6k-default-pack-abba-20261206/RESULTS.md",
         "dgx_spark_gb10": "receipts/gb10-bq6k-bundled-df2-verify-20261206/RESULTS.md"
@@ -248,6 +250,75 @@
         "previous_commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
         "clocks": "stock",
         "power_limit": "450 W (default 600 W)",
+        "bq6k_63b439c9_qualify": {
+          "receipt_path": "receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md",
+          "engine_commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
+          "binary_sha256": "b1d197da1053ec077cef0452f0ff7d3da61d8ccd0ac53160c7fa6f1f67b5f5d5",
+          "binary_bytes": 188237368,
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "pack_bytes": 46176596756,
+          "baseline_pack_sha256": "40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9",
+          "baseline_pack_bytes": 46176601478,
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "expert_profile_bytes": 40980,
+          "power_limit": "450 W (default 600 W)",
+          "greedy_parity": "896/896 wire (0/14 div) + 12/12 HTTP exact (prose/code/conv/structured at c=1,4,8)",
+          "df2_c1_stream_tok_s": {
+            "prose": 585.25,
+            "code": 505.45,
+            "conv": 493.63,
+            "structured": 566.07
+          },
+          "df2_c4_stream_tok_s": {
+            "prose": 238.94,
+            "code": 216.97,
+            "conv": 226.12,
+            "structured": 233.09
+          },
+          "df2_c8_stream_tok_s": {
+            "prose": 159.81,
+            "code": 154.83,
+            "conv": 157.64,
+            "structured": 154.59
+          },
+          "df2_c1_stream_delta_pct_vs_85d2c8607e": {
+            "prose": 8.21,
+            "code": 3.69,
+            "conv": -4.24,
+            "structured": -1.62
+          },
+          "df2_c4_stream_delta_pct_vs_85d2c8607e": {
+            "prose": -2.42,
+            "code": -0.39,
+            "conv": -3.71,
+            "structured": 1.57
+          },
+          "df2_c8_stream_delta_pct_vs_85d2c8607e": {
+            "prose": 2.53,
+            "code": 0.46,
+            "conv": 0.71,
+            "structured": 1.62
+          },
+          "df2_c1_e2e_delta_pct_vs_85d2c8607e": {
+            "prose": -1.53,
+            "code": 1.44,
+            "conv": -2.34,
+            "structured": -0.95
+          },
+          "df2_c4_e2e_delta_pct_vs_85d2c8607e": {
+            "prose": 0.01,
+            "code": 0.43,
+            "conv": -0.43,
+            "structured": 0.7
+          },
+          "df2_c8_e2e_delta_pct_vs_85d2c8607e": {
+            "prose": 0.39,
+            "code": 0.47,
+            "conv": 0.12,
+            "structured": -0.18
+          },
+          "slower_cells_disclosed": "conv c=1 -4.24% stream / -2.34% E2E, conv c=4 -3.71% stream / -0.43% E2E, prose c=4 -2.42% stream / +0.01% E2E, prose c=1 -1.53% E2E (despite +8.21% stream), structured c=1 -1.62% stream / -0.95% E2E"
+        },
         "rc3_vs_d3ddafb4": {"tool": "speed_receipt.py --profile qualify (cold ABBA, A = d3ddafb4, B = 96d5198d)", "setup": "tools/start.sh --tier 32gb-5090 flags, pack 85d2c8607e, expert profile 2a49b086, 8K prompts, 400 tok, temperature 0, power limit 450 W (default 600 W)", "dflash2_c1_stream_tok_s": {"prose": [567.82, 584.92], "code": [570.66, 585.74], "conv": [584.19, 595.9], "structured": [523.61, 538.31]}, "dflash2_c1_stream_gain_pct": {"prose": 3.01, "code": 2.64, "conv": 2.01, "structured": 2.81}, "dflash2_c8_per_stream_tok_s": {"prose": [149.79, 160.01], "code": [142.29, 154.63], "conv": [142.9, 154.49], "structured": [142.7, 151.62]}, "dflash2_c8_per_stream_gain_pct": {"prose": 6.82, "code": 8.68, "conv": 8.11, "structured": 6.25}, "dflash2_c8_e2e_gain_pct": {"prose": 4.6, "code": 4.34, "conv": 3.8, "structured": 2.75}, "plain_stream_gain_pct_c1": {"prose": 0.02, "code": 0.01, "conv": 0.04, "structured": -0.01}, "plain_stream_gain_pct_c8": {"prose": 0.05, "code": -0.04, "conv": 0.08, "structured": -0.19}, "plain_note": "plain (--spec 0) unchanged: stream within +-0.6%, E2E within +-0.35% at c=1/4/8", "c4_note": "DF2 c=4 stream +0.3..+5.3% is not separated from A; not quoted as a gain", "owner_gate": "PASS (DF2 and plain)", "greedy_parity": "head == d3ddafb4 + d72817f5 and head == its own --spec 0: 896/896 per mode at c=1/4/8 incl. bgen8; head vs plain d3ddafb4 896/896 in every mode", "credit": "Lasse (Maxrio9) & Niklas Lenz (Nipale-ai); Callita pair: CallitaCrushes/blackwell-builder-lab (MIT License)", "receipt_path": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md"},
         "measurement_provenance": "rc3_vs_d3ddafb4 was measured on 96d5198d against d3ddafb4; the current pin 63b439c9 adds 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests on 96d5198d (zero kernel edits, bit-exact text output, speed-neutral). Every other measured field predates it: the community1_* fields were measured on d3ddafb4 with the official pack 85d2c8607e (basalt-bench --community, engine args --gpu 0 --max-context 66661 --kv int8; not the --tier 32gb-5090 launch). c1_8k_dflash2_direct_int8_tok_s / c4_8k_agg_tok_s / c8_8k_agg_tok_s: engine 40b56029. wave8_* and peak_vram_*_8k: engine 6bd4e414 with a self-converted pack (sha256 e8aa71d29047e1a1215e8f401e58ee65a1f58c4d171fa835b27f1477223af0f5). df2_max_t8_*: rowcost receipt engine. c1_64k_tok_s / c1_512k_tok_s / peak_vram_gib_512k: private lab engine 4849207c8 (Wave-4). None of these non-community fields has been re-measured on d3ddafb4, 96d5198d, or 63b439c9 + 85d2c8607e.",
         "c1_8k_dflash2_direct_int8_tok_s": 607.83,
@@ -315,7 +386,7 @@
         "community1_decode_only_parity": "RC2 pinned 4c3f4dbf3b + --dflash2 ext == RC2 bundled --drafter dflash2-nvfp4 == --spec 0: 11/11 rows, 3,840/3,840 tokens bit-exact (upstream main's own DF2 differed from its --spec 0 on 3/11 rows)",
         "community1_decode_only_receipt_path": "receipts/rtx5090-community1-rc2-vs-main-85d2c860-20261205/RESULTS.md",
         "community1_upstream_main_commit": "9de6226b27",
-        "bq6k_status": "Pack B-Q6K has not yet been re-measured on RTX 5090; rc3_vs_d3ddafb4 and community1_* fields above were measured on pack 85d2c8607e."
+        "bq6k_status": "Qualified on pinned engine 63b439c9 (450 W cap / 600 W default): 896/896 wire + 12/12 HTTP exact greedy parity; cold ABBA vs 85d2c8607e in bq6k_63b439c9_qualify (receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md). rc3_vs_d3ddafb4 and community1_* fields above were measured on pack 85d2c8607e."
       },
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",

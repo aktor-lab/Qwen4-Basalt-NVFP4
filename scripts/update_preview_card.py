@@ -128,9 +128,17 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
         hero_pill_label = MASTER_PILL_LABEL
     hero_speed = f"{hero_val:.1f}"
 
-    # Card 1: RTX 5090 RC3 96d5198d on 85d2c8607e, 450 W, greedy T=0, 896/896 exact (conv c=1).
+    # Card 1: RTX 5090 pinned 63b439c9 on Pack B-Q6K (abb82cb5), 450 W, greedy T=0,
+    # 896/896 wire + 12/12 HTTP exact (prose c=1); falls back to RC3 96d5198d conv on 85d2c8607e.
+    r5090_bq6k = (r5090.get("bq6k_63b439c9_qualify") or {}).get("df2_c1_stream_tok_s") or {}
     r5090_rc3 = (r5090.get("rc3_vs_d3ddafb4") or {}).get("dflash2_c1_stream_tok_s") or {}
-    if r5090_rc3.get("conv") is not None:
+    if r5090_bq6k.get("prose") is not None:
+        card1 = StatCard(
+            key="rtx5090_32gb",
+            headline=f"{_fmt_1dp(r5090_bq6k['prose'])} tok/s",
+            subline="5090 · prose greedy 8K",
+        )
+    elif r5090_rc3.get("conv") is not None:
         conv_val = r5090_rc3["conv"]
         r5090_conv = float(conv_val[-1] if isinstance(conv_val, (list, tuple)) else conv_val)
         card1 = StatCard(
