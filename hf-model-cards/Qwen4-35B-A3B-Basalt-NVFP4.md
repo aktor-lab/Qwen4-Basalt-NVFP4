@@ -11,6 +11,10 @@ tags:
   - quantized
 ---
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/aktor-lab/Qwen4-Basalt-NVFP4/main/assets/preview-banner.png" alt="Qwen4-35B-A3B NVFP4 on Basalt — Polar Studio live benchmark banner" width="100%" />
+</p>
+
 # Qwen4-35B-A3B-Basalt-NVFP4 (Pack B-Q6K)
 
 **[Recipes, launcher & receipts: aktor-lab/Qwen4-Basalt-NVFP4](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4)** · **[All models: huggingface.co/aktor-lab](https://huggingface.co/aktor-lab)**

@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Deterministic pixel-faithful preview-banner updater for Qwen4-35B-A3B NVFP4 on Basalt.
+"""Deterministic Polar Studio preview-banner renderer for Qwen4-35B-A3B NVFP4 on Basalt.
 
 Equal collaborators:
   - Lasse (Maxrio9 / @lasse_ai)
   - Niklas Lenz (Nipale-ai / @niklaslenz_ai)
 
-Preserves the original Ultraviolet 3-card + 5-pill master artwork
-(`assets/preview-banner-cat-b-ultraviolet.png`) pixel-for-pixel in all static
-regions (header pills, title, glowing hero pill border/glow, 3D Qwen crystal,
-card borders, and bottom 5 hardware pills), and updates only the live benchmark
-numbers and the hero pill label from `ENGINE_PIN.json` using native libcairo + libpangocairo via ctypes (zero
-third-party Python packages, zero network calls). Text is set in the vendored
-OFL Space Grotesk (`assets/fonts/`), registered with fontconfig at runtime.
+Renders live verified benchmark numbers from `ENGINE_PIN.json` onto the clean
+Polar Studio master artwork (`assets/preview-banner-polar-studio.png`) using
+native libcairo + libpangocairo via ctypes (zero third-party Python packages,
+zero network calls). Text is set in the vendored OFL Space Grotesk
+(`assets/fonts/`), registered with fontconfig at runtime.
 """
 
 from __future__ import annotations
@@ -21,6 +19,7 @@ import ctypes
 import ctypes.util
 import hashlib
 import json
+import math
 import re
 import sys
 import tempfile
@@ -35,9 +34,8 @@ HEIGHT = 640
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PIN = REPO_ROOT / "ENGINE_PIN.json"
 DEFAULT_OUT = REPO_ROOT / "assets" / "preview-banner.png"
-DEFAULT_BACKDROP = REPO_ROOT / "assets" / "preview-banner-cat-b-ultraviolet.png"
+DEFAULT_BACKDROP = REPO_ROOT / "assets" / "preview-banner-polar-studio.png"
 
-CAIRO_FORMAT_ARGB32 = 0
 PANGO_ALIGN_LEFT = 0
 
 _PRIVATE_PATTERNS = (
@@ -47,12 +45,16 @@ _PRIVATE_PATTERNS = (
     re.compile(r"\bMaxrio9\b"),
 )
 
-# Exact card bounding boxes measured from preview-banner-cat-b-ultraviolet.png
-_CARD_BOXES: tuple[tuple[int, int, int, int], ...] = (
-    (65, 337, 273, 462),
-    (286, 337, 495, 462),
-    (508, 337, 716, 462),
-)
+# Polar Studio palette (see aktor-lab/.github/brand/BRAND.md)
+INK_BLACK = (10, 10, 12)        # #0A0A0C
+INK_CHARCOAL = (74, 77, 85)     # #4A4D55
+INK_MUTED = (118, 122, 132)     # #767A84
+SURFACE_WHITE = (255, 255, 255) # #FFFFFF
+HAIRLINE = (209, 211, 217)      # #D1D3D9
+SIGNAL_ORANGE = (255, 77, 0)    # #FF4D00
+
+HARDWARE_PILLS = ("PRO 6000", "RTX 5090", "PRO 4500", "16 GB", "DGX SPARK")
+COLLAB_LINE = "Lasse (@lasse_ai) · Niklas Lenz (@niklaslenz_ai) · Every number with a receipt"
 
 
 @dataclass(frozen=True)
@@ -71,19 +73,11 @@ class BannerModel:
     cards: tuple[StatCard, StatCard, StatCard]
 
 
-def _max_num(value: Any) -> float:
-    if isinstance(value, (list, tuple)) and value:
-        return max(float(v) for v in value)
-    return float(value)
-
-
 def _fmt_1dp(value: Any) -> str:
     return str(Decimal(str(value)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
 
 
 def _fmt_tok_s(value: float) -> str:
-    # 4+ digit rates drop the decimal and use a thousands separator ("1,155") so the
-    # card headline keeps the same glyph count, and Space Grotesk size, as "712.3".
     return f"{value:,.0f}" if value >= 1000 else f"{value:.1f}"
 
 
@@ -125,18 +119,17 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
             or r5090.get("c1_8k_dflash2_ram_int8_tok_s")
             or r5090["c1_8k_dflash2_tok_s"]
         )
-        hero_pill_label = MASTER_PILL_LABEL
+        hero_pill_label = "RTX 5090 · DFlash2 HTTP 8K"
     hero_speed = f"{hero_val:.1f}"
 
-    # Card 1: RTX 5090 pinned 63b439c9 on Pack B-Q6K (abb82cb5), 450 W, greedy T=0,
-    # 896/896 wire + 12/12 HTTP exact (prose c=1); falls back to RC3 96d5198d conv on 85d2c8607e.
+    # Card 1: RTX 5090 pinned 63b439c9 on Pack B-Q6K (abb82cb5)
     r5090_bq6k = (r5090.get("bq6k_63b439c9_qualify") or {}).get("df2_c1_stream_tok_s") or {}
     r5090_rc3 = (r5090.get("rc3_vs_d3ddafb4") or {}).get("dflash2_c1_stream_tok_s") or {}
     if r5090_bq6k.get("prose") is not None:
         card1 = StatCard(
             key="rtx5090_32gb",
             headline=f"{_fmt_1dp(r5090_bq6k['prose'])} tok/s",
-            subline="5090 · prose greedy 8K",
+            subline="RTX 5090 · prose greedy 8K",
         )
     elif r5090_rc3.get("conv") is not None:
         conv_val = r5090_rc3["conv"]
@@ -144,7 +137,7 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
         card1 = StatCard(
             key="rtx5090_32gb",
             headline=f"{r5090_conv:.1f} tok/s",
-            subline="5090 · conv greedy 8K",
+            subline="RTX 5090 · conv greedy 8K",
         )
     else:
         r6000_c64 = float(r6000["c64_8k_decode_tok_s"])
@@ -154,25 +147,23 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
             subline="PRO 6000 · c=64 decode",
         )
 
-    # Card 2: 16 GB pinned ea100a1e + ac2ea854 repin server-side c=1 8K DF2 generation
-    # rate (prose / code, greedy T=0, 180 W, 48/48 identical).
+    # Card 2: 16 GB pinned ea100a1e + ac2ea854 repin server-side c=1 8K DF2 generation rate
     r5060_repin = r5060.get("repin_ea100a1e_c1_server_gen_tok_s") or {}
     if r5060_repin.get("prose") is not None and r5060_repin.get("code") is not None:
         card2 = StatCard(
             key="rtx5060ti_16gb",
             headline=f"{float(r5060_repin['prose']):.1f} / {float(r5060_repin['code']):.1f}",
-            subline="16 GB · prose/code greedy",
+            subline="16 GB · prose / code gen",
         )
     else:
         r5060_wl = r5060.get("c1_8k_dflash2_decode_by_workload_tok_s") or {}
         card2 = StatCard(
             key="rtx5060ti_16gb",
             headline=f"{float(r5060_wl['prose']):.1f} / {float(r5060_wl['code']):.1f}",
-            subline="16 GB · prose/code greedy",
+            subline="16 GB · prose / code gen",
         )
 
     # Card 3: DGX Spark GB10 pinned RC5 48f559942 + Pack B-Q6K bundled DF2 c=1 8K greedy T=0
-    # (prose / code, 2,200 MHz GPU clock limit, 576/576 exact parity); fallback to RC4 / B-Q6K verify.
     spark_rc5 = (rspark.get("rc5_48f559942_qualify") or {}).get("c1_stream_tok_s") or {}
     spark_rc4 = (rspark.get("rc4_7847797f0_qualify") or {}).get("c1_stream_tok_s") or {}
     spark_bq6k = (rspark.get("bq6k_bundled_df2_verify") or {}).get("c1_stream_tok_s") or {}
@@ -186,14 +177,14 @@ def parse_engine_pin(pin_path: Path) -> BannerModel:
         card3 = StatCard(
             key="dgx_spark_gb10",
             headline=f"{_fmt_1dp(spark_c1['prose'])} / {_fmt_1dp(spark_c1['code'])}",
-            subline="Spark · prose/code greedy",
+            subline="DGX Spark · prose / code",
         )
     else:
         spark_solo = float(rspark.get("c1_8k_dflash2_solo_tok_s") or rspark["c1_8k_dflash2_tok_s"])
         card3 = StatCard(
             key="dgx_spark_gb10",
             headline=f"{spark_solo:.1f} tok/s",
-            subline="Spark · greedy 8K",
+            subline="DGX Spark · greedy 8K",
         )
 
     model = BannerModel(
@@ -213,6 +204,8 @@ def _validate_public_clean(model: BannerModel) -> None:
         model.hero_speed,
         model.hero_unit,
         model.hero_pill_label,
+        COLLAB_LINE,
+        *HARDWARE_PILLS,
     ]
     for card in model.cards:
         fields.extend([card.headline, card.subline])
@@ -225,11 +218,9 @@ def _validate_public_clean(model: BannerModel) -> None:
 
 @dataclass(frozen=True)
 class TextStyle:
-    """A Space Grotesk text style calibrated against the original master artwork."""
-
-    weight: str  # Pango weight word, e.g. "Bold", "Medium", "Regular"
-    px: float  # absolute pixel size
-    tracking: float  # extra letter-spacing in px (Pango letter_spacing attr)
+    weight: str
+    px: float
+    tracking: float
 
     def font_desc(self, scale: float = 1.0) -> str:
         return f"{FONT_FAMILY} {self.weight} {self.px * scale:.2f}px"
@@ -243,52 +234,16 @@ FONT_FILES = (
     "SpaceGrotesk-Bold.ttf",
 )
 
-# Styles calibrated by minimising per-pixel error against the original strings
-# ("428.6 tok/s", "478 tok/s", "PRO 6000 · c=8 agg", ...) in the master PNG.
-HERO_STYLE = TextStyle("Bold", 60.5, -0.7)
-CARD_HEAD_STYLE = TextStyle("Bold", 30.75, -0.1)
-CARD_SUB_STYLE = TextStyle("Medium", 16.25, 0.2)
-# The master pill label is set in a monospace face; Space Grotesk Bold with wide
-# tracking matches its cap height (237..248 px), ink coverage and 258 px ink
-# width ("RTX 5090 · DFlash2 HTTP 8K") when re-rendered.
-PILL_STYLE = TextStyle("Bold", 16.25, 1.75)
-
-# Colours sampled from fully-covered glyph pixels of the master PNG.
-# The whole hero line ("<num> tok/s") carries one horizontal white -> lavender
-# -> violet gradient across its ink box. Stops are a quadratic fit (mean abs
-# residual < 2/255) to the brightest pixel of every column of "428.6 tok/s".
-HERO_GRAD_STOPS: tuple[tuple[float, tuple[int, int, int]], ...] = (
-    (0.0, (253, 252, 255)),
-    (0.2, (244, 242, 255)),
-    (0.4, (232, 227, 255)),
-    (0.6, (216, 206, 254)),
-    (0.8, (197, 180, 254)),
-    (1.0, (174, 149, 253)),
-)
-CARD_HEAD_RGB = (255, 255, 255)
-CARD_SUB_RGB = (228, 221, 255)
-PILL_RGB = (255, 255, 255)
-
-# Ink geometry of the master artwork.
-HERO_INK_LEFT = 66.5
-HERO_BASELINE = 264.5
-HERO_MAX_RIGHT = 390.0  # keep clear of the glowing hero pill at x=405
-CARD_INK_INSET = 16.0
-CARD_INK_RIGHT_INSET = 12.0  # card 3 subline in the master ends 16 px from the border
-CARD_HEAD_BASELINE = 395.5
-CARD_SUB_BASELINE = 426.0
-
-# Text areas that are erased and rebuilt with a Coons-patch fill from their borders.
-HERO_CLEAR_BOX = (61, 214, 396, 280)
-# Glowing hero pill: body spans x 405..696, y 224..263 (radius ~20 px); the old
-# label ink spans x 422..679, y 237..249. The clear box sits wholly inside the
-# flat pill body, so its Coons patch samples only the pill's own violet
-# gradient and the border, rounded caps and outer glow stay untouched.
-PILL_CLEAR_BOX = (416, 232, 686, 254)
-PILL_CENTER_X = 550.5
-# Label already rendered pixel-perfect in the master backdrop pill.
-MASTER_PILL_LABEL = "RTX 5090 · DFlash2 HTTP 8K"
-PILL_BASELINE = 249.0
+EYEBROW_STYLE = TextStyle("Bold", 15.0, 2.1)
+TITLE_STYLE = TextStyle("Bold", 62.0, -1.6)
+HERO_NUM_STYLE = TextStyle("Bold", 54.0, -1.2)
+HERO_UNIT_STYLE = TextStyle("Medium", 36.0, -0.4)
+HERO_PILL_STYLE = TextStyle("Bold", 14.5, 0.9)
+CARD_LABEL_STYLE = TextStyle("Bold", 11.5, 1.4)
+CARD_HEAD_STYLE = TextStyle("Bold", 26.5, -0.4)
+CARD_SUB_STYLE = TextStyle("Medium", 13.5, 0.1)
+HW_PILL_STYLE = TextStyle("Bold", 12.5, 1.1)
+CREDIT_STYLE = TextStyle("Medium", 13.5, 0.15)
 
 
 class _PangoRectangle(ctypes.Structure):
@@ -308,11 +263,7 @@ class _CairoPango:
         gobject_lib = ctypes.util.find_library("gobject-2.0")
         fc_lib = ctypes.util.find_library("fontconfig")
         if not all((cairo_lib, pango_lib, pangocairo_lib, gobject_lib, fc_lib)):
-            raise RuntimeError(
-                "Missing native Cairo/Pango/fontconfig shared libraries "
-                f"(cairo={cairo_lib}, pango={pango_lib}, pangocairo={pangocairo_lib}, "
-                f"gobject={gobject_lib}, fontconfig={fc_lib})"
-            )
+            raise RuntimeError("Missing native Cairo/Pango/fontconfig shared libraries")
 
         self.cairo = ctypes.CDLL(cairo_lib)
         self.pango = ctypes.CDLL(pango_lib)
@@ -322,9 +273,6 @@ class _CairoPango:
         self._bind()
         self._load_fonts()
         self.font_options = self.cairo.cairo_font_options_create()
-        # Unhinted grayscale AA with fractional metrics: matches the smooth
-        # browser-style rasterisation of the master artwork and keeps the
-        # output independent of host fontconfig hinting preferences.
         self.cairo.cairo_font_options_set_antialias(self.font_options, 2)  # GRAY
         self.cairo.cairo_font_options_set_hint_style(self.font_options, 1)  # NONE
         self.cairo.cairo_font_options_set_hint_metrics(self.font_options, 1)  # OFF
@@ -351,12 +299,6 @@ class _CairoPango:
         c.cairo_image_surface_get_width.restype = i
         c.cairo_image_surface_get_height.argtypes = [vp]
         c.cairo_image_surface_get_height.restype = i
-        c.cairo_image_surface_get_stride.argtypes = [vp]
-        c.cairo_image_surface_get_stride.restype = i
-        c.cairo_image_surface_get_data.argtypes = [vp]
-        c.cairo_image_surface_get_data.restype = vp
-        c.cairo_surface_flush.argtypes = [vp]
-        c.cairo_surface_mark_dirty.argtypes = [vp]
         c.cairo_surface_destroy.argtypes = [vp]
         c.cairo_surface_write_to_png.argtypes = [vp, ctypes.c_char_p]
         c.cairo_surface_write_to_png.restype = i
@@ -367,14 +309,18 @@ class _CairoPango:
         c.cairo_save.argtypes = [vp]
         c.cairo_restore.argtypes = [vp]
         c.cairo_set_source_rgba.argtypes = [vp, d, d, d, d]
-        c.cairo_set_source.argtypes = [vp, vp]
+        c.cairo_set_line_width.argtypes = [vp, d]
         c.cairo_move_to.argtypes = [vp, d, d]
-        c.cairo_pattern_create_linear.argtypes = [d, d, d, d]
-        c.cairo_pattern_create_linear.restype = vp
-        c.cairo_pattern_add_color_stop_rgb.argtypes = [vp, d, d, d, d]
-        c.cairo_pattern_destroy.argtypes = [vp]
+        c.cairo_line_to.argtypes = [vp, d, d]
+        c.cairo_rectangle.argtypes = [vp, d, d, d, d]
+        c.cairo_new_sub_path.argtypes = [vp]
+        c.cairo_arc.argtypes = [vp, d, d, d, d, d]
+        c.cairo_close_path.argtypes = [vp]
+        c.cairo_fill.argtypes = [vp]
+        c.cairo_fill_preserve.argtypes = [vp]
+        c.cairo_stroke.argtypes = [vp]
+        c.cairo_new_path.argtypes = [vp]
         c.cairo_font_options_create.restype = vp
-        c.cairo_font_options_destroy.argtypes = [vp]
         c.cairo_font_options_set_antialias.argtypes = [vp, i]
         c.cairo_font_options_set_hint_style.argtypes = [vp, i]
         c.cairo_font_options_set_hint_metrics.argtypes = [vp, i]
@@ -393,11 +339,6 @@ class _CairoPango:
         p.pango_layout_set_font_description.argtypes = [vp, vp]
         p.pango_layout_set_text.argtypes = [vp, ctypes.c_char_p, i]
         p.pango_layout_set_alignment.argtypes = [vp, i]
-        p.pango_layout_get_pixel_extents.argtypes = [
-            vp,
-            ctypes.POINTER(_PangoRectangle),
-            ctypes.POINTER(_PangoRectangle),
-        ]
         p.pango_layout_get_extents.argtypes = [
             vp,
             ctypes.POINTER(_PangoRectangle),
@@ -411,64 +352,39 @@ class _CairoPango:
         p.pango_attr_letter_spacing_new.argtypes = [i]
         p.pango_attr_letter_spacing_new.restype = vp
         p.pango_layout_set_attributes.argtypes = [vp, vp]
-        p.pango_layout_get_unknown_glyphs_count.argtypes = [vp]
-        p.pango_layout_get_unknown_glyphs_count.restype = i
-        p.pango_font_family_get_name.argtypes = [vp]
-        p.pango_font_family_get_name.restype = ctypes.c_char_p
-        p.pango_font_map_list_families.argtypes = [
-            vp,
-            ctypes.POINTER(ctypes.POINTER(vp)),
-            ctypes.POINTER(i),
-        ]
-        pc.pango_cairo_font_map_get_default.restype = vp
-
         g.g_object_unref.argtypes = [vp]
-        g.g_free = getattr(g, "g_free", None) or ctypes.CDLL(ctypes.util.find_library("glib-2.0")).g_free
-        g.g_free.argtypes = [vp]
 
     def _load_fonts(self) -> None:
-        """Register the vendored OFL Space Grotesk files with fontconfig (no system install)."""
-        config = self.fc.FcConfigGetCurrent()
-        for name in FONT_FILES:
-            path = FONT_DIR / name
-            if not path.is_file():
-                raise FileNotFoundError(f"Missing vendored font: {path}")
-            if not self.fc.FcConfigAppFontAddFile(config, str(path).encode("utf-8")):
-                raise RuntimeError(f"fontconfig refused to load {path}")
-        fmap = self.pangocairo.pango_cairo_font_map_get_default()
-        fams = ctypes.POINTER(ctypes.c_void_p)()
-        n = ctypes.c_int()
-        self.pango.pango_font_map_list_families(fmap, ctypes.byref(fams), ctypes.byref(n))
-        names = {self.pango.pango_font_family_get_name(fams[k]).decode() for k in range(n.value)}
-        self.gobject.g_free(fams)
-        if FONT_FAMILY not in names:
-            raise RuntimeError(f"Pango cannot see {FONT_FAMILY!r} after fontconfig registration")
+        cfg = self.fc.FcConfigGetCurrent()
+        for fname in FONT_FILES:
+            fpath = FONT_DIR / fname
+            if not fpath.is_file():
+                raise FileNotFoundError(f"Vendored font missing: {fpath}")
+            if not self.fc.FcConfigAppFontAddFile(cfg, str(fpath).encode("utf-8")):
+                raise RuntimeError(f"fontconfig failed to register {fpath}")
 
     def layout(self, cr: int, text: str, style: TextStyle) -> int:
-        p = self.pango
         lay = self.pangocairo.pango_cairo_create_layout(cr)
-        self.pangocairo.pango_cairo_context_set_font_options(p.pango_layout_get_context(lay), self.font_options)
-        p.pango_layout_context_changed(lay)
-        desc = p.pango_font_description_from_string(style.font_desc().encode("utf-8"))
-        p.pango_layout_set_font_description(lay, desc)
-        p.pango_font_description_free(desc)
-        if style.tracking:
-            attrs = p.pango_attr_list_new()
-            p.pango_attr_list_insert(attrs, p.pango_attr_letter_spacing_new(int(round(style.tracking * 1024))))
-            p.pango_layout_set_attributes(lay, attrs)
-            p.pango_attr_list_unref(attrs)
-        p.pango_layout_set_alignment(lay, PANGO_ALIGN_LEFT)
-        raw = text.encode("utf-8")
-        p.pango_layout_set_text(lay, raw, len(raw))
-        if p.pango_layout_get_unknown_glyphs_count(lay):
-            raise RuntimeError(f"{FONT_FAMILY} is missing glyphs for {text!r}")
+        ctx = self.pango.pango_layout_get_context(lay)
+        self.pangocairo.pango_cairo_context_set_font_options(ctx, self.font_options)
+        self.pango.pango_layout_context_changed(lay)
+        desc = self.pango.pango_font_description_from_string(style.font_desc().encode("utf-8"))
+        self.pango.pango_layout_set_font_description(lay, desc)
+        self.pango.pango_font_description_free(desc)
+        self.pango.pango_layout_set_alignment(lay, PANGO_ALIGN_LEFT)
+        if style.tracking != 0.0:
+            attrs = self.pango.pango_attr_list_new()
+            attr = self.pango.pango_attr_letter_spacing_new(int(round(style.tracking * 1024)))
+            self.pango.pango_attr_list_insert(attrs, attr)
+            self.pango.pango_layout_set_attributes(lay, attrs)
+            self.pango.pango_attr_list_unref(attrs)
+        encoded = text.encode("utf-8")
+        self.pango.pango_layout_set_text(lay, encoded, len(encoded))
         return lay
 
 
 @dataclass(frozen=True)
 class _Ink:
-    """Ink and logical extents (float px) plus baseline offset of a Pango layout."""
-
     ink_x: float
     ink_y: float
     ink_w: float
@@ -479,199 +395,219 @@ class _Ink:
 
 def _extents(cp: _CairoPango, lay: int) -> _Ink:
     ink = _PangoRectangle()
-    logical = _PangoRectangle()
-    cp.pango.pango_layout_get_extents(lay, ctypes.byref(ink), ctypes.byref(logical))
-    s = 1024.0
+    log = _PangoRectangle()
+    cp.pango.pango_layout_get_extents(lay, ctypes.byref(ink), ctypes.byref(log))
+    base = cp.pango.pango_layout_get_baseline(lay)
     return _Ink(
-        ink.x / s,
-        ink.y / s,
-        ink.width / s,
-        ink.height / s,
-        logical.width / s,
-        cp.pango.pango_layout_get_baseline(lay) / s,
+        ink.x / 1024.0,
+        ink.y / 1024.0,
+        ink.width / 1024.0,
+        ink.height / 1024.0,
+        log.width / 1024.0,
+        base / 1024.0,
     )
 
 
-def _coons_fill(
-    data: ctypes.Array[ctypes.c_ubyte],
-    stride: int,
-    box: tuple[int, int, int, int],
-    band: int = 2,
-    sides: bool = True,
-) -> None:
-    """Rebuild a text box from its clean border pixels via a bilinear Coons patch.
-
-    The four border curves (row above, row below, column left, column right,
-    each averaged over ``band`` pixels outward to suppress noise) are blended
-    with transfinite interpolation, so the per-pixel ultraviolet glow, vignette
-    and glass-card sheen continue smoothly through the erased area with no
-    visible patch edge. With ``sides=False`` only the top and bottom border
-    rows are blended (per-column vertical interpolation), which suits wide,
-    short boxes whose side borders touch an unrelated light source.
-    """
-    x0, y0, x1, y1 = box
-    w = x1 - x0
-    h = y1 - y0
-
-    def px(x: int, y: int) -> tuple[float, float, float]:
-        o = y * stride + x * 4
-        return float(data[o]), float(data[o + 1]), float(data[o + 2])
-
-    def avg(points: list[tuple[int, int]]) -> tuple[float, float, float]:
-        acc = [0.0, 0.0, 0.0]
-        for x, y in points:
-            v = px(x, y)
-            acc[0] += v[0]
-            acc[1] += v[1]
-            acc[2] += v[2]
-        n = float(len(points))
-        return acc[0] / n, acc[1] / n, acc[2] / n
-
-    top = [avg([(x, y0 - k) for k in range(band)]) for x in range(x0, x1 + 1)]
-    bot = [avg([(x, y1 + k) for k in range(band)]) for x in range(x0, x1 + 1)]
-    left = [avg([(x0 - k, y) for k in range(band)]) for y in range(y0, y1 + 1)]
-    right = [avg([(x1 + k, y) for k in range(band)]) for y in range(y0, y1 + 1)]
-    c00, c10, c01, c11 = top[0], top[-1], bot[0], bot[-1]
-
-    for j in range(1, h):
-        v = j / h
-        row = (y0 + j) * stride
-        lj = left[j]
-        rj = right[j]
-        for i in range(1, w):
-            u = i / w
-            ti = top[i]
-            bi = bot[i]
-            o = row + (x0 + i) * 4
-            for ch in range(3):
-                if not sides:
-                    val = (1 - v) * ti[ch] + v * bi[ch]
-                    data[o + ch] = 0 if val < 0 else 255 if val > 255 else int(val + 0.5)
-                    continue
-                val = (
-                    (1 - v) * ti[ch]
-                    + v * bi[ch]
-                    + (1 - u) * lj[ch]
-                    + u * rj[ch]
-                    - (
-                        (1 - u) * (1 - v) * c00[ch]
-                        + u * (1 - v) * c10[ch]
-                        + (1 - u) * v * c01[ch]
-                        + u * v * c11[ch]
-                    )
-                )
-                data[o + ch] = 0 if val < 0 else 255 if val > 255 else int(val + 0.5)
-            data[o + 3] = 255
+def _rgb(color: tuple[int, int, int]) -> tuple[float, float, float]:
+    return (color[0] / 255.0, color[1] / 255.0, color[2] / 255.0)
 
 
-def _card_clear_box(card: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
-    x0, y0, x1, y1 = card
-    return (x0 + 9, y0 + 22, x1 - 9, y1 - 20)
+def _round_rect(c: Any, cr: int, x: float, y: float, w: float, h: float, r: float) -> None:
+    r = min(r, w / 2.0, h / 2.0)
+    c.cairo_new_path(cr)
+    c.cairo_new_sub_path(cr)
+    c.cairo_arc(cr, x + w - r, y + r, r, -math.pi / 2.0, 0.0)
+    c.cairo_arc(cr, x + w - r, y + h - r, r, 0.0, math.pi / 2.0)
+    c.cairo_arc(cr, x + r, y + h - r, r, math.pi / 2.0, math.pi)
+    c.cairo_arc(cr, x + r, y + r, r, math.pi, 3.0 * math.pi / 2.0)
+    c.cairo_close_path(cr)
 
 
-def _rgb(c: tuple[int, int, int]) -> tuple[float, float, float]:
-    return c[0] / 255.0, c[1] / 255.0, c[2] / 255.0
-
-
-def _draw(
+def _draw_text(
     cp: _CairoPango,
     cr: int,
-    lay: int,
+    text: str,
+    style: TextStyle,
     ink_left: float,
     baseline_y: float,
-    rgb: tuple[int, int, int] | None = None,
-    gradient: tuple[float, float, tuple[tuple[float, tuple[int, int, int]], ...]] | None = None,
+    rgb: tuple[int, int, int],
+    max_w: float | None = None,
 ) -> _Ink:
-    """Draw a layout so its ink starts at ``ink_left`` and its baseline sits on ``baseline_y``."""
+    if max_w is not None:
+        style = _fit_style(cp, cr, text, style, max_w)
+    lay = cp.layout(cr, text, style)
     e = _extents(cp, lay)
     ox = ink_left - e.ink_x
     oy = baseline_y - e.baseline
     c = cp.cairo
     c.cairo_save(cr)
-    pattern = None
-    if gradient is not None:
-        gx0, gx1, stops = gradient
-        pattern = c.cairo_pattern_create_linear(gx0, 0.0, gx1, 0.0)
-        for offset, stop_rgb in stops:
-            c.cairo_pattern_add_color_stop_rgb(pattern, offset, *_rgb(stop_rgb))
-        c.cairo_set_source(cr, pattern)
-    else:
-        assert rgb is not None
-        c.cairo_set_source_rgba(cr, *_rgb(rgb), 1.0)
+    c.cairo_set_source_rgba(cr, *_rgb(rgb), 1.0)
     c.cairo_move_to(cr, ox, oy)
     cp.pangocairo.pango_cairo_show_layout(cr, lay)
     c.cairo_restore(cr)
-    if pattern is not None:
-        c.cairo_pattern_destroy(pattern)
+    cp.gobject.g_object_unref(lay)
     return e
 
 
 def _fit_style(cp: _CairoPango, cr: int, text: str, style: TextStyle, max_w: float) -> TextStyle:
-    """Shrink a style in 1% steps (never below 80%) until its ink fits ``max_w``."""
     scale = 1.0
-    while scale > 0.8:
+    while scale > 0.72:
         trial = TextStyle(style.weight, style.px * scale, style.tracking)
         lay = cp.layout(cr, text, trial)
         w = _extents(cp, lay).ink_w
         cp.gobject.g_object_unref(lay)
         if w <= max_w:
             return trial
-        scale -= 0.01
-    return TextStyle(style.weight, style.px * 0.8, style.tracking)
+        scale -= 0.02
+    return TextStyle(style.weight, style.px * 0.72, style.tracking)
 
 
-def _draw_pill_label(cp: _CairoPango, cr: int, model: BannerModel) -> None:
-    g = cp.gobject
-    px0, py0, px1, py1 = PILL_CLEAR_BOX
-    pill = _fit_style(cp, cr, model.hero_pill_label, PILL_STYLE, float(px1 - px0 - 6))
-    lay = cp.layout(cr, model.hero_pill_label, pill)
+def _measure(cp: _CairoPango, cr: int, text: str, style: TextStyle) -> _Ink:
+    lay = cp.layout(cr, text, style)
     e = _extents(cp, lay)
-    ink_left = PILL_CENTER_X - e.ink_w / 2.0
-    ink_top = PILL_BASELINE - e.baseline + e.ink_y
-    if ink_top < py0 + 1 or ink_top + e.ink_h > py1 - 1:
-        raise RuntimeError(f"Hero pill label {model.hero_pill_label!r} overflows the pill clear box")
-    _draw(cp, cr, lay, ink_left, PILL_BASELINE, rgb=PILL_RGB)
-    g.g_object_unref(lay)
+    cp.gobject.g_object_unref(lay)
+    return e
 
 
-def draw_text_layer(cp: _CairoPango, cr: int, model: BannerModel) -> None:
-    """Draw hero line and the three stat cards onto an already-cleaned surface."""
-    g = cp.gobject
-    # Hero: "<num> tok/s" — the space advance comes from the font itself.
-    hero = _fit_style(cp, cr, f"{model.hero_speed} {model.hero_unit}", HERO_STYLE, HERO_MAX_RIGHT - HERO_INK_LEFT)
-    lay_num = cp.layout(cr, model.hero_speed, hero)
-    lay_num_sp = cp.layout(cr, f"{model.hero_speed} ", hero)
-    lay_unit = cp.layout(cr, model.hero_unit, hero)
-    origin = HERO_INK_LEFT - _extents(cp, lay_num).ink_x
-    e_unit = _extents(cp, lay_unit)
-    unit_ink_left = origin + _extents(cp, lay_num_sp).log_w + e_unit.ink_x
-    grad = (HERO_INK_LEFT, unit_ink_left + e_unit.ink_w, HERO_GRAD_STOPS)
-    _draw(cp, cr, lay_num, HERO_INK_LEFT, HERO_BASELINE, gradient=grad)
-    _draw(cp, cr, lay_unit, unit_ink_left, HERO_BASELINE, gradient=grad)
-    for lay in (lay_num, lay_num_sp, lay_unit):
-        g.g_object_unref(lay)
+def draw_polar_studio_layer(cp: _CairoPango, cr: int, model: BannerModel) -> None:
+    c = cp.cairo
+    x_left = 58.0
 
-    # Hero pill label, centred on the pill on the master's baseline. The master
-    # label is kept as-is (its pixels were never erased).
-    if model.hero_pill_label != MASTER_PILL_LABEL:
-        _draw_pill_label(cp, cr, model)
+    # 1. Eyebrow with Signal Orange square indicator
+    c.cairo_save(cr)
+    c.cairo_set_source_rgba(cr, *_rgb(SIGNAL_ORANGE), 1.0)
+    c.cairo_rectangle(cr, x_left, 56.0, 12.0, 12.0)
+    c.cairo_fill(cr)
+    c.cairo_restore(cr)
+    _draw_text(
+        cp,
+        cr,
+        "AKTOR LAB // BASALT NVFP4 · BLACKWELL",
+        EYEBROW_STYLE,
+        x_left + 22.0,
+        68.0,
+        INK_CHARCOAL,
+    )
 
-    for (x0, _y0, x1, _y1), card in zip(_CARD_BOXES, model.cards):
-        left = float(x0) + CARD_INK_INSET
-        max_w = float(x1 - x0) - CARD_INK_INSET - CARD_INK_RIGHT_INSET
-        for text, style, base, rgb in (
-            (card.headline, CARD_HEAD_STYLE, CARD_HEAD_BASELINE, CARD_HEAD_RGB),
-            (card.subline, CARD_SUB_STYLE, CARD_SUB_BASELINE, CARD_SUB_RGB),
-        ):
-            lay = cp.layout(cr, text, _fit_style(cp, cr, text, style, max_w))
-            _draw(cp, cr, lay, left, base, rgb=rgb)
-            g.g_object_unref(lay)
+    # 2. Primary Model Headline
+    _draw_text(cp, cr, model.model_title, TITLE_STYLE, x_left, 148.0, INK_BLACK, max_w=620.0)
+
+    # 3. Hero Speed Figure + Signal Orange Pill Badge
+    e_num = _draw_text(cp, cr, model.hero_speed, HERO_NUM_STYLE, x_left, 224.0, INK_BLACK)
+    unit_x = x_left + e_num.ink_w + 10.0
+    e_unit = _draw_text(cp, cr, model.hero_unit, HERO_UNIT_STYLE, unit_x, 224.0, INK_CHARCOAL)
+
+    pill_x = unit_x + e_unit.ink_w + 22.0
+    pill_h = 34.0
+    pill_y = 194.0
+    pill_txt_e = _measure(cp, cr, model.hero_pill_label, HERO_PILL_STYLE)
+    pill_w = pill_txt_e.ink_w + 28.0
+    if pill_x + pill_w > 690.0:
+        pill_w = max(140.0, 690.0 - pill_x)
+
+    c.cairo_save(cr)
+    _round_rect(c, cr, pill_x, pill_y, pill_w, pill_h, 17.0)
+    c.cairo_set_source_rgba(cr, *_rgb(SIGNAL_ORANGE), 1.0)
+    c.cairo_fill(cr)
+    c.cairo_restore(cr)
+
+    fit_pill = _fit_style(cp, cr, model.hero_pill_label, HERO_PILL_STYLE, pill_w - 22.0)
+    e_pl = _measure(cp, cr, model.hero_pill_label, fit_pill)
+    _draw_text(
+        cp,
+        cr,
+        model.hero_pill_label,
+        fit_pill,
+        pill_x + (pill_w - e_pl.ink_w) / 2.0,
+        pill_y + 22.5,
+        SURFACE_WHITE,
+    )
+
+    # Subtle 1px Swiss hairline divider
+    c.cairo_save(cr)
+    c.cairo_set_source_rgba(cr, *_rgb(HAIRLINE), 0.95)
+    c.cairo_set_line_width(cr, 1.0)
+    c.cairo_move_to(cr, x_left, 258.0)
+    c.cairo_line_to(cr, 680.0, 258.0)
+    c.cairo_stroke(cr)
+    c.cairo_restore(cr)
+
+    # 4. Three Swiss Polar Studio Telemetry Cards
+    card_w = 198.0
+    card_h = 116.0
+    card_gap = 14.0
+    card_y = 282.0
+    card_indices = ("01 // 32 GB", "02 // 16 GB", "03 // SM_121")
+
+    for idx, card in enumerate(model.cards):
+        cx = x_left + idx * (card_w + card_gap)
+        c.cairo_save(cr)
+        _round_rect(c, cr, cx, card_y, card_w, card_h, 10.0)
+        c.cairo_set_source_rgba(cr, *_rgb(SURFACE_WHITE), 0.92)
+        c.cairo_fill_preserve(cr)
+        c.cairo_set_source_rgba(cr, *_rgb(HAIRLINE), 1.0)
+        c.cairo_set_line_width(cr, 1.0)
+        c.cairo_stroke(cr)
+        # Top-left precision tick bar
+        c.cairo_set_source_rgba(cr, *_rgb(INK_BLACK), 1.0)
+        c.cairo_rectangle(cr, cx + 16.0, card_y, 26.0, 2.5)
+        c.cairo_fill(cr)
+        c.cairo_restore(cr)
+
+        _draw_text(cp, cr, card_indices[idx], CARD_LABEL_STYLE, cx + 16.0, card_y + 26.0, INK_MUTED)
+        _draw_text(
+            cp,
+            cr,
+            card.headline,
+            CARD_HEAD_STYLE,
+            cx + 16.0,
+            card_y + 68.0,
+            INK_BLACK,
+            max_w=card_w - 30.0,
+        )
+        _draw_text(
+            cp,
+            cr,
+            card.subline,
+            CARD_SUB_STYLE,
+            cx + 16.0,
+            card_y + 96.0,
+            INK_CHARCOAL,
+            max_w=card_w - 30.0,
+        )
+
+    # 5. Hardware Tier Pills (strictly above X-safe bottom clearance y <= 548)
+    px = x_left
+    py = 426.0
+    ph = 32.0
+    for i_p, label in enumerate(HARDWARE_PILLS):
+        e_hw = _measure(cp, cr, label, HW_PILL_STYLE)
+        pw = e_hw.ink_w + 26.0
+        c.cairo_save(cr)
+        _round_rect(c, cr, px, py, pw, ph, 16.0)
+        if i_p == 0:
+            c.cairo_set_source_rgba(cr, *_rgb(INK_BLACK), 1.0)
+            c.cairo_fill(cr)
+            txt_rgb = SURFACE_WHITE
+        else:
+            c.cairo_set_source_rgba(cr, *_rgb(SURFACE_WHITE), 0.90)
+            c.cairo_fill_preserve(cr)
+            c.cairo_set_source_rgba(cr, *_rgb(HAIRLINE), 1.0)
+            c.cairo_set_line_width(cr, 1.0)
+            c.cairo_stroke(cr)
+            txt_rgb = INK_BLACK
+        c.cairo_restore(cr)
+        _draw_text(cp, cr, label, HW_PILL_STYLE, px + (pw - e_hw.ink_w) / 2.0, py + 21.0, txt_rgb)
+        px += pw + 10.0
+
+    # 6. Collaborator & Receipt Credit Line (ends at y ~ 505, well inside X-safe zone)
+    _draw_text(cp, cr, COLLAB_LINE, CREDIT_STYLE, x_left, 502.0, INK_MUTED, max_w=640.0)
 
 
 def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes:
     source_path = backdrop_path or DEFAULT_BACKDROP
     if not source_path.is_file():
-        raise FileNotFoundError(f"Master ultraviolet backdrop not found: {source_path}")
+        raise FileNotFoundError(f"Master Polar Studio backdrop not found: {source_path}")
 
     cp = _CairoPango()
     c = cp.cairo
@@ -689,24 +625,7 @@ def render_banner_bytes(model: BannerModel, backdrop_path: Path | None) -> bytes
 
     cr = c.cairo_create(surface)
     try:
-        c.cairo_surface_flush(surface)
-        stride = c.cairo_image_surface_get_stride(surface)
-        data_ptr = c.cairo_image_surface_get_data(surface)
-        data = (ctypes.c_ubyte * (stride * h)).from_address(data_ptr)
-
-        # Erase the old hero number/unit and card text, rebuilding each area
-        # from its surrounding clean pixels (glowing hero pill, card borders,
-        # corner radii and every other static region stay untouched).
-        # The hero box's right edge sits in the hero pill's glow, so it is
-        # rebuilt column-by-column from the rows above and below only.
-        _coons_fill(data, stride, HERO_CLEAR_BOX, sides=False)
-        if model.hero_pill_label != MASTER_PILL_LABEL:
-            _coons_fill(data, stride, PILL_CLEAR_BOX)
-        for card_box in _CARD_BOXES:
-            _coons_fill(data, stride, _card_clear_box(card_box))
-        c.cairo_surface_mark_dirty(surface)
-
-        draw_text_layer(cp, cr, model)
+        draw_polar_studio_layer(cp, cr, model)
 
         with tempfile.NamedTemporaryFile(suffix=".png", delete=False, dir=DEFAULT_OUT.parent) as tmp:
             tmp_path = Path(tmp.name)
@@ -732,31 +651,12 @@ def _print_summary(model: BannerModel, pin_path: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Deterministically update assets/preview-banner.png from ENGINE_PIN.json (Ultraviolet layout)."
+        description="Deterministically update assets/preview-banner.png from ENGINE_PIN.json (Polar Studio layout)."
     )
-    parser.add_argument(
-        "--pin",
-        type=Path,
-        default=DEFAULT_PIN,
-        help=f"Path to ENGINE_PIN.json (default: {DEFAULT_PIN.name})",
-    )
-    parser.add_argument(
-        "--out",
-        type=Path,
-        default=DEFAULT_OUT,
-        help=f"Output PNG path (default: assets/{DEFAULT_OUT.name})",
-    )
-    parser.add_argument(
-        "--backdrop",
-        type=Path,
-        default=DEFAULT_BACKDROP,
-        help=f"Master 1280x640 Ultraviolet PNG backdrop (default: assets/{DEFAULT_BACKDROP.name}).",
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="Print parsed numbers and verify --out matches the deterministic render (exit 1 if stale).",
-    )
+    parser.add_argument("--pin", type=Path, default=DEFAULT_PIN, help=f"Path to ENGINE_PIN.json (default: {DEFAULT_PIN.name})")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help=f"Output PNG path (default: assets/{DEFAULT_OUT.name})")
+    parser.add_argument("--backdrop", type=Path, default=DEFAULT_BACKDROP, help=f"Master 1280x640 Polar Studio PNG backdrop (default: assets/{DEFAULT_BACKDROP.name}).")
+    parser.add_argument("--check", action="store_true", help="Print parsed numbers and verify --out matches the deterministic render (exit 1 if stale).")
     args = parser.parse_args(argv)
 
     model = parse_engine_pin(args.pin)
@@ -771,8 +671,6 @@ def main(argv: list[str] | None = None) -> int:
         existing_sha = hashlib.sha256(args.out.read_bytes()).hexdigest()
         if existing_sha != rendered_sha:
             print(f"CHECK FAILED: {args.out} is out of date.")
-            print(f"  existing sha256: {existing_sha}")
-            print(f"  expected sha256: {rendered_sha}")
             return 1
         print(f"CHECK OK: {args.out} is up to date (sha256={rendered_sha[:16]}, {len(rendered)} bytes).")
         return 0

@@ -1,17 +1,45 @@
-![Qwen4-35B-A3B NVFP4 on Basalt — Lasse (@lasse_ai) & Niklas Lenz (@niklaslenz_ai)](assets/preview-banner.png)
-*Banner figures (all lossless greedy `T=0`, 8K, `c=1` DFlash2): PRO 6000 `618.8 tok/s` prose (pinned RC5 `a012d6df` + Pack B-Q6K `abb82cb5`, stock `600 W`, `704/704` exact); RTX 5090 `585.3 tok/s` prose (pinned `63b439c9` + Pack B-Q6K `abb82cb5`, `450 W` [default `600 W`], `896/896` wire + `12/12` HTTP exact; `+8.21%` vs `85d2c8607e`); 16 GB `155.2 / 124.2 tok/s` prose/code server-side `c=1` gen (`ea100a1e` + `ac2ea854` on `85d2c8607e`, `180 W`, `48/48` identical); DGX Spark `128.2 / 107.5 tok/s` prose/code (default exact FP32 path on pinned `a771a29d0` / `95ece74e7` / RC5 `48f559942` + Pack B-Q6K bundled DF2, `2,200 MHz` GPU clock limit, `576/576` + `638/638` exact; `+2.24% / +2.18%` `c=1` and `+21.6%..+25.0%` `c=64` vs RC4 `7847797f0` on the same host).*
+<div align="center">
+  <img src="assets/preview-banner.png" alt="Qwen4-35B-A3B NVFP4 on Basalt — Polar Studio live benchmark banner" width="100%" />
 
-# Qwen4-35B-A3B NVFP4 on Basalt (NVIDIA Blackwell `sm_120` & `sm_121`)
+  <br /><br />
 
-**Equal Collaborators:** **Lasse ([`Maxrio9`](https://github.com/Maxrio9) / `@lasse_ai`)** & **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / `@niklaslenz_ai`)**
+  <a href="https://github.com/aktor-lab"><img src="https://img.shields.io/badge/Aktor_Lab-Polar_Studio-0A0A0C?style=for-the-badge" alt="Aktor Lab" /></a>
+  <a href="https://huggingface.co/aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4"><img src="https://img.shields.io/badge/Hugging_Face-Pack_B--Q6K-FF4D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Pack B-Q6K" /></a>
+  <a href="https://github.com/aktor-lab/aktor-verify"><img src="https://img.shields.io/badge/Verified-Bit--Exact_Greedy-0A0A0C?style=for-the-badge" alt="Verified Bit-Exact Greedy" /></a>
+  <a href="#supported-blackwell-hardware"><img src="https://img.shields.io/badge/Blackwell-sm__120_%2F_sm__121-F4F4F6?style=for-the-badge&labelColor=0A0A0C" alt="NVIDIA Blackwell sm_120 & sm_121" /></a>
+</div>
 
-Reproducible, bit-exact greedy parity-verified recipes for serving **Qwen4-35B-A3B NVFP4** on **Basalt** across NVIDIA Blackwell GPUs — from 16 GB consumer cards (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 24–32 GB workstation/flagship GPUs (`RTX 5090`, `RTX PRO 4000/4500/5000`) to 96 GB workstations (`RTX PRO 6000`) and 121 GiB unified-memory Arm64 (`DGX Spark GB10`).
+<br />
 
-**Clocks and power:** DGX Spark GB10 opt-in scaled-FP8 GDN (`a771a29d0` / `8c42955e4`, active-median `2,171.0–2,177.0 MHz`) and opt-in scaled-FP16 GDN (`95ece74e7` / `300769e80`, active-median `2,177.0 MHz`) qualifications (`nvidia-smi -lgc 300,2200`, `stock: false`), RC5 qualification (`48f559942`), RC4 qualification (`7847797f0` / `099555817`), and earlier `8554b537` legacy-pack `aktor-verify` runs used a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`, max SM `3,003 MHz`; not stock clocks); the earlier `cea5baa9` bundled-drafter Pack B-Q6K verification run had no `2,200 MHz` GPU clock limit configured (`board.csv` peak `2,190 MHz`, `--profile iterate`). RTX 5090 runs used a `450 W` power limit (default `600 W`). RTX PRO 6000 (`stock 600 W`) and the other RTX cards had no clock or power limit configured.
+# Qwen4-35B-A3B NVFP4 on Basalt
+
+**Reproducible, bit-exact greedy parity-verified serving recipes for NVIDIA Blackwell (`sm_120` & `sm_121`)** — from 16 GB consumer GPUs (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 32 GB flagship/workstation cards (`RTX 5090`, `RTX PRO 4000/4500/5000`) to `RTX PRO 6000 96 GB` and `DGX Spark GB10`.
+
+**Equal Collaborators:** **Lasse ([`Maxrio9`](https://github.com/Maxrio9) / [@lasse_ai](https://x.com/lasse_ai))** & **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** · [aktorlab.com](https://aktorlab.com) · [All Aktor Lab repos](https://github.com/aktor-lab)
 
 ---
 
-## Supported CUDA Hardware (Wide NVIDIA Blackwell Coverage)
+## Supported Blackwell Hardware
+
+| Hardware Tier | GPUs / Platforms | `--tier` Flag | Headline `c=1` (8K, greedy `T=0`) | Pinned Engine | Receipt |
+|---|---|---|---:|---|---|
+| **96 GB Workstation** (`sm_120`) | RTX PRO 6000 Blackwell | `--tier 96gb` | **`618.8 tok/s`** prose · `704/704` exact | [`qwen4-nvfp4-pro6000`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-pro6000) @ [`a012d6df`](https://github.com/Maxrio9/basalt/commit/a012d6dfaec1a16a9a575a8881839817410976f0) | [RC5 receipt](receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md) |
+| **32 GB Flagship** (`sm_120`) | RTX 5090 32 GB | `--tier 32gb-5090` | **`585.3 tok/s`** prose · `896/896` exact | [`qwen4-nvfp4-rtx5090`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-rtx5090) @ [`63b439c9`](https://github.com/Maxrio9/basalt/commit/63b439c998e2352d31b1dd4d4dc399c2fe787dc2) | [B-Q6K receipt](receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md) |
+| **24–48 GB Workstation** (`sm_120`) | RTX PRO 4000 / 4500 / 5000 | `--tier 32gb-pro4500` | **`358.3 tok/s`** (RC1) · `640/640` exact | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) @ [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350ab598746ae51d5883fa499289a) | [RC2 receipt](receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md) |
+| **16 GB Consumer** (`sm_120`) | RTX 5060 Ti / 5070 Ti / 5080 | `--tier 16gb` | **`155.2 / 124.2`** server gen (`41.6 / 38.8` HTTP) | [`qwen4-nvfp4-opt-candidates`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-opt-candidates) @ [`ea100a1e`](https://github.com/Maxrio9/basalt/commit/ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75) | [16 GB receipt](receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md) |
+| **Unified Arm64** (`sm_121`) | DGX Spark GB10 121 GiB | `--tier spark` | **`128.2 / 107.5`** prose / code · `576/576` exact | [`qwen4-nvfp4-gb10`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-gb10) @ [`a771a29d0`](https://github.com/Maxrio9/basalt/commit/a771a29d018bdb3bd4368e6fc43c1803eabe05c6) | [RC5 receipt](receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md) |
+| **Multi-GPU** (`sm_120`) | 2+ Blackwell GPUs | Add `-- --gpu 0,1 --gpu-mode peer` | Peer expert tiering | [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) | — |
+
+<sub>**Clocks & power summary:** PRO 6000 (`stock 600 W`), PRO 4500, and 16 GB (`stock 180 W`) ran without clock/power caps; RTX 5090 ran at a `450 W` power limit (`600 W` default); DGX Spark GB10 RC4/RC5/opt-in runs used a `2,200 MHz` GPU clock limit (not stock clocks). Expand below for complete provenance and per-tier caveats.</sub>
+
+<details>
+<summary><strong>Full banner provenance, clocks &amp; power disclosures, and per-tier engineering breakdown</strong></summary>
+
+<br />
+
+*Banner figures (all lossless greedy `T=0`, 8K, `c=1` DFlash2): PRO 6000 `618.8 tok/s` prose (pinned RC5 `a012d6df` + Pack B-Q6K `abb82cb5`, stock `600 W`, `704/704` exact); RTX 5090 `585.3 tok/s` prose (pinned `63b439c9` + Pack B-Q6K `abb82cb5`, `450 W` [default `600 W`], `896/896` wire + `12/12` HTTP exact; `+8.21%` vs `85d2c8607e`); 16 GB `155.2 / 124.2 tok/s` prose/code server-side `c=1` gen (`ea100a1e` + `ac2ea854` on `85d2c8607e`, `180 W`, `48/48` identical); DGX Spark `128.2 / 107.5 tok/s` prose/code (default exact FP32 path on pinned `a771a29d0` / `95ece74e7` / RC5 `48f559942` + Pack B-Q6K bundled DF2, `2,200 MHz` GPU clock limit, `576/576` + `638/638` exact; `+2.24% / +2.18%` `c=1` and `+21.6%..+25.0%` `c=64` vs RC4 `7847797f0` on the same host).*
+
+**Clocks and power:** DGX Spark GB10 opt-in scaled-FP8 GDN (`a771a29d0` / `8c42955e4`, active-median `2,171.0–2,177.0 MHz`) and opt-in scaled-FP16 GDN (`95ece74e7` / `300769e80`, active-median `2,177.0 MHz`) qualifications (`nvidia-smi -lgc 300,2200`, `stock: false`), RC5 qualification (`48f559942`), RC4 qualification (`7847797f0` / `099555817`), and earlier `8554b537` legacy-pack `aktor-verify` runs used a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`, max SM `3,003 MHz`; not stock clocks); the earlier `cea5baa9` bundled-drafter Pack B-Q6K verification run had no `2,200 MHz` GPU clock limit configured (`board.csv` peak `2,190 MHz`, `--profile iterate`). RTX 5090 runs used a `450 W` power limit (default `600 W`). RTX PRO 6000 (`stock 600 W`) and the other RTX cards had no clock or power limit configured.
 
 | Hardware Tier | Supported GPUs / Platforms | Public `Maxrio9/basalt` Branch | `tools/start.sh` Tier | Recommended Setup |
 |---|---|---|---|---|
@@ -24,12 +52,14 @@ Reproducible, bit-exact greedy parity-verified recipes for serving **Qwen4-35B-A
 
 RTX PRO 4000, 4500 and 5000 run `27d7d9038` (Unified RC2 + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes): their output on the RTX 5090 RC3 engine `63b439c9` (`96d5198d`) is not gated yet.
 
+</details>
+
 > [!IMPORTANT]
 > **Requirement:** Basalt is built specifically for **NVIDIA Blackwell (`sm_120` / `sm_121`) + CUDA Toolkit 13.0+** (CMake 3.24+, Ninja, GCC 13+ on Linux or VS 2022 on Windows, Python 3.10+). Pre-Blackwell Ampere, Ada, and Hopper GPUs are not supported by Basalt.
 
 ---
 
-## Quick start (clone, install, run)
+## Quick Start
 
 ```bash
 git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt-NVFP4
@@ -38,6 +68,15 @@ git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt
 ```
 
 `install.sh` ends by printing the exact `tools/start.sh` command for your GPU (`<tier>` and any `--dflash2` flag), so copy that line. It needs `git`, `cmake`, the CUDA toolkit and `python3` with `python3-venv` (`sudo apt install python3-venv`), and checks for free disk space (pack size plus 5 GiB) before it downloads. Re-running it is safe.
+
+### Install & Run with Your Coding Agent
+
+Prefer to let **Claude Code, Codex, Cursor, Antigravity, or OpenCode** run the preflight, pinned build, local-weight check, launch, and smoke test? Expand and paste the fail-safe prompt below:
+
+<details>
+<summary><strong>Copy-paste coding-agent setup prompt</strong></summary>
+
+<br />
 
 ## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
 
@@ -116,6 +155,10 @@ Step 6 — Verify with aktor-verify (final step):
 - With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
 - Exit 0: report success and show the receipt.png path. Exit 2 or 3: do NOT report success; show the receipt and the failing check. Exit 1: show the error.
 ```
+
+---
+
+</details>
 
 ---
 
@@ -286,6 +329,12 @@ Sample card from an RTX 5090: its 521 tok/s is code only after a short prompt, w
 
 ## Verified 5-Card Benchmark Summary (Bit-Exact Greedy Parity)
 
+
+<details>
+<summary><strong>Full release notes &amp; historical champion comparisons (RC5, RC3, RC2, RC1, Wave-8)</strong></summary>
+
+<br />
+
 > [!TIP]
 > **NEW — PRO 6000 RC5 (`a012d6df`) + DGX Spark GB10 (`a771a29d0`: RC5 `48f559942` + Opt-In B2 `fp16_scaled` for `c>=8` & Opt-In B2_EXT `fp8_scaled` for `c>=64`) & 8-Slot 131K Multi-Image Crash Fix Across Blackwell (`27d7d9038`, `a012d6df`, `a771a29d0`, `63b439c9`), by Lasse (`Maxrio9` / `@lasse_ai`) & Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`):**
 > - **RTX PRO 6000 RC5 ([`a012d6df`](https://github.com/Maxrio9/basalt/commit/a012d6dfaec1a16a9a575a8881839817410976f0) on `qwen4-nvfp4-pro6000`, stock `600 W` / `3,090 MHz` max SM, Pack B-Q6K, Tier-3 qualify vs RC4 `5cb0ac3f`):** adds `dense_tc_mtile_smem_x=1` + `native_q80_unmasked_mma=1` on top of RC4 (`hc_fused_batched=1` + `dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32` + 5 M-RoPE fixes), delivering `0` ptxas spills, `704/704` bit-exact parity, **`618.81 tok/s`** `c=1` prose, **`+3.13%..+8.01%`** per-stream DF2 decode at `c=8..64` (`+6.13%..+7.23%` at `c=64`), **`+6.14%..+10.18%`** Plain at `c=64`, `18/18` long-context retrieval, and `218/218` 32K `c=8` 360 s soak (`0` errors, drift `-2.86%`) ([RC5 receipt](receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md)).
@@ -304,6 +353,8 @@ Sample card from an RTX 5090: its 521 tok/s is code only after a short prompt, w
 > - **RTX 5090 32 GB (`qwen4-nvfp4` @ `6bd4e414` with a self-converted pack (sha256 `e8aa71d2…`), not the pinned `63b439c9` / `96d5198d` + `85d2c8607e` (or the previous pin `d3ddafb4`), not re-measured there; Wave-8 `df2_max_t=40,q80p_2048=1`, stock clocks, power limit 450 W (default 600 W)):** **+9–12% `c=1` decode** over `40b56029` in same-session calibrated (`589.14` `c=1` decode / `344.24` E2E, `598.07` `c=4` decode, `578.61` `c=8` decode) and fixed-prompt `bench_exact.py` (`658.56` `c=1`, `489.53` `c=4`, `543.78` `c=8`), `zero_slot` multi-request race fixed, `1024/1024` parity + `1280/1280` multi-request reset parity. *(Earlier pre-`#1263` pack `40b56029` receipt: `607.83` `c=1` / `485.12` `c=4` / `546.78` `c=8` agg.)*
 > - **RTX PRO 4500 32 GB (`qwen4-nvfp4` @ `4e74c440`, Wave-8 + `zero_slot` race fix):** **358.30 tok/s** `8k-c1` (`354.73` pooled), **523.00 tok/s** `8k-c4` agg, **356.69 tok/s** `32k-c1` (`355.54` pooled), and **491.33 tok/s** `32k-c4` agg (`480.60` pooled, `q80p_2048=0` + `--vram-reserve-mib 5600`) at `<=26.6 GiB` peak VRAM (`--kv int8 --ple-io direct --expert-cache 10240 --max-running 4 --exp df2_max_t=8,df2_solo_policy=0,q80p_2048=1`), `512/512 (100%)` parity + `--deterministic-parity` multi-request race fixed.
 > - **DGX Spark GB10 121 GiB (`qwen4-nvfp4-gb10`, pinned [`cea5baa9`](https://github.com/Maxrio9/basalt/commit/cea5baa9b1fa5a67bdb62815c7d23471f8fbaa72) with bundled `dflash2-nvfp4`):** Pack B-Q6K vs `85d2c8607e` on `cea5baa9` (`--profile iterate`, no `2,200 MHz` GPU clock limit configured, `board.csv` peak `2,190 MHz`, `560/560` parity `div=0`, [receipt](receipts/gb10-bq6k-bundled-df2-verify-20261206/RESULTS.md)): `c=1` stream prose **+11.3%**, code **+2.21%**; `c=4` cells were order-unstable / low-confidence. Earlier README-setup `aktor-verify 0.1.6` on `8554b537` (legacy pack `4c3f4dbf3b` + external RadixArk drafter, `2,200 MHz` GPU clock limit via `nvidia-smi -lgc`, 1 request at 8K, [receipt](receipts/gb10-readme-setup-829a9755-20261205/RESULTS.md)): decode code **99.72** / prose **119.80 tok/s**, 8K prefill **3,963 tok/s** (`cea5baa9` on the same legacy setup: code `93.66` / prose `113.97 tok/s`). Earlier `cea5baa9` Tier-3 qualify ([receipt](receipts/gb10-n1-cea5baa9-df2-exact-auto-tier3-20261205/RESULTS.md)) measured 8K DFlash2 `c=1` per-stream prose **109.56** / code **106.19** / conv **108.28** / structured **102.53 tok/s** on an unidentified `45,361,087,898 B` pack + external drafter and profile `ac2ea854…`. Earlier `40b560297b` figures (`93.45 tok/s` `c=1` balanced default, `91.63` `c=4`, `102.62` `c=8`, `95.14` at 32K, `90.75` at 128K, `100.77` solo `c=1`) were measured on an unhashed pack + external drafter.
+
+</details>
 
 ### Per-Workload Results: RTX PRO 6000 RC5 (`a012d6df`, Stock `600 W`) & DGX Spark GB10 (`a771a29d0` / `95ece74e7` / RC5 `48f559942`, `2,200 MHz` Clock Limit)
 
@@ -547,7 +598,7 @@ Every recipe promoted into this repository satisfies:
 
 ## Repository Layout
 
-- [`assets/`](assets/) — `1280×640` preview banners (`preview-banner.png`, `preview-banner-cat-b-ultraviolet.png`, `preview-banner-cat-a-inkling-qwen.png`)
+- [`assets/`](assets/) — Polar Studio `1280×640` banners (`preview-banner.png`, `preview-banner-polar-studio.png`, `social-preview.png`) rendered deterministically from `ENGINE_PIN.json`
 - [`ENGINE_PIN.json`](ENGINE_PIN.json) — Machine-readable pinned `Maxrio9/basalt` commits per Blackwell tier (`sm_120` / `sm_121`) and verified benchmark receipts
 - [`NOTICE`](NOTICE) — Component licences and third-party notices for Pack B-Q6K (Apache-2.0 for Enntity/Qwen/recipes; transparent notice for bundled RadixArk DFlash2)
 - [`hf-model-cards/`](hf-model-cards/) — Hugging Face model card for [`aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4`](hf-model-cards/Qwen4-35B-A3B-Basalt-NVFP4.md)
