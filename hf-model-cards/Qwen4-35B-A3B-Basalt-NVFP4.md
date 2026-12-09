@@ -90,9 +90,17 @@ Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350a
 
 ### DGX Spark GB10 121 GiB (`sm_121`)
 
-Pinned to [`a771a29d0`](https://github.com/Maxrio9/basalt/commit/a771a29d018bdb3bd4368e6fc43c1803eabe05c6) (`qwen4-nvfp4-gb10`: [`95ece74e7`](https://github.com/Maxrio9/basalt/commit/95ece74e7a1b17334ee373559fd5447961a04a38) + opt-in B2_EXT `--exp gdn_state_dtype=fp8_scaled` for `c>=64` only, preserving RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8`; default FP32 path is `638/638` bit-exact identical to `95ece74e7` / RC5 `48f559942`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
+Pinned to [`278683867`](https://github.com/Maxrio9/basalt/commit/278683867cb3dac94063083b5e7cd6fb46e233f2) (`qwen4-nvfp4-gb10`: [`a771a29d0`](https://github.com/Maxrio9/basalt/commit/a771a29d018bdb3bd4368e6fc43c1803eabe05c6) + Q6_K warp-cooperative dequant `1ee24116a` + `gdn_prompt(sm_121)` 3-CTA tiling `7ab103623` + hybrid suffix drafter `bd54dc46e` ON by default in `basalt --serve` and `basalt-bench` with explicit `--suffix-draft 0` opt-out + `tests/spec` unit tests `278683867`, preserving RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8` + opt-in B2_EXT `--exp gdn_state_dtype=fp8_scaled` for `c>=64`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
 
-#### Default (Exact Parity — RC5 `48f559942` / `a771a29d0` Flag-Off)
+#### RC `278683867` Highlights (Default Exact Parity — `2,200 MHz` Cap Disclosed)
+
+Qualified vs `a771a29d0` at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, `stock: false`, max SM `3,003 MHz`; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-rc-278683867-20261209/README.md)):
+
+- **Exact parity & stability:** `736/736` exact `KL = 0.0` (`325/325` plain + `411/411` DFlash2+suffix), `0` new `ptxas` spills/stack, NIAH `3/3 PASS` (`4K/8K/13K`), mixed-workload soak `12/12 PASS`.
+- **Cold ABBA prefill:** **4K `+2.181%`** (`3/3` primary above: `prose +1.798%` `4,018.39`, `code +2.166%` `4,014.21`, `conv +2.590%` `3,943.22`; `structured +1.656%` `4,114.04 tok/s`), **8K `+0.896%`** (`2/3` primary above, `0` regressions: `prose +1.220%` `4,305.10`, `code +0.016%` `4,358.50`, `conv +1.478%` `4,282.16`; `structured +1.283%` `4,349.95 tok/s`).
+- **Hybrid suffix drafter (`--suffix-draft 3` ON by default in `basalt --serve` and `basalt-bench`, explicit `--suffix-draft 0` opt-out):** `basalt-bench -t struct --seed 1` `246.2 tok/s` (`92.5%` acc, `6.94` draft len) vs `--suffix-draft 0` `245.7 tok/s` (exact `7,630`-tok `KL = 0.0`); matched copy-paste/edit gains (measured on unified candidate `a95b82821` integrated into `278683867`): `code_edit +13.24%` (`323.01 tok/s`), `copypaste_code +12.12%` (`334.12 tok/s`), `copypaste_json +6.15%` (`324.17 tok/s`), `1,792/1,792` `KL = 0.0`, `0/251` cold false hits, `0%` OFF-path overhead.
+
+#### Default (Exact Parity — RC5 `48f559942` / `a771a29d0` Flag-Off Baseline)
 
 Tier-3 qualified vs RC4 `7847797f0` with a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`, max SM `3,003 MHz`; not stock clocks):
 

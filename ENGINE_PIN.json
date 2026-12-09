@@ -89,9 +89,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
-        "previous_commit_sha": "95ece74e7a1b17334ee373559fd5447961a04a38",
-        "engine_change_note": "a771a29d0 = 95ece74e7 (GB10 RC5 48f559942 + 6-line host-only Windows fseek64 loader fix a230e1794 + opt-in B2 scaled-FP16 GDN state --exp gdn_state_dtype=fp16_scaled for c>=8) + opt-in B2_EXT scaled-FP8 GDN recurrent state (--exp gdn_state_dtype=fp8_scaled, strictly opt-in for high-concurrency c>=64 fast-lossy serving, NEVER default). Default FP32 path is 638/638 (100%) bit-exact identical to 95ece74e7 / 300769e80 across c=1, 8, 64 in spec0, spec8, and G2, and existing opt-in fp16_scaled kernels/paths are unchanged. Tested binary c6cabb3f (built from 8c42955e4; exact source tree of a771a29d0 atop 95ece74e7) qualified at 2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, active-median 2,171.0-2,177.0 MHz, stock: false, not stock clocks): c=64 2K +32.88% stream (+31.73%..+33.71%) / +7.60% E2E (153.8-157.9 vs 142.6-146.7 tok/s; +7.91% stream / +2.39% E2E / -900 MiB vs fp16_scaled), c=32 2K +26.58% stream / +7.30% E2E, B2_EXT primary KL mean 0.026234 / upper95 0.036774 <= 0.05, PPL 1.030196 / upper95 1.045043 <= 1.05 (prose_long PPL 1.0580 disclosed), 12/12 32K/128K retrieval, 384/384 300 s c=64 2K soak (1,152/1,152 needles, +1.54% drift); strictly c>=64 (c=8 -0.84% vs fp16_scaled; c=1 prose -20.84% vs fp32).",
+        "commit_sha": "278683867cb3dac94063083b5e7cd6fb46e233f2",
+        "previous_commit_sha": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
+        "engine_change_note": "278683867 = a771a29d0 + 4 commits: 1ee24116a (kernels/dequant_bf16 warp-cooperative Q6_K super-block dequant, 24 regs, 1,696 B SMEM, 0 spills, 0 B stack), 7ab103623 (gdn_prompt(sm_121) <=27 KiB ChunkShared 3 CTAs/SM + DV=32/64 wave-aligned tiling, 0 spills, 0 B stack), bd54dc46e (spec, serve, bench hybrid suffix / copy-paste drafter alongside DFlash2, --suffix-draft 3 ON by default in both basalt --serve and basalt-bench with explicit --suffix-draft 0 opt-out), and 278683867 (tests/spec choose_for unit tests). Qualified on DGX Spark GB10 at 2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz): 736/736 exact KL=0.0 greedy parity (325/325 plain + 411/411 DFlash2+suffix), 0 new ptxas spills/stack, cold ABBA prefill 4K +2.181% (3/3 primary above; prose +1.798% 4,018.39, code +2.166% 4,014.21, conv +2.590% 3,943.22, structured +1.656% 4,114.04 tok/s) and 8K +0.896% (2/3 primary above, 0 regressions; prose +1.220% 4,305.10, code +0.016% 4,358.50, conv +1.478% 4,282.16, structured +1.283% 4,349.95 tok/s), NIAH 3/3 PASS (4K/8K/13K), mixed-workload soak 12/12 PASS, basalt-bench -t struct --seed 1 default ON 246.2 tok/s (92.5% acc, 6.94 draft len) vs --suffix-draft 0 245.7 tok/s (exact 7,630-tok KL=0.0), and matched copy-paste/edit gains (measured on unified candidate a95b82821 integrated into 278683867: code_edit +13.24% 323.01 tok/s, copypaste_code +12.12% 334.12 tok/s, copypaste_json +6.15% 324.17 tok/s, 1,792/1,792 KL=0.0, 0/251 cold false hits, 0% OFF-path overhead). Preserves RC5 48f559942 exact FP32 default and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -103,8 +103,9 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to a771a29d0 (95ece74e7 + opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for c>=64, preserving RC5 48f559942 + Windows fseek64 fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled for c>=8). Default tools/start.sh --tier spark stays 100% exact FP32 (does NOT pass gdn_state_dtype=fp16_scaled or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
-        "receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md",
+        "pack_note": "Pinned to 278683867 (a771a29d0 + Q6_K warp-cooperative dequant + gdn_prompt(sm_121) 3-CTA tiling + hybrid suffix drafter ON by default in basalt --serve and basalt-bench with explicit --suffix-draft 0 opt-out, preserving RC5 48f559942 + Windows fseek64 fix a230e1794 + opt-in fp16_scaled for c>=8 + opt-in fp8_scaled for c>=64). Default tools/start.sh --tier spark stays 100% exact FP32 (does NOT pass gdn_state_dtype=fp16_scaled or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "receipt_path": "receipts/gb10-basalt-rc-278683867-20261209/README.md",
+        "rc5_receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md",
         "optin_fp16s_receipt_path": "receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md",
         "optin_fp8s_receipt_path": "receipts/gb10-fp8-scaled-gdn-optin-20261208/RESULTS.md"
       },
@@ -161,7 +162,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to a771a29d0 (95ece74e7 + opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for high-concurrency c>=64 only, preserving RC5 48f559942 + Windows fseek64 loader fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled for c>=8; default FP32 path is 638/638 bit-exact identical to 95ece74e7 / RC5 48f559942; tools/start.sh --tier spark stays exact FP32 and passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
+    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to 278683867 (a771a29d0 + Q6_K warp-cooperative dequant + gdn_prompt(sm_121) 3-CTA tiling + hybrid suffix drafter ON by default in basalt --serve and basalt-bench with --suffix-draft 0 opt-out; 736/736 KL=0.0, 4K +2.181% / 8K +0.896% prefill ABBA, NIAH 3/3, soak 12/12; tools/start.sh --tier spark stays exact FP32 and passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -591,9 +592,26 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
-        "previous_commit_sha": "95ece74e7a1b17334ee373559fd5447961a04a38",
-        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, active-median 2,171.0-2,177.0 MHz on opt-in fp8_scaled and 2,177.0 MHz on opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; max SM 3,003 MHz; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "commit_sha": "278683867cb3dac94063083b5e7cd6fb46e233f2",
+        "previous_commit_sha": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
+        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "rc_278683867_qualify": {
+          "engine_commit": "278683867cb3dac94063083b5e7cd6fb46e233f2",
+          "control_commit": "a771a29d018bdb3bd4368e6fc43c1803eabe05c6",
+          "basalt_binary_sha256": "bd44c74a0d16e493e2b28340ec946ac6c017c2bdc0f9cc65b9b394447fcd5e7e",
+          "basalt_bench_binary_sha256": "7fb1868dab039b08a807954fbfb93c19185d1df5a493b0530669b9f32be0cb55",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz; not stock clocks)",
+          "greedy_parity": "PASS 736/736 exact KL=0.0 (325/325 plain + 411/411 DFlash2+suffix), 0 new ptxas spills/stack",
+          "prefill_4k_abba": {"pcc_gain_pct": 2.181, "prose_tok_s": 4018.39, "prose_gain_pct": 1.798, "code_tok_s": 4014.21, "code_gain_pct": 2.166, "conv_tok_s": 3943.22, "conv_gain_pct": 2.590, "structured_tok_s": 4114.04, "structured_gain_pct": 1.656},
+          "prefill_8k_abba": {"pcc_gain_pct": 0.896, "prose_tok_s": 4305.10, "prose_gain_pct": 1.220, "code_tok_s": 4358.50, "code_gain_pct": 0.016, "conv_tok_s": 4282.16, "conv_gain_pct": 1.478, "structured_tok_s": 4349.95, "structured_gain_pct": 1.283},
+          "niah": "3/3 PASS (4K/8K/13K)",
+          "soak": "12/12 PASS (mixed-workload)",
+          "bench_struct_smoke": "basalt-bench -t struct --seed 1 default --suffix-draft 3 ON: 246.2 tok/s (92.5% acc, 6.94 draft len) vs --suffix-draft 0: 245.7 tok/s (93.0% acc), exact 7,630-tok KL=0.0",
+          "hybrid_suffix_matched_a95b82821": "code_edit +13.24% (323.01 tok/s), copypaste_code +12.12% (334.12 tok/s), copypaste_json +6.15% (324.17 tok/s), 1,792/1,792 exact KL=0.0, 0/251 cold false hits, 0% OFF-path overhead",
+          "receipt_path": "receipts/gb10-basalt-rc-278683867-20261209/README.md"
+        },
         "rc5_48f559942_qualify": {
           "engine_commit": "48f559942b375eec1e38e03e17e989fce727be60",
           "control_commit": "7847797f00ee7c53fca39d88c256f29ab7da3299",
