@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="assets/preview-banner.png" alt="Qwen4-35B-A3B NVFP4 on Basalt — Polar Studio live benchmark banner" width="100%" />
+  <img src="assets/preview-banner.png" alt="Qwen4-35B-A3B NVFP4 on Basalt — live benchmark banner" width="100%" />
 
   <br /><br />
 
-  <a href="https://github.com/aktor-lab"><img src="https://img.shields.io/badge/Aktor_Lab-Polar_Studio-0A0A0C?style=for-the-badge" alt="Aktor Lab" /></a>
+  <a href="https://github.com/aktor-lab"><img src="https://img.shields.io/badge/Aktor_Lab-0A0A0C?style=for-the-badge" alt="Aktor Lab" /></a>
   <a href="https://huggingface.co/aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4"><img src="https://img.shields.io/badge/Hugging_Face-Pack_B--Q6K-FF4D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Pack B-Q6K" /></a>
   <a href="https://github.com/aktor-lab/aktor-verify"><img src="https://img.shields.io/badge/Verified-Bit--Exact_Greedy-0A0A0C?style=for-the-badge" alt="Verified Bit-Exact Greedy" /></a>
   <a href="#supported-blackwell-hardware"><img src="https://img.shields.io/badge/Blackwell-sm__120_%2F_sm__121-F4F4F6?style=for-the-badge&labelColor=0A0A0C" alt="NVIDIA Blackwell sm_120 & sm_121" /></a>
