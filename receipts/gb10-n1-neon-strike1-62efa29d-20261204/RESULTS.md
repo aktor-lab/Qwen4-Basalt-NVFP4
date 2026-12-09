@@ -18,7 +18,7 @@ Equal collaborators: Lasse (Maxrio9 / @lasse_ai) and Niklas Lenz (Nipale-ai / @n
 
 ## Tier-0 (build gate)
 
-- Built on DGX Spark #1 Grace cores 12–19, `CUDACXX=/usr/local/cuda/bin/nvcc`, `BASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `~/qwen4-ccache`.
+- Built on DGX Spark #1 Grace cores 12–19, `CUDACXX=/usr/local/cuda/bin/nvcc`, `BASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `<ccache-dir>`.
 - ptxas diff vs RC1 (`tier0/tier0_ptxas_diff_vs_4e74c440.json`): **passed** — 0 new/increased stack or spill records, spill/stack totals identical (37,036 B stores / 83,128 B loads / 20,472 B stack), max static SMEM 48,128 B (limit 101,376 B). +4 kernels: `combine4_pdl_kernel<8|10, false|true>`; `combine` gained the shared-gate argument.
 - CPU CTest (`ctest -L cpu`): **106/106 passed** (`tier0/ctest.out`).
 

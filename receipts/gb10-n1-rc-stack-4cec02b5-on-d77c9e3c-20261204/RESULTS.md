@@ -19,7 +19,7 @@
 | Card / lane | DGX Spark #1 (DGX Spark GB10, sm_121a, 121 GiB unified) |
 | Candidate (B) | `private lab engine` `release/qwen4-gb10-rc-4cec02b5-on-d77c9e3c` = `817913cbee4736e5e64ea0e86ae0a529c504a163`: a clean `git cherry-pick -x 4cec02b51f78600f31088c925dfa4a4ed8fbbda9` onto `d77c9e3c4ada6f3f6efa464d5132da921ee582e6`, with a byte-identical patch (`src/kernels/cuda/native_mmvq.cu` +105, no conflicts, no edits). basalt sha256 `8925618a0d99a0c38676f55f5eac693ab25de3ba5259f0125ce93edcb841b54c` |
 | Baseline (A) | `d77c9e3c4ada6f3f6efa464d5132da921ee582e6` (RC1 slot-0 deferred-commit drain parity fix). basalt sha256 `1115aa36a2d9d5d32cd918d257c336acee79988ace78fa05cc00782c47a5e07d` |
-| Build | Both built on DGX Spark #1 Grace cores 12-19 with `tools/basalt_build.sh`, CUDA 13.0, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `~/qwen4-ccache`. Binaries staged into `<cas>/<sha256>/basalt` (`tier0/cas_paths`). |
+| Build | Both built on DGX Spark #1 Grace cores 12-19 with `tools/basalt_build.sh`, CUDA 13.0, GCC 13.3.0, Ninja, `-DBASALT_MODELS=qwen4exp`, `CMAKE_CUDA_ARCHITECTURES=121a-real`, `<ccache-dir>`. Binaries staged into `<cas>/<sha256>/basalt` (`tier0/cas_paths`). |
 | Driver | 595.99.02 |
 | Guard | `guard.py` → `memguard.sh` at 2.5 GiB soft / 4 s / 1.0 GiB hard on every parity engine and ABBA server. No kills. Lowest MemAvailable was 63.3 GiB. |
 | Prefill | Not benchmarked (Owner Directive: decode + concurrency only). TTFT is recorded only as a side effect of the 8K requests. |
