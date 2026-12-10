@@ -67,6 +67,8 @@ PORT="8080"
 GPU_INDEX="0"
 DRY_RUN=0
 BENCH=0
+LORA_SPECS=()
+LORA_CLI_GIVEN=0
 EXTRA_ARGS=()
 
 usage() {
@@ -108,8 +110,32 @@ Options:
                          (and --checkpoint-pool-mib 0 on 16gb) and defaults --context to the
                          receipt depth (8704 on 16gb/32gb-5090/96gb/spark, 33024 on
                          32gb-pro4500) unless --context is explicitly passed
+  --lora <spec>          Optional load-time PEFT LoRA adapter (default: off; opt-in experimental;
+                         repeatable to stack; promotes patched Q6_K projections to Q8_0 at load
+                         with 0% decode overhead; requires a Basalt binary with load-time --lora support):
+                           omp               Opt-in experimental OMP (oh-my-pi) coding-agent adapter
+                                             (wolfiesch/Qwen4-35B-A3B-omp-v3-lora, by wolfiesch;
+                                              verified +16.67 pp accuracy lift and 2.02x speedup inside OMP)
+                           hermes            Opt-in experimental Hermes Agent adaptation /
+                                             latency-reduction adapter
+                                             (harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview,
+                                              by harness-hub)
+                           <owner>/<repo>    Any Hugging Face PEFT LoRA repo (auto-cached / downloaded)
+                           <dir>             Local PEFT directory (adapter_config.json +
+                                             adapter_model.safetensors)
+                           <target>:<scale>  Optional scale suffix (default 1.0, e.g. omp:0.8, hermes:1.0)
+                           off | none        Disable LoRA (overrides env QWEN4_LORA or earlier --lora)
+                         Env: QWEN4_LORA, QWEN4_LORA_CACHE_DIR.
   --dry-run              Print the exact resolved command and exit 0
   -h, --help             Show this help message
+
+Examples:
+  Default (clean base, no LoRA):
+    tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
+  Opt-in OMP adapter (default scale 1.0, or custom :scale):
+    tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora omp
+  Opt-in Hermes Agent adapter:
+    tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora hermes
 EOF
 }
 
@@ -130,6 +156,25 @@ while (( $# > 0 )); do
         --host)         HOST="${2:?missing value for --host}"; shift 2 ;;
         --port)         PORT="${2:?missing value for --port}"; shift 2 ;;
         --bench)        BENCH=1; shift ;;
+        --lora)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == --* ]]; then
+                echo "Error: --lora requires a value (hermes, omp, <owner/repo>[:scale], or <dir>[:scale])." >&2
+                exit 2
+            fi
+            LORA_CLI_GIVEN=1
+            LORA_SPECS+=("$2")
+            shift 2
+            ;;
+        --lora=*)
+            LORA_VAL="${1#--lora=}"
+            if [[ -z "$LORA_VAL" ]]; then
+                echo "Error: --lora requires a non-empty value." >&2
+                exit 2
+            fi
+            LORA_CLI_GIVEN=1
+            LORA_SPECS+=("$LORA_VAL")
+            shift
+            ;;
         --dry-run)      DRY_RUN=1; shift ;;
         -h|--help)      usage; exit 0 ;;
         --)             shift; EXTRA_ARGS+=("$@"); break ;;
@@ -579,6 +624,50 @@ case "$MODE" in
         exit 2
         ;;
 esac
+
+if (( LORA_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LORA:-}" ]]; then
+    LORA_SPECS=("$QWEN4_LORA")
+fi
+
+if (( ${#LORA_SPECS[@]} > 0 )); then
+    LORA_RESOLVE_CMD=(
+        python3 "$SCRIPT_DIR/lora_resolve.py"
+        --mode start
+        --repo-root "$REPO_ROOT"
+        --model "$MODEL"
+        --basalt-bin "$BASALT_BIN"
+        --download
+        --shell
+    )
+    if (( DRY_RUN )); then
+        LORA_RESOLVE_CMD+=(--dry-run)
+    fi
+    LORA_RESOLVE_CMD+=(-- "${LORA_SPECS[@]}")
+    LORA_RC=0
+    LORA_OUT="$("${LORA_RESOLVE_CMD[@]}")" || LORA_RC=$?
+    if (( LORA_RC != 0 )); then
+        exit "$LORA_RC"
+    fi
+    RESOLVED_LORA_ARGS=()
+    eval "$LORA_OUT"
+    if (( ${#RESOLVED_LORA_ARGS[@]} > 0 )); then
+        ARGS+=("${RESOLVED_LORA_ARGS[@]}")
+        BASALT_CHECK_BIN=""
+        if [[ -x "$BASALT_BIN" ]]; then
+            BASALT_CHECK_BIN="$BASALT_BIN"
+        elif command -v "$BASALT_BIN" >/dev/null 2>&1; then
+            BASALT_CHECK_BIN="$(command -v "$BASALT_BIN")"
+        fi
+        if (( ! DRY_RUN )) && [[ -n "$BASALT_CHECK_BIN" ]]; then
+            BASALT_KNOWN_FLAGS="$("$BASALT_CHECK_BIN" --list-flags 2>/dev/null || true)"
+            if printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -q '^--' && ! printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -qx -- '--lora'; then
+                echo "Error: $BASALT_BIN does not support load-time --lora (missing --lora in --list-flags)." >&2
+                echo "Build a Basalt binary from a load-time --lora engine branch (verify with: $BASALT_BIN --list-flags | grep -qx -- --lora)." >&2
+                exit 2
+            fi
+        fi
+    fi
+fi
 
 CMD=("$BASALT_BIN" serve --model "$MODEL" --host "$HOST" --port "$PORT" "${ARGS[@]}" "${EXTRA_ARGS[@]}")
 

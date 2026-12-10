@@ -20,6 +20,8 @@ UNSAFE_DEV_REF=""
 DRY_RUN=0
 VERIFY_PACK=0
 UPGRADE_PACK=0
+LORA_SPECS=()
+RESOLVED_LORA_START_FLAGS=()
 
 usage() {
   cat <<'EOF'
@@ -82,6 +84,12 @@ Options:
   --verify-pack        Also SHA-256-verify an existing pack (cached in <weights-dir>/.pack-sha256-cache)
   --upgrade-pack       If an older local .basalt pack is found, back it up (if at the default path)
                        and download the newer, more accurate Pack B-Q6K (SHA-256 verified)
+  --lora SPEC          Optional load-time PEFT LoRA adapter (default: off; opt-in experimental; repeatable):
+                         omp (wolfiesch/Qwen4-35B-A3B-omp-v3-lora),
+                         hermes (harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview),
+                         <owner/repo>[:scale], or <dir>[:scale].
+                         With --download-weights, pre-stages missing HF adapters into
+                         <weights-dir>/loras/ and appends --lora to the launch command.
   --unsafe-dev REF     Bypass pin lock and checkout an unpinned branch/ref (NOT FOR RELEASE)
   --dry-run            Print exact commands without cloning, building, or calling nvidia-smi (with --arch 120|121)
   -h, --help           Show this help text
@@ -144,6 +152,23 @@ while [[ $# -gt 0 ]]; do
       ;;
     --upgrade-pack)
       UPGRADE_PACK=1
+      shift
+      ;;
+    --lora)
+      if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+        echo "Error: --lora requires a value (hermes, omp, <owner/repo>[:scale], or <dir>[:scale])." >&2
+        exit 2
+      fi
+      LORA_SPECS+=("$2")
+      shift 2
+      ;;
+    --lora=*)
+      LORA_VAL="${1#--lora=}"
+      if [[ -z "$LORA_VAL" ]]; then
+        echo "Error: --lora requires a non-empty value." >&2
+        exit 2
+      fi
+      LORA_SPECS+=("$LORA_VAL")
       shift
       ;;
     -h|--help)
@@ -1008,9 +1033,40 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 fi
 
+if [[ "${#LORA_SPECS[@]}" -gt 0 ]]; then
+  LORA_RESOLVE_CMD=(
+    python3 "$ROOT_DIR/tools/lora_resolve.py"
+    --mode install
+    --repo-root "$ROOT_DIR"
+    --weights-dir "$WEIGHTS_DIR"
+    --target-dir "$TARGET_DIR"
+    --shell
+  )
+  if [[ "$DOWNLOAD_WEIGHTS" -eq 1 && "$SKIP_WEIGHTS" -eq 0 ]]; then
+    LORA_RESOLVE_CMD+=(--download)
+  fi
+  if [[ "$DRY_RUN" -eq 1 || "$SKIP_WEIGHTS" -eq 1 ]]; then
+    LORA_RESOLVE_CMD+=(--dry-run)
+  fi
+  LORA_RESOLVE_CMD+=(-- "${LORA_SPECS[@]}")
+  LORA_RC=0
+  LORA_OUT="$("${LORA_RESOLVE_CMD[@]}")" || LORA_RC=$?
+  if [[ "$LORA_RC" -ne 0 ]]; then
+    exit "$LORA_RC"
+  fi
+  eval "$LORA_OUT"
+fi
+
 START_CMD="./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $RESOLVED_PACK"
 if [[ -n "$RESOLVED_DFLASH2" ]]; then
   START_CMD+=" --dflash2 $RESOLVED_DFLASH2"
+fi
+if [[ "${#RESOLVED_LORA_START_FLAGS[@]}" -gt 0 ]]; then
+  for _lora_tok in "${RESOLVED_LORA_START_FLAGS[@]}"; do
+    printf -v _lora_q '%q' "$_lora_tok"
+    START_CMD+=" $_lora_q"
+  done
+  echo "[install] Note: --lora requires a Basalt binary built with load-time --lora support (check with '$TARGET_DIR/bin/basalt --list-flags | grep -qx -- --lora'; pass --unsafe-dev <ref> when testing an unpinned engine branch)."
 fi
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "[dry-run] Pack: $RESOLVED_PACK (kind: ${RESOLVED_PACK_KIND:-unknown}); external DFlash2: ${RESOLVED_DFLASH2:-none}"
