@@ -90,9 +90,15 @@ Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350a
 
 ### DGX Spark GB10 121 GiB (`sm_121`)
 
-Pinned to [`278683867`](https://github.com/Maxrio9/basalt/commit/278683867cb3dac94063083b5e7cd6fb46e233f2) (`qwen4-nvfp4-gb10`: [`a771a29d0`](https://github.com/Maxrio9/basalt/commit/a771a29d018bdb3bd4368e6fc43c1803eabe05c6) + Q6_K warp-cooperative dequant `1ee24116a` + `gdn_prompt(sm_121)` 3-CTA tiling `7ab103623` + hybrid suffix drafter `bd54dc46e` ON by default in `basalt --serve` and `basalt-bench` with explicit `--suffix-draft 0` opt-out + `tests/spec` unit tests `278683867`, preserving RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8` + opt-in B2_EXT `--exp gdn_state_dtype=fp8_scaled` for `c>=64`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
+Pinned to [`5095a549d`](https://github.com/Maxrio9/basalt/commit/5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e) (`qwen4-nvfp4-gb10`: previous pin [`278683867`](https://github.com/Maxrio9/basalt/commit/278683867cb3dac94063083b5e7cd6fb46e233f2) + strictly opt-in Tier-B1 fast-lossy prefill flags `--exp prefill_p2=1` and `--exp prefill_l2_strip=1`, both default `OFF=0` and refused under `--deterministic-parity` with `rc=2`, preserving `278683867` Q6_K warp-cooperative dequant + `gdn_prompt(sm_121)` 3-CTA tiling + hybrid suffix drafter `--suffix-draft 3` ON by default with `--suffix-draft 0` opt-out, RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8` + opt-in B2_EXT `--exp gdn_state_dtype=fp8_scaled` for `c>=64`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
 
-#### RC `278683867` Highlights (Default Exact Parity — `2,200 MHz` Cap Disclosed)
+#### RC `5095a549d` Highlights (Default Exact `OFF=0` Parity — `2,200 MHz` Cap Disclosed)
+
+Qualified vs previous pin `278683867` at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, `stock: false`, max SM `3,003 MHz`; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)):
+
+- **Default `OFF=0` exact parity & stability:** `8/8` cells (`256/256` tokens) 100% bit-exact `KL = 0.0` vs `278683867`, `0` `ptxas` spills/stack, `4/4` 8K/16K soak+retrieval PASS (`0` crashes, `0` OOMs), and `--deterministic-parity` refuses both `--exp prefill_p2=1` and `--exp prefill_l2_strip=1` with `rc=2`.
+
+#### Previous Pin RC `278683867` Highlights (Default Exact Parity — `2,200 MHz` Cap Disclosed)
 
 Qualified vs `a771a29d0` at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, `stock: false`, max SM `3,003 MHz`; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-rc-278683867-20261209/README.md)):
 
@@ -111,9 +117,16 @@ Tier-3 qualified vs RC4 `7847797f0` with a **`2,200 MHz` GPU clock limit** (`nvi
   - `c=8` (8K): **`34.09 (+2.96%)`** / **`35.85 (+2.56%)`** / **`35.96 (+2.32%)`** / **`34.34 (+3.57%)`**
   - `c=64` (2K): **`8.81 (+23.48%)`** / **`9.21 (+24.97%)`** / **`9.02 (+24.09%)`** / **`8.44 (+21.61%)`** (E2E `+5.51%..+6.08%`)
 
-#### Optional Flagged Fast (Measured KL — Never Default)
+#### Optional Flagged Fast (Measured KL — Default `OFF=0`, Never Default)
 
-Both opt-in GDN state modes were qualified at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, max SM `3,003 MHz`; **not stock clocks**). Neither is enabled by default in `tools/start.sh --tier spark`:
+All opt-in flags below were qualified at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, max SM `3,003 MHz`; **not stock clocks**). None are enabled by default in `tools/start.sh --tier spark`:
+
+- **`--exp prefill_p2=1` (Tier-B1 fast-lossy W8A8 INT8 TC + BF16 `m.Rb`/`m.Dm`/GDN prefill, default `OFF=0`, refused under `--deterministic-parity` with `rc=2`, [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)):**
+  - Cold prefill vs `278683867`: `4K` `3,365.2 -> 4,500.4 tok/s` (**`+33.73%`**), `8K` `3,763.2 -> 4,900.9 tok/s` (**`+30.23%`**), `32K` `3,902.0 -> 4,484.5 tok/s` (**`+14.93%`**).
+  - Measured B1 KL (full vocab `V = 248,320`, 2,000-draw bootstrap): primary `upper95_kl = 0.000020 nats <= 0.01`, `PPL = 1.00001 <= 1.015`, `100.00%` top-1 match.
+- **`--exp prefill_l2_strip=1` (Tier-B1 fast-lossy `Tc=128` L2-resident HC strip prefill, default `OFF=0`, refused under `--deterministic-parity` with `rc=2`, [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)):**
+  - Cold prefill vs `278683867`: `4K` `3,365.2 -> 3,466.2 tok/s` (**`+3.00%`**), `8K` `3,763.2 -> 3,836.7 tok/s` (**`+1.95%`**).
+  - Measured B1 KL (full vocab `V = 248,320`): `max_kl = 0.005784 <= 0.01`, `max_ppl = 1.001027 <= 1.015`, `100.00%` top-1 match.
 
 - **`--exp gdn_state_dtype=fp16_scaled` (B2, `c>=8` batched serving only; active-median `2,177.0 MHz`, [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md)):**
   - `c=8` 8K stream vs exact FP32 default: `prose +5.27%` (`34.74`), `code +8.17%` (`36.80`), `conv +11.43%` (`36.51`), `structured +10.29%` (`34.52`); E2E `+1.97%` (`pcc` mean).
