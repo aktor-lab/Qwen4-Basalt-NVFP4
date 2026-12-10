@@ -39,6 +39,8 @@ git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt
 
 `install.sh` ends by printing the exact `tools/start.sh` command for your GPU (`<tier>` and any `--dflash2` flag), so copy that line. It needs `git`, `cmake`, the CUDA toolkit and `python3` with `python3-venv` (`sudo apt install python3-venv`), and checks for free disk space (pack size plus 5 GiB) before it downloads. Re-running it is safe.
 
+Optional harness LoRA adapters (**default: off**, zero extra download; opt-in experimental): append `--lora omp` (by `wolfiesch`) or `--lora hermes` (by `harness-hub`) to `tools/start.sh` (or `install.sh --download-weights --lora omp`); see [Optional Harness LoRA Adapters](#optional-harness-lora-adapters).
+
 ## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
 
 Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch (RC3 `63b439c9` on RTX 5090, `27d7d9038` on PRO 4000–5000, RC5 `a012d6df` on PRO 6000, `ea100a1e` (`6278d542` + two serve fixes) on 16 GB cards, `5095a549d` on DGX Spark GB10), reuses local weights (an existing pack is **never** re-downloaded) or downloads the default ready-to-run bundled-DFlash2 `.basalt` pack **Pack B-Q6K** (`aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4` @ `9425d7907248e95455ed4d54334e140411709d3d`, no conversion, no separate drafter download), launches the server, and runs a live smoke test:
@@ -260,6 +262,38 @@ curl -s http://127.0.0.1:8080/v1/chat/completions \
   -d '{"model":"Qwen4-35B-A3B-NVFP4","messages":[{"role":"user","content":"Hello! Reply in one sentence."}],"max_tokens":64}'
 ```
 
+#### Optional Harness LoRA Adapters
+
+**Default: off** (zero extra download, zero VRAM delta, 100% unchanged base recipe). Pass `--lora` (repeatable) as an opt-in experimental preset to merge one or more PEFT LoRA adapters at startup (`Q6_K -> Q8_0` dense promotion, **0% decode overhead**):
+
+```bash
+# Default (off — clean base model, no extra download)
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt
+
+# Opt-in experimental OMP preset (wolfiesch/Qwen4-35B-A3B-omp-v3-lora: +16.67 pp accuracy lift, 2.02x speedup inside OMP)
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt --lora omp
+
+# Opt-in experimental Hermes preset (harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview: Hermes Agent adaptation / latency reduction)
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt --lora hermes
+
+# Optional :scale suffix, custom HF repo, local PEFT directory, or stacked repeatable adapters
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt --lora omp:0.8
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt --lora owner/my-qwen4-lora:0.9
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt --lora ./my-peft-lora
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt --lora omp --lora hermes:0.5
+
+# Optional: pre-stage during install and emit the launch command with --lora wired in
+./scripts/install.sh --download-weights --lora omp
+```
+
+| Flag | Adapter & Upstream Author | Notes (`Q6_K -> Q8_0` load merge, `0%` decode overhead) |
+|---|---|---|
+| *(default, omitted or `--lora off`)* | Base `Qwen4-35B-A3B` | Default; clean base behavior, `0` extra download, `0 MiB` VRAM delta |
+| `--lora omp` *(opt-in experimental)* | [`wolfiesch/Qwen4-35B-A3B-omp-v3-lora`](https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora) (**`wolfiesch`**, Apache-2.0) | Opt-in OMP (`oh-my-pi`) coding-agent preset; verified `+16.67 pp` accuracy lift and `2.02x` speedup inside OMP |
+| `--lora hermes` *(opt-in experimental)* | [`harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview`](https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview) (**`harness-hub`**, Apache-2.0) | Opt-in Hermes Agent adaptation / latency-reduction preset |
+
+Cache & passthrough behavior: `tools/lora_resolve.py` checks local caches and Hugging Face Hub snapshots (requiring both `adapter_config.json` and `adapter_model.safetensors`) before downloading with `hf download`, passes absolute `DIR:SCALE` pairs to Basalt, honors `QWEN4_LORA` / `QWEN4_LORA_CACHE_DIR`, and leaves raw `-- --lora <dir:scale>` passthrough intact. Load-time `--lora` requires a Basalt binary compiled with load-time `--lora` merge support; `tools/start.sh` checks `basalt --list-flags` before launch and stops with an actionable message if the binary lacks `--lora`.
+
 ### 5. Verify Your Setup (`aktor-verify`)
 
 With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded:
@@ -396,6 +430,8 @@ This work builds directly on the open-source ecosystem and would not exist witho
 - **Jesus Gulfo ([`jesdga`](https://huggingface.co/jesdga) / [`jesdga95/basalt`](https://github.com/jesdga95/basalt))** — documented alternative prebuilt single-file pack **[`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt)** (`Qwen4-35B-A3B-NVFP4.basalt`, Apache-2.0 base pack): bundled-DFlash2 revision `85d2c8607e` (SHA-256 `40f7b2c0…a153dee9`) and legacy `#1263` revision `4c3f4dbf3b` (SHA-256 `1352133c…e41d625`, zero-redownload upgrade path)
 - **[`RadixArk/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** — alternative NVFP4 ModelOpt checkpoint (local-reuse fallback for `convert.py`)
 - **[`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)** — DFlash2 speculative drafter weights (`754 MiB`; bundled as the `dflash2-nvfp4` pack section in Pack B-Q6K and `85d2c8607e`, external for `4c3f4dbf3b`). That repository omits a licence tag and `LICENSE` file (checked 2026-12-06); we do not claim it is Apache-2.0 and grant no licence to the drafter weights beyond what RadixArk grants (see [`NOTICE`](NOTICE))
+- **[`wolfiesch/Qwen4-35B-A3B-omp-v3-lora`](https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora)** (**`wolfiesch`**, Apache-2.0) — opt-in experimental OMP (`oh-my-pi`) coding-agent LoRA adapter (`--lora omp`)
+- **[`harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview`](https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview)** (**`harness-hub`**, Apache-2.0) — opt-in experimental Hermes Agent adaptation / latency-reduction LoRA adapter (`--lora hermes`)
 - **Public engine fork ([`Maxrio9/basalt`](https://github.com/Maxrio9/basalt)):**
   - [`qwen4-nvfp4`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4) ([`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350ab598746ae51d5883fa499289a)) — primary `sm_120` Unified RC2 + auto-default DFlash2 + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes (RTX PRO 4000 / 4500 / 5000; [receipt](receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md))
   - [`qwen4-nvfp4-rtx5090`](https://github.com/Maxrio9/basalt/tree/qwen4-nvfp4-rtx5090) ([`63b439c9`](https://github.com/Maxrio9/basalt/commit/63b439c998e2352d31b1dd4d4dc399c2fe787dc2)) — RTX 5090 only: RC3 `sm_120` stack `96d5198d` on `d3ddafb4` (+ `d72817f5`) plus 5 host-only upstream M-RoPE / `slot_read` fixes for concurrent image+text requests at long context (zero kernel edits, bit-exact on text, speed-neutral); greedy output (measured on `96d5198d` with `85d2c8607e`) identical to `d3ddafb4` ([receipt](receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md))
@@ -554,6 +590,7 @@ Every recipe promoted into this repository satisfies:
 - [`scripts/`](scripts/) — [`install.sh`](scripts/install.sh) pinned builder with per-tier SHA verification, local-weight discovery and the zero-redownload pack upgrade path (default Pack B-Q6K vs alternative `85d2c8607e` vs legacy `4c3f4dbf3b`)
 - [`configs/`](configs/) — Per-card TOML/shell launch presets (latest: [`rtx5090-32gb-rc3-96d5198d.toml`](configs/rtx5090-32gb-rc3-96d5198d.toml), [`rtx5090-32gb-rc2-auto-df2-d3ddafb4.toml`](configs/rtx5090-32gb-rc2-auto-df2-d3ddafb4.toml), [`rtxpro6000-96gb-rc1-unified-4e74c440.toml`](configs/rtxpro6000-96gb-rc1-unified-4e74c440.toml), [`rtx5060ti-16gb-wave8-champion-6fea4593.toml`](configs/rtx5060ti-16gb-wave8-champion-6fea4593.toml)) and expert profile (`configs/profiles/qwen4exp-40x256.prof`)
 - [`receipts/`](receipts/) — Verified speed receipts, greedy parity IDs, and NVML telemetry per card
-- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`), `--ple-io auto|ram|direct|mapped` (default `auto`: `ram` on `>= 64 GB` RAM `sm_120` hosts)
+- [`tools/`](tools/) — [`start.sh`](tools/start.sh) multi-tier launcher (`--tier 16gb|32gb-5090|32gb-pro4500|96gb|spark`), `--ple-io auto|ram|direct|mapped` (default `auto`: `ram` on `>= 64 GB` RAM `sm_120` hosts), and [`lora_resolve.py`](tools/lora_resolve.py) optional PEFT LoRA preset/cache resolver (`--lora omp|hermes`, default off)
+- [`tests/`](tests/) — Unit and dry-run CLI tests ([`test_lora_flags.py`](tests/test_lora_flags.py))
 - [`patches/`](patches/) — Pointers to upstream [`jesdga95/basalt`](https://github.com/jesdga95/basalt) and [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt) commits
 - [`gate_pass.json`](gate_pass.json) — Machine-readable verification gate manifest for `promote_release.py`
