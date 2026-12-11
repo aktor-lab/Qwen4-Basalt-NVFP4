@@ -73,9 +73,9 @@
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
-        "previous_commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
-        "engine_change_note": "39f8290b = RC5 a012d6df + Windows fseek64 fix (ff35c2968f) + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, ABBA +0.011% decode).",
+        "commit_sha": "789312cb4fe8b5784a1284a30b5e51a9060a4cb7",
+        "previous_commit_sha": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
+        "engine_change_note": "789312cb4 = 39f8290b + Prefill P1 (3-commit linear stack 8274ce0b..789312cb4: own-VRAM persistent prefill buffers, persistent df2_tap, moe_fp4 kMaxBatch=256 / T<6144 resident fp4_fused, bit-exact FP32 H path; --exp prefill_p1=1, 0 ptxas spills, KL=0.0, stock 600 W 8K prefill +10.84%..+16.43% and E2E +5.12%..+10.80%).",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -89,8 +89,9 @@
         "release_branch": "release/qwen4-rc5-pro6000",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "engine_note": "39f8290b = PRO 6000 RC5 a012d6df + Windows fseek64 + load-time PEFT --lora (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, ABBA +0.011% decode). Speed receipts measured on RC5 a012d6df (stock 600 W Tier-3 qualify vs RC4 5cb0ac3f on Pack B-Q6K: 0 ptxas spills, 704/704 bit-exact greedy parity, prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64, +6.14%..+10.18% plain at c=64, 18/18 retrieval, 218/218 32K c=8 soak).",
+        "engine_note": "789312cb4 = 39f8290b (PRO 6000 RC5 a012d6df + Windows fseek64 + load-time PEFT --lora) + Prefill P1 (--exp prefill_p1=1: 0 ptxas spills, 4/4 exact KL=0.0 across spec 0/8 ON/OFF, stock 600 W 8K cold ABBA prefill +10.84%..+16.43% and E2E +5.12%..+10.80% across all 12 cells, 18/18 16K/64K/127K retrieval, 573/573 32K c=8 soak). Preserves RC5 a012d6df decode/concurrency gains and load-time --lora (default OFF).",
         "receipt_path": "receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md",
+        "prefill_p1_receipt_path": "receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md"
       },
       "qwen4-nvfp4-gb10": {
@@ -172,7 +173,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "All 5 public aktor-lab/basalt branches include load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 39f8290b (on RC5 a012d6df + fseek64), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 81ec9cc45 (on 1ed0b204 + upstream jesdga95/basalt 631600e4/9e0ab9b1/641cb6f0 opt-in --kv nvfp4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj; default --kv int8 100% bit-exact KL=0.0; see receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md), and qwen4-nvfp4-opt-candidates b1221a49 (on ea100a1e + fseek64, no auto-default)."
+    "engine_note": "All 5 public aktor-lab/basalt branches include load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 789312cb4 (on 39f8290b + Prefill P1 --exp prefill_p1=1, stock 600 W 8K prefill +10.84%..+16.43% / E2E +5.12%..+10.80%, KL=0.0; see receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 81ec9cc45 (on 1ed0b204 + upstream jesdga95/basalt 631600e4/9e0ab9b1/641cb6f0 opt-in --kv nvfp4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj; default --kv int8 100% bit-exact KL=0.0; see receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md), and qwen4-nvfp4-opt-candidates b1221a49 (on ea100a1e + fseek64, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -402,11 +403,36 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
-        "previous_commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
+        "commit_sha": "789312cb4fe8b5784a1284a30b5e51a9060a4cb7",
+        "previous_commit_sha": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
         "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
         "power_limit_w": 600,
+        "prefill_p1_789312cb4_qualify": {
+          "engine_commit": "789312cb4fe8b5784a1284a30b5e51a9060a4cb7",
+          "control_commit": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
+          "baseline_basalt_binary_sha256": "ff0d1ba2d5f8bf0e61debf021510649dbf3c7a264f543c21afb429bd771437a0",
+          "candidate_basalt_binary_sha256": "27225d91f29f9c4239c87a19c8a8aa0cf94e3db6fc007a724f91a8861b8aa8d3",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "clocks": "stock 600 W / 3,090 MHz max",
+          "ptxas_audit": "4,092 kernels compiled, 0 B stack / 0 spill stores / 0 spill loads across all 3 moe_fp4.cu kernels",
+          "greedy_parity": "4/4 exact (KL=0.0) across --spec 0 and --spec 8 with prefill_p1 ON and OFF; --lora smoke PASS",
+          "prefill_c1_tok_s": {"prose": 23213.8, "code": 22812.7, "conv": 22549.6, "structured": 22850.0},
+          "prefill_c1_gain_pct": {"prose": 14.08, "code": 13.15, "conv": 10.84, "structured": 13.31},
+          "prefill_c4_gain_pct": {"prose": 10.63, "code": 13.80, "conv": 14.02, "structured": 14.79},
+          "prefill_c8_gain_pct": {"prose": 14.26, "code": 14.47, "conv": 16.43, "structured": 15.66},
+          "e2e_c1_gain_pct": {"prose": 5.38, "code": 5.23, "conv": 5.12, "structured": 6.81},
+          "e2e_c4_gain_pct": {"prose": 5.51, "code": 7.15, "conv": 6.90, "structured": 10.80},
+          "e2e_c8_gain_pct": {"prose": 8.24, "code": 10.64, "conv": 9.49, "structured": 9.98},
+          "stream_decode_c1_tok_s": {"prose": 459.81, "code": 519.39, "conv": 422.60, "structured": 526.33},
+          "stream_decode_c1_delta_pct": {"prose": 0.76, "code": -0.31, "conv": -0.64, "structured": 1.85},
+          "stream_decode_c8_delta_pct": {"prose": -2.72, "code": 3.65, "conv": -3.07, "structured": 0.82},
+          "peak_vram_mib_8k": {"baseline": [23818, 23998], "candidate": [27442, 27552]},
+          "long_ctx_retrieval": "18/18 needles (16K/64K/127K), 0 loops",
+          "soak_c8_32k_300s": "PASS 191 ok / 0 err, 573/573 needles, 0 loops, drift -2.56% (second-seed 1-miss repro 100% token-identical to baseline 39f8290bb)",
+          "receipt_path": "receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md"
+        },
         "rc5_a012d6df_qualify": {
           "engine_commit": "a012d6dfaec1a16a9a575a8881839817410976f0",
           "control_commit": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
@@ -484,8 +510,8 @@
         "peak_vram_mib_c64": 37306,
         "peak_vram_gib_8k": 22.6,
         "peak_vram_gib_c64": 36.4,
-        "flags": "--kv int8 --ple-io direct --spec 8 --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1",
-        "flags_plain": "--kv int8 --ple-io direct --spec 0 --exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1",
+        "flags": "--kv int8 --ple-io direct --spec 8 --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1,prefill_p1=1",
+        "flags_plain": "--kv int8 --ple-io direct --spec 0 --exp hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1,prefill_p1=1",
         "flags_mtp": "--kv int8 --ple-io direct --spec 8 --drafter mtp --exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0",
         "flags_high_concurrency": "--max-running 64 --max-context 16384 (same --exp)",
         "greedy_parity": "35,872/35,872 bit-exact greedy token IDs across c=1..64 Plain & DFlash2 (Unified RC2 official #1263 pack)",

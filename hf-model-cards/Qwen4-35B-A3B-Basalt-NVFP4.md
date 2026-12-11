@@ -77,7 +77,7 @@ We report per-workload (`prose` / `code` / `conv` / `structured`) results and di
 
 ### RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
-**Pinned [`39f8290b`](https://github.com/aktor-lab/basalt/commit/39f8290bb010f451b53016e2ac9f0255d37f18b8) (`qwen4-nvfp4-pro6000`, atop RC5 `a012d6df` + `fseek64` + load-time `--lora`; default-OFF `KL = 0.0`, ABBA `+0.011%` decode).** Speed qualify below measured on RC5 `a012d6df` vs RC4 `5cb0ac3f` on Pack B-Q6K, **stock `600 W` clocks (`3,090 MHz` max SM)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1`):
+**Pinned [`789312cb4`](https://github.com/aktor-lab/basalt/commit/789312cb4fe8b5784a1284a30b5e51a9060a4cb7) (`qwen4-nvfp4-pro6000`, `39f8290b` + Prefill P1 `--exp prefill_p1=1`: stock `600 W` 8K cold ABBA prefill `+10.8%..+16.4%` and E2E `+5.1%..+10.8%` across `prose`/`code`/`conv`/`structured`, `KL = 0.0`, `18/18` retrieval, `573/573` 32K `c=8` soak; [P1 receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md)).** Decode/concurrency qualify below measured on RC5 `a012d6df` vs RC4 `5cb0ac3f` on Pack B-Q6K, **stock `600 W` clocks (`3,090 MHz` max SM)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1,prefill_p1=1`):
 
 - **Correctness & stability:** `0` ptxas spills, `704/704` (`36/36` rows) bit-exact greedy parity (`spec 0`, `spec 8`, `G2`), `18/18` long-context retrieval (`16K` / `64K` / `127K`, `6/6` exact parity), `218/218` 32K `c=8` 360 s soak (`654/654` needles, `0` err, drift `-2.86%`), plus inherited 8-slot `131K` multi-image fixes (`26/26` HTTP 200).
 - **Bundled DFlash2 per-workload stream decode (`prose` / `code` / `conv` / `structured`):**
@@ -181,7 +181,7 @@ Pinned [`e5b12041`](https://github.com/aktor-lab/basalt/commit/e5b12041023bf725a
 
 **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** are equal co-authors of this pack conversion, qualification, recipes, and receipts.
 
-- Engine & format: [`jesdga95/basalt`](https://github.com/jesdga95/basalt) (Jesus Gulfo / `jesdga`) and [`Maxrio9/basalt`](https://github.com/Maxrio9/basalt).
+- Engine & format: [`jesdga95/basalt`](https://github.com/jesdga95/basalt) (Jesus Gulfo / `jesdga`) and [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt).
 - Base model: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B).
 - NVFP4 experts: [`Enntity/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/Enntity/Qwen4-35B-A3B-NVFP4).
 - DFlash2 drafter: [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).

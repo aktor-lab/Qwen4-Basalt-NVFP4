@@ -801,6 +801,64 @@ class TestStartAndInstallLoraCli(unittest.TestCase):
         launch_spark = [ln for ln in res_spark.stdout.splitlines() if ln.startswith("[dry-run] Launch:")][0]
         self.assertIn("--lora omp:0.8 --lora hermes", launch_spark)
 
+    def test_pro6000_prefill_p1_flags(self) -> None:
+        def _exp_values(tokens: list[str]) -> list[str]:
+            vals: list[str] = []
+            i = 0
+            while i < len(tokens):
+                if tokens[i] == "--exp":
+                    vals.append(tokens[i + 1])
+                    i += 2
+                else:
+                    i += 1
+            return vals
+
+        for mode, expect_p1 in (("dflash2", True), ("plain", True), ("mtp", False)):
+            res = subprocess.run(
+                [
+                    str(START_SH),
+                    "--tier",
+                    "96gb",
+                    "--mode",
+                    mode,
+                    "--dry-run",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res.returncode, 0, f"mode={mode}: {res.stderr}")
+            tokens = _extract_cmd_tokens(res.stdout)
+            exp_vals = _exp_values(tokens)
+            self.assertEqual(len(exp_vals), 1, f"mode={mode}: expected single --exp, got {exp_vals}")
+            parts = exp_vals[0].split(",")
+            if expect_p1:
+                self.assertIn("prefill_p1=1", parts, f"mode={mode}: missing prefill_p1=1 in {exp_vals[0]}")
+            else:
+                self.assertNotIn("prefill_p1=1", parts, f"mode={mode}: unexpected prefill_p1=1 in {exp_vals[0]}")
+
+        res_merge = subprocess.run(
+            [
+                str(START_SH),
+                "--tier",
+                "96gb",
+                "--dry-run",
+                "--",
+                "--exp",
+                "custom_flag=1",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(res_merge.returncode, 0, res_merge.stderr)
+        tokens_merge = _extract_cmd_tokens(res_merge.stdout)
+        exp_merge = _exp_values(tokens_merge)
+        self.assertEqual(len(exp_merge), 1, f"expected merged --exp, got {exp_merge}")
+        merged_parts = exp_merge[0].split(",")
+        self.assertIn("prefill_p1=1", merged_parts)
+        self.assertIn("custom_flag=1", merged_parts)
+
 
 if __name__ == "__main__":
     unittest.main()

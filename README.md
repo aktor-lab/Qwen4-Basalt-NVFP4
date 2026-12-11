@@ -11,7 +11,7 @@
   <a href="https://github.com/aktor-lab/aktor-verify"><img src="https://img.shields.io/badge/aktor--verify-Receipts-0A0A0C?style=for-the-badge" alt="aktor-verify" /></a>
 </div>
 
-*Banner (lossless greedy `T=0`, 8K, `c=1` DFlash2): PRO 6000 `618.8` prose (`39f8290b`, `600 W`); RTX 5090 `585.3` prose (`e5b12041`, `450 W` cap); PRO 4000–5000 (`b0f65f3f`, stock); 16 GB `155.2 / 124.2` prose/code (`b1221a49`, `180 W`); DGX Spark `128.2 / 107.5` prose/code (`81ec9cc45`, `2,200 MHz` cap `-lgc 300,2200`). All 5 pins include load-time PEFT `--lora` (default `OFF`, `KL = 0.0`, speed-neutral).*
+*Banner (lossless greedy `T=0`, 8K, `c=1` DFlash2): PRO 6000 `618.8` prose (`789312cb4`, `600 W`, `+10.8%..+16.4%` prefill); RTX 5090 `585.3` prose (`e5b12041`, `450 W` cap); PRO 4000–5000 (`b0f65f3f`, stock); 16 GB `155.2 / 124.2` prose/code (`b1221a49`, `180 W`); DGX Spark `128.2 / 107.5` prose/code (`81ec9cc45`, `2,200 MHz` cap `-lgc 300,2200`). All 5 pins include load-time PEFT `--lora` (default `OFF`, `KL = 0.0`, speed-neutral).*
 
 # Qwen4-35B-A3B NVFP4 on Basalt
 
@@ -62,7 +62,7 @@ All flagship numbers are **lossless greedy (`T=0`), cold 8K prompts, `c=1` DFlas
 
 | Hardware Tier | Supported GPUs | `--tier` | Active Pin (`aktor-lab/basalt`) | `c=1` Decode (`prose / code / conv`) | Highlight | Receipt |
 |---|---|---|---|---|---|---|
-| **96 GB Workstation** (`sm_120`) | RTX PRO 6000 Blackwell | `96gb` | `39f8290b` (`qwen4-nvfp4-pro6000`) | **`618.8 / 465.2 / 455.3`** | `704/704` exact · `c=64` `+6.1%..+7.2%` vs RC4 | [RC5](receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md) |
+| **96 GB Workstation** (`sm_120`) | RTX PRO 6000 Blackwell | `96gb` | `789312cb4` (`qwen4-nvfp4-pro6000`) | **`618.8 / 465.2 / 455.3`** | `KL=0.0` · `8K` prefill `+10.8%..+16.4%` · `c=64` `+6.1%..+7.2%` | [P1](receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md) · [RC5](receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md) |
 | **32 GB Flagship** (`sm_120`) | RTX 5090 32 GB | `32gb-5090` | `e5b12041` (`qwen4-nvfp4-rtx5090`) | **`585.3 / 505.5 / 493.6`** | `896/896` + `12/12` exact · `c=8` `159.8` / stream | [B-Q6K](receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md) |
 | **24–48 GB Workstation** (`sm_120`) | RTX PRO 4000 / 4500 / 5000 | `32gb-pro4500` | `b0f65f3f` (`qwen4-nvfp4`) | **`358.3`** (RC1 `8k-c1`) | `640/640` exact · `26/26` 8-slot `131K` image fix | [RC2](receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md) |
 | **16 GB Consumer** (`sm_120`) | RTX 5060 Ti / 5070 Ti / 5080 | `16gb` | `b1221a49` (`qwen4-nvfp4-opt-candidates`) | **`155.2 / 124.2 / —`** gen | `41.6 / 38.8` HTTP E2E · `48/48` · MTP `128K` | [16 GB](receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md) |
