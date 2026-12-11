@@ -95,9 +95,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
-        "previous_commit_sha": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
-        "engine_change_note": "1ed0b204 = 5095a549d + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 recompiled .cu kernels on sm_121a, KL=0.0, ABBA -0.19% overlapping arms). Preserves 5095a549d strictly opt-in Tier-B1 fast-lossy prefill flags (--exp prefill_p2=1 / --exp prefill_l2_strip=1, default OFF=0, refused under --deterministic-parity), 278683867 Q6_K warp-cooperative dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
+        "commit_sha": "81ec9cc458bffc592c6214ceb98129dfc5473ea0",
+        "previous_commit_sha": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
+        "engine_change_note": "81ec9cc45 = 1ed0b204 + selectively ported upstream jesdga95/basalt (631600e4, 9e0ab9b1, 641cb6f0) NVFP4 Tensor-Core verify_attn + 1-exchange FWHT-256 + early Q-proj (0 ptxas spills, 0 B stack across 20 kernels). Default serving (--kv int8) and --kv q4_0 stay 100% bit-exact (KL=0.0, 62/62 exact, +0.82% ABBA vs 1ed0b204). Strictly opt-in --kv nvfp4 gains code +3.01%, conv +20.50%, structured +27.48% at 2,200 MHz GB10 cap (-lgc 300,2200), NIAH & soak PASS, paired quality vs --kv fp16 matching/improving on 1ed0b204 (single-slot c=1; use --kv int8 for c=8/c=64 multi-slot batch windows). Preserves 1ed0b204 load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 Q6_K dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -109,8 +109,9 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to 1ed0b204 (5095a549d + load-time PEFT --lora, default OFF; preserving 5095a549d opt-in Tier-B1 prefill flags, 278683867 Q6_K dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, Windows fseek64 fix a230e1794, and opt-in fp16_scaled for c>=8 / fp8_scaled for c>=64). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 (does NOT pass --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
-        "receipt_path": "receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md",
+        "pack_note": "Pinned to 81ec9cc45 (1ed0b204 + upstream jesdga95/basalt 631600e4/9e0ab9b1/641cb6f0 NVFP4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj; preserving 1ed0b204 load-time PEFT --lora default OFF, 5095a549d opt-in Tier-B1 prefill flags, 278683867 Q6_K dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, Windows fseek64 fix a230e1794, and opt-in fp16_scaled for c>=8 / fp8_scaled for c>=64). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 with --kv int8 (does NOT pass --kv nvfp4, --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "receipt_path": "receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md",
+        "optin_b1_prefill_receipt_path": "receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "previous_rc_receipt_path": "receipts/gb10-basalt-rc-278683867-20261209/README.md",
         "rc5_receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md",
@@ -171,7 +172,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "All 5 public aktor-lab/basalt branches are pinned to load-time PEFT --lora commits (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 39f8290b (on RC5 a012d6df + fseek64), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 1ed0b204 (on 5095a549d), and qwen4-nvfp4-opt-candidates b1221a49 (on ea100a1e + fseek64, no auto-default)."
+    "engine_note": "All 5 public aktor-lab/basalt branches include load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 39f8290b (on RC5 a012d6df + fseek64), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 81ec9cc45 (on 1ed0b204 + upstream jesdga95/basalt 631600e4/9e0ab9b1/641cb6f0 opt-in --kv nvfp4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj; default --kv int8 100% bit-exact KL=0.0; see receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md), and qwen4-nvfp4-opt-candidates b1221a49 (on ea100a1e + fseek64, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -601,9 +602,24 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
-        "previous_commit_sha": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
-        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "commit_sha": "81ec9cc458bffc592c6214ceb98129dfc5473ea0",
+        "previous_commit_sha": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
+        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on 81ec9cc45, RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "nvfp4_verify_attn_81ec9cc45_qualify": {
+          "engine_commit": "81ec9cc458bffc592c6214ceb98129dfc5473ea0",
+          "control_commit": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
+          "upstream_credit": "jesdga95/basalt commits 631600e4, 9e0ab9b1, and 641cb6f0",
+          "baseline_basalt_binary_sha256": "dc89664dce2ce651abe66428569a5e29ca009178447b47a7f337172e789dcb4f",
+          "candidate_basalt_binary_sha256": "65d636f05e040a0e461d4b2228024fe5367c822a32153dc83182fd4b56803a6a",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz; not stock clocks)",
+          "ptxas_audit": "20 checked kernels, 0 spill stores, 0 spill loads, 0 B stack frame, max 163 regs, max 1,152 B smem",
+          "default_kv_int8_parity": "100% bit-exact vs 1ed0b204 (KL=0.0, 62/62 spec=0, 32/32 spec=8 dflash2-nvfp4 --suffix-draft 3); ABBA +0.82% (235.58 -> 237.50 tok/s); --kv q4_0 also 100% bit-exact",
+          "optin_kv_nvfp4_abba_delta_pct": {"code": 3.01, "conv": 20.50, "structured": 27.48},
+          "optin_kv_nvfp4_note": "Strictly opt-in --kv nvfp4 at c=1; paired quality vs --kv fp16 matches or improves on 1ed0b204; NIAH 4,216 tok PASS and 256/256 soak PASS. Prose +241.84% is a --suffix-draft 3 lookup artifact (not headlined). Use --kv int8 for c=8/c=64 multi-slot batch windows.",
+          "receipt_path": "receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md"
+        },
         "rc_5095a549d_qualify": {
           "engine_commit": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
           "engine_tree_sha1": "397a3b7ede2bcd6a3c18b9702b1a2db2a45f3529",
