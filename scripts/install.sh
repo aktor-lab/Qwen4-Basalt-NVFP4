@@ -37,13 +37,13 @@ see NOTICE for bundled RadixArk DFlash2 terms).
 
 Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.legacy_pack):
   Fresh sm_120 install -> bundled-DF2 Pack B-Q6K ONLY (aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 @
-                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (27d7d9038),
-                          qwen4-nvfp4-pro6000 (RC5 a012d6df), and qwen4-nvfp4-rtx5090 (63b439c9,
+                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (b0f65f3f),
+                          qwen4-nvfp4-pro6000 (39f8290b), and qwen4-nvfp4-rtx5090 (e5b12041,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
-                          (ea100a1e) has no auto-default: its default MTP recipe needs no drafter;
+                          (b1221a49) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
-  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 5095a549d
+  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 1ed0b204
                           (95ece74e7 + opt-in c>=64 gdn_state_dtype=fp8_scaled, preserving RC5 48f559942
                           + Windows fseek64 fix + opt-in c>=8 gdn_state_dtype=fp16_scaled)
                           and tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4
@@ -59,13 +59,13 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           is passed.
 
 Tier-to-branch mapping (ENGINE_PIN.json):
-  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (5095a549d)
-  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (RC5 a012d6df)
-  sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (RC3 63b439c9)
-  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (27d7d9038)
-  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (ea100a1e)
+  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (1ed0b204)
+  sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (39f8290b)
+  sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (e5b12041)
+  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (b0f65f3f)
+  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (b1221a49)
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
-  --tier 32gb-5090 is passed on another card, the 27d7d9038 pin is used. Dry runs read the
+  --tier 32gb-5090 is passed on another card, the b0f65f3f pin is used. Dry runs read the
   name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
 
 Options:
@@ -281,9 +281,9 @@ resolve_tier_and_branch() {
       if [[ -z "$gpu_name" ]] || is_rtx5090_name "$gpu_name"; then
         PIN_KEY="qwen4-nvfp4-rtx5090"
       else
-        # RC3 63b439c9 (on 96d5198d) is gated on the RTX 5090 only; other 32 GB-class cards stay on 27d7d9038.
+        # e5b12041 (on RC3 63b439c9) is gated on the RTX 5090 only; other 32 GB-class cards stay on b0f65f3f.
         PIN_KEY="qwen4-nvfp4"
-        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the 27d7d9038 pin (qwen4-nvfp4)." >&2
+        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the b0f65f3f pin (qwen4-nvfp4)." >&2
       fi
       ;;
     32gb-pro4500)
@@ -606,7 +606,7 @@ verify_sha256() {
 }
 
 # Fresh-install pack for this pin: bundled-DF2 Pack B-Q6K (weights.default_pack) where
-# bundled_dflash2_pack_ok (all sm_120 pins and GB10 5095a549d), falling back to alternative
+# bundled_dflash2_pack_ok (all sm_120 pins and GB10 1ed0b204), falling back to alternative
 # 85d2c8607e (weights.prebuilt_pack) or legacy 4c3f4dbf3b.
 select_fresh_pack() {
   if [[ "$PIN_BUNDLED_OK" == "1" && -n "$DEFAULT_HF_REPO" && -n "$DEFAULT_SHA256" ]]; then
@@ -979,9 +979,9 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + auto_dflash2_default pin (27d7d9038, a012d6df, 63b439c9, 5095a549d) -> no: dflash2-nvfp4 is used from the pack.
+  #   bundled + auto_dflash2_default pin (b0f65f3f, 39f8290b, e5b12041, 1ed0b204) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
-  #   16 GB (ea100a1e, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
+  #   16 GB (b1221a49, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
   NEED_EXT_DF2=0
   if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then

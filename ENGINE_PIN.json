@@ -17,7 +17,7 @@
   "engine": {
     "repo_url": "https://github.com/Maxrio9/basalt.git",
     "release_tag": "qwen4-nvfp4",
-    "commit_sha": "27d7d90383c350ab598746ae51d5883fa499289a",
+    "commit_sha": "b0f65f3fc4237e49a6235b083ebeea40e2ff47d2",
     "cmake_models": "qwen4exp",
     "cmake_targets": [
       "basalt",
@@ -27,8 +27,9 @@
     "pins": {
       "qwen4-nvfp4": {
         "branch": "qwen4-nvfp4",
-        "commit_sha": "27d7d90383c350ab598746ae51d5883fa499289a",
-        "previous_commit_sha": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+        "commit_sha": "b0f65f3fc4237e49a6235b083ebeea40e2ff47d2",
+        "previous_commit_sha": "27d7d90383c350ab598746ae51d5883fa499289a",
+        "engine_change_note": "b0f65f3f = 27d7d9038 + Windows fseek64 fix (33a4465253) + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral).",
         "cuda_cc": "120",
         "vram_tier": "24-48gb",
         "launcher_tiers": [
@@ -38,8 +39,9 @@
         "cards": [
           "RTX PRO 4000 / 4500 / 5000 Blackwell"
         ],
-        "card_note": "27d7d9038 = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests at long context (zero kernel edits, 640/640 bit-exact greedy parity, speed-neutral, 26/26 HTTP 200 on 8-slot 131K image+text repro). The RTX 5090 uses qwen4-nvfp4-rtx5090 (63b439c9, RC3 96d5198d + the same 5 M-RoPE / slot_read fixes). scripts/install.sh keeps every other 24-48 GB card on this pin, including --tier 32gb-5090 on a card whose name is not an RTX 5090.",
+        "card_note": "b0f65f3f = 27d7d9038 (Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes) + Windows fseek64 + load-time PEFT --lora (default OFF, zero kernel edits, KL=0.0, speed-neutral). The RTX 5090 uses qwen4-nvfp4-rtx5090 (e5b12041, RC3 63b439c9 + Windows fseek64 + load-time --lora). scripts/install.sh keeps every other 24-48 GB card on this pin, including --tier 32gb-5090 on a card whose name is not an RTX 5090.",
         "receipt_path": "receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md",
+        "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
@@ -47,8 +49,9 @@
       },
       "qwen4-nvfp4-rtx5090": {
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
-        "previous_commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
+        "commit_sha": "e5b12041023bf725a956c4157eacf5cb49c5b543",
+        "previous_commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
+        "engine_change_note": "e5b12041 = 63b439c9 + Windows fseek64 fix (c48d591075) + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral).",
         "cuda_cc": "120",
         "vram_tier": "32gb",
         "launcher_tiers": [
@@ -62,15 +65,17 @@
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
         "base_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
-        "engine_note": "63b439c9 = RC3 sm_120 stack 96d5198d (d3ddafb4 + 11 RC3 commits + d72817f5) + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact text output, speed-neutral). Greedy output on the RTX 5090 (measured on 96d5198d) is identical to d3ddafb4 (896/896 tokens in each of 5 modes). Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
+        "engine_note": "e5b12041 = RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes) + Windows fseek64 + load-time PEFT --lora (default OFF, zero kernel edits, KL=0.0, speed-neutral). Speed receipts measured on 63b439c9 / 96d5198d. Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
         "receipt_path": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md",
         "bq6k_receipt_path": "receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md",
+        "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "release_branch": "release/rc3-rtx5090"
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
-        "previous_commit_sha": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
+        "commit_sha": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
+        "previous_commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
+        "engine_change_note": "39f8290b = RC5 a012d6df + Windows fseek64 fix (ff35c2968f) + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, ABBA +0.011% decode).",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -84,14 +89,15 @@
         "release_branch": "release/qwen4-rc5-pro6000",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "engine_note": "a012d6df = PRO 6000 RC5 on RC4 5cb0ac3f (hc_fused_batched=1 + dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 host-only M-RoPE / slot_read fixes). Stock 600 W Tier-3 qualify vs RC4 5cb0ac3f on Pack B-Q6K: 0 ptxas spills, 704/704 bit-exact greedy parity, prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 (+6.13%..+7.23% at c=64), +6.14%..+10.18% plain at c=64 (n=4 plain c=8 ABBA overlap across all 4 workloads), 18/18 retrieval, 218/218 32K c=8 soak.",
-        "receipt_path": "receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md"
+        "engine_note": "39f8290b = PRO 6000 RC5 a012d6df + Windows fseek64 + load-time PEFT --lora (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, ABBA +0.011% decode). Speed receipts measured on RC5 a012d6df (stock 600 W Tier-3 qualify vs RC4 5cb0ac3f on Pack B-Q6K: 0 ptxas spills, 704/704 bit-exact greedy parity, prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64, +6.14%..+10.18% plain at c=64, 18/18 retrieval, 218/218 32K c=8 soak).",
+        "receipt_path": "receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md",
+        "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md"
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
-        "previous_commit_sha": "278683867cb3dac94063083b5e7cd6fb46e233f2",
-        "engine_change_note": "5095a549d = 278683867 + strictly opt-in Tier-B1 fast-lossy prefill flags (default OFF=0, refused under --deterministic-parity with rc=2): --exp prefill_p2=1 (W8A8 INT8 TC + BF16 m.Rb/m.Dm/GDN prefill; 4K 3,365.2 -> 4,500.4 tok/s +33.73%, 8K 3,763.2 -> 4,900.9 tok/s +30.23%, 32K 3,902.0 -> 4,484.5 tok/s +14.93%; full-vocab B1 upper95_kl=0.000020 nats, PPL 1.00001, 100.00% top-1) and --exp prefill_l2_strip=1 (Tc=128 L2-resident HC strip pipeline; 4K +3.00%, 8K +1.95%; full-vocab B1 max_kl=0.005784 <= 0.01, max_ppl=1.001027, 100.00% top-1). Qualified on DGX Spark GB10 at 2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz): 0 ptxas spills/stack, default OFF=0 8/8 cells (256/256 tokens) 100% bit-exact KL=0.0 vs 278683867, 4/4 8K/16K soak+retrieval PASS. Preserves previous pin 278683867 (Q6_K warp-cooperative dequant, gdn_prompt 3-CTA tiling, hybrid suffix drafter --suffix-draft 3 ON by default), RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
+        "commit_sha": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
+        "previous_commit_sha": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
+        "engine_change_note": "1ed0b204 = 5095a549d + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 recompiled .cu kernels on sm_121a, KL=0.0, ABBA -0.19% overlapping arms). Preserves 5095a549d strictly opt-in Tier-B1 fast-lossy prefill flags (--exp prefill_p2=1 / --exp prefill_l2_strip=1, default OFF=0, refused under --deterministic-parity), 278683867 Q6_K warp-cooperative dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -103,8 +109,9 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to 5095a549d (278683867 + strictly opt-in Tier-B1 --exp prefill_p2=1 and --exp prefill_l2_strip=1, both default OFF=0 and refused under --deterministic-parity; preserving 278683867 Q6_K dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, Windows fseek64 fix a230e1794, and opt-in fp16_scaled for c>=8 / fp8_scaled for c>=64). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 (does NOT pass prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "pack_note": "Pinned to 1ed0b204 (5095a549d + load-time PEFT --lora, default OFF; preserving 5095a549d opt-in Tier-B1 prefill flags, 278683867 Q6_K dequant + gdn_prompt 3-CTA tiling + hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, Windows fseek64 fix a230e1794, and opt-in fp16_scaled for c>=8 / fp8_scaled for c>=64). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 (does NOT pass --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
         "receipt_path": "receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md",
+        "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "previous_rc_receipt_path": "receipts/gb10-basalt-rc-278683867-20261209/README.md",
         "rc5_receipt_path": "receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md",
         "optin_fp16s_receipt_path": "receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md",
@@ -112,9 +119,10 @@
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
-        "previous_commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
-        "engine_change_note": "ea100a1e = 6278d542 + a9a12277 (serve: reset the running-slot count when a prompt is read with no slot decoding; all modes) + ea100a1e (serve: under --deterministic-parity, a request that ran batch windows keeps them). Two host-side serve commits, zero kernel edits. Reference sm_120 binary sha256 8ee1a06abfd9390138e2e8000fed6b303c1a3f40115b36f8622a29120b4b103e.",
+        "commit_sha": "b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a",
+        "previous_commit_sha": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
+        "engine_change_note": "b1221a49 = ea100a1e (6278d542 + two serve slot fixes) + Windows fseek64 fix (542f0a75a6) + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral).",
+        "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "binary_sha256": "8ee1a06abfd9390138e2e8000fed6b303c1a3f40115b36f8622a29120b4b103e",
         "expert_profile": {"path": "configs/profiles/qwen4exp-40x256-16gb.prof", "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b", "size_bytes": 81940, "previous_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"},
         "cuda_cc": "120",
@@ -163,7 +171,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "27d7d9038 (qwen4-nvfp4) = Unified RC2 d3ddafb4 + 5 host-only upstream M-RoPE / slot_read fixes for concurrent multi-image requests (zero kernel edits, bit-exact, speed-neutral). RTX PRO 6000 (qwen4-nvfp4-pro6000) is pinned to RC5 a012d6df (RC4 5cb0ac3f + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; prose c=1 618.81 tok/s, +3.13%..+8.01% DF2 stream at c=8..64 vs RC4 5cb0ac3f, 704/704 exact). RTX 5090 (qwen4-nvfp4-rtx5090) is pinned to RC3 63b439c9 (96d5198d + 5 M-RoPE / slot_read fixes). DGX Spark GB10 (qwen4-nvfp4-gb10) is pinned to 5095a549d (278683867 + strictly opt-in Tier-B1 --exp prefill_p2=1 and --exp prefill_l2_strip=1, both default OFF=0 and refused under --deterministic-parity; 8/8 cells 256/256 bit-exact KL=0.0, 4/4 8K/16K soak+retrieval PASS, 0 ptxas spills/stack; tools/start.sh --tier spark stays exact FP32 OFF=0 and passes explicit --drafter dflash2-nvfp4). 16 GB (qwen4-nvfp4-opt-candidates) stays on ea100a1e (6278d542 + two serve slot fixes, no auto-default)."
+    "engine_note": "All 5 public aktor-lab/basalt branches are pinned to load-time PEFT --lora commits (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 39f8290b (on RC5 a012d6df + fseek64), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 1ed0b204 (on 5095a549d), and qwen4-nvfp4-opt-candidates b1221a49 (on ea100a1e + fseek64, no auto-default)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -248,8 +256,8 @@
       "rtx5090_32gb": {
         "card": "RTX 5090 32 GB",
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
-        "previous_commit_sha": "96d5198dce32ed8c315bca29c5dfb467d818a5bc",
+        "commit_sha": "e5b12041023bf725a956c4157eacf5cb49c5b543",
+        "previous_commit_sha": "63b439c998e2352d31b1dd4d4dc399c2fe787dc2",
         "clocks": "stock",
         "power_limit": "450 W (default 600 W)",
         "bq6k_63b439c9_qualify": {
@@ -393,8 +401,8 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
-        "previous_commit_sha": "5cb0ac3ffa3de52cf4789dd73120efe8b4443792",
+        "commit_sha": "39f8290bb010f451b53016e2ac9f0255d37f18b8",
+        "previous_commit_sha": "a012d6dfaec1a16a9a575a8881839817410976f0",
         "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
         "power_limit_w": 600,
@@ -559,8 +567,8 @@
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",
         "branch": "qwen4-nvfp4",
-        "commit_sha": "27d7d90383c350ab598746ae51d5883fa499289a",
-        "previous_commit_sha": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
+        "commit_sha": "b0f65f3fc4237e49a6235b083ebeea40e2ff47d2",
+        "previous_commit_sha": "27d7d90383c350ab598746ae51d5883fa499289a",
         "mrope_fix_receipt_path": "receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md",
         "clocks": "stock",
         "c1_8k_dflash2_tok_s": 358.3,
@@ -593,8 +601,8 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
-        "previous_commit_sha": "278683867cb3dac94063083b5e7cd6fb46e233f2",
+        "commit_sha": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
+        "previous_commit_sha": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
         "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
         "rc_5095a549d_qualify": {
           "engine_commit": "5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e",
@@ -800,8 +808,8 @@
       "rtx5060ti_16gb": {
         "card": "RTX 5060 Ti 16 GB",
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
-        "previous_commit_sha": "6278d54247f615a6103b7b917b87d6d173cfa13d",
+        "commit_sha": "b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a",
+        "previous_commit_sha": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
         "fields_measured_on": "rows measured before the re-pin: speed and parity fields here were measured on 6278d542 + profile 2a49b086 (MTP fields on the engine named in mtp_*commit*), not re-measured on ea100a1e + ac2ea854; current-pin per-workload speeds are in the re-pin receipt",
         "repin_receipt_path": "receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md",
         "repin_ea100a1e_c1_server_gen_tok_s": {

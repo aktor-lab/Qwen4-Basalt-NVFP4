@@ -48,7 +48,21 @@ git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt
 ./tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
 ```
 
-Supported tiers: `16gb`, `32gb-5090`, `32gb-pro4500`, `96gb`, `spark`. On `32gb-*`, `96gb`, and `spark`, the bundled `dflash2-nvfp4` drafter is used automatically without a separate `--dflash2` download. On `16gb` (`ea100a1e`), the default MTP recipe needs no drafter; `--mode dflash2` requires an external `--dflash2` directory.
+Supported tiers: `16gb`, `32gb-5090`, `32gb-pro4500`, `96gb`, `spark`. On `32gb-*`, `96gb`, and `spark`, the bundled `dflash2-nvfp4` drafter is used automatically without a separate `--dflash2` download. On `16gb` (`b1221a49`), the default MTP recipe needs no drafter; `--mode dflash2` requires an external `--dflash2` directory.
+
+### Optional Harness LoRA Adapters (`--lora omp` / `--lora hermes`, Default: Off)
+
+**Default: off** (zero extra download, zero VRAM delta, 100% unchanged base recipe). All 5 pinned `aktor-lab/basalt` branches include load-time PEFT `--lora` merge support (`Q6_K -> Q8_0` dense promotion, `0` `.cu`/`.cuh` diffs, `0` `ptxas` diffs, default-OFF `KL = 0.0`, `GREEDY IDENTICAL` `--spec 0` vs `--spec 8`, `71.26%–72.67%` DFlash2 acceptance; see the [dual-arch empirical gate receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/blackwell-basalt-load-time-lora-20261211/README.md)):
+
+```bash
+# Opt-in experimental OMP preset (wolfiesch/Qwen4-35B-A3B-omp-v3-lora, Apache-2.0)
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora omp
+
+# Opt-in experimental Hermes preset (harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview, Apache-2.0)
+./tools/start.sh --tier 32gb-5090 --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora hermes
+```
+
+Upstream adapter credits: [`wolfiesch/Qwen4-35B-A3B-omp-v3-lora`](https://huggingface.co/wolfiesch/Qwen4-35B-A3B-omp-v3-lora) (**`wolfiesch`**, Apache-2.0) and [`harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview`](https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview) (**`harness-hub`**, Apache-2.0).
 
 ## Accuracy vs BF16
 
@@ -63,7 +77,7 @@ We report per-workload (`prose` / `code` / `conv` / `structured`) results and di
 
 ### RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
-**Pinned RC5 [`a012d6df`](https://github.com/Maxrio9/basalt/commit/a012d6dfaec1a16a9a575a8881839817410976f0) (`qwen4-nvfp4-pro6000`) vs RC4 `5cb0ac3f`** on Pack B-Q6K, **stock `600 W` clocks (`3,090 MHz` max SM)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1`):
+**Pinned [`39f8290b`](https://github.com/aktor-lab/basalt/commit/39f8290bb010f451b53016e2ac9f0255d37f18b8) (`qwen4-nvfp4-pro6000`, atop RC5 `a012d6df` + `fseek64` + load-time `--lora`; default-OFF `KL = 0.0`, ABBA `+0.011%` decode).** Speed qualify below measured on RC5 `a012d6df` vs RC4 `5cb0ac3f` on Pack B-Q6K, **stock `600 W` clocks (`3,090 MHz` max SM)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `--max-running 64`, `--exp a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1`):
 
 - **Correctness & stability:** `0` ptxas spills, `704/704` (`36/36` rows) bit-exact greedy parity (`spec 0`, `spec 8`, `G2`), `18/18` long-context retrieval (`16K` / `64K` / `127K`, `6/6` exact parity), `218/218` 32K `c=8` 360 s soak (`654/654` needles, `0` err, drift `-2.86%`), plus inherited 8-slot `131K` multi-image fixes (`26/26` HTTP 200).
 - **Bundled DFlash2 per-workload stream decode (`prose` / `code` / `conv` / `structured`):**
@@ -82,7 +96,7 @@ Earlier Pack B-Q6K vs `85d2c8607e` comparison on RC3 `96d5198d` (stock `600 W` c
 
 ### RTX PRO 4500 Blackwell 32 GB (`sm_120`)
 
-Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350ab598746ae51d5883fa499289a) (`qwen4-nvfp4`: Unified RC2 `d3ddafb4` + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes; `26/26` HTTP 200 on 8-slot `131K` image+text repro, `640/640` exact parity, speed-neutral). Earlier one-session cold ABBA against `85d2c8607e` on RC3 `96d5198d` (binary `1f38a7b0`), stock `200 W` clocks, speed runs at `--max-running 8 --context 8704`:
+Pinned to [`b0f65f3f`](https://github.com/aktor-lab/basalt/commit/b0f65f3fc4237e49a6235b083ebeea40e2ff47d2) (`qwen4-nvfp4`: `27d7d9038` Unified RC2 + 5 host-only M-RoPE / `slot_read` concurrent multi-image crash fixes + Windows `fseek64` + load-time `--lora`, default-OFF `KL = 0.0`, speed-neutral). Earlier one-session cold ABBA against `85d2c8607e` on RC3 `96d5198d` (binary `1f38a7b0`), stock `200 W` clocks, speed runs at `--max-running 8 --context 8704`:
 
 - **Pack B-Q6K `>=` baseline in 45/48 cells** (all 24 DF2 cells between `-0.24%` and `+15.17%`; e.g., `c=1` DF2 stream `prose +9.00%`, `code +7.82%`, `conv +2.86%`, `structured +10.76%`).
 - **Slower cell disclosed:** `plain prose c=4` **-1.37%** stream / **-0.89%** E2E (not on the default DF2 path, where `prose c=4` is `+7.53%` stream / `+3.52%` E2E).
@@ -90,7 +104,7 @@ Pinned to [`27d7d9038`](https://github.com/Maxrio9/basalt/commit/27d7d90383c350a
 
 ### DGX Spark GB10 121 GiB (`sm_121`)
 
-Pinned to [`5095a549d`](https://github.com/Maxrio9/basalt/commit/5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e) (`qwen4-nvfp4-gb10`: previous pin [`278683867`](https://github.com/Maxrio9/basalt/commit/278683867cb3dac94063083b5e7cd6fb46e233f2) + strictly opt-in Tier-B1 fast-lossy prefill flags `--exp prefill_p2=1` and `--exp prefill_l2_strip=1`, both default `OFF=0` and refused under `--deterministic-parity` with `rc=2`, preserving `278683867` Q6_K warp-cooperative dequant + `gdn_prompt(sm_121)` 3-CTA tiling + hybrid suffix drafter `--suffix-draft 3` ON by default with `--suffix-draft 0` opt-out, RC5 [`48f559942`](https://github.com/Maxrio9/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + 6-line host-only Windows `fseek64` loader fix `a230e1794` + opt-in B2 `--exp gdn_state_dtype=fp16_scaled` for `c>=8` + opt-in B2_EXT `--exp gdn_state_dtype=fp8_scaled` for `c>=64`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
+Pinned to [`1ed0b204`](https://github.com/aktor-lab/basalt/commit/1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5) (`qwen4-nvfp4-gb10`: `5095a549d` + load-time PEFT `--lora` support, default OFF, `0` `.cu`/`.cuh` diffs, `0` recompiled `.cu` kernels on `sm_121a`, `KL = 0.0`, ABBA `-0.19%` overlapping arms; preserving `5095a549d` strictly opt-in Tier-B1 prefill flags, `278683867` Q6_K warp-cooperative dequant + `gdn_prompt(sm_121)` 3-CTA tiling + hybrid suffix drafter `--suffix-draft 3` ON by default, RC5 [`48f559942`](https://github.com/aktor-lab/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + Windows `fseek64` + opt-in `fp16_scaled`/`fp8_scaled`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9`)** & **Niklas Lenz (`Nipale-ai`)**.
 
 #### RC `5095a549d` Highlights (Default Exact `OFF=0` Parity — `2,200 MHz` Cap Disclosed)
 
@@ -141,12 +155,12 @@ All opt-in flags below were qualified at a **`2,200 MHz` GPU clock limit** (`nvi
 
 ### RTX 5060 Ti 16 GB (`sm_120`)
 
-- **Fit check PASS** on pinned engine `ea100a1e`: Pack B-Q6K loads at `14,018 / 16,311 MiB` (`1,833 MiB` free); 1 short greedy MTP request (`--spec 8 --drafter mtp`) returned HTTP 200 (`64` tokens at `31.1 tok/s`).
+- **Fit check PASS** on `ea100a1e` (current pin [`b1221a49`](https://github.com/aktor-lab/basalt/commit/b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a) adds Windows `fseek64` + load-time `--lora`, default OFF, `KL = 0.0`): Pack B-Q6K loads at `14,018 / 16,311 MiB` (`1,833 MiB` free); 1 short greedy MTP request (`--spec 8 --drafter mtp`) returned HTTP 200 (`64` tokens at `31.1 tok/s`).
 - **Scope note:** fit check only; no ABBA, soak, or qualify run was performed on Pack B-Q6K on 16 GB.
 
 ### RTX 5090 32 GB (`sm_120`)
 
-Pinned [`63b439c9`](https://github.com/Maxrio9/basalt/commit/63b439c998e2352d31b1dd4d4dc399c2fe787dc2) (`qwen4-nvfp4-rtx5090`, RC3 `96d5198d` + 5 host-only M-RoPE / `slot_read` fixes) on Pack B-Q6K (`abb82cb5`) vs `85d2c8607e`, **`450.00 W` power limit (stock default `600.00 W`)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `32gb-5090` flags; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md)):
+Pinned [`e5b12041`](https://github.com/aktor-lab/basalt/commit/e5b12041023bf725a956c4157eacf5cb49c5b543) (`qwen4-nvfp4-rtx5090`, atop RC3 `63b439c9` + Windows `fseek64` + load-time `--lora`; default-OFF `KL = 0.0`, speed-neutral). Speed qualify below measured on `63b439c9` on Pack B-Q6K (`abb82cb5`) vs `85d2c8607e`, **`450.00 W` power limit (stock default `600.00 W`)**, `speed_receipt.py --profile qualify` (cold ABBA, 8K prompts, `max_tokens=256`, `32gb-5090` flags; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md)):
 
 - **Exact greedy parity:** **`896/896` wire (`0/14` diverged)** (`--spec 8 --drafter dflash2-nvfp4` vs `--spec 0`, plus `896/896` repeatability) and **`12/12` HTTP exact** across `prose` / `code` / `conv` / `structured` at `c=1, 4, 8`.
 - **Bundled DFlash2 per-workload stream decode (`prose` / `code` / `conv` / `structured`, Pack B-Q6K vs `85d2c8607e`):**
