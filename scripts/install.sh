@@ -22,6 +22,15 @@ VERIFY_PACK=0
 UPGRADE_PACK=0
 LORA_SPECS=()
 RESOLVED_LORA_START_FLAGS=()
+LOOPED=0
+LOOP_ADAPTER_SPEC=""
+LOOP_PASSES=""
+LOOP_CD_OMEGA=""
+LOOP_CD_REF=""
+LOOPCD_MODE=""
+RESOLVED_LOOP_ARGS=()
+RESOLVED_LOOPCD_ARGS=()
+RESOLVED_LOOP_START_FLAGS=()
 
 usage() {
   cat <<'EOF'
@@ -91,6 +100,18 @@ Options:
                          <owner/repo>[:scale], or <dir>[:scale].
                          With --download-weights, pre-stages missing HF adapters into
                          <weights-dir>/loras/ and appends --lora to the launch command.
+  --looped             Enable opt-in experimental Looped Qwen4 preset 'alesha-v3'
+                       (sliderforthewin/Looped-Qwen4-35B-A3B, MIT, T=2, omega=0.0; default: off).
+                       With --download-weights, pre-stages checkpoint + .json sidecar into
+                       <weights-dir>/loops/ and appends --looped to the launch command.
+  --no-looped          Disable looped adapter (overrides earlier --looped / --loop-adapter)
+  --loop-adapter SPEC  Looped Qwen4 checkpoint (alesha-v3, <owner/repo>[:file.safetensors],
+                       local .safetensors/dir, or off)
+  --loop-passes N      Recurrent core passes: 1 | 2 | 3 (default: 2 when --looped is set)
+  --loop-cd-omega F    LoopCD-Hidden extrapolation weight (default: 0.0 = OFF; keep 0.0 unless
+                       testing a trained checkpoint, as untrained non-zero omega regresses Proofs25)
+  --loop-cd-ref MODE   LoopCD-Hidden reference state: prev | first
+  --loopcd-mode MODE   Patch 0001 DFlash2-safe reasoning loop wrap guard: off | wrap (default: off)
   --unsafe-dev REF     Bypass pin lock and checkout an unpinned branch/ref (NOT FOR RELEASE)
   --dry-run            Print exact commands without cloning, building, or calling nvidia-smi (with --arch 120|121)
   -h, --help           Show this help text
@@ -170,6 +191,103 @@ while [[ $# -gt 0 ]]; do
         exit 2
       fi
       LORA_SPECS+=("$LORA_VAL")
+      shift
+      ;;
+    --looped)
+      LOOPED=1
+      if [[ -z "$LOOP_ADAPTER_SPEC" || "$LOOP_ADAPTER_SPEC" == "off" || "$LOOP_ADAPTER_SPEC" == "none" ]]; then
+        LOOP_ADAPTER_SPEC="alesha-v3"
+      fi
+      shift
+      ;;
+    --no-looped)
+      LOOPED=0
+      LOOP_ADAPTER_SPEC="off"
+      shift
+      ;;
+    --loop-adapter)
+      if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+        echo "Error: --loop-adapter requires a value (alesha-v3, <owner/repo>[:file.safetensors], <path>, or off)." >&2
+        exit 2
+      fi
+      LOOP_ADAPTER_SPEC="$2"
+      shift 2
+      ;;
+    --loop-adapter=*)
+      LOOP_VAL="${1#--loop-adapter=}"
+      if [[ -z "$LOOP_VAL" ]]; then
+        echo "Error: --loop-adapter requires a non-empty value." >&2
+        exit 2
+      fi
+      LOOP_ADAPTER_SPEC="$LOOP_VAL"
+      shift
+      ;;
+    --loop-passes)
+      if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+        echo "Error: --loop-passes requires a value (1, 2, or 3)." >&2
+        exit 2
+      fi
+      LOOP_PASSES="$2"
+      shift 2
+      ;;
+    --loop-passes=*)
+      LOOP_VAL="${1#--loop-passes=}"
+      if [[ -z "$LOOP_VAL" ]]; then
+        echo "Error: --loop-passes requires a non-empty value (1, 2, or 3)." >&2
+        exit 2
+      fi
+      LOOP_PASSES="$LOOP_VAL"
+      shift
+      ;;
+    --loop-cd-omega)
+      if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+        echo "Error: --loop-cd-omega requires a numeric value (default: 0.0)." >&2
+        exit 2
+      fi
+      LOOP_CD_OMEGA="$2"
+      shift 2
+      ;;
+    --loop-cd-omega=*)
+      LOOP_VAL="${1#--loop-cd-omega=}"
+      if [[ -z "$LOOP_VAL" ]]; then
+        echo "Error: --loop-cd-omega requires a non-empty numeric value." >&2
+        exit 2
+      fi
+      LOOP_CD_OMEGA="$LOOP_VAL"
+      shift
+      ;;
+    --loop-cd-ref)
+      if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+        echo "Error: --loop-cd-ref requires a value (prev or first)." >&2
+        exit 2
+      fi
+      LOOP_CD_REF="$2"
+      shift 2
+      ;;
+    --loop-cd-ref=*)
+      LOOP_VAL="${1#--loop-cd-ref=}"
+      if [[ -z "$LOOP_VAL" ]]; then
+        echo "Error: --loop-cd-ref requires a non-empty value (prev or first)." >&2
+        exit 2
+      fi
+      LOOP_CD_REF="$LOOP_VAL"
+      shift
+      ;;
+    --loopcd-mode)
+      if [[ $# -lt 2 || -z "$2" || "$2" == --* ]]; then
+        echo "Error: --loopcd-mode requires a value (off or wrap)." >&2
+        exit 2
+      fi
+      LOOPCD_MODE="$2"
+      shift 2
+      ;;
+    --loopcd-mode=*)
+      LOOP_VAL="${1#--loopcd-mode=}"
+      if [[ -z "$LOOP_VAL" ]]; then
+        echo "Error: --loopcd-mode requires a non-empty value (off or wrap)." >&2
+        exit 2
+      fi
+      LOOPCD_MODE="$LOOP_VAL"
       shift
       ;;
     -h|--help)
@@ -1058,6 +1176,47 @@ if [[ "${#LORA_SPECS[@]}" -gt 0 ]]; then
   eval "$LORA_OUT"
 fi
 
+if [[ "$LOOPED" -eq 1 || -n "$LOOP_ADAPTER_SPEC" || -n "$LOOP_PASSES" || -n "$LOOP_CD_OMEGA" || -n "$LOOP_CD_REF" || -n "$LOOPCD_MODE" ]]; then
+  LOOP_RESOLVE_CMD=(
+    python3 "$ROOT_DIR/tools/loop_resolve.py"
+    --mode install
+    --repo-root "$ROOT_DIR"
+    --weights-dir "$WEIGHTS_DIR"
+    --target-dir "$TARGET_DIR"
+    --shell
+  )
+  if [[ "$DOWNLOAD_WEIGHTS" -eq 1 && "$SKIP_WEIGHTS" -eq 0 ]]; then
+    LOOP_RESOLVE_CMD+=(--download)
+  fi
+  if [[ "$DRY_RUN" -eq 1 || "$SKIP_WEIGHTS" -eq 1 ]]; then
+    LOOP_RESOLVE_CMD+=(--dry-run)
+  fi
+  if [[ "$LOOPED" -eq 1 ]]; then
+    LOOP_RESOLVE_CMD+=(--looped)
+  fi
+  if [[ -n "$LOOP_ADAPTER_SPEC" ]]; then
+    LOOP_RESOLVE_CMD+=(--loop-adapter "$LOOP_ADAPTER_SPEC")
+  fi
+  if [[ -n "$LOOP_PASSES" ]]; then
+    LOOP_RESOLVE_CMD+=(--loop-passes "$LOOP_PASSES")
+  fi
+  if [[ -n "$LOOP_CD_OMEGA" ]]; then
+    LOOP_RESOLVE_CMD+=(--loop-cd-omega "$LOOP_CD_OMEGA")
+  fi
+  if [[ -n "$LOOP_CD_REF" ]]; then
+    LOOP_RESOLVE_CMD+=(--loop-cd-ref "$LOOP_CD_REF")
+  fi
+  if [[ -n "$LOOPCD_MODE" ]]; then
+    LOOP_RESOLVE_CMD+=(--loopcd-mode "$LOOPCD_MODE")
+  fi
+  LOOP_RC=0
+  LOOP_OUT="$("${LOOP_RESOLVE_CMD[@]}")" || LOOP_RC=$?
+  if [[ "$LOOP_RC" -ne 0 ]]; then
+    exit "$LOOP_RC"
+  fi
+  eval "$LOOP_OUT"
+fi
+
 START_CMD="./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $RESOLVED_PACK"
 if [[ -n "$RESOLVED_DFLASH2" ]]; then
   START_CMD+=" --dflash2 $RESOLVED_DFLASH2"
@@ -1068,6 +1227,18 @@ if [[ "${#RESOLVED_LORA_START_FLAGS[@]}" -gt 0 ]]; then
     START_CMD+=" $_lora_q"
   done
   echo "[install] Note: --lora requires a Basalt binary built with load-time --lora support (check with '$TARGET_DIR/bin/basalt --list-flags | grep -qx -- --lora'; pass --unsafe-dev <ref> when testing an unpinned engine branch)."
+fi
+if [[ "${#RESOLVED_LOOP_START_FLAGS[@]}" -gt 0 ]]; then
+  for _loop_tok in "${RESOLVED_LOOP_START_FLAGS[@]}"; do
+    printf -v _loop_q '%q' "$_loop_tok"
+    START_CMD+=" $_loop_q"
+  done
+  if [[ "${#RESOLVED_LOOP_ARGS[@]}" -gt 0 ]]; then
+    echo "[install] Note: --looped / --loop-adapter requires a Basalt binary with looped-adapter support (check with '$TARGET_DIR/bin/basalt --list-flags | grep -qx -- --loop-adapter'; pass --unsafe-dev <ref> when testing an unpinned engine branch)."
+  fi
+  if [[ "${#RESOLVED_LOOPCD_ARGS[@]}" -gt 0 ]]; then
+    echo "[install] Note: --loopcd-mode wrap requires a Basalt binary with Patch 0001 server support (check with '$TARGET_DIR/bin/basalt serve --help | grep -q -- --loopcd-mode'; pass --unsafe-dev <ref> when testing an unpinned engine branch)."
+  fi
 fi
 if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "[dry-run] Pack: $RESOLVED_PACK (kind: ${RESOLVED_PACK_KIND:-unknown}); external DFlash2: ${RESOLVED_DFLASH2:-none}"

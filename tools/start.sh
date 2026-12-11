@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Qwen4-35B-A3B NVFP4 Launcher for Basalt (Blackwell sm_120 & sm_121)
 # Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @niklaslenz_ai)
-# Upstream credit: jesdga95/basalt (PR #1263), Qwen/Qwen4-35B-A3B, Enntity/Qwen4-35B-A3B-NVFP4,
+# Upstream credit: jesdga95/basalt (PR #1263, PR #1845 boernerpascal & woodsonl, #1427 florian862-art),
+#                  ashhart/TensorFold (#6324 & #6582 ronald337k), sliderforthewin/Looped-Qwen4-35B-A3B &
+#                  jasontitus/loopedqwen (Jason Titus, MIT), alesha-pro/Looped-Qwen3.8-Flash-Next (Alexey / @superalesha),
+#                  Apple (arXiv:2610.02185), EMNLP 2026 (arXiv:2609.24196),
+#                  Qwen/Qwen4-35B-A3B, Enntity/Qwen4-35B-A3B-NVFP4,
 #                  RadixArk/Qwen4-35B-A3B-Dflash2, Jesus Gulfo (jesdga) for jesdga/Qwen4-35B-A3B-Basalt
 #
 # Engine: this launcher runs whatever --basalt-bin points at; scripts/install.sh builds the pin
@@ -73,6 +77,17 @@ DRY_RUN=0
 BENCH=0
 LORA_SPECS=()
 LORA_CLI_GIVEN=0
+LOOPED_CLI=0
+LOOP_ADAPTER_SPEC=""
+LOOP_ADAPTER_CLI_GIVEN=0
+LOOP_PASSES=""
+LOOP_PASSES_CLI_GIVEN=0
+LOOP_CD_OMEGA=""
+LOOP_CD_OMEGA_CLI_GIVEN=0
+LOOP_CD_REF=""
+LOOP_CD_REF_CLI_GIVEN=0
+LOOPCD_MODE=""
+LOOPCD_MODE_CLI_GIVEN=0
 EXTRA_ARGS=()
 
 usage() {
@@ -130,16 +145,48 @@ Options:
                            <target>:<scale>  Optional scale suffix (default 1.0, e.g. omp:0.8, hermes:1.0)
                            off | none        Disable LoRA (overrides env QWEN4_LORA or earlier --lora)
                          Env: QWEN4_LORA, QWEN4_LORA_CACHE_DIR.
+  --looped               Enable opt-in experimental Looped Qwen4 preset 'alesha-v3'
+                         (sliderforthewin/Looped-Qwen4-35B-A3B, MIT) at T=2 (--loop-passes 2)
+                         and --loop-cd-omega 0.0 (OFF). Default: off (0 extra download).
+                         Verified T=2 (omega=0.0): AIME 2026 83.3% -> 90.0% at -18.1% completion
+                         tokens (0.79x per-token rate, 77.3% DFlash2 acceptance).
+  --no-looped            Disable looped adapter (overrides QWEN4_LOOPED / QWEN4_LOOP_ADAPTER
+                         or earlier --looped / --loop-adapter)
+  --loop-adapter <spec>  Optional looped Qwen4 checkpoint (default: off; opt-in experimental;
+                         requires a Basalt binary with looped-adapter support):
+                           alesha-v3         Jason Titus MIT Looped-Qwen4-35B-A3B checkpoint
+                                             (sliderforthewin/Looped-Qwen4-35B-A3B, pinned revision)
+                           <owner>/<repo>[:file.safetensors]
+                                             Any Hugging Face looped checkpoint repo + .json sidecar
+                           <path>            Local .safetensors file (with sibling .json) or dir
+                           off | none        Disable looped adapter
+  --loop-passes <N>      Recurrent core passes: 1 | 2 | 3 (default: 2 when --looped is enabled)
+  --loop-cd-omega <F>    LoopCD-Hidden extrapolation weight entering coda (default: 0.0 = OFF).
+                         WARNING: untrained non-zero omega regresses adversarial flaw-checking
+                         (Proofs25: 44% -> 24% at omega=0.15); keep 0.0 (OFF) unless evaluating a
+                         trained LoopCD-Hidden checkpoint.
+  --loop-cd-ref <mode>   LoopCD-Hidden reference pass state: prev | first (needs --looped or
+                         --loop-adapter)
+  --loopcd-mode <mode>   Inference-time Patch 0001 DFlash2-safe reasoning loop wrap guard:
+                         off | wrap (default: off; works standalone on unlooped base Qwen4-35B-A3B
+                         or paired alongside --looped; requires Patch 0001 Basalt server support).
+                         Env: QWEN4_LOOPED, QWEN4_LOOP_ADAPTER, QWEN4_LOOP_PASSES,
+                              QWEN4_LOOP_CD_OMEGA, QWEN4_LOOP_CD_REF, QWEN4_LOOPCD_MODE,
+                              QWEN4_LOOP_CACHE_DIR.
   --dry-run              Print the exact resolved command and exit 0
   -h, --help             Show this help message
 
 Examples:
-  Default (clean base, no LoRA):
+  Default (clean base, no LoRA, no loop adapter, no LoopCD guard):
     tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
   Opt-in OMP adapter (default scale 1.0, or custom :scale):
     tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora omp
   Opt-in Hermes Agent adapter:
     tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora hermes
+  Opt-in Looped Qwen4 (T=2, omega=0.0) + Patch 0001 LoopCD wrap guard:
+    tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --looped --loopcd-mode wrap
+  Standalone Patch 0001 LoopCD wrap guard (no looped adapter):
+    tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --loopcd-mode wrap
 EOF
 }
 
@@ -177,6 +224,115 @@ while (( $# > 0 )); do
             fi
             LORA_CLI_GIVEN=1
             LORA_SPECS+=("$LORA_VAL")
+            shift
+            ;;
+        --looped)
+            LOOPED_CLI=1
+            LOOP_ADAPTER_CLI_GIVEN=1
+            if [[ -z "$LOOP_ADAPTER_SPEC" || "$LOOP_ADAPTER_SPEC" == "off" || "$LOOP_ADAPTER_SPEC" == "none" ]]; then
+                LOOP_ADAPTER_SPEC="alesha-v3"
+            fi
+            shift
+            ;;
+        --no-looped)
+            LOOPED_CLI=0
+            LOOP_ADAPTER_CLI_GIVEN=1
+            LOOP_ADAPTER_SPEC="off"
+            shift
+            ;;
+        --loop-adapter)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == --* ]]; then
+                echo "Error: --loop-adapter requires a value (alesha-v3, <owner/repo>[:file.safetensors], <path>, or off)." >&2
+                exit 2
+            fi
+            LOOP_ADAPTER_CLI_GIVEN=1
+            LOOP_ADAPTER_SPEC="$2"
+            shift 2
+            ;;
+        --loop-adapter=*)
+            LOOP_VAL="${1#--loop-adapter=}"
+            if [[ -z "$LOOP_VAL" ]]; then
+                echo "Error: --loop-adapter requires a non-empty value." >&2
+                exit 2
+            fi
+            LOOP_ADAPTER_CLI_GIVEN=1
+            LOOP_ADAPTER_SPEC="$LOOP_VAL"
+            shift
+            ;;
+        --loop-passes)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == --* ]]; then
+                echo "Error: --loop-passes requires a value (1, 2, or 3)." >&2
+                exit 2
+            fi
+            LOOP_PASSES_CLI_GIVEN=1
+            LOOP_PASSES="$2"
+            shift 2
+            ;;
+        --loop-passes=*)
+            LOOP_VAL="${1#--loop-passes=}"
+            if [[ -z "$LOOP_VAL" ]]; then
+                echo "Error: --loop-passes requires a non-empty value (1, 2, or 3)." >&2
+                exit 2
+            fi
+            LOOP_PASSES_CLI_GIVEN=1
+            LOOP_PASSES="$LOOP_VAL"
+            shift
+            ;;
+        --loop-cd-omega)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == --* ]]; then
+                echo "Error: --loop-cd-omega requires a numeric value (default: 0.0)." >&2
+                exit 2
+            fi
+            LOOP_CD_OMEGA_CLI_GIVEN=1
+            LOOP_CD_OMEGA="$2"
+            shift 2
+            ;;
+        --loop-cd-omega=*)
+            LOOP_VAL="${1#--loop-cd-omega=}"
+            if [[ -z "$LOOP_VAL" ]]; then
+                echo "Error: --loop-cd-omega requires a non-empty numeric value." >&2
+                exit 2
+            fi
+            LOOP_CD_OMEGA_CLI_GIVEN=1
+            LOOP_CD_OMEGA="$LOOP_VAL"
+            shift
+            ;;
+        --loop-cd-ref)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == --* ]]; then
+                echo "Error: --loop-cd-ref requires a value (prev or first)." >&2
+                exit 2
+            fi
+            LOOP_CD_REF_CLI_GIVEN=1
+            LOOP_CD_REF="$2"
+            shift 2
+            ;;
+        --loop-cd-ref=*)
+            LOOP_VAL="${1#--loop-cd-ref=}"
+            if [[ -z "$LOOP_VAL" ]]; then
+                echo "Error: --loop-cd-ref requires a non-empty value (prev or first)." >&2
+                exit 2
+            fi
+            LOOP_CD_REF_CLI_GIVEN=1
+            LOOP_CD_REF="$LOOP_VAL"
+            shift
+            ;;
+        --loopcd-mode)
+            if (( $# < 2 )) || [[ -z "$2" || "$2" == --* ]]; then
+                echo "Error: --loopcd-mode requires a value (off or wrap)." >&2
+                exit 2
+            fi
+            LOOPCD_MODE_CLI_GIVEN=1
+            LOOPCD_MODE="$2"
+            shift 2
+            ;;
+        --loopcd-mode=*)
+            LOOP_VAL="${1#--loopcd-mode=}"
+            if [[ -z "$LOOP_VAL" ]]; then
+                echo "Error: --loopcd-mode requires a non-empty value (off or wrap)." >&2
+                exit 2
+            fi
+            LOOPCD_MODE_CLI_GIVEN=1
+            LOOPCD_MODE="$LOOP_VAL"
             shift
             ;;
         --dry-run)      DRY_RUN=1; shift ;;
@@ -629,6 +785,36 @@ case "$MODE" in
         ;;
 esac
 
+resolve_basalt_check_bin() {
+    if [[ -x "$BASALT_BIN" ]]; then
+        printf '%s\n' "$BASALT_BIN"
+    elif command -v "$BASALT_BIN" >/dev/null 2>&1; then
+        command -v "$BASALT_BIN"
+    fi
+}
+
+BASALT_CHECK_BIN=""
+BASALT_KNOWN_FLAGS=""
+BASALT_KNOWN_FLAGS_LOADED=0
+
+load_basalt_known_flags() {
+    if (( DRY_RUN )); then
+        return 0
+    fi
+    if [[ -z "$BASALT_CHECK_BIN" ]]; then
+        BASALT_CHECK_BIN="$(resolve_basalt_check_bin || true)"
+    fi
+    if [[ -n "$BASALT_CHECK_BIN" ]] && (( ! BASALT_KNOWN_FLAGS_LOADED )); then
+        BASALT_KNOWN_FLAGS="$("$BASALT_CHECK_BIN" --list-flags 2>/dev/null || true)"
+        BASALT_KNOWN_FLAGS_LOADED=1
+    fi
+}
+
+basalt_lists_flag() {
+    local flag="$1"
+    printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -qx -- "$flag"
+}
+
 if (( LORA_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LORA:-}" ]]; then
     LORA_SPECS=("$QWEN4_LORA")
 fi
@@ -656,20 +842,138 @@ if (( ${#LORA_SPECS[@]} > 0 )); then
     eval "$LORA_OUT"
     if (( ${#RESOLVED_LORA_ARGS[@]} > 0 )); then
         ARGS+=("${RESOLVED_LORA_ARGS[@]}")
-        BASALT_CHECK_BIN=""
-        if [[ -x "$BASALT_BIN" ]]; then
-            BASALT_CHECK_BIN="$BASALT_BIN"
-        elif command -v "$BASALT_BIN" >/dev/null 2>&1; then
-            BASALT_CHECK_BIN="$(command -v "$BASALT_BIN")"
-        fi
+        load_basalt_known_flags
         if (( ! DRY_RUN )) && [[ -n "$BASALT_CHECK_BIN" ]]; then
-            BASALT_KNOWN_FLAGS="$("$BASALT_CHECK_BIN" --list-flags 2>/dev/null || true)"
-            if printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -q '^--' && ! printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -qx -- '--lora'; then
+            if printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -q '^--' && ! basalt_lists_flag '--lora'; then
                 echo "Error: $BASALT_BIN does not support load-time --lora (missing --lora in --list-flags)." >&2
                 echo "Build a Basalt binary from a load-time --lora engine branch (verify with: $BASALT_BIN --list-flags | grep -qx -- --lora)." >&2
                 exit 2
             fi
         fi
+    fi
+fi
+
+if (( LOOP_ADAPTER_CLI_GIVEN == 0 )); then
+    if [[ -n "${QWEN4_LOOP_ADAPTER:-}" ]]; then
+        LOOP_ADAPTER_SPEC="$QWEN4_LOOP_ADAPTER"
+    elif [[ -n "${QWEN4_LOOPED:-}" ]]; then
+        case "${QWEN4_LOOPED,,}" in
+            1|true|yes|on)  LOOPED_CLI=1; LOOP_ADAPTER_SPEC="alesha-v3" ;;
+            0|false|no|off) LOOPED_CLI=0; LOOP_ADAPTER_SPEC="off" ;;
+            *)
+                echo "Error: invalid QWEN4_LOOPED='${QWEN4_LOOPED}' (expected 1|true|0|false)." >&2
+                exit 2
+                ;;
+        esac
+    fi
+fi
+if (( LOOP_PASSES_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LOOP_PASSES:-}" ]]; then
+    LOOP_PASSES="$QWEN4_LOOP_PASSES"
+fi
+if (( LOOP_CD_OMEGA_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LOOP_CD_OMEGA:-}" ]]; then
+    LOOP_CD_OMEGA="$QWEN4_LOOP_CD_OMEGA"
+fi
+if (( LOOP_CD_REF_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LOOP_CD_REF:-}" ]]; then
+    LOOP_CD_REF="$QWEN4_LOOP_CD_REF"
+fi
+if (( LOOPCD_MODE_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LOOPCD_MODE:-}" ]]; then
+    LOOPCD_MODE="$QWEN4_LOOPCD_MODE"
+fi
+
+if (( LOOPED_CLI )) || [[ -n "$LOOP_ADAPTER_SPEC" || -n "$LOOP_PASSES" || -n "$LOOP_CD_OMEGA" || -n "$LOOP_CD_REF" || -n "$LOOPCD_MODE" ]]; then
+    LOOP_RESOLVE_CMD=(
+        python3 "$SCRIPT_DIR/loop_resolve.py"
+        --mode start
+        --repo-root "$REPO_ROOT"
+        --model "$MODEL"
+        --basalt-bin "$BASALT_BIN"
+        --download
+        --shell
+    )
+    if (( DRY_RUN )); then
+        LOOP_RESOLVE_CMD+=(--dry-run)
+    fi
+    if (( LOOPED_CLI )); then
+        LOOP_RESOLVE_CMD+=(--looped)
+    fi
+    if [[ -n "$LOOP_ADAPTER_SPEC" ]]; then
+        LOOP_RESOLVE_CMD+=(--loop-adapter "$LOOP_ADAPTER_SPEC")
+    fi
+    if [[ -n "$LOOP_PASSES" ]]; then
+        LOOP_RESOLVE_CMD+=(--loop-passes "$LOOP_PASSES")
+    fi
+    if [[ -n "$LOOP_CD_OMEGA" ]]; then
+        LOOP_RESOLVE_CMD+=(--loop-cd-omega "$LOOP_CD_OMEGA")
+    fi
+    if [[ -n "$LOOP_CD_REF" ]]; then
+        LOOP_RESOLVE_CMD+=(--loop-cd-ref "$LOOP_CD_REF")
+    fi
+    if [[ -n "$LOOPCD_MODE" ]]; then
+        LOOP_RESOLVE_CMD+=(--loopcd-mode "$LOOPCD_MODE")
+    fi
+
+    LOOP_RC=0
+    LOOP_OUT="$("${LOOP_RESOLVE_CMD[@]}")" || LOOP_RC=$?
+    if (( LOOP_RC != 0 )); then
+        exit "$LOOP_RC"
+    fi
+
+    RESOLVED_LOOP_ARGS=()
+    RESOLVED_LOOPCD_ARGS=()
+    RESOLVED_LOOP_START_FLAGS=()
+    RESOLVED_LOOP_CD_OMEGA_EXPLICIT=0
+    RESOLVED_LOOP_JSON_OMEGA_ZERO=0
+    eval "$LOOP_OUT"
+
+    if (( ${#RESOLVED_LOOP_ARGS[@]} > 0 )); then
+        load_basalt_known_flags
+        if (( ! DRY_RUN )) && [[ -n "$BASALT_CHECK_BIN" ]] && printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -q '^--'; then
+            if ! basalt_lists_flag '--loop-adapter' || ! basalt_lists_flag '--loop-passes'; then
+                echo "Error: $BASALT_BIN does not support --loop-adapter / --loop-passes (missing in --list-flags)." >&2
+                echo "Build a Basalt binary with looped-adapter support (verify with: $BASALT_BIN --list-flags | grep -qx -- --loop-adapter)." >&2
+                exit 2
+            fi
+            if [[ -n "$LOOP_CD_REF" ]] && ! basalt_lists_flag '--loop-cd-ref'; then
+                echo "Error: $BASALT_BIN does not support --loop-cd-ref (missing in --list-flags)." >&2
+                echo "Build a Basalt binary with Track B LoopCD-Hidden support (verify with: $BASALT_BIN --list-flags | grep -qx -- --loop-cd-ref)." >&2
+                exit 2
+            fi
+            if ! basalt_lists_flag '--loop-cd-omega'; then
+                if (( RESOLVED_LOOP_CD_OMEGA_EXPLICIT == 1 || RESOLVED_LOOP_JSON_OMEGA_ZERO != 1 )); then
+                    echo "Error: $BASALT_BIN does not support --loop-cd-omega (missing in --list-flags)." >&2
+                    echo "Build a Basalt binary with Track B LoopCD-Hidden support (verify with: $BASALT_BIN --list-flags | grep -qx -- --loop-cd-omega)." >&2
+                    exit 2
+                fi
+                echo "[start] Note: $BASALT_BIN does not list --loop-cd-omega; omitting implicit --loop-cd-omega 0.0 (checkpoint JSON already sets loop_cd_omega=0.0)." >&2
+                FILTERED_LOOP_ARGS=()
+                idx=0
+                while (( idx < ${#RESOLVED_LOOP_ARGS[@]} )); do
+                    if [[ "${RESOLVED_LOOP_ARGS[$idx]}" == "--loop-cd-omega" ]]; then
+                        idx=$(( idx + 2 ))
+                    else
+                        FILTERED_LOOP_ARGS+=("${RESOLVED_LOOP_ARGS[$idx]}")
+                        idx=$(( idx + 1 ))
+                    fi
+                done
+                RESOLVED_LOOP_ARGS=("${FILTERED_LOOP_ARGS[@]}")
+            fi
+        fi
+        ARGS+=("${RESOLVED_LOOP_ARGS[@]}")
+    fi
+
+    if (( ${#RESOLVED_LOOPCD_ARGS[@]} > 0 )); then
+        load_basalt_known_flags
+        if (( ! DRY_RUN )) && [[ -n "$BASALT_CHECK_BIN" ]] && ! basalt_lists_flag '--loopcd-mode'; then
+            BASALT_SERVE_HELP="$("$BASALT_CHECK_BIN" serve --help 2>&1 || true)"
+            if ! printf '%s\n' "$BASALT_SERVE_HELP" | grep -q -- '--loopcd-mode'; then
+                if printf '%s\n' "$BASALT_SERVE_HELP" | grep -qE -- 'usage:|--model|--host|--port' || printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -q '^--'; then
+                    echo "Error: $BASALT_BIN does not support --loopcd-mode (missing in '$BASALT_BIN serve --help')." >&2
+                    echo "Build a Basalt binary with Patch 0001 LoopCD wrap support (verify with: $BASALT_BIN serve --help | grep -q -- --loopcd-mode)." >&2
+                    exit 2
+                fi
+            fi
+        fi
+        ARGS+=("${RESOLVED_LOOPCD_ARGS[@]}")
     fi
 fi
 
