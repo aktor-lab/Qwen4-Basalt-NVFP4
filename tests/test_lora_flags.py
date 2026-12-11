@@ -572,8 +572,157 @@ class TestStartAndInstallLoraCli(unittest.TestCase):
             "repeatable",
         ):
             self.assertIn(needle, res.stdout)
+        kv_lines = [ln for ln in res.stdout.splitlines() if "--kv <fmt>" in ln]
+        self.assertEqual(len(kv_lines), 1, f"expected one --kv <fmt> help line, got: {kv_lines}")
+        self.assertIn("nvfp4", kv_lines[0])
         for forbidden in ("recommended", "flagship"):
             self.assertNotIn(forbidden, res.stdout.lower())
+
+    def test_uncached_hf_stdout_noise_does_not_break_shell_eval_or_spark_start(self) -> None:
+        mock_bin = self.tmp / "mock_noisy_bin"
+        mock_bin.mkdir()
+        basalt_argv = self.tmp / "noisy_basalt_argv.json"
+
+        noisy_hf = mock_bin / "hf"
+        noisy_hf.write_text(
+            "#!/usr/bin/env python3\n"
+            "import pathlib, sys\n"
+            "sys.stdout.write('\\x1b[32m✓\\x1b[0m\\n')\n"
+            "sys.stdout.write('Hint: The hf-cli skill is not installed...\\n')\n"
+            "sys.stdout.write('/fake/path\\n')\n"
+            "sys.stdout.flush()\n"
+            "args = sys.argv[1:]\n"
+            "local_dir = pathlib.Path(args[args.index('--local-dir') + 1])\n"
+            "local_dir.mkdir(parents=True, exist_ok=True)\n"
+            "(local_dir / 'adapter_config.json').write_text('{\"peft_type\":\"LORA\",\"r\":16,\"lora_alpha\":32}\\n')\n"
+            "(local_dir / 'adapter_model.safetensors').write_bytes(b'mock')\n",
+            encoding="utf-8",
+        )
+        noisy_hf.chmod(noisy_hf.stat().st_mode | stat.S_IXUSR)
+
+        mock_basalt = mock_bin / "basalt"
+        mock_basalt.write_text(
+            "#!/usr/bin/env python3\n"
+            "import json, os, pathlib, sys\n"
+            "if sys.argv[1:] == ['--list-flags']:\n"
+            "    print('--model\\n--host\\n--port\\n--lora\\n--spec\\n--drafter\\n--exp')\n"
+            "    raise SystemExit(0)\n"
+            "pathlib.Path(os.environ['MOCK_BASALT_ARGV']).write_text(json.dumps(sys.argv[1:]))\n",
+            encoding="utf-8",
+        )
+        mock_basalt.chmod(mock_basalt.stat().st_mode | stat.S_IXUSR)
+
+        # 1) Direct lora_resolve.py --mode start --download --shell produces valid shell assignments only
+        resolve_cache = self.tmp / "resolve_cache"
+        env_resolve = dict(self.env)
+        env_resolve["QWEN4_HF_CLI"] = str(noisy_hf)
+        env_resolve["QWEN4_LORA_CACHE_DIR"] = str(resolve_cache)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(TOOLS_DIR / "lora_resolve.py"),
+                "--mode",
+                "start",
+                "--download",
+                "--shell",
+                "--",
+                "omp",
+            ],
+            cwd=str(REPO_ROOT),
+            env=env_resolve,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("Hint:", proc.stdout)
+        self.assertNotIn("/fake/path", proc.stdout)
+        self.assertIn("Hint: The hf-cli skill is not installed", proc.stderr)
+        eval_proc = subprocess.run(
+            ["bash", "-c", 'eval "$1" && printf "%s\\n" "${RESOLVED_LORA_ARGS[@]}"', "_", proc.stdout],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(eval_proc.returncode, 0, eval_proc.stderr)
+        expected_resolve_dir = resolve_cache / "wolfiesch--Qwen4-35B-A3B-omp-v3-lora"
+        self.assertEqual(eval_proc.stdout.splitlines(), ["--lora", f"{expected_resolve_dir}:1.0"])
+
+        # 2) End-to-end tools/start.sh --tier spark --lora omp without --dry-run on uncached staging dir
+        res_spark = self._run_start(
+            [
+                "--tier",
+                "spark",
+                "--pack-kind",
+                "bundled",
+                "--basalt-bin",
+                str(mock_basalt),
+                "--model",
+                str(self.model_file),
+                "--lora",
+                "omp",
+            ],
+            env_extra={
+                "QWEN4_HF_CLI": str(noisy_hf),
+                "MOCK_BASALT_ARGV": str(basalt_argv),
+            },
+        )
+        self.assertEqual(res_spark.returncode, 0, res_spark.stderr)
+        argv_spark = json.loads(basalt_argv.read_text(encoding="utf-8"))
+        expected_spark_dir = self.weights_dir / "loras" / "wolfiesch--Qwen4-35B-A3B-omp-v3-lora"
+        self.assertEqual(_extract_lora_args(argv_spark), [f"{expected_spark_dir}:1.0"])
+
+    def test_start_spark_merges_passthrough_exp_flags(self) -> None:
+        def _extract_exp_args(tokens: list[str]) -> list[str]:
+            vals: list[str] = []
+            i = 0
+            while i < len(tokens):
+                if tokens[i] == "--exp":
+                    self.assertLess(i + 1, len(tokens))
+                    vals.append(tokens[i + 1])
+                    i += 2
+                elif tokens[i].startswith("--exp="):
+                    vals.append(tokens[i].split("=", 1)[1])
+                    i += 1
+                else:
+                    i += 1
+            return vals
+
+        res_merge = self._run_start(
+            [
+                "--tier",
+                "spark",
+                "--model",
+                str(self.model_file),
+                "--dry-run",
+                "--",
+                "--exp",
+                "prefill_p2=1",
+            ]
+        )
+        self.assertEqual(res_merge.returncode, 0, res_merge.stderr)
+        self.assertEqual(
+            _extract_exp_args(_extract_cmd_tokens(res_merge.stdout)),
+            ["q80p_2048=1,prefill_p2=1"],
+        )
+
+        res_override = self._run_start(
+            [
+                "--tier",
+                "spark",
+                "--model",
+                str(self.model_file),
+                "--dry-run",
+                "--",
+                "--exp",
+                "q80p_2048=0,prefill_p2=1",
+            ]
+        )
+        self.assertEqual(res_override.returncode, 0, res_override.stderr)
+        self.assertEqual(
+            _extract_exp_args(_extract_cmd_tokens(res_override.stdout)),
+            ["q80p_2048=0,prefill_p2=1"],
+        )
 
     def test_public_safety_hygiene(self) -> None:
         import re

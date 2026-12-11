@@ -7,6 +7,7 @@ Equal collaborators: Lasse (Maxrio9 / @lasse_ai) & Niklas Lenz (Nipale-ai / @nik
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import math
 import os
@@ -434,8 +435,9 @@ def _download_via_python_hf_hub(
 
     if hf_hub_download is not None:
         dest_dir.mkdir(parents=True, exist_ok=True)
-        for fname in REQUIRED_PEFT_FILES:
-            hf_hub_download(repo_id=repo_id, filename=fname, local_dir=str(dest_dir))
+        with contextlib.redirect_stdout(sys.stderr):
+            for fname in REQUIRED_PEFT_FILES:
+                hf_hub_download(repo_id=repo_id, filename=fname, local_dir=str(dest_dir))
         return True
 
     script = (
@@ -448,7 +450,7 @@ def _download_via_python_hf_hub(
         py = venv / "bin" / "python"
         if py.is_file() and os.access(py, os.X_OK):
             dest_dir.mkdir(parents=True, exist_ok=True)
-            proc = subprocess.run([str(py), "-c", script, repo_id, str(dest_dir)], check=False)
+            proc = subprocess.run([str(py), "-c", script, repo_id, str(dest_dir)], stdout=sys.stderr, check=False)
             if proc.returncode == 0 and is_valid_peft_dir(dest_dir):
                 return True
     return False
@@ -467,7 +469,7 @@ def download_hf_adapter(
         dest_dir.mkdir(parents=True, exist_ok=True)
         cmd = [hf_cli, "download", repo_id, *REQUIRED_PEFT_FILES, "--local-dir", str(dest_dir)]
         print(f"[lora] Downloading {repo_id} -> {dest_dir}", file=sys.stderr)
-        proc = subprocess.run(cmd, check=False)
+        proc = subprocess.run(cmd, stdout=sys.stderr, check=False)
         if proc.returncode != 0:
             raise LoraDownloadError(
                 f"Failed to download LoRA adapter {repo_id} via {hf_cli} (exit {proc.returncode})."

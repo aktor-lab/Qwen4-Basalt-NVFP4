@@ -102,7 +102,7 @@ Options:
                          discrete sm_120 tiers: ram if host MemTotal >= 60 GiB (64 GB+ RAM; ~20.3 GiB
                          PLE table in THP RAM, +1.85..+4.92% decode on PRO 6000, no sudo), else
                          direct; spark (GB10 unified memory) always mapped
-  --kv <fmt>             Override --kv (fp16 | int8)
+  --kv <fmt>             Override --kv (fp16 | int8 | nvfp4; nvfp4 is opt-in single-slot c=1 on spark --max-running 1)
   --gpu <index>          GPU index (default: 0; sets CUDA_DEVICE_ORDER=PCI_BUS_ID)
   --host <addr>          Bind host when using HTTP serve wrapper (default: 127.0.0.1)
   --port <port>          Bind port when using HTTP serve wrapper (default: 8080)
@@ -667,6 +667,83 @@ if (( ${#LORA_SPECS[@]} > 0 )); then
             fi
         fi
     fi
+fi
+
+_merge_exp_csv() {
+    local keys=()
+    local items=()
+    local csv item key found idx
+    for csv in "$@"; do
+        local IFS=','
+        local parts=()
+        read -r -a parts <<< "$csv"
+        for item in "${parts[@]}"; do
+            [[ -z "$item" ]] && continue
+            key="${item%%=*}"
+            found=-1
+            for (( idx = 0; idx < ${#keys[@]}; idx++ )); do
+                if [[ "${keys[$idx]}" == "$key" ]]; then
+                    found=$idx
+                    break
+                fi
+            done
+            if (( found >= 0 )); then
+                items[$found]="$item"
+            else
+                keys+=("$key")
+                items+=("$item")
+            fi
+        done
+    done
+    local IFS=','
+    printf '%s' "${items[*]}"
+}
+
+ARGS_EXP_VALS=()
+for (( i = 0; i < ${#ARGS[@]}; i++ )); do
+    if [[ "${ARGS[$i]}" == "--exp" ]] && (( i + 1 < ${#ARGS[@]} )); then
+        ARGS_EXP_VALS+=("${ARGS[$((i + 1))]}")
+        (( i += 1 ))
+    elif [[ "${ARGS[$i]}" == --exp=* ]]; then
+        ARGS_EXP_VALS+=("${ARGS[$i]#--exp=}")
+    fi
+done
+
+EXTRA_EXP_VALS=()
+FILTERED_EXTRA_ARGS=()
+for (( i = 0; i < ${#EXTRA_ARGS[@]}; i++ )); do
+    if [[ "${EXTRA_ARGS[$i]}" == "--exp" ]] && (( i + 1 < ${#EXTRA_ARGS[@]} )); then
+        EXTRA_EXP_VALS+=("${EXTRA_ARGS[$((i + 1))]}")
+        (( i += 1 ))
+    elif [[ "${EXTRA_ARGS[$i]}" == --exp=* ]]; then
+        EXTRA_EXP_VALS+=("${EXTRA_ARGS[$i]#--exp=}")
+    else
+        FILTERED_EXTRA_ARGS+=("${EXTRA_ARGS[$i]}")
+    fi
+done
+
+if (( ${#ARGS_EXP_VALS[@]} > 0 && ${#EXTRA_EXP_VALS[@]} > 0 )); then
+    MERGED_EXP="$(_merge_exp_csv "${ARGS_EXP_VALS[@]}" "${EXTRA_EXP_VALS[@]}")"
+    MERGED_ARGS=()
+    MERGED_EXP_EMITTED=0
+    for (( i = 0; i < ${#ARGS[@]}; i++ )); do
+        if [[ "${ARGS[$i]}" == "--exp" ]] && (( i + 1 < ${#ARGS[@]} )); then
+            if (( ! MERGED_EXP_EMITTED )); then
+                MERGED_ARGS+=(--exp "$MERGED_EXP")
+                MERGED_EXP_EMITTED=1
+            fi
+            (( i += 1 ))
+        elif [[ "${ARGS[$i]}" == --exp=* ]]; then
+            if (( ! MERGED_EXP_EMITTED )); then
+                MERGED_ARGS+=(--exp "$MERGED_EXP")
+                MERGED_EXP_EMITTED=1
+            fi
+        else
+            MERGED_ARGS+=("${ARGS[$i]}")
+        fi
+    done
+    ARGS=("${MERGED_ARGS[@]}")
+    EXTRA_ARGS=("${FILTERED_EXTRA_ARGS[@]}")
 fi
 
 CMD=("$BASALT_BIN" serve --model "$MODEL" --host "$HOST" --port "$PORT" "${ARGS[@]}" "${EXTRA_ARGS[@]}")
