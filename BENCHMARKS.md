@@ -191,6 +191,10 @@ Earlier DGX Spark runs (`8554b537` legacy-pack `aktor-verify` and prior receipts
 
 Cache & passthrough behavior: `tools/lora_resolve.py` checks local caches and Hugging Face Hub snapshots (requiring both `adapter_config.json` and `adapter_model.safetensors`) before downloading with `hf download`, passes absolute `DIR:SCALE` pairs to Basalt, honors `QWEN4_LORA` / `QWEN4_LORA_CACHE_DIR`, and leaves raw `-- --lora <dir:scale>` passthrough intact. All 5 pinned `aktor-lab/basalt` branches include load-time `--lora` merge support (`0` `.cu`/`.cuh` diffs, `0` `ptxas` diffs, default-OFF `KL = 0.0`, `GREEDY IDENTICAL` `--spec 0` vs `--spec 8`, `71.26%–72.67%` DFlash2 acceptance; see [dual-arch empirical gate receipt](receipts/blackwell-basalt-load-time-lora-20261211/README.md)); `tools/start.sh` checks `basalt --list-flags` before launch and stops with an actionable message if an older binary lacks `--lora`.
 
+### Matched-Harness `oh-my-pi` (`--lora omp`) Evaluation Summary (Non-Public Suite, Pre-Release `313fdaf8482d`)
+
+On an internal `240`-task deterministic coding/agentic suite (non-public benchmark, zero LLM judge) run end-to-end inside `can1357/oh-my-pi` (`omp/19.4.11`) on RTX PRO 6000 Blackwell 96 GB (`stock 600 W`, Pack B-Q6K, pre-release `sm_120` Basalt build `313fdaf8482d`), `--lora omp` (`wolfiesch/Qwen4-35B-A3B-omp-v3-lora`, `250` merged tensors) solved **`129/240` (`53.75%`)** vs **`89/240` (`37.08%`)** unadapted base (**`+16.67 pp`**, exact McNemar `p=1.616e-07`), while cutting wall time **`2.02x`** (`1,633.0 s` vs `3,295.8 s`) and completion tokens per solved task **`-60.2%`** (`15,070` vs `37,911`; `0` internal 32K caps, `0` HTTP non-200 errors). Full breakdown and caveats: [`receipts/rtxpro6000-basalt-lora-omp-eval-summary-20261211/README.md`](receipts/rtxpro6000-basalt-lora-omp-eval-summary-20261211/README.md).
+
 
 ---
 
