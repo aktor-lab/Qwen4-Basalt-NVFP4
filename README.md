@@ -11,7 +11,7 @@
   <a href="https://github.com/aktor-lab/aktor-verify"><img src="https://img.shields.io/badge/aktor--verify-Receipts-0A0A0C?style=for-the-badge" alt="aktor-verify" /></a>
 </div>
 
-*Banner (lossless greedy `T=0`, 8K, `c=1` DFlash2): PRO 6000 `618.8` prose (`fd3d2da61`, `600 W`, `+10.8%..+16.4%` prefill); RTX 5090 `585.3` prose (`0c1d4d027`, `450 W` cap); PRO 4000–5000 (`5a3210f2c`, stock); 16 GB `155.2 / 124.2` prose/code (`2d37ba027`, `180 W`); DGX Spark `128.2 / 107.5` prose/code (`642ef8f63`, `2,200 MHz` cap `-lgc 300,2200`). All 5 pins include the `Prefill::Run` cancel-path stream-sync fix (exact greedy token-ID identity, [receipt](receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md)) and load-time PEFT `--lora` (default `OFF`, speed-neutral).*
+*Banner (lossless greedy `T=0`, 8K, `c=1` DFlash2): PRO 6000 `618.8` prose (`fd3d2da61`, `600 W`, `+10.8%..+16.4%` prefill); RTX 5090 `585.3` prose (`0c1d4d027`, `450 W` cap); PRO 4000–5000 (`5a3210f2c`, stock); 16 GB `155.2 / 124.2` prose/code (`2d37ba027`, `180 W`); DGX Spark `128.2 / 107.5` prose/code (RC5 `48f559942`; active `2564611b5`, `2,200 MHz` cap `stock: false`). All 5 pins include the `Prefill::Run` cancel-path stream-sync fix (exact greedy token-ID identity, [receipt](receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md)) and load-time PEFT `--lora` (default `OFF`, speed-neutral).*
 
 # Qwen4-35B-A3B NVFP4 on Basalt
 
@@ -66,7 +66,7 @@ All flagship numbers are **lossless greedy (`T=0`), cold 8K prompts, `c=1` DFlas
 | **32 GB Flagship** (`sm_120`) | RTX 5090 32 GB | `32gb-5090` | `0c1d4d027` (`qwen4-nvfp4-rtx5090`) | **`585.3 / 505.5 / 493.6`** | `896/896` + `12/12` exact · `c=8` `159.8` / stream | [B-Q6K](receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md) |
 | **24–48 GB Workstation** (`sm_120`) | RTX PRO 4000 / 4500 / 5000 | `32gb-pro4500` | `5a3210f2c` (`qwen4-nvfp4`) | **`358.3`** (RC1 `8k-c1`) | `640/640` exact · `26/26` 8-slot `131K` image fix | [RC2](receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md) |
 | **16 GB Consumer** (`sm_120`) | RTX 5060 Ti / 5070 Ti / 5080 | `16gb` | `2d37ba027` (`qwen4-nvfp4-opt-candidates`) | **`155.2 / 124.2 / —`** gen | `41.6 / 38.8` HTTP E2E · `48/48` · MTP `128K` | [16 GB](receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md) · [Loan](receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md) |
-| **Unified Arm64** (`sm_121`) | DGX Spark GB10 121 GiB | `spark` | `642ef8f63` (`qwen4-nvfp4-gb10`) | **`128.2 / 107.5 / 108.1`** | `c=64` `+21.6%..+25.0%` · opt-in `--kv nvfp4` | [GB10](receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md) |
+| **Unified Arm64** (`sm_121`) | DGX Spark GB10 121 GiB | `spark` | `2564611b5` (`qwen4-nvfp4-gb10`) | **`128.2 / 107.5 / 108.1`** (RC5) · **`105.6 / 123.3 / 100.1`** (`2564611b5`) | `8K` `+14.9% / +1.3% / +10.3%` · `4K` `+9.7% / +6.6% / +9.6%` · `12/12` exact | [RC](receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md) · [RC5](receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md) |
 | **Multi-GPU** (`sm_120`) | 2+ Blackwell GPUs | `-- --gpu 0,1 --gpu-mode peer` | `qwen4-nvfp4` | Peer expert tiering | Full multi-GPU residency | — |
 
 **Clocks & power disclosure:** PRO 6000 (`stock 600 W`), PRO 4500, and 16 GB (`stock 180 W`) ran without clock/power caps; RTX 5090 runs used a **`450 W`** power limit (`600 W` default); DGX Spark GB10 runs used a **`2,200 MHz` GPU clock cap** (`-lgc 300,2200`, not stock clocks).

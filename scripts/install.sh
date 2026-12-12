@@ -43,7 +43,7 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
                           (2d37ba027) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
-  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 642ef8f63
+  Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 2564611b5
                           (95ece74e7 + opt-in c>=64 gdn_state_dtype=fp8_scaled, preserving RC5 48f559942
                           + Windows fseek64 fix + opt-in c>=8 gdn_state_dtype=fp16_scaled)
                           and tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4
@@ -59,7 +59,7 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           is passed.
 
 Tier-to-branch mapping (ENGINE_PIN.json):
-  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (642ef8f63)
+  sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (2564611b5)
   sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (fd3d2da61)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (0c1d4d027)
   sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (5a3210f2c)
@@ -606,7 +606,7 @@ verify_sha256() {
 }
 
 # Fresh-install pack for this pin: bundled-DF2 Pack B-Q6K (weights.default_pack) where
-# bundled_dflash2_pack_ok (all sm_120 pins and GB10 642ef8f63), falling back to alternative
+# bundled_dflash2_pack_ok (all sm_120 pins and GB10 2564611b5), falling back to alternative
 # 85d2c8607e (weights.prebuilt_pack) or legacy 4c3f4dbf3b.
 select_fresh_pack() {
   if [[ "$PIN_BUNDLED_OK" == "1" && -n "$DEFAULT_HF_REPO" && -n "$DEFAULT_SHA256" ]]; then
@@ -979,7 +979,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + auto_dflash2_default pin (5a3210f2c, fd3d2da61, 0c1d4d027, 642ef8f63) -> no: dflash2-nvfp4 is used from the pack.
+  #   bundled + auto_dflash2_default pin (5a3210f2c, fd3d2da61, 0c1d4d027, 2564611b5) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
   #   16 GB (2d37ba027, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.

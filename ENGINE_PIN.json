@@ -99,9 +99,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "642ef8f63ec817258c530940e37c7729fa8e7b0f",
-        "previous_commit_sha": "81ec9cc458bffc592c6214ceb98129dfc5473ea0",
-        "engine_change_note": "642ef8f63 = 81ec9cc45 (1ed0b204 + opt-in --kv nvfp4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj) + Prefill::Run cancel/error early-return CUDA stream-synchronization fix (0 .cu/.cuh diffs, 0 extra stream syncs on the normal path, exact greedy token-ID identity 0/192 diffs across 3 modes and 0/64 post-cancel diffs; GB10 verified at 2,200 MHz SM clock limit, stock: false). Preserves 81ec9cc45 default --kv int8 exactness, opt-in --kv nvfp4, load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
+        "commit_sha": "2564611b5fa9e4c3aecd01e406f494932b97f44e",
+        "previous_commit_sha": "642ef8f63ec817258c530940e37c7729fa8e7b0f",
+        "engine_change_note": "2564611b5 = 5-commit sm_121 RC train atop 642ef8f63 (f40aadb42 attn v1_g8_vote_2buf, 5bad3376b gdn_prompt_bf16 cooperative 2-stage recurrence, 4619c2d8c gr_up_mix_kernel 128x32 ST=3 vec4 streaming, df4d1172a default df2_solo_policy=0 on GB10, 2564611b5 q6k_mmvq half-SMEM fast path; 52 ptxas records 0 spills / 0 B stack; 12/12 exact greedy token-ID identity; live SM clock capped at 2,184 MHz median / 2,190 MHz max vs 3,003 MHz max, stock: false). Preserves 642ef8f63 Prefill::Run cancel-sync fix, 81ec9cc45 opt-in --kv nvfp4, load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -113,8 +113,9 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to 642ef8f63 (81ec9cc45 + Prefill::Run cancel/error early-return CUDA stream-sync fix; 0 .cu/.cuh diffs, 0 extra normal-path syncs, exact greedy token-ID identity). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 with --kv int8 (does NOT pass --kv nvfp4, --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
-        "receipt_path": "receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md",
+        "pack_note": "Pinned to 2564611b5 (5-commit sm_121 RC train atop 642ef8f63; 12/12 exact greedy token-ID identity). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 with --kv int8 (does NOT pass --kv nvfp4, --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "receipt_path": "receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md",
+        "nvfp4_verify_attn_receipt_path": "receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md",
         "optin_b1_prefill_receipt_path": "receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "prefill_cancel_sync_receipt_path": "receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md",
@@ -179,7 +180,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "All 5 public aktor-lab/basalt branches include the Prefill::Run cancel/error early-return CUDA stream-synchronization fix (0 .cu/.cuh diffs, 0 extra normal-path syncs, exact greedy token-ID identity 0/192 diffs across 3 modes and 0/64 post-cancel diffs; see receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md) and load-time PEFT --lora support (default OFF; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 5a3210f2c (on b0f65f3f), qwen4-nvfp4-pro6000 fd3d2da61 (on 789312cb4 + Prefill P1 --exp prefill_p1=1; see receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 0c1d4d027 (on RC3 e5b12041), qwen4-nvfp4-gb10 642ef8f63 (on 81ec9cc45 + opt-in --kv nvfp4 TC verify_attn; see receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md), and qwen4-nvfp4-opt-candidates 2d37ba027 (on c941b79d2 + 60af88c0 batched-to-short loan fix, no auto-default; see receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
+    "engine_note": "All 5 public aktor-lab/basalt branches include the Prefill::Run cancel/error early-return CUDA stream-synchronization fix (0 .cu/.cuh diffs, 0 extra normal-path syncs, exact greedy token-ID identity 0/192 diffs across 3 modes and 0/64 post-cancel diffs; see receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md) and load-time PEFT --lora support (default OFF; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 5a3210f2c (on b0f65f3f), qwen4-nvfp4-pro6000 fd3d2da61 (on 789312cb4 + Prefill P1 --exp prefill_p1=1; see receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 0c1d4d027 (on RC3 e5b12041), qwen4-nvfp4-gb10 2564611b5 (5-commit sm_121 RC train atop 642ef8f63; see receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md), and qwen4-nvfp4-opt-candidates 2d37ba027 (on c941b79d2 + 60af88c0 batched-to-short loan fix, no auto-default; see receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -634,9 +635,34 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "642ef8f63ec817258c530940e37c7729fa8e7b0f",
-        "previous_commit_sha": "81ec9cc458bffc592c6214ceb98129dfc5473ea0",
-        "clocks": "2,200 MHz GPU clock limit (nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on 81ec9cc45, RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "commit_sha": "2564611b5fa9e4c3aecd01e406f494932b97f44e",
+        "previous_commit_sha": "642ef8f63ec817258c530940e37c7729fa8e7b0f",
+        "clocks": "2,200 MHz GPU clock limit (live 2,184 MHz median / 2,190 MHz max, stock: false, max SM 3,003 MHz on 2564611b5f; nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on 81ec9cc45, RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "rc_train_2564611b5f_qualify": {
+          "engine_commit": "2564611b5fa9e4c3aecd01e406f494932b97f44e",
+          "control_commit": "642ef8f63ec817258c530940e37c7729fa8e7b0f",
+          "stack_commits": ["f40aadb42", "5bad3376b", "4619c2d8c", "df4d1172a", "2564611b5"],
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "clocks": "Live SM clock capped at 2,184 MHz median / 2,190 MHz max (~2,200 MHz limit vs 3,003 MHz reported clocks.max.sm), active median power 40.18-40.76 W (peak 45.93-47.76 W), max temp 76-80 C, stock: false",
+          "ptxas_audit": "52 scoped ptxas records checked, 0 register spills, 0 B stack frame, max_smem_bytes=16896 <= 101376",
+          "greedy_parity": "12/12 exact greedy token-ID identity (4/4 cand --spec 0 vs base --spec 0, 4/4 cand --spec 8 --drafter dflash2-nvfp4 vs base --spec 8, 4/4 cand --spec 8 vs cand --spec 0; 128 tokens each across prose/code/conv/structured)",
+          "c1_4k_df2_decode_tok_s": {"prose": 109.31, "code": 139.28, "conv": 104.28, "structured": 116.63},
+          "c1_4k_df2_decode_gain_pct": {"prose": 9.73, "code": 6.57, "conv": 9.55, "structured": 3.16},
+          "c1_4k_df2_prefill_gain_pct": {"prose": 1.98, "code": 1.66, "conv": 1.82, "structured": 2.03},
+          "c1_8k_df2_decode_tok_s": {"prose": 105.64, "code": 123.28, "conv": 100.09, "structured": 158.96},
+          "c1_8k_df2_decode_gain_pct": {"prose": 14.91, "code": 1.31, "conv": 10.26, "structured": 0.05},
+          "c1_8k_df2_prefill_gain_pct": {"prose": 1.48, "code": 2.47, "conv": 2.89, "structured": 2.28},
+          "c4_4k_df2_decode_gain_pct": {"prose": 0.97, "code": -3.10, "conv": 0.34, "structured": 11.83},
+          "c4_4k_df2_prefill_gain_pct": {"prose": 1.91, "code": 9.42, "conv": 1.88, "structured": -17.25},
+          "c4_jitter_disclosure": "c=4 code decode (-3.10%) and c=4 structured prefill (-17.25%) are non-separated single-leg jitter cells",
+          "c8_4k_df2_decode_gain_pct": {"prose": -0.30, "code": 0.21, "conv": 0.85, "structured": 0.06},
+          "c8_4k_df2_prefill_gain_pct": {"prose": 1.45, "code": 1.56, "conv": 2.34, "structured": 1.41},
+          "long_ctx_niah": "32K (27,571 tok, passkey 749281) PASS + 60K (53,821 tok, passkey 385914) PASS",
+          "soak_20_req": "20/20 HTTP 200 (12 sequential + 2x c=4 bursts), min MemAvailable 57.02 GiB",
+          "regressions": "prefill_cancel_sync_test PASS, --lora PASS, opt-in --kv nvfp4 PASS (c=1 + c=4)",
+          "receipt_path": "receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md"
+        },
         "nvfp4_verify_attn_81ec9cc45_qualify": {
           "engine_commit": "81ec9cc458bffc592c6214ceb98129dfc5473ea0",
           "control_commit": "1ed0b204991c2f5a1d1fc5d48c487e6f830e6ea5",
