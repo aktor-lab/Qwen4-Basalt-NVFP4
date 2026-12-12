@@ -27,7 +27,7 @@ usage() {
   cat <<'EOF'
 Usage: ./scripts/install.sh [options]
 
-Clones and builds Maxrio9/basalt pinned strictly to the matching Blackwell tier
+Clones and builds aktor-lab/basalt pinned strictly to the matching Blackwell tier
 and 40-char commit SHA recorded in ENGINE_PIN.json, then discovers existing local
 weights, DFlash2 drafters, or .basalt packs before downloading anything new.
 With --download-weights, the default fast-path is the prebuilt Pack B-Q6K
@@ -41,7 +41,7 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           qwen4-nvfp4-pro6000 (789312cb4), and qwen4-nvfp4-rtx5090 (e5b12041,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
-                          (b1221a49) has no auto-default: its default MTP recipe needs no drafter;
+                          (c941b79d2) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
   Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 81ec9cc45
                           (95ece74e7 + opt-in c>=64 gdn_state_dtype=fp8_scaled, preserving RC5 48f559942
@@ -63,7 +63,7 @@ Tier-to-branch mapping (ENGINE_PIN.json):
   sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (789312cb4)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (e5b12041)
   sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (b0f65f3f)
-  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (b1221a49)
+  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (c941b79d2)
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
   --tier 32gb-5090 is passed on another card, the b0f65f3f pin is used. Dry runs read the
   name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
@@ -981,7 +981,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   # Does this pack + pin need the external RadixArk DFlash2 directory?
   #   bundled + auto_dflash2_default pin (b0f65f3f, 789312cb4, e5b12041, 81ec9cc45) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
-  #   16 GB (b1221a49, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
+  #   16 GB (c941b79d2, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
   NEED_EXT_DF2=0
   if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then

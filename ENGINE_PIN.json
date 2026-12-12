@@ -15,7 +15,7 @@
     "co_authored_by_niklas": "Co-authored-by: Niklas Lenz <236170788+Nipale-ai@users.noreply.github.com>"
   },
   "engine": {
-    "repo_url": "https://github.com/Maxrio9/basalt.git",
+    "repo_url": "https://github.com/aktor-lab/basalt.git",
     "release_tag": "qwen4-nvfp4",
     "commit_sha": "b0f65f3fc4237e49a6235b083ebeea40e2ff47d2",
     "cmake_models": "qwen4exp",
@@ -121,11 +121,12 @@
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a",
-        "previous_commit_sha": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
-        "engine_change_note": "b1221a49 = ea100a1e (6278d542 + two serve slot fixes) + Windows fseek64 fix (542f0a75a6) + load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral).",
+        "commit_sha": "c941b79d2e4666046d76eb0245566baf13952cc4",
+        "previous_commit_sha": "b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a",
+        "engine_change_note": "c941b79d2 = b1221a49f (ea100a1e + Windows fseek64 + load-time PEFT --lora) + upstream jesdga95/basalt 60af88c07a0ae1ce860a521456ed4c9babba0b26 batched-to-short expert-cache loan return fix (+8 lines in qfn_slots.cpp, 0 .cu edits, 0 new ptxas spills, 3-mode KL=0.0 parity).",
+        "loan_backport_receipt_path": "receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
-        "binary_sha256": "8ee1a06abfd9390138e2e8000fed6b303c1a3f40115b36f8622a29120b4b103e",
+        "binary_sha256": "3b17cc842ebb4dbbffe0c9e095be7dda6d173451c8c346d6122f06853e84cc3e",
         "expert_profile": {"path": "configs/profiles/qwen4exp-40x256-16gb.prof", "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b", "size_bytes": 81940, "previous_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"},
         "cuda_cc": "120",
         "vram_tier": "16gb",
@@ -173,7 +174,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "All 5 public aktor-lab/basalt branches include load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 789312cb4 (on 39f8290b + Prefill P1 --exp prefill_p1=1, stock 600 W 8K prefill +10.84%..+16.43% / E2E +5.12%..+10.80%, KL=0.0; see receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 81ec9cc45 (on 1ed0b204 + upstream jesdga95/basalt 631600e4/9e0ab9b1/641cb6f0 opt-in --kv nvfp4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj; default --kv int8 100% bit-exact KL=0.0; see receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md), and qwen4-nvfp4-opt-candidates b1221a49 (on ea100a1e + fseek64, no auto-default)."
+    "engine_note": "All 5 public aktor-lab/basalt branches include load-time PEFT --lora support (default OFF, 0 .cu/.cuh diffs, 0 ptxas diffs, KL=0.0, speed-neutral; see receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 b0f65f3f (on 27d7d9038 + fseek64), qwen4-nvfp4-pro6000 789312cb4 (on 39f8290b + Prefill P1 --exp prefill_p1=1, stock 600 W 8K prefill +10.84%..+16.43% / E2E +5.12%..+10.80%, KL=0.0; see receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 e5b12041 (on RC3 63b439c9 + fseek64), qwen4-nvfp4-gb10 81ec9cc45 (on 1ed0b204 + upstream jesdga95/basalt 631600e4/9e0ab9b1/641cb6f0 opt-in --kv nvfp4 TC verify_attn + 1-exchange FWHT-256 + early Q-proj; default --kv int8 100% bit-exact KL=0.0; see receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md), and qwen4-nvfp4-opt-candidates c941b79d2 (on b1221a49f + upstream jesdga95/basalt 60af88c0 batched-to-short loan fix, no auto-default; see receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -850,8 +851,8 @@
       "rtx5060ti_16gb": {
         "card": "RTX 5060 Ti 16 GB",
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a",
-        "previous_commit_sha": "ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75",
+        "commit_sha": "c941b79d2e4666046d76eb0245566baf13952cc4",
+        "previous_commit_sha": "b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a",
         "fields_measured_on": "rows measured before the re-pin: speed and parity fields here were measured on 6278d542 + profile 2a49b086 (MTP fields on the engine named in mtp_*commit*), not re-measured on ea100a1e + ac2ea854; current-pin per-workload speeds are in the re-pin receipt",
         "repin_receipt_path": "receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md",
         "repin_ea100a1e_c1_server_gen_tok_s": {

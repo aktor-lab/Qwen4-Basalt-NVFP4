@@ -48,7 +48,7 @@ git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt
 ./tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
 ```
 
-Supported tiers: `16gb`, `32gb-5090`, `32gb-pro4500`, `96gb`, `spark`. On `32gb-*`, `96gb`, and `spark`, the bundled `dflash2-nvfp4` drafter is used automatically without a separate `--dflash2` download. On `16gb` (`b1221a49`), the default MTP recipe needs no drafter; `--mode dflash2` requires an external `--dflash2` directory.
+Supported tiers: `16gb`, `32gb-5090`, `32gb-pro4500`, `96gb`, `spark`. On `32gb-*`, `96gb`, and `spark`, the bundled `dflash2-nvfp4` drafter is used automatically without a separate `--dflash2` download. On `16gb` (`c941b79d2`), the default MTP recipe needs no drafter; `--mode dflash2` requires an external `--dflash2` directory.
 
 ### Optional Harness LoRA Adapters (`--lora omp` / `--lora hermes`, Default: Off)
 
@@ -155,7 +155,7 @@ All opt-in flags below were qualified at a **`2,200 MHz` GPU clock limit** (`nvi
 
 ### RTX 5060 Ti 16 GB (`sm_120`)
 
-- **Fit check PASS** on `ea100a1e` (current pin [`b1221a49`](https://github.com/aktor-lab/basalt/commit/b1221a49f1bd7c6ae4505e91e0c71174af4cdc6a) adds Windows `fseek64` + load-time `--lora`, default OFF, `KL = 0.0`): Pack B-Q6K loads at `14,018 / 16,311 MiB` (`1,833 MiB` free); 1 short greedy MTP request (`--spec 8 --drafter mtp`) returned HTTP 200 (`64` tokens at `31.1 tok/s`).
+- **Fit check PASS** on `ea100a1e` (current pin [`c941b79d2`](https://github.com/aktor-lab/basalt/commit/c941b79d2e4666046d76eb0245566baf13952cc4) = `b1221a49f` + upstream `60af88c0` batched-to-short loan fix, preserving Windows `fseek64` + load-time `--lora`, default OFF, `KL = 0.0`): Pack B-Q6K loads at `14,018 / 16,311 MiB` (`1,833 MiB` free); 1 short greedy MTP request (`--spec 8 --drafter mtp`) returned HTTP 200 (`64` tokens at `31.1 tok/s`).
 - **Scope note:** fit check only; no ABBA, soak, or qualify run was performed on Pack B-Q6K on 16 GB.
 
 ### RTX 5090 32 GB (`sm_120`)

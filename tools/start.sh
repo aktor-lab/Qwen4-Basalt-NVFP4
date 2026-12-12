@@ -76,7 +76,7 @@ usage() {
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
 Tiers (32gb-5090 on RTX 5090: RC3 e5b12041; 32gb-pro4500 and non-5090 cards: b0f65f3f;
-96gb: 789312cb4 (= 39f8290b + Prefill P1); 16gb: b1221a49, no DFlash2 auto-default; spark: 81ec9cc45. scripts/install.sh builds the pinned engine):
+96gb: 789312cb4 (= 39f8290b + Prefill P1); 16gb: c941b79d2, no DFlash2 auto-default; spark: 81ec9cc45. scripts/install.sh builds the pinned engine):
   16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: ea100a1e has no auto-default; 85d2c8607e + ea100a1e + profile ac2ea854 + RadixArk drafter, stock clocks, 8K prompts, this launcher over HTTP, prose/code/structured: median_agg_decode_tok_s, c=1 per-stream decode 41.6/38.8/41.0, c=4 aggregate 30.7/27.2/27.9, c=8 aggregate 25.9/28.6/30.2 tok/s (aggregate over a window that includes the later streams' serialized 8K prefills, so below c=1); server-side c=1 generation 155.2/124.2/147.6; no conv figure: harness-invalid, prompt drift 1.16% > 1%)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (default ctx 32768 with df2_max_t=8,df2_solo_policy=0; --bench or --context 8704 uses peak 8K tuning df2_max_t=40,df2_solo_policy=0,q80p_2048=1; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (b0f65f3f; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
@@ -325,7 +325,7 @@ fi
 # AUTO_DF2_TIER=1: the tier's pinned engine is b0f65f3f (32gb-pro4500, non-5090 cards on
 # 32gb-5090), 789312cb4 (96gb), or e5b12041 (RTX 5090 on 32gb-5090); all auto-select
 # dflash2-nvfp4 on a bundled-DF2 pack, so --mode dflash2 may omit --dflash2.
-# 16gb is pinned to b1221a49 (ea100a1e + fseek64 + load-time --lora), which has no auto-default: there a bundled pack with no drafter flag
+# 16gb is pinned to c941b79d2 (b1221a49f + upstream 60af88c0 batched-to-short loan fix), which has no auto-default: there a bundled pack with no drafter flag
 # would start the pack's BF16 block drafter instead, so --mode dflash2 needs --dflash2 <dir>.
 # spark (81ec9cc45, on 1ed0b204 / 5095a549d RC exact FP32 default OFF=0) uses the bundled drafter with explicit --drafter dflash2-nvfp4.
 AUTO_DF2_TIER=1
@@ -504,7 +504,7 @@ case "$MODE" in
         ARGS+=(--spec 8)
         if [[ "$TIER" != "spark" ]]; then
             # Explicit --drafter mtp: with a bundled-DF2 pack on one card, b0f65f3f / 789312cb4 / e5b12041
-            # would otherwise auto-select dflash2-nvfp4 and b1221a49 (16gb) the pack's BF16 block drafter.
+            # would otherwise auto-select dflash2-nvfp4 and c941b79d2 (16gb) the pack's BF16 block drafter.
             ARGS+=(--drafter mtp)
         fi
         if [[ "$TIER" == "96gb" ]]; then
@@ -517,12 +517,12 @@ case "$MODE" in
             # Explicit drafter directory always wins (bit-exact with the bundled section).
             ARGS+=(--spec 8 --dflash2 "$(abs_path "$DRAFTER")")
         elif [[ "$TIER" == "16gb" ]]; then
-            # b1221a49 has no dflash2 auto-default, and the 16 GB DFlash2 recipe was measured with the
+            # c941b79d2 has no dflash2 auto-default, and the 16 GB DFlash2 recipe was measured with the
             # external RadixArk drafter. Require it explicitly rather than guess.
             FOUND_DF2="$(find_external_dflash2)"
             echo "Error: --tier 16gb --mode dflash2 needs the external DFlash2 drafter passed explicitly:" >&2
             echo "  --dflash2 <path/to/$DF2_DIRNAME>   (or set QWEN4_DFLASH2)" >&2
-            echo "  The 16 GB engine b1221a49 has no dflash2 auto-default; without the flag a bundled pack" >&2
+            echo "  The 16 GB engine c941b79d2 has no dflash2 auto-default; without the flag a bundled pack" >&2
             echo "  would run its BF16 block drafter, not the measured NVFP4 DFlash2 path." >&2
             if [[ -n "$FOUND_DF2" ]]; then
                 echo "  Found one locally: --dflash2 $FOUND_DF2" >&2
