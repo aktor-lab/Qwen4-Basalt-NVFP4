@@ -44,8 +44,9 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           (2d37ba027) has no auto-default: its default MTP recipe needs no drafter;
                           8K DFlash2 needs the external drafter via --dflash2 <dir>.
   Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 2564611b5
-                          (95ece74e7 + opt-in c>=64 gdn_state_dtype=fp8_scaled, preserving RC5 48f559942
-                          + Windows fseek64 fix + opt-in c>=8 gdn_state_dtype=fp16_scaled)
+                          (5-commit sm_121 RC train atop 642ef8f63: default df2_solo_policy=0,
+                          hybrid suffix drafter ON, Prefill::Run cancel-sync fix, opt-in --kv nvfp4 /
+                          --lora / Tier-B1 prefill / fp16_scaled / fp8_scaled, preserving RC5 48f559942)
                           and tools/start.sh --tier spark passes explicit --drafter dflash2-nvfp4
                           for the pack's bundled drafter (no external drafter). An existing legacy
                           4c3f4dbf3b pack still works with --dflash2.
