@@ -48,7 +48,11 @@ LEGACY_PACK_REV="4c3f4dbf3b"
 LEGACY_PACK_SIZE=45373384493
 DF2_DIRNAME="RadixArk--Qwen4-35B-A3B-Dflash2"
 if [[ -z "${BASALT_BIN:-}" ]]; then
-    if [[ -x "./bin/basalt" ]]; then
+    if [[ -x "./basalt/bin/basalt" ]]; then
+        BASALT_BIN="./basalt/bin/basalt"
+    elif [[ -x "$REPO_ROOT/basalt/bin/basalt" ]]; then
+        BASALT_BIN="$REPO_ROOT/basalt/bin/basalt"
+    elif [[ -x "./bin/basalt" ]]; then
         BASALT_BIN="./bin/basalt"
     else
         BASALT_BIN="bin/basalt"
@@ -92,7 +96,7 @@ Options:
                          legacy 4c3f4dbf3b pack
   --pack-kind <kind>     auto | bundled | legacy | custom (or env QWEN4_PACK_KIND; default auto =
                          exact file-size match against Pack B-Q6K / 85d2c8607e / 4c3f4dbf3b)
-  --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN or 'bin/basalt')
+  --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN, ./basalt/bin/basalt, or bin/basalt)
   --profile <file>       Expert profile (default: configs/profiles/qwen4exp-40x256-16gb.prof on 16gb,
                          configs/profiles/qwen4exp-40x256.prof on the other tiers)
   --mode <mode>          Override speculative mode: dflash2 | mtp | plain

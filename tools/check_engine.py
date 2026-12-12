@@ -11,6 +11,12 @@ import urllib.request
 def check(engine, branch, expected):
     version = engine.get("version") or "unknown"
     commit = str(engine.get("commit") or "unknown")
+    if version == "unknown" and commit == "unknown":
+        raise ValueError(
+            "Active engine has not loaded yet (version unknown, commit unknown). "
+            "Basalt loads lazily on the first request; send one prompt or wait for load to finish, "
+            "then re-run tools/check_engine.py."
+        )
     # git_stamp.cmake runs git rev-parse --short=10 and appends -dirty for tracked changes.
     if not re.fullmatch(r"[0-9a-f]{10,40}", commit) or not expected.startswith(commit):
         raise ValueError(f"Cannot verify {branch} ({expected}) against active engine {version}, commit {commit}. "
