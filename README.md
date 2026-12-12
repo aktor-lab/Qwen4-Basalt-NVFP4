@@ -80,6 +80,8 @@ All flagship numbers are **lossless greedy (`T=0`), cold 8K prompts, `c=1` DFlas
 
 ## Verify Locally (`aktor-verify`)
 
+Check the running engine against your card’s branch in the table first. For example, on a 16 GB card run `python tools/check_engine.py qwen4-nvfp4-opt-candidates` after the model loads. See [Windows build and short-read diagnostics](docs/MANUAL_INSTALL.md#check-the-running-engine-on-windows).
+
 While the server is running, verify your own machine offline in ~1–2 minutes (`receipt.json` SHA-256 sealed + `receipt.png` card; nothing is uploaded):
 
 ```bash

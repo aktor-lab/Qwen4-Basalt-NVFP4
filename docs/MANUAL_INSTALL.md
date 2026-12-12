@@ -6,7 +6,7 @@ Back to [`README.md`](../README.md) · Full per-workload benchmarks & caveats: [
 
 ## Install & Run with Your Coding Agent (Fail-Safe Copy-Paste Prompt)
 
-Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the right branch (RC3 `63b439c9` on RTX 5090, `27d7d9038` on PRO 4000–5000, RC5 `a012d6df` on PRO 6000, `ea100a1e` (`6278d542` + two serve fixes) on 16 GB cards, `5095a549d` on DGX Spark GB10), reuses local weights (an existing pack is **never** re-downloaded) or downloads the default ready-to-run bundled-DFlash2 `.basalt` pack **Pack B-Q6K** (`aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4` @ `9425d7907248e95455ed4d54334e140411709d3d`, no conversion, no separate drafter download), launches the server, and runs a live smoke test:
+Paste this into **Claude Code, Codex, Cursor, Antigravity, or OpenCode** — it checks your GPU first, builds the per-card commit from `ENGINE_PIN.json`, reuses local weights (an existing pack is **never** re-downloaded) or downloads the default ready-to-run bundled-DFlash2 `.basalt` pack **Pack B-Q6K** (`aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4` @ `9425d7907248e95455ed4d54334e140411709d3d`, no conversion, no separate drafter download), launches the server, and runs a live smoke test:
 
 ```text
 Set up and run Qwen4-35B-A3B NVFP4 on Basalt locally using https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.
@@ -28,14 +28,15 @@ Step 1 — Hardware, CUDA & disk preflight (run first):
 - If compute_cap < 12.0 or CUDA < 13.0, STOP immediately and explain that Basalt requires an NVIDIA Blackwell GPU (sm_120 / sm_121) and CUDA 13.0+.
 - Verify >= 48 GB free disk space for the prebuilt `.basalt` pack fast-path (>= 90 GB if falling back to safetensors + convert.py), and >= 24 GB host RAM for 16 GB offload tiers. If insufficient, STOP and ask me before downloading. (Skip the disk check if a `Qwen4-35B-A3B-NVFP4.basalt` pack already exists — it will be reused.)
 
-Step 2 — Auto-select the exact branch, CUDA arch, and launcher tier:
-- compute_cap 12.1 (DGX Spark GB10 / N1X): branch=qwen4-nvfp4-gb10 (commit 5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e), arch=121, tier=spark, pack=Pack B-Q6K (abb82cb5...; or reuse existing 85d2c8607e), need_external_dflash2=no (tools/start.sh --tier spark stays exact FP32 OFF=0 by default and passes explicit --spec 8 --drafter dflash2-nvfp4 for the pack's bundled drafter; an existing legacy 4c3f4dbf3b pack still uses external --dflash2)
-- compute_cap 12.0 and VRAM >= 80 GB (RTX PRO 6000): branch=qwen4-nvfp4-pro6000 (commit a012d6dfaec1a16a9a575a8881839817410976f0), arch=120, tier=96gb, pack=Pack B-Q6K (or reuse existing 85d2c8607e) (RC5 with hc_fused_batched=1 + dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; wired automatically by tools/start.sh --tier 96gb)
-- compute_cap 12.0, VRAM 28-48 GB and GPU name containing "RTX 5090" (not "Laptop"): branch=qwen4-nvfp4-rtx5090 (commit 63b439c998e2352d31b1dd4d4dc399c2fe787dc2), arch=120, tier=32gb-5090, pack=Pack B-Q6K (or reuse existing 85d2c8607e; if this GPU drives an active desktop display, use the next line's branch, commit and tier=32gb-pro4500 instead: 63b439c9 / 96d5198d was gated with the 32gb-5090 flags only)
-- compute_cap 12.0 and VRAM 28-48 GB, any other card (RTX PRO 4000 / 4500 / 5000): branch=qwen4-nvfp4 (commit 27d7d90383c350ab598746ae51d5883fa499289a), arch=120, tier=32gb-5090 (use tier=32gb-pro4500 if this GPU is driving an active desktop display), pack=Pack B-Q6K (or reuse existing 85d2c8607e)
-- compute_cap 12.0 and VRAM 15-24 GB (RTX 5060 Ti / 5070 Ti / 5080): branch=qwen4-nvfp4-opt-candidates (commit ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75 = 6278d542 + two serve fixes), arch=120, tier=16gb, pack=Pack B-Q6K (or reuse existing 85d2c8607e), expert profile configs/profiles/qwen4exp-40x256-16gb.prof (ac2ea854; tools/start.sh picks it on --tier 16gb) (default MTP recipe serves up to 128K; `--mode dflash2` is the 8K recipe. Speeds for this exact setup on 85d2c8607e are in receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md; quote them per workload and per metric, never as one number. Pack B-Q6K passed a 16 GB fit check on ea100a1e with no ABBA/qualify run)
+Step 2 — Select your branch, CUDA arch and launcher tier:
+- Clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git once. For the selected branch below, read the full commit from engine.pins[branch].commit_sha in ENGINE_PIN.json. Use that exact commit throughout. The top-level engine.commit_sha and old benchmark receipts do not select a tier.
+- compute_cap 12.1 (DGX Spark GB10 / N1X): branch=qwen4-nvfp4-gb10, arch=121, tier=spark, pack=Pack B-Q6K (abb82cb5...; or reuse existing 85d2c8607e), need_external_dflash2=no (tools/start.sh --tier spark stays exact FP32 OFF=0 by default and passes explicit --spec 8 --drafter dflash2-nvfp4 for the pack's bundled drafter; an existing legacy 4c3f4dbf3b pack still uses external --dflash2)
+- compute_cap 12.0 and VRAM >= 80 GB (RTX PRO 6000): branch=qwen4-nvfp4-pro6000, arch=120, tier=96gb, pack=Pack B-Q6K (or reuse existing 85d2c8607e) (RC5 with hc_fused_batched=1 + dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 + native_q80_unmasked_mma=1 + 5 M-RoPE / slot_read fixes; wired automatically by tools/start.sh --tier 96gb)
+- compute_cap 12.0, VRAM 28-48 GB and GPU name containing "RTX 5090" (not "Laptop"): branch=qwen4-nvfp4-rtx5090, arch=120, tier=32gb-5090, pack=Pack B-Q6K (or reuse existing 85d2c8607e; if this GPU drives an active desktop display, use the next line's branch and its pin with tier=32gb-pro4500 instead: 63b439c9 / 96d5198d was gated with the 32gb-5090 flags only)
+- compute_cap 12.0 and VRAM 28-48 GB, any other card (RTX PRO 4000 / 4500 / 5000): branch=qwen4-nvfp4, arch=120, tier=32gb-5090 (use tier=32gb-pro4500 if this GPU is driving an active desktop display), pack=Pack B-Q6K (or reuse existing 85d2c8607e)
+- compute_cap 12.0 and VRAM 15-24 GB (RTX 5060 Ti / 5070 Ti / 5080): branch=qwen4-nvfp4-opt-candidates, arch=120, tier=16gb, pack=Pack B-Q6K (or reuse existing 85d2c8607e), expert profile configs/profiles/qwen4exp-40x256-16gb.prof (ac2ea854; tools/start.sh picks it on --tier 16gb) (default MTP recipe serves up to 128K; `--mode dflash2` is the 8K recipe. Measurements on ea100a1e with 85d2c8607e are in receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md; quote them per workload and per metric, never as one number. Pack B-Q6K passed a 16 GB fit check on ea100a1e with no ABBA/qualify run)
 - On the 32gb-5090, 32gb-pro4500, 96gb, and spark tiers, a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) uses the pack's bundled `dflash2-nvfp4` drafter, so NO external drafter is needed (need_external_dflash2=no) unless an existing legacy 4c3f4dbf3b pack is reused (see Step 4).
-- The 16gb tier is pinned to ea100a1e (6278d542 + two serve fixes), which does NOT have that auto-default (d3ddafb4's auto-DF2 was not exact on the 16 GB bundled pack, so 16 GB was re-pinned). Its default MTP recipe needs no drafter; for the 8K DFlash2 recipe pass `--dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>` as in section 5 (need_external_dflash2=yes for `--mode dflash2`).
+- The 16gb tier does NOT have that auto-default (d3ddafb4's auto-DF2 was not exact on the 16 GB bundled pack, so 16 GB was re-pinned). Its default MTP recipe needs no drafter; for the 8K DFlash2 recipe pass `--dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>` as in section 5 (need_external_dflash2=yes for `--mode dflash2`).
 
 Step 3 — Clone & build aktor-lab/basalt:
 - git clone -b <branch> https://github.com/aktor-lab/basalt.git
@@ -52,7 +53,7 @@ Step 4 — Discover existing local weights FIRST, then download ONLY what is mis
   `~/.cache/huggingface/hub`, `$HF_HOME/hub`, `~/models`, `/data`, `/mnt`, and the current directory (or ask me where my local models live).
 - Specifically check for:
   1. An existing `Qwen4-35B-A3B-NVFP4.basalt` pack (~42-43 GiB). Identify it by exact byte size (`stat -c %s`):
-     - 46176596756 bytes = default bundled-DFlash2 Pack B-Q6K (sha256 abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48): reuse it directly (never re-download). On 32gb-5090 / 32gb-pro4500 / 96gb / spark launch WITHOUT `--dflash2` (tools/start.sh uses bundled `dflash2-nvfp4`); on 16gb (ea100a1e) pass `--dflash2 <dir>` for `--mode dflash2`.
+     - 46176596756 bytes = default bundled-DFlash2 Pack B-Q6K (sha256 abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48): reuse it directly (never re-download). On 32gb-5090 / 32gb-pro4500 / 96gb / spark launch WITHOUT `--dflash2` (tools/start.sh uses bundled `dflash2-nvfp4`); on 16gb pass `--dflash2 <dir>` for `--mode dflash2`.
      - 46176601478 bytes = older bundled-DFlash2 pack 85d2c8607e (sha256 40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9), 45373384493 bytes = legacy pack 4c3f4dbf3b (sha256 1352133c16477d26e690421ec57fecb3e5a9423b1348fe4e3b1a36448e41d625), or any other size (self-converted): STOP and tell me that these updated recipes default to a newer, more accurate NVFP4 pack (Pack B-Q6K, pooled KLD 0.0686 vs 0.0879 baseline), that my existing older pack continues working with these updated engines if I prefer to keep it, and that upgrading to Pack B-Q6K is advised for higher accuracy. Ask me whether I want to download Pack B-Q6K (46.2 GB) now or keep my existing pack. Do NOT download 46 GB or overwrite my existing pack without my answer. If I keep 85d2c8607e, launch it identically to Pack B-Q6K; if I keep 4c3f4dbf3b or a self-converted pack, reuse or fetch only the ~754 MiB `RadixArk/Qwen4-35B-A3B-Dflash2` directory and pass `--dflash2 <dir>` (bit-exact with the bundled section, `3,840/3,840` tokens).
   2. Existing `Enntity/Qwen4-35B-A3B-NVFP4` (preferred for Pack B-Q6K, with `--dense-from Qwen/Qwen4-35B-A3B`) or `RadixArk/Qwen4-35B-A3B-NVFP4` safetensors — if found locally, convert directly into `./models/Qwen4-35B-A3B-NVFP4.basalt` instead of downloading anything.
   3. An existing `RadixArk/Qwen4-35B-A3B-Dflash2` drafter directory (~754 MiB) — reuse it whenever an external drafter is needed (legacy/self-converted pack, or 16 GB `--mode dflash2`).
@@ -69,8 +70,7 @@ Step 4 — Discover existing local weights FIRST, then download ONLY what is mis
 - External DFlash2 drafter ONLY when `need_external_dflash2=yes` (`16gb --mode dflash2`, or a reused legacy 4c3f4dbf3b / self-converted pack; `spark` on `5095a549d` uses the bundled drafter via explicit `--drafter dflash2-nvfp4`) and not already present: `hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir ./models/RadixArk--Qwen4-35B-A3B-Dflash2`
 - Verify the resolved `.basalt` pack exists and is ~42-43 GiB. (`scripts/install.sh --download-weights` in the recipes repo applies all of these rules automatically.)
 
-Step 5 — Clone recipes, dry-run, launch & smoke test:
-- git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git
+Step 5 — Dry-run, launch & smoke test from the workspace containing both clones:
 - Run dry-run first and inspect the resolved command:
   ./Qwen4-Basalt-NVFP4/tools/start.sh --tier <tier> --basalt-bin ./basalt/bin/basalt --model ./models/Qwen4-35B-A3B-NVFP4.basalt [--dflash2 "$PWD/models/RadixArk--Qwen4-35B-A3B-Dflash2"  # only if need_external_dflash2=yes; use an absolute path (start.sh also makes it absolute) because basalt serve changes into its install root] --host 127.0.0.1 --port 8080 --dry-run
   (start.sh detects the pack by size: bundled Pack B-Q6K or 85d2c8607e -> no --dflash2 on sm_120 and spark; legacy 4c3f4dbf3b -> auto-discovers ./models/RadixArk--Qwen4-35B-A3B-Dflash2 and prints a zero-redownload notice.)
@@ -78,6 +78,7 @@ Step 5 — Clone recipes, dry-run, launch & smoke test:
 - Report back: measured decode tok/s, GPU VRAM used (nvidia-smi), live API URL (http://127.0.0.1:8080/v1), and the exact one-line restart command.
 
 Step 6 — Verify with aktor-verify (final step):
+- From the workspace, run python3 ./Qwen4-Basalt-NVFP4/tools/check_engine.py <branch> after the model loads. Stop on a mismatch. A checkout SHA alone cannot identify the running process.
 - With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
 - Exit 0: report success and show the receipt.png path. Exit 2 or 3: do NOT report success; show the receipt and the failing check. Exit 1: show the error.
 ```
@@ -92,35 +93,69 @@ Step 6 — Verify with aktor-verify (final step):
 Requires **CUDA Toolkit 13.0+**, CMake `>= 3.24`, Ninja, GCC 13+ (Linux) or VS 2022 (Windows), and Python 3.10+.
 
 ```bash
-# Pick the branch for your GPU:
-#   RTX 5090 (sm_120):                -b qwen4-nvfp4-rtx5090    -DCMAKE_CUDA_ARCHITECTURES=120
-#   RTX PRO 4000/4500/5000 (sm_120):  -b qwen4-nvfp4            -DCMAKE_CUDA_ARCHITECTURES=120
-#   RTX PRO 6000 96 GB (sm_120):      -b qwen4-nvfp4-pro6000    -DCMAKE_CUDA_ARCHITECTURES=120
-#   DGX Spark GB10 (sm_121):          -b qwen4-nvfp4-gb10       -DCMAKE_CUDA_ARCHITECTURES=121
-#   RTX 5060 Ti 16 GB (sm_120):       -b qwen4-nvfp4-opt-candidates -DCMAKE_CUDA_ARCHITECTURES=120
-
-# Pinned commit per branch (ENGINE_PIN.json is the source of truth):
-#   qwen4-nvfp4 (PRO 4000/4500/5000):   27d7d90383c350ab598746ae51d5883fa499289a  (Unified RC2 + 5 M-RoPE / slot_read fixes)
-#   qwen4-nvfp4-pro6000 (PRO 6000):     a012d6dfaec1a16a9a575a8881839817410976f0  (PRO 6000 RC5 + 5 M-RoPE / slot_read fixes)
-#   qwen4-nvfp4-rtx5090 (RTX 5090):     63b439c998e2352d31b1dd4d4dc399c2fe787dc2  (RC3 96d5198d + 5 M-RoPE / slot_read fixes)
-#   qwen4-nvfp4-opt-candidates (16 GB): ea100a1e3f91d6953ff09ce275ee7a2ed47f1c75  (RC2 stack + serve slot fixes, no auto-default)
-#   qwen4-nvfp4-gb10 (DGX Spark GB10):  a771a29d018bdb3bd4368e6fc43c1803eabe05c6  (GB10 RC5 + Windows fseek64 fix + opt-in c>=8 fp16_scaled / c>=64 fp8_scaled)
-BRANCH=qwen4-nvfp4                                   # set from the list above
-COMMIT=27d7d90383c350ab598746ae51d5883fa499289a      # the pinned commit for $BRANCH
+# Run from the recipe root. Pick the engine key from the README hardware table.
+# This example selects the 16 GB tier, including RTX 5080 Laptop 16 GB.
+set -e
+BRANCH=qwen4-nvfp4-opt-candidates
+COMMIT=$(python3 -c 'import json,sys; print(json.load(open("ENGINE_PIN.json"))["engine"]["pins"][sys.argv[1]]["commit_sha"])' "$BRANCH")
+ARCH=$(python3 -c 'import json,sys; print(json.load(open("ENGINE_PIN.json"))["engine"]["pins"][sys.argv[1]]["cuda_cc"])' "$BRANCH")
 git clone -b "$BRANCH" https://github.com/aktor-lab/basalt.git
 cd basalt
-git checkout "$COMMIT"
+git checkout --detach "$COMMIT"
 test "$(git rev-parse HEAD)" = "$COMMIT" || { echo "HEAD does not match the pin for $BRANCH"; exit 1; }
 pip install -r requirements.txt huggingface_hub
 cmake -S . -B build -G Ninja \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CUDA_ARCHITECTURES=120 \
+  -DCMAKE_CUDA_ARCHITECTURES="$ARCH" \
   -DBASALT_MODELS=qwen4exp
 cmake --build build --target basalt -j "$(nproc --ignore=2)"
 # Output binary: bin/basalt
 # The server needs the Python packages in requirements.txt (scripts/install.sh does this for you):
 #   python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt   # run inside the basalt checkout
 ```
+
+#### Check the running engine on Windows
+
+From the recipe root in a VS 2022 x64 Developer PowerShell with CUDA 13, Ninja, CMake and Python 3.10+
+available, use a fresh folder for this example. The 16 GB tier includes the RTX 5080 Laptop 16 GB.
+
+```powershell
+$pin = (Get-Content .\ENGINE_PIN.json -Raw | ConvertFrom-Json).engine.pins.'qwen4-nvfp4-opt-candidates'
+git clone --branch $($pin.branch) https://github.com/aktor-lab/basalt.git .\basalt-16gb
+if ($LASTEXITCODE) { throw "Clone failed" }
+git -C .\basalt-16gb checkout --detach $($pin.commit_sha)
+if ((git -C .\basalt-16gb rev-parse HEAD) -ne $pin.commit_sha) { throw "Wrong engine checkout" }
+cmake -S .\basalt-16gb -B .\basalt-16gb\build -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CUDA_ARCHITECTURES=$($pin.cuda_cc)" -DBASALT_MODELS=qwen4exp
+if ($LASTEXITCODE) { throw "Configure failed" }
+cmake --build .\basalt-16gb\build --target basalt
+if ($LASTEXITCODE) { throw "Build failed" }
+py -3 -m venv .\basalt-16gb\.venv
+.\basalt-16gb\.venv\Scripts\python.exe -m pip install -r .\basalt-16gb\requirements.txt
+.\basalt-16gb\bin\basalt.exe --version
+```
+
+Start the server with that exact executable and the [16 GB flags](#5-rtx-5060-ti-5070-ti-and-5080-with-16-gb-sm_120).
+Once the model loads, run this from a second shell in the recipe root. Adjust the port as needed.
+
+```powershell
+py -3 tools/check_engine.py qwen4-nvfp4-opt-candidates --port 8080
+```
+
+The check compares the running engine's commit from local `/metrics` with the selected pin.
+Several builds share a version number. If the check fails, verify the path of the running executable
+and whether an older server is still listening on that port. Only share the version and commit from
+the check. The full metrics can include request history.
+
+For short text continuations that stall after `a read lends cache slots`, try the same request with
+`--short-read 1024` while keeping the VRAM reserve fixed. Eligible text parts up to 1,024 tokens go
+through verifier windows, avoiding a new batched loan. Image rows and longer parts can still borrow
+slots. This diagnostic can increase time to first token. Remove the flag to restore the default.
+
+`--stall-seconds` watches engine progress. It does not set a loan deadline. On upstream v0.7.2,
+`0 of N read` indicates cancellation before any fresh progress was recorded. An async return is
+scheduled after a successful part and can belong to a later request. If the problem recurs, include
+the client timeout and cancellation timing, the part sizes and the two snapshots of any exit-70
+stall report. Redact prompts, credentials and local paths.
 
 ### 2. Download the Prebuilt `.basalt` Pack (Recommended Fast-Path)
 
@@ -133,9 +168,9 @@ hf download aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 Qwen4-35B-A3B-NVFP4.basalt \
   --revision 9425d7907248e95455ed4d54334e140411709d3d --local-dir ./models
 echo "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48  ./models/Qwen4-35B-A3B-NVFP4.basalt" | sha256sum -c -
 # 46,176,596,756 bytes (46.2 GB / 43.0 GiB).
-# On PRO 4000-5000 (27d7d9038), PRO 6000 (a012d6df), RTX 5090 (63b439c9), and DGX Spark GB10 (a771a29d0),
+# On PRO 4000-5000, PRO 6000, RTX 5090 and DGX Spark GB10,
 # tools/start.sh uses the bundled dflash2-nvfp4 drafter automatically (no --dflash2 flag needed).
-# 16 GB cards (ea100a1e, no auto-default): the default MTP recipe needs no drafter; 8K DFlash2
+# 16 GB cards (no auto-default): the default MTP recipe needs no drafter; 8K DFlash2
 # needs the external RadixArk drafter via --dflash2 <dir>.
 ```
 
@@ -193,15 +228,14 @@ python3 tools/convert/convert.py --drafter ./models/RadixArk--Qwen4-35B-A3B-Dfla
 ### 4. Launch & Smoke Test
 
 ```bash
-git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git
-
-# Preview the exact command first (--dry-run), then remove --dry-run to serve on 127.0.0.1:8080:
-./Qwen4-Basalt-NVFP4/tools/start.sh \
-  --tier 32gb-5090 \
+# From the basalt checkout inside the recipe root. Match the tier to the branch in step 1.
+# Preview first, then remove --dry-run to serve.
+../tools/start.sh \
+  --tier 16gb \
   --basalt-bin ./bin/basalt \
   --model ./models/Qwen4-35B-A3B-NVFP4.basalt \
   --host 127.0.0.1 --port 8080 --dry-run
-# Bundled packs (Pack B-Q6K or 85d2c8607e): no --dflash2 needed on 32gb-*, 96gb, or spark (a771a29d0).
+# Bundled packs (Pack B-Q6K or 85d2c8607e): no --dflash2 needed on 32gb-*, 96gb, or spark.
 # Legacy 4c3f4dbf3b pack: start.sh auto-finds ./models/RadixArk--Qwen4-35B-A3B-Dflash2 (or pass --dflash2 <dir>).
 ```
 
@@ -258,7 +292,7 @@ uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
   --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
 ```
 
-`--engine-version` passes the Basalt commit you built (`./basalt` is your Basalt checkout; adjust the path). The Basalt server reports only its version number (`basalt 0.6.2`) rather than the commit, so without this flag aktor-verify cannot compare it with the recipe's commit and says so on the card (`server reports basalt 0.6.2`) without a warning; with the flag it compares commit with commit and flags a wrong checkout.
+`--engine-version` supplies the checkout commit to aktor-verify. Use `tools/check_engine.py` first to compare it with the build stamp from the running server. Adjust checkout and recipe paths for your workspace.
 
 The card shows decode tok/s (1 request, greedy, code and prose), cold 8K prefill and time to first token, peak VRAM, 8 sanity checks and the weights check. Add `--weights` with the path to the pack the server loaded (here `./models/Qwen4-35B-A3B-NVFP4.basalt`) to hash it: the card says `verified` when it matches any supported pack (default Pack B-Q6K `abb82cb5…`, alternative `85d2c8607e`, or legacy `4c3f4dbf3b`), `declared` without `--weights`, and `mismatch` for any other file. Exit code `0` means all good, `2` a sanity check failed, `3` below the recipe's expected range, `1` a tool error. Receipts are self-reported: the SHA-256 seal shows the file was not edited after the run. No `uv`? See the [aktor-verify README](https://github.com/aktor-lab/aktor-verify) for `pipx` and plain `venv`.
 
@@ -288,7 +322,7 @@ Sample card from an RTX 5090: its 521 tok/s is code only after a short prompt, w
 
 ### 1. RTX 5090 32 GB (`sm_120`)
 
-**Pinned engine `63b439c9` (branch `qwen4-nvfp4-rtx5090`; RC3 `96d5198d` + 5 host-only upstream M-RoPE / `slot_read` fixes for concurrent image+text requests at long context — zero kernel edits, bit-exact on text, speed-neutral), `tools/start.sh --tier 32gb-5090`:** measured on `96d5198d` against `d3ddafb4` on the same setup (pack `85d2c8607e`, profile `2a49b086…`, 8K prompts, cold ABBA), with drafts **+2.0 to +3.0%** at one request (stream decode prose / code / conv / structured **584.92 / 585.74 / 595.90 / 538.31 tok/s**, `+3.01` / `+2.64` / `+2.01` / `+2.81%`) and **+6.3 to +8.7% per stream** at eight requests (**160.01 / 154.63 / 154.49 / 151.62 tok/s** per stream, `+6.82` / `+8.68` / `+8.11` / `+6.25%`); plain (`--spec 0`) unchanged; at the 450 W power limit (default 600 W). Greedy output identical to `d3ddafb4` ([receipt](../receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md)).
+**Measured engine `63b439c9` (branch `qwen4-nvfp4-rtx5090`; RC3 `96d5198d` + 5 host-only upstream M-RoPE / `slot_read` fixes for concurrent image+text requests at long context — zero kernel edits, bit-exact on text, speed-neutral), `tools/start.sh --tier 32gb-5090`:** measured on `96d5198d` against `d3ddafb4` on the same setup (pack `85d2c8607e`, profile `2a49b086…`, 8K prompts, cold ABBA), with drafts **+2.0 to +3.0%** at one request (stream decode prose / code / conv / structured **584.92 / 585.74 / 595.90 / 538.31 tok/s**, `+3.01` / `+2.64` / `+2.01` / `+2.81%`) and **+6.3 to +8.7% per stream** at eight requests (**160.01 / 154.63 / 154.49 / 151.62 tok/s** per stream, `+6.82` / `+8.68` / `+8.11` / `+6.25%`); plain (`--spec 0`) unchanged; at the 450 W power limit (default 600 W). Greedy output identical to `d3ddafb4` ([receipt](../receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md)).
 
 **Out of the box on the previous pin (`d3ddafb4` + bundled-DF2 pack `85d2c8607e`; not re-measured on `96d5198d` or `63b439c9`):** `bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt --kv int8` already runs DFlash2 — measured with `basalt-bench --community` (cold `community-1`, engine args `--gpu 0 --max-context 66661 --kv int8`), stock clocks, power limit 450 W (default 600 W): prose **454.2** / conv **531.2** / struct **1,190.9 tok/s** (`+11.4%` / `+5.8%` / `+15.0%` vs upstream `main`; the tool's struct-weighted community composite is `877.4`). The `--tier 32gb-5090` launch below uses different flags and was not measured with this tool. For prose-heavy chat, built-in MTP (`--drafter mtp`) is still faster on prose (`502.8`) — see the [per-workload note](../BENCHMARKS.md#per-workload-reporting-where-mtp-still-beats-dflash2). With the legacy `4c3f4dbf3b` pack, add `--dflash2 /path/to/RadixArk--Qwen4-35B-A3B-Dflash2` (bit-exact).
 
@@ -307,7 +341,7 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
 
 ### 2. RTX PRO 6000 Blackwell 96 GB (`sm_120`)
 
-**Pinned RC5 [`a012d6df`](https://github.com/aktor-lab/basalt/commit/a012d6dfaec1a16a9a575a8881839817410976f0) (`qwen4-nvfp4-pro6000`, stock `600 W` / `3,090 MHz` max SM, Pack B-Q6K, Tier-3 qualified vs RC4 `5cb0ac3f` — [RC5 receipt](../receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md)):** adds `dense_tc_mtile_smem_x=1` and `native_q80_unmasked_mma=1` on top of RC4 (`hc_fused_batched=1`, `dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32`, and 5 host-only M-RoPE / `slot_read` fixes). `0` ptxas spills, `704/704` bit-exact greedy parity, `c=1` prose **`618.81 tok/s`**, **`+3.13%..+8.01%`** per-stream DF2 decode at `c=8..64`, **`+6.14%..+10.18%`** Plain at `c=64`, `18/18` long-context retrieval, and `218/218` 32K `c=8` 360 s soak (`0` err, drift `-2.86%`).
+**Measured RC5 [`a012d6df`](https://github.com/aktor-lab/basalt/commit/a012d6dfaec1a16a9a575a8881839817410976f0) (`qwen4-nvfp4-pro6000`, stock `600 W` / `3,090 MHz` max SM, Pack B-Q6K, Tier-3 qualified vs RC4 `5cb0ac3f` — [RC5 receipt](../receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md)):** adds `dense_tc_mtile_smem_x=1` and `native_q80_unmasked_mma=1` on top of RC4 (`hc_fused_batched=1`, `dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32`, and 5 host-only M-RoPE / `slot_read` fixes). `0` ptxas spills, `704/704` bit-exact greedy parity, `c=1` prose **`618.81 tok/s`**, **`+3.13%..+8.01%`** per-stream DF2 decode at `c=8..64`, **`+6.14%..+10.18%`** Plain at `c=64`, `18/18` long-context retrieval, and `218/218` 32K `c=8` 360 s soak (`0` err, drift `-2.86%`).
 
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
@@ -340,7 +374,7 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
 
 ### 4. DGX Spark GB10 121 GiB (`sm_121`, `aarch64`)
 
-Pinned to [`5095a549d`](https://github.com/aktor-lab/basalt/commit/5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e) (`qwen4-nvfp4-gb10`: previous pin [`278683867`](https://github.com/aktor-lab/basalt/commit/278683867cb3dac94063083b5e7cd6fb46e233f2) + strictly opt-in Tier-B1 fast-lossy prefill flags `--exp prefill_p2=1` and `--exp prefill_l2_strip=1`, both default `OFF=0` and refused under `--deterministic-parity` with `rc=2`, preserving `278683867` Q6_K warp-cooperative dequant + `gdn_prompt(sm_121)` 3-CTA tiling + hybrid suffix drafter `--suffix-draft 3` ON by default with `--suffix-draft 0` opt-out, RC5 [`48f559942`](https://github.com/aktor-lab/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60), Windows `fseek64` loader fix `a230e1794`, and opt-in `fp16_scaled` for `c>=8` / `fp8_scaled` for `c>=64`) with zero-copy unified-memory PLE (`--ple-io mapped`), explicit bundled `--drafter dflash2-nvfp4`, and `--exp q80p_2048=1`. Qualified at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, `stock: false`, max SM `3,003 MHz`; [RC `5095a549d` receipt](../receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)): default `OFF=0` `8/8` cells (`256/256` tokens) 100% bit-exact `KL = 0.0` vs `278683867`, `0` `ptxas` spills/stack, and `4/4` 8K/16K soak+retrieval PASS, building on previous pin RC `278683867` ([RC `278683867` receipt](../receipts/gb10-basalt-rc-278683867-20261209/README.md): `736/736` exact `KL = 0.0`, 4K `+2.181%` / 8K `+0.896%` prefill ABBA, NIAH `3/3`, soak `12/12`, `basalt-bench -t struct` `246.2 tok/s`, matched copy-paste/edit `+13.24%` / `+12.12%` / `+6.15%`) and the RC5 Tier-3 qualification ([RC5 receipt](../receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md): all 16/16 DF2 cells positive, `576/576` exact parity, `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` soak, `26/26` HTTP 200 on 8-slot `131K` multi-image repro).
+Measured on [`5095a549d`](https://github.com/aktor-lab/basalt/commit/5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e) (`qwen4-nvfp4-gb10`: previous pin [`278683867`](https://github.com/aktor-lab/basalt/commit/278683867cb3dac94063083b5e7cd6fb46e233f2) + strictly opt-in Tier-B1 fast-lossy prefill flags `--exp prefill_p2=1` and `--exp prefill_l2_strip=1`, both default `OFF=0` and refused under `--deterministic-parity` with `rc=2`, preserving `278683867` Q6_K warp-cooperative dequant + `gdn_prompt(sm_121)` 3-CTA tiling + hybrid suffix drafter `--suffix-draft 3` ON by default with `--suffix-draft 0` opt-out, RC5 [`48f559942`](https://github.com/aktor-lab/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60), Windows `fseek64` loader fix `a230e1794`, and opt-in `fp16_scaled` for `c>=8` / `fp8_scaled` for `c>=64`) with zero-copy unified-memory PLE (`--ple-io mapped`), explicit bundled `--drafter dflash2-nvfp4`, and `--exp q80p_2048=1`. Qualified at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, `stock: false`, max SM `3,003 MHz`; [RC `5095a549d` receipt](../receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)): default `OFF=0` `8/8` cells (`256/256` tokens) 100% bit-exact `KL = 0.0` vs `278683867`, `0` `ptxas` spills/stack, and `4/4` 8K/16K soak+retrieval PASS, building on previous pin RC `278683867` ([RC `278683867` receipt](../receipts/gb10-basalt-rc-278683867-20261209/README.md): `736/736` exact `KL = 0.0`, 4K `+2.181%` / 8K `+0.896%` prefill ABBA, NIAH `3/3`, soak `12/12`, `basalt-bench -t struct` `246.2 tok/s`, matched copy-paste/edit `+13.24%` / `+12.12%` / `+6.15%`) and the RC5 Tier-3 qualification ([RC5 receipt](../receipts/gb10-rc5-48f559942-qualify-20261207/RESULTS.md): all 16/16 DF2 cells positive, `576/576` exact parity, `12/12` 32K/128K retrieval, `110/110` 900 s `c=8` soak, `26/26` HTTP 200 on 8-slot `131K` multi-image repro).
 
 *Engine version check:* aktor-verify may warn `engine differs from recipe` because the server reports `basalt 0.6.2` instead of the git commit. Pass `--engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)"` and confirm `git rev-parse HEAD` matches `5095a549dcfc5fe48dca1007cbb0fe7689bc7b4e` in `ENGINE_PIN.json`.
 
@@ -356,19 +390,21 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
 ```
 *(Shared Elastic KV and prefix caching are enabled by default at `--max-context 131072` with `--kv int8` — pass `--bench` in `tools/start.sh --tier spark` for cold 8K benchmarks, or opt in to manual HTTP `VRAM` resize via `-- --vram-elastic`. For an existing legacy `4c3f4dbf3b` pack or an explicit external-drafter override, replace `--drafter dflash2-nvfp4` with `--dflash2 /absolute/path/to/RadixArk--Qwen4-35B-A3B-Dflash2`; `tools/start.sh --tier spark` handles this automatically. Solo `c=1` setting: `--exp q80p_2048=1,a3b_down_stream_min=1000000` — or `--tier spark --max-running 1` in `tools/start.sh`. **Optional fast-lossy Tier-B1 prefill (default `OFF=0`, never default, refused under `--deterministic-parity` with `rc=2`, qualified at `2,200 MHz` clock cap, [RC `5095a549d` receipt](../receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)):** append `-- --exp prefill_p2=1` for W8A8 INT8 TC + BF16 `m.Rb`/`m.Dm`/GDN prefill (`4K +33.73%`, `8K +30.23%`, `32K +14.93%`, full-vocab `upper95_kl = 0.000020 nats`, `PPL = 1.00001`, `100.00%` top-1) or `-- --exp prefill_l2_strip=1` for `Tc=128` L2-resident HC strip prefill (`4K +3.00%`, `8K +1.95%`, full-vocab `max_kl = 0.005784 <= 0.01`, `max_ppl = 1.001027`, `100.00%` top-1). **Optional fast-lossy GDN state (measured KL, never default, qualified at `2,200 MHz` clock cap):** for `c>=8` batched serving, append `-- --exp gdn_state_dtype=fp16_scaled` (`+5.27%..+11.43%` at `c=8` 8K, `+21.76%..+23.90%` at `c=64` 2K [`151.7–155.7 tok/s` E2E], B2 primary `mean KL 0.0160 / up95 0.0212`; do not use at `c=1`, where DF2 `code` regresses `-5.96%` — [fp16s receipt](../receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md)); for high-concurrency `c>=64` only, append `-- --exp gdn_state_dtype=fp8_scaled` (`+32.88%` stream / `+7.60%` E2E at `c=64` 2K [`153.8–157.9 tok/s` E2E; `+7.91%` stream / `-900 MiB` vs `fp16_scaled`], B2_EXT primary `mean KL 0.0262 / up95 0.0368`, `prose_long` PPL `1.0580` caveat; `c=8` `-0.84%` vs `fp16_scaled`, `c=1` prose `-20.84%` vs `fp32` — [fp8s receipt](../receipts/gb10-fp8-scaled-gdn-optin-20261208/RESULTS.md)).)*
 
-### 5. RTX 5060 Ti 16 GB (`sm_120`)
+### 5. RTX 5060 Ti, 5070 Ti and 5080 with 16 GB (`sm_120`)
+
+Use `qwen4-nvfp4-opt-candidates` from [ENGINE_PIN.json](../ENGINE_PIN.json). See [Windows build and short-read diagnostics](#check-the-running-engine-on-windows) if a request stalls after a cache loan. The figures below were measured on the 5060 Ti.
 
 The earlier slot-0 issue is fixed in engine `ea100a1e`: on `ea100a1e` + `ac2ea854…` with `--deterministic-parity`, DFlash2 (`--spec 8`) and `--spec 0` greedy tokens are identical at `c=1`, `4` and `8` in both request orders, `12,056/12,056` tokens and `49/49` streams (`6,156/6,156` + `5,900/5,900`; [gate receipt](../receipts/rtx5060ti-16gb-serve-slot0-restore-fix-20261205/RESULTS.md)).
 
-**Current pin:** `ea100a1e` (`6278d542` + two serve fixes) + expert profile `ac2ea854…` (`81,940 B`, `configs/profiles/qwen4exp-40x256-16gb.prof`). Per-workload speeds of this setup at 180 W are in the [re-pin receipt](../receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md). **Quality of `ac2ea854` vs `2a49b086`:** direct forward KL against the BF16 reference (sparse top-1024 copy, engine `6278d542`, same pack `85d2c8607e`) is pooled **0.0887** (`ac2ea854`) vs **0.0894** (`2a49b086`), Δ −0.0007 [95% CI −0.0020, +0.0006]; no prose or conv regression, structured slightly better (Δ −0.0012 [−0.0025, −0.0001]); PPL ratio 0.998 ([KL receipt](../receipts/rtx5060ti-16gb-ac2ea854-kl-parity-gate-20261205/RESULTS.md)). The KL was not re-measured on `ea100a1e`. That receipt's parity part (c=8 mismatch on `6278d542`) is the slot-0 bug fixed in `ea100a1e`; the gate above supersedes it.
+**Measured revision:** `ea100a1e` (`6278d542` + two serve fixes) + expert profile `ac2ea854…` (`81,940 B`, `configs/profiles/qwen4exp-40x256-16gb.prof`). Per-workload speeds of this setup at 180 W are in the [re-pin receipt](../receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md). **Quality of `ac2ea854` vs `2a49b086`:** direct forward KL against the BF16 reference (sparse top-1024 copy, engine `6278d542`, same pack `85d2c8607e`) is pooled **0.0887** (`ac2ea854`) vs **0.0894** (`2a49b086`), Δ −0.0007 [95% CI −0.0020, +0.0006]; no prose or conv regression, structured slightly better (Δ −0.0012 [−0.0025, −0.0001]); PPL ratio 0.998 ([KL receipt](../receipts/rtx5060ti-16gb-ac2ea854-kl-parity-gate-20261205/RESULTS.md)). The KL was not re-measured on `ea100a1e`. That receipt's parity part (c=8 mismatch on `6278d542`) is the slot-0 bug fixed in `ea100a1e`; the gate above supersedes it.
 
 **8K DFlash2, previous pin:** `c=1` **104.8 / 105.9 / 103.8 / 123.6 tok/s** decode (prose / code / conv / structured); `c=4` agg **154.4 / 152.7 / 152.5 / 165.7**; `c=8` agg **195.1 / 183.4 / 190.3 / 203.1** — measured on the previous 16 GB setup (not the current pin): official `85d2c8607e` pack + engine `6278d542` + expert profile `2a49b086…` (`40,980 B`) + external RadixArk drafter via `--dflash2`, stock clocks (180 W), 8,192-token prompts, 256 greedy tokens ([receipt](../receipts/rtx5060ti-16gb-shipped-config-requalify-20261205/RESULTS.md)). E2E including the 8K prefill (`c=1`): `57.3 / 58.9 / 58.3 / 64.3 tok/s`. Parity: greedy parity vs `--spec 0`: `3,938/3,938` with `--deterministic-parity` (incl. 8 concurrent streams); the default launch (`tools/start.sh`, no `--deterministic-parity`) is exact at `c=1` (`3,072/3,072`), while `c=4` / `c=8` drift from `--spec 0` with batch windows (`9,272/11,693` / `21,810/23,102`, each mode repeatable).
 
-The earlier, higher 16 GB DFlash2 numbers came from a different expert profile (`ac2ea854…`, `81,940 B`, on engine `6fea4593` with an earlier pre-bundled pack — [old receipt](../receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md)); the current 16 GB pin (`ea100a1e`) now uses that profile. It changes greedy output relative to `2a49b086…` on the official pack; the re-pin checks compared each profile with itself, not output quality across profiles ([re-pin receipt](../receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md)).
+The earlier, higher 16 GB DFlash2 numbers came from a different expert profile (`ac2ea854…`, `81,940 B`, on engine `6fea4593` with an earlier pre-bundled pack — [old receipt](../receipts/rtx5060ti-16gb-wave8-champion-6fea4593-20261204/RESULTS.md)); the 16 GB recipe uses that profile. It changes greedy output relative to `2a49b086…` on the official pack; the re-pin checks compared each profile with itself, not output quality across profiles ([re-pin receipt](../receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md)).
 
 *Informational, different harness:* aktor-verify 0.1.5 on the official `85d2c8607e` pack + `6278d542` (`c=1`, greedy, thinking on, 8K) measured code `101.5–102.5` / prose `106.1–106.3 tok/s` decode.
 
-Recommended launch (pinned `ea100a1e`):
+8K DFlash2 launch with an external drafter:
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
 bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
@@ -390,11 +426,11 @@ bin/basalt serve --model Qwen4-35B-A3B-NVFP4.basalt \
   --host 127.0.0.1 --port 8080 \
   --expert-profile configs/profiles/qwen4exp-40x256-16gb.prof \
   --mmap-experts --kv int8 --kv-resident 0 --ple-io direct \
-  --expert-cache 6400 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 \
+  --expert-cache 5700 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 \
   --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 1024 \
-  --spec 8 --drafter mtp --max-context 8704 --max-running 1
+  --spec 8 --drafter mtp --max-context 131072 --max-running 1
 ```
-*(`--drafter mtp` keeps MTP on the bundled-DF2 pack, where `ea100a1e` would otherwise auto-select DFlash2. For 32K `c=1` MTP use `--expert-cache 6000 --max-context 33280`; for 128K `c=1` MTP use `--expert-cache 5700 --max-context 131072`; for `c=4` MTP use `--expert-cache 5600 --max-running 4`.)*
+*(`--drafter mtp` keeps MTP on the bundled-DF2 pack, independent of the build’s drafter default. For 32K `c=1` MTP use `--expert-cache 6000 --max-context 33280`; for 8K `c=1` MTP use `--expert-cache 6400 --max-context 8704`; for `c=4` MTP use `--expert-cache 5600 --max-running 4`.)*
 
 ---
 
