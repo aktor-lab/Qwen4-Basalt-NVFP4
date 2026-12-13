@@ -19,7 +19,7 @@
 
 Run **Qwen4-35B-A3B NVFP4** locally at maximum speed on **NVIDIA Blackwell GPUs (`sm_120` & `sm_121`)** — from 16 GB consumer cards (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 24–48 GB workstation/flagship cards (`RTX 5090`, `RTX PRO 4000/4500/5000`) to `RTX PRO 6000 96 GB` and `DGX Spark GB10`.
 
-Everything ships as a **single ready-to-run `.basalt` file** (**Pack B-Q6K**, `46.2 GB`, NVFP4 routed experts + `Q6_K` dense spine + bundled `dflash2-nvfp4` drafter) paired with pinned, bit-exact greedy parity-verified [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt) engine builds — no conversion step and no separate drafter download required on 32 GB, 96 GB, or DGX Spark.
+Everything ships as a **single ready-to-run `.basalt` file** (**Pack B-Q6K**, `46.2 GB`, NVFP4 routed experts + `Q6_K` dense spine + bundled `dflash2-nvfp4` drafter) paired with pinned, bit-exact greedy parity-verified [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt) engine builds — no conversion step and no separate drafter download required on 32 GB, 96 GB, or DGX Spark. See [Experimental Features](#experimental-features) for opt-in modes.
 
 > [!IMPORTANT]
 > **Hardware requirement:** Basalt requires **NVIDIA Blackwell (`sm_120` / `sm_121`) + CUDA Toolkit 13.0+** (CMake 3.24+, Ninja, GCC 13+ on Linux or VS 2022 on Windows, Python 3.10+). Pre-Blackwell Ampere, Ada, and Hopper GPUs are not supported.
@@ -38,7 +38,7 @@ git clone https://github.com/aktor-lab/Qwen4-Basalt-NVFP4.git && cd Qwen4-Basalt
 
 `install.sh` auto-detects your GPU, checks free disk space (`>= 48 GB`), reuses any `.basalt` pack already on disk, and prints the exact `tools/start.sh` launch line (`http://127.0.0.1:8080/v1`). Re-running it is safe.
 
-**Optional harness LoRA adapters (default: off, `0%` decode overhead):** append `--lora omp` (by `wolfiesch`) or `--lora hermes` (by `harness-hub`) to `tools/start.sh` (or `install.sh --download-weights --lora omp`); see [`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md#optional-harness-lora-adapters).
+**Opt-in experimental flags (default OFF):** see [Experimental Features](#experimental-features) & [`docs/EXPERIMENTAL_FEATURES.md`](docs/EXPERIMENTAL_FEATURES.md).
 
 ### Option 2 — Install with Your Coding Agent (Copy-Paste Prompt)
 
@@ -53,6 +53,20 @@ then run aktor-verify against the live server and report the receipt.png path an
 ```
 
 *(Need manual step-by-step build commands, safetensors conversion, opt-in `--kv`/`--exp` flags, or per-card launch flags? See **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)**.)*
+
+---
+
+## Experimental Features
+
+All modes are **opt-in / OFF by default** (`KL = 0.0` base). Full guide, flags, caveats, SHA-256 pins & credits: **[`docs/EXPERIMENTAL_FEATURES.md`](docs/EXPERIMENTAL_FEATURES.md)**.
+
+| Feature / Flag | Default | Effect | Enable vs keep OFF |
+|---|---|---|---|
+| **Looped Qwen4-35B** (`--looped`, `T=2`, `omega=0.0`) | `OFF` | Layers `12..27` x2 (`40->56`); AIME26 `90%` (`-18%` tok), `~0.75x` tok/s | Math/coding; **OFF** w/ `--lora omp`, Cortheon, `omega!=0` |
+| **LoopCD** (`--loopcd-mode wrap`) | `OFF` | Emits `</think>` on verbatim loops (`-7k..-18k` tok, `0` false wraps) | Long reasoning/agents; **OFF** for raw base runs |
+| **Harness LoRA** (`--lora omp\|hermes`) | `OFF` | Load merge (`0%` decode); `omp` `+16.67pp`/`2.02x` in OMP | `omp` coding, `hermes` Hermes; **OFF** math/ILP/`--looped` |
+| **Cortheon v2.11.0** ([repo](https://github.com/Maxrio9/loopcd-cortheon)) | `OFF` | External coding proxy (`60/71`, `84.5%`), auto `direct` fallback | `c4>=400` coding (`T=1`, no LoRA); **OFF** `<400` |
+| **GB10/PLE** (`--kv nvfp4`, `--exp`, `--ple-io`) | `int8`/`OFF`/`auto` | GB10 `nvfp4` `c=1`, `prefill_p2`, `fp16/fp8` GDN `c>=8/64`; `ple-io ram` | Workload opt-in; **OFF** for strict parity |
 
 ---
 
@@ -109,4 +123,5 @@ uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
 - **Deep references:**
   - **[`BENCHMARKS.md`](BENCHMARKS.md)** — full per-workload tables, SHA-256 checksums, caveats & historical pins
   - **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)** — full agent prompt, manual build, `--lora`, opt-in flags & per-card recipes
+  - **[`docs/EXPERIMENTAL_FEATURES.md`](docs/EXPERIMENTAL_FEATURES.md)** — opt-in experimental flags, caveats & credits
   - **[`receipts/`](receipts/)** — raw verification artifacts & NVML telemetry

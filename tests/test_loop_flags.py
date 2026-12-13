@@ -1087,6 +1087,7 @@ class TestStartAndInstallLoopCli(unittest.TestCase):
             REPO_ROOT / "tools" / "start.sh",
             REPO_ROOT / "scripts" / "install.sh",
             REPO_ROOT / "README.md",
+            REPO_ROOT / "docs" / "EXPERIMENTAL_FEATURES.md",
             REPO_ROOT / "tools" / "README.md",
             REPO_ROOT / "tests" / "test_loop_flags.py",
         )
@@ -1123,10 +1124,19 @@ class TestStartAndInstallLoopCli(unittest.TestCase):
             "Maxrio9",
             "Nipale-ai",
         )
-        for doc_rel in ("tools/README.md", "tools/loop_resolve.py"):
+        for doc_rel in ("docs/EXPERIMENTAL_FEATURES.md", "tools/README.md", "tools/loop_resolve.py"):
             doc_text = (REPO_ROOT / doc_rel).read_text(encoding="utf-8")
             for credit in required_credits:
                 self.assertIn(credit, doc_text, f"Missing credit {credit!r} in {doc_rel}")
+
+        readme_path = REPO_ROOT / "README.md"
+        readme_text = readme_path.read_text(encoding="utf-8")
+        self.assertLessEqual(len(readme_text.splitlines()), 140)
+        self.assertLess(len(readme_text.encode("utf-8")), 12288)
+        self.assertIn("## Experimental Features", readme_text)
+        self.assertIn("docs/EXPERIMENTAL_FEATURES.md", readme_text)
+        self.assertIn("Maxrio9", readme_text)
+        self.assertIn("Nipale-ai", readme_text)
 
 
 if __name__ == "__main__":
