@@ -17,7 +17,7 @@
   "engine": {
     "repo_url": "https://github.com/aktor-lab/basalt.git",
     "release_tag": "qwen4-nvfp4",
-    "commit_sha": "6c202cb5c00e8676658b1584f62673922410bf6c",
+    "commit_sha": "fa56650912f6119ae3171df6fd87f5fc66e8c8f4",
     "cmake_models": "qwen4exp",
     "cmake_targets": [
       "basalt",
@@ -27,9 +27,9 @@
     "pins": {
       "qwen4-nvfp4": {
         "branch": "qwen4-nvfp4",
-        "commit_sha": "6c202cb5c00e8676658b1584f62673922410bf6c",
-        "previous_commit_sha": "5a3210f2c159cf1814d07ddfcd6aa14bf731cf70",
-        "engine_change_note": "6c202cb5c = 5a3210f2c (b0f65f3f + Prefill::Run cancel-sync fix) + Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix.",
+        "commit_sha": "fa56650912f6119ae3171df6fd87f5fc66e8c8f4",
+        "previous_commit_sha": "6c202cb5c00e8676658b1584f62673922410bf6c",
+        "engine_change_note": "fa5665091 = 6c202cb5c + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "cuda_cc": "120",
         "vram_tier": "24-48gb",
         "launcher_tiers": [
@@ -39,11 +39,12 @@
         "cards": [
           "RTX PRO 4000 / 4500 / 5000 Blackwell"
         ],
-        "card_note": "6c202cb5c = 5a3210f2c (Unified RC2 27d7d9038 + Windows fseek64 + load-time PEFT --lora + Prefill::Run cancel-sync fix) + Track B opt-in --looped / --loopcd-mode wrap (default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix. The RTX 5090 uses qwen4-nvfp4-rtx5090 (9b6605bad, 0c1d4d027 + Track B). scripts/install.sh keeps every other 24-48 GB card on this pin, including --tier 32gb-5090 on a card whose name is not an RTX 5090.",
+        "card_note": "fa5665091 = 6c202cb5c (Unified RC2 27d7d9038 + Windows fseek64 + load-time PEFT --lora + Prefill::Run cancel-sync fix + Track B opt-in --looped / --loopcd-mode wrap) + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default, --suffix-draft 0 opt-out, host-only). The RTX 5090 uses qwen4-nvfp4-rtx5090 (eee32b19b, 9b6605bad + Hybrid Suffix Drafter). scripts/install.sh keeps every other 24-48 GB card on this pin, including --tier 32gb-5090 on a card whose name is not an RTX 5090.",
         "receipt_path": "receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "prefill_cancel_sync_receipt_path": "receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md",
         "track_b_receipt_path": "receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md",
+        "hybrid_suffix_receipt_path": "receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md",
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
@@ -51,9 +52,9 @@
       },
       "qwen4-nvfp4-rtx5090": {
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "9b6605badf642efe6375aea2ffdf31ec83ecae5d",
-        "previous_commit_sha": "0c1d4d027ba449efb225eff4cdb0f7bdd11a0983",
-        "engine_change_note": "9b6605bad = 0c1d4d027 (e5b12041 + Prefill::Run cancel-sync fix) + Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix.",
+        "commit_sha": "eee32b19b11c135a3a3687c8ab41937014dd3650",
+        "previous_commit_sha": "9b6605badf642efe6375aea2ffdf31ec83ecae5d",
+        "engine_change_note": "eee32b19b = 9b6605bad + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "cuda_cc": "120",
         "vram_tier": "32gb",
         "launcher_tiers": [
@@ -67,19 +68,20 @@
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
         "base_commit": "d3ddafb4cd75557d9fc17e2e5bcd7a6ae67aae3c",
-        "engine_note": "9b6605bad = 0c1d4d027 (RC3 63b439c9 + Windows fseek64 + load-time PEFT --lora + Prefill::Run cancel-sync fix) + Track B opt-in --looped / --loopcd-mode wrap (default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix. Speed receipts measured on 63b439c9 / 96d5198d. Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
+        "engine_note": "eee32b19b = 9b6605bad (RC3 63b439c9 + Windows fseek64 + load-time PEFT --lora + Prefill::Run cancel-sync fix + Track B opt-in --looped / --loopcd-mode wrap) + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default, --suffix-draft 0 opt-out, host-only). Speed receipts measured on 63b439c9 / 96d5198d. Callita pair q80p_center_seed + batch_vhead_screen (3e617cbf): CallitaCrushes/blackwell-builder-lab (MIT License).",
         "receipt_path": "receipts/sm120-rc3-stack-on-d3ddafb4-96d5198d-20261205/RESULTS.md",
         "bq6k_receipt_path": "receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "prefill_cancel_sync_receipt_path": "receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md",
         "track_b_receipt_path": "receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md",
+        "hybrid_suffix_receipt_path": "receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md",
         "release_branch": "release/rc3-rtx5090"
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "aea81cd946b49815072d89de038425ed4e150eee",
-        "previous_commit_sha": "fd3d2da611b51adc68006ad2843ef64c93c68353",
-        "engine_change_note": "aea81cd94 = fd3d2da61 (789312cb4 + Prefill::Run cancel-sync fix) + Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix.",
+        "commit_sha": "7b4773dbe46fd244e8a080c5e345c351f8b22711",
+        "previous_commit_sha": "aea81cd946b49815072d89de038425ed4e150eee",
+        "engine_change_note": "7b4773dbe = aea81cd94 + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -93,12 +95,13 @@
         "release_branch": "release/qwen4-rc5-pro6000",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "engine_note": "aea81cd94 = fd3d2da61 (PRO 6000 RC5 a012d6df + Windows fseek64 + load-time PEFT --lora + Prefill P1 --exp prefill_p1=1 + Prefill::Run cancel-sync fix) + Track B opt-in --looped / --loopcd-mode wrap (default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix. Preserves Prefill P1 (stock 600 W 8K prefill +10.84%..+16.43% / E2E +5.12%..+10.80%), RC5 a012d6df decode/concurrency gains, and load-time --lora (default OFF).",
+        "engine_note": "7b4773dbe = aea81cd94 (PRO 6000 RC5 a012d6df + Windows fseek64 + load-time PEFT --lora + Prefill P1 --exp prefill_p1=1 + Prefill::Run cancel-sync fix + Track B opt-in --looped / --loopcd-mode wrap) + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default, --suffix-draft 0 opt-out, host-only). Preserves Prefill P1 (stock 600 W 8K prefill +10.84%..+16.43% / E2E +5.12%..+10.80%), RC5 a012d6df decode/concurrency gains, and load-time --lora (default OFF).",
         "receipt_path": "receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md",
         "prefill_p1_receipt_path": "receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "prefill_cancel_sync_receipt_path": "receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md",
-        "track_b_receipt_path": "receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md"
+        "track_b_receipt_path": "receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md",
+        "hybrid_suffix_receipt_path": "receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md"
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
@@ -130,13 +133,14 @@
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "794160923ca0e5f7c57ede54980cdfcaaae14b7c",
-        "previous_commit_sha": "2d37ba0277aa0c52ea6f52e8678771d45a6b1cf8",
-        "engine_change_note": "794160923 = 2d37ba027 (c941b79d2 + Prefill::Run cancel-sync fix) + Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix.",
+        "commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
+        "previous_commit_sha": "794160923ca0e5f7c57ede54980cdfcaaae14b7c",
+        "engine_change_note": "33fbafcc4 = 794160923 + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "loan_backport_receipt_path": "receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "prefill_cancel_sync_receipt_path": "receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md",
         "track_b_receipt_path": "receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md",
+        "hybrid_suffix_receipt_path": "receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md",
         "binary_sha256": "3b17cc842ebb4dbbffe0c9e095be7dda6d173451c8c346d6122f06853e84cc3e",
         "expert_profile": {"path": "configs/profiles/qwen4exp-40x256-16gb.prof", "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b", "size_bytes": 81940, "previous_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a"},
         "cuda_cc": "120",
@@ -185,7 +189,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "All 5 public aktor-lab/basalt branches include Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF) and the -Werror=dangling-else shared_expert_multi fix (dual-arch re-gated in receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md), preserving the Prefill::Run cancel-sync fix (receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md) and load-time PEFT --lora support (default OFF; receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 6c202cb5c (on 5a3210f2c), qwen4-nvfp4-pro6000 aea81cd94 (on fd3d2da61 + Prefill P1 --exp prefill_p1=1; receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 9b6605bad (on RC3 0c1d4d027), qwen4-nvfp4-gb10 fe4aa1ed8 (on 2564611b5 5-commit sm_121 RC train; receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md), and qwen4-nvfp4-opt-candidates 794160923 (on 2d37ba027 + 60af88c0 batched-to-short loan fix, no auto-default; receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
+    "engine_note": "All 5 public aktor-lab/basalt branches now enable the host-only Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, 0 .cu/.cuh files, KL = 0.0; sm_120 gated in receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md) and include Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF; receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md), preserving the Prefill::Run cancel-sync fix (receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md) and load-time PEFT --lora support (default OFF; receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 fa5665091 (on 6c202cb5c), qwen4-nvfp4-pro6000 7b4773dbe (on aea81cd94 + Prefill P1 --exp prefill_p1=1; receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 eee32b19b (on RC3 9b6605bad), qwen4-nvfp4-gb10 fe4aa1ed8 (on 2564611b5 5-commit sm_121 RC train; receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md), and qwen4-nvfp4-opt-candidates 33fbafcc4 (on 794160923 + 60af88c0 batched-to-short loan fix, no auto-default; receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -270,8 +274,8 @@
       "rtx5090_32gb": {
         "card": "RTX 5090 32 GB",
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "9b6605badf642efe6375aea2ffdf31ec83ecae5d",
-        "previous_commit_sha": "0c1d4d027ba449efb225eff4cdb0f7bdd11a0983",
+        "commit_sha": "eee32b19b11c135a3a3687c8ab41937014dd3650",
+        "previous_commit_sha": "9b6605badf642efe6375aea2ffdf31ec83ecae5d",
         "clocks": "stock",
         "power_limit": "450 W (default 600 W)",
         "bq6k_63b439c9_qualify": {
@@ -415,8 +419,8 @@
       "rtxpro6000_96gb": {
         "card": "RTX PRO 6000 Blackwell 96 GB",
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "aea81cd946b49815072d89de038425ed4e150eee",
-        "previous_commit_sha": "fd3d2da611b51adc68006ad2843ef64c93c68353",
+        "commit_sha": "7b4773dbe46fd244e8a080c5e345c351f8b22711",
+        "previous_commit_sha": "aea81cd946b49815072d89de038425ed4e150eee",
         "upstream_base": "jesdga95/basalt main (9de6226b)",
         "clocks": "stock",
         "power_limit_w": 600,
@@ -606,8 +610,8 @@
       "rtxpro4500_32gb": {
         "card": "RTX PRO 4500 Blackwell 32 GB",
         "branch": "qwen4-nvfp4",
-        "commit_sha": "6c202cb5c00e8676658b1584f62673922410bf6c",
-        "previous_commit_sha": "5a3210f2c159cf1814d07ddfcd6aa14bf731cf70",
+        "commit_sha": "fa56650912f6119ae3171df6fd87f5fc66e8c8f4",
+        "previous_commit_sha": "6c202cb5c00e8676658b1584f62673922410bf6c",
         "mrope_fix_receipt_path": "receipts/sm120-rc2-mrope-slotread-27d7d9038-20261207/RESULTS.md",
         "clocks": "stock",
         "c1_8k_dflash2_tok_s": 358.3,
@@ -887,8 +891,8 @@
       "rtx5060ti_16gb": {
         "card": "RTX 5060 Ti 16 GB",
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "794160923ca0e5f7c57ede54980cdfcaaae14b7c",
-        "previous_commit_sha": "2d37ba0277aa0c52ea6f52e8678771d45a6b1cf8",
+        "commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
+        "previous_commit_sha": "794160923ca0e5f7c57ede54980cdfcaaae14b7c",
         "fields_measured_on": "rows measured before the re-pin: speed and parity fields here were measured on 6278d542 + profile 2a49b086 (MTP fields on the engine named in mtp_*commit*), not re-measured on ea100a1e + ac2ea854; current-pin per-workload speeds are in the re-pin receipt",
         "repin_receipt_path": "receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md",
         "repin_ea100a1e_c1_server_gen_tok_s": {
