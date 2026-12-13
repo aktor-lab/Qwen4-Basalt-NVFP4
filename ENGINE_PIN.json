@@ -105,9 +105,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "fe4aa1ed818998f41a5008480da34a49374e6ce2",
-        "previous_commit_sha": "2564611b5fa9e4c3aecd01e406f494932b97f44e",
-        "engine_change_note": "fe4aa1ed8 = 2564611b5 (5-commit sm_121 RC train atop 642ef8f63) + Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF) + -Werror=dangling-else shared_expert_multi fix. Preserves all 2564611b5 sm_121 RC train gains, 642ef8f63 Prefill::Run cancel-sync fix, 81ec9cc45 opt-in --kv nvfp4, load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
+        "commit_sha": "98c56e3f8bf091884ffe7dd903c984fb54993669",
+        "previous_commit_sha": "fe4aa1ed818998f41a5008480da34a49374e6ce2",
+        "engine_change_note": "98c56e3f8 = fe4aa1ed8 + gdn_prompt fused 4-tap causal conv into exact FP32 pipelined chunk recurrence (4 files +381/-58, eliminates standalone gdn_conv DRAM round-trip 536.8 MB/layer at 8K via gdn_prepare_fused_kh_kernel + 2-stage cp.async gdn_chunk_fused_kernel; 0 ptxas spills/stack; KL = 0.0; 12/12 8K prefill sep UP +1.97%..+3.66% and 4/4 c=8 decode sep UP +1.31%..+2.80% uncapped stock: true). Preserves fe4aa1ed8 Track B opt-in --looped / --loopcd-mode wrap (default OFF), 2564611b5 sm_121 RC train, 642ef8f63 Prefill::Run cancel-sync fix, 81ec9cc45 opt-in --kv nvfp4, load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -119,7 +119,8 @@
         "speculative_mode": "dflash2",
         "auto_dflash2_default": true,
         "bundled_dflash2_pack_ok": true,
-        "pack_note": "Pinned to fe4aa1ed8 (2564611b5 5-commit sm_121 RC train + Track B opt-in --looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 with --kv int8 (does NOT pass --looped, --kv nvfp4, --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "pack_note": "Pinned to 98c56e3f8 (fe4aa1ed8 + exact FP32 fused GDN conv+chunk prefill). Default tools/start.sh --tier spark stays 100% exact FP32 OFF=0 with --kv int8 (does NOT pass --looped, --kv nvfp4, --lora, prefill_p2=1, prefill_l2_strip=1, gdn_state_dtype=fp16_scaled, or fp8_scaled) and passes explicit --spec 8 --drafter dflash2-nvfp4 --exp q80p_2048=1 on a bundled-DF2 pack (Pack B-Q6K or 85d2c8607e) with no --dflash2; an explicit --dflash2 <dir> (or QWEN4_DFLASH2) override still works, and a legacy 4c3f4dbf3b pack still uses the external drafter.",
+        "gdn_prefill_pipe_receipt_path": "receipts/gb10-basalt-gdn-prefill-pipe-98c56e3f8-20261213/README.md",
         "receipt_path": "receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md",
         "nvfp4_verify_attn_receipt_path": "receipts/gb10-basalt-nvfp4-verify-attn-81ec9cc45-20261211/README.md",
         "optin_b1_prefill_receipt_path": "receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md",
@@ -189,7 +190,7 @@
         "toolchain_note": "Arm64 DGX Spark GB10 unified memory; uses zero-copy --ple-io mapped and full-graph DFlash2."
       }
     },
-    "engine_note": "All 5 public aktor-lab/basalt branches now enable the host-only Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, 0 .cu/.cuh files, KL = 0.0; sm_120 gated in receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md) and include Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF; receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md), preserving the Prefill::Run cancel-sync fix (receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md) and load-time PEFT --lora support (default OFF; receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 fa5665091 (on 6c202cb5c), qwen4-nvfp4-pro6000 7b4773dbe (on aea81cd94 + Prefill P1 --exp prefill_p1=1; receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 eee32b19b (on RC3 9b6605bad), qwen4-nvfp4-gb10 fe4aa1ed8 (on 2564611b5 5-commit sm_121 RC train; receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md), and qwen4-nvfp4-opt-candidates 33fbafcc4 (on 794160923 + 60af88c0 batched-to-short loan fix, no auto-default; receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
+    "engine_note": "All 5 public aktor-lab/basalt branches now enable the host-only Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, 0 .cu/.cuh files, KL = 0.0; sm_120 gated in receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md) and include Track B opt-in Looped Qwen4-35B (--looped / --loopcd-mode wrap, default OFF, KL = 0.0 when OFF; receipts/blackwell-basalt-track-b-looped-qwen4-loopcd-20261213/README.md), preserving the Prefill::Run cancel-sync fix (receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md) and load-time PEFT --lora support (default OFF; receipts/blackwell-basalt-load-time-lora-20261211/README.md): qwen4-nvfp4 fa5665091 (on 6c202cb5c), qwen4-nvfp4-pro6000 7b4773dbe (on aea81cd94 + Prefill P1 --exp prefill_p1=1; receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md), qwen4-nvfp4-rtx5090 eee32b19b (on RC3 9b6605bad), qwen4-nvfp4-gb10 98c56e3f8 (on fe4aa1ed8 + exact FP32 fused GDN conv+chunk prefill; receipts/gb10-basalt-gdn-prefill-pipe-98c56e3f8-20261213/README.md), and qwen4-nvfp4-opt-candidates 33fbafcc4 (on 794160923 + 60af88c0 batched-to-short loan fix, no auto-default; receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md)."
   },
   "weights": {
     "model_id": "Qwen4-35B-A3B-NVFP4",
@@ -644,9 +645,30 @@
       "dgx_spark_gb10": {
         "card": "NVIDIA DGX Spark GB10 121 GiB",
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "fe4aa1ed818998f41a5008480da34a49374e6ce2",
-        "previous_commit_sha": "2564611b5fa9e4c3aecd01e406f494932b97f44e",
-        "clocks": "2,200 MHz GPU clock limit (live 2,184 MHz median / 2,190 MHz max, stock: false, max SM 3,003 MHz on 2564611b5f; nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on 81ec9cc45, RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "commit_sha": "98c56e3f8bf091884ffe7dd903c984fb54993669",
+        "previous_commit_sha": "fe4aa1ed818998f41a5008480da34a49374e6ce2",
+        "clocks": "Uncapped stock clocks (stock: true, live 2,418-2,424 MHz median / 2,463-2,496 MHz max) on 98c56e3f8 GDN prefill qualification; earlier GB10 decode receipts used a 2,200 MHz GPU clock limit (live 2,184 MHz median / 2,190 MHz max, stock: false, max SM 3,003 MHz on 2564611b5f; nvidia-smi -lgc 300,2200, stock: false, max SM 3,003 MHz on 81ec9cc45, RC 5095a549d, previous pin RC 278683867, opt-in fp8_scaled, and opt-in fp16_scaled qualification; nvidia-smi -lgc 0,2200, active-median 2,184.0 MHz on RC5 48f559942 and RC4 7847797f0 qualification; not stock clocks); earlier cea5baa9 bundled-drafter B-Q6K verify run had no 2,200 MHz limit configured (board.csv peak 2,190 MHz).",
+        "gdn_prefill_pipe_98c56e3f8_qualify": {
+          "engine_commit": "98c56e3f8bf091884ffe7dd903c984fb54993669",
+          "control_commit": "fe4aa1ed818998f41a5008480da34a49374e6ce2",
+          "baseline_basalt_binary_sha256": "c976dd77c6b315095d3975a648a25e0e60276b0fcd9384b2a5b834f7b1566b04",
+          "candidate_basalt_binary_sha256": "dabdb24cfd9e288de537b6c90a1b6b76b1f9bae227077ca483f47d14e4c6513e",
+          "pack_sha256": "abb82cb584a0fa8f3a1233e935f22ba8b20c82a6f254a64573e5338733a4ed48",
+          "expert_profile_sha256": "2a49b086aafad652b0087044751eb3c7efb4db2c520fb8ab34b9b58723c5e69a",
+          "clocks": "Uncapped stock clocks (stock: true; live nvidia-smi A1->B1->B2->A2: 2,418-2,424 MHz median / 2,463-2,496 MHz max, 64.44-65.70 W median / 70.70-71.82 W max, 81.0-84.0 C median / 89.0-90.0 C max)",
+          "ptxas_audit": "All gdn_prompt.cu entry functions compiled on sm_121a with 0 B stack frame, 0 B spill stores, 0 B spill loads (gdn_prepare_fused_kh_kernel<48>/<32> 48 regs, gdn_chunk_fused_kernel<48,64,2> 122 regs, <32,32,3> 162 regs)",
+          "parity": "KL = 0.0 exact match: --spec 0 5/5 (288 tok), --spec 8 --drafter dflash2-nvfp4 5/5 c=1 (288 tok) + 8/8 c=8, --kv nvfp4 5/5 (288 tok), Track B --looped --loop-passes 2 5/5 (288 tok)",
+          "c1_8k_prefill_gain_pct": {"prose": 3.43, "code": 3.66, "conv": 2.94, "structured": 1.97},
+          "c4_8k_prefill_gain_pct": {"prose": 2.83, "code": 3.56, "conv": 3.15, "structured": 2.27},
+          "c8_8k_prefill_gain_pct": {"prose": 3.37, "code": 3.39, "conv": 2.77, "structured": 3.58},
+          "prefill_separation": "12/12 cells strictly separated UP (sep_up=true, +1.97%..+3.66%)",
+          "c1_8k_decode_delta_pct": {"prose": -0.20, "code": -0.59, "conv": 1.72, "structured": -1.34},
+          "c8_8k_decode_gain_pct": {"prose": 2.50, "code": 2.80, "conv": 1.31, "structured": 2.24},
+          "c4_decode_overlap_note": "c=4 structured decode +0.97% (102.88/102.74 -> 103.61/104.00); c=4 prose/code/conv median_agg_decode_tok_s exhibited a symmetric early-completion batch-overlap artifact (B1 code 240.68, A2 conv 209.49, A2 prose 122.12)",
+          "long_ctx_niah": "32K PASS (29,058 prompt tok, BLUE-FALCON-9432) + 60K PASS (54,060 prompt tok, AMBER-ORCHID-6081)",
+          "soak_and_regressions": "16/16 multi-slot soak PASS (5.1s wall), prefill_cancel_sync_test PASS, --lora CLI supported",
+          "receipt_path": "receipts/gb10-basalt-gdn-prefill-pipe-98c56e3f8-20261213/README.md"
+        },
         "rc_train_2564611b5f_qualify": {
           "engine_commit": "2564611b5fa9e4c3aecd01e406f494932b97f44e",
           "control_commit": "642ef8f63ec817258c530940e37c7729fa8e7b0f",
