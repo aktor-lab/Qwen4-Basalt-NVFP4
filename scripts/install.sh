@@ -46,7 +46,7 @@ see NOTICE for bundled RadixArk DFlash2 terms).
 
 Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.legacy_pack):
   Fresh sm_120 install -> bundled-DF2 Pack B-Q6K ONLY (aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4 @
-                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (fa5665091),
+                          9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (7b1c97c15),
                           qwen4-nvfp4-pro6000 (7b4773dbe), and qwen4-nvfp4-rtx5090 (eee32b19b,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
@@ -72,10 +72,10 @@ Tier-to-branch mapping (ENGINE_PIN.json):
   sm_121 (DGX Spark GB10)               -> qwen4-nvfp4-gb10 (98c56e3f8)
   sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (7b4773dbe)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (eee32b19b)
-  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (fa5665091)
+  sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (7b1c97c15)
   sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (33fbafcc4)
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
-  --tier 32gb-5090 is passed on another card, the fa5665091 pin is used. Dry runs read the
+  --tier 32gb-5090 is passed on another card, the 7b1c97c15 pin is used. Dry runs read the
   name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
 
 Options:
@@ -400,9 +400,9 @@ resolve_tier_and_branch() {
       if [[ -z "$gpu_name" ]] || is_rtx5090_name "$gpu_name"; then
         PIN_KEY="qwen4-nvfp4-rtx5090"
       else
-        # eee32b19b (on RC3 63b439c9) is gated on the RTX 5090 only; other 32 GB-class cards stay on fa5665091.
+        # eee32b19b (on RC3 63b439c9) is gated on the RTX 5090 only; other 32 GB-class cards stay on 7b1c97c15.
         PIN_KEY="qwen4-nvfp4"
-        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the fa5665091 pin (qwen4-nvfp4)." >&2
+        echo "[install] --tier 32gb-5090 on '$gpu_name' (not an RTX 5090): using the 7b1c97c15 pin (qwen4-nvfp4)." >&2
       fi
       ;;
     32gb-pro4500)
@@ -1098,7 +1098,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
 
   # Does this pack + pin need the external RadixArk DFlash2 directory?
-  #   bundled + auto_dflash2_default pin (fa5665091, 7b4773dbe, eee32b19b, 98c56e3f8) -> no: dflash2-nvfp4 is used from the pack.
+  #   bundled + auto_dflash2_default pin (7b1c97c15, 7b4773dbe, eee32b19b, 98c56e3f8) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
   #   16 GB (33fbafcc4, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
   #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
