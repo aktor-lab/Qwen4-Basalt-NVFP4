@@ -106,6 +106,14 @@ Pinned to [`5a3210f2c`](https://github.com/aktor-lab/basalt/commit/5a3210f2c159c
 
 Pinned to [`2564611b5`](https://github.com/aktor-lab/basalt/commit/2564611b5fa9e4c3aecd01e406f494932b97f44e) (`qwen4-nvfp4-gb10`: 5-commit `sm_121` RC train `f40aadb42`..`2564611b5` atop `642ef8f63`, 12/12 exact greedy token-ID identity, `stock: false` live `2,184 MHz` median / `2,190 MHz` max vs `3,003 MHz` max, `4K c=1` `+9.73% / +6.57% / +9.55% / +3.16%` and `8K c=1` `+14.91% / +1.31% / +10.26% / +0.05%` across `prose`/`code`/`conv`/`structured`, `c=4` non-separated jitter disclosed, `32K`/`60K` NIAH + `20/20` soak + `prefill_cancel_sync_test`/`--lora`/`--kv nvfp4` PASS; preserving `642ef8f63` cancel-sync fix, `81ec9cc45` opt-in `--kv nvfp4` TC `verify_attn`, `1ed0b204` load-time PEFT `--lora` default OFF, `5095a549d` opt-in Tier-B1 prefill flags, `278683867` hybrid suffix drafter `--suffix-draft 3` ON by default, RC5 [`48f559942`](https://github.com/aktor-lab/basalt/commit/48f559942b375eec1e38e03e17e989fce727be60) + Windows `fseek64` + opt-in `fp16_scaled`/`fp8_scaled`) with explicit bundled `--spec 8 --drafter dflash2-nvfp4 --kv int8 --ple-io mapped`, by **Lasse (`Maxrio9` / `@lasse_ai`)** & **Niklas Lenz (`Nipale-ai` / `@niklaslenz_ai`)**.
 
+#### Active Pin `2564611b5` Highlights (Exact Greedy Token-ID Identity — `2,200 MHz` Cap Disclosed)
+
+Verified at a **`2,200 MHz` GPU clock limit** (`stock: false`, live `2,184 MHz` median / `2,190 MHz` max vs `3,003 MHz` rated max; [RC ABBA receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md) · [Fresh-clone receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-2564611b5f-fresh-clone-20261213/README.md)):
+
+- **Calibrated cold ABBA vs `642ef8f63e` (`prose` / `code` / `conv` / `structured`):** `8K c=1` **`105.64 (+14.91%)` / `123.28 (+1.31%)` / `100.09 (+10.26%)` / `158.96 (+0.05%)`** tok/s (prefill `+1.48%..+2.89%`, `4/4` separated); `4K c=1` **`109.31 (+9.73%)` / `139.28 (+6.57%)` / `104.28 (+9.55%)` / `116.63 (+3.16%)`** tok/s (`4/4` separated); `4K c=4` non-separated jitter disclosed; `4K c=8` decode flat, prefill `+1.41%..+2.34%` (`4/4` separated).
+- **Fresh-clone public user-path verification (`2026-12-13`, `HF_TOKEN` unset, separate cold `c=1` prompt set, `9/9` HTTP 200, `prose` / `code` / `conv`):** short `142.6 / 122.5 / 129.7`, `~4K` `140.3 / 147.0 / 135.9`, `~8K+` `124.9 / 127.0 / 135.9` client tok/s (`120.0 / 124.1 / 130.9` server).
+- **Parity & stability:** `12/12` exact greedy token-ID identity across `--spec 0` and `--spec 8 --drafter dflash2-nvfp4` (greedy token-ID comparison only; logits/KL not measured), `32K`/`60K` NIAH, `20/20` soak, `prefill_cancel_sync_test`, `--lora`, and opt-in `--kv nvfp4` all PASS.
+
 #### RC `5095a549d` Highlights (Default Exact `OFF=0` Parity — `2,200 MHz` Cap Disclosed)
 
 Qualified vs previous pin `278683867` at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 300,2200`, `stock: false`, max SM `3,003 MHz`; [receipt](https://github.com/aktor-lab/Qwen4-Basalt-NVFP4/blob/main/receipts/gb10-basalt-rc-5095a549d-optin-b1-prefill-20261210/README.md)):
@@ -120,7 +128,7 @@ Qualified vs `a771a29d0` at a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 
 - **Cold ABBA prefill:** **4K `+2.181%`** (`3/3` primary above: `prose +1.798%` `4,018.39`, `code +2.166%` `4,014.21`, `conv +2.590%` `3,943.22`; `structured +1.656%` `4,114.04 tok/s`), **8K `+0.896%`** (`2/3` primary above, `0` regressions: `prose +1.220%` `4,305.10`, `code +0.016%` `4,358.50`, `conv +1.478%` `4,282.16`; `structured +1.283%` `4,349.95 tok/s`).
 - **Hybrid suffix drafter (`--suffix-draft 3` ON by default in `basalt --serve` and `basalt-bench`, explicit `--suffix-draft 0` opt-out):** `basalt-bench -t struct --seed 1` `246.2 tok/s` (`92.5%` acc, `6.94` draft len) vs `--suffix-draft 0` `245.7 tok/s` (exact `7,630`-tok `KL = 0.0`); matched copy-paste/edit gains (measured on unified candidate `a95b82821` integrated into `278683867`): `code_edit +13.24%` (`323.01 tok/s`), `copypaste_code +12.12%` (`334.12 tok/s`), `copypaste_json +6.15%` (`324.17 tok/s`), `1,792/1,792` `KL = 0.0`, `0/251` cold false hits, `0%` OFF-path overhead.
 
-#### Default (Exact Parity — RC5 `48f559942` / `a771a29d0` Flag-Off Baseline)
+#### Historical RC5 `48f559942` / `a771a29d0` Baseline (Dec 7 Prompt Corpus — Not Directly Comparable to `2564611b5` ABBA)
 
 Tier-3 qualified vs RC4 `7847797f0` with a **`2,200 MHz` GPU clock limit** (`nvidia-smi -lgc 0,2200`, active-median `2,184.0 MHz`, max SM `3,003 MHz`; not stock clocks):
 
