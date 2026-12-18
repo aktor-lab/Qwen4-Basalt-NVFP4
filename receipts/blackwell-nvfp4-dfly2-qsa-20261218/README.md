@@ -1,37 +1,44 @@
-# Basalt `dfly2-qsa` (`57a3318aa`) — DFly2-QSA Speculative Decoding on NVIDIA Blackwell (`KL = 0.0`)
+# Basalt `dfly2-qsa` (`6be170295`) — DFly2-QSA Speculative Decoding on NVIDIA Blackwell (`KL = 0.0`)
 
 - **Equal Co-Authors:** **Lasse (`Maxrio9` / [@lasse_ai](https://x.com/lasse_ai))** and **Niklas Lenz (`Nipale-ai` / [@niklaslenz_ai](https://x.com/niklaslenz_ai))** under **[@AktorLab](https://x.com/AktorLab)**
 - **Date:** 2026-12-18
-- **Public Engine Pin:** [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt/tree/dfly2-qsa) branch `dfly2-qsa` @ [`57a3318aa`](https://github.com/aktor-lab/basalt/commit/57a3318aa31e0411d625c2c44ac5b8064376707f) (`57a3318aa31e0411d625c2c44ac5b8064376707f`, atop `qwen4-nvfp4` [`7b1c97c15`](https://github.com/aktor-lab/basalt/commit/7b1c97c1553a9f1ed9c7a836c3d87b70ce544820))
-- **Runtime Equivalence Disclosure:** Public `dfly2-qsa` commit `57a3318aa` has 100% functionally identical C++ and CUDA runtime/kernel code to the measured RTX PRO 6000 and RTX PRO 4500 verification build (only comment scrubs and optional env-var test fixture path lookups were applied for public release; `116/116` CPU CTests pass with `0` failures).
+- **Public Engine Pin:** [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt/tree/dfly2-qsa) branch `dfly2-qsa` @ [`6be170295`](https://github.com/aktor-lab/basalt/commit/6be1702950d5f15266829e9bed8e71fb13ae7411) (`6be1702950d5f15266829e9bed8e71fb13ae7411`, atop [`57a3318aa`](https://github.com/aktor-lab/basalt/commit/57a3318aa31e0411d625c2c44ac5b8064376707f) / `qwen4-nvfp4` [`7b1c97c15`](https://github.com/aktor-lab/basalt/commit/7b1c97c1553a9f1ed9c7a836c3d87b70ce544820))
+- **Per-Build Provenance Disclosure (Read First):**
+  - Public `dfly2-qsa` commit `6be170295` cleanly unifies two **strictly orthogonal** `sm_120` optimization patch sets atop `57a3318aa` (zero overlapping files between the PRO 6000 and PRO 4500 delta sets):
+    1. **PRO 6000 component build** (Section 4A): INT8 TC `mma.m16n8k32` batched 2-bit screen, wide-SM `dense_tc` M-tile defaults (`>96 SMs`), batch-only L2-streaming GDN commit, single-launch batched verify tap capture, wide-SM `c=8` `raw_tau_ema` adaptive backoff/boost, and calibrated deep-tail correlated prefix survival — measured on stock `600 W` RTX PRO 6000 (`KL = 0.0`, `128/128` byte-exact).
+    2. **PRO 4500 component build** (Section 5.1A): 32-row double-buffered NVFP4 grouped down with late final-tile PDL launch, CT=1 streaming dispatch (`cap_entries 65..511`), and Q8_0 `cp.async` MMA extended to `ncols=1..3` — measured on stock `200 W` RTX PRO 4500 (`KL = 0.0`, `128/128` byte-exact, `0` offload).
+    3. Both component builds descend from the shared `sm_120` intermediate optimization set (0-ULP Q8_0 `cp.async` MMA `ncols=4..8`, `native_q80_unmasked_mma=1` default on `sm_120`, `hc_fused_batched=1` default on `sm_120` for `T > MAXT`, Pair-ILP batched screen, fused HC Q8_1/BF16 kernels, and SM-aware narrow-SM `c=8` policy), which itself was verified `KL = 0.0` byte-exact on both PRO 4500 and PRO 6000.
+  - **Unified post-merge verification status (`6be170295`):** Verified on CPU with a clean Release Ninja build (`qwen4exp`), **`116/116` CPU CTests PASS**, repo hygiene checks PASS, and `cuda-xray check --arch sm_120a --target-arch sm_121a` (`0/0 B` spills, `VERIFIED_LITMUS_CLEAN`, `Arch-Check (sm_121a): PASS`). **A combined post-merge GPU benchmark run on `6be170295` has NOT been executed yet and is NOT claimed here; all GPU tables below explicitly name their measured build (`PRO 6000 component build`, `PRO 4500 component build`, `57a3318aa`-equivalent base, or `sm_121a` pre-unification dev build).**
 - **Pinned Public Hugging Face Artifacts:**
   - **DFly2-QSA Drafter (BF16 — required by Basalt's `--dfly2-qsa` loader):** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B) (revision `2e61637d692b`, `drafter_best.safetensors`, `sha256:a8f29cccc60aca794bcf5d8621ca3df3c54459aee6c7a8c9e52cde6c512d686a`). Basalt packs 43/73 trunk+head matrices on the fly at load time into **`204.89 MiB`** NVFP4 resident weights (`0 B` persistent drafter KV).
-  - **DFly2-QSA Drafter (FP8, for FP8-capable engines):** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8) (revision `5050c00a080b`, `drafter_best.safetensors`, `sha256:4c1294531b69ab692e842804be0970848745f185492963ede42468f9eef9a7ad`; Basalt `57a3318aa` requires the BF16 checkpoint above).
+  - **DFly2-QSA Drafter (FP8, for FP8-capable engines):** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8) (revision `5050c00a080b`, `drafter_best.safetensors`, `sha256:4c1294531b69ab692e842804be0970848745f185492963ede42468f9eef9a7ad`; Basalt `6be170295` requires the BF16 checkpoint above).
   - **Target Model Pack (verified receipts):** `Qwen4-35B-A3B-NVFP4.basalt` (`46.18 GB`, [`jesdga/Qwen4-35B-A3B-Basalt`](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) rev `85d2c8607e`, `sha256:40f7b2c0449eef1bc0d4002776a88d307df57a3ed9e11b0bddf198e9a153dee9`; compatible with default Pack B-Q6K [`aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4`](https://huggingface.co/aktor-lab/Qwen4-35B-A3B-Basalt-NVFP4) rev `9425d7907248`)
-- **Verdict:** **PASS (`KL = 0.0`)** — `128/128` byte-exact FP32 full-vocab BPLT target logits on `pub_c1_conv`, `8K_prose_off`, and the `16gb` `--kv int8` partial-offload recipe, `64/64` exact greedy slot parity across the verify suite + `14/14` across the broad multi-domain suite + `5/5` across `8K..256K` `16gb` context depths, `c1_graph_captures = 1`, `0` kernel fallbacks, `0/0 B` register spills on `sm_120a`/`sm_121a`.
+- **Verdict:** **PASS (`KL = 0.0` on every measured component build; CPU/static gates PASS on unified `6be170295`)** — `128/128` byte-exact FP32 full-vocab BPLT target logits on both PRO 6000 and PRO 4500 component builds plus the `57a3318aa`-equivalent `16gb` `--kv int8` recipe, `100%` greedy parity across every measured cell/slot, `c1_graph_captures = 1`, `0` kernel fallbacks, `116/116` CPU CTests PASS, and `0/0 B` register spills on `sm_120a`/`sm_121a`.
 
 > **Honest Positioning & Caveats:**
-> - **Choose DFly2-QSA when you need:** **`0 B` persistent drafter KV cache** (`-2,360 MiB` peak VRAM at default `--max-running 64`, `-872 MiB` at `--max-running 16`, `-640 MiB` at 1-user `16gb` `--max-running 1`), **faster per-round latency (`ms/rnd`) than DFlash2 on 8/8 `c=1` workloads (`-1.4%` to `-17.7%`)**, **long-context 128K decode (`412.8` vs `403.5 tok/s` beating DFlash2 with `0 B` draft KV)**, **`2.13×` usable max context on 16 GB cards (`~97.6K` vs `~45.9K` under `<= 15,279 MiB`)**, and zero-offload 32 GB serving.
-> - **Where DFlash2 still leads:** Short-context `c=1` (`code`, `conv`, `structured`) and batched `c=8`/`c=16` `tok/s` due to higher drafter acceptance `tau`, `16gb` partial-offload `c=1 code`, as well as `--kv int8` + opt-in kernel presets on the shipped `qwen4-nvfp4-pro6000` pin.
-> - **Coverage disclosure:** **No RTX 5090 DFly2-QSA receipts are published yet.** Primary zero-`--exp` receipts below are measured on stock RTX PRO 6000 (`600 W`) and stock RTX PRO 4500 (`200 W`, zero offload) on the exact `57a3318aa`-equivalent build; 16 GB cap receipts (Section 5.3) were measured on RTX PRO 6000 under exact `16gb` recipe flags and the `<= 15,279 MiB` usable budget (not a physical RTX 5060 Ti 16 GB); DGX Spark GB10 (`sm_121a`) context is clearly labeled from the pre-unification `sm_121a` development build whose kernels are unified in `57a3318aa`.
+> - **Choose DFly2-QSA when you need:** **`0 B` persistent drafter KV cache** (`-2,360 MiB` peak VRAM at default `--max-running 64`, `-872 MiB` at `--max-running 16`, `-799 MiB` at 32 GB `c=8`, `-640 MiB` at 1-user `16gb` `--max-running 1`), **faster per-round latency (`ms/rnd`) than DFlash2 on 8/8 `c=1` workloads (`-1.4%` to `-17.7%`)**, **high-concurrency `c=16` (`1,654.12 tok/s` beating Plain & DFlash2 on the PRO 6000 component build)**, **long-context decode (`64K` `268.05 tok/s` beating DFlash2 on PRO 4500; `128K` `412.8–443.1 tok/s` with `0 B` draft KV)**, **`2.13×` usable max context on 16 GB cards (`~97.6K` vs `~45.9K` under `<= 15,279 MiB`)**, and zero-offload 32 GB serving.
+> - **Where DFlash2 still leads:** Short-context `c=1` (`code`, `conv`, `structured`) and batched `c=8` `tok/s` due to higher drafter acceptance `tau`, `16gb` partial-offload `c=1 code`, as well as `--kv int8` + opt-in kernel presets on the shipped `qwen4-nvfp4-pro6000` pin.
+> - **Coverage disclosure:** **No RTX 5090 DFly2-QSA receipts are published yet.** **No combined post-merge GPU run on `6be170295` has been executed yet.** Component-build GPU receipts below are clearly separated by measured build; 16 GB cap receipts (Section 5.3) were measured on RTX PRO 6000 under exact `16gb` recipe flags and the `<= 15,279 MiB` usable budget on the `57a3318aa`-equivalent base (not a physical RTX 5060 Ti 16 GB); DGX Spark GB10 (`sm_121a`) context is clearly labeled from the pre-unification `sm_121a` development build.
 
 ---
 
-## 1. Architecture & Out-of-the-Box Zero-`--exp` Defaults (`57a3318aa`)
+## 1. Architecture & Out-of-the-Box Zero-`--exp` Defaults (`6be170295`)
 
 DFly2-QSA (**Query-Sparse Attention** speculative drafter) reuses sparse upper-layer QSA context indices directly from the target model instead of maintaining a persistent per-stream drafter KV cache (**`persistent_drafter_kv = 0 B`**).
 
-Invoking `basalt --dfly2-qsa <drafter_best.safetensors>` with **ZERO `--exp` flags** enables the full verified Blackwell fast path and zero-thrash regime-gated adaptive policy (every knob remains overridable via `--exp`):
+Invoking `basalt --dfly2-qsa <drafter_best.safetensors>` with **ZERO `--exp` flags** enables the full verified Blackwell fast path and SM-aware zero-thrash regime-gated adaptive policy (zero new `--exp` flags added; every existing knob remains overridable via `--exp`):
 
-| Control | Out-of-the-Box Default (`57a3318aa`) | Explicit Override |
+| Control | Out-of-the-Box Default (`6be170295`) | Explicit Override |
 |---|---|---|
 | `dfly2_nvfp4_trunk` / `dfly2_nvfp4_head` | **`1`** (on-load `NVFP4_PLANES`, 43/73 mats, `204.8 MiB`) | `--exp dfly2_nvfp4_trunk=0,dfly2_nvfp4_head=0` |
 | `dfly2_trunk_attn_opt` / `dfly2_head_attn_opt` | **`1`** (Blackwell TC `m16n8k16` / `cp.async` split-K GQA) | `--exp dfly2_trunk_attn_opt=0,dfly2_head_attn_opt=0` |
-| `dfly2_q80_screen` + `dfly2_screen_pdl` | **`1` / `1`** (L2-aware Q8_0 2-bit screen + exact Q8_0 rescore; target `lm_head` untouched) | `--exp dfly2_q80_screen=0` or `dfly2_nvfp4_lm_head=1` |
+| `dfly2_q80_screen` + `dfly2_screen_pdl` | **`1` / `1`** (INT8 TC `mma.m16n8k32` for `9<=B<=16` & L2-cached `5<=B<=8`, 8-warp Pair-ILP DP4A for smaller/narrow batches, exact Q8_0 rescore; target `lm_head` untouched) | `--exp dfly2_q80_screen=0` or `dfly2_nvfp4_lm_head=1` |
 | `dfly2_lm_rows` | **`98304`** (`0.000` vocab-cutoff token loss vs `248,320`) | `--exp dfly2_lm_rows=0` (full) or `65536` |
-| `dfly2_max_t` | **`40`** (`batch > 8`), **`64`** (`batch <= 8`) | `--exp dfly2_max_t=N` |
-| `native_q80_unmasked_mma` | **`0`** (strictly preserved for 0-ULP `KL = 0.0`) | `--exp native_q80_unmasked_mma=1` |
-| `dfly2_adaptive` | **`1`** (Concurrency × Context × online saturation-aware `tau_ema`, passed via 36 B device `DraftMetaBuf`; `c1_graph_captures = 1`, zero host sync) | `--exp dfly2_adaptive=0` or explicit `dfly2_cum_clip` / `dfly2_max_drafts` / `--dfly2-conf-clip` |
+| `dfly2_max_t` | **`16`** (`sm_count <= 96 && batch >= 8`), **`40`** (`batch > 8` wide-SM), **`64`** otherwise | `--exp dfly2_max_t=N` |
+| `native_q80_unmasked_mma` | **`1`** on `sm_120` (`0` on `sm_121`), plus `native_q80_mma_cpasync_2048_kernel` for `sm_120 ncols=1..8` (0-ULP `KL = 0.0` verified) | `--exp native_q80_unmasked_mma=0` |
+| `hc_fused_batched` | **`1`** on `sm_120` strictly for `T > MAXT` (`sm_121` unchanged) | `--exp hc_fused_batched=0` |
+| `dense_tc_mtile_2cta` / `dense_tc_mtile_smem_x` | **`1`** on wide `sm_120` (`sm_count > 96`), **`0`** on `<= 96 SMs` and `sm_121` | `--exp dense_tc_mtile_2cta=0,dense_tc_mtile_smem_x=0` |
+| `dfly2_adaptive` | **`1`** (SM-aware `Concurrency × Context × Online tau_ema` with deep-tail correlated prefix survival `step>=3, S>=0.55, alpha=0.45` and wide-SM `c=8` `raw_tau_ema` backoff/boost; `c1_graph_captures = 1`, zero host sync) | `--exp dfly2_adaptive=0` or explicit `dfly2_cum_clip` / `dfly2_max_drafts` / `--dfly2-conf-clip` |
 
 ---
 
@@ -40,7 +47,7 @@ Invoking `basalt --dfly2-qsa <drafter_best.safetensors>` with **ZERO `--exp` fla
 ```bash
 # 1. Clone and build pinned Basalt dfly2-qsa (CUDA 13.0+, CMake 3.24+, Ninja)
 git clone -b dfly2-qsa https://github.com/aktor-lab/basalt.git
-cd basalt && git checkout 57a3318aa31e0411d625c2c44ac5b8064376707f
+cd basalt && git checkout 6be1702950d5f15266829e9bed8e71fb13ae7411
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DBASALT_MODELS=qwen4exp -DCMAKE_CUDA_ARCHITECTURES=120a    # 121a for DGX Spark GB10
 ninja -C build basalt
@@ -60,16 +67,63 @@ hf download aktor-lab/DFly2-QSA-Qwen4-35B-A3B --revision 2e61637d692b --local-di
 
 ## 3. Hardware, Clock & Power Disclosures
 
-| GPU | Architecture | SMs / L2 / Memory | Power / Clock Disclosure | Build Scope |
+| GPU | Architecture | SMs / L2 / Memory | Power / Clock Disclosure | Measured Build Scope (Honest Provenance) |
 |---|---|---|---|---|
-| **RTX PRO 6000 Blackwell 96 GB** | `sm_120a` | 188 SMs · 128 MiB L2 · 96 GB GDDR7 | **Stock `600.00 W / 3,090 MHz`** (`stock: true`) | Exact `57a3318aa`-equivalent build, ZERO `--exp`, `--kv fp16` (Section 4) |
-| **RTX PRO 4500 Blackwell 32 GB** | `sm_120` | 82 SMs · 64 MiB L2 · 32 GB GDDR7 | **Stock `200.00 W / 3,090 MHz`** (`stock: true`) | Exact `57a3318aa`-equivalent build, ZERO `--exp`, zero offload (Section 5.1) |
-| **DGX Spark GB10 128 GB UMA** | `sm_121a` | 48 SMs · 24 MiB L2 · 128 GB LPDDR5X | Grace Cluster-1 X925 pinned (`taskset -c 15-19`), `--kv fp16` | Pre-unification `sm_121a` dev build context; zero-flag `57a3318aa` re-run pending (Section 5.2) |
+| **RTX PRO 6000 Blackwell 96 GB** | `sm_120a` | 188 SMs · 128 MiB L2 · 96 GB GDDR7 | **Stock `600.00 W / 3,090 MHz`** (`stock: true`) | PRO 6000 component build ABBA vs `57a3318aa`-equiv base (Section 4A) + `57a3318aa`-equiv full baseline (Section 4B); combined post-merge `6be170295` GPU re-run pending |
+| **RTX PRO 4500 Blackwell 32 GB** | `sm_120` | 82 SMs · 64 MiB L2 · 32 GB GDDR7 | **Stock `200.00 W / 3,090 MHz`** (`stock: true`) | PRO 4500 component build ABBA, zero offload (Section 5.1A) + `57a3318aa`-equiv baseline (Section 5.1B); combined post-merge `6be170295` GPU re-run pending |
+| **DGX Spark GB10 128 GB UMA** | `sm_121a` | 48 SMs · 24 MiB L2 · 128 GB LPDDR5X | Grace Cluster-1 X925 pinned (`taskset -c 15-19`), `--kv fp16` | Pre-unification `sm_121a` dev build context; zero-flag `6be170295` re-run pending (Section 5.2) |
 | **RTX 5090 32 GB** | `sm_120` | — | — | **No DFly2-QSA receipts published yet** |
 
 ---
 
-## 4. Primary Receipts — RTX PRO 6000 96 GB (Stock `600 W`, `--kv fp16`, ZERO `--exp`, Same-Build Matched)
+## 4A. PRO 6000 Component-Build Receipts — RTX PRO 6000 96 GB (Stock `600 W`, `--kv fp16`, ZERO `--exp`)
+
+> **Provenance:** Measured on the PRO 6000 component build (unified into `6be170295`; excludes the orthogonal PRO 4500 grouped-NVFP4 / `ncols=1..3` patch set). Common flags: `--serve --gpu 0 --kv fp16 --prompt-cache 0 --mmap-experts --expert-cache 10240 --adapt-swaps 0 --expert-profile data/profiles/qwen4exp-40x256.prof` (`10,240/10,240` experts 100% VRAM-resident, timers OFF, greedy `T=0`, rotated palindromic ABBA `A1 / B1 / B2 / A2`, `reps=3`).
+> **Quality & Static Gates:** `128/128` byte-exact FP32 full-vocab BPLT `KL = 0.0` on `pub_c1_conv` (`sha256:58ea868fc3b12803...`) and `8K_prose_off` (`sha256:2ba663d08ca9ac5b...`), `100%` greedy parity across every cell/slot (`8/8`, `16/16`, `32/32`), `5/5` GPU parity suites PASS, `c1_graph_captures = 1`.
+
+### 4A.1 Palindromic ABBA (`57a3318aa`-Equivalent Base vs PRO 6000 Component Build, `--kv fp16`, ZERO `--exp`)
+
+| Workload | `57a3318aa`-Equiv Base (`A`) | **PRO 6000 Component Build (`B`)** | Delta (`B` vs `A`) | `tau` (`A -> B`) | `ms/rnd` (`A -> B`) | Parity |
+|---|---:|---:|---:|---|---|:---:|
+| `c1_off/prose` | `454.26` (`454.6, 453.9`) | `453.50` (`453.5, 453.5`) | `-0.17%` | `2.032 -> 2.032` | `4.473 -> 4.480` | `EXACT` |
+| `c1_off/code` | `469.64` (`470.3, 468.9`) | `469.03` (`469.1, 468.9`) | `-0.13%` | `2.207 -> 2.207` | `4.699 -> 4.705` | `EXACT` |
+| `c1_off/conv` | `418.40` (`419.1, 417.8`) | `417.59` (`417.6, 417.6`) | `-0.19%` | `1.790 -> 1.790` | `4.279 -> 4.287` | `EXACT` |
+| `c1_off/structured` | `404.75` (`405.3, 404.2`) | `403.95` (`403.9, 404.0`) | `-0.20%` | `1.939 -> 1.939` | `4.792 -> 4.801` | `EXACT` |
+| `ext_c1/math_nat_on` | `859.92` (`861.1, 858.8`) | **`876.71`** (`877.0, 876.4`) | **`+1.95%`** | `4.923 -> 5.020` | `5.725 -> 5.726` | `EXACT` |
+| `ext_c1/code_nat_on` (\*) | `628.92` (`629.8, 628.1`) | `608.87` (`609.1, 608.6`) | `-3.19%` | `3.084 -> 3.012` | `4.904 -> 4.947` | `EXACT` |
+| `ext_c1/14K_code_ret_on` | `855.39` (`868.7, 842.1`) | **`868.38`** (`869.0, 867.8`) | **`+1.52%`** | `5.224 -> 5.224` | `6.109 -> 6.016` | `EXACT` |
+| `ext_c1/29K_doc_ret_on` | `748.65` (`749.0, 748.3`) | **`749.41`** (`749.4, 749.4`) | **`+0.10%`** | `4.655 -> 4.655` | `6.217 -> 6.211` | `EXACT` |
+| `long/128K_prose_off` | `444.37` (`444.4, 444.3`) | `443.13` (`443.1, 443.2`) | `-0.28%` | `2.246 -> 2.246` | `5.053 -> 5.067` | `EXACT` |
+| `c8_off/prose` (`steady / wall`) | `1,297.80 / 1,258.53` | **`1,330.65 / 1,290.16`** | **`+2.53% / +2.51%`** | `1.916 -> 1.916` | `12.172 -> 11.874` | `8/8` |
+| `c8_off/code` (`steady / wall`) | `1,365.51 / 1,335.45` | **`1,383.41 / 1,349.61`** | **`+1.31% / +1.06%`** | `2.075 -> 1.934` | `12.425 -> 11.458` | `8/8` |
+| `c8_off/conv` (`steady / wall`) | `1,221.18 / 1,187.68` | **`1,256.45 / 1,236.87`** | **`+2.89% / +4.14%`** | `1.670 -> 1.145` | `11.247 -> 7.457` | `8/8` |
+| `c8_off/structured` (`steady / wall`) | `1,340.99 / 1,263.05` | **`1,378.80 / 1,304.24`** | **`+2.82% / +3.26%`** | `2.081 -> 2.096` | `13.171 -> 12.838` | `8/8` |
+| **`pub_c8_off` GEOMEAN** | `1,305.20` | **`1,336.33`** | **`+2.39%`** | — | — | `32/32` |
+| **`8K_mixed_c8`** (`steady / wall`) | `1,192.74 / 1,108.88` | **`1,218.82 / 1,130.22`** | **`+2.19% / +1.92%`** | `1.870 -> 1.869` | `13.480 -> 13.220` | `8/8` |
+| **`8K_mixed_c16`** (`steady / wall`) | `1,541.34 / 1,448.28` | **`1,654.12 / 1,534.98`** | **`+7.32% / +5.99%`** | `1.825 -> 1.794` | `20.169 -> 18.693` | `16/16` |
+
+- **Headline `c=16` milestone (`--kv fp16`, ZERO `--exp`):** `8K_mixed_c16` reaches **`1,654.12 tok/s`** steady (`1,534.98` wall), decisively beating both Plain (`1,591.58`, **`+62.5 tok/s`**) and matched DFlash2 (`1,629.81`, **`+24.3 tok/s`**) with `0 B` persistent drafter KV and `16/16` exact greedy parity.
+- **Odd-number audit (`*`):** `ext_c1/code_nat_on` (`256` tokens) measured `628.92 -> 608.87 (-3.19%)` with `acc/prop 174/278 -> 172/293` (`tau 3.084 -> 3.012`). Because `c1_off` had identical `tau` and `ms/rnd` within `0.008 ms`, this is a discrete 2-token step-phase boundary shift from a single deep-tail lifted window shifting subsequent `tau_ema` boundaries in that 256-token trace (exact greedy token parity `EXACT`).
+- **`nsys` `8K_mixed_c16` pure decode attribution:** Pure decode wall dropped **`1,594 ms -> 1,445 ms` (`-149 ms`, `-9.3%`, `90.6%` GPU busy)**: `dense_tc` family `269.58 -> 153.89 ms` (`-115.69 ms`, `-29,101` launches), `q80_screen_score_batch` `22.24 -> ~10.2 ms` (`2.17×`), `hc_fused_batched_kernel` `179.96 -> 173.28 ms` (`-6.68 ms`), `native_down_stream_kernel` `149.38 -> 144.88 ms` (`-4.50 ms`), and `capture_row` -> `capture_rows_batch` `~4.9 -> ~0.3 ms`.
+
+### 4A.2 Companion `--kv int8` Comparison (PRO 6000 Component Build, `reps=2`, ZERO `--exp`)
+
+| Workload (`--kv int8`, ZERO `--exp`) | Plain | DFlash2 | **DFly2-QSA** | Greedy Parity (`Plain == DF2 == QSA`) |
+|---|---:|---:|---:|:---:|
+| `c1_off/prose` | `355.93` | `491.17` (`tau=2.29`) | **`475.49`** (`tau=2.02`) | `EXACT` |
+| `c1_off/code` | `356.10` | `614.42` (`tau=2.94`) | **`474.14`** (`tau=2.31`) | `EXACT` |
+| `c1_off/conv` | `356.12` | `433.92` (`tau=2.17`) | **`439.38`** (`tau=1.74`, beats DF2) | `EXACT` |
+| `c1_off/structured` | `355.50` | `562.08` (`tau=2.67`) | **`536.13`** (`tau=2.64`) | `EXACT` |
+| `128K_prose_off` | `335.72` | `523.30` (`tau=2.56`) | **`492.88`** (`tau=2.37`) | `EXACT` |
+| **`pub_c8_off` GEOMEAN** (`steady`) | `1,316.76` | `1,552.01` | **`1,338.47`** (beats Plain) | `32/32` |
+| `8K_mixed_c8` (`steady`) | `1,221.28` | `1,399.10` | `1,193.17` (wall `1,123.56`) | `8/8` |
+| `8K_mixed_c16` (`steady`) | `1,676.43` | `1,737.08` | `1,576.70` (wall `1,481.34`) | `16/16` |
+
+*Disclosure on `--kv int8` `c=16`: under `--kv int8`, target QSA KV traffic halves (lifting Plain `c=16` to `1,676.4`), while DFly2-QSA's batched attention uses a scalar INT8 path rather than an INT8-dequant MMA path.*
+
+---
+
+## 4B. Baseline Reference Receipts — RTX PRO 6000 96 GB (`57a3318aa`-Equivalent Base, Stock `600 W`, `--kv fp16`, ZERO `--exp`)
 
 Common flags across Plain (`--spec 0`), Matched DFlash2 (`--drafter dflash2-nvfp4 --spec 8`), and DFly2-QSA (`--dfly2-qsa <path>`, ZERO `--exp`): `--serve --gpu 0 --kv fp16 --prompt-cache 0 --mmap-experts --expert-cache 10240 --adapt-swaps 0 --expert-profile data/profiles/qwen4exp-40x256.prof` (`10,240/10,240` experts 100% VRAM-resident, timers OFF, greedy `T=0`, `1` warmup discarded + `3` timed median).
 
@@ -162,7 +216,34 @@ Common flags across Plain (`--spec 0`), Matched DFlash2 (`--drafter dflash2-nvfp
 
 ## 5. Cross-GPU Receipts & Context
 
-### 5.1 RTX PRO 4500 32 GB (`sm_120`, 82 SMs, Stock `200 W`, Exact `57a3318aa`-Equivalent Build, ZERO `--exp`, Zero Offload)
+### 5.1A RTX PRO 4500 32 GB — PRO 4500 Component Build (Stock `200 W`, ZERO `--exp`, Zero Offload)
+
+> **Provenance:** Measured on the PRO 4500 component build (unified into `6be170295`; excludes the orthogonal PRO 6000 patch set). Stock `200 W` TDP, `10,240/10,240` experts 100% VRAM-resident, `0` CPU offload, `0` evictions, `128/128` byte-exact FP32 BPLT `KL = 0.0` (`sha256:eb304c73cffbcaefcb57331612f9fc9f838d5299025d21b59a92f4fb53f28a10`), `7/7` GPU parity suites PASS.
+
+#### Same-Session Palindromic ABBA (`A1 -> B1 -> B2 -> A2`, `reps=3`, Intermediate `sm_120` Base vs PRO 4500 Component Build, ZERO `--exp`)
+
+| Workload | Metric | Base Mean (`A`) | **PRO 4500 Component Build (`B`)** | **Delta (`B` vs `A`)** | Peak VRAM (`B`) | Evictions | Token SHA Parity |
+|---|---|---:|---:|---:|---:|:---:|:---:|
+| **`8K_mixed_c8`** | Steady (`tok/s`) | `602.89` (`591.3, 614.5`) | **`629.03`** (`624.6, 633.5`) | **`+26.14 (+4.33%)`** | `26,141 MiB` | `0` | `8/8` identical |
+| **`8K_mixed_c8`** | Wall (`tok/s`) | `589.75` (`577.8, 601.7`) | **`613.25`** (`609.4, 617.2`) | **`+23.50 (+3.99%)`** | `26,141 MiB` | `0` | `8/8` identical |
+| **`8K_mixed_c4`** | Steady (`tok/s`) | `462.06` (`459.8, 464.4`) | **`475.86`** (`476.9, 474.9`) | **`+13.80 (+2.99%)`** | `24,785 MiB` | `0` | `4/4` identical |
+| **`8K_mixed_c4`** | Wall (`tok/s`) | `427.58` (`424.4, 430.8`) | **`439.20`** (`440.1, 438.3`) | **`+11.62 (+2.72%)`** | `24,785 MiB` | `0` | `4/4` identical |
+| **`8K_prose_off`** | `c=1` (`tok/s`) | `271.75` (`269.6, 273.9`) | **`279.75`** (`283.8, 275.7`) | **`+8.00 (+2.94%)`** (`9.03->8.83 ms/rnd`) | `~23.9 GiB` | `0` | `1/1` identical |
+| **`64K_prose_off`** | `c=1` (`tok/s`) | `265.65` (`263.3, 268.0`) | **`268.05`** (`265.2, 270.9`) | **`+2.40 (+0.90%)`** (`8.93->8.73 ms/rnd`) | `~25.1 GiB` | `0` | `1/1` identical |
+
+#### Matched Same-Build Comparison (PRO 4500 Component Build, Stock `200 W`, ZERO `--exp`)
+
+| Cell | Plain (`--spec 0`) | DFlash2 | **DFly2-QSA** | QSA vs Plain | QSA vs DFlash2 | Peak VRAM (`Plain / DF2 / QSA`) | Greedy Parity |
+|---|---:|---:|---:|---:|---:|:---:|:---:|
+| **`8K_prose_off`** (`c=1`) | `185.0` | `305.5` | **`279.8`** | `1.51×` | `-8.43%` | `0` evictions | `Plain == DF2 == QSA` (`100%`) |
+| **`64K_prose_off`** (`c=1`) | `181.9` | `263.0` | **`268.0`** | **`1.47×`** | **`+1.92%`** | `0` evictions | `Plain == DF2 == QSA` (`100%`) |
+| **`8K_mixed_c4`** (`steady / wall`) | `423.72 / 420.95` | `521.60 / 490.80` | **`475.86 / 439.20`** | `1.12× / 1.04×` | `-8.77% / -10.51%` | `24,412 / 25,582 / 24,785 MiB` (**`-797 MiB`**) | `4/4` base == final\* |
+| **`8K_mixed_c8`** (`steady / wall`) | `625.81 / 623.94` | `670.19 / 635.92` | **`629.03 / 613.25`** | `1.01× / 0.98×` | `-6.14% / -3.56%` | `25,768 / 26,940 / 26,141 MiB` (**`-799 MiB`**) | `8/8` base == final\* |
+
+- **`nsys` `c=8` decode-only attribution:** Total GPU decode kernel time dropped **`3,768.17 -> 3,516.23 ms` (`-251.94 ms`, `-6.69%`, `-1,574.6 µs/round`, `Spillover Check: CLEAN`)**, with `native_down_stream_kernel` dropping **`76.87 -> 61.11 µs` (`-20.5%`, `-137.25 ms`)** after moving `pdl_launch_dependents()` to the final tile eliminated a `97.01 µs` dependent SwiGLU spin-storm.
+- **Disclosures (`*`):** (1) The palindromic ABBA session ran on a workstation with active desktop compositor apps (~3–4% lower absolute `tok/s` than uncontended smoke runs), with palindromic `A1->B1->B2->A2` cancelling thermal/load drift cleanly (`B1` and `B2` both beat `A1` and `A2` on every cell). (2) On `c=4`/`c=8`, `Plain` (`cap_entries=32/64`) vs batched speculative (`cap_entries>=65`) showed pre-existing 1-ULP batch-size tie-break divergence on slot 2 (identical on base and final; `4/4` and `8/8` bit-identical between base and final, and `100%` `Plain == DF2 == QSA` on `c=1` `8K`/`64K` plus `128/128` byte-exact `KL = 0.0`).
+
+### 5.1B RTX PRO 4500 32 GB — `57a3318aa`-Equivalent Baseline Reference (Stock `200 W`, ZERO `--exp`, Zero Offload)
 
 Measured on stock `200 W` TDP (`10,240/10,240` experts 100% VRAM-resident, `0` CPU offload, `0` evictions, timers OFF, `1` warm + `3` timed median per leg, `128/128` byte-exact FP32 full-vocab BPLT `KL = 0.0`, `SHA-256 = eb304c73cffbcaefcb57331612f9fc9f838d5299025d21b59a92f4fb53f28a10`):
 
@@ -179,7 +260,7 @@ Measured on stock `200 W` TDP (`10,240/10,240` experts 100% VRAM-resident, `0` C
 
 ### 5.2 DGX Spark GB10 128 GB UMA (`sm_121a`, Pre-Unification Development Build Context)
 
-> **Provenance note:** Measured on the pre-unification `sm_121a` development build using explicit fast-path `--exp` flags (`taskset -c 15-19`, `--kv fp16`, timers OFF, `1` warm + `3` timed median, `128/128` byte-exact `KL = 0.0`). All `sm_121a` kernels (`native_q80_mma_v8_2048_kernel`, TC `m16n8k16` split-K GQA, batched Q8_0 2-bit screen) are unified in `57a3318aa`; dedicated zero-flag `57a3318aa` re-qualification on GB10 is pending.
+> **Provenance note:** Measured on the pre-unification `sm_121a` development build using explicit fast-path `--exp` flags (`taskset -c 15-19`, `--kv fp16`, timers OFF, `1` warm + `3` timed median, `128/128` byte-exact `KL = 0.0`). All `sm_121a` kernels (`native_q80_mma_v8_2048_kernel`, TC `m16n8k16` split-K GQA, batched Q8_0 2-bit screen) are preserved in `6be170295` (`Arch-Check (sm_121a): PASS`); dedicated zero-flag `6be170295` re-qualification on GB10 is pending.
 
 | Workload | Plain (`--spec 0`) | Matched DFlash2 | DFly2-QSA (`sm_121a` dev build) | DFly2 vs Plain / DFlash2 |
 |---|---:|---:|---:|---|
@@ -194,7 +275,7 @@ Measured on stock `200 W` TDP (`10,240/10,240` experts 100% VRAM-resident, `0` C
 
 ### 5.3 16 GB Blackwell Preset & Cap Receipts (`--kv int8`, `--max-running 1`, ZERO `--exp`)
 
-> **Explicit Hardware Disclosure:** Measured on **RTX PRO 6000 Blackwell (`sm_120a`, stock `600 W`)** using the exact public `16gb` recipe flags (`qwen4exp-40x256-16gb.prof`, `--kv int8 --ple-io direct --mmap-experts --kv-resident 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 --max-running 1`) and evaluated against the **RTX 5060 Ti 16 GB VRAM budget (`16,303 MiB` physical · `<= 15,279 MiB` usable · `<= 15,800 MiB` tight)** — **not** a physical RTX 5060 Ti 16 GB. VRAM footprints (`MiB`), expert-cache slot fit, max context depth, greedy parity, and `KL = 0.0` are 100% architecture-exact for 16 GB `sm_120` cards, while real RTX 5060 Ti 16 GB `tok/s` scales by card memory bandwidth (`448` vs `1,792 GB/s`) and SM count (`36` vs `188`).
+> **Explicit Hardware Disclosure:** Measured on **RTX PRO 6000 Blackwell (`sm_120a`, stock `600 W`)** on the `57a3318aa`-equivalent base build using the exact public `16gb` recipe flags (`qwen4exp-40x256-16gb.prof`, `--kv int8 --ple-io direct --mmap-experts --kv-resident 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 --max-running 1`) and evaluated against the **RTX 5060 Ti 16 GB VRAM budget (`16,303 MiB` physical · `<= 15,279 MiB` usable · `<= 15,800 MiB` tight)** — **not** a physical RTX 5060 Ti 16 GB. VRAM footprints (`MiB`), expert-cache slot fit, max context depth, greedy parity, and `KL = 0.0` are 100% architecture-exact for 16 GB `sm_120` cards, while real RTX 5060 Ti 16 GB `tok/s` scales by card memory bandwidth (`448` vs `1,792 GB/s`) and SM count (`36` vs `188`).
 
 **Default 16 GB Launcher & Raw Presets (requires BF16 `aktor-lab/DFly2-QSA-Qwen4-35B-A3B` rev `2e61637d692b`, packed on load into `204.89 MiB` NVFP4 + `0 B` persistent draft KV):**
 
@@ -265,8 +346,9 @@ Measured on stock `200 W` TDP (`10,240/10,240` experts 100% VRAM-resident, `0` C
 
 | Gate | Status | Evidence |
 |---|:---:|---|
-| **Byte-exact FP32 full-vocab BPLT (`KL = 0.0`)** | **PASS** | `128/128` rows (`127,143,936 B`, `0` byte diffs): PRO 6000 `pub_c1_conv` (`sha256:58ea868fc3b12803a1327fb0bf70207197afc256c7de2ad2c4933b412dddfbd5`) & `8K_prose_off` (`sha256:2ba663d08ca9ac5b1590cc4a3ed75f287a9b5912e03dc3fc45af3fdbf29a4355`); PRO 4500 `8K_prose_off` (`sha256:eb304c73cffbcaefcb57331612f9fc9f838d5299025d21b59a92f4fb53f28a10`); `16gb` `--kv int8` `ec=6300` (`sha256:7ab7d5928f843d511c583a6807a73294f02d07c1ee91bb965e79591a85a01073`) |
-| **Greedy token parity across all workloads** | **PASS** | `14/14` verify cells (`64/64` total slots) + `14/14` broad multi-domain cells + `5/5` `16gb` `8K..256K` context depths (`ec=6300`) exact across Plain == DFlash2 == DFly2-QSA |
-| **Zero graph thrash & zero kernel fallbacks** | **PASS** | `c1_graph_captures = 1` across 32 `c=1` runs, `fallback_calls = 0`, `total_bf16_matrices = 0` (`100%` NVFP4 trunk+head) |
-| **CPU CTest suite (`57a3318aa`)** | **PASS** | `116/116` CPU CTests PASS (`100%`), including `qwen4exp_dfly2_qsa_test`, `qwen4exp_dfly2_timing_test`, `qwen4exp_dense_tc_mtile_plan_test`, `model_layering` |
-| **GPU parity suites & kernel static gates** | **PASS** | `qwen4exp_dfly2_qsa_parity` & `qwen4exp_dfly2_qsa_nvfp4_parity` PASS; `0/0 B` register spills on `sm_120a`/`sm_121a`; `sm_121a` portability clean |
+| **Byte-exact FP32 full-vocab BPLT (`KL = 0.0`)** | **PASS (component builds)** | `128/128` rows (`127,143,936 B`, `0` byte diffs): PRO 6000 component build `pub_c1_conv` (`sha256:58ea868fc3b12803a1327fb0bf70207197afc256c7de2ad2c4933b412dddfbd5`) & `8K_prose_off` (`sha256:2ba663d08ca9ac5b1590cc4a3ed75f287a9b5912e03dc3fc45af3fdbf29a4355`); PRO 4500 component build `8K_prose_off` (`sha256:eb304c73cffbcaefcb57331612f9fc9f838d5299025d21b59a92f4fb53f28a10`); `57a3318aa`-equiv `16gb` `--kv int8` `ec=6300` (`sha256:7ab7d5928f843d511c583a6807a73294f02d07c1ee91bb965e79591a85a01073`) |
+| **Greedy token parity across all workloads** | **PASS (component builds)** | `100%` exact greedy parity on every PRO 6000 component build ABBA & `--kv int8` cell (`8/8`, `16/16`, `32/32`), PRO 4500 component build (`100%` base==final on `c=1/4/8`, `Plain==DF2==QSA` on `c=1` `8K`/`64K`), plus `57a3318aa`-equiv verify/broad/`16gb` suites |
+| **Zero graph thrash & zero kernel fallbacks** | **PASS (component builds)** | `c1_graph_captures = 1`, `fallback_calls = 0`, `total_bf16_matrices = 0` (`100%` NVFP4 trunk+head) |
+| **CPU CTest suite & repo hygiene (`6be170295`)** | **PASS (unified)** | Clean Release Ninja build (`qwen4exp`); **`116/116` CPU CTests PASS (`100%`)**, including `qwen4exp_dfly2_qsa_test` (SM-aware policy + correlated prefix survival), `qwen4exp_dfly2_timing_test`, `qwen4exp_dense_tc_mtile_plan_test`, `model_layering`; `check_isa_isolation.py` (`0` AVX-512 leaks), `check_cu_includes.sh`, `check_stderr_logging.sh`, `check_model_layering.sh` PASS |
+| **`cuda-xray check` (`sm_120a` + `sm_121a`, `6be170295`)** | **PASS (unified)** | All modified kernels/TUs (`iq_kernels.cu` `native_gu_stream_kernel` & `native_down_stream_kernel`, `native_mmvq.cu` `native_q80_mma_cpasync_2048_kernel`, `q80_screen.cu`, `dense_tc.cu`, `dfly2_qsa.cu`, `verify_kernels.cu` `gdn_commit_layers_seg_kernel`): **`0/0 B` spills, `VERIFIED_LITMUS_CLEAN`, `Arch-Check (sm_121a): PASS`** |
+| **Combined post-merge GPU run (`6be170295`)** | **PENDING** | PRO 6000 & PRO 4500 patch sets touch strictly disjoint files and were independently verified `KL = 0.0` on GPU; combined post-merge GPU re-qualification on `6be170295` is scheduled next |

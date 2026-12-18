@@ -13,7 +13,7 @@
 # multi-image fixes). Other cards on 32gb-5090/32gb-pro4500 (RTX PRO 4000/4500/5000): 27d7d9038 (d3ddafb4 +
 # 5 host-only multi-image fixes). 96gb (RTX PRO 6000): RC5 a012d6df (hc_fused_batched=1 +
 # dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 +
-# native_q80_unmasked_mma=1 + 5 multi-image fixes). 16gb: dfly2-qsa 57a3318aa (default DFly2-QSA
+# native_q80_unmasked_mma=1 + 5 multi-image fixes). 16gb: dfly2-qsa 6be170295 (default DFly2-QSA
 # at 64K ctx, --expert-cache 6300, --checkpoint-pool-mib 0; optional --preset speed for 8K ec=6875;
 # opt-in --mode mtp / --mode dflash2 / --mode plain preserved). GB10 (spark): 98c56e3f8 (fe4aa1ed8 +
 # exact FP32 fused GDN conv+chunk prefill; opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for c>=64,
@@ -105,7 +105,7 @@ usage() {
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
 Tiers (32gb-5090 on RTX 5090: RC3 eee32b19b; 32gb-pro4500 and non-5090 cards: 7b1c97c15;
-96gb: 7b4773dbe (= 39f8290b + Prefill P1); 16gb: dfly2-qsa 57a3318aa (default DFly2-QSA 64K); spark: 98c56e3f8. All 5 tiers enable hybrid suffix drafter --suffix-draft 3 by default, --suffix-draft 0 opt-out. scripts/install.sh builds the pinned engine):
+96gb: 7b4773dbe (= 39f8290b + Prefill P1); 16gb: dfly2-qsa 6be170295 (default DFly2-QSA 64K); spark: 98c56e3f8. All 5 tiers enable hybrid suffix drafter --suffix-draft 3 by default, --suffix-draft 0 opt-out. scripts/install.sh builds the pinned engine):
   16gb          RTX 5060 Ti / 5070 Ti / 5080 16 GB (sm_120) — INT8 KV, mmap experts, --checkpoint-pool-mib 0; default DFly2-QSA (--dfly2-qsa <path>, 0 B persistent drafter KV, zero --exp, KL=0.0) at 64K context (--context 65536 --expert-cache 6300, <= 14,924 MiB <= 15,279 MiB usable cap) or --preset speed for 8K peak throughput (--context 8704 --expert-cache 6875, <= 15,232 MiB <= 15,279 MiB). Opt-in fallbacks: --mode mtp (built-in MTP, 8K-128K), --mode dflash2 (8K, pass --dflash2 <dir>), or --mode plain (--spec 0, ec=7000)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (default ctx 32768 with df2_max_t=8,df2_solo_policy=0; --bench or --context 8704 uses peak 8K tuning df2_max_t=40,df2_solo_policy=0,q80p_2048=1; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (7b1c97c15; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
@@ -806,7 +806,7 @@ case "$MODE" in
                 fi
             fi
         fi
-        # Zero --exp flags: Basalt dfly2-qsa (57a3318aa) enables NVFP4 trunk+head packing,
+        # Zero --exp flags: Basalt dfly2-qsa (6be170295) enables NVFP4 trunk+head packing,
         # split-K GQA, Q8_0 2-bit head screening, and adaptive RegimePolicy by default with KL=0.0.
         ARGS+=(--dfly2-qsa "$(abs_path "$DFLY2_QSA")")
         ;;

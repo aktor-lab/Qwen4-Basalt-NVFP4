@@ -50,7 +50,7 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           qwen4-nvfp4-pro6000 (7b4773dbe), and qwen4-nvfp4-rtx5090 (eee32b19b,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
                           so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. On 16 GB (dfly2-qsa
-                          57a3318aa), the default launcher mode is DFly2-QSA at 64K context
+                          6be170295), the default launcher mode is DFly2-QSA at 64K context
                           (--download-weights fetches the BF16 aktor-lab/DFly2-QSA-Qwen4-35B-A3B @
                           2e61637d692b drafter, SHA-256 verified); opt-in --mode dflash2 still
                           requires --dflash2 <dir>.
@@ -75,7 +75,7 @@ Tier-to-branch mapping (ENGINE_PIN.json):
   sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (7b4773dbe)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (eee32b19b)
   sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (7b1c97c15)
-  sm_120 16 GB (5060 Ti/5070 Ti/5080)   -> dfly2-qsa (57a3318aa)
+  sm_120 16 GB (5060 Ti/5070 Ti/5080)   -> dfly2-qsa (6be170295)
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
   --tier 32gb-5090 is passed on another card, the 7b1c97c15 pin is used. Dry runs read the
   name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
@@ -1142,7 +1142,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   # Does this pack + pin need an external drafter?
   #   bundled + auto_dflash2_default pin (7b1c97c15, 7b4773dbe, eee32b19b, 98c56e3f8) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
-  #   16 GB (dfly2-qsa 57a3318aa, speculative_mode dfly2) -> BF16 DFly2-QSA drafter (--dfly2-qsa <path>, 0 B persistent draft KV).
+  #   16 GB (dfly2-qsa 6be170295, speculative_mode dfly2) -> BF16 DFly2-QSA drafter (--dfly2-qsa <path>, 0 B persistent draft KV).
   NEED_EXT_DF2=0
   NEED_DFLY2=0
   if [[ "$PIN_SPEC_MODE" == "dfly2" ]]; then

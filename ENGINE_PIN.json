@@ -135,9 +135,9 @@
       },
       "dfly2-qsa": {
         "branch": "dfly2-qsa",
-        "commit_sha": "57a3318aa31e0411d625c2c44ac5b8064376707f",
-        "previous_commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
-        "engine_change_note": "57a3318aa = 7b1c97c15 + BF16 DFly2-QSA speculative drafter (--dfly2-qsa <path>, 0 B persistent drafter KV, on-load NVFP4 trunk/head packing 204.89 MiB, zero --exp adaptive policy, byte-exact KL = 0.0). Default 16 GB launcher engine (64K context at --expert-cache 6300, <= 14,924 MiB; optional 8K speed preset at --expert-cache 6875, <= 15,232 MiB).",
+        "commit_sha": "6be1702950d5f15266829e9bed8e71fb13ae7411",
+        "previous_commit_sha": "57a3318aa31e0411d625c2c44ac5b8064376707f",
+        "engine_change_note": "6be170295 = 57a3318aa + unified Blackwell sm_120 DFly2-QSA & kernel fast paths (INT8 TC MMA batched 2-bit screen, wide-SM dense_tc mtile defaults, batch-only L2-streaming GDN commit, single-launch batched verify tap capture, wide-SM c=8 raw_tau_ema regime backoff/boost, calibrated deep-tail correlated prefix survival, 32-row double-buffered NVFP4 grouped down with late PDL launch, CT=1 streaming dispatch cap_entries 65..511, Q8_0 cp.async MMA ncols=1..8, sm_120 default native_q80_unmasked_mma & hc_fused_batched; zero new --exp flags, 0/0 B spills on sm_120a/sm_121a, 116/116 CPU CTests). Per-build provenance: RTX PRO 6000 and RTX PRO 4500 KL=0.0 GPU receipts were measured on their respective orthogonal pre-merge component builds; combined post-merge GPU verification on 6be170295 is pending. Default 16 GB launcher engine preserved intact (64K context at --expert-cache 6300, <= 14,924 MiB; optional 8K speed preset at --expert-cache 6875, <= 15,232 MiB).",
         "receipt_path": "receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md",
         "expert_profile": {
           "path": "configs/profiles/qwen4exp-40x256-16gb.prof",
@@ -252,7 +252,7 @@
       "fp8_hf_repo": "aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8",
       "fp8_revision": "5050c00a080b",
       "fp8_sha256": "4c1294531b69ab692e842804be0970848745f185492963ede42468f9eef9a7ad",
-      "notes": "Basalt dfly2-qsa (57a3318aa) requires the BF16 checkpoint above (not the FP8 checkpoint)."
+      "notes": "Basalt dfly2-qsa (6be170295) requires the BF16 checkpoint above (not the FP8 checkpoint)."
     },
     "default_pack": {
       "role": "default (fresh installs); jesdga/Qwen4-35B-A3B-Basalt @ 85d2c8607e (prebuilt_pack) is the documented alternative",

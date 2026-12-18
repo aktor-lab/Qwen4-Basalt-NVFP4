@@ -17,7 +17,7 @@
 
 **Equal Collaborators:** **Lasse ([`Maxrio9`](https://github.com/Maxrio9) / [@lasse_ai](https://x.com/lasse_ai))** & **Niklas Lenz ([`Nipale-ai`](https://github.com/Nipale-ai) / [@niklaslenz_ai](https://x.com/niklaslenz_ai))**
 
-Run **Qwen4-35B-A3B NVFP4** locally on **NVIDIA Blackwell (`sm_120` / `sm_121`)** — from 16 GB (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 24–48 GB (`RTX 5090`, `RTX PRO 4000/4500/5000`) to `RTX PRO 6000 96 GB` and `DGX Spark GB10` — now with pinned **[`aktor-lab/basalt`](https://github.com/aktor-lab/basalt/tree/dfly2-qsa)** (`dfly2-qsa` @ [`57a3318aa`](https://github.com/aktor-lab/basalt/commit/57a3318aa31e0411d625c2c44ac5b8064376707f)) supporting **DFly2-QSA** (`0 B` persistent drafter KV, zero-`--exp` adaptive `RegimePolicy`, lossless `KL = 0.0`) alongside bundled **DFlash2**.
+Run **Qwen4-35B-A3B NVFP4** locally on **NVIDIA Blackwell (`sm_120` / `sm_121`)** — from 16 GB (`RTX 5060 Ti`, `5070 Ti`, `5080`) and 24–48 GB (`RTX 5090`, `RTX PRO 4000/4500/5000`) to `RTX PRO 6000 96 GB` and `DGX Spark GB10` — now with pinned **[`aktor-lab/basalt`](https://github.com/aktor-lab/basalt/tree/dfly2-qsa)** (`dfly2-qsa` @ [`6be170295`](https://github.com/aktor-lab/basalt/commit/6be1702950d5f15266829e9bed8e71fb13ae7411)) supporting **DFly2-QSA** (`0 B` persistent drafter KV, zero-`--exp` adaptive `RegimePolicy`, lossless `KL = 0.0`) alongside bundled **DFlash2**.
 
 Ships as a **single `.basalt` file** (**Pack B-Q6K**, `46.2 GB`, NVFP4 experts + `Q6_K` dense spine + bundled `dflash2-nvfp4`) with pinned, parity-verified [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt) builds — no conversion or extra drafter download on 32 GB, 96 GB, or Spark. See [DFly2-QSA Speculative Decoding](#dfly2-qsa-speculative-decoding-0-b-persistent-drafter-kv-lossless-kl--00) and [Experimental Features](#experimental-features).
 
@@ -29,24 +29,24 @@ Ships as a **single `.basalt` file** (**Pack B-Q6K**, `46.2 GB`, NVFP4 experts +
 ## DFly2-QSA Speculative Decoding (`0 B` Persistent Drafter KV, Lossless `KL = 0.0`)
 
 > **Honest Positioning — When to Pick DFly2-QSA vs DFlash2:**
-> - **Choose DFly2-QSA when you want:** **`0 B` persistent drafter KV cache** (**`-2,360 MiB`** peak VRAM at default `--max-running 64`, **`-872 MiB`** at `--max-running 16`, **`-640 MiB`** at 1-user `16gb` `--max-running 1`), **faster per-round latency (`ms/rnd`) on 8/8 `c=1` workloads (`-1.4%` to `-17.7%`)**, **128K long-context decode (`412.8` vs `403.5 tok/s` beating DFlash2 with `0 B` draft KV)**, **`2.13×` usable max context on 16 GB cards (`~97.6K` vs `~45.9K` under `<= 15,279 MiB`)**, and zero-offload 32 GB Blackwell serving.
-> - **Where DFlash2 still leads:** Short-context `c=1` `code`/`conv`/`structured` and batched `c=8`/`c=16` `tok/s` on higher drafter acceptance `tau`, `16gb` partial-offload `c=1 code`, plus `--kv int8` + opt-in kernel presets on the shipped `qwen4-nvfp4-pro6000` pin.
-> - **Coverage note:** **No RTX 5090 DFly2-QSA receipts are published yet.** 16 GB cap receipts below were measured on RTX PRO 6000 under exact `16gb` recipe flags and the `<= 15,279 MiB` usable budget (not a physical RTX 5060 Ti 16 GB; see disclosure below).
+> - **Choose DFly2-QSA when you want:** **`0 B` persistent drafter KV cache** (**`-2,360 MiB`** peak VRAM at default `--max-running 64`, **`-872 MiB`** at `--max-running 16`, **`-799 MiB`** at 32 GB `c=8`, **`-640 MiB`** at 1-user `16gb` `--max-running 1`), **faster per-round latency (`ms/rnd`) on 8/8 `c=1` workloads (`-1.4%` to `-17.7%`)**, **high-concurrency `c=16` (`1,654.1 tok/s`, beating Plain & matched DFlash2 on the PRO 6000 component build)**, **long-context decode (`64K` `268.05 tok/s` beating DFlash2 on PRO 4500; `128K` `412.8–443.1 tok/s` with `0 B` draft KV)**, **`2.13×` usable max context on 16 GB cards (`~97.6K` vs `~45.9K` under `<= 15,279 MiB`)**, and zero-offload 32 GB Blackwell serving.
+> - **Where DFlash2 still leads:** Short-context `c=1` `code`/`conv`/`structured` and batched `c=8` `tok/s` on higher drafter acceptance `tau`, `16gb` partial-offload `c=1 code`, plus `--kv int8` + opt-in kernel presets on the shipped `qwen4-nvfp4-pro6000` pin.
+> - **Per-build provenance & coverage disclosure:** `6be170295` unifies two orthogonal `sm_120` optimization series (PRO 6000 & PRO 4500 component builds, zero overlapping files) on top of `57a3318aa`, verified on CPU (`116/116` CTests, `cuda-xray check` `0/0 B` spills / `sm_121a: PASS`). **Each GPU receipt below is labeled with the exact component build it was measured on — no combined post-merge GPU run on `6be170295` is claimed (post-merge GPU re-qualification is pending).** **No RTX 5090 DFly2-QSA receipts are published yet.** 16 GB cap receipts below were measured on RTX PRO 6000 under exact `16gb` recipe flags and the `<= 15,279 MiB` usable budget on the `57a3318aa`-equivalent base (not a physical RTX 5060 Ti 16 GB; see disclosure below).
 
 ### Pinned Public Artifacts (`dfly2-qsa`)
 
-- **Engine:** [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt/tree/dfly2-qsa) branch `dfly2-qsa` @ [`57a3318aa`](https://github.com/aktor-lab/basalt/commit/57a3318aa31e0411d625c2c44ac5b8064376707f) (`57a3318aa31e0411d625c2c44ac5b8064376707f`, atop `qwen4-nvfp4` @ [`7b1c97c15`](https://github.com/aktor-lab/basalt/commit/7b1c97c1553a9f1ed9c7a836c3d87b70ce544820))
+- **Engine:** [`aktor-lab/basalt`](https://github.com/aktor-lab/basalt/tree/dfly2-qsa) branch `dfly2-qsa` @ [`6be170295`](https://github.com/aktor-lab/basalt/commit/6be1702950d5f15266829e9bed8e71fb13ae7411) (`6be1702950d5f15266829e9bed8e71fb13ae7411`, atop [`57a3318aa`](https://github.com/aktor-lab/basalt/commit/57a3318aa31e0411d625c2c44ac5b8064376707f) / `qwen4-nvfp4` @ [`7b1c97c15`](https://github.com/aktor-lab/basalt/commit/7b1c97c1553a9f1ed9c7a836c3d87b70ce544820))
 - **DFly2-QSA Drafter (BF16 — required by Basalt's `--dfly2-qsa` loader):** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B) (rev `2e61637d692b`, `drafter_best.safetensors`). Basalt packs 43/73 trunk+head matrices on the fly at load time into **`204.89 MiB`** NVFP4 resident weights (`0 B` persistent drafter KV).
-- **DFly2-QSA Drafter (FP8, for FP8-capable engines):** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8) (rev `5050c00a080b`, `drafter_best.safetensors`; Basalt `57a3318aa` requires the BF16 checkpoint above).
+- **DFly2-QSA Drafter (FP8, for FP8-capable engines):** [`aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8`](https://huggingface.co/aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8) (rev `5050c00a080b`, `drafter_best.safetensors`; Basalt `6be170295` requires the BF16 checkpoint above).
 - **Full Receipt:** **[`receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md`](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md)**
 
 ### Zero-Flag Usage (`--dfly2-qsa`, Zero `--exp` Flags Required)
 
-On-load NVFP4 trunk/head packing, Blackwell Tensor Core / `cp.async` split-K GQA, L2-aware Q8_0 2-bit draft LM head screening (`98,304` shortlist with exact Q8_0 rescoring), and the zero-sync `Concurrency × Context × Online tau_ema` adaptive policy are all enabled by default with `0 B` persistent drafter KV and byte-exact `KL = 0.0`:
+On-load NVFP4 trunk/head packing, Blackwell Tensor Core / `cp.async` split-K GQA, INT8 Tensor Core MMA & L2-aware Q8_0 2-bit draft LM head screening (`98,304` shortlist with exact Q8_0 rescoring), 32-row double-buffered NVFP4 grouped MoE streaming with late PDL launch, Q8_0 `cp.async` MMA (`ncols=1..8`), wide-SM `dense_tc` M-tile & batch-only L2-streaming GDN commit, and the SM-aware zero-sync `Concurrency × Context × Online tau_ema` adaptive policy (with deep-tail correlated prefix survival) are all enabled by default with `0 B` persistent drafter KV and byte-exact `KL = 0.0`:
 
 ```bash
 git clone -b dfly2-qsa https://github.com/aktor-lab/basalt.git
-cd basalt && git checkout 57a3318aa31e0411d625c2c44ac5b8064376707f
+cd basalt && git checkout 6be1702950d5f15266829e9bed8e71fb13ae7411
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBASALT_MODELS=qwen4exp -DCMAKE_CUDA_ARCHITECTURES=120a
 ninja -C build basalt     # use -DCMAKE_CUDA_ARCHITECTURES=121a for DGX Spark GB10
 
@@ -58,30 +58,43 @@ hf download aktor-lab/DFly2-QSA-Qwen4-35B-A3B --revision 2e61637d692b --local-di
   --dfly2-qsa ./weights/dfly2-qsa-bf16/drafter_best.safetensors
 ```
 
-### Verified Receipts — RTX PRO 6000 96 GB (Stock `600 W`, `--kv fp16`, Zero `--exp`, Same-Build Matched)
+### Verified Component-Build Receipts (Zero `--exp`, Byte-Exact `KL = 0.0`)
 
-Timers OFF, `1` warmup + `3` timed median, greedy `T=0`, **`KL = 0.0`** (`128/128` byte-exact FP32 full-vocab BPLT on `pub_c1_conv` & `8K_prose_off`, `64/64` exact greedy slot parity on the verify suite, `14/14` on the broad suite, `c1_graph_captures = 1`):
+> **Provenance:** Each table below reports the exact component build measured on its target GPU prior to unifying both orthogonal `sm_120` patch sets into `6be170295`. Combined post-merge GPU verification on `6be170295` is pending.
 
-| Workload | Plain (`--spec 0`) | Matched DFlash2 (`--kv fp16`) | **DFly2-QSA (Zero `--exp`)** | DFly2 vs Plain / DFlash2 |
+#### RTX PRO 6000 96 GB — Component Build ABBA vs `57a3318aa`-Equivalent Base (Stock `600 W`, `--kv fp16`, Zero `--exp`)
+
+Same-session palindromic ABBA (`A1 / B1 / B2 / A2`, `reps=3`, greedy `T=0`, **`128/128` byte-exact FP32 BPLT `KL = 0.0`**, `100%` greedy parity across every cell/slot, `c1_graph_captures = 1`):
+
+| Workload (`--kv fp16`, ZERO `--exp`) | `57a3318aa`-Equiv Base | **PRO 6000 Component Build** | Delta vs Base | Notes |
 |---|---:|---:|---:|---|
-| **`c=1` Think OFF** (`prose` / `code` / `conv` / `struct`) | `326.2 / 326.7 / 326.3 / 326.0` | `453.7 / 522.8 / 448.3 / 450.9` | **`454.6 / 470.2 / 418.9 / 405.2`** | **`1.37×`** Plain mean · **`94.3%`** DF2 (**beats DF2 on prose**; faster `ms/rnd` on **8/8 `c=1` cells**; **`-2,360 MiB`** VRAM at default `--max-running 64`) |
-| **`c=1` Think ON** (`prose` / `code` / `conv` / `struct`) | `326.0 / 326.1 / 326.2 / 325.5` | `509.7 / 432.3 / 517.0 / 498.9` | **`471.8 / 415.4 / 455.3 / 496.1`** | `gm4 458.7` (`1.41×` Plain · **`93.9%`** DF2; `struct` `99.4%` DF2) |
-| **`8K_prose_on` / `128K_prose_off`** (`c=1`, `0 B` draft KV) | `327.1` / `311.5` | `497.9` / `403.5` | **`505.1`** / **`412.8`** | **Beats DFlash2 on both (`+1.5%` / `+2.3%`)** with `0 B` draft KV |
-| **`14K_code_ret_on` / `29K_doc_ret_on`** (`c=1`) | `325.1` / `323.9` | `986.1` / `827.4` | **`889.8`** / **`720.1`** | **`2.74×`** / **`2.22×`** Plain (`90.2%` / `87.0%` DF2) |
-| **Batched `pub c=8` OFF** (`prose` / `code` / `conv` / `struct`, steady) | `1252.5 / 1274.7 / 1281.4 / 1273.5` | `1348.8 / 1501.6 / 1317.3 / 1502.5` | **`1295.1 / 1360.5 / 1217.8 / 1339.8`** | `+3.4%` / `+6.7%` / **`-5.0%`**\* / `+5.2%` vs Plain (wall `1252.1 / 1330.8 / 1180.8 / 1266.3`) |
-| **Batched `8K_mixed` `c=8` / `c=16`** (`steady / wall`) | `1178.0 / 1167.3` · `1591.6 / 1576.5` | `1322.0 / 1232.5` · `1629.8 / 1551.3` | **`1191.1 / 1105.5`** · **`1538.4 / 1439.3`** | `c=8` `+1.1%` steady vs Plain · `c=16` `-3.3%` steady · **`-872 MiB`** peak VRAM vs DF2 |
+| **`8K_mixed_c16`** (`steady / wall`) | `1,541.34 / 1,448.28` | **`1,654.12 / 1,534.98`** | **`+7.32% / +5.99%`** | **Beats Plain (`1,591.6`) by `+62.5 tok/s` & matched DFlash2 (`1,629.8`) by `+24.3 tok/s`** (`16/16` exact) |
+| **`pub_c8_off` geomean** (`steady`) | `1,305.20` | **`1,336.33`** | **`+2.39%`** | All 4 cells faster (`32/32` exact); `c8_conv` wall `+4.14%` (`1,187.7 -> 1,236.9`) |
+| **`8K_mixed_c8`** (`steady / wall`) | `1,192.74 / 1,108.88` | **`1,218.82 / 1,130.22`** | **`+2.19% / +1.92%`** | `8/8` exact |
+| **`math_nat_on` / `14K_code_ret_on`** (`c=1`) | `859.92` / `855.39` | **`876.71`** / **`868.38`** | **`+1.95%`** / **`+1.52%`** | Deep-tail correlated survival (`math_nat_on` `tau 4.923 -> 5.020`) |
+| **`pub_c1_off`** (`prose / code / conv / struct`) | `454.3 / 469.6 / 418.4 / 404.8` | **`453.5 / 469.0 / 417.6 / 404.0`** | `-0.13%..-0.20%` (noise) | Identical `tau` on all 4; solo L2-cached GDN preserved |
+| **`128K_prose_off`** (`c=1`) | `444.37` | **`443.13`** | `-0.28%` (noise) | `tau 2.246 == 2.246`, `1/1` exact |
+| **`code_nat_on`** (`c=1`, flagged\*) | `628.92` | `608.87` | `-3.19%`\* | Discrete 2-token step-phase boundary shift (`acc 174 -> 172`, exact greedy parity) |
 
-*\*Honest disclosures:*
-- *`pub c=8 conv` (`-5.0%` vs Plain) reflects low free-form conversational acceptance (`tau = 1.67`), matching the same behavior seen on FITQ.*
-- *Apples-to-apples vs shipped `qwen4-nvfp4-pro6000` (`618.8 / 465.2 / 455.3 / 554.1`): the shipped DFlash2 pin ran Pack B-Q6K with `--kv int8`, `--ple-io ram`, Think ON, and opt-in `--exp` tuning flags (`Plain 355.7`), whereas the matched receipts above enforce strict `--kv fp16` + 0-ULP exact `KL = 0.0` (`Plain 326.2`). Within the same `--kv fp16` 0-ULP build, DFly2-QSA delivers `92.0%–94.3%` of DFlash2 at `c=1` with faster `ms/rnd` on all 8 cells and `-2,360 MiB` peak VRAM.*
+*Companion `--kv int8` PRO 6000 component build comparison & `57a3318aa`-equivalent full 14-cell / Think-ON baseline tables (including `-2,360 MiB` peak VRAM at `--max-running 64` and `-872 MiB` at `--max-running 16`) are in [`receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md`](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md).*
 
-**Cross-GPU Receipts & Context (full tables in [`receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md`](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md)):**
-- **RTX PRO 4500 32 GB (`sm_120`, stock `200 W`, exact `57a3318aa`-equivalent build, ZERO `--exp`, zero offload):** `10,240/10,240` experts 100% VRAM-resident (`0` CPU offload, `0` evictions, `128/128` byte-exact `KL = 0.0`): `8K_prose_off` **`287.4`**, `8K_prose_on` **`329.5`**, `8K_code_off` **`241.9`**, `8K_pub_conv_off` **`243.8`**, `8K_pub_conv_on` **`340.9`**, `64K_prose_off` **`280.0`**, `8K_mixed c=4` **`465.0 / 432.5`** (`steady/wall`), `8K_mixed c=8` **`579.8 / 558.2`** (`steady/wall`).
-- **DGX Spark GB10 128 GB UMA (`sm_121a`, pre-unification development build; zero-flag `57a3318aa` re-run pending):** `8K prose c=1` **`82.3 tok/s`** (`-0.18 ms/rnd` vs DFlash2), `128K prose c=1` **`86.0 tok/s`** (`+32.3%` vs Plain, `0 B` draft KV), `8K mixed c=8` **`270.7 tok/s`** (**`+11.0%`** over DFlash2), `c=16` **`310.7 tok/s`** (**`+1.9%`** over DFlash2, `16/16` exact greedy parity), `128/128` byte-exact `KL = 0.0`.
+#### RTX PRO 4500 32 GB — Component Build ABBA (Stock `200 W`, Zero `--exp`, Zero Offload)
+
+Same-session palindromic ABBA (`A1 / B1 / B2 / A2`, `reps=3`, `10,240/10,240` experts 100% VRAM-resident, `0` offload, `0` evictions, **`128/128` byte-exact FP32 BPLT `KL = 0.0`**, `100%` token SHA parity):
+
+| Workload (ZERO `--exp`, `0` offload) | Intermediate `sm_120` Base | **PRO 4500 Component Build** | Delta | Notes |
+|---|---:|---:|---:|---|
+| **`8K_mixed_c8`** (`steady / wall`) | `602.89 / 589.75` | **`629.03 / 613.25`** | **`+4.33% / +3.99%`** | `26,141 MiB` peak (**`-799 MiB`** vs DFlash2 `26,940 MiB`), `8/8` SHA parity |
+| **`8K_mixed_c4`** (`steady / wall`) | `462.06 / 427.58` | **`475.86 / 439.20`** | **`+2.99% / +2.72%`** | `24,785 MiB` peak (**`-797 MiB`** vs DFlash2 `25,582 MiB`), `4/4` SHA parity |
+| **`8K_prose_off`** (`c=1`) | `271.75` | **`279.75`** | **`+2.94%`** | `ms/rnd 9.03 -> 8.83`, `1.51×` Plain (`185.0`), `Plain == DF2 == QSA` |
+| **`64K_prose_off`** (`c=1`) | `265.65` | **`268.05`** | **`+0.90%`** | **Beats same-build DFlash2 (`263.0`) by `+1.92%`** (`1.47×` Plain `181.9`), `Plain == DF2 == QSA` |
+
+**Cross-GPU Context (full tables in [`receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md`](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md)):**
+- **DGX Spark GB10 128 GB UMA (`sm_121a`, pre-unification development build; zero-flag `6be170295` re-run pending):** `8K prose c=1` **`82.3 tok/s`** (`-0.18 ms/rnd` vs DFlash2), `128K prose c=1` **`86.0 tok/s`** (`+32.3%` vs Plain, `0 B` draft KV), `8K mixed c=8` **`270.7 tok/s`** (**`+11.0%`** over DFlash2), `c=16` **`310.7 tok/s`** (**`+1.9%`** over DFlash2, `16/16` exact greedy parity), `128/128` byte-exact `KL = 0.0`.
 
 ### 16 GB Blackwell Default (`--tier 16gb` -> DFly2-QSA `64K`, `--kv int8`, `--max-running 1`, Zero `--exp`)
 
-`./tools/start.sh --tier 16gb` now defaults to **DFly2-QSA at 64K context** (`--mode dfly2`, `--max-context 65536`, `--expert-cache 6300`, `--checkpoint-pool-mib 0`, `<= 14,924 MiB <= 15,279 MiB`), with **`--preset speed`** (`--max-context 8704`, `--expert-cache 6875`, `<= 15,232 MiB <= 15,279 MiB`) available for 8K peak throughput. `./scripts/install.sh --tier 16gb --download-weights` builds `aktor-lab/basalt` `dfly2-qsa` (`57a3318aa`) and downloads the required **BF16** drafter (`aktor-lab/DFly2-QSA-Qwen4-35B-A3B`, rev `2e61637d692b`), which Basalt packs on load into **`204.89 MiB`** NVFP4 + **`0 B`** persistent drafter KV. Opt-in fallbacks (`--mode mtp`, `--mode dflash2 --dflash2 <dir>`, `--mode plain`) remain available.
+`./tools/start.sh --tier 16gb` defaults to **DFly2-QSA at 64K context** (`--mode dfly2`, `--max-context 65536`, `--expert-cache 6300`, `--checkpoint-pool-mib 0`, `<= 14,924 MiB <= 15,279 MiB`), with **`--preset speed`** (`--max-context 8704`, `--expert-cache 6875`, `<= 15,232 MiB <= 15,279 MiB`) available for 8K peak throughput. `./scripts/install.sh --tier 16gb --download-weights` builds `aktor-lab/basalt` `dfly2-qsa` (`6be170295`) and downloads the required **BF16** drafter (`aktor-lab/DFly2-QSA-Qwen4-35B-A3B`, rev `2e61637d692b`), which Basalt packs on load into **`204.89 MiB`** NVFP4 + **`0 B`** persistent drafter KV. Opt-in fallbacks (`--mode mtp`, `--mode dflash2 --dflash2 <dir>`, `--mode plain`) remain available.
 
 **Exact Qwen4-35B-A3B KV-Cache Formula & VRAM Delta Scaling:**
 - **10 full-attention (QSA) layers** (`10 × 2 kv_heads × 256 head_dim × 2 (K+V)`): **`20,480 B/tok`** (`20.00 KiB/tok`) at `--kv fp16`; **`10,560 B/tok`** raw (`10.3125 KiB/tok`) / **`~11.81 KiB/tok`** live Basalt `--kv int8` (incl. QSA indexer/RoPE). **`30` GDN linear layers:** **`0 B/tok`**, **`62.8125 MiB/slot`** O(1) fixed state.
@@ -104,7 +117,7 @@ Timers OFF, `1` warmup + `3` timed median, greedy `T=0`, **`KL = 0.0`** (`128/12
 
 *(Raw `basalt` flags for both `64K` `ec=6300` and `8K` `ec=6875` presets are also documented in [`receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md`](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md#53-16-gb-blackwell-preset--cap-receipts---kv-int8---max-running-1-zero---exp).)*
 
-> **16 GB Cap Hardware Disclosure:** The side-by-side 16 GB cap measurements below were run on **RTX PRO 6000 Blackwell (`sm_120a`, stock `600 W`)** under the exact `16gb` recipe flags and **`<= 15,279 MiB`** usable budget (**not** a physical RTX 5060 Ti 16 GB). Peak VRAM (MiB), max context depth, expert cache residency, greedy parity, and `KL = 0.0` are exact for 16 GB `sm_120` cards, while real RTX 5060 Ti 16 GB `tok/s` scales by card bandwidth/SMs (`448` vs `1,792 GB/s`, `36` vs `188` SMs).
+> **16 GB Cap Hardware Disclosure:** The side-by-side 16 GB cap measurements below were run on **RTX PRO 6000 Blackwell (`sm_120a`, stock `600 W`)** on the `57a3318aa`-equivalent base build under the exact `16gb` recipe flags and **`<= 15,279 MiB`** usable budget (**not** a physical RTX 5060 Ti 16 GB). Peak VRAM (MiB), max context depth, expert cache residency, greedy parity, and `KL = 0.0` are exact for 16 GB `sm_120` cards, while real RTX 5060 Ti 16 GB `tok/s` scales by card bandwidth/SMs (`448` vs `1,792 GB/s`, `36` vs `188` SMs).
 
 | Mode (`16gb` recipe, `--kv int8`, `--max-running 1`) | Peak VRAM (`MiB`) | `c=1 prose` (`tok/s`) | `c=1 code` (`tok/s`) | Max Context `<= 15,279 MiB` | Highlight / Honest Tradeoff |
 |---|---:|---:|---:|---:|---|
@@ -168,7 +181,7 @@ All flagship numbers are **lossless greedy (`T=0`), cold 8K prompts, `c=1` DFlas
 | **96 GB Workstation** (`sm_120`) | RTX PRO 6000 Blackwell | `96gb` | `7b4773dbe` (`qwen4-nvfp4-pro6000`) | **`618.8 / 465.2 / 455.3`** | `KL=0.0` · `8K` prefill `+10.8%..+16.4%` · `c=64` `+6.1%..+7.2%` | [P1](receipts/rtxpro6000-basalt-prefill-p1-789312cb4-20261211/README.md) · [RC5](receipts/rtxpro6000-rc5-a012d6df-qualify-20261207/RESULTS.md) |
 | **32 GB Flagship** (`sm_120`) | RTX 5090 32 GB | `32gb-5090` | `eee32b19b` (`qwen4-nvfp4-rtx5090`) | **`585.3 / 505.5 / 493.6`** | `896/896` + `12/12` exact · `c=8` `159.8` / stream | [B-Q6K](receipts/rtx5090-63b439c9-bq6k-speed-20261208/RESULTS.md) |
 | **24–48 GB Workstation** (`sm_120`) | RTX PRO 4000 / 4500 / 5000 | `32gb-pro4500` | `7b1c97c15` (`qwen4-nvfp4`) | **`358.3`** (RC1 `8k-c1`) | `+7.8% c=4 / +6.3% c=8` decode · `8K` PF `+2.7%..+2.8%` · `KL=0.0` | [RC](receipts/sm120-pro4500-basalt-rc-train-7b1c97c15-20261213/README.md) · [Suffix](receipts/sm120-basalt-hybrid-suffix-drafter-20261213/README.md) |
-| **16 GB Consumer** (`sm_120`) | RTX 5060 Ti / 5070 Ti / 5080 | `16gb` | `57a3318aa` (`dfly2-qsa`, default `64K` DFly2-QSA) | **`155.2 / 124.2 / —`** (legacy DF2 gen) | Default `64K` `ec=6300` (`<=14,924 MiB`) · `--preset speed` `8K` `ec=6875` (`<=15,232 MiB`) · `KL=0.0` | [DFly2 16 GB](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md) · [Legacy 16 GB](receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md) |
+| **16 GB Consumer** (`sm_120`) | RTX 5060 Ti / 5070 Ti / 5080 | `16gb` | `6be170295` (`dfly2-qsa`, default `64K` DFly2-QSA) | **`155.2 / 124.2 / —`** (legacy DF2 gen) | Default `64K` `ec=6300` (`<=14,924 MiB`) · `--preset speed` `8K` `ec=6875` (`<=15,232 MiB`) · `KL=0.0` | [DFly2 16 GB](receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md) · [Legacy 16 GB](receipts/rtx5060ti-16gb-repin-ea100a1e-ac2ea854-20261206/RESULTS.md) |
 | **Unified Arm64** (`sm_121`) | DGX Spark GB10 121 GiB | `spark` | `98c56e3f8` (`qwen4-nvfp4-gb10`) | **`105.6 / 123.3 / 100.1`** (8K ABBA) | `8K` PF `+2.0%..+3.7%` (`12/12` UP) · `c=8` `+1.3%..+2.8%` · `KL=0.0` | [PF](receipts/gb10-basalt-gdn-prefill-pipe-98c56e3f8-20261213/README.md) · [RC](receipts/gb10-basalt-sm121-rc-train-2564611b5f-20261212/README.md) |
 | **Multi-GPU** (`sm_120`) | 2+ Blackwell GPUs | `-- --gpu 0,1 --gpu-mode peer` | `qwen4-nvfp4` | Peer expert tiering | Full multi-GPU residency | — |
 
