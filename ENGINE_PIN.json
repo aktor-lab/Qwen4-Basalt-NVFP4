@@ -133,6 +133,49 @@
         "optin_fp16s_receipt_path": "receipts/gb10-fp16-scaled-gdn-optin-20261207/RESULTS.md",
         "optin_fp8s_receipt_path": "receipts/gb10-fp8-scaled-gdn-optin-20261208/RESULTS.md"
       },
+      "dfly2-qsa": {
+        "branch": "dfly2-qsa",
+        "commit_sha": "57a3318aa31e0411d625c2c44ac5b8064376707f",
+        "previous_commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
+        "engine_change_note": "57a3318aa = 7b1c97c15 + BF16 DFly2-QSA speculative drafter (--dfly2-qsa <path>, 0 B persistent drafter KV, on-load NVFP4 trunk/head packing 204.89 MiB, zero --exp adaptive policy, byte-exact KL = 0.0). Default 16 GB launcher engine (64K context at --expert-cache 6300, <= 14,924 MiB; optional 8K speed preset at --expert-cache 6875, <= 15,232 MiB).",
+        "receipt_path": "receipts/blackwell-nvfp4-dfly2-qsa-20261218/README.md",
+        "expert_profile": {
+          "path": "configs/profiles/qwen4exp-40x256-16gb.prof",
+          "sha256": "ac2ea85465dc54f66cd829cc1d9bbfb322978048c5c14a6d506136bb38c5a40b",
+          "size_bytes": 81940
+        },
+        "cuda_cc": "120",
+        "vram_tier": "16gb",
+        "launcher_tiers": [
+          "16gb"
+        ],
+        "cards": [
+          "RTX 5060 Ti 16 GB",
+          "RTX 5070 Ti 16 GB",
+          "RTX 5080 16 GB"
+        ],
+        "speculative_mode": "dfly2",
+        "upstream_base": "aktor-lab/basalt qwen4-nvfp4 (7b1c97c15)",
+        "speculative_modes_verified": [
+          "dfly2",
+          "dflash2",
+          "mtp",
+          "plain"
+        ],
+        "default_context": 65536,
+        "default_expert_cache": 6300,
+        "speed_preset_context": 8704,
+        "speed_preset_expert_cache": 6875,
+        "auto_dflash2_default": false,
+        "bundled_dflash2_pack_ok": true,
+        "dfly2_qsa_drafter": {
+          "hf_repo": "aktor-lab/DFly2-QSA-Qwen4-35B-A3B",
+          "revision": "2e61637d692b",
+          "filename": "drafter_best.safetensors",
+          "sha256": "a8f29cccc60aca794bcf5d8621ca3df3c54459aee6c7a8c9e52cde6c512d686a"
+        },
+        "release_branch": "dfly2-qsa"
+      },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
         "commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
@@ -199,6 +242,18 @@
     "base_hf_repo": "Qwen/Qwen4-35B-A3B",
     "pack_filename": "Qwen4-35B-A3B-NVFP4.basalt",
     "dflash2_hf_repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "dfly2_qsa_drafter": {
+      "role": "default 16gb speculative drafter (BF16; Basalt dfly2-qsa packs 43/73 trunk+head matrices to 204.89 MiB NVFP4 on load with 0 B persistent drafter KV)",
+      "hf_repo": "aktor-lab/DFly2-QSA-Qwen4-35B-A3B",
+      "revision": "2e61637d692b",
+      "filename": "drafter_best.safetensors",
+      "dirname": "DFly2-QSA-Qwen4-35B-A3B",
+      "sha256": "a8f29cccc60aca794bcf5d8621ca3df3c54459aee6c7a8c9e52cde6c512d686a",
+      "fp8_hf_repo": "aktor-lab/DFly2-QSA-Qwen4-35B-A3B-FP8",
+      "fp8_revision": "5050c00a080b",
+      "fp8_sha256": "4c1294531b69ab692e842804be0970848745f185492963ede42468f9eef9a7ad",
+      "notes": "Basalt dfly2-qsa (57a3318aa) requires the BF16 checkpoint above (not the FP8 checkpoint)."
+    },
     "default_pack": {
       "role": "default (fresh installs); jesdga/Qwen4-35B-A3B-Basalt @ 85d2c8607e (prebuilt_pack) is the documented alternative",
       "name": "Pack B-Q6K",

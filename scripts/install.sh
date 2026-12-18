@@ -49,9 +49,11 @@ Packs (ENGINE_PIN.json weights.default_pack / weights.prebuilt_pack / weights.le
                           9425d7907248e95455ed4d54334e140411709d3d). On qwen4-nvfp4 (7b1c97c15),
                           qwen4-nvfp4-pro6000 (7b4773dbe), and qwen4-nvfp4-rtx5090 (eee32b19b,
                           RC3 96d5198d + multi-image fix) DFlash2 is auto-selected from the pack,
-                          so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. The 16 GB pin
-                          (33fbafcc4) has no auto-default: its default MTP recipe needs no drafter;
-                          8K DFlash2 needs the external drafter via --dflash2 <dir>.
+                          so RadixArk/Qwen4-35B-A3B-Dflash2 is NOT downloaded. On 16 GB (dfly2-qsa
+                          57a3318aa), the default launcher mode is DFly2-QSA at 64K context
+                          (--download-weights fetches the BF16 aktor-lab/DFly2-QSA-Qwen4-35B-A3B @
+                          2e61637d692b drafter, SHA-256 verified); opt-in --mode dflash2 still
+                          requires --dflash2 <dir>.
   Fresh GB10 install   -> bundled-DF2 Pack B-Q6K (same as sm_120): the GB10 pin is 98c56e3f8
                           (5-commit sm_121 RC train atop 642ef8f63: default df2_solo_policy=0,
                           hybrid suffix drafter ON, Prefill::Run cancel-sync fix, opt-in --kv nvfp4 /
@@ -73,7 +75,7 @@ Tier-to-branch mapping (ENGINE_PIN.json):
   sm_120 >= 80 GB (RTX PRO 6000)        -> qwen4-nvfp4-pro6000 (7b4773dbe)
   sm_120 32 GB RTX 5090, tier 32gb-5090 -> qwen4-nvfp4-rtx5090 (eee32b19b)
   sm_120 24-48 GB other (PRO 4000/4500/5000, or tier 32gb-pro4500) -> qwen4-nvfp4 (7b1c97c15)
-  sm_120 16 GB (5060 Ti/5070 Ti)        -> qwen4-nvfp4-opt-candidates (33fbafcc4)
+  sm_120 16 GB (5060 Ti/5070 Ti/5080)   -> dfly2-qsa (57a3318aa)
   The RTX 5090 pin is chosen by the GPU name (nvidia-smi; "RTX 5090", not "Laptop"). If
   --tier 32gb-5090 is passed on another card, the 7b1c97c15 pin is used. Dry runs read the
   name from env QWEN4_GPU_NAME only; without it --tier 32gb-5090 assumes an RTX 5090.
@@ -412,7 +414,7 @@ resolve_tier_and_branch() {
       ;;
     16gb)
       RESOLVED_TIER="16gb"
-      PIN_KEY="qwen4-nvfp4-opt-candidates"
+      PIN_KEY="dfly2-qsa"
       RESOLVED_ARCH="120"
       ;;
     auto)
@@ -437,7 +439,7 @@ resolve_tier_and_branch() {
             fi
           else
             RESOLVED_TIER="16gb"
-            PIN_KEY="qwen4-nvfp4-opt-candidates"
+            PIN_KEY="dfly2-qsa"
           fi
         else
           RESOLVED_TIER="32gb-5090"
@@ -509,6 +511,12 @@ print(f"HF_REPO={shlex.quote(str(weights['hf_repo']))}")
 print(f"BASE_HF_REPO={shlex.quote(str(weights.get('base_hf_repo', 'Qwen/Qwen4-35B-A3B')))}")
 print(f"PACK_NAME={shlex.quote(str(weights['pack_filename']))}")
 print(f"DFLASH2_HF_REPO={shlex.quote(str(weights['dflash2_hf_repo']))}")
+dfly2 = weights.get("dfly2_qsa_drafter") or {}
+print(f"DFLY2_HF_REPO={shlex.quote(str(dfly2.get('hf_repo', 'aktor-lab/DFly2-QSA-Qwen4-35B-A3B')))}")
+print(f"DFLY2_REVISION={shlex.quote(str(dfly2.get('revision', '2e61637d692b')))}")
+print(f"DFLY2_FILENAME={shlex.quote(str(dfly2.get('filename', 'drafter_best.safetensors')))}")
+print(f"DFLY2_DIRNAME={shlex.quote(str(dfly2.get('dirname', 'DFly2-QSA-Qwen4-35B-A3B')))}")
+print(f"DFLY2_SHA256={shlex.quote(str(dfly2.get('sha256', '')))}")
 prebuilt = weights.get("prebuilt_pack") or {}
 print(f"PREBUILT_HF_REPO={shlex.quote(str(prebuilt.get('hf_repo', '')))}")
 print(f"PREBUILT_REVISION={shlex.quote(str(prebuilt.get('revision', '')))}")
@@ -927,10 +935,43 @@ found_dflash2 = find_hf_dir(
     require_safetensors=False,
 )
 
+def find_dfly2_file() -> str:
+    patterns = [
+        "models--aktor-lab--DFly2-QSA-Qwen4-35B-A3B",
+        "aktor-lab--DFly2-QSA-Qwen4-35B-A3B",
+        "DFly2-QSA-Qwen4-35B-A3B",
+        "dfly2-qsa-bf16",
+        "*/aktor-lab--DFly2-QSA-Qwen4-35B-A3B",
+        "*/DFly2-QSA-Qwen4-35B-A3B",
+        "*/dfly2-qsa-bf16",
+    ]
+    for root in roots:
+        for pat in patterns:
+            for candidate in sorted(root.glob(pat)):
+                if not candidate.is_dir():
+                    continue
+                if (candidate / "snapshots").is_dir():
+                    snaps = sorted((candidate / "snapshots").iterdir(), reverse=True)
+                    for s in snaps:
+                        if not s.is_dir():
+                            continue
+                        for fname in ("drafter_best.safetensors", "model.safetensors"):
+                            f = s / fname
+                            if f.is_file():
+                                return str(f)
+                for fname in ("drafter_best.safetensors", "model.safetensors"):
+                    f = candidate / fname
+                    if f.is_file():
+                        return str(f)
+    return ""
+
+found_dfly2 = find_dfly2_file()
+
 print(f"DISCOVERED_PACK={shlex.quote(found_pack)}")
 print(f"DISCOVERED_NVFP4={shlex.quote(found_nvfp4)}")
 print(f"DISCOVERED_BASE={shlex.quote(found_base)}")
 print(f"DISCOVERED_DFLASH2={shlex.quote(found_dflash2)}")
+print(f"DISCOVERED_DFLY2={shlex.quote(found_dfly2)}")
 PY
 }
 
@@ -961,7 +1002,7 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
     else
       echo "[dry-run]   $WEIGHTS_DIR, \${HF_HOME}/hub, ~/.cache/huggingface/hub, ~/models, /data, /mnt, ."
     fi
-    echo "[dry-run]   Looks for: $PACK_NAME | $HF_REPO | $BASE_HF_REPO | $DFLASH2_HF_REPO"
+    echo "[dry-run]   Looks for: $PACK_NAME | $HF_REPO | $BASE_HF_REPO | $DFLASH2_HF_REPO | $DFLY2_HF_REPO"
   fi
 else
   if [[ -d "$TARGET_DIR/.git" ]]; then
@@ -1006,6 +1047,7 @@ select_fresh_pack
 RESOLVED_PACK="$WEIGHTS_DIR/$FRESH_FILENAME"
 RESOLVED_PACK_KIND=""
 RESOLVED_DFLASH2=""
+RESOLVED_DFLY2=""
 PACK_PRESENT=0
 
 if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
@@ -1097,13 +1139,15 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
     echo "[install] SHA-256 OK ($RESOLVED_PACK_KIND): $EXPECTED_SHA"
   fi
 
-  # Does this pack + pin need the external RadixArk DFlash2 directory?
+  # Does this pack + pin need an external drafter?
   #   bundled + auto_dflash2_default pin (7b1c97c15, 7b4773dbe, eee32b19b, 98c56e3f8) -> no: dflash2-nvfp4 is used from the pack.
   #   dflash2 pins otherwise (legacy / custom pack) -> yes: wire --dflash2 <dir>.
-  #   16 GB (33fbafcc4, speculative_mode mtp) -> no drafter for the default MTP recipe; its 8K
-  #   DFlash2 mode needs --dflash2 <dir>, which tools/start.sh asks for.
+  #   16 GB (dfly2-qsa 57a3318aa, speculative_mode dfly2) -> BF16 DFly2-QSA drafter (--dfly2-qsa <path>, 0 B persistent draft KV).
   NEED_EXT_DF2=0
-  if [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then
+  NEED_DFLY2=0
+  if [[ "$PIN_SPEC_MODE" == "dfly2" ]]; then
+    NEED_DFLY2=1
+  elif [[ "$RESOLVED_PACK_KIND" == "bundled" && "$PIN_AUTO_DF2" == "1" ]]; then
     if [[ "$PACK_PRESENT" -eq 1 ]]; then
       echo "[install] Bundled-DF2 pack detected: no external DFlash2 needed; $PIN_COMMIT uses the pack's dflash2-nvfp4 drafter (omit --dflash2)."
     fi
@@ -1112,7 +1156,9 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
   fi
   case "$RESOLVED_PACK_KIND" in
     legacy)
-      if [[ -n "${DISCOVERED_PACK:-}" ]]; then
+      if [[ "$NEED_DFLY2" -eq 1 ]]; then
+        echo "[install] Existing legacy $LEGACY_REVISION pack: reusing it with DFly2-QSA drafter, zero 46 GB re-download."
+      elif [[ -n "${DISCOVERED_PACK:-}" ]]; then
         echo "[install] Existing legacy $LEGACY_REVISION pack: reusing it + external RadixArk DFlash2 (bit-exact with $PREBUILT_REVISION), zero 46 GB re-download."
       else
         echo "[install] Pin $PIN_BRANCH uses the legacy $LEGACY_REVISION pack + external RadixArk DFlash2."
@@ -1120,7 +1166,9 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
       ;;
     bundled)
       if [[ "$PIN_AUTO_DF2" != "1" ]]; then
-        if [[ "$NEED_EXT_DF2" -eq 1 ]]; then
+        if [[ "$NEED_DFLY2" -eq 1 ]]; then
+          echo "[install] 16 GB pin $PIN_BRANCH ($PIN_COMMIT) defaults to DFly2-QSA (64K context, 0 B persistent drafter KV)."
+        elif [[ "$NEED_EXT_DF2" -eq 1 ]]; then
           echo "[install] Bundled-DF2 pack on $PIN_BRANCH: $PIN_COMMIT's recipe uses the external drafter, so wiring --dflash2 <dir>."
         else
           echo "[install] Bundled-DF2 pack on $PIN_BRANCH: $PIN_COMMIT has no dflash2 auto-default. The default MTP recipe needs no drafter; for 8K DFlash2 (tools/start.sh --mode dflash2) pass --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2 dir>."
@@ -1134,7 +1182,35 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
       ;;
   esac
 
-  if [[ "$NEED_EXT_DF2" -eq 1 ]]; then
+  if [[ "$NEED_DFLY2" -eq 1 ]]; then
+    if [[ -n "$DISCOVERED_DFLY2" ]]; then
+      RESOLVED_DFLY2="$DISCOVERED_DFLY2"
+      echo "[install] Reusing existing local BF16 DFly2-QSA drafter: $RESOLVED_DFLY2"
+    elif [[ "$DOWNLOAD_WEIGHTS" -eq 1 ]]; then
+      [[ "$DRY_RUN" -eq 1 ]] || require_hf_cli
+      local_dfly2_dir="$WEIGHTS_DIR/$DFLY2_DIRNAME"
+      RESOLVED_DFLY2="$local_dfly2_dir/$DFLY2_FILENAME"
+      echo "[install] Downloading BF16 DFly2-QSA drafter ($DFLY2_HF_REPO @ $DFLY2_REVISION)..."
+      run_cmd "${HF_CLI:-hf}" download "$DFLY2_HF_REPO" "$DFLY2_FILENAME" \
+        ${DFLY2_REVISION:+--revision "$DFLY2_REVISION"} --local-dir "$local_dfly2_dir"
+      if [[ -n "$DFLY2_SHA256" ]]; then
+        if [[ "$DRY_RUN" -eq 1 ]]; then
+          echo "[dry-run] sha256($RESOLVED_DFLY2) == $DFLY2_SHA256"
+        else
+          echo "[install] Verifying SHA-256 of $RESOLVED_DFLY2 ..."
+          if ! verify_sha256 "$RESOLVED_DFLY2" "$DFLY2_SHA256"; then
+            echo "Error: SHA-256 mismatch for $RESOLVED_DFLY2 (expected $DFLY2_SHA256). Delete it and retry." >&2
+            exit 1
+          fi
+          echo "[install] SHA-256 OK: $DFLY2_SHA256"
+        fi
+      fi
+    else
+      echo "[install] No local BF16 DFly2-QSA drafter found ($DFLY2_HF_REPO @ $DFLY2_REVISION)."
+      echo "[install] Re-run with --download-weights, or download manually:"
+      echo "  hf download $DFLY2_HF_REPO --revision $DFLY2_REVISION --local-dir $WEIGHTS_DIR/$DFLY2_DIRNAME"
+    fi
+  elif [[ "$NEED_EXT_DF2" -eq 1 ]]; then
     if [[ -n "$DISCOVERED_DFLASH2" ]]; then
       RESOLVED_DFLASH2="$DISCOVERED_DFLASH2"
       echo "[install] Reusing existing local DFlash2 drafter: $RESOLVED_DFLASH2"
@@ -1148,7 +1224,7 @@ if [[ "$SKIP_WEIGHTS" -eq 0 ]]; then
       echo "[install] Download with: hf download $DFLASH2_HF_REPO --local-dir $WEIGHTS_DIR/RadixArk--Qwen4-35B-A3B-Dflash2"
     fi
   elif [[ "$RESOLVED_PACK_KIND" != "bundled" && "$RESOLVED_TIER" == "16gb" ]]; then
-    echo "[install] 16 GB default is MTP (no drafter needed). For 8K --mode dflash2 on this pack, add --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>."
+    echo "[install] 16 GB default is DFly2-QSA (64K). For 8K --mode dflash2 on this pack, add --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>."
   fi
 fi
 
@@ -1218,7 +1294,9 @@ if [[ "$LOOPED" -eq 1 || -n "$LOOP_ADAPTER_SPEC" || -n "$LOOP_PASSES" || -n "$LO
 fi
 
 START_CMD="./tools/start.sh --tier $RESOLVED_TIER --basalt-bin $TARGET_DIR/bin/basalt --model $RESOLVED_PACK"
-if [[ -n "$RESOLVED_DFLASH2" ]]; then
+if [[ -n "$RESOLVED_DFLY2" ]]; then
+  START_CMD+=" --dfly2-qsa $RESOLVED_DFLY2"
+elif [[ -n "$RESOLVED_DFLASH2" ]]; then
   START_CMD+=" --dflash2 $RESOLVED_DFLASH2"
 fi
 if [[ "${#RESOLVED_LORA_START_FLAGS[@]}" -gt 0 ]]; then
@@ -1241,7 +1319,7 @@ if [[ "${#RESOLVED_LOOP_START_FLAGS[@]}" -gt 0 ]]; then
   fi
 fi
 if [[ "$DRY_RUN" -eq 1 ]]; then
-  echo "[dry-run] Pack: $RESOLVED_PACK (kind: ${RESOLVED_PACK_KIND:-unknown}); external DFlash2: ${RESOLVED_DFLASH2:-none}"
+  echo "[dry-run] Pack: $RESOLVED_PACK (kind: ${RESOLVED_PACK_KIND:-unknown}); external DFlash2: ${RESOLVED_DFLASH2:-none}; DFly2-QSA: ${RESOLVED_DFLY2:-none}"
   echo "[dry-run] Launch: $START_CMD"
   exit 0
 fi

@@ -196,10 +196,18 @@ Measured on stock `200 W` TDP (`10,240/10,240` experts 100% VRAM-resident, `0` C
 
 > **Explicit Hardware Disclosure:** Measured on **RTX PRO 6000 Blackwell (`sm_120a`, stock `600 W`)** using the exact public `16gb` recipe flags (`qwen4exp-40x256-16gb.prof`, `--kv int8 --ple-io direct --mmap-experts --kv-resident 0 --pool-workers 8 --adapt-swaps 0 --prefill-cpu-share 0 --vram-reserve-mib 1024 --ram-reserve-mib 6144 --checkpoint-pool-mib 0 --max-running 1`) and evaluated against the **RTX 5060 Ti 16 GB VRAM budget (`16,303 MiB` physical · `<= 15,279 MiB` usable · `<= 15,800 MiB` tight)** — **not** a physical RTX 5060 Ti 16 GB. VRAM footprints (`MiB`), expert-cache slot fit, max context depth, greedy parity, and `KL = 0.0` are 100% architecture-exact for 16 GB `sm_120` cards, while real RTX 5060 Ti 16 GB `tok/s` scales by card memory bandwidth (`448` vs `1,792 GB/s`) and SM count (`36` vs `188`).
 
-**Copy-Paste 16 GB Presets (requires BF16 `aktor-lab/DFly2-QSA-Qwen4-35B-A3B` rev `2e61637d692b`, packed on load into `204.89 MiB` NVFP4 + `0 B` persistent draft KV):**
+**Default 16 GB Launcher & Raw Presets (requires BF16 `aktor-lab/DFly2-QSA-Qwen4-35B-A3B` rev `2e61637d692b`, packed on load into `204.89 MiB` NVFP4 + `0 B` persistent draft KV):**
 
 ```bash
-# 8K Peak-Throughput 16 GB Preset (15,232 MiB <= 15,279 MiB; +575 more resident experts than public 16gb DFlash2 6,300)
+# Launcher default (--tier 16gb): DFly2-QSA 64K long context (ec=6300, --checkpoint-pool-mib 0, <= 14,924 MiB <= 15,279 MiB)
+./tools/start.sh --tier 16gb --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
+
+# Launcher 8K speed preset (--preset speed): ec=6875, <= 15,232 MiB <= 15,279 MiB (+575 more resident experts than public 16gb DFlash2 6,300)
+./tools/start.sh --tier 16gb --preset speed --basalt-bin ./basalt/bin/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
+```
+
+```bash
+# Raw Basalt: 8K Peak-Throughput 16 GB Preset (15,232 MiB <= 15,279 MiB; +575 more resident experts than public 16gb DFlash2 6,300)
 ./build/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --serve \
   --gpu 0 --kv int8 --ple-io direct --mmap-experts --kv-resident 0 \
   --expert-cache 6875 --expert-profile ./configs/profiles/qwen4exp-40x256-16gb.prof \
@@ -208,7 +216,7 @@ Measured on stock `200 W` TDP (`10,240/10,240` experts 100% VRAM-resident, `0` C
   --max-running 1 --max-context 8704 \
   --dfly2-qsa ./weights/dfly2-qsa-bf16/drafter_best.safetensors
 
-# 64K Long-Context 16 GB Preset (14,924 MiB <= 15,279 MiB; 2.13x DFlash2 usable max context ~97.6K vs ~45.9K)
+# Raw Basalt: 64K Long-Context 16 GB Preset (14,924 MiB <= 15,279 MiB; 2.13x DFlash2 usable max context ~97.6K vs ~45.9K)
 # (For 32K high-residency: --expert-cache 6725 --max-context 32768 fits at 15,238 MiB <= 15,279 MiB)
 ./build/basalt --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --serve \
   --gpu 0 --kv int8 --ple-io direct --mmap-experts --kv-resident 0 \

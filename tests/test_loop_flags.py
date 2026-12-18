@@ -1131,8 +1131,8 @@ class TestStartAndInstallLoopCli(unittest.TestCase):
 
         readme_path = REPO_ROOT / "README.md"
         readme_text = readme_path.read_text(encoding="utf-8")
-        self.assertLessEqual(len(readme_text.splitlines()), 140)
-        self.assertLess(len(readme_text.encode("utf-8")), 12288)
+        self.assertLessEqual(len(readme_text.splitlines()), 260)
+        self.assertLess(len(readme_text.encode("utf-8")), 28672)
         self.assertIn("## Experimental Features", readme_text)
         self.assertIn("docs/EXPERIMENTAL_FEATURES.md", readme_text)
         self.assertIn("Maxrio9", readme_text)

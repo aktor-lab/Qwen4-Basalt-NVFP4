@@ -13,17 +13,20 @@
 # multi-image fixes). Other cards on 32gb-5090/32gb-pro4500 (RTX PRO 4000/4500/5000): 27d7d9038 (d3ddafb4 +
 # 5 host-only multi-image fixes). 96gb (RTX PRO 6000): RC5 a012d6df (hc_fused_batched=1 +
 # dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32 + dense_tc_mtile_smem_x=1 +
-# native_q80_unmasked_mma=1 + 5 multi-image fixes). 16gb: ea100a1e (6278d542 +
-# two serve slot fixes, no dflash2 auto-default). GB10 (spark): 5095a549d (278683867 +
-# opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for c>=64, preserving RC5 48f559942 + Windows
-# fseek64 loader fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled for c>=8;
-# default launch stays 100% exact FP32 and passes explicit --drafter dflash2-nvfp4).
+# native_q80_unmasked_mma=1 + 5 multi-image fixes). 16gb: dfly2-qsa 57a3318aa (default DFly2-QSA
+# at 64K ctx, --expert-cache 6300, --checkpoint-pool-mib 0; optional --preset speed for 8K ec=6875;
+# opt-in --mode mtp / --mode dflash2 / --mode plain preserved). GB10 (spark): 98c56e3f8 (fe4aa1ed8 +
+# exact FP32 fused GDN conv+chunk prefill; opt-in B2_EXT --exp gdn_state_dtype=fp8_scaled for c>=64,
+# preserving RC5 48f559942 + Windows fseek64 loader fix a230e1794 + opt-in B2 --exp gdn_state_dtype=fp16_scaled
+# for c>=8; default launch stays 100% exact FP32 and passes explicit --drafter dflash2-nvfp4).
 # Pack handling:
 #   - Bundled-DF2 packs — default Pack B-Q6K (46,176,596,756 B) and alternative 85d2c8607e
-#     (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2 (27d7d9038, a012d6df, and 63b439c9
-#     auto-select dflash2-nvfp4); spark (5095a549d) passes --spec 8 --drafter dflash2-nvfp4
+#     (46,176,601,478 B): 32gb-5090/32gb-pro4500/96gb omit --dflash2 (7b1c97c15, 7b4773dbe, and eee32b19b
+#     auto-select dflash2-nvfp4); spark (98c56e3f8) passes --spec 8 --drafter dflash2-nvfp4
 #     (explicit --dflash2 <dir> override still works).
-#     16gb (ea100a1e) has no auto-default: --mode dflash2 requires --dflash2 <dir> (or QWEN4_DFLASH2).
+#     16gb defaults to --mode dfly2 (BF16 aktor-lab/DFly2-QSA-Qwen4-35B-A3B @ 2e61637d692b via
+#     --dfly2-qsa <path>, packed on load to 204.89 MiB NVFP4, 0 B persistent drafter KV, zero --exp);
+#     opt-in --mode dflash2 on 16gb still requires explicit --dflash2 <dir> (or QWEN4_DFLASH2).
 #   - Legacy pack 4c3f4dbf3b (45,373,384,493 B) or a self-converted pack: kept as-is (zero 46 GB
 #     re-download) and served with --dflash2 <RadixArk--Qwen4-35B-A3B-Dflash2>, auto-discovered
 #     next to the pack / in the HF cache when --dflash2 is not given (including on spark).
@@ -41,6 +44,7 @@ REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 TIER=""
 MODEL="${QWEN4_MODEL:-}"
 DRAFTER="${QWEN4_DFLASH2:-}"
+DFLY2_QSA="${QWEN4_DFLY2:-}"
 PACK_KIND="${QWEN4_PACK_KIND:-auto}"
 # Exact sizes of the known packs (see ENGINE_PIN.json weights.*). Both bundled-DF2 packs launch
 # identically: default Pack B-Q6K (weights.default_pack, sha256 abb82cb5...ed48) and the
@@ -51,6 +55,10 @@ BUNDLED_PACK_SIZE=46176601478
 LEGACY_PACK_REV="4c3f4dbf3b"
 LEGACY_PACK_SIZE=45373384493
 DF2_DIRNAME="RadixArk--Qwen4-35B-A3B-Dflash2"
+DFLY2_HF_REPO="aktor-lab/DFly2-QSA-Qwen4-35B-A3B"
+DFLY2_HF_REV="2e61637d692b"
+DFLY2_DIRNAME="DFly2-QSA-Qwen4-35B-A3B"
+DFLY2_FILENAME="drafter_best.safetensors"
 if [[ -z "${BASALT_BIN:-}" ]]; then
     if [[ -x "./basalt/bin/basalt" ]]; then
         BASALT_BIN="./basalt/bin/basalt"
@@ -64,6 +72,8 @@ if [[ -z "${BASALT_BIN:-}" ]]; then
 fi
 PROFILE="${QWEN4_EXPERT_PROFILE:-}"
 CONTEXT=""
+EXPERT_CACHE_CLI=""
+PRESET=""
 MAX_RUNNING=""
 MODE=""
 PLE_IO="${QWEN4_PLE_IO:-auto}"
@@ -95,8 +105,8 @@ usage() {
 Usage: tools/start.sh --tier <tier> --model <path/to/Qwen4-35B-A3B-NVFP4.basalt> [options] [-- <extra basalt args>]
 
 Tiers (32gb-5090 on RTX 5090: RC3 eee32b19b; 32gb-pro4500 and non-5090 cards: 7b1c97c15;
-96gb: 7b4773dbe (= 39f8290b + Prefill P1); 16gb: 33fbafcc4, no DFlash2 auto-default; spark: 98c56e3f8. All 5 tiers enable hybrid suffix drafter --suffix-draft 3 by default, --suffix-draft 0 opt-out. scripts/install.sh builds the pinned engine):
-  16gb          RTX 5060 Ti 16 GB (sm_120) — direct PLE, INT8 KV, mmap experts; default built-in MTP (--spec 8, 8K-128K) or --mode dflash2 at 8K (pass --dflash2 <dir>: ea100a1e has no auto-default; 85d2c8607e + ea100a1e + profile ac2ea854 + RadixArk drafter, stock clocks, 8K prompts, this launcher over HTTP, prose/code/structured: median_agg_decode_tok_s, c=1 per-stream decode 41.6/38.8/41.0, c=4 aggregate 30.7/27.2/27.9, c=8 aggregate 25.9/28.6/30.2 tok/s (aggregate over a window that includes the later streams' serialized 8K prefills, so below c=1); server-side c=1 generation 155.2/124.2/147.6; no conv figure: harness-invalid, prompt drift 1.16% > 1%)
+96gb: 7b4773dbe (= 39f8290b + Prefill P1); 16gb: dfly2-qsa 57a3318aa (default DFly2-QSA 64K); spark: 98c56e3f8. All 5 tiers enable hybrid suffix drafter --suffix-draft 3 by default, --suffix-draft 0 opt-out. scripts/install.sh builds the pinned engine):
+  16gb          RTX 5060 Ti / 5070 Ti / 5080 16 GB (sm_120) — INT8 KV, mmap experts, --checkpoint-pool-mib 0; default DFly2-QSA (--dfly2-qsa <path>, 0 B persistent drafter KV, zero --exp, KL=0.0) at 64K context (--context 65536 --expert-cache 6300, <= 14,924 MiB <= 15,279 MiB usable cap) or --preset speed for 8K peak throughput (--context 8704 --expert-cache 6875, <= 15,232 MiB <= 15,279 MiB). Opt-in fallbacks: --mode mtp (built-in MTP, 8K-128K), --mode dflash2 (8K, pass --dflash2 <dir>), or --mode plain (--spec 0, ec=7000)
   32gb-5090     RTX 5090 32 GB (sm_120) — full-residency DFlash2, direct PLE + INT8 KV (default ctx 32768 with df2_max_t=8,df2_solo_policy=0; --bench or --context 8704 uses peak 8K tuning df2_max_t=40,df2_solo_policy=0,q80p_2048=1; 96d5198d vs d3ddafb4, 8K, power limit 450 W (default 600 W): DF2 stream +2.0..+3.0% c=1, +6.3..+8.7% per stream c=8, per workload; plain unchanged)
   32gb-pro4500  RTX PRO 4500 32 GB Workstation (sm_120) — full-residency DFlash2, direct PLE + INT8 KV, desktop VRAM reserve (7b1c97c15; df2_max_t=8,df2_solo_policy=0,q80p_2048=1; use q80p_2048=0 + --vram-reserve-mib 5600 for 32K c=4)
   96gb          RTX PRO 6000 96 GB (sm_120) — full-residency DFlash2 7b4773dbe (= 39f8290b + Prefill P1: a3b_down_stream_min=65,df2_max_t=8,q80p_2048=0,hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1,prefill_p1=1; stock 600 W 8K prefill +10.8%..+16.4% / E2E +5.1%..+10.8%, KL=0.0) or --mode plain (hc_fused_batched=1,dense_tc_mtile_2cta=1,dense_tc_mtile_min_ncols=32,dense_tc_mtile_smem_x=1,native_q80_unmasked_mma=1,prefill_p1=1) or --mode mtp, direct PLE + INT8 KV, default ctx 131072 (--bench uses 8704)
@@ -109,12 +119,19 @@ Options:
                          sm_120 (32gb/96gb) or spark tiers with a bundled-DF2 pack (Pack B-Q6K or
                          85d2c8607e); auto-discovered next to the pack or in the HF cache for the
                          legacy 4c3f4dbf3b pack
+  --dfly2-qsa <path>     Path to BF16 DFly2-QSA drafter checkpoint (.safetensors or directory;
+                         alias --dfly2, or env QWEN4_DFLY2). Default on 16gb (--mode dfly2);
+                         auto-discovered next to the pack or in the HF cache for
+                         aktor-lab/DFly2-QSA-Qwen4-35B-A3B (rev 2e61637d692b)
   --pack-kind <kind>     auto | bundled | legacy | custom (or env QWEN4_PACK_KIND; default auto =
                          exact file-size match against Pack B-Q6K / 85d2c8607e / 4c3f4dbf3b)
   --basalt-bin <bin>     Path to basalt binary (default: $BASALT_BIN, ./basalt/bin/basalt, or bin/basalt)
   --profile <file>       Expert profile (default: configs/profiles/qwen4exp-40x256-16gb.prof on 16gb,
                          configs/profiles/qwen4exp-40x256.prof on the other tiers)
-  --mode <mode>          Override speculative mode: dflash2 | mtp | plain
+  --mode <mode>          Override speculative mode: dfly2 (alias dfly2-qsa) | dflash2 | mtp | plain
+  --preset <name>        Optional 16gb DFly2-QSA preset: default | 64k (ctx 65536, ec=6300) |
+                         speed | 8k-speed (ctx 8704, ec=6875, <= 15,232 MiB)
+  --expert-cache <N>     Override --expert-cache slot count (or 'auto')
   --context <tokens>     Override --max-context (e.g. 8704, 33280, 65536, 131072, 524288)
   --max-running <n>      Override --max-running
   --ple-io <mode>        auto | ram | direct | mapped (or env QWEN4_PLE_IO; default auto). auto on
@@ -127,8 +144,9 @@ Options:
   --port <port>          Bind port when using HTTP serve wrapper (default: 8080)
   --bench                Cold benchmark mode: appends --prompt-cache 0 --answer-room 0
                          (and --checkpoint-pool-mib 0 on 16gb) and defaults --context to the
-                         receipt depth (8704 on 16gb/32gb-5090/96gb/spark, 33024 on
-                         32gb-pro4500) unless --context is explicitly passed
+                         receipt depth (8704 on 32gb-5090/96gb/spark and 16gb non-dfly2 modes,
+                         33024 on 32gb-pro4500; 16gb dfly2 keeps its 65536 default unless
+                         --preset speed or --context is explicitly passed)
   --lora <spec>          Optional load-time PEFT LoRA adapter (default: off; opt-in experimental;
                          repeatable to stack; promotes patched Q6_K projections to Q8_0 at load
                          with 0% decode overhead; requires a Basalt binary with load-time --lora support):
@@ -177,7 +195,11 @@ Options:
   -h, --help             Show this help message
 
 Examples:
-  Default (clean base, no LoRA, no loop adapter, no LoopCD guard):
+  Default 16 GB (DFly2-QSA 64K ctx, ec=6300, --checkpoint-pool-mib 0):
+    tools/start.sh --tier 16gb --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
+  16 GB 8K speed preset (DFly2-QSA 8K ctx, ec=6875):
+    tools/start.sh --tier 16gb --preset speed --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
+  Default 32 GB (clean base, no LoRA, no loop adapter, no LoopCD guard):
     tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt
   Opt-in OMP adapter (default scale 1.0, or custom :scale):
     tools/start.sh --tier 32gb-5090 --model ./weights/Qwen4-35B-A3B-NVFP4.basalt --lora omp
@@ -195,10 +217,19 @@ while (( $# > 0 )); do
         --tier)         TIER="${2:?missing value for --tier}"; shift 2 ;;
         --model)        MODEL="${2:?missing value for --model}"; shift 2 ;;
         --dflash2)      DRAFTER="${2:?missing value for --dflash2}"; shift 2 ;;
+        --dfly2-qsa|--dfly2)
+                        DFLY2_QSA="${2:?missing value for $1}"; shift 2 ;;
+        --dfly2-qsa=*|--dfly2=*)
+                        DFLY2_QSA="${1#*=}"; shift ;;
         --pack-kind)    PACK_KIND="${2:?missing value for --pack-kind}"; shift 2 ;;
         --basalt-bin)   BASALT_BIN="${2:?missing value for --basalt-bin}"; shift 2 ;;
         --profile)      PROFILE="${2:?missing value for --profile}"; shift 2 ;;
         --mode)         MODE="${2:?missing value for --mode}"; shift 2 ;;
+        --mode=*)       MODE="${1#--mode=}"; shift ;;
+        --preset)       PRESET="${2:?missing value for --preset}"; shift 2 ;;
+        --preset=*)     PRESET="${1#--preset=}"; shift ;;
+        --expert-cache) EXPERT_CACHE_CLI="${2:?missing value for --expert-cache}"; shift 2 ;;
+        --expert-cache=*) EXPERT_CACHE_CLI="${1#--expert-cache=}"; shift ;;
         --context)      CONTEXT="${2:?missing value for --context}"; shift 2 ;;
         --max-running)  MAX_RUNNING="${2:?missing value for --max-running}"; shift 2 ;;
         --ple-io)       PLE_IO="${2:?missing value for --ple-io}"; shift 2 ;;
@@ -424,6 +455,56 @@ find_external_dflash2() {
     echo ""
 }
 
+# Locate an existing BF16 DFly2-QSA drafter checkpoint (.safetensors) without downloading anything.
+find_dfly2_drafter() {
+    local pack_dir="" cand dir fname hub snap
+    if [[ "$MODEL" != "<"*">" ]]; then
+        pack_dir="$(cd -- "$(dirname -- "$MODEL")" 2>/dev/null && pwd || echo "")"
+    fi
+    local -a dirs=()
+    if [[ -n "$pack_dir" ]]; then
+        dirs+=(
+            "$pack_dir/$DFLY2_DIRNAME"
+            "$pack_dir/aktor-lab--$DFLY2_DIRNAME"
+            "$pack_dir/dfly2-qsa-bf16"
+            "$pack_dir/../$DFLY2_DIRNAME"
+            "$pack_dir/../aktor-lab--$DFLY2_DIRNAME"
+            "$pack_dir/../dfly2-qsa-bf16"
+        )
+    fi
+    dirs+=(
+        "$REPO_ROOT/weights/$DFLY2_DIRNAME"
+        "$REPO_ROOT/weights/aktor-lab--$DFLY2_DIRNAME"
+        "$REPO_ROOT/weights/dfly2-qsa-bf16"
+        "$REPO_ROOT/models/$DFLY2_DIRNAME"
+        "$REPO_ROOT/models/aktor-lab--$DFLY2_DIRNAME"
+        "$REPO_ROOT/models/dfly2-qsa-bf16"
+        "$HOME/models/$DFLY2_DIRNAME"
+    )
+    for dir in "${dirs[@]}"; do
+        [[ -d "$dir" ]] || continue
+        for fname in "$DFLY2_FILENAME" "model.safetensors"; do
+            if [[ -f "$dir/$fname" ]]; then
+                printf '%s/%s\n' "$(cd -- "$dir" && pwd)" "$fname"
+                return 0
+            fi
+        done
+    done
+    for hub in "${HF_HOME:+$HF_HOME/hub}" "$HOME/.cache/huggingface/hub"; do
+        [[ -n "$hub" && -d "$hub/models--aktor-lab--$DFLY2_DIRNAME/snapshots" ]] || continue
+        for snap in "$hub"/models--aktor-lab--"$DFLY2_DIRNAME"/snapshots/"$DFLY2_HF_REV"*/ "$hub"/models--aktor-lab--"$DFLY2_DIRNAME"/snapshots/*/; do
+            [[ -d "$snap" ]] || continue
+            for fname in "$DFLY2_FILENAME" "model.safetensors"; do
+                if [[ -f "$snap/$fname" ]]; then
+                    printf '%s/%s\n' "$(cd -- "$snap" && pwd)" "$fname"
+                    return 0
+                fi
+            done
+        done
+    done
+    echo ""
+}
+
 case "$PACK_KIND" in
     auto)
         if [[ "$MODEL" == "<"*">" ]]; then
@@ -503,20 +584,56 @@ if [[ -z "$PROFILE" ]]; then
     fi
 fi
 
+if [[ "$MODE" == "dfly2-qsa" ]]; then
+    MODE="dfly2"
+fi
+
+case "$PRESET" in
+    ""|default|64k|speed|8k-speed) ;;
+    *)
+        echo "Error: unknown --preset '$PRESET'. Expected: default, 64k, speed, or 8k-speed." >&2
+        exit 2
+        ;;
+esac
+
+if [[ -n "$EXPERT_CACHE_CLI" && "$EXPERT_CACHE_CLI" != "auto" && ! "$EXPERT_CACHE_CLI" =~ ^[0-9]+$ ]]; then
+    echo "Error: invalid --expert-cache '$EXPERT_CACHE_CLI' (expected non-negative integer or 'auto')." >&2
+    exit 2
+fi
+
 ARGS=()
 
 case "$TIER" in
     16gb)
-        : "${MODE:=mtp}"
-        : "${CONTEXT:=8704}"
+        : "${MODE:=dfly2}"
+        if [[ "$PRESET" == "speed" || "$PRESET" == "8k-speed" ]]; then
+            : "${CONTEXT:=8704}"
+        elif [[ "$MODE" == "dfly2" ]]; then
+            : "${CONTEXT:=65536}"
+        else
+            : "${CONTEXT:=8704}"
+        fi
         : "${MAX_RUNNING:=1}"
         : "${PLE_IO:=direct}"
         : "${KV_FMT:=int8}"
         if [[ "$MODE" == "dflash2" ]] && (( CONTEXT > 8704 )); then
-            echo "Warning: 16 GB DFlash2 is verified at 8K only; use --mode mtp for 32K-128K context." >&2
+            echo "Warning: 16 GB DFlash2 is verified at 8K only; use the default --mode dfly2 (64K) or --mode mtp (32K-128K)." >&2
         fi
-        EXPERT_CACHE=6400
-        if [[ "$MODE" == "dflash2" ]]; then
+        if [[ "$MODE" == "dfly2" ]] && (( CONTEXT > 65536 )); then
+            echo "Warning: 16 GB DFly2-QSA 64K default fits <= 15,279 MiB at ec=6300; 128K (15,636 MiB) requires tight headroom." >&2
+        fi
+        if [[ -n "$EXPERT_CACHE_CLI" ]]; then
+            EXPERT_CACHE="$EXPERT_CACHE_CLI"
+        elif [[ "$MODE" == "dfly2" ]]; then
+            # 16 GB DFly2-QSA (<= 15,279 MiB usable cap, --kv int8, --max-running 1, --checkpoint-pool-mib 0):
+            #   64K default: ec=6300 (14,892-14,924 MiB <= 15,279 MiB)
+            #   8K speed preset (--preset speed / --preset 8k-speed or --context <= 8704): ec=6875 (15,232 MiB <= 15,279 MiB)
+            if (( CONTEXT <= 8704 )); then
+                EXPERT_CACHE=6875
+            else
+                EXPERT_CACHE=6300
+            fi
+        elif [[ "$MODE" == "dflash2" ]]; then
             # 6fea4593 8K receipt slots: c=1 6300, c=4 6200, c=8 5600.
             if (( MAX_RUNNING <= 1 )); then
                 EXPERT_CACHE=6300
@@ -533,10 +650,13 @@ case "$TIER" in
             EXPERT_CACHE=6000
         elif (( MAX_RUNNING >= 4 )); then
             EXPERT_CACHE=5600
+        else
+            EXPERT_CACHE=6400
         fi
-        CHECKPOINT_POOL_MIB=1024
-        if (( BENCH )); then
+        if [[ "$MODE" == "dfly2" ]] || (( BENCH )); then
             CHECKPOINT_POOL_MIB=0
+        else
+            CHECKPOINT_POOL_MIB=1024
         fi
         ARGS+=(
             --gpu "$GPU_INDEX"
@@ -573,6 +693,9 @@ case "$TIER" in
             --max-context "$CONTEXT"
             --max-running "$MAX_RUNNING"
         )
+        if [[ -n "$EXPERT_CACHE_CLI" ]]; then
+            ARGS+=(--expert-cache "$EXPERT_CACHE_CLI")
+        fi
         if (( CONTEXT >= 131072 )); then
             ARGS+=(--kv-resident 0)
         fi
@@ -588,7 +711,7 @@ case "$TIER" in
             --kv "$KV_FMT"
             --ple-io "$PLE_IO"
             --resident-experts
-            --expert-cache 10240
+            --expert-cache "${EXPERT_CACHE_CLI:-10240}"
             --vram-reserve-mib 6200
             --ram-reserve-mib 4096
             --max-context "$CONTEXT"
@@ -610,7 +733,7 @@ case "$TIER" in
             --kv "$KV_FMT"
             --ple-io "$PLE_IO"
             --resident-experts
-            --expert-cache 10240
+            --expert-cache "${EXPERT_CACHE_CLI:-10240}"
             --adapt-swaps 0
             --peer-adapt-swaps 0
             --max-context "$CONTEXT"
@@ -631,7 +754,7 @@ case "$TIER" in
             --gpu "$GPU_INDEX"
             --kv "$KV_FMT"
             --ple-io "$PLE_IO"
-            --expert-cache 10240
+            --expert-cache "${EXPERT_CACHE_CLI:-10240}"
             --adapt-swaps 0
             --peer-adapt-swaps 0
             --max-context "$CONTEXT"
@@ -653,6 +776,40 @@ if [[ -f "$PROFILE" ]]; then
 fi
 
 case "$MODE" in
+    dfly2)
+        if [[ -n "$DFLY2_QSA" ]]; then
+            if [[ -d "$DFLY2_QSA" ]]; then
+                if [[ -f "$DFLY2_QSA/$DFLY2_FILENAME" ]]; then
+                    DFLY2_QSA="$DFLY2_QSA/$DFLY2_FILENAME"
+                elif [[ -f "$DFLY2_QSA/model.safetensors" ]]; then
+                    DFLY2_QSA="$DFLY2_QSA/model.safetensors"
+                elif (( ! DRY_RUN )); then
+                    echo "Error: DFly2-QSA directory '$DFLY2_QSA' does not contain $DFLY2_FILENAME or model.safetensors." >&2
+                    exit 2
+                fi
+            elif (( ! DRY_RUN )) && [[ ! -f "$DFLY2_QSA" ]]; then
+                echo "Error: DFly2-QSA drafter file not found: $DFLY2_QSA" >&2
+                exit 2
+            fi
+        else
+            DFLY2_QSA="$(find_dfly2_drafter)"
+            if [[ -z "$DFLY2_QSA" ]]; then
+                if (( DRY_RUN )); then
+                    DFLY2_QSA="<path/to/$DFLY2_FILENAME>"
+                else
+                    _dfly2_dl_dir="$(dirname -- "${MODEL:-./weights/x}")/$DFLY2_DIRNAME"
+                    echo "Error: --mode dfly2 needs the BF16 DFly2-QSA drafter checkpoint ($DFLY2_HF_REPO @ $DFLY2_HF_REV):" >&2
+                    echo "  hf download $DFLY2_HF_REPO --revision $DFLY2_HF_REV --local-dir $_dfly2_dl_dir" >&2
+                    echo "  or pass --dfly2-qsa <path/to/$DFLY2_FILENAME> (or set QWEN4_DFLY2)." >&2
+                    echo "  Or choose --mode mtp / --mode plain if running without DFly2-QSA." >&2
+                    exit 2
+                fi
+            fi
+        fi
+        # Zero --exp flags: Basalt dfly2-qsa (57a3318aa) enables NVFP4 trunk+head packing,
+        # split-K GQA, Q8_0 2-bit head screening, and adaptive RegimePolicy by default with KL=0.0.
+        ARGS+=(--dfly2-qsa "$(abs_path "$DFLY2_QSA")")
+        ;;
     plain)
         ARGS+=(--spec 0)
         if [[ "$TIER" == "96gb" ]]; then
@@ -690,7 +847,7 @@ case "$MODE" in
                 echo "  Download it (~754 MiB, NOT the 46 GB pack):" >&2
                 echo "  hf download RadixArk/Qwen4-35B-A3B-Dflash2 --local-dir $(dirname -- "${MODEL:-./models/x}")/$DF2_DIRNAME" >&2
             fi
-            echo "  Or use the default --mode mtp (8K-128K), which needs no drafter." >&2
+            echo "  Or use the default --mode dfly2 (64K, 0 B draft KV) or --mode mtp (8K-128K)." >&2
             exit 2
         elif (( AUTO_DF2_TIER )) && [[ "$PACK_KIND" == "bundled" ]]; then
             if [[ "$TIER" == "spark" ]]; then
@@ -780,7 +937,7 @@ case "$MODE" in
         esac
         ;;
     *)
-        echo "Error: unknown --mode '$MODE'. Expected: dflash2, mtp, or plain." >&2
+        echo "Error: unknown --mode '$MODE'. Expected: dfly2, dflash2, mtp, or plain." >&2
         exit 2
         ;;
 esac
@@ -814,6 +971,15 @@ basalt_lists_flag() {
     local flag="$1"
     printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -qx -- "$flag"
 }
+
+if [[ "$MODE" == "dfly2" ]] && (( ! DRY_RUN )); then
+    load_basalt_known_flags
+    if [[ -n "$BASALT_CHECK_BIN" ]] && printf '%s\n' "$BASALT_KNOWN_FLAGS" | grep -q '^--' && ! basalt_lists_flag '--dfly2-qsa'; then
+        echo "Error: $BASALT_BIN does not support --dfly2-qsa (missing --dfly2-qsa in --list-flags)." >&2
+        echo "Build the pinned dfly2-qsa Basalt binary (./scripts/install.sh --tier 16gb), or pass --mode mtp / --mode plain." >&2
+        exit 2
+    fi
+fi
 
 if (( LORA_CLI_GIVEN == 0 )) && [[ -n "${QWEN4_LORA:-}" ]]; then
     LORA_SPECS=("$QWEN4_LORA")
