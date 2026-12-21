@@ -79,7 +79,7 @@ Step 5 — Dry-run, launch & smoke test from the workspace containing both clone
 
 Step 6 — Verify with aktor-verify (final step):
 - From the workspace, run python3 ./Qwen4-Basalt-NVFP4/tools/check_engine.py <branch> after the model loads. Stop on a mismatch. A checkout SHA alone cannot identify the running process.
-- With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
+- With the server still running, run: uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json --weights ./models/Qwen4-35B-A3B-NVFP4.basalt --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes (`./basalt` is your Basalt checkout; adjust the path)
 - Exit 0: report success and show the receipt.png path. Exit 2 or 3: do NOT report success; show the receipt and the failing check. Exit 1: show the error.
 ```
 
@@ -287,7 +287,7 @@ Cache & passthrough behavior: `tools/lora_resolve.py` checks local caches and Hu
 With the server running, one command measures it and writes a sealed receipt (`receipt.json` plus a `receipt.png` card) into `./aktor-receipt-<date>-<id>/`. About 1 to 2 minutes, fully local, nothing is uploaded:
 
 ```bash
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
   --url http://127.0.0.1:8080/v1 --recipe ./Qwen4-Basalt-NVFP4/aktor.json \
   --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
 ```

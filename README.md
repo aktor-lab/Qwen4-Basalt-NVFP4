@@ -54,6 +54,25 @@ then run aktor-verify against the live server and report the receipt.png path an
 
 *(Need manual step-by-step build commands, safetensors conversion, opt-in `--kv`/`--exp` flags, or per-card launch flags? See **[`docs/MANUAL_INSTALL.md`](docs/MANUAL_INSTALL.md)**.)*
 
+### Check your speed
+
+*Optional.* With the server running, this measures your own machine in 1–2 minutes and writes a card you can keep or share. It runs locally and uploads nothing.
+
+Engine check first, e.g. on a 16 GB card `python tools/check_engine.py qwen4-nvfp4-opt-candidates` ([Windows notes](docs/MANUAL_INSTALL.md#check-the-running-engine-on-windows)).
+
+```bash
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
+  --url http://127.0.0.1:8080/v1 --recipe ./aktor.json \
+  --weights ./weights/Qwen4-35B-A3B-NVFP4.basalt \
+  --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
+```
+
+On RTX 5090, RTX 5060 Ti and DGX Spark it also compares with our numbers.
+
+<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.7/docs/sample-card.png" alt="Sample card" width="300">
+
+*Sample card, to show the layout. More: [aktor-verify](https://github.com/aktor-lab/aktor-verify).*
+
 ---
 
 ## Experimental Features
@@ -91,19 +110,6 @@ All flagship numbers are **lossless greedy (`T=0`), cold 8K prompts, `c=1` DFlas
 - **Full data & caveats:** Per-workload tables, slower-cell disclosures, SHA-256s, `--lora`/Track B gates, and pin logs live in **[`BENCHMARKS.md`](BENCHMARKS.md)**.
 
 ---
-
-## Verify Locally (`aktor-verify`)
-
-Check the running engine against your card’s branch in the table first. For example, on a 16 GB card run `python tools/check_engine.py qwen4-nvfp4-opt-candidates` after the model loads. See [Windows build and short-read diagnostics](docs/MANUAL_INSTALL.md#check-the-running-engine-on-windows).
-
-While the server is running, verify your own machine offline in ~1–2 minutes (`receipt.json` SHA-256 sealed + `receipt.png` card; nothing is uploaded):
-
-```bash
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
-  --url http://127.0.0.1:8080/v1 --recipe ./aktor.json \
-  --weights ./weights/Qwen4-35B-A3B-NVFP4.basalt \
-  --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
-```
 
 ---
 
