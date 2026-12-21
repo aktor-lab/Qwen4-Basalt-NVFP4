@@ -94,16 +94,18 @@ All flagship numbers are **lossless greedy (`T=0`), cold 8K prompts, `c=1` DFlas
 
 ## Verify Locally (`aktor-verify`)
 
-Check the running engine against your card’s branch in the table first. For example, on a 16 GB card run `python tools/check_engine.py qwen4-nvfp4-opt-candidates` after the model loads. See [Windows build and short-read diagnostics](docs/MANUAL_INSTALL.md#check-the-running-engine-on-windows).
+<img src="https://raw.githubusercontent.com/aktor-lab/aktor-verify/v0.1.7/docs/sample-card.png" alt="aktor-verify card" width="300" align="right">
 
-While the server is running, verify your own machine offline in ~1–2 minutes (`receipt.json` SHA-256 sealed + `receipt.png` card; nothing is uploaded):
+First check the engine build (`python tools/check_engine.py qwen4-nvfp4-opt-candidates`, [Windows notes](docs/MANUAL_INSTALL.md#check-the-running-engine-on-windows)). Then verify offline in ~1–2 min (sealed `receipt.json` + `receipt.png`, local only; needs `uv`):
 
 ```bash
-uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.6 aktor-verify \
+uvx --from git+https://github.com/aktor-lab/aktor-verify@v0.1.7 aktor-verify \
   --url http://127.0.0.1:8080/v1 --recipe ./aktor.json \
   --weights ./weights/Qwen4-35B-A3B-NVFP4.basalt \
   --engine-version "$(git -C ./basalt rev-parse --short=8 HEAD)" --yes
 ```
+
+Exit `0` pass · `2` sanity failed · `3` below range · `1` tool error.
 
 ---
 
