@@ -17,7 +17,7 @@
   "engine": {
     "repo_url": "https://github.com/aktor-lab/basalt.git",
     "release_tag": "qwen4-nvfp4",
-    "commit_sha": "7b1c97c1553a9f1ed9c7a836c3d87b70ce544820",
+    "commit_sha": "0dca976d5ef5d8ae0f2c9250c24edf6b51d115a6",
     "cmake_models": "qwen4exp",
     "cmake_targets": [
       "basalt",
@@ -27,9 +27,9 @@
     "pins": {
       "qwen4-nvfp4": {
         "branch": "qwen4-nvfp4",
-        "commit_sha": "7b1c97c1553a9f1ed9c7a836c3d87b70ce544820",
-        "previous_commit_sha": "fa56650912f6119ae3171df6fd87f5fc66e8c8f4",
-        "engine_change_note": "7b1c97c15 = fa5665091 + sm_120 RC train (38d82747c wide-tile 2-CTA batched + 1-CTA launch-overlap hc_fused + 7b1c97c15 spill-free fused GDN conv-recurrence prefill; 71/71 ptxas 0 spills, KL = 0.0 at c=1/c=8, +7.78% c=4 / +6.25% c=8 primary 3w decode, +2.83%/+2.69% c=4/8 8K prefill, c=1 neutral, 6070-tok NIAH & 32/32 4x8 soak PASS).",
+        "commit_sha": "0dca976d5ef5d8ae0f2c9250c24edf6b51d115a6",
+        "previous_commit_sha": "7b1c97c1553a9f1ed9c7a836c3d87b70ce544820",
+        "engine_change_note": "Python-only Responses replay and Codex board message fix for issue #6. Native build unchanged from 7b1c97c15 = fa5665091 + sm_120 RC train (38d82747c wide-tile 2-CTA batched + 1-CTA launch-overlap hc_fused + 7b1c97c15 spill-free fused GDN conv-recurrence prefill; 71/71 ptxas 0 spills, KL = 0.0 at c=1/c=8, +7.78% c=4 / +6.25% c=8 primary 3w decode, +2.83%/+2.69% c=4/8 8K prefill, c=1 neutral, 6070-tok NIAH & 32/32 4x8 soak PASS).",
         "cuda_cc": "120",
         "vram_tier": "24-48gb",
         "launcher_tiers": [
@@ -53,9 +53,9 @@
       },
       "qwen4-nvfp4-rtx5090": {
         "branch": "qwen4-nvfp4-rtx5090",
-        "commit_sha": "eee32b19b11c135a3a3687c8ab41937014dd3650",
-        "previous_commit_sha": "9b6605badf642efe6375aea2ffdf31ec83ecae5d",
-        "engine_change_note": "eee32b19b = 9b6605bad + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
+        "commit_sha": "91cda1290ba13df3a248c63f846e3ce85382cd30",
+        "previous_commit_sha": "eee32b19b11c135a3a3687c8ab41937014dd3650",
+        "engine_change_note": "Python-only Responses replay and Codex board message fix for issue #6. Native build unchanged from eee32b19b = 9b6605bad + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "cuda_cc": "120",
         "vram_tier": "32gb",
         "launcher_tiers": [
@@ -80,9 +80,9 @@
       },
       "qwen4-nvfp4-pro6000": {
         "branch": "qwen4-nvfp4-pro6000",
-        "commit_sha": "7b4773dbe46fd244e8a080c5e345c351f8b22711",
-        "previous_commit_sha": "aea81cd946b49815072d89de038425ed4e150eee",
-        "engine_change_note": "7b4773dbe = aea81cd94 + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
+        "commit_sha": "517eafed0a7902d230c91bea097a6b18834f3ce4",
+        "previous_commit_sha": "7b4773dbe46fd244e8a080c5e345c351f8b22711",
+        "engine_change_note": "Python-only Responses replay and Codex board message fix for issue #6. Native build unchanged from 7b4773dbe = aea81cd94 + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "cuda_cc": "120",
         "vram_tier": "80-96gb",
         "launcher_tiers": [
@@ -106,9 +106,9 @@
       },
       "qwen4-nvfp4-gb10": {
         "branch": "qwen4-nvfp4-gb10",
-        "commit_sha": "98c56e3f8bf091884ffe7dd903c984fb54993669",
-        "previous_commit_sha": "fe4aa1ed818998f41a5008480da34a49374e6ce2",
-        "engine_change_note": "98c56e3f8 = fe4aa1ed8 + gdn_prompt fused 4-tap causal conv into exact FP32 pipelined chunk recurrence (4 files +381/-58, eliminates standalone gdn_conv DRAM round-trip 536.8 MB/layer at 8K via gdn_prepare_fused_kh_kernel + 2-stage cp.async gdn_chunk_fused_kernel; 0 ptxas spills/stack; KL = 0.0; 12/12 8K prefill sep UP +1.97%..+3.66% and 4/4 c=8 decode sep UP +1.31%..+2.80% uncapped stock: true). Preserves fe4aa1ed8 Track B opt-in --looped / --loopcd-mode wrap (default OFF), 2564611b5 sm_121 RC train, 642ef8f63 Prefill::Run cancel-sync fix, 81ec9cc45 opt-in --kv nvfp4, load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
+        "commit_sha": "a5a706539d6d3c367027c277367b2aed34b64195",
+        "previous_commit_sha": "98c56e3f8bf091884ffe7dd903c984fb54993669",
+        "engine_change_note": "Python-only Responses replay and Codex board message fix for issue #6. Native build unchanged from 98c56e3f8 = fe4aa1ed8 + gdn_prompt fused 4-tap causal conv into exact FP32 pipelined chunk recurrence (4 files +381/-58, eliminates standalone gdn_conv DRAM round-trip 536.8 MB/layer at 8K via gdn_prepare_fused_kh_kernel + 2-stage cp.async gdn_chunk_fused_kernel; 0 ptxas spills/stack; KL = 0.0; 12/12 8K prefill sep UP +1.97%..+3.66% and 4/4 c=8 decode sep UP +1.31%..+2.80% uncapped stock: true). Preserves fe4aa1ed8 Track B opt-in --looped / --loopcd-mode wrap (default OFF), 2564611b5 sm_121 RC train, 642ef8f63 Prefill::Run cancel-sync fix, 81ec9cc45 opt-in --kv nvfp4, load-time PEFT --lora (default OFF), 5095a549d opt-in Tier-B1 prefill flags, 278683867 hybrid suffix drafter --suffix-draft 3 ON by default, RC5 48f559942 exact FP32 default, and opt-in fp16_scaled (c>=8) / fp8_scaled (c>=64).",
         "cuda_cc": "121",
         "vram_tier": "unified-121gb",
         "launcher_tiers": [
@@ -135,9 +135,9 @@
       },
       "qwen4-nvfp4-opt-candidates": {
         "branch": "qwen4-nvfp4-opt-candidates",
-        "commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
-        "previous_commit_sha": "794160923ca0e5f7c57ede54980cdfcaaae14b7c",
-        "engine_change_note": "33fbafcc4 = 794160923 + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
+        "commit_sha": "bdbf8bcec7379a3079d6214634af45f98d3d3dbc",
+        "previous_commit_sha": "33fbafcc47b419dd5ea040cf99401f1a10eee284",
+        "engine_change_note": "Python-only Responses replay and Codex board message fix for issue #6. Native build unchanged from 33fbafcc4 = 794160923 + sm_120 Hybrid Suffix Drafter (--suffix-draft 3 ON by default alongside DFlash2, --suffix-draft 0 opt-out, host-only 0 .cu/.cuh files, KL = 0.0 at c=1/c=4/c=8, c=8 ABBA non-regressing, 64/64 multi-slot soak PASS).",
         "loan_backport_receipt_path": "receipts/sm120-16gb-loan-backport-c941b79d2-20261212/README.md",
         "lora_receipt_path": "receipts/blackwell-basalt-load-time-lora-20261211/README.md",
         "prefill_cancel_sync_receipt_path": "receipts/blackwell-basalt-prefill-cancel-sync-20261212/README.md",
